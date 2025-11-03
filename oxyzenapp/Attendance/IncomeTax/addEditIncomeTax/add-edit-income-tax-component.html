@@ -1,0 +1,84 @@
+﻿<div class="d-flex flex_col wh100">
+  <div class="fg1  relative overflow_auto">
+        <div class="row ">
+            <div class="col  l6 offset-l3 s12">
+
+                <form  name="addEditPayrollValuesForm" novalidate>
+                    <div class="mb10px">
+
+                        <div class="select-in-box" ng-class="{'disabled-content':edit}">
+                            <label class="black-text">Executive</label>
+                            <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                                <div class="fg1 select-in-data black-text">Select Executive </div>
+                                <i class="material-icons blue-text " ng-if="!edit" ng-class="{'fa-spin':loader.executive}">{{loader.executive ? 'rotate_right':'expand_more'}}</i>
+                            </a>
+                            <select title="Select Executive" class="wrap-in-element" ng-model="payrollValuesForm.ExecutiveFeedChannelID" id="ExecutiveFeedChannelID">
+                                <option class="hide" value="" disabled></option>
+                                <option ng-selected="payrollValuesForm.ExecutiveFeedChannelID == x.feedchannelid" ng-repeat="x in companyEmployeesListing" value="{{x.feedchannelid}}">{{x.employeename}}</option>
+
+                            </select>
+                        </div>
+                        <div class="select-in-box" ng-class="{'disabled-content':edit}">
+                            <label class="black-text">Group Payroll</label>
+                            <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                                <div class="fg1 select-in-data black-text">Select Group Payroll</div>
+                                <i class="material-icons blue-text  "   ng-if="!edit"  ng-class="{'fa-spin':loader.payrollGroup}">{{loader.payrollGroup ? 'rotate_right':'expand_more'}}</i>
+                            </a>
+                            <select title="Select Group Payroll" class="wrap-in-element" ng-model="payrollValuesForm.GroupID" ng-change="getPayrollComponentList(payrollValuesForm.GroupID)" id="GroupID">
+                                <option class="hide" value="" disabled></option>
+                                <option ng-selected="payrollValuesForm.GroupID == x.groupid" ng-repeat="x in payrollGroupListing" value="{{x.groupid}}">{{x.groupdescription}}</option>
+
+                            </select>
+                        </div>
+                        <div class="select-in-box mb25px " ng-class="{'disabled-content':edit}">
+                            <label class="black-text">Payroll Component</label>
+                            <a onclick="warningtoast('Please select group payroll')" class="{{payrollValuesForm.GroupID > 0 ? 'select-in-trigger':''}}   padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex">
+                                <div class="fg1 select-in-data black-text">Select Payroll Component</div>
+                                <i class="material-icons blue-text "  ng-if="!edit"  ng-class="{'fa-spin':loader.payrollComponent}">{{loader.payrollComponent ? 'rotate_right':'expand_more'}}</i>
+
+                            </a>
+
+                            <select title="Select Payroll Component" class="wrap-in-element" ng-model="payrollValuesForm.PayComponentID" id="PayComponentID">
+                                <option class="hide" value="" disabled></option>
+                                <option ng-selected="payrollValuesForm.PayComponentID == x.paycomponentid" ng-repeat="x in payrollComponentList" value="{{x.paycomponentid}}">{{x.paycomponent}}</option>
+                            </select>
+                        </div>
+                        <div class="input-field mb0-im" ng-class="{'disabled-content':edit}">
+                            <input type="text" class="relative z1 datepicker  day-off    shadow_none" onchange="M.updateTextFields()" ng-if="edit" ng-model="payrollValuesForm.YearMonth | date:'MMM dd, yyyy'" name="datePicker" readonly required>
+                            <input type="text" class="relative z1 datepicker  day-off    shadow_none" onchange="M.updateTextFields()"ng-if="!edit"  ng-model="payrollValuesForm.YearMonth" name="datePicker" readonly required>
+                            <label>Month Year</label>
+                        </div>
+                        <div class="select-in-box mb25px" ng-class="{'disabled-content':edit}" >
+                            <label class="black-text">Currency</label>
+                            <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex">
+                                <div class="fg1 select-in-data black-text">Select Currency</div>
+                                <i class="material-icons blue-text" ng-if="!edit" ng-class="{'fa-spin':loader.currency}">{{loader.currency ? 'rotate_right':'expand_more'}}</i>
+                            </a>
+                            <select title="Currency" class="wrap-in-element" ng-model="payrollValuesForm.Currency" id="Currency">
+                                <option class="hide" value="" disabled></option>
+                                <option ng-selected="payrollValuesForm.Currency == x.currencyid" ng-repeat="x in currencylist" value="{{x.currencyid}}">{{x.currency}}   </option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <input type="number" class="relative z1     shadow_none" ng-class="{'invalid': addEditPayrollValuesForm.groupAmount.$invalid && addEditPayrollValuesForm.groupAmount.$touched}" ng-model="payrollValuesForm.GroupValue" name="groupAmount" required>
+                            <label>Group Amount</label>
+                        </div>
+                        <div class="input-field">
+                            <input type="number" class="relative z1     shadow_none" ng-class="{'invalid': addEditPayrollValuesForm.groupAmount.$invalid && addEditPayrollValuesForm.groupAmount.$touched}"  ng-model="payrollValuesForm.Value" name="amount" required>
+                            <label>Amount </label>
+                        </div>
+
+
+
+                    </div>
+
+                </form>
+                <div class="padding10px center-align  {{loader.saving   ?'disabled-content':''}}">
+                    <button class="btn     {{edit ? 'orange':'green'}} waves-effect "  ng-click="savePayrollEnteredValue()">{{edit ? 'Update':'Save'}} </button>
+                    <button class="btn-flat     red-text waves-effect ml5px" ng-click="GoBackActivity()">Cancel </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

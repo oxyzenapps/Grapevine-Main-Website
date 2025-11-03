@@ -1,0 +1,106 @@
+﻿
+<div class="relative padding10px5px white mb5px" ng-repeat="x in Booking_Projects_Bookings">
+    <a href="#postbookingsingle" ng-click="Get_All_Bookings('',x.leadthreadid,x.bookingid)" ng-if="TagMode==0" class="modal-trigger  absolute wh100 topleft0px waves-effect"></a>
+    <div class="d-flex alignv borderbottom1pxed paddingbottom5px mb5px">
+        <div class="fg1 d-flex alignv" ng-class="{'disabled': TagMode==1}">
+            <a href="#Booking_Status" ng-click="Open_Status_PopUp(x.bookingid,x.bookingstatusid,'Booking')" class="modal-trigger waves-effect paddinglr10px brds10px d-inline  pink  white-text  bold4" style="background-color:{{x.color}}!important">{{x.bookingstatus}}</a>
+            <a href="#Loan_Status" ng-click="Open_Status_PopUp(x.bookingid,x.loanstatusid,'Loan')" class="modal-trigger waves-effect paddinglr10px ml5px brds10px d-inline  pink  white-text  bold4" style="background-color:{{x.loancolor}}!important">{{x.loanstatus}}</a>
+            <a href="#Registration_Status" ng-click="Open_Status_PopUp(x.bookingid,x.registrationstatus,'Register')" class="modal-trigger waves-effect paddinglr10px ml5px brds10px d-inline  orange  white-text  bold4" style="background-color:{{x.registrationcolor}}!important">{{x.registrationstatus}}</a>
+        </div>
+
+
+    </div>
+    <div class="d-flex alignv borderbottom1pxed paddingbottom5px mb5px">
+        <div class="col s5 paddinglr5px-im mzero left-align whitespace_nowrap bold5 f13px d-flex alignv"> 
+        <a href="#SelectUnit_popup" class="modal-trigger waves-effect f14px ml5px" ng-click="SetBookID(x.bookingid)">{{x.generatedunitno}}</a>
+        </div>
+        <span class="right-align col s6 paddinglr5px-im whitespace_nowrap">{{x.bookingdate}}</span>
+
+    </div>
+    <div class="d-flex alignv mb10px row mlr0px">
+        <div class="col s5 paddingno d-flex alignv">
+            <img ng-src="{{x.leadpic}}" src="#!" alt_firstleter="{{x.leadname.substring(0,1)}}" class="coversize  box40px mw40px  circle mr10px">
+            <div class="text_ellipse1lines fg1 bold4">{{x.leadname}}</div>
+        </div>
+        <div class="col s7 paddingno d-flex alignv">
+            <div class="fg1"></div>
+            <a href="#!" FeedChannelID="{{x.leadfeedchannelid}}" MessageType="Messages" class="gotofeedsgroup box25px waves-effect circle point-flex ml5px">
+                <canvas class="grpv-icons grpv-msg blue" height="20" width="20"></canvas>
+            </a>
+            <div class="d-flex alignv paddingno" ng-if="TagMode==0 && x.bookingstatus=='Booked'">
+                <a href="#activitiesBookings" ng-click="Open_Create_Booking_Form('Edit')" class="modal-trigger fa fa-edit f20px point-flex waves-effect green-text text-oxy circle bold box35px ml10px"></a>
+                <a href="#!" ng-click="re_Delete_SalesBooking(x.bookingid)" class="fa fa-trash-o f20px point-flex waves-effect red-text text-oxy circle bold box35px ml10px"></a>
+            </div>
+            @*<a href="#!" class="box25px waves-effect circle point-flex material-icons f20px fc_inherit">more_vert</a>*@
+            <a title="Menu" href="#MoreOptionpostbooking" class="dropdown-trigger ml5px point-flex box25px mw25px circle grey-text text-darken-1 waves-effect waves-hover material-icons">more_vert</a>
+            <ul class="dropdown-content mwfc f15px" id="MoreOptionpostbooking">
+                <li class="minhightunset"><a href="https://wa.me/{{x.phonenumber.replace('-','')}}/?text=" class="d-flex-im padding10px borderbottom1pxed fc_inherit alignv mzero whitespace_nowrap wfc"><i class="fa fa-whatsapp grey-text text-darken-1 mzero f20px"></i> <div class="ml5px"><span>{{x.phonenumber}}</span> </div></a></li>
+                <li class="minhightunset"><a FeedChannelID="{{x.leadfeedchannelid}}" MessageType="Messages" class="gotofeedsgroup d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap wfc"><i class="mzero"><canvas class="grpv-icons grpv-msg grey darken-1 vam" height="20" width="20"></canvas> </i><div class="ml5px">Grapevine Message </div></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="d-flex alignv row mlr0px mb5px">
+        <a href="mailto:{{x.emailid}}" ng-if="x.emailid!=''" class="waves-effect d-flex  paddinglr5px-im brds5px bold4 fg1">
+            <i class="material-icons alignv_s  f12px mr2px">mail</i>
+            <div class="text_ellipse1lines">{{x.emailid}}</div>
+        </a>
+        <div class="col s5 paddinglr5px-im right-align">
+            <a href="intent://CallToLeadUser&Mobile={{x.phonenumber.replace('-','').replace('+91','')}}&Associate_ID={{x.associate_id}}&LeadThreadID={{x.leadthreadid}}&FeedChannelID={{x.leadfeedchannelid}}&ProjectName={{Selected_Booking_Project.project}}#Intent;scheme=https;" class="d-flex ml5px alignv waves-effect grey lighten-4 brds5px paddinglr5px">
+                <i class="material-icons f13px">call</i> <span class="ml2px whitespace_nowrap">{{x.phonenumber}}</span>
+            </a>
+        </div>
+    </div>
+    <div class="d-block alignv mb5px grey lighten-4 brds5px">
+        <div class="d-flex alignv borderbottom1pxed padding5px">
+            <div class="col s3 paddinglr5px-im lcr-align">
+                <div class="bold"> {{x.building}}</div>
+                <div class="f13px ">Building</div>
+            </div>
+
+            <div class="col s3 paddinglr5px-im lcr-align">
+                <div class="bold"> {{x.wing}}</div>
+                <div class="f13px  ">Wing</div>
+            </div>
+            <div class="col s3 paddinglr5px-im lcr-align">
+                <div class="bold"> {{x.floorno}}</div>
+                <div class="f13px  ">Floor No</div>
+            </div>
+            <div class="col s3 paddinglr5px-im lcr-align">
+                <div class="bold"> {{x.unitcode}}</div>
+                <div class="f13px ">Unit</div>
+            </div>
+        </div>
+        <a href="#!" class="padding5px10px center-align bold5 f13px black-text d-block waves-effect">{{x.housinunitconfig}} , {{x.area_caption}}</a>
+    </div>
+
+    <div class="d-flex alignv mb5px f13px">
+        <div class="fg1 d-flex alignv whitespace_nowrap">
+            <span>Unit Value : </span>
+            <div class="bold">{{Currency_Symbol}} {{x.funitvalue}}</div>
+        </div>
+        <div class="d-flex alignv ml5px whitespace_nowrap">
+            <span>Total Value : </span>
+            <div class="bold">{{Currency_Symbol}} {{x.fallinclusivevalue}}</div>
+        </div>
+
+    </div>
+
+    <div class="d-flex alignv">
+        <div class="fg1 d-flex alignv" ng-if="x.agencyfeedchannelid!='0'" ng-click="OpenSinglePage(x.agencyfeedchannelid)">
+            <img ng-src="{{x.agencylogo}}" alt_firsleter="{{x.agencyname.substring(0,1)}}" class="coversize  box35px mw35px  circle">
+            <div ng-if="x.agencyfeedchannelid!='0'" class="text_ellipse1lines ml5px">{{x.agencyname}}</div>
+
+        </div>
+        <a href="#!" class="black-text waves-effect fg1 d-flex alignv" ng-if="x.agencyfeedchannelid=='0'" ng-click="OpenSinglePage(x.entityfeedchannelid)">
+
+            <img ng-src="{{x.entitylogo}}" alt_firsleter="{{x.entityname.substring(0,1)}}" class="coversize  box35px mw35px  circle ">
+            <div ng-if="x.agencyfeedchannelid=='0'" class="text_ellipse1lines ml5px">{{x.entityname}}</div>
+
+
+        </a>
+        <a href="#!" class="black-text waves-effect d-flex alignv">
+            <img ng-src="{{x.associatepic}}" alt_firstleter="{{x.associatename.substring(0,1)}}" ng-click="OpenUserProfile(x.associatefeedchannelid)" class="coversize  box35px mw35px  circle ml5px">
+            <div class="text_ellipse1lines ml5px" ng-click="OpenUserProfile(x.associatefeedchannelid)">{{x.associatename}}</div>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/js/video-js.css" rel="stylesheet" />
+    <style>
+        #toast-container > .toast {
+            color: yellow;
+        }
+        #map_canvas{
+            position:initial !important;
+        }
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #LocationShowMap .centerMarker,
+        #mapPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #map_canvas .centerMarker,
+        #PageInfoMapDiv .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+
+        #my-input-searchbox {
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+            font-size: 15px;
+            border-radius: 3px;
+            border: 0;
+            margin-top: 10px;
+            width: 270px;
+            height: 40px;
+            text-overflow: ellipsis;
+            padding: 0 1em;
+        }
+    </style>
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../../workplace_resfile/js/videojs-ie8.min.js"></script>
+</head>
+<body ng-app="Index" ng-controller="GroupChannel" id="feedrefresh">
+    <input type="hidden" id="user_FeedChannelID" ng-model="LoginInfo.loginInfo[0].FeedChannelID" />
+    <input type="hidden" id="Latitude" ng-model="LoginInfo.loginInfo[0].Latitude" />
+    <input type="hidden" id="Longitude" ng-model="LoginInfo.loginInfo[0].Longitude" />
+    <input type="hidden" id="user_address" ng-model="LoginInfo.loginInfo[0].Address" />
+    <input type="hidden" id="user_name" ng-model="LoginInfo.loginInfo[0].name" />
+    <input type="hidden" id="user_image" ng-model="LoginInfo.loginInfo[0].image" />
+    <input type="hidden" id="User_DeviceID" ng-model="LoginInfo.loginInfo[0].DeviceID" />
+    <input type="hidden" id="user_mobile" ng-model="LoginInfo.loginInfo[0].mobile" />
+    <input type="hidden" id="user_email" ng-model="LoginInfo.loginInfo[0].email" />
+    <input type="hidden" id="User_gender" ng-model="LoginInfo.loginInfo[0].gender" />
+    <input type="hidden" id="GoogleApiKey" ng-model="LoginInfo.loginInfo[0].GoogleApiKey" />
+    <input type="hidden" id="fromUuid" />
+    <input type="hidden" style="top:100px" id="customer_applicant" ng-model="LoginInfo.loginInfo[0].ContactID" />
+    <input type="hidden" id="TabType" />
+    <input type="hidden" id="LastUsedEntityFeedChannelID" ng-model="UserSavedPreferences.LastUsedEntityFeedChannelID" />
+    <div id="notification" class="modal right-sheet  white open">
+        <header class="pageheader  bottomborder_ccc mb10px bgfff">
+            <a href="/Grapevine/Index.html" class="goback"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1"> Location </div>
+            <a href="#!" class="box30px mw30px circle mr10px waves-effect point-flex Getcurrentlocation"><i class="material-icons">search</i></a>
+        </header>
+        <div>
+
+        </div>
+        <div id="map_canvas"></div>
+    </div>
+
+</body>
+
+</html>
+<script src="../../workplace_resfile/js/grapevine.io.js"></script>
+<script src="../../Scripts/angular.js"></script>
+<script src="../../workplace_resfile/js/angular.min.js"></script>
+<script src="../../workplace_resfile/js/angular-filter.js"></script>
+<script src="../../workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="../../workplace_resfile/js/workplace_js.js"></script>
+
+<script src="../../workplace_resfile/js/AllFeeds.js"></script>
+<script src="../../workplace_resfile/js/IndexPage.js"></script>

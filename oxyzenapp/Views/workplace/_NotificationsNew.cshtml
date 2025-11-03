@@ -1,0 +1,478 @@
+﻿@{
+    var triggers = "";
+    var prevtrigger = "";
+    var footer = "";
+    int count = 0;
+    int IsRecent = 0;
+    int IsFriendRequest = 0;
+}
+@if (Model._Notifications.Count > 0)
+{
+    for (int i = 0; i < Model._Notifications.Count; i++)
+    {
+
+        <div class="col s12 mb8px notificationdiv" NotificationID="@Model._Notifications[i].NotificationID">
+
+            @if ((Model._Notifications[i].IsRecent > 0 && Model._Notifications[i].IsFriendRequest == 0) || (Model._Notifications[i].IsRecent == 0 && Model._Notifications[i].IsFriendRequest == 0))
+            {
+                if ((Model._Notifications[i].IsRecent > 0 && Model._Notifications[i].IsFriendRequest == 0) && (IsRecent != Model._Notifications[i].IsRecent && IsFriendRequest == Model._Notifications[i].IsFriendRequest))
+                {
+                    IsRecent = Model._Notifications[i].IsRecent;
+                    IsFriendRequest = Model._Notifications[i].IsFriendRequest;
+                    count = 0;
+                    <div class="bold_ex f17px c_black fg1">New</div>
+                }
+
+                else if ((Model._Notifications[i].IsRecent == 0 && Model._Notifications[i].IsFriendRequest == 0) && (IsRecent != Model._Notifications[i].IsRecent && IsFriendRequest == Model._Notifications[i].IsFriendRequest))
+                {
+                    IsRecent = Model._Notifications[i].IsRecent;
+                    IsFriendRequest = Model._Notifications[i].IsFriendRequest;
+                    count = 0;
+                    <div class="bold_ex f17px c_black fg1">Earlier</div>
+                }
+
+                else
+                {
+                    count = count + 1;
+                }
+                if (count <= 2 || Model._Notifications[i].ShowSeeAllButton == "1")
+                {
+
+                    if (Model._Notifications[i].NotificationObject == "Comment")
+                    {
+                        if (Model._Notifications[i].Seen == true)
+                        {
+                            @Html.Raw("<div class='d-flex row mb0 relative padding12px Updatenotification' NotificationID = '" + @Model._Notifications[i].NotificationID + "' > ")
+                        }
+                        else
+                        {
+                            @Html.Raw("<div class='d-flex row mb0 relative padding12px lightblue Updatenotification' NotificationID = '" + @Model._Notifications[i].NotificationID + "'>")
+                        }
+
+                        <a href="#commentwithpost" class="d-flex row mb0 relative padding12px modal-trigger GetCommentByFeedID" FeedID="@Model._Notifications[i].FeedID">
+                            <div>
+                                <div class="relative">
+                                    <img src="@Model._Notifications[i].ProfilePic" alt_firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                                    <div class="subwithcircle green c_white">
+                                        <i class="material-icons f15px lineheight_unset">comment</i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flexgrow1  ml10px">
+                                <div class="d-flex alignv">
+                                    <div class="c_black f15px flexgrow1">
+                                        <span>@Html.Raw(Model._Notifications[i].NotificationText)</span>
+                                        <span class="c_light_black d-block f13px">
+                                            @Model._Notifications[i].NDateTime
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </a>
+                        <div class="mt5">
+
+                            <a href="#notification_dot_option" FeedChannelTitle="@Model._Notifications[i].Title.Trim()" firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" NotificationText="@Model._Notifications[i].NotificationText" NotificationID="@Model._Notifications[i].NotificationID" profile_pic="@Model._Notifications[i].ProfilePic" class="ml10px c_light_black modal-trigger NotificationMore"><i class="material-icons vam">more_horiz</i></a>
+                        </div>
+                        @Html.Raw("</div>")
+                        <div class="divider"></div>
+                    }
+                    else if (Model._Notifications[i].NotificationObject == "Feed" || Model._Notifications[i].NotificationObject == "FeedChnnel")
+                    {
+                        if (Model._Notifications[i].Seen == true)
+                        {
+                            @Html.Raw("<div class='d-flex row mb0 relative padding12px  Updatenotification' Title='" + @Model._Notifications[i].Title.Trim() + "' ByFeedChnnelID='" + Model._Notifications[i].ByFeedChnnelID + "' Triggers='" + Model._Notifications[i].Triggers + "' NotificationID = '" + @Model._Notifications[i].NotificationID + "'>")
+                        }
+                        else
+                        {
+                            @Html.Raw("<div class='d-flex row mb0 relative padding12px lightblue Updatenotification'  Title='" + @Model._Notifications[i].Title.Trim() + "' ByFeedChnnelID='" + Model._Notifications[i].ByFeedChnnelID + "' Triggers='" + Model._Notifications[i].Triggers + "' NotificationID = '" + @Model._Notifications[i].NotificationID + "'>")
+                        }
+                        if (Model._Notifications[i].Triggers == "new like" || Model._Notifications[i].Triggers == "new post")
+                        {
+
+
+                            <a href="#commentwithpost" class="d-flex row mb0 relative padding12px modal-trigger GetCommentByFeedID" FeedID="@Model._Notifications[i].FeedID">
+                                <div>
+                                    <div class="relative">
+                                        <img src="@Model._Notifications[i].ProfilePic" alt_firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                                        <div class="subwithcircle green c_white">
+                                            @if (Model._Notifications[i].Triggers == "new post")
+                                            {
+                                                <i class="material-icons f15px lineheight_unset">comment</i>
+                                            }
+                                            else
+                                            {
+                                                <img src="~/workplace_resfile/images/icons/emoji/love.png" height="21" width="21" class="circle" />
+                                            }
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flexgrow1  ml10px">
+                                    <div class="d-flex alignv">
+                                        <div class="c_black f15px flexgrow1 text_ellipse3lines">
+                                            <span>@Html.Raw(Model._Notifications[i].NotificationText)</span>
+                                            <span class="c_light_black d-block f13px">
+                                                @Model._Notifications[i].NDateTime
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </a>
+
+                            <div class="mt5">
+
+                                <a href="#notification_dot_option" FeedChannelTitle="@Model._Notifications[i].Title.Trim()" firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" NotificationText="@Model._Notifications[i].NotificationText" NotificationID="@Model._Notifications[i].NotificationID" profile_pic="@Model._Notifications[i].ProfilePic" class="ml10px c_light_black modal-trigger NotificationMore"><i class="material-icons vam">more_horiz</i></a>
+                            </div>
+
+                        }
+                        else if (Model._Notifications[i].Triggers == "birthday")
+                        {
+
+                            <div>
+                                <div class="relative">
+                                    <img src="@Model._Notifications[i].ProfilePic" alt_firstleter="@Model._Notifications[i].Title.Trim().Substring(0,1)" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                                    <div class="subwithcircle pink c_white">
+                                        <i class="material-icons f15px lineheight_unset">cake</i>
+                                    </div>
+                                </div>
+                            </div>
+                                <div class="flexgrow1  ml10px">
+                                    <div class="d-flex alignv">
+                                        <div class="c_black f15px flexgrow1">
+                                            @Html.Raw(Model._Notifications[i].NotificationText)
+
+                                            <span class="c_light_black d-block f13px">
+                                                @Model._Notifications[i].NDateTime
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div>
+                                    <a href="#notification_dot_option" FeedChannelTitle="@Model._Notifications[i].Title.Trim()" firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" NotificationText="@Model._Notifications[i].NotificationText" NotificationID="@Model._Notifications[i].NotificationID" profile_pic="@Model._Notifications[i].ProfilePic" class="ml10px c_light_black modal-trigger NotificationMore"><i class="material-icons vam">more_horiz</i></a>
+                                </div>
+
+                        }
+                        @Html.Raw("</div>")
+                    }
+
+
+                }
+                if (count == 2 && Model._Notifications[i].ShowSeeAllButton == "")
+                {
+
+                    <a href="#AllFriendRequestsNotification" IsFriendRequest="@Model._Notifications[i].IsFriendRequest" IsRecent="@Model._Notifications[i].IsRecent" class="modal-trigger imgiconlist btn silver btn_smt bold mtb8px GetAllFriendRequestFromNotification">See All</a>
+
+                }
+
+
+                if (count <= 1)
+                {   <div class="divider"></div>
+                }
+            }
+            else if (Model._Notifications[i].IsFriendRequest > 0)
+            {
+                if (IsRecent != Model._Notifications[i].IsRecent && IsFriendRequest == Model._Notifications[i].IsFriendRequest)
+                {
+                    IsRecent = Model._Notifications[i].IsRecent;
+                    IsFriendRequest = Model._Notifications[i].IsFriendRequest;
+                    count = 0;
+                    <div class="d-flex alignv">
+                        <div class="bold_ex f17px c_black fg1">Friends Requests </div>
+                        <a href="#!" class="mlr5px c_blue bold f17px GetAllFriendRequestFromNotification">See all</a>
+                    </div>
+                }
+
+                else
+                {
+                    count = count + 1;
+                }
+                if (count <= 1 || Model._Notifications[i].ShowSeeAllButton == "1")
+                {
+                    if (Model._Notifications[i].Seen == true)
+                    {
+                        @Html.Raw("<div class='d-flex row mb0 relative padding12px Updatenotification' NotificationID = '" + @Model._Notifications[i].NotificationID + "'>")
+                    }
+                    else
+                    {
+                        @Html.Raw("<div class='d-flex row mb0 relative padding12px lightblue Updatenotification' NotificationID = '" + @Model._Notifications[i].NotificationID + "'>")
+                    }
+                    <a class="coverboxlink linkactive">
+                    </a>
+                    <div>
+                        <div class="relative">
+                            <img src="@Model._Notifications[i].ProfilePic" alt_firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle blue c_white">
+                                <i class="material-icons f15px lineheight_unset">person</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                <span>@Html.Raw(Model._Notifications[i].NotificationText)</span>
+
+                                <span class="c_light_black d-block f13px">
+                                    @Model._Notifications[i].MutualFriends
+                                </span>
+                                <span class="c_light_black d-block f13px">
+                                    @Model._Notifications[i].NDateTime
+                                </span>
+                                <div class="bold c_black c_ccc f13px hide-im friendnotification" contactid="@Model._Notifications[i].ByFeedChannelContactID" feedchannelid="@Model._Notifications[i].ByFeedChnnelID">You are now Friends </div>
+                            </div>
+
+                        </div>
+                        <div class="d-flex mt5  relative z1">
+                            <a href="#!" class="waves-effect waves-light btn blue flexgrow1 btn_smt ActionOnInvitation" action="Confirm" contactid="@Model._Notifications[i].ByFeedChannelContactID" FeedChannelID="@Model._Notifications[i].ByFeedChnnelID">Confirm</a>
+                            <a href="#!" class="waves-effect waves-light btn silver flexgrow1 btn_smt c_black ml10px bold ActionOnInvitation" action="Delete" contactid="@Model._Notifications[i].ByFeedChannelContactID" FeedChannelID="@Model._Notifications[i].ByFeedChnnelID">Delete</a>
+
+                        </div>
+
+
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" FeedChannelTitle="@Model._Notifications[i].Title.Trim()" firstleter="@Model._Notifications[i].Title.Trim().Substring(0, 1)" NotificationText="@Model._Notifications[i].NotificationText" NotificationID="@Model._Notifications[i].NotificationID" profile_pic="@Model._Notifications[i].ProfilePic" class="ml10px c_light_black modal-trigger NotificationMore"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                    @Html.Raw("</div>")
+                }
+
+
+                if (count == 2 && Model._Notifications[i].ShowSeeAllButton == "")
+                {
+
+                    <a href="#AllFriendRequestsNotification" IsFriendRequest="@Model._Notifications[i].IsFriendRequest" IsRecent="@Model._Notifications[i].IsRecent" class="modal-trigger imgiconlist btn silver btn_smt bold mtb8px GetAllFriendRequestFromNotification">See All</a>
+
+                }
+
+
+                if (count <= 1)
+                {   <div class="divider"></div>
+                }
+
+            }
+
+
+
+        </div>
+    }
+}
+
+
+        @*<div class="col s12 mb8px">
+                <div class="bold_ex f17px c_black fg1">Earlier</div>
+
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle pink c_white">
+                                <i class="material-icons f15px lineheight_unset">cake</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                its  <span class="bold_ex">Dhanashree</span>'s birthday today. Let him known you're thinking about him!
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle blue c_white">
+                                <i class="material-icons f15px lineheight_unset">insert_photo</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                <span class="bold_ex">Dhanashree</span> added to his story
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle blue c_white d-flex point-center">
+                                <img src="~/workplace_resfile/images/icons/emoji/like.png" height="21" width="21" class="circle" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                <span class="bold_ex">Dhanashree</span> like your post on his timeline: "<span>Wish you happy birthday</span> "
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle green c_white">
+                                <i class="material-icons f15px lineheight_unset">comment</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                <span class="bold_ex">Dhanashree</span> commneted on your post
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle green c_white">
+
+                                <img src="~/workplace_resfile/images/icons/emoji/love.png" height="21" width="21" class="circle" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1 text_ellipse3lines">
+                                <span class="bold_ex">Dhanashree</span>  and <span class="bold_ex">Dhanashree</span> reacted to your  post on hkd timeline : "wish you happy birthday"
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle green c_white">
+                                <i class="material-icons f15px lineheight_unset">notifications</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                you can reach  more people  by promoting
+
+                                <span class="bold_ex">Page name</span>
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+                <div class="d-flex row mb0 relative padding12px">
+                    <div>
+                        <div class="relative">
+                            <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                            <div class="subwithcircle green c_white">
+                                <i class="material-icons f15px lineheight_unset">videocam</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flexgrow1  ml10px">
+                        <div class="d-flex alignv">
+                            <div class="c_black f15px flexgrow1">
+                                Abs like your video
+
+                                <span class="bold_ex">Page name</span>
+                                <span class="c_light_black d-block f13px">
+                                    Thu at 11:45 PM
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                    </div>
+                </div>
+
+
+            </div>*@
+        @*<div class="d-flex row mb0 relative padding12px">
+                <div>
+                    <div class="relative">
+                        <img alt_firstleter="D" height="65" width="65" class="circle coversize border1pxf1 mw65px  padding2px">
+                        <div class="subwithcircle pink c_white">
+                            <i class="material-icons f15px lineheight_unset">cake</i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flexgrow1  ml10px">
+                    <div class="d-flex alignv">
+                        <div class="c_black f15px flexgrow1">
+                            its  <span class="bold_ex">Dhanashree</span>'s birthday today. Let him known you're thinking about him!
+                            <span class="c_light_black d-block f13px">
+                                Thu at 11:45 PM
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+                <div>
+                    <a href="#notification_dot_option" class="ml10px c_light_black modal-trigger"><i class="material-icons vam">more_horiz</i></a>
+                </div>
+            </div>*@
+        @*if (triggers != Model._Notifications[i].Triggers)
+            {
+                triggers = Model._Notifications[i].Triggers;
+                if (triggers != prevtrigger)
+                {
+                    prevtrigger = triggers;
+                    <div class="bold_ex f17px c_black fg1">New</div>
+                }
+            }*@

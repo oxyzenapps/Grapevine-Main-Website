@@ -1,0 +1,67 @@
+﻿
+@using OxyzenHomes.Models;
+@model FeedChannelPages
+@{
+    string count = "0";
+}
+@foreach (var listing in Model._BindJobListingValueUnit)
+{
+    if (listing.Isposted == 1)
+    {
+        if (@listing.ListingCategoryID == "3")
+        {
+            count = "0";
+            foreach (var stock in Model._STOCKS)
+            {
+                if (@listing.ListingID == @stock.ListingID)
+                {
+                    if (@count == "0")
+                    {
+                        count = "1";
+                        <a href="#!" StockUnitID="@stock.StockUnitID" StockUnitVariantID="@stock.StockUnitVariantID" ListingID="@listing.ListingID" ListingTitle="@listing.ListingTitle" FeedChannelTitle="@listing.FeedChannelTitle" FeedChannellogo="@listing.FeedChannellogo" DurationforSinglePage="@listing.DurationforSinglePage" ButtonColor="@listing.ButtonColor" FullWide="@listing.FullWide" PageCategory="@listing.PageCategory" ButtonIcon="@listing.ButtonIcon" ButtonName="@listing.ButtonName" class="d-flex alignv linkactive borderbottom1pxed padding5pxtb bindpostedjobsinglepage padding5px10px white" ListingCommercial="@listing.ListingCommercial" ChannelCreationDateTime="@listing.ChannelCreationDateTime" Members="@listing.Members" FeedChannelParticiapntTypeID="@listing.FeedChannelParticiapntTypeID" sallaryfrom="@listing.ListingValueFrom" sallartto="@listing.ListingValueTo" SallaryType="{{x.SallaryType}}" Place="" PlaceName="" ListingContractType="@listing.ListingContractType" ListingDescription="" FeedID="@listing.FeedID" ListingByFeedChannelID="@listing.ListingByFeedChannelID" ListingCategoryID="@listing.ListingCategoryID " ListingTopicID="" Longitude="" Latitude="" PageID="@Model.PageID">
+                            <div class="fg1">
+                                <div class="bold_ex f17px c_black">@Html.Raw(@listing.ListingTitle)</div>
+                                <div class="c_light_black w100_div-im"> @Html.Raw(@listing.ListingDescription)</div>
+                                <div class="c_light_black">@listing.ListingContractType  <sapn class="withdot_before mlr2px"><span class="c_lightgreen">@listing.ListingCommercial</span>   </div>
+                                <div class="c_light_black f14px">
+                                    @listing.FeedChannelTitle .<br>
+                                @foreach (var place in Model._BindJobFeedIDTable2)
+                                {
+                                    if (listing.ListingID == place.ListingID)
+                                    {
+                                        @place.PlaceName
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <span class="c_light_black mlr5px">@listing.Duration  </span>
+                    </a>
+                    }
+                }
+            }
+        }
+        else
+        {
+            <a href="#!" ListingID="@listing.ListingID" ListingTitle="@listing.ListingTitle" FeedChannelTitle="@listing.FeedChannelTitle" FeedChannellogo="@listing.FeedChannellogo" DurationforSinglePage="@listing.DurationforSinglePage" ButtonColor="@listing.ButtonColor" FullWide="@listing.FullWide" PageCategory="@listing.PageCategory" ButtonIcon="@listing.ButtonIcon" ButtonName="@listing.ButtonName" class="d-flex alignv linkactive borderbottom1pxed padding5pxtb bindpostedjobsinglepage padding5px10px white" ListingCommercial="@listing.ListingCommercial" ChannelCreationDateTime="@listing.ChannelCreationDateTime" Members="@listing.Members" FeedChannelParticiapntTypeID="@listing.FeedChannelParticiapntTypeID" sallaryfrom="@listing.ListingValueFrom" sallartto="@listing.ListingValueTo" SallaryType="{{x.SallaryType}}" Place="" PlaceName="" ListingContractType="@listing.ListingContractType" ListingDescription="@listing.ListingDescription" FeedID="@listing.FeedID" ListingCategoryID="@listing.ListingCategoryID " ListingTopicID="" Longitude="" Latitude="" PageID="@Model.PageID">
+                <div class="fg1">
+                    <div class="bold_ex f17px c_black">@Html.Raw(@listing.ListingTitle)</div>
+                    <div class="c_light_black w100_div-ims"> @Html.Raw(@listing.ListingDescription)</div>
+                    <div class="c_light_black">@listing.ListingContractType  <sapn class="withdot_before mlr2px"><span class="c_lightgreen">@listing.ListingCommercial</span>   </div>
+                    <div class="c_light_black f14px w100_div-im">
+                        @listing.FeedChannelTitle<br>
+                        @foreach (var place in Model._BindJobFeedIDTable2)
+                        {
+                            if (listing.ListingID == place.ListingID)
+                            {
+                                @place.PlaceName
+                            }
+                        }
+                    </div>
+                </div>
+                <span class="c_light_black mlr5px">@listing.Duration  </span>
+            </a>
+        }
+    }
+
+}
+

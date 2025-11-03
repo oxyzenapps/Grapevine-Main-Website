@@ -1,0 +1,106 @@
+﻿<div class="row mb0-im  mt5">
+    <div class="col s12 forstickybottom">
+        <a href="#SelectShippingVendors" class="d-flex alignv waves-effect padding10px5px mb5px black-text brds5px border1pxccc  modal-trigger GetShippingVendors"   type="ShippingVendor">
+            <div class="fg1 bold4">Shipping Partner</div>
+            <div class="bold" ShippingPartnerFeedChannelID="@Model.ShippingPartnerFeedChannelID" id="ShipmentShippingPartnerFeedChannelID">@Model.ShippingPartner</div>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <a href="#SelectShippingVendors" class="d-flex alignv black-text waves-effect padding10px5px mb5px brds5px border1pxccc modal-trigger GetShippingVendors"   type="Coriervendor">
+            <div class="fg1 bold4">Courier Service</div>
+            <div class="bold" CourierPartnerFeedChannelID="@Model.CourierPartnerFeedChannelID" id="ShipmentCourierPartnerFeedChannelID">@Model.CourierPartner</div>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <div class="crbox cr_iconleft mb5px  paddingno">
+            <input type="checkbox">
+            <div class="cr_content f15px"><span class="ml10px">Suggest Another Courier service</span> </div>
+        </div>
+        <div class="border1pxccc mb5px padding5px brds5px ">
+            <small class="bold">Destination </small>
+            <div class="d-flex alignv">
+                <div class="fg1 bold4" id="ShipDestinationAddress"></div>              
+            </div>
+        </div>
+        <div class="border1pxccc mb5px padding5px brds5px ">
+            <small class="bold">Warehouse </small>
+            <div class="d-flex alignv">
+                <div class="fg1 bold4" id="ShipWarehouseName"></div>              
+            </div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4">Weight</div>
+            <div class="d-flex alignv"> <input type="number" class="mzero  box50px center-align  bordernone heightauto" id="ShipItemWeight"><span class="bold ml5px"> kg </span></div>
+        </div>
+        <div class="padding5px mb5px brds5px border1pxccc">
+            <small class="bold mb5px d-inline">Box</small>
+            <div class="d-flex alignv">
+                <div class="mr10px grey paddinglr5px brds5px lighten-4 d-flex alignv"> <span class="bold">W</span> <div class="d-flex alignv"> <input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="width" value="0" id="ShipWidth"><span class="bold4 ml5px"> cms </span></div></div>
+                <div class="mr10px grey paddinglr5px brds5px lighten-4 d-flex alignv"> <span class="bold">L</span> <div class="d-flex alignv"> <input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="Length" value="0" id="ShipLength"><span class="bold4 ml5px"> cms </span></div></div>
+                 <div class="mr10px grey paddinglr5px brds5px lighten-4 d-flex alignv"> <span class="bold">H</span> <div class="d-flex alignv"> <input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="Height" value="0" id="ShipHeight"><span class="bold4 ml5px"> cms </span></div></div>           
+            </div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc">
+            <div class="fg1 bold4">Deliver to </div>
+            <div class="bold" id="ShipDeliveryTo"></div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4">To Collect</div>
+            <div class="d-flex alignv"> <span class="bold mr5px"> ₹ </span><input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="Collect" value="" id="ShipToCollect"></div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4">Consignment Value</div>
+            <div class="d-flex alignv"> <span class="bold mr5px"> ₹ </span><input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="Collect" value="" id="ShipConsignmentValue"></div>
+        </div>
+        <div class="border1pxccc mb5px padding5px brds5px ">
+            <small class="bold">Suggested Courier Service </small>
+            <div class="d-flex alignv">
+                <div class="fg1 bold4">ABC Couriers Pvt Ltd	</div>
+            </div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4">Delivery Charges</div>
+            <div class="d-flex alignv"> <span class="bold mr5px">₹</span>
+            <input type="number" class="mzero  box50px center-align  bordernone heightauto" placeholder="Collect" id="ShipDeliveryCharges">
+                <a href="#!" class="box30px point-flex f20px mw30px ml5px circle waves-effect material-icons GetDeliveryCharges">
+                    refresh
+                </a>
+                <a href="#!" class="CreateShipOrder">
+                    Create Ship
+                </a>
+            </div>
+        </div>
+        <div class="d-flex alignv padding10px5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4">AWB</div>
+            <div class="d-flex alignv">
+                <input type="number" class="mzero    right-align  bordernone heightauto" id="ShipAwbNumber">
+                <a href="#!" class="box30px point-flex f20px mw30px ml5px circle waves-effect material-icons GetAwbNumber">
+                    refresh
+                </a>
+            </div>
+        </div>
+        <div class="d-flex alignv padding5px mb5px brds5px border1pxccc ">
+            <div class="fg1 bold4 mr2px">
+                <div class="bold">Pick up Date &amp; Time</div>
+                <div class="d-flex alignv">
+                    <input type="datetime-local" class="mzero fg1 datepicker f14px center-align  bordernone heightauto" id="PickUpDeliveryDatetime" >
+                    @*<input type="time" class="fg1 mb0-im center-align f14px timepicker  bordernone heightauto" >*@
+                </div>
+            </div>
+            <div class="right-align bold4 ml2px">
+                <div class="bold">Deliver   Date &amp; Time</div>
+                <div class="d-flex alignv">
+                    <input type="datetime-local" class="mzero datepicker f14px right-align fg1    bordernone heightauto" id="ShipPickDatetime">
+                    @*<input type="text" class="fg1 mb0-im timepicker f14px  right-align  bordernone heightauto" placeholder="Time" value="9:00 PM">*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="stickybottom d-flex padding5pxtb alignv col s12  white bordertop1pxed bold">
+        <div class="fg1">
+            <a href="#!" class="btn-flat waves-effect  btn_smt bold blue-text CreateShipping">Save</a>
+        </div>
+        <div class="grey brds30px grey-text lighten-4 overflow_hidden">
+            <a href="#!" class="btn-flat waves-effect  btn_smt bold orange-text">Print Label</a>|
+            <a href="#!" class="btn-flat waves-effect  btn_smt bold orange-text">Print Mainfest</a>
+        </div>
+    </div>
+</div>

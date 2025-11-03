@@ -1,0 +1,81 @@
+﻿<div class="col s12">    
+    <a href="#stockvarient_delivery" class="modal-trigger black-text d-flex alignv f15px paddingtb10px borderbottom1pxed GetsVendorUnitType GetopticsTopicsPop" FeedListDeliveryLimitID="@Model.FeedListDeliveryLimitID"  FeedListDeliveryTypeID="@Model.FeedListDeliveryTypeID" DeliveryRangeInKm="@Model.DeliveryRangeInKm" SchedulerBasedDelivery="@Model.SchedulerBasedDelivery"  DeliveryLimit="@Model.DeliveryLimit" DeliveryType="@Model.DeliveryType">
+        <div class="fg1">  Delivery  </div>  <div class="ml5px bold VendorDeliveryPeriodTypes" FeedListDeliveryLimitID="@Model.FeedListDeliveryLimitID"  FeedListDeliveryTypeID="@Model.FeedListDeliveryTypeID" DeliveryRangeInKm="@Model.DeliveryRangeInKm" SchedulerBasedDelivery="@Model.SchedulerBasedDelivery">
+        @if(@Model.DeliveryRangeInKm == null||@Model.DeliveryRangeInKm == ""|| @Model.DeliveryRangeInKm=="0")
+        {
+            <span>@Model.DeliveryType , @Model.DeliveryLimit   </span>
+        }
+        else
+        {
+           <span>@Model.DeliveryType , @Model.DeliveryLimit  , @Model.DeliveryRangeInKm  KM</span>
+        }
+
+        
+        </div> <i class="fa fa-chevron-right f13px ml5px"></i>
+    </a>
+    <a href="#stockvarient_discount" class="modal-trigger d-flex alignv black-text f15px paddingtb10px borderbottom1pxed discountpop">
+        <div class="fg1">  Discount  </div>  <div class="ml5px bold vendorcatdiscount"  Discount="@Model.Discount" DiscountType="@Model.DiscountType"> @Model.Discount
+        @if (@Model.DiscountType == "0")
+        {
+            <span>Percentage</span>
+        }
+        else
+        {
+            <span>Fixed Value</span>
+        }  </div>  <i class="fa fa-chevron-right ml5px f13px"></i>
+    </a>
+    <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="topicsShippingPartner">
+        <div class="fg1">Shipping Partner</div>
+        <div class="d-flex alignv "><span class="bold black-text topicsShippingPartnerFeedChannelID"></span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="topicsCourierPartner">
+        <div class="fg1">Courier Partner</div>
+        <div class="d-flex alignv "><span class="bold black-text topicsCourierPartnerFeedChannelID"></span><i class="material-icons">chevron_right</i></div>
+    </a> 
+    <div class="divider row mtb10px-im"></div>
+    <div class="d-flex alignv row mt5  mb8px">
+        <div class="fg1">
+            <div class="crbox cr_iconleft">
+                <input type="checkbox" name="xyz">
+                <div class="cr_content black-text-text f15px">
+                    <span class="mlr5px">  Select All</span>
+                </div>
+            </div>
+        </div>
+        <div class="crbox d-flex-inline wauto ml5px cr_iconleft">
+            <input type="checkbox" name="xyz">
+            <div class="cr_content black-text-text f15px">
+                <span class="mlr5px">   Available Items Only</span>
+            </div>
+        </div>
+    </div>
+    <div class="grpv_dropdown_group">
+        @foreach (var brand in Model.VendorCategory)
+        {
+            <div class="mb8px border1pxccc grey lighten-5 brds5px overflow-hidden">
+                <div class="padding5px black-text  d-flex alignv">
+                    <div class="crbox paddinglr5px-im d-flex-inline wauto cr_iconleft">
+                        @if(brand.CheckBoxValue=="1")
+                        {
+                            <input type="checkbox" name="xyz" class="GetStockVarient SaveAllBrandValues" FeedListTagValue="@brand.FeedListTagValue" FeedListTagValueID="@brand.FeedListTagValueID" StockUnitName="@brand.StockUnitName" StockUnitID="@brand.StockUnitID" StockUnitVariantModel="@brand.StockUnitVariantModel" StockUnitVariantID="@brand.StockUnitVariantID" checked>
+                        }
+                        else
+                        {
+                            <input type="checkbox" name="xyz" class="GetStockVarient SaveAllBrandValues" FeedListTagValue="@brand.FeedListTagValue" FeedListTagValueID="@brand.FeedListTagValueID" StockUnitName="@brand.StockUnitName" StockUnitID="@brand.StockUnitID" StockUnitVariantModel="@brand.StockUnitVariantModel" StockUnitVariantID="@brand.StockUnitVariantID">
+                        }
+                        <div class="cr_content black-text-text f15px"></div>
+                    </div>
+                    <a class="bold fg1 padding5pxtb black-text modal-trigger" href="#stockvarientspceification">@brand.FeedListTagValue</a>
+                    <a href="#!" class="ml5px grey-text whitespace_nowrap text-darken-1 grpv_dropdown_btn GEtBrandsStocks" FeedListTagValueID="@brand.FeedListTagValueID">
+                        <span class="mr5px">@brand.ActiveCount / @brand.TotalCount</span>
+                        <i class="fa fa-chevron-down grpvdrp_arrow"></i>
+                    </a>
+                </div>
+                <div class="grpv_dropdown d-none bgfd" id="brand-@brand.FeedListTagValueID">
+                   
+                   
+                </div>
+            </div>
+        }
+    </div>
+</div>

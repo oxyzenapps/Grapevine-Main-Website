@@ -1,0 +1,22 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+
+@if (Model._UserDetails.Count > 0)
+{
+    foreach (var item in Model._UserDetails)
+    {
+        <div class="col s12">
+            <a href="#!" class="d-flex-inline alignv padding5px brds5px  waves-effect fc_inherit gotoprofile" channelid="@item.FeedChannel_ID" contactid="@item.FeedChannelParticipantGroupID">
+                <img src="@item.Profile_Pic" class="box25px mw25px circle mr10px" alt_firstleter="@item.full_name.Trim().Substring(0,1)">
+                <div class="flexgrow1">
+                    <span class="bold_ex">@item.full_name </span><span>accepted your friend request</span>
+                </div>
+            </a>
+        </div>
+                      
+    }
+
+}

@@ -1,0 +1,67 @@
+﻿
+@*<div class="col s12 paddingno">
+    <div class="d-flex alignv mtb8px padding12pxlr"> 
+    <div class="bold fg1 f17px">{{GetAllFriendsList.Count}} Friends</div>
+    <a href="#sortlist" class="modal-trigger bold4 waves-effect  paddinglr5px brds5px">Sort</a>
+    </div>
+  
+
+
+
+    <div class="d-flex alignv w100 mtb8px" ng-repeat="x in GetAllFriendsList._User_Friends_List | filter:SearchYourFriends">
+        <a href="#!" class="d-flex paddding5px12px fg1 alignv linkactive gotoprofile" FeedChannelParticiapntTypeID="1" ChannelID="{{x.FeedChannelID}}" PageNo="{{GetAllFriendsList.PageID}}" contactid="{{x.ContactID}}">
+
+        <img ng-src="{{x.ProfilePic}}" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="70" width="70" class="circle coversize border1pxf1  padding2px mr10px">
+
+
+        <div class="c_black f17px bold flexgrow1 ">
+            <span>{{x.full_name.trim()}} </span>
+
+            <div class="c_light_black f15px" ng-if="x.Mutual>0">{{x.Mutual}} Mutual Fiends</div>
+            <div class="c_light_black f15px" ng-if="x.Mutual<1">
+                No Mutual Fiends
+            </div>
+        </div>
+        </a>
+        <a href="#allfriendsoption" FriendSince="{{x.FriendSince}}" isFollowing="{{x.Follwoing}}" IsFriend="{{x.IsFriend}}" IsBlocked="{{x.IsBlocked}}" FeedChannelID="{{x.FeedChannelID}}" full_name="{{x.full_name.trim()}}" firstleter="{{x.full_name.trim().substring(0,1)}}" logo="{{x.ProfilePic}}" contactid="{{x.ContactID}}" class="mw35px center-align c_light_black overlink circular_linkactive modal-trigger userdetails_on_dot">
+            <i class="material-icons">more_horiz</i>
+        </a>
+    </div>
+
+
+
+</div>*@
+<div class="col s12 paddingno">
+    <div class="d-flex alignv mtb8px padding12pxlr">
+        <div class="bold fg1 f17px">{{usersallfriends[usersallfriends.length-1].TotalFriends}} Friends</div>
+        <a href="#sortlist" class="modal-trigger bold4 waves-effect  paddinglr5px brds5px">Sort</a>
+    </div>
+
+    
+
+
+
+    <div class="d-flex alignv w100 mtb8px" ng-repeat="x in usersallfriends | filter:SearchYourFriends" >
+        <a href="#!" class="d-flex paddding5px12px fg1 alignv linkactive gotoprofile" FeedChannelParticiapntTypeID="1" ChannelID="{{x.FriendFeedChannelID}}" PageNo="{{x.PageNo}}"  contactid="{{x.FeedChannelParticipantGroupID}}">
+            
+                <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="70" width="70" class="circle coversize border1pxf1  padding2px">
+            
+
+            <div class="c_black f17px bold flexgrow1 ml5px">
+                <span>{{x.FeedChannelTitle.trim()}} </span>
+
+                    <div class="c_light_black f15px" ng-if="x.MutualFriends>0">{{x.MutualFriends}} Mutual Fiends</div>                
+                    <div class="c_light_black f15px" ng-if="x.MutualFriends==='0'">
+                        No Mutual Fiends
+                    </div>
+            </div>
+        </a>
+        <a href="#allfriendsoption" FriendSince="{{x.FriendSince}}" isFollowing="{{x.Following}}" IsFriend="{{x.isFriend}}" IsBlocked="{{x.isBlocked}}" FeedChannelID="{{x.FriendFeedChannelID}}" full_name="{{x.FeedChannelTitle.trim()}}" firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" logo="{{x.FeedChannelLogo}}" contactid="{{x.FeedChannelParticipantGroupID}}" class="mw35px center-align c_light_black overlink circular_linkactive modal-trigger userdetails_on_dot">
+            <i class="material-icons">more_horiz</i>
+        </a>
+    </div>
+
+
+
+</div>
+ 

@@ -1,0 +1,33 @@
+﻿<div class="" ng-controller="perdiemCtrl">
+ <div class="row">
+     <div class="col s12 offset-l3 col l6">
+        
+         <div class="row mb0-im">
+             <div id="Perdiem" class="col s12 padding10px">
+                 <div class="right-align mb10px">
+                     <a href="#addPerdiem" class="brds5px d-flex-inline alignv padding5px10px border1pxinherit blue-text waves-effect blue-text"><i class="material-icons mr10px ">add</i> Add</a>
+
+                 </div>
+                
+                 <div style="height:100px" no-data ng-if="perdiemList.length == 0"></div>
+                 <div class="d-flex alignv paddingtb10px borderbottom1pxed" ng-repeat="x in perdiemList">
+                     <div class="fg1">
+                         <div class="f10px grey-text text-darken-1">{{x.applicablefrom |  date:'d MMMM y'}}</div>
+                         <div class="">
+                             Perdien Amount: {{x.feligibleamount}}
+                         </div>
+                     </div>
+                    
+                     <a ng-click="deletePerdiem(x)" class="material-icons   box35px mw35px waves-effect circle red-text point-flex  " title="remove">delete</a>
+
+
+
+                 </div>
+
+             </div>
+
+         </div>
+
+     </div>
+     </div>
+</div>

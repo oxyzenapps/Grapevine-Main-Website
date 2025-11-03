@@ -1,0 +1,308 @@
+﻿
+    <div class="d-block alignv mtb10px">
+        <div class="fg1 center-align d-flex alignv white z-depth-1 mb10px" ng-if="TagMode==0">
+            <div class="cr_toggle overflow_hidden  fg1">
+                <input type="radio" class="cr_input" name="GrapevineCrmCommissontabs" tabfor="OutgoingCommission" cr_input_addresspoint=".OutgoingCommission_tab_postbookingtabsCommission" checked="checked">
+                <div class="cr_default padding10px grey-text"><div class="fg1 whitespace_nowrap f13px bold4">OUTGOING COMMISSION</div></div>
+                <div class="cr_active padding10px blue-text border_bt_1pxinherit">
+                    <div class="d-flex alignv upwardeffect">
+                        <div class="fg1 whitespace_nowrap f13px bold4">OUTGOING COMMISSION</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cr_toggle overflow_hidden fg1">
+                <input type="radio" class="cr_input" name="GrapevineCrmCommissontabs" tabfor="IncomingCommisson" ng-click="Get_Commission_ledger('get','1','',Comm_Project_ID,Comm_SalesBillID,'0','-1')" cr_input_addresspoint=".IncomingCommisson_tab_postbookingtabsCommission">
+                <div class="cr_default padding10px grey-text"><div class="fg1 whitespace_nowrap f13px bold4">INCOMING COMMISSON</div></div>
+                <div class="cr_active padding10px blue-text border_bt_1pxinherit w100">
+                    <div class="fg1 whitespace_nowrap f13px bold4"></div><div class="d-flex alignv upwardeffect">
+                        <div class="fg1 whitespace_nowrap f13px bold4">INCOMING COMMISSON</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="OutgoingCommission_tab_postbookingtabsCommission">
+            <div class="fg1 center-align d-flex alignv white z-depth-1 mb10px text-uppercase" TagMode="{{TagMode}}" ng-if="TagMode==0">
+                <div class="cr_toggle overflow_hidden  fg1">
+                    <input type="radio" class="cr_input" name="GrapevineCrmCommisson_Bills_Sub_tabs" tabfor="AllBillsCommission" ng-click="Get_Commission_ledger('get','-1','',Comm_Project_ID,Comm_SalesBillID,'0','-1')" cr_input_addresspoint=".Comm_Tabs" checked="checked">
+                    <div class="cr_default padding10px grey-text"><div class="fg1 whitespace_nowrap f13px bold4">All</div></div>
+                    <div class="cr_active padding10px blue-text border_bt_1pxinherit">
+                        <div class="d-flex alignv upwardeffect">
+                            <div class="fg1 whitespace_nowrap f13px bold4">All</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cr_toggle overflow_hidden fg1">
+                    <input type="radio" class="cr_input" name="GrapevineCrmCommisson_Bills_Sub_tabs" tabfor="ChannelPartnersCommisson" ng-click="Get_Commission_ledger('get','-1','',Comm_Project_ID,Comm_SalesBillID,'0','0')" cr_input_addresspoint=".Comm_Tabs">
+                    <div class="cr_default padding10px grey-text"><div class="fg1 whitespace_nowrap f13px bold4">Channel Partners</div></div>
+                    <div class="cr_active padding10px blue-text border_bt_1pxinherit w100">
+                        <div class="fg1 whitespace_nowrap f13px bold4"></div><div class="d-flex alignv upwardeffect">
+                            <div class="fg1 whitespace_nowrap f13px bold4">Channel Partners</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cr_toggle overflow_hidden fg1">
+                    <input type="radio" class="cr_input" name="GrapevineCrmCommisson_Bills_Sub_tabs" tabfor="EmployeesCommisson" ng-click="Get_Commission_ledger('get','-1','',Comm_Project_ID,Comm_SalesBillID,'0','1')" cr_input_addresspoint=".Comm_Tabs">
+                    <div class="cr_default padding10px grey-text"><div class="fg1 whitespace_nowrap f13px bold4">Employees</div></div>
+                    <div class="cr_active padding10px blue-text border_bt_1pxinherit w100">
+                        <div class="fg1 whitespace_nowrap f13px bold4"></div><div class="d-flex alignv upwardeffect">
+                            <div class="fg1 whitespace_nowrap f13px bold4">Employees</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="Comm_Tabs">
+                <div class="relative border1pxccc mb10px brds5px white" ng-repeat="x in PostSales_OutCommission" ng-if="x.commissiontypeid==-1">
+                    <div class="d-flex alignv padding10px">
+                        <div class="fg1"></div>
+                        <a href="#!" class="box25px mw25px point-flex circle waves-effect blue-text text-oxy f20px"><canvas class="grpv-icons grpv-msg blue vam" height="20" width="20"></canvas></a>
+                    </div>
+                    <div class="d-flex alignv padding5pxtb padding8pxlr">
+                        <div class="d-flex alignv fg1">
+                            <img ng-src="{{x.commissionlogo}}" ng-if="x.commissionlogo!=''" alt_firstleter="{{x.commissiontitle.trim().substring(0,1)}}" class="coversize bged box35px mw35px z-depth-1 circle mr8px">
+                            <img src="/workplace_resfile/images/transparent_img.png" ng-if="x.commissionlogo==''" alt_firstleter="{{x.commissiontitle.trim().substring(0,1)}}" class="coversize bged box35px mw35px z-depth-1 circle mr8px">
+                            <div class="text_ellipse1lines fg1 bold_ex f16px">
+                                {{x.commissiontitle}}
+                            </div>
+                        </div>
+
+                        <div class="bold ml5px whitespace_nowrap">
+                            {{x.fcommission}}
+                        </div>
+
+                    </div>
+                    <div class="d-flex alignv padding5pxtb padding8pxlr mb0-im borderbottom1pxed f13px">
+                        <div class="d-flex alignv fg1 mr8px">
+                            <span>Expenses :</span>
+                            <div class="bold ml5px">{{x.fexpenses}}</div>
+                        </div>
+                        <div class="d-flex alignv whitespace_nowrap">
+                            <div class="switch">
+                                <label class="d-flex alignv w100">
+                                    <span class="fg1 left-align d-block bold black-text text-oxy mr5px f13px">Due</span>
+                                    <input type="checkbox" class="PostSales_MarkDue" ng-class="{'disabled': TagMode==1}" value="{{x.commissionledgerid}}" ng-checked="x.due==true" ng-model="DueCheck" ng-change="SetMarkDue('-1',x.salesbillid,x.commissionledgerid,DueCheck)">
+                                    <span class="lever mzero"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="fg1 right-align d-flex alignv">
+                            <div class="fg1"></div>
+                            <div class="d-flex alignv">
+                                <span>Profit/Loss :</span>
+                                <div class="bold ml5px">{{x.fprofit}}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex alignv padding5pxtb padding8pxlr mb0-im borderbottom1pxed f12px whitespace_nowrap">
+                        <div class="d-flex alignv fg1 mr8px">
+                            <div class="bold">
+                                {{x.salesbilldatetime}}
+                            </div>
+                        </div>
+                        <a href="#PaymentDetails_popup" ng-class="{'disabled': TagMode==1}" class="d-flex alignv fg1 mr5px black-text waves-effect modal-trigger padding2px brds5px" ng-click="GetCommPaid()">
+                            <div class="d-flex alignv mauto">
+                                <span>Billed :</span>
+                                <div class="bold ml5px">
+                                    {{x.fbilled}}
+                                </div>
+                            </div>
+                        </a>
+                        <div class="d-flex alignv">
+                            <span>Unbilled :</span>
+                            <div class="bold ml5px">
+                                {{x.funbilled}}
+                            </div>
+                        </div>
+                        <div class="d-block mb5px fg1 right-align ml5px" ng-if="x.unbilled>0 && x.due==true && TagMode==0">
+                            <a href="#BillDetails_NewBill_page" ng-click="OpenBill('Edit',x.commissiontypeid,x.salesbillid,x.commissionledgerid,x.commissionfeedchannelid,x.commissiontitle,x.commissionlogo,x.unbilled)" class="waves-effect modal-trigger border1pxinherit blue-text brds5px paddinglr5px">+ Bill</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex alignv paddingtb10px padding8pxlr">
+                        <div class="d-flex alignv fg1 mr8px">
+                            <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.title.trim().substring(0,1)}}">
+                            <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.title.trim().substring(0,1)}}">
+                            <div class="text_ellipse1lines fg1 bold4">
+                                {{x.title}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" ng-src="{{x.workteamlogo}}" ng-if="x.workteamlogo!=''" alt_firstleter="{{x.workteamtitle.trim().substring(0,1)}}">
+                            <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" src="/workplace_resfile/images/transparent_img.png" ng-if="x.workteamlogo==''" alt_firstleter="{{x.workteamtitle.trim().substring(0,1)}}">
+                            <div class="text_ellipse1lines fg1 bold4">
+                                {{x.workteamtitle}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex alignv padding8pxlr">
+                        <div class="d-flex alignv fg1 bordertop1pxed padding5pxtb">
+                            <span>Unit Number :</span>
+                            <div class="bold ml5px">
+                                {{x.itemdescription}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grey lighten-4 padding5px f13px whitespace_nowrap">
+                        <div class="d-flex alignv borderbottom1pxed padding5pxtb mb0-im">
+                            <div class="d-flex alignv fg1 mr8px">
+                                <span>Basic Value :</span>
+                                <div class="bold ml5px">
+                                    {{x.fbasicamount}}
+                                </div>
+                            </div>
+                            <div class="d-flex alignv">
+                                <span>Agreement Value :</span>
+                                <div class="bold ml5px">
+                                    {{x.ftotalamount}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex alignv padding5pxtb mb0-im">
+                            <div class="d-flex alignv fg1 mr8px">
+                                <span>Calculated on :</span>
+                                <div class="bold ml5px">
+                                    {{x.fbillamount}}
+                                </div>
+                            </div>
+                            <div class="d-flex alignv">
+                                <span>Sales Fee :</span>
+                                <div class="bold ml5px">
+                                    {{x.fcommission1}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*<div class="ChannelPartnersCommisson_tab_postbookingtabsCommission" style="display:none">
+        </div>
+        <div class="EmployeesCommisson_tab_postbookingtabsCommission" style="display:none"></div>*@
+        </div>
+        <div class="IncomingCommisson_tab_postbookingtabsCommission" style="display:none">
+            <div class="relative border1pxccc mb10px brds5px white" ng-repeat="x in PostSales_InCommission" ng-if="x.commissiontypeid==1">
+                <div class="d-flex alignv padding5pxtb padding8pxlr">
+                    <div class="d-flex alignv fg1">
+                        <img ng-src="{{x.commissionlogo}}" ng-if="x.commissionlogo!=''" alt_firstleter="{{x.commissiontitle.trim().substring(0,1)}}" class="coversize bged box35px mw35px z-depth-1 circle mr8px">
+                        <img src="/workplace_resfile/images/transparent_img.png" ng-if="x.commissionlogo==''" alt_firstleter="{{x.commissiontitle.trim().substring(0,1)}}" class="coversize bged box35px mw35px z-depth-1 circle mr8px">
+                        <div class="text_ellipse1lines fg1 bold_ex f16px">
+                            {{x.commissiontitle}}
+                        </div>
+                    </div>
+
+                    <div class="bold ml5px whitespace_nowrap">
+                        {{x.fcommission}}
+                    </div>
+                </div>
+                <div class="d-flex alignv padding5pxtb padding8pxlr mb0-im borderbottom1pxed f13px">
+                    <div class="d-flex alignv fg1 mr8px">
+                        <span>Expenses :</span>
+                        <div class="bold ml5px">{{x.fexpenses}}</div>
+                    </div>
+                    <div class="d-flex alignv whitespace_nowrap">
+                        <div class="switch">
+                            <label class="d-flex alignv w100">
+                                <span class="fg1 left-align d-block bold black-text text-oxy mr5px f13px">Due</span>
+                                <input type="checkbox" class="PostSalesInward_MarkDue" ng-class="{'disabled': TagMode==1}" value="{{x.commissionledgerid}}" ng-checked="x.due==true" ng-model="DueCheck" ng-click="SetMarkDue('1',x.salesbillid,x.commissionledgerid,DueCheck)">
+                                <span class="lever mzero"></span>
+                            </label>
+
+                        </div>
+                        @*<div class="switch">
+                            <label class="d-flex alignv w100">
+                                <span class="fg1 left-align d-block bold black-text text-oxy mr5px f13px">Due</span>
+                                <input type="checkbox" class="PostSalesInward_MarkDue" value="{{x.commissionledgerid}}" ng-checked="x.due==true" ng-model="DueCheck" ng-click="SetMarkDue('1',x.salesbillid,x.commissionledgerid,DueCheck)">
+                                <span class="lever mzero"></span>
+                            </label>
+                        </div>*@
+                    </div>
+                    <div class="fg1 right-align d-flex alignv">
+                        <div class="fg1"></div>
+                        <div class="d-flex alignv">
+                            <span>Profit/Loss :</span>
+                            <div class="bold ml5px">{{x.fprofit}}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex alignv padding5pxtb padding8pxlr mb0-im borderbottom1pxed f12px">
+                    <div class="d-flex alignv fg1 mr8px">
+                        <div class="bold">
+                            {{x.salesbilldatetime}}
+                        </div>
+                    </div>
+                    <a href="#PaymentDetails_popup" ng-class="{'disabled': TagMode==1}" class="d-flex alignv fg1 mr5px black-text waves-effect modal-trigger padding2px brds5px" ng-click="GetCommPaid()">
+                        <div class="d-flex alignv mauto">
+                            <span>Billed :</span>
+                            <div class="bold ml5px">
+                                {{x.fbilled}}
+                            </div>
+                        </div>
+                    </a>
+                    <div class="d-flex alignv">
+                        <div class="fg1"></div>
+                        <div class="d-flex alignv">
+                            <span>Unbilled :</span>
+                            <div class="bold ml5px">
+                                {{x.funbilled}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-block mb5px fg1 right-align ml5px" ng-if="x.unbilled>0 && x.due==true && TagMode==0">
+                        <a href="#BillDetails_NewBill_page" ng-click="OpenBill('Edit',x.commissiontypeid,x.salesbillid,x.commissionledgerid,x.commissionfeedchannelid,x.commissiontitle,x.commissionlogo,x.unbilled)" class="waves-effect modal-trigger border1pxinherit blue-text brds5px paddinglr5px">+ Bill</a>
+                    </div>
+                </div>
+
+                <div class="d-flex alignv paddingtb10px padding8pxlr">
+                    <div class="d-flex alignv fg1 mr8px">
+                        <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.title.trim().substring(0,1)}}">
+                        <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.title.trim().substring(0,1)}}">
+                        <div class="text_ellipse1lines fg1 bold4">
+                            {{x.title}}
+                        </div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <img class="coversize bged box35px mw35px z-depth-1 circle mr8px" ng-src="{{x.workteamlogo}}">
+                        <div class="text_ellipse1lines fg1 bold4">
+                            {{x.workteamtitle}}
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex alignv padding8pxlr">
+                    <div class="d-flex alignv fg1 bordertop1pxed padding5pxtb">
+                        <span>Unit Number :</span>
+                        <div class="bold ml5px">
+                            {{x.itemdescription}}
+                        </div>
+                    </div>
+                </div>
+                <div class="grey lighten-4 padding5px f13px whitespace_nowrap">
+                    <div class="d-flex alignv borderbottom1pxed padding5pxtb mb0-im">
+                        <div class="d-flex alignv fg1 mr8px">
+                            <span>Basic Value :</span>
+                            <div class="bold ml5px">
+                                {{x.fbasicamount}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <span>Agreement Value :</span>
+                            <div class="bold ml5px">
+                                {{x.ftotalamount}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex alignv padding5pxtb mb0-im">
+                        <div class="d-flex alignv fg1 mr8px">
+                            <span>Calculated on :</span>
+                            <div class="bold ml5px">
+                                {{x.fbillamount}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <span>Sales Fee :</span>
+                            <div class="bold ml5px">
+                                {{x.fcommission1}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

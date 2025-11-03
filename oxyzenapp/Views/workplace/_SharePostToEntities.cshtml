@@ -1,0 +1,56 @@
+﻿@using OxyzenHomes.Models;
+
+@model Feed_Channel_List
+
+<script>
+    $(document).on("change", ".ShareToEntity", function () {
+        $("#TaggedShareToEntity").html("");
+        $(".ShareToEntity:checked").each(function () {
+            $("#TaggedShareToEntity").append(" <a href='#!' class='c_black center-align mlr8px-im  mw50px padding5px'>" +
+                        "<img src='" + $(this).attr("Profile_Pic") + "' height='35' width='35' class='vam  circle'>" +
+                        "<div class='text_ellipse'>" + $(this).attr("Profile_Name") + "</div>" +
+                    "</a>");
+        });
+        if ($(".ShareToEntity:checked").length == 1) {
+            $("a[href='#Destination']").html($($(".ShareToEntity:checked")[0]).attr("Profile_Name"));
+        }
+        else if ($(".ShareToEntity:checked").length == 2) {
+            $("a[href='#Destination']").html($($(".ShareToEntity:checked")[0]).attr("Profile_Name") + " and " + $($(".ShareToEntity:checked")[1]).attr("Profile_Name"));
+        }
+    });
+
+</script>
+<div class="slideritem col s12    stickytop bged" style="top:39px" id="TaggedShareToEntity">
+    
+</div>
+    @if (Model._Feed_Channel_List != null)
+    {
+        if (Model._Feed_Channel_List.Count > 0)
+        {
+            for (int i = 0; i < Model._Feed_Channel_List.Count; i++)
+            {
+                <a href="#!" class="crbox">
+                    <input type="checkbox" class="ShareToEntity" WorkTeamID="@Model._Feed_Channel_List[i].WorkTeamID" Profile_Name="@Model._Feed_Channel_List[i].FeedChannelTitle" Profile_Pic="@Model._Feed_Channel_List[i].FeedChannelLogo" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                    <div class="cr_content">
+                    <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0,1)" height="50" width="50" class="vam mr8px circle border1pxf1 coversize"> <span class="flexgrow1">@Model._Feed_Channel_List[i].FeedChannelTitle</span></div>
+                </a>
+            }
+
+        }
+    }
+    else if (Model._SuggestedFriends != null)
+    {
+        if (Model._SuggestedFriends.Count > 0)
+        {
+            for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+            {
+                <a href="#!" class="crbox">
+                    <input type="checkbox" class="ShareToEntity" Profile_Name="@Model._SuggestedFriends[i].FeedChannelTitle" Profile_Pic="@Model._SuggestedFriends[i].FeedChannelLogo" FeedChannelID="@Model._SuggestedFriends[i].FriendFeedChannelID">
+                    <div class="cr_content">
+                    <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="50" width="50" class="vam mr8px circle border1pxf1 coversize"> 
+                    <span class="flexgrow1">@Model._SuggestedFriends[i].FeedChannelTitle</span></div>
+                </a>
+            }
+        }
+
+    }

@@ -1,0 +1,614 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+@foreach (var order in Model.OrderHeader)
+{
+<body class="smooth_scroll grey lighten-4">
+    <header class="bgyel stickytop Emainheader headersearchoption_off">
+        <div class="d-flex alignv" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="/workplace/ShopingHomePage" class="material-icons  waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <input type="text" class="mb0-im    shadow_none brds_none border_none wauto fg1 fz_inherit" dompx_prop="height" dompx_value="9" placeholder="Search" required readonly>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">search  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="modal-trigger waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">mic  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit point-flex wh100" notification_count=""> shopping_cart</i></a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block  circle waves-effect waves-light fz_inherit sidenav-trigger" data-target="ecommerce-menu"><i class="vam material-icons fz_inherit point-flex wh100">menu</i></a>
+        </div>
+        <div class="headersearchoption d-flex flex_col h100per">
+            <div class="paddingtb10px " dompx_prop="padding-left,padding-right" dompx_value="36,36">
+                <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc shadow_25black white roboto" dompx_prop="font-size" dompx_value="20">
+                    <a href="#!" nearfocus_class="searchproductfocus" class="c_light_black fa fa-search fz_inherit mr8px ClickValues" dompx_prop="margin-left,margin-right" dompx_value="120,120"></a>
+                    <input type="text" class="mb0-im searchproductfocus  shadow_none brds_none border_none wauto fg1 fz_inherit serchproduct_input SearchString" placeholder="Serach" dompx_prop="height" dompx_value="9" required>
+                    <a href="#!" class="c_light_black material-icons linkactive brds5px fz_inherit textclear">close</a>
+                    <div class="hideonvalid d-flex alignv">
+                        <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                        <a href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></a>
+                    </div>
+                </div>
+            </div>
+            <section class="productsearchsection d-none AllSearchResult">  
+            </section>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mb0-im">
+        <div class="col s12 white">
+            <section>
+                <div class="c_black bold_ex paddingtb10px" dompx_prop="font-size" dompx_value="20">
+                    Address
+                </div>
+                <div class="border1pxccc brds5px " dompx_prop="font-size" dompx_value="25">
+                    <a href="#pickupaddress" class="borderbottom1pxed  modal-trigger   padding10px  d-flex-im alignv waves-effect waves-light-white    padding10px   fz_inherit DeliveryAddres">
+                        <div class="bold fg1 c_black">Billing Address</div>
+                        <i class="material-icons mlr4px c_blue f1p2em">edit</i>
+                    </a>
+                    <div class="padding10px fz_inherit">
+                        <div class="c_light_black" id="SelectedAddress"></div>
+                    </div>
+                    <a href="#pickupaddress" class="borderbottom1pxed  modal-trigger   padding10px  d-flex-im alignv waves-effect waves-light-white    padding10px   fz_inherit ShipAddress">
+                        <div class="bold fg1 c_black">Delivery Address</div>
+                        <i class="material-icons mlr4px c_blue f1p2em">edit</i>
+                    </a>
+                    <div class="padding10px fz_inherit">
+                        <div class="c_light_black" id="SelectedDeliveryAddress"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="border1pxccc brds5px mt10px" dompx_prop="font-size" dompx_value="25">
+                    <a href="#cahoosemail_createjob_grapevine" class="borderbottom1pxed  modal-trigger   padding10px  d-flex-im alignv waves-effect waves-light-white    padding10px   fz_inherit GetSearchFrind">
+                        <div class="bold fg1 c_black">Delivery Person</div>
+                        <i class="material-icons mlr4px c_blue f1p2em">edit</i>
+                    </a>
+                    <div class="padding10px fz_inherit">
+                        <div class="c_light_black" id="DeliveryPerson"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="c_black bold_ex paddingtb10px" dompx_prop="font-size" dompx_value="20">
+                    Delivery Date and Time
+                </div>
+                <div class="border1pxccc brds5px " dompx_prop="font-size" dompx_value="25">
+                    <a href="#!" class="padding10px   d-flex-im alignv waves-effect waves-light-white    padding10px   fz_inherit">
+                        <i class="fa fa-calendar-check-o c_black" dompx_prop="font-size,margin-right" dompx_value="18,30"> </i>
+                        <div class="bold fg1 c_black">Date</div>
+                        <span class="fz_inherit bold_ex d-flex alignv black-text">
+                            <input type="date" id="SelectedDate">
+                        </span>
+                    </a>
+                    <a href="#picktime_order" class="padding10px    borderbottom1pxed modal-trigger  d-flex-im alignv waves-effect waves-light-white    padding10px   fz_inherit">
+                        <i class="fa fa-clock-o c_black" dompx_prop="font-size,margin-right" dompx_value="18,30"> </i>
+                        <div class="bold fg1 c_black">Time</div>
+                        <span class="fz_inherit bold_ex d-flex alignv black-text">
+                            <span id="selectedtimes"></span>
+                            <i class="material-icons mlr4px c_blue f1p2em">edit</i>
+                        </span>
+                    </a>               
+                </div>
+            </section>
+            <section class="border1pxinherit green lighten-5  green-text brds5px mt10px" dompx_prop="font-size" dompx_value="25">
+                <a href="#!" class="borderbottom1pxinherit  green-text padding10px  d-flex-im alignv waves-effect waves-light-white c_blue    padding10px   fz_inherit">
+                    <i class="material-icons" dompx_prop="font-size,margin-right" dompx_value="18,30">local_offer</i>
+                    <div class="bold fg1">Appy Coupon</div>
+                </a>
+                <a href="#GiftMessage" class="modal-trigger  padding10px  d-flex-im  green-text alignv waves-effect waves-light-white c_blue    padding10px   fz_inherit">
+                    <i class="material-icons" dompx_prop="font-size,margin-right" dompx_value="18,30">card_giftcard</i>
+                    <div class="bold fg1">Gift message, delivery instruction and packing</div>
+                </a>
+                <div class="bold fg1 padding10px d-flex-im GiftMessage"></div>
+                <div class="bold fg1 padding10px d-flex-im DeliveryInstructions"></div>
+                <div class="bold fg1 padding10px d-flex-im GiftPackaging"></div>
+            </section>
+            <section class="border1pxinherit grey lighten-5  grey-text padding10px  brds5px mt10px  d-flex-im aligntop waves-effect waves-light-white" dompx_prop="font-size" dompx_value="25">
+                <i class="fa fa-thumb-tack mt5" dompx_prop="font-size,margin-right" dompx_value="18,30"></i>
+                <div class="bold fg1">Note ................................................................................</div>
+            </section>
+            <section>
+                <div class="c_black bold_ex paddingtb10px" dompx_prop="font-size" dompx_value="20">
+                    Order Summery
+                </div>
+                <div class="border1pxccc brds5px " dompx_prop="font-size" dompx_value="25">
+                    <div class="padding10px fz_inherit">
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black">Amount:</div>  <div class="ml4px">@*<i class="fa fa-inr"></i>2,153.34*@ @order.Currency_Prefix  @order.Amount</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black">Discount:</div>  <div class="ml4px">- @*<i class="fa fa-inr"></i>2,153.34*@ @order.Currency_Prefix @order.Discount</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black">Tax:</div>  <div class="ml4px">@*<i class="fa fa-inr"></i>125.66*@  @order.Currency_Prefix @order.Taxes</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black">Total:</div>  <div class="ml4px">@*<i class="fa fa-inr"></i>2639.00*@ @order.Currency_Prefix @order.Total</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black">Promotion Applied:</div>  <div class="ml4px">-@order.Currency_Prefix &nbsp; @Model.PromotionValues.00</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 c_light_black"> Reward Points Redemption Amount:</div>  <div class="ml4px">-@order.Currency_Prefix &nbsp; @Model.RedeemRewardPonits.00 </div>
+                        </div>
+
+                        <div class="d-flex alignv bold_ex" dompx_prop="font-size" dompx_value="23">
+                            <div class="fg1  c_black fz_inherit">Order Total:</div>  <div class="ml4px red-text darken-5">@Model.FinalTotal.00</div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+            </section>
+        </div>
+        <div class="col s12 d-flex alignv stickybottom grey darken-3" dompx_prop="font-size,padding-bottom,padding-top" dompx_value="25,50,50">
+            <div class="fg1">
+                <div class="white-text bold">Total :@order.Currency_Prefix &nbsp; @Model.FinalTotal</div>
+                <div class="light-green-text text-accent-2 bold">Saved : @order.Currency_Prefix &nbsp; @order.Discount</div>
+            </div>
+            <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect MakePayment" Total="@Model.FinalTotal" ListingOrderID="@order.ListingOrderID">MAKE PAYMENT</a>
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="pickupaddress">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                My Addresses
+            </div>
+        </header>
+        <div class="row">
+            <a href="#!" class="col s12 white shadow_card d-flex-im waves-effect waves-light-white alignv bold  blue-text OpenNewAdd_Pop" dompx_prop="height,font-size,margin-bottom" dompx_value="7,20,30">
+                <i class="material-icons mr12px f1p2em">add</i>
+                Add a new address
+            </a>
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Select Delivery Address </div>
+            <div id="AllAddress">
+            <div class="col s12 white shadow_card upwardeffect_viewport modal-close SelectAddress" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                <ul id='addresschangeoption' class='dropdown-content wfc'>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                </ul>
+                <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                    <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                    <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                        Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+                    </div>
+                    @*<div class="fz_inherit">
+                        8532005043
+                    </div>*@
+                </div>
+            </div>
+             </div>
+            @*<div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                <ul id='addresschangeoption' class='dropdown-content wfc'>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                </ul>
+                <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                    <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                    <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                        Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                    </div>
+                    <div class="fz_inherit">
+                        8532005043
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                <ul id='addresschangeoption' class='dropdown-content wfc'>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                </ul>
+                <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                    <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                    <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                        Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                    </div>
+                    <div class="fz_inherit">
+                        8532005043
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                <ul id='addresschangeoption' class='dropdown-content wfc'>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                    <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                </ul>
+                <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                    <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                    <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                        Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                    </div>
+                    <div class="fz_inherit">
+                        8532005043
+                    </div>
+                </div>
+            </div>*@
+        </div>
+
+    </div>
+    <div class="modal right-sheet white" id="addnewaddress">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Add a new Addresses
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 white borderbottom1pxed">
+                @*<a class="shadow_25black d-flex-im waves-effect waves-light-white alignv justc brds5px bold  blue-text" dompx_prop="height,font-size,margin-bottom,margin-top" dompx_value="8,20,30,25">
+                    <i class="material-icons mr12px f1p2em">location_searching</i>
+                    Use my current location
+                </a>*@
+                @*<div class="grey-text bold center-align" dompx_prop="margin-bottom,font-size" dompx_value="25,25">  Tap to auto fill address fields</div>*@
+            </div>
+            <div class="col s12 shadow_card">
+                <div class="row mt10px">
+                   
+                    <div class="input-field col s12">
+                        <select id="SelectAddressType">
+                            <option value="0">Select  Address Type </option>
+                            @foreach (var addtype in Model._AddressType)
+                            {
+                                if (@addtype.ContactAddressTypeID=="1")
+                                {
+                                    <option value="@addtype.ContactAddressTypeID" selected>@addtype.ContactAddressType</option>
+                                }
+                                else
+                                {
+                                    <option value="@addtype.ContactAddressTypeID">@addtype.ContactAddressType</option>
+                                }
+
+                            }
+                         
+                        </select>
+                        <label for="sate">Address Type  <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="AddressNickName" type="text" class="validate" value="My Home" required>
+                        <label for="AddressNickName">Address NickName <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="City" type="text" class="validate  shadow_none" data-list-target="lastname"  required>
+                        <label for="ass">Select  City </label>
+                        <div class="collection   bgfff z-depth-1" data-list="lastname">
+                            @foreach (var City in Model._City)
+                            {
+                                <a href="#!" class="data-list-item collection-item grey-text text-darken-5 setCityId" district_id="@City.district_id"> @City.district_name </a>
+                                
+                            }
+                        </div>
+                    </div>
+                    @*<div class="input-field col s12">
+                        <select id="City" class="browser-default">
+                            <option value="0">Select  City </option>
+                            @foreach (var City in Model._City)
+                            {
+                                <option value="@City.district_id">@City.district_name</option>
+                            }
+                        </select>
+                    </div>*@
+                    <div class="input-field col s12">
+                        <textarea id="FlatUnitNoBuildingName" class="materialize-textarea validate"></textarea>
+                        <label for="FlatUnitNoBuildingName">Flat No/Unit No   <sup>*</sup></label>
+                    </div>
+                    <div class="col s12">
+                        <a href="#!" class="c_blue  f15px modal-trigger  GetAllSociety">select Society/RWA</a>
+                        &nbsp;:<span id="SelectedSociety"></span>
+                        <div class="input-field ">
+                            <textarea id="address1" type="text" class="validate materialize-textarea" required></textarea>
+                            <label for="address1">Address Line 1  <sup>*</sup></label>
+                        </div>
+                    </div>
+                    <div class="input-field col s12">
+                        <textarea id="address2" class="materialize-textarea validate"></textarea>
+                        <label for="address2">Address Line 2   <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="pincode" type="number" class="validate" required >
+                        <label for="pincode">Pincode <sup>*</sup></label>
+                    </div>                                             
+                    <div class="input-field col s12">
+                        <select id="CityLocality" class="browser-default">
+                            <option value="0">Select  Locality </option>
+                        </select>                    
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="landmark1" type="text" class="validate" required>
+                        <label for="landmark">Landmark1 (Optional)</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="landmark2" type="text" class="validate" required>
+                        <label for="landmark2">Landmark1 (Optional)</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect SaveAddress modal-close" id="AddNewAddress">Save </a>
+                    </div>
+               
+                </div>
+            </div>     
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="GetAllSociety">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                 Society
+            </div>
+        </header>
+        <div class="row">  
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Flat No/Unit No</div>
+            <div class="col s12">
+                <input type="text" id="FlatNo">
+            </div>      
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Select Society </div>
+            <div class="col s12">
+                  <input type="text" id="GetSo_Name">
+                <a href="#!" class="btn blue FindSociety">find</a>
+            </div>
+            <div id="AllSociety">
+                @*<div class="col s12 white shadow_card upwardeffect_viewport modal-close SelectAddress" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                    <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>                  
+                    <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                        <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                        <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                        </div>                      
+                    </div>
+                </div>*@
+            </div>          
+            
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="GiftMessage">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Gift Message
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 white relative" dompx_prop="height" dompx_value="2">
+                <img src="~/workplace_resfile/images/giftsimage.png" class="centerlize">
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px grey lighten-5 brds20px">
+                    <small class="black-text   bold">Gift Message</small>
+                    <textarea class="materialize-textarea" placeholder="Type Gift Message" id="GiftMessages" ></textarea>
+                </div>
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px grey lighten-5 brds20px">
+                    <small class="black-text   bold">Delivery Instruction</small>
+                    <textarea class="materialize-textarea" placeholder="Type  Delivery Instruction" id="DelieveryIns"></textarea>
+                </div>
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <a href="#selectPackaging" onetimetriggred="selectpackaging" class="modal-trigger  btn bgyel btn_smt brds5px mb8px c_green-im bold_ex d-block waves-effect"><i class="material-icons vab">add</i> Add Design Packing</a>
+                <div class="padding10px grey lighten-5 brds20px">
+                    <div class="d-flex alignv">
+                        <small class="black-text   bold fg1">Design Packaging</small>
+                        <a href="#selectPackaging" class="box20px modal-trigger mw20px bgyel c_green-im circle waves-effect point-flex" onetimetriggred="selectpackaging"><i class="material-icons f13px">edit</i></a>
+                    </div>
+                    <div class="d-flex alignv white brds20px overflow_hidden mtb12px">
+                        <img src="https://www.theamericanconservative.com/wp-content/uploads/2018/04/postal.jpg" class="mr10px coversize" height="100" width="100">
+                        <div class="fg1 bold">PrasticPack - Simple Plastic Pack</div>
+                    </div>
+                </div>
+               
+            </div>
+            <div class="input-field col s12">
+                <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect  modal-close" id="AddGiftInformations">Save </a>
+            </div>
+        </div>
+        @*<div class="row">        
+            <div class="container-fluid mt10">
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p class="boldme"> Gift Message</p><p>
+                            <textarea class="form-control lightopcitybg" rows="5" id="GiftMessages" placeholder="Type here gift message...."></textarea>
+                        </p>
+                    </div>
+                    <div class="col-xs-12">
+                        <p class="boldme"> Delievery Instruction</p><p>
+                            <textarea class="form-control lightopcitybg" rows="5" id="DelieveryIns" placeholder="Type here delivery instruction..."></textarea>
+                        </p>
+                    </div>
+                    <div class="col-xs-12 text-left boldme">
+                        Select Design Packaging
+                        <div class="col-xs-12 text-center boxshadowcorner mtb8">
+                            <div class="smallcard Packingcard hide mautolr" data-toggle="modal" data-target="#selectpacking" id="PackagingImages">
+                                <img src="https://cdn.novabills.com/gold.novabills.com/Img_Packaging/SILVER-DELIVERING-COIN-PACK.jpg" class="size60round selectedPackaging">
+                                <br><small class="boldme">
+                                    PlasticPacks - Simple Plastic Packs
+                                </small>
+                            </div>
+                            <a href="#selectpacking" data-toggle="modal" class="fillbtn mtb8 btn addingpack"><i class="fa fa-plus"></i> Add Design Packaging  </a>
+                        </div>
+                    </div>
+                    <div class="input-field col s12">
+                        <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect  modal-close" id="AddGiftInformations">Save </a>
+                    </div>
+                </div>
+            </div>
+        </div>*@     
+
+
+    </div>
+    <div class="modal bottom-sheet mxhight90" id="selectPackaging">
+        <div class="padding5px d-flex alignv white borderbottom1pxed">
+            <a href="#!" class="point-flex c_light_black modal-close box35px mw30px material-icons circle waves-effect">close</a>
+            <div class="ml10px bold">Select Packaging</div>
+        </div>
+        <div class="carousel default selectpackaging mt10px" dompx_prop="height" dompx_value="1.6">
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://www.theamericanconservative.com/wp-content/uploads/2018/04/postal.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2015/03/1426064914package_manager-1024x682.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://images.startups.co.uk/wp-content/uploads/2001/11/How-to-start-a-parcel-courier-franchise.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="modal bottom-sheet h100vh mxhight100" id="cahoosemail_createjob_grapevine">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Choose Email</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px" id="confirmemail">Confirm</a>
+            </header>
+            <div class="row  mb0">
+                <div class="col s12 borderbottom1pxed d-flex alignv">
+                    <input type="text" class="border_none shadow_none "  placeholder="name@website.com" id="DeliveryPersonName">
+                </div>
+                <div class="col s12 padddingno allFriendList">
+                    @*<a href="#!" class="crbox iconfillcheck paddding5px12px linkactive" ng-repeat="x in usersallfriends | filter:searchemailfriends">
+                        <input type="radio" class="friendemail" friendsfeedchannelId="{{x.FriendFeedChannelID}}" feedchannelid="{{x.FeedChannel_ID}} " friendname="{{x.FeedChannelTitle}}" name="a">
+                        <div class="cr_content">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="" height="50" width="50" class="circle mw50px mr8px coversize friendemail">
+                            <div class="flexgrow1">
+                                <div class="c_black ng-binding friendname">{{x.FeedChannelTitle}}</div>
+                            </div>
+                        </div>
+                    </a>*@
+                    <a href="#!" class="crbox iconfillcheck paddding5px12px linkactive">
+                        <input type="radio">
+                        <div class="cr_content">
+                            <img alt_firstleter="a" height="50" width="50" class="circle mw50px mr8px coversize">
+                            <div class="flexgrow1">
+                                <div class="c_black ng-binding">Jobs</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mh50vh" id="picktime_order">
+        <div class="d-flex alignv borderbottom1pxed stickytop bgfff">
+            <a href="#!" class="modal-close mlr4px c_light_black box35px mw35 waves-circle waves-effect waves-light-white"><i class="material-icons vam">close</i> </a>
+
+            <div class="bold ml8px f17px">Select Pickup Time</div>
+        </div>
+
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a" value="1" class="Timeslotss"  TimeDuration="8:00AM - 9:59AM">
+            <div class="cr_content paddingl35px">8:00AM - 9:59AM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a" value="2" class="Timeslotss" TimeDuration="10:00AM - 11:59AM">
+            <div class="cr_content paddingl35px">10:00AM - 11:59AM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a" value="3" class="Timeslotss" TimeDuration="12:00PM - 1:59PM">
+            <div class="cr_content paddingl35px">12:00PM - 1:59PM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a" value="4" class="Timeslotss" TimeDuration="2:00PM - 3:59PMM">
+            <div class="cr_content paddingl35px">2:00PM - 3:59PM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft" >
+            <input type="radio" name="a" value="5" class="Timeslotss" TimeDuration="4:00PM - 5:59PM">
+            <div class="cr_content paddingl35px">4:00PM - 5:59PM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft" TimeDuration="6:00PM - 7:59PM">
+            <input type="radio" name="a" value="6" class="Timeslotss">
+            <div class="cr_content paddingl35px">6:00PM - 7:59PM</div>
+        </a>
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft" TimeDuration="8:00PM - 9:59PM">
+            <input type="radio" name="a" value="7" class="Timeslotss">
+            <div class="cr_content paddingl35px">8:00PM - 9:59PM</div>
+        </a>
+    </div>
+    <div class="modal bottom-sheet mh50vh brds15pxlrt" id="pickdate_order">
+        <div class="d-flex alignv borderbottom1pxed stickytop bgfff">
+            <a href="#!" class="modal-close mlr4px c_light_black box35px mw35 waves-circle waves-effect waves-light-white"><i class="material-icons vam">close</i> </a>
+
+            <div class="bold ml8px f17px">Select Pickup Date</div>
+        </div>
+
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a">
+            <div class="cr_content paddingl35px">12/12/12</div>
+        </a>
+
+    </div>
+
+</body>
+}
+
+
+</html>

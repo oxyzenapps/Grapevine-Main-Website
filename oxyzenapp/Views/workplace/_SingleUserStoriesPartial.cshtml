@@ -1,0 +1,153 @@
+﻿<div ng-controller="SingleStoryController">
+      <div class="modal bottom-sheet upwardeffect mxhight100 black  wh100 openFullscreen"  ops_callback="matcarousel($('#grapevinestoryslider_single'))" sclose_callback="ScreenBoxDestroy" id="myuploadstoryslider_single" >
+        <div class="point-flex wh100">
+            <div class="wh100" screenlevelchange="storyscreencontainer">
+                <div  onscreenboxslidefinish='$("#myuploadstoryslider_single").modal("close")' carouselcycletofn='screenlavel($("#grapevinestoryslider_single").find(".carousel-item.active .screenbox"))' class="indicator-none   carousel carousel-slider   wh100-im" id="grapevinestoryslider_single">
+                     <div class="carousel-item wh100 UserSingleStory"ng-repeat="(key,value) in User_single_Stories | groupBy :'[originalfeedbyfeedchannelid,title,pic]'" FeedChannelID="{{key.split(',')[0]}}">
+                        <div class="screenbox   overflow_hidden  overindicator directiontop indicators-block autoscreenslide">
+                            <div class="screen-items d-flex">
+                                <div class="screen-level screenbox-active wh100 relative white" slide-time="{{x.playduration}}" ng-repeat="x in value" ng-if="$index==0" FeedID="{{x.feedid}}">
+
+                                    <main class="wh100">
+                                        <div class="wh100" ng-if="x.feedobjecttype=='HTML' || x.feedobjecttype=='News' || x.feedobjecttype=='Text'" ng-bind-html="x.feedtext | trust" compile-html></div>
+                                        <img ng-src="{{x.feedimage}}" ttt="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo'" class="wh100 vam filter_blur40px absolute topleft0px" />  @*this img use for  background effect of below img*@
+                                        <img ng-src="{{x.feedimage}}" ttt="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo'" class="w100 vam centerlize" />
+                                        
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Audio Clip' && x.feedimage!=''" class="wh100 vam filter_blur40px absolute topleft0px" /> @*this img use for  background effect of below img*@
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Audio Clip' && x.feedimage!=''" class="w100 vam centerlize" audio_reciever_self="{{x.feedaudio}}" />
+                                        <div class="wh100" ng-if="x.feedobjecttype_media=='Video Clip' && x.videopath!=''" video_reciever_self="{{x.videopath}}">
+                                            <img ng-src="{{x.feedimage}}" class="videoposter" />
+                                            <div class="absolute bottomright0px z12 padding10px">
+                                                <div class="cr_toggle white-text box40px mw40px  f25px   circle ml5px d-flex-inline justc alignv waves-effect waves-light">
+                                                    <input type="checkbox" class="cr_input videoself_mutecontrol">
+                                                    <div class="cr_default"><i class="material-icons vam fz_inherit box30px  point-flex">volume_off</i></div>
+                                                    <div class="cr_active"><i class="material-icons vam fz_inherit box30px point-flex">volume_up</i></div>
+                                                </div>
+                                                <div class="box50px"></div>
+
+                                            </div>
+                                        </div>
+
+                                    </main>
+
+                                    <div class="absolute w100 topleft0px bg_trns_t_b_exlight z12">
+                                        <div class="d-flex alignv padding5px mt15px">
+                                            <div class="fg1  white-text bold4 f15px">
+                                                <a href="#!" class="d-flex fc_inherit  alignv">
+                                                    <img ng-src="{{key.split(',')[2]}}" alt_firstleter="{{key.split(',')[1].substring(0,1)}}" class="box40px mr10px mw40px coversize circle">
+                                                    <div class="fg1">
+                                                        <div class="d-flex alignv">
+                                                            <div class="text_ellipse1lines">{{key.split(',')[1]}}</div>
+                                                            <span class="material-icons f14px ml2px">check_circle</span>
+                                                        </div>
+                                                        <span class="withdot_before f13px">{{x.timeofpost}}</span>
+                                                    </div>
+                                                </a>
+
+
+                                            </div>
+                                            <a href="#storymore_option_myprofile" ng-click="SetStorySetting()" class="box35px modal-trigger white-text material-icons ml10px waves-effect waves-light circle  wh100 point-flex">  more_horiz </a>
+                                            <a href="#!" class="box35px white-text modal-close ml10px material-icons waves-effect waves-light circle  wh100 point-flex">  close </a>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="absolute padding5px bottomleft0px z12 bg_trns_b_t_exlight w100">
+                                        <div class="d-flex alignv fg1   mt10px slideritem scrollsnap_s_a carousel_childscroll scrollbaroff">
+                                            <div class="fg1 mw80per d-flex">
+                                                <a href="#sharepost" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb mr8px brds20px mwfc ShareFeed" FeedID="{{x.feedid}}"><canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas></a>
+                                                <div class="fg1 d-flex alignv bg_ultra_tran_white paddinglr10px box40px wauto  padding5pxtb brds20px mr8px">
+                                                    <a href="#writecommentonstory" class="modal-trigger fg1 white-text paddinglr10px text_ellipse1lines" ng-click="OpenCommentBox()" nearfocus_class="livecommenting">Reply to {{x.feedbycontact_name}}...</a>
+
+                                                </div>
+                                            </div>
+                                            <div class="fg1 d-flex alignv" flybox_flipimg="@Model.loginInfo[0].image">
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Like'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_blue"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Love'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_heart_red"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Angry'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_angry_red"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription!='Like' && y.FeedLikeDescription!='Love' && y.FeedLikeDescription!='Angry'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_yellow"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="screen-level wh100 relative white" slide-time="{{x.playduration}}" ng-repeat="x in value" ng-if="$index!=0" FeedID="{{x.feedid}}">
+                                    <main class="wh100">
+                                        <div class="wh100" ng-if="x.feedobjecttype=='HTML'|| x.feedobjecttype=='Text'" ng-bind-html="x.feedtext | trust" compile-html></div>
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo'" class="wh100 vam filter_blur40px absolute topleft0px" />  @*this img use for  background effect of below img*@
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo'" class="w100 vam centerlize" />
+
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Audio Clip' && x.feedimage!=''" class="wh100 vam filter_blur40px absolute topleft0px" /> @*this img use for  background effect of below img*@
+                                        <img ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Audio Clip' && x.feedimage!=''" class="w100 vam centerlize" audio_reciever_self="{{x.feedaudio}}" />
+                                        <div class="wh100" ng-if="x.feedobjecttype_media=='Video Clip' && x.videopath!=''" video_reciever_self="{{x.videopath}}">
+                                            <img ng-src="{{x.videoimagepath}}" class="videoposter" />
+                                            <div class="absolute bottomright0px z12 padding10px">
+                                                <div class="cr_toggle white-text box40px mw40px  f25px   circle ml5px d-flex-inline justc alignv waves-effect waves-light">
+                                                    <input type="checkbox" class="cr_input videoself_mutecontrol">
+                                                    <div class="cr_default"><i class="material-icons vam fz_inherit box30px  point-flex">volume_off</i></div>
+                                                    <div class="cr_active"><i class="material-icons vam fz_inherit box30px point-flex">volume_up</i></div>
+                                                </div>
+                                                <div class="box50px"></div>
+
+                                            </div>
+                                        </div>
+
+                                    </main>
+
+                                    <div class="absolute w100 topleft0px bg_trns_t_b_exlight z12">
+                                        <div class="d-flex alignv padding5px mt15px">
+                                            <div class="fg1  white-text bold4 f15px">
+                                                <a href="#!" class="d-flex fc_inherit  alignv">
+                                                    <img ng-src="{{key.split(',')[2]}}" alt_firstleter="{{key.split(',')[1].substring(0,1)}}" class="box40px mr10px mw40px coversize circle">
+                                                    <div class="fg1">
+                                                        <div class="d-flex alignv">
+                                                            <div class="text_ellipse1lines">{{key.split(',')[1]}}</div>
+                                                            <span class="material-icons f14px ml2px">check_circle</span>
+                                                        </div>
+                                                        <span class="withdot_before f13px">{{x.timeofpost}}</span>
+                                                    </div>
+                                                </a>
+                                               
+                                            </div>
+                                            <a href="#storymore_option_myprofile" ng-click="SetStorySetting()" class="box35px modal-trigger white-text material-icons ml10px waves-effect waves-light circle  wh100 point-flex">  more_horiz </a>
+                                            <a href="#!" class="box35px white-text modal-close ml10px material-icons waves-effect waves-light circle  wh100 point-flex">  close </a>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="absolute padding5px bottomleft0px z12 bg_trns_b_t_exlight w100">
+                                        <div class="d-flex alignv fg1   mt10px slideritem scrollsnap_s_a">
+                                            <div class="fg1 mw80per d-flex">
+                                                <a href="#sharepost" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb mr8px brds20px mwfc ShareFeed" FeedID="{{x.feedid}}"><canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas></a>
+                                                <div class="fg1 d-flex alignv bg_ultra_tran_white paddinglr10px box40px wauto  padding5pxtb brds20px mr8px">
+                                                    <a href="#writecommentonstory" class="modal-trigger fg1 white-text paddinglr10px text_ellipse1lines" ng-click="OpenCommentBox()" nearfocus_class="livecommenting">Reply to {{x.feedbycontact_name}}...</a>
+
+                                                </div>
+                                            </div>
+                                            <div class="fg1 d-flex alignv" flybox_flipimg="@Model.loginInfo[0].image">
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Like'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_blue"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Love'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_heart_red"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription=='Angry'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_angry_red"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                <a href="#!" FeedID="{{x.feedid}}" ng-repeat="y in AllLikeType" likedescription="{{y.FeedLikeDescription}}" likeicon="{{y.FeedLikeIcon}}" liketypeid="{{y.FeedLikeTypeID}}" ng-if="y.FeedLikeDescription!='Like' && y.FeedLikeDescription!='Love' && y.FeedLikeDescription!='Angry'" class="d-block mr8px flybox_btn withflipimg like_story_post" inhence_color="bg_fly_yellow"><img ng-src="{{y.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute wh100 topleft0px z4 d-flex">
+                                <a href="#!" class="h100per mw50per goback_screen"></a>
+                                <a href="#!" class="h100per gonext_screen  mw50per"></a>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+﻿<div class="d-flex flex_col h100per grey lighten-4" ng-controller="administratorCtrl">
+   
+    <div class="fg1  overflow_auto relative">
+        <div class="row">
+       
+         <div  class="col s12 l6 offset-l3 rightsideeffect" app-sales-net-manager   ng-if="activeTabId==1" > </div>
+         <div  class="col s12 l12  rightsideeffect" app-sales-net-dashboard ng-if="activeTabId==2" > </div>
+         <div  class="col s12 l6 offset-l3 rightsideeffect" app-sales-net-post      ng-if="activeTabId==3"> </div>
+         <div  class="col s12 l6 offset-l3 rightsideeffect" app-sales-net-report    ng-if="activeTabId==4" > </div>
+         <div  class="col s12 l6 offset-l3 rightsideeffect" app-sales-net-settings  ng-if="activeTabId==5" > </div>
+  
+    </div>
+    </div>
+    <div class="row w100  mb0-im   white z-depth-1 ">
+        <div class="col s12 l6 offset-l3 ">
+            <div class="d-flex  alignv padding10px5px f15px scroll_start_div overflow_auto w100">
+                <a ng-click="tabsChange(x.id)" ng-repeat="x in tabsList"  class="{{activeTabId ==x.id ? 'blue-text blue lighten-5':'grey-text text-darken-2 '}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><i class="material-icons{{activeTabId !=x.id?'-outlined':''}} mr10px vam">{{x.iconName}}</i><div>{{x.name}} </div></a>
+            </div>
+        </div>
+    </div>
+
+</div>
+

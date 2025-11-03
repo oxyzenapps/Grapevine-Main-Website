@@ -1,0 +1,189 @@
+﻿
+<div ng-controller="AddUserHealthDetail">
+    <div class="col s12">
+        <div class="grow1 mb5 mb10px">
+            <div class="f18px growme bold6 fg1"> Health Details</div>
+            <a class="f14px bold border1pxinherit blue-text padding5px10px brds5px modal-trigger" ng-click="ShowUpdateHealthParameters_page()" href="#UpdateHealthParameters_page">Update</a>
+        </div>
+        <div singleonoff="" class="z-depth-1 paddinglr10px brds5px mb15px">
+            <div class="overflow_hidden" tg_on_off="" ng-repeat="x in ode_insert_contact_health_parameeters | unique:'HealthParameterCategory' | orderBy: '-UpdatedOn'">
+                <a href="#!" class="borderbottom1pxed  d-flex alignv fc_inherit tg_on_off singleonoff paddingtb10px">
+                    <div class="fg1 bold6 f15px">{{x.HealthParameterCategory}}</div>
+                    <i class="material-icons on_drp_switch">expand_more</i>
+                </a>
+                <div class="upwardeffect bottomborder_ccc mx50vh overflow_auto  off_switch padding10px5px">
+                    <div class="d-block mb10px" ng-repeat="y in ode_insert_contact_health_parameeters | orderBy: '-UpdatedOn'" ng-if="x.HealthParameterCategory===y.HealthParameterCategory">
+                        <div class="d-flex alignv">
+                            <div class="fg1">
+                                <div class="f15px">
+                                    {{y.HealthParameterName}}</div>
+                            </div>
+                            <div class="f15px">{{y.HealthParameterValue}} {{y.UnitDescription}}</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 d-flex alignv">
+                                <span class="fa fa-calendar green-text f13px mr5px"></span>
+                                <div class="f13px italic">
+                                    {{y.UpdatedOnDate}}
+                                </div>
+                                <span class="fa fa-clock-o green-text f13px mr5px ml10px"></span>
+                                <div class="f13px italic">
+                                    {{y.UpdatedOnTime}}
+                                </div>
+                            </div>
+                            <a href="#VisibiltyHealthDetail_popup" class="d-flex alignv modal-trigger black-text f13px"> <i class="fa fa-globe mr5px"></i> <span>{{y.FeedVisibility}}</span></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="modal right-sheet grey lighten-5" id="UpdateHealthParameters_page">
+            <header class="pageheader white w100 borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Update Health Parameters</div>
+            </header>
+            <div class="d-block padding10px white mb15px z-depth-1" id="HealthParameterForm">
+                <div class="d-block mb20px">
+                    <div class="f13px mt5">Select Category</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light paddingtb10px black-text point-flex f15px left-align">
+                            <div class="select-in-data fg1 HealthParameterCategoryName">Select Category</div>
+                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                        </a>
+                        <select class="wrap-in-element" id="HealthParameterCategoryID" ng-change="GetSelectedHealthParameterCategoryID(HealthParameterCategoryID)" ng-model="HealthParameterCategoryID" title="">
+                            <option value="0" selected>Select Category</option>
+                            <option value="{{x.healthparametercategoryid}}" ng-repeat="x in HealthCategory">{{x.healthparametercategory}}</option>
+                        </select>
+                                </div>
+                </div>
+                <div class="d-block mb20px">
+                    <div class="f13px">Select Parameter</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light paddingtb10px black-text point-flex f15px left-align">
+                            <div class="select-in-data fg1 HealthParameterName">Select Parameter</div>
+                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                        </a>
+                        <select class="wrap-in-element" id="HealthParameterID" title="">
+                            <option value="0" selected>Select Parameter</option>
+                            <option value="{{x.healthparameterid}}" ng-repeat="x in HealthCategoryParameter">{{x.healthparametername}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-block mb20px">
+
+                    <div class="f13px">Value</div>
+                    <div class="d-flex alignv relative bottomborder_ccc ">
+
+                        <input type="number" class="validate border_none mb0-im" id="HealthParameterValue" required="">
+                    </div>
+                </div>
+                @*<div class="d-block mb20px">
+                    <div class="f13px">Select Category</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light paddingtb10px black-text point-flex f15px left-align">
+                            <div class="select-in-data fg1">Select Unit</div>
+                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                        </a>
+                        <select class="wrap-in-element" title="">
+                            <option value="link 1">Select Unit</option>
+                        </select>
+                    </div>
+                </div>*@
+                <div class="d-block mb20px">
+                    <a href="#VisibiltyHealthDetail_popup" class="modal-trigger black-text d-flex alignv relative bottomborder_ccc paddingtb10px">
+                        <div class="fg1">
+                            <div class="f15px VisibiltyHealthDetailHtml">Who can see this</div>
+                        </div>
+                        <span class="material-icons-outlined">
+                            chevron_right
+                        </span>
+                    </a>
+                </div>
+                <div class="d-flex alignv mb10px">
+                    <div class="fg1"></div>
+                    <a class="f14px bold border1pxinherit blue white-text padding5px10px brds5px" id="SaveHealthParameeters" ng-click="SaveHealthParameeters();" href="#!">Save</a>
+                </div>
+            </div>
+            <div class="d-block padding10px">
+                <div class="z-depth-1 brds5px padding8px white" ng-if="ode_insert_contact_health_parameeters.length>0">
+                    <div class="f16px bold6 mb8px">Prior Values</div>
+                    <div class="d-block mb10px m0_lastele" ng-repeat="x in ode_insert_contact_health_parameeters | orderBy: '-UpdatedOn'">
+                        <div class="d-flex alignv">
+                            <div class="fg1">
+                                <div class="f15px">
+                                    {{x.HealthParameterName}} </div>
+                            </div>
+                            <div class="f15px">{{x.HealthParameterValue}} {{x.UnitDescription}}</div>
+                            <a href="#!" ng-click="EditHealthParameeters();" class="paddinglr5px-im modal-trigger box30px oth-ico-bck-btn  brds5px waves-effect point-flex btn_smt ml10px">
+                                <i class="material-icons f20px">edit</i>
+                            </a>
+                            <a href="#ConfirmationHealthParameters_Delete" ng-click="DeleteHealthParameetersMode();" class="paddinglr5px-im modal-trigger box30px oth-ico-bck-btn  brds5px waves-effect point-flex btn_smt ml5px red-text darken-4">
+                                <i class="material-icons f20px">delete</i>
+                            </a>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="fg1 d-flex alignv">
+                                <span class="fa fa-calendar green-text f13px mr5px"></span>
+                                <div class="f13px italic">{{x.UpdatedOnDate}}</div>
+                                <span class="fa fa-clock-o green-text f13px mr5px ml10px"></span>
+                                <div class="f13px italic">
+                                    {{x.UpdatedOnTime}}
+                                </div>
+                            </div>
+                            <a href="#VisibiltyHealthDetail_popup" class="d-flex alignv modal-trigger black-text f13px"> <i class="fa fa-globe mr5px"></i> <span>{{x.FeedVisibility}}</span></a>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+
+        <div id="ConfirmationHealthParameters_Delete" class="modal   bottom-sheet mxhight90 brds15pxlrt">
+            <div class="row padding10px mb0-im">
+                <div class="f17px col center align mb15px s12 bold4 blue-text text-accent-5 ">
+                    Do you want to Delete ?
+                </div>
+                <div class="col s12  padding10px">
+                    <div class="col s6">
+                        <a href="#!" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close" ng-click="DeleteHealthParametersData()">Yes</a>
+                    </div>
+                    <div class="col s6">
+                        <a href="#!" class="btn-flat   grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close">NO</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="VisibiltyHealthDetail_popup" class="modal bottom-sheet mxhight90" SelectedHealthDetailVisibilty="0">
+            <div class="modal-content padding5px-im">
+                <div class="grouplist mtb20px">
+                    <a href="#!" class="grouplistitem modal-close" ng-click="SetHealthDetailVisibilty('3','Public');" privacyid="3">
+                        <i class="fa fa-globe grouplistitem-fonticons"></i>
+                        <div>
+                            Public
+                            <div class="helptext"> Anyone on or off Grapevine</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="grouplistitem modal-close" ng-click="SetHealthDetailVisibilty('4','Friends');" privacyid="4">
+                        <i class="fa fa-group grouplistitem-fonticons"></i>
+                        <div>
+                            Friends
+                            <div class="helptext"> Your friends on Grapevine </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1170 @@
+﻿<div ng-controller="MusicPagePartial">
+    <div class="modal right-sheet" id="musicplayer">
+        <div class="stickytop w100 mb10px">
+            <div class="relative bged" dompx_value="2" dompx_prop="height">
+                <div class="absolute z4 d-flex topleft0px padding10px">
+                    <a href="#exit_MusicApp" class="modal-trigger box30px z-depth-5 mw35px  brds5px waves-effect  white point-flex" zms><i class="material-icons">chevron_left</i></a>
+                </div>
+                <img  class="wh100 vam coversize musicBanner" />
+
+                <div class="bottomleft0px padding10px alignv d-flex w100 absolute bg_trns_b_t_exlight">
+                    <img  class="box50px vam circle mw50px coversize mr10px musicImage">
+                    <div class="white-text bold f20px text_ellipse2lines musicName">Page name</div>
+                </div>
+            </div>
+            <div class="white d-flex padding10px alignv">
+                <div class="fg1">
+                    <a href="#musictype" class="f25px d-flex-inline alignv dropdown-trigger bold blue-text fg1 "><span class="musicPageType">Music</span> <i class="material-icons point-flex  mt5 ml5px vam">expand_more</i></a>
+                    <ul id="musictype" class="dropdown-content brds5px wfc">
+                        <li class="padding5px upwardeffect" ng-repeat="a in SinglePageData._FeedChannelPageCategory">
+                            <div class="d-flex-im black-text cr_toggle  alignv">
+                                <input type="radio" class="cr_input musicCategory" ng-checked="a.feedchannelpagecategory=='107' || a.feedchannelpagecategory=='48'" name="music" FeedChannelPageCategory="{{a.feedchannelpagecategory}}" FeedChannelPageCategoryID="{{a.feedchannelpagecategoryid}}" AlbumTypeID="{{a.albumtypeid}}">
+                                <div class="cr_active absolute brds5px  topleft0px wh100  z-depth-1 zindex_minus blue lighten-5"></div>
+                                <div class="fg1 padding10px bold4">
+                                    {{a.feedchannelpagecategory}}
+                                </div>
+                            </div>
+                        </li>
+                        @*
+                            <li class="padding5px upwardeffect">
+                                <div class="d-flex-im black-text cr_toggle  alignv alignv">
+                                    <input type="radio" class="cr_input" name="music">
+                                    <div class="cr_active absolute brds5px  topleft0px wh100  z-depth-1 zindex_minus blue lighten-5"></div>
+                                    <div class="fg1 padding10px bold4">Video</div>
+                                </div>
+                            </li>*@
+                    </ul>
+                </div>
+                <a href="#musicplaylist" class="box35px ml10px modal-trigger  material-icons waves-effect shadow_softele  mw35px circle point-flex OpenCollection OpenMusicplaylist" Mode="HomeMusic" zms>playlist_play</a>
+                <a href="#musicqueue" class="modal-trigger ml10px box35px  material-icons waves-effect  shadow_softele mw35px circle point-flex OpenQueue" zms>queue_music</a>
+                <a href="#!" class="box35px circle mw35px ml10px shadow_softele blue-text    point-flex  musicpalypause_ref" zms>  <i class="fa fa-play f15px vam blue-text"></i> </a>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12">
+                <a href="#musicsearch" class="mb10px d-flex alignv modal-trigger  grey-text text-darken-2  bold4  border1pxccc padding10px brds20px ClearSearchMusic">
+                    @*<a href="#musicVideoplayscreen" class="mb10px d-flex alignv modal-trigger  grey-text text-darken-2  bold4  border1pxccc padding10px brds20px">
+                    *@
+                    <div class="fg1 text_ellipse1lines"> Search album, playlist, track, artist</div>
+                    <i class="fa fa-search"></i>
+                </a>
+
+                <div class="padding10px mb10px grdrightcornershadegreen brds5px">
+                    <div class="shadow_text_black text_ellipse2lines grey-text text-darken-4 mb5px f17px bold4">Trending</div>
+                    <div class="slideritem scrollsnap_s_a padding5px">
+                        <a href="#!" class="d-block brds5px waves-effect  padding5px10px grey lighten-4 grdrightcornershadeblue center-align z-depth-2  mr12px relative PlayHomeMusic" ng-repeat="x in media_homepage._MusicTrendingList" TrackFeedID="{{x.TrackFeedID}}" dompx_value="3.5,5" dompx_prop="min-width">
+                            <img  ng-src="{{x.TrackPic}}" class="vam circle coversize" dompx_value="5,5" dompx_prop="height,width">
+                            <div class="black-text">
+                                <div class="text_ellipse1lines f14px bold4">{{x.TrackTitle}}</div>
+                                @*<div class="text_ellipse1lines f12px">Artist name</div>*@
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="padding10px mb10px grdrightcornershadeyellow brds5px">
+                    <div class="shadow_text_black text_ellipse2lines grey-text text-darken-4 mb5px f17px bold4">New Releases</div>
+                    <div class="slideritem scrollsnap_s_a padding5px">
+                        <a href="#musicalbum" class="modal-trigger d-block waves-effect  brds20px center-align mr12px relative OpenMusicAlbum" ng-repeat="x in media_homepage._MusicRecent" rowid="1" id="{{x.AlbumID}}" ResultTypeID="1" dompx_value="3,4" dompx_prop="min-width">
+                            <img ng-src="{{x.AlbumImagePath}}" class="vam   w100 brds20px coversize" dompx_value="3" dompx_prop="height">
+                            <div class="black-text padding5px10px"><div class="text_ellipse1lines f14px bold4">{{x.AlbumName}}</div></div>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="padding10px mb10px grdrightcornershadegreen brds5px">
+                    <div class="shadow_text_black text_ellipse2lines grey-text text-darken-4 mb5px f17px bold4">What Friends Are Listening</div>
+                    <div class="slideritem scrollsnap_s_a padding5px">
+                        <a href="#!" class="d-block brds5px waves-effect  padding5px10px grey lighten-4 grdrightcornershadeblue center-align z-depth-2  mr12px relative PlayHomeMusic" ng-repeat="x in media_homepage._FriendsListening" TrackFeedID="{{x.TrackFeedID}}" dompx_value="3.5,5" dompx_prop="min-width">
+                            <img  ng-src="{{x.TrackPic}}" class="vam circle coversize" dompx_value="5,5" dompx_prop="height,width">
+                            <div class="black-text"><div class="text_ellipse1lines f14px bold4">{{x.TrackTitle}}</div></div>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="padding10px mb10px grdrightcornershadeblue brds5px" ng-repeat="y in media_homepage._MusicTopPicks | unique:'SectionID'">
+                    <div class="shadow_text_black text_ellipse2lines grey-text text-darken-4 mb5px f17px bold4">{{y.SectionName}}</div>
+                    <div class="slideritem scrollsnap_s_a">
+                        <a href="#!" class="d-block mr12px relative stickytop  z-depth-4 topleft0px z1">
+                            <img src="https://images-na.ssl-images-amazon.com/images/I/51hEWCwII4L._SX342_QL70_ML2_.jpg" class="vam coversize" dompx_value="3,3" dompx_prop="height,width">
+
+                        </a>
+                        <a href="#musicalbum" class="modal-trigger d-block  mr12px relative OpenMusicAlbum" ng-repeat="x in media_homepage._MusicTopPicks" ng-if="x.SectionID==y.SectionID && x.SectionResultTypeID=='1'" rowid="1" id="{{x.UseAlbumID}}" ResultTypeID="1">
+                            <img  ng-src="{{x.AlbumImage}}" class="vam coversize" dompx_value="3,2" dompx_prop="height,width">
+                            <div class="bottomleft0px absolute w100 padding5px10px bg_trns_b_t white-text text_ellipse1lines">{{x.AlbumName}}</div>
+                        </a>
+                        <a href="#!" class="d-block  mr12px relative PlayHomeMusic" ng-repeat="x in media_homepage._MusicTopPicks" ng-if="x.SectionID==y.SectionID && x.SectionResultTypeID=='2'" TrackFeedID="{{x.TrackFeedID}}">
+                            <img  ng-src="{{x.TrackPic}}" class="vam coversize" dompx_value="3,2" dompx_prop="height,width">
+                            <div class="bottomleft0px absolute w100 padding5px10px bg_trns_b_t white-text text_ellipse1lines">{{x.TrackTitle}}</div>
+                        </a>
+                        <a href="#musicalbum" class="modal-trigger d-block  mr12px relative OpenMusicAlbum" ng-repeat="x in media_homepage._MusicTopPicks" ng-if="x.SectionID==y.SectionID && x.SectionResultTypeID=='3'" rowid="1" ResultTypeID="3" id="{{x.UseAlbumID}}">
+                            <img  ng-src="{{x.AlbumImage}}" class="vam coversize" dompx_value="3,2" dompx_prop="height,width">
+                            <div class="bottomleft0px absolute w100 padding5px10px bg_trns_b_t white-text text_ellipse1lines">{{x.AlbumName}}</div>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div id="exit_MusicApp" class="modal bottom-sheet mxhight90 brds15pxlrt">
+        <div class="row padding10px mb0-im">
+            <div class="f17px col center align mb15px s12 bold4 blue-text text-accent-5 ">
+                Exit Music ?
+            </div>
+            <div class="col s12  padding10px">
+                <div class="col s6">
+                    <a href="#!" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close iframeClose">Yes</a>
+                </div>
+                <div class="col s6">
+                    <a href="#!" class="btn-flat   grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close">NO</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet white grdbottomshadelightgray musicplayscreen own-modal" id="musicplayscreen">
+        <div class="d-flex flex_col wh100 audioSelf_Valuebox onselfDiscoaudio">
+            <div class="stickytop white z4 d-flex alignv mb10px padding10px">
+                <a href="#!" class="box30px shadow_softele mw35px brds5px waves-effect white point-flex modal-close"><i class="material-icons">chevron_left</i></a>
+                <div class="fg1 bold mlr10px center-align"></div>
+                <a href="#musicqueue" class="box30px modal-trigger shadow_softele mw35px brds5px waves-effect white point-flex OpenQueue"><i class="material-icons">queue_music </i></a>
+            </div>
+            <div class="fg1 wh100 d-flex  flex_col" ng-repeat="x in SingleMusicPlayer._FeedMediaQueue">
+                <div class="fg1 w100">
+                    <div class="row mb0-im">
+                        <div class="col s12">
+                            <div class="d-flex alignv mtb10px">
+                                <div class="fg1">
+                                    <div class=" bold_ex f20px" ng-bind-html="x.TrackTitle | trust" compile-html></div>
+                                    <div class="bold4 grey-text f12px  text-darken-2">
+                                        {{x.TrackOriginalAlbum}}
+                                    </div>
+                                </div>
+                                <img  ng-src="{{x.AlbumPic}}" class="box50px mw50px circle ml5px coversize">
+                                @*<img src="../workplace_resfile/images/coverphotoitem.png" ng-src="{{x.AlbumPic}}" class="box50px mw50px circle ml5px coversize">*@
+                            </div>
+                            <div class="relative">
+                                <div class="absolute   d-none topleft0px wh100 z12 center-align" id="AdsVisibleScreen">
+                                    <div class="relative brds5px d-inline h100per overflow_hidden">
+                                        <img class="h100per adsposter mxw100per  vam" id="AdsImageMusic">
+                                        <div class="d-flex shadow_text_black_dark alignv absolute topright0px  bold4 white-text  mr10px mt10"><span class="bold4a adsclosetime ml5px"></span> </div>
+                                        <a href="#!" class="absolute bottomright0px mb10px paddinglr5px brds5px waves-effect waves-light bg_tran_black bold4 white-text  mr10px" LikeTypeID="1" liketype="LikeAds" id="AdsButtonMusic"></a>
+                                    </div>
+                                </div>
+                                <div class="center-align mtb15px">
+
+                                    <div class="relative d-inline">
+                                        <div class="discolight z1 circle"></div>
+                                        <img  ng-src="{{x.TrackPic}}" class="coversize padding5px vam  shadow_softele2     circle grdrainbow" dompx_prop="height,width" dompx_value="2,2">
+
+                                    </div>
+
+                                </div>
+                                <div class="box30px w100"></div>
+                            </div>
+                            <div class="mb5px point-flex">
+                                <div class="d-flex-inline alignv grey lighten-3 paddinglr5px brds20px postpopuphome">
+
+                                    <a href="#peoplereacted" class="mr5px whitespace_nowrap fc_inherit modal-trigger organicmodal postpopuphome" CommentID="0" FeedID="{{x.TrackFeedID}}">
+                                        <i class="material-icons red-text vam material-icons red-text vam f15px mr5px">favorite</i>
+                                        <span class="LikeCountMusic">{{x._Feed_Like_Reactions.LikeCount}}</span>
+                                    </a>
+                                    <span class="withdot_after" ng-if="x._Feed_Like_Reactions.LikeCount!='0' && x._Feed_Like_Reactions.CommentsCount!='0'"></span>
+                                    <a href="#commentwithpost_onmultipleimages" class="modal-trigger fc_inherit GetSingleCommentByFeedID" CommentID="0" FeedID="{{x.TrackFeedID}}">
+                                        <i class="fa fa-comment-o mr5px"> </i>
+                                        <span class="CommentCountMusic">{{x._Feed_Like_Reactions.CommentsCount}}</span>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="black-text bold4 d-flex  mb5px ">
+                                <i class="material-icons mr5px f15px mt5">music_note</i>
+                                <div class="fg1 text_ellipse1lines">
+                                    <div class=" d-flex  alignv overflow_auto">
+                                        <div class="mr2px d-flex alignv whitespace_nowrap" ng-repeat="y in SingleMusicPlayer._SingleMediaDetails" ng-if="y.MediaTagType=='Music'">
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index=='0'">
+                                                {{z.Artists}}
+                                            </a>
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index!='0'">
+                                                , {{z.Artists}}
+                                            </a>
+                                            <span class="ml2px mr2px"> | </span>
+                                        </div>
+
+                                        <div class="mr2px d-flex alignv whitespace_nowrap" ng-repeat="y in SingleMusicPlayer._SingleMediaDetails" ng-if="y.MediaTagType=='Singer'">
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index=='0'">
+                                                {{z.Artists}}
+                                            </a>
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index!='0'">
+                                                , {{z.Artists}}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="#musicsonginfo" class="box20px modal-trigger padding5px f15px mt2 circle waves-effect point-flex  mw20px ml5px material-icons GetDetailsOnTrack" TrackFeedID="{{x.TrackFeedID}}">info</a>
+                            </div>
+                            <div class="mtb10px bold grey-text text-darken-1">
+                                <div class="d-flex mb15px alignv">
+                                    <div class="fg1 shadow_text_black audioself-currentime">00:00</div>
+                                    <div class="ml5px shadow_text_black audioself-duration">00:00</div>
+                                </div>
+                                <div class="rangeslider shadow_insetsoftele soft--rangeslider mr10px onvalue_range brds20px"><div class="range_timeline brds30px grdrainbow"></div><input type="range" class="range_striker audioself-range browser-default norunner PlayerPercent" min="0" max="100" value="0"></div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="padding10px w100 mb10px">
+                    <div class="center-align mb25px">
+                        <div class="d-flex-inline alignv">
+
+                            <a href="#!" class="box50px mlr10px waves-effect waves-light-white shadow_softele shadow_insetsoftele2 mw40px  circle point-flex SingleMusicPlayerPrevBtn" TrackFeedID="{{x.TrackFeedID}}" id="SingleMusicPlayerPrevBtn" zms>
+                                <i class="fa  fa-step-backward f15px vam"></i>
+
+                            </a>
+                            <a href="#!" class="box80px mlr10px getaudioselfvalue waves-effect waves-light-white shadow_insetsoftele2 mw80px circle point-flex playbackmusicplayer audioself_playpauseway" TrackFeedID="{{x.TrackFeedID}}" id="SingleMusicPlayerPlayBtn" zms audio_reciever_self="{{x.Track}}" style="">
+                                <i class="fa fa-play f25px vam songmode_icon"></i>
+
+                            </a>
+                            <a href="#!" class="box50px mlr10px waves-effect waves-light-white shadow_softele shadow_insetsoftele2 mw40px  circle point-flex SingleMusicPlayerNextBtn" TrackFeedID="{{x.TrackFeedID}}" id="SingleMusicPlayerNextBtn" zms>
+                                <i class="fa fa-step-forward  f15px vam"></i>
+
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="padding10px d-flex alignv brds30px shadow_insetsoftele">
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{x._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Music" reaction="{{x._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Music" reaction="no_reaction" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                        <a href="#commentwithpost" class="modal-trigger box30px mw30px circle fa fa-comment-o f25px  point-flex mauto grey-text vam waves-effect text-darken-1 GetCommentByFeedID" FeedID="{{x.TrackFeedID}}"> </a>
+
+                        @*<div class="box30px mauto  grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex" zms>
+                                <input type="checkbox" class="cr_input">
+                                <div class="cr_default">  <i class="material-icons vam">favorite_border </i> </div>
+                                <div class="cr_active">  <i class="material-icons blue-text vam scalezero">favorite </i> </div>
+                            </div>*@
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex" zms>
+                            <input type="checkbox" id="RepeatSong" class="cr_input">
+                            <div class="cr_default">  <i class="material-icons vam">repeat </i> </div>
+                            <div class="cr_active">  <i class="material-icons blue-text vam scalezero">repeat </i> </div>
+                        </div>
+                        <div class="box30px mauto  grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex" zms>
+                            <input type="checkbox" class="cr_input AddtoMusicPlaylist" FeedID="{{x.TrackFeedID}}" FeedObjectTypeID="13">
+                            <div class="cr_default">  <i class="material-icons vam">playlist_add </i> </div>
+                            <div class="cr_active">  <i class="material-icons blue-text vam scalezero">playlist_add_check </i> </div>
+                        </div>
+                        <a href="#sharepost" class="modal-trigger box30px mw30px circle material-icons point-flex mauto grey-text vam waves-effect text-darken-1 ShareFeed" FeedID="{{x.TrackFeedID}}">
+                            <canvas class="grpv-icons grpv-share coversize vam grey darken-1" height="25" width="25"></canvas>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet  grdbottomshadelightgray night-theme" id="musicVideoplayscreen">
+        <div class="d-flex flex_col wh100">
+            <div class="stickytop   z4 d-flex alignv mb10px padding10px">
+                <a href="#!" class="box30px shadow_softele mw35px brds5px waves-effect   point-flex modal-close VideoPlayer_close"><i class="material-icons">chevron_left</i></a>
+                <div class="fg1 bold mlr10px center-align"></div>
+                <a href="#musicqueue" class="modal-trigger box30px  shadow_softele mw35px brds5px waves-effect point-flex OpenQueue"><i class="material-icons">queue_music </i></a>
+            </div>
+
+            <div class="fg1 wh100 d-flex flex_col nobg" ng-repeat="x in SingleMusicPlayer._FeedMediaQueue" id="VideoMusicPlayPage" video_reciever_self="{{x.Track}}" >
+                <div class="fg1 w100">
+                    <div class="row mb0-im">
+                        <div class="col s12">
+                            <div class="d-flex alignv mtb10px">
+                                <div class="fg1">
+                                    <div class="bold_ex f20px white-text" ng-bind-html="x.TrackTitle | trust" compile-html></div>
+                                    <div class="bold4 grey-text f12px text-lighten-1">
+                                        {{x.TrackOriginalAlbum}}
+                                    </div>
+                                </div>
+                                <img ng-src="{{x.AlbumPic}}" class="box50px mw50px circle ml5px coversize">
+
+                            </div>
+                            <div class="relative row mb0-im white-text">
+                                <div class="relative mb10px tgcr_box w100 h100per_L videoRecieverFullscreenBox" dompx_prop="max-height,height,min-height" dompx_value="2,2,2" onclick="dom_pxvalue()">
+                                 <a href="#!" class="videoselfclick_request z1  d-block absolute topleft0px wh100"></a>
+                                
+                                <video class="wh100-im w100per_L actualsize" tgcr_target="coversize actualsize"></video>
+                                <div class="afterwatchedControls  z5  bg_tran_black wh100  absolute topleft0px" style="display: none;">
+                                    <div class="d-flex  point-flex wh100 relative">
+                                        <a href="#!" class="videoselfclick_request z1  d-block  absolute topleft0px wh100 z1"></a>
+                                        <div class="d-flex relative z4">
+                                            <a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                <i class="material-icons mauto box50px circle border1pxinherit point-flex">ondemand_video</i>
+                                                <div class="f15px">More Videos Watch</div>
+                                            </a>
+                                            <a class="d-inline videowatchagain padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                <i class="material-icons mauto box50px circle point-flex border1pxinherit">replay</i><div class="f15px">Watch again</div>
+                                            </a>
+
+                                            <a href="#sharepost" feedtext="<span style=&quot;color: rgb(5, 5, 5); font-family: &amp;quot;Segoe UI Historic&amp;quot;, &amp;quot;Segoe UI&amp;quot;, Helvetica, Arial, sans-serif; font-size: 15px; white-space: pre-wrap; background-color: rgb(255, 255, 255);&quot;>Sahyadri hills </span><span style=&quot;font-family: &amp;quot;Segoe UI Historic&amp;quot;, &amp;quot;Segoe UI&amp;quot;, Helvetica, Arial, sans-serif; color: rgb(5, 5, 5); font-size: 15px; white-space: pre-wrap; background-color: rgb(255, 255, 255);&quot;><a class=&quot;oajrlxb2 g5ia77u1 qu0x051f esr5mh6w e9989ue4 r7d6kgcz rq0escxv nhd2j8a9 nc684nl6 p7hjln8o kvgmc6g5 cxmmr5t8 oygrvhab hcukyx3x jb3vyjys rz4wbd8a qt6c0cv9 a8nywdso i1ao9s8h esuyzwwr f1sip0of lzcic4wl q66pz984 gpro0wi8 b1v8xokw&quot; href=&quot;https://www.facebook.com/hashtag/karjat?__eep__=6&amp;amp;__cft__[0]=AZX3gSgoMxbZKWW1k_h1xlYNnTUci4yka2i_5LS0lilWonxR9M-X8hfRiCzcnbhhV9S3_H3racQALmNPWzaIhNnSyMh4zftx7_q8qIeqsu1BKxn4UehnRxoJFz9zWYysXZkTsUPgaoq1Qq_v2tJjZMDxgrsYFG7C_xHA_AywdN_wOcbEaSfC7KGkuc7zh362vkc&amp;amp;__tn__=*NK-R&quot; role=&quot;link&quot; tabindex=&quot;0&quot; style=&quot;color: var(--accent); outline: none; list-style: none; border-width: 0px; border-style: initial; border-color: initial; padding: 0px; margin: 0px; touch-action: manipulation; text-align: inherit; display: inline; box-sizing: border-box; font-family: inherit;&quot;>#Karjat</a></span>" feedid="9028294" objecttypesrc="https://cdn.grapevine.work/grapevine.work/9028294/master.m3u8" feedobjecttype="Media" class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px  modal-trigger ShareFeed">
+                                                <i class="material-icons mauto box50px circle point-flex border1pxinherit">share</i>
+                                                <div class="f15px">Share</div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute z12 videoselfloader d-none topleft0px wh100" style="display: none;">
+                                    <div class="point-flex wh100">
+                                        <div class="rippleloader"><div></div><div></div></div>
+                                    </div>
+                                </div>
+                                <div class="videoself_controlsbox d-flex flex_col  just_fend  absolute wh100 bottomleft0px" style="display: none;">
+                                    <div class="point-flex centerlize z4">
+                                        <a href="#!" class="material-icons mr10px white-text box30px mw30px waves-effect waves-light circle f30px   backward" replayselfvideo="">replay_10</a>
+
+                                        <div class="cr_toggle mlr10px white-text border2pxinherit  fullscreen_show   circle point-flex waves-effect waves-light hide_portrait"><input type="checkbox" class="cr_input videpself_playcontrol" checked="checked"><div class="cr_default"><i class="material-icons   vam" style="font-size:50px;">play_arrow</i></div><div class="cr_active"><i class="material-icons   vam" style="font-size:50px;">pause</i></div></div>
+                                        <a href="#!" class="material-icons ml10px white-text box30px mw30px waves-effect waves-light  circle f30px  forward" replayselfvideo="">forward_10</a>
+                                    </div>
+                                    <div class="w100  black">
+                                        <div class="d-flex  alignv padding5px  bg_trns_b_t white-text bold4">
+                                            <div class="d-flex align fullscreen_show">
+                                            <span class="ml2px f13px  videoself_currenttime">00:46</span>/
+                                            <span class="mr2px f13px  videoself_durationtime">00:54</span>
+                                                </div>
+                                            <div class="fg1"></div>
+                                            <div class="cr_toggle white-text box35px mw35px circle point-flex waves-effect ml5px waves-light"><input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default"><i class="material-icons vam">volume_off</i></div><div class="cr_active"><i class="material-icons vam">volume_up</i></div></div>
+
+                                            <a href="#!" class="box35px mw35px modal-trigger  ml5px  white-text circle point-flex material-icons waves-effect waves-light">cast</a>
+                                            <div class="box35px cr_toggle mw35px modal-trigger  ml5px  white-text circle point-flex  waves-effect waves-light "><input type="checkbox" piptrigger="self" class=" cr_input"><div class="cr_default"><i class="material-icons vam">picture_in_picture_alt</i></div><div class="cr_active"><i class="material-icons vam">picture_in_picture</i></div></div>
+                                            <div class="box35px cr_toggle mw35px modal-trigger  ml5px  white-text circle point-flex  waves-effect waves-light "><input type="checkbox"   class=" cr_input tgcr_targetself" tgcr_input><div class="cr_default"><i class="material-icons vam">fit_screen</i></div><div class="cr_active blue-text"><i class="material-icons vam">fit_screen</i></div></div>
+                                            <a href="#videoself_settings" class="box35px mw35px modal-trigger  ml5px  white-text circle point-flex material-icons waves-effect waves-light" videoselfsettings="feedvideosettings">settings</a>
+                                        </div>
+                                        <div class="fullscreen_show ">
+                                        <div class="rangeslider mb10px   onvalue_range"><div class="range_timeline white" style="width: 85%;"></div><input type="range" class="range_striker videoself-range   white" min="0" max="100" value="85"></div>
+                                        </div>
+                                        </div>
+                                </div>
+
+                                @*<a href="#!" class="videoselfclick_request z1 d-block absolute topleft0px wh100"></a>*@
+                                 </div>
+                            </div>
+                           
+                            <div class="mb5px point-flex">
+                                <div class="d-flex-inline alignv grey-text text-lighten-1 grey darken-3 paddinglr5px brds20px">
+
+                                    <a href="#peoplereacted" class="mr5px whitespace_nowrap fc_inherit modal-trigger organicmodal postpopuphome" CommentID="0" FeedID="{{x.TrackFeedID}}">
+                                        <i class="material-icons red-text vam material-icons red-text vam f15px mr5px">favorite</i>
+                                        <span class="LikeCountMusic">{{x._Feed_Like_Reactions.LikeCount}}</span>
+                                    </a>
+
+                                    <a href="#commentwithpost_onmultipleimages" class="modal-trigger fc_inherit GetSingleCommentByFeedID" CommentID="0" FeedID="{{x.TrackFeedID}}">
+                                        <i class="fa fa-comment-o mr5px"> </i>
+                                        <span class="CommentCountMusic">{{x._Feed_Like_Reactions.CommentsCount}}</span>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="grey-text bold4 d-flex  mb5px ">
+                                <i class="material-icons  mr5px f15px mt5">music_note</i>
+                                <div class="fg1 text_ellipse1lines">
+                                    <div class=" d-flex  alignv overflow_auto">
+                                        <div class="mr2px d-flex alignv whitespace_nowrap" ng-repeat="y in SingleMusicPlayer._SingleMediaDetails" ng-if="y.MediaTagType=='Music'">
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index=='0'">
+                                                <span ng-bind-html="z.Artists | trust" compile-html></span>
+                                            </a>
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index!='0'">
+                                                , <span ng-bind-html="z.Artists | trust" compile-html></span>
+                                            </a>
+                                            <span class="ml2px mr2px"> | </span>
+                                        </div>
+
+                                        <div class="mr2px d-flex alignv whitespace_nowrap" ng-repeat="y in SingleMusicPlayer._SingleMediaDetails" ng-if="y.MediaTagType=='Singer'">
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index=='0'">
+                                                <span ng-bind-html="z.Artists | trust" compile-html></span>
+                                            </a>
+                                            <a href="#musicalbum" class=" fg1 modal-trigger organicmodal OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}" ng-if="$index!='0'">
+                                                , <span ng-bind-html="z.Artists | trust" compile-html></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="#musicsonginfo" class="modal-trigger box20px  padding5px f15px mt2 circle waves-effect point-flex  mw20px ml5px material-icons GetDetailsOnTrack" TrackFeedID="{{x.TrackFeedID}}">info</a>
+                            </div>
+                            <div class="mtb10px bold grey-text text-darken-1">
+                                <div class="d-flex mb15px alignv">
+                                    <div class="fg1 shadow_text_black videoself_currenttime">00:00</div>
+                                    <div class="ml5px shadow_text_black videoself_durationtime">00:00</div>
+                                </div>
+
+                                <div class="rangeslider shadow_insetsoftele soft--rangeslider mr10px onvalue_range brds20px"><div class="range_timeline brds30px grdrainbow"></div><input type="range" class="range_striker darkpointer videoself-range  browser-default norunner" min="0" max="100" value="0"></div>
+
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="padding10px w100 mb10px">
+                    <div class="center-align mb25px">
+                        <div class="d-flex-inline alignv">
+
+                            <a class="box50px  mlr10px waves-effect waves-light-white shadow_softele shadow_insetsoftele2 mw40px  circle point-flex SingleMusicPlayerPrevBtn" TrackFeedID="{{x.TrackFeedID}}" zms>
+                                <i class="fa  fa-step-backward f15px vam"></i>
+
+                            </a>
+                            <div class="relative">
+                                <a href="#!" class="absolute topleft0px wh100 z12 videoselfplayerplay" tgclass="hide"></a>
+                                <div class="box80px mlr10px  waves-effect f25px waves-light-white blue-text shadow_insetsoftele2 mw80px circle point-flex  cr_toggle">
+                                    <input type="checkbox" class="cr_input videpself_playcontrol" id="SingleVideoPlayerPlayBtn" TrackFeedID="{{x.TrackFeedID}}">
+                                    <div class="cr_default"><i class="fa fa-play fz_inherit box80px point-flex vam"> </i></div>
+                                    <div class="cr_active"><i class="fa fa-pause fz_inherit box80px point-flex vam"> </i></div>
+
+                                </div>
+                            </div>
+                            <a class="box50px mlr10px waves-effect waves-light-white shadow_softele shadow_insetsoftele2 mw40px  circle point-flex SingleMusicPlayerNextBtn" TrackFeedID="{{x.TrackFeedID}}" zms>
+                                <i class="fa fa-step-forward  f15px vam"></i>
+
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="padding10px d-flex alignv brds30px shadow_insetsoftele">
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{x._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Music" reaction="{{x._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Music" reaction="no_reaction" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                        <a href="#commentwithpost" class="modal-trigger box30px mw30px circle fa fa-comment-o f25px  point-flex mauto grey-text vam waves-effect text-darken-1 GetCommentByFeedID" FeedID="{{x.TrackFeedID}}"> </a>
+
+
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex" zms="">
+                            <input type="checkbox" id="RepeatVedioSong" class="cr_input">
+                            <div class="cr_default">  <i class="material-icons vam">repeat </i> </div>
+                            <div class="cr_active">  <i class="material-icons blue-text vam scalezero">repeat </i> </div>
+                        </div>
+                        <div class="box30px mauto  grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex" zms="">
+                            <input type="checkbox" class="cr_input AddtoMusicPlaylist" FeedID="{{x.TrackFeedID}}">
+                            <div class="cr_default">  <i class="material-icons vam">playlist_add </i> </div>
+                            <div class="cr_active">  <i class="material-icons blue-text vam scalezero">playlist_add_check </i> </div>
+                        </div>
+                        <a href="#sharepost" class="modal-trigger box30px mw30px circle material-icons point-flex mauto grey-text vam waves-effect text-darken-1 ShareFeed" FeedID="{{x.TrackFeedID}}">
+                            <canvas class="grpv-icons grpv-share coversize vam grey darken-1" height="25" width="25"></canvas>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="musicsinglevideosettings">
+        <div class="d-flex flex_col wh100">
+            <div class="modal-close fg1 bg_tran_black_light"></div>
+            <div class=" paddinglr10px d-flex flex_col alignv just_fend w100 upwardeffect ">
+                <div class="padding10px  grey-text text-lighten-5 w100 grdbottomshadelightgray night-theme brds15pxlrt">
+                    <a href="#!" class="padding10px modal-close d-flex waves-effect waves-light alignv fc_inherit"><i class="material-icons grey-text text-darken-1 mw30px">flag</i> <div class="ml10px">Report video  </div> </a>
+                    <a href="#musicvideoqualitylevel" class="padding10px modal-trigger  modal-close d-flex waves-effect waves-light alignv fc_inherit"><i class="material-icons grey-text text-darken-2 mw30px">settings</i>  <div class="ml10px">Quality <span class="withdot_before ml5px grey-text musicsinglequality"> Original </span> </div> </a>
+                    <a href="#musicvideocaption" class="padding10px modal-trigger  modal-close d-flex waves-effect waves-light alignv fc_inherit"><i class="material-icons mw30px grey-text text-darken-2">closed_caption</i> <div class="ml10px">Caption <span class="withdot_before ml5px grey-text musicvideocaptionvalue"> Unavailable </span> </div> </a>
+                    <a href="#playbackspeedmusicvideo" class="modal-trigger  modal-close padding10px d-flex waves-effect waves-light alignv fc_inherit"><i class="material-icons mw30px grey-text text-darken-2">slow_motion_video</i> <div class="ml10px">Playback speed <span class="withdot_before ml5px grey-text   musicvideosettingsall_playbackspeed"> Normal </span> </div> </a>
+                </div>
+                <a class="mtb10px grey w100 modal-close grey-text text-darken-4 modal-close padding10px btn_smt bold point-flex waves-effect waves-light">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="musicvideoqualitylevel">
+        <div class="d-flex flex_col wh100">
+            <div class="modal-close fg1 bg_tran_black_light"></div>
+            <div class=" paddinglr10px d-flex flex_col alignv just_fend w100 upwardeffect ">
+                <div class="padding10px w100  grey-text text-lighten-5  grdbottomshadelightgray night-theme brds15pxlrt">
+                    <div class="musicvideosettingsall_quality">
+                        <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                            <input type="radio" class="cr_input" checked="checked" name="musicsinglequality">
+                            <div class="cr_default"><div class="mw30px"></div> </div>
+                            <div class="cr_active"><i class="material-icons grey-text text-darken-2 mw30px">done</i> </div>
+                            <div class="ml10px cr_text videoselfqualitytext">Original</div>
+                        </div>
+                    </div>
+
+                </div>
+                <a class="mtb10px grey w100 modal-close grey-text text-darken-4 modal-close padding10px btn_smt bold point-flex waves-effect waves-light">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="musicvideocaption">
+        <div class="d-flex flex_col wh100">
+            <div class="modal-close fg1 bg_tran_black_light"></div>
+            <div class=" paddinglr10px d-flex flex_col alignv just_fend w100 upwardeffect ">
+                <div class="padding10px w100  grey-text text-lighten-5  grdbottomshadelightgray night-theme brds15pxlrt">
+                    <div class="musicvideosettingsall_caption">
+                        <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                            <input type="radio" class="cr_input" checked="checked" name="musicvideocaptionvalue">
+                            <div class="cr_default"><div class="mw30px"></div> </div>
+                            <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                            <div class="ml10px cr_text videoselfcaptiontext">No Caption Available</div>
+                        </div>
+                    </div>
+
+                </div>
+                <a class="mtb10px grey w100 modal-close grey-text text-darken-4 modal-close padding10px btn_smt bold point-flex waves-effect waves-light">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="playbackspeedmusicvideo">
+        <div class="d-flex flex_col wh100">
+            <div class="modal-close fg1 bg_tran_black_light"></div>
+            <div class=" paddinglr10px d-flex flex_col alignv just_fend w100 upwardeffect ">
+                <div class="padding10px w100  grey-text text-lighten-5 grdbottomshadelightgray night-theme brds15pxlrt">
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="0.25" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">0.25x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="0.5" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">0.5x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="0.75" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">0.75x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="1" name="musicvideosettingsall_playbackspeed" checked="checked">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">Normal</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="1.25" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">1.25x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="1.5" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">1.5x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="1.75" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">1.75x</div>
+                    </div>
+                    <div class="padding10px cr_toggle modal-close d-flex waves-effect waves-light alignv fc_inherit">
+                        <input type="radio" class="cr_input" value="2" name="musicvideosettingsall_playbackspeed">
+                        <div class="cr_default"><div class="mw30px"></div> </div>
+                        <div class="cr_active"><i class="material-icons mw30px grey-text text-darken-2">done</i> </div>
+                        <div class="ml10px cr_text">2x</div>
+                    </div>
+
+                </div>
+                <a class="mtb10px grey w100 modal-close grey-text text-darken-4 modal-close padding10px btn_smt bold point-flex waves-effect waves-light">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal right-sheet white" id="musicsearch">
+        <div class="d-flex flex_col wh100">
+            <div class="stickytop white z4 d-flex alignv topleft0px mb10px padding10px">
+                <a href="#!" class="box30px shadow_softele mw35px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+
+                <div class="fg1 bold4 mlr10px right-align musicName">Page name</div>
+                <img  class="box40px mw40px brds5px musicImage">
+
+            </div>
+            <div class="row fg1 mzero mb0-im ">
+                <div class="col d-flex flex_col wh100 s12">
+
+                    <div class="searchbar paddingno search_friends_bar flex_dir_unset d-flex alignv  border1pxccc mb15px brds30px ">
+                        <input type="text" id="SearchMusicText" placeholder=" Search album, playlist, track, artist" class="" required="">
+                        <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                        <a href="#!" class="scalezero_ani grey lighten-5 invalid_disable box35px mw35px circle waves-effect  point-flex" id="SearchMusicBtn"><i class="material-icons centerlize">search</i></a>
+
+                    </div>
+
+                    <div class="padding10px mb10px border1pxccc h100per overflow_auto fg1 grdrightcornershadegrey brds20px">
+                        <div class="shadow_text_black text_ellipse2lines grey-text text-darken-4 mb10px f17px bold4">Search Results</div>
+
+                        <div>
+
+                            <div class="d-flex brds5px z-depth-1  alignv overflow_hidden bgsoftgrey mb10px brds5px" ng-repeat="x in crm_get_feed_media_search._MediaSearchList">
+                                <a href="#musicalbum" class="fg1 black-text d-flex modal-trigger OpenMusicAlbum" Mode="Search" ng-if="x.ResultTypeID!='2'" rowid="{{x.rowid}}" ResultTypeID="{{x.ResultTypeID}}" id="{{x.id}}">
+                                    <img  ng-src="{{x.image}}" class="box50px vam brds5px mw50px coversize mr10px">
+                                    <div class="fg1">
+                                        <div class="f13px bold text_ellipse1lines" ng-bind-html="x.title | trust" compile-html></div>
+                                        <div class="f10px bold4 text_ellipse1lines" ng-if="x.ResultTypeID=='1' && x.Director!=''">
+                                            Director- {{x.Director}}
+                                        </div>
+                                        <div class="f10px bold4 text_ellipse1lines">
+                                            Category - <span>{{x.ResultType}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="box35px mlr10px waves-effect shadow_softele mw35px circle point-flex" ng-if="x.ResultTypeID=='1'">
+                                        <i class="material-icons">album</i>
+                                    </div>
+                                    <div class="box35px mlr10px waves-effect shadow_softele mw35px circle point-flex" ng-if="x.ResultTypeID=='3'">
+                                        <i class="material-icons">playlist_play</i>
+
+                                    </div>
+                                    <div class="box35px mlr10px waves-effect shadow_softele mw35px circle point-flex" ng-if="x.ResultTypeID=='4'">
+
+                                        <i class="material-icons">person</i>
+                                    </div>
+                                </a>
+                                <a href="#!" class="fg1 black-text d-flex alignv OpenMusicPlayer" ng-if="x.ResultTypeID=='2'" TrackFeedID="{{x.TrackFeedID}}" Mode="{{x.Mode}}" rowid="{{x.rowid}}" ResultTypeID="{{x.ResultTypeID}}" id="{{x.id}}">
+                                    <img  ng-src="{{x.image}}" class="box50px vam brds5px mw50px coversize mr10px">
+                                    <div class="fg1">
+                                        <div class="f13px bold text_ellipse1lines" ng-bind-html="x.title | trust" compile-html></div>
+                                        <div class="f10px bold4 text_ellipse1lines" ng-if="x.PrimaryArtists!=''">
+                                            Artist- {{x.PrimaryArtists}}
+                                        </div>
+                                        <div class="f10px bold4 text_ellipse1lines">
+                                            Category - <span>{{x.ResultType}}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="box35px mlr10px waves-effect shadow_softele mw35px circle point-flex" ng-if="x.ResultTypeID=='2'">
+                                        <i class="material-icons">play_arrow</i>
+                                    </div>
+
+                                </a>
+                            </div>
+                            <div class="d-flex brds5px shadow_card alignv overflow_hidden bgsoftgrey mb10px brds5px" ng-repeat="x in crm_get_feed_media_search._MediaSearch">
+                                <a href="#musicalbum" class="fg1 black-text d-flex  modal-trigger OpenMusicAlbum" Mode="Search" rowid="1" ResultTypeID="4" id="{{x.ArtistID}}">
+                                    <img  ng-src="{{x.ArtistImage}}" class="box50px vam brds5px mw50px coversize mr10px">
+                                    <div class="fg1">
+                                        <div class="f13px bold text_ellipse1lines" ng-bind-html="x.Title | trust" compile-html>Song name</div>
+                                        <div class="f10px bold4 text_ellipse1lines">
+                                            {{x.ArtistType}}- {{x.Title}}
+                                        </div>
+                                        <div class="f10px bold4 text_ellipse1lines ">
+                                            Category - <span>{{x.Type}}</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="box35px mlr10px waves-effect shadow_softele mw35px circle point-flex">
+
+                                    <i class="material-icons">person</i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="musicplaylist">
+        <div class="stickytop white z4 d-flex alignv topleft0px mb10px padding10px">
+            <a href="#!" class="box30px shadow_softele mw35px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+
+            <div class="fg1 bold4 mlr10px right-align musicName">Page name</div>
+            <img  class="box40px mw40px brds5px musicImage">
+
+        </div>
+        <div class="center-align black-text mtb20px">
+            <div class="f25px bold" ng-if="SavedItemDetails.length>0">Create your playlist </div>
+            <div class="f25px bold" ng-if="SavedItemDetails.length==0">Create your playlist </div>
+            <div class=" f15px">Its's easy, we'll help you </div>
+            <a @*href="#create_music_playlist" *@ href="#collection_create_new" onclick="$('.CreateCollectionSaved').attr('CreateMode','Home')" class="modal-trigger organicmodal btn blue white-text brds20px waves-effect bold btn_smt mtb12px managediv">CREATE PLAYLIST</a>
+        </div>
+        <ul class="tabs shadow_softele mb10px">
+            <li class="tab"><a href="#musicplaylist_personal" class="active">Personal</a></li>
+            <li class="tab"><a href="#musicplaylist_friends">Friends</a></li>
+            <li class="tab"><a href="#musicplaylist_public">Public</a></li>
+
+
+        </ul>
+        <div id="musicplaylist_personal">
+            <div class="row">
+                <div class="col s12">
+
+                    <div class="linkactive_a_op">
+                        <a @*href="#create_music_playlist" *@ href="#collection_create_new" onclick="$('.CreateCollectionSaved').attr('CreateMode','Home')" class="modal-trigger organicmodal mb8px wave-effect black-text  d-flex alignv managediv">
+                            <div class="box50px mr8px  black-text d-flex justc  alignv">
+                                <i class="material-icons vam">add</i>
+                            </div>
+
+                            <div class="fg1">
+                                <div class=" f17px bold">Create playlist</div>
+
+                            </div>
+
+                        </a>
+                        <a href="#musicalbum" class="modal-trigger mb8px   black-text d-flex alignv waves-effect OpenMusicAlbum" rowid="1" ResultTypeID="-1" id="">
+                            <div class="box50px mr8px grd3  d-flex justc brds5px    alignv">
+                                <i class="material-icons vam white-text">favorite</i>
+                            </div>
+
+                            <div class="fg1">
+                                <div class=" f15px bold">Liked Songs</div>
+                                <div class=" f13px bold4">
+                                    <span>{{likes_mediapage.MediaLike}}</span>
+                                    <span ng-if="likes_mediapage.MediaLike==null">0</span>
+                                    songs
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                        <div class="d-flex alignv mb8px" ng-repeat="x in SavedItemDetails" ng-if="x.VisibilityName=='Only me'">
+                            <a href="#musicalbum" class="modal-trigger fg1 waves-effect black-text d-flex alignv OpenMusicAlbum" rowid="1" ResultTypeID="0" id="{{x.AlbumID}}">
+                                <img ng-src="{{x.AlbumPic}}" height="50" width="50" alt_firstleter="{{x.AlbumName.trim().substring(0, 1)}}" class="mw50px brds5px   vam coversize mr8px ">
+                                <div class="fg1">
+                                    <div class=" bold f15px text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                                    <div class=" f13px bold4 text_ellipse1lines">{{x.VisibilityName}}</div>
+                                </div>
+
+                            </a>
+                            <a href="#managecollection" class="modal-trigger box30px mw30px circle waves-effect point-flex material-icons ManagePlaylist" ng-if="x.IsContributor=='1'" IsContributor="{{x.IsContributor}}" IsAdmin="{{x.IsAdmin}}" AlbumID="{{x.AlbumID}}" AlbumName="{{x.AlbumName}}">more_vert</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="musicplaylist_friends">
+            <div class="row">
+                <div class="col s12">
+                    <div class="mtb10px">
+                        <div class="d-flex alignv mb8px" ng-repeat="x in SavedItemDetails" ng-if="x.VisibilityName=='Friends'">
+                            <a href="#musicalbum" class="modal-trigger fg1 waves-effect black-text d-flex alignv OpenMusicAlbum" rowid="1" ResultTypeID="0" id="{{x.AlbumID}}">
+                                <img ng-src="{{x.AlbumPic}}" height="50" width="50" alt_firstleter="{{x.AlbumName.trim().substring(0, 1)}}" class="mw50px brds5px   vam coversize mr8px ">
+                                <div class="fg1">
+                                    <div class=" bold f15px text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                                    <div class=" f13px bold4 text_ellipse1lines">{{x.VisibilityName}}</div>
+                                </div>
+                            </a>
+                            <a href="#managecollection" class="modal-trigger box30px mw30px circle waves-effect point-flex material-icons ManagePlaylist" ng-if="x.IsContributor=='1'" IsContributor="{{x.IsContributor}}" IsAdmin="{{x.IsAdmin}}" AlbumID="{{x.AlbumID}}">more_vert</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div id="musicplaylist_public">
+            <div class="row">
+                <div class="col s12">
+                    <div class="mtb10px">
+                        <div class="d-flex alignv mb8px" ng-repeat="x in SavedItemDetails" ng-if="x.VisibilityName=='Public'">
+                            <a href="#musicalbum" class="modal-trigger fg1 waves-effect black-text d-flex alignv OpenMusicAlbum" rowid="1" ResultTypeID="0" id="{{x.AlbumID}}">
+                                <img ng-src="{{x.AlbumPic}}" height="50" width="50" alt_firstleter="{{x.AlbumName.trim().substring(0, 1)}}" class="mw50px brds5px   vam coversize mr8px ">
+                                <div class="fg1">
+                                    <div class=" bold f15px text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                                    <div class=" f13px bold4 text_ellipse1lines">{{x.VisibilityName}}</div>
+                                </div>
+                            </a>
+                            <a href="#managecollection" class="modal-trigger box30px mw30px circle waves-effect point-flex material-icons ManagePlaylist" ng-if="x.IsContributor=='1'" IsContributor="{{x.IsContributor}}" IsAdmin="{{x.IsAdmin}}" AlbumID="{{x.AlbumID}}">more_vert</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="modal right-sheet white" id="musicalbum">
+        <div class="stickytop white z4 d-flex alignv topleft0px  padding10px RemoveAlbumLoader">
+            <a href="#!" class="modal-close box30px shadow_softele mw35px brds5px waves-effect white point-flex" zms="" style=""><i class="material-icons">chevron_left</i></a>
+
+            <div class="fg1 bold mlr10px center-align"></div>
+            <div class="bold mlr10px center-align musicName"></div>
+            <img class="box35px circle  mw35px musicImage">
+
+        </div>
+        <div class="centerlize LoaderDivAlbum">
+            <i class="fa fa-spinner fa-2x fa-spin"></i>
+        </div>
+        <div class="row ContentDivAlbum hide">
+            <div class="col s12">
+                <div class="relative bged row" dompx_value="2" dompx_prop="height" ng-if="SingleMedia_search.ResultTypeID!='4'&&SingleMedia_search.ResultTypeID!='-1'&&SingleMedia_search.ResultTypeID!='0'">
+                    <img ng-if="SingleMedia_search._SingleMediaSearch[0].AlbumPic!=''" ng-src="{{SingleMedia_search._SingleMediaSearch[0].AlbumPic}}" class="coversize z-depth-1 w100 grdrainbow" dompx_prop="height" dompx_value="2">
+                    <img src="../workplace_resfile/images/icons/audiothummail.png" ng-if="SingleMedia_search._SingleMediaSearch[0].AlbumPic==''" class="coversize z-depth-1 w100 grdrainbow" dompx_prop="height" dompx_value="2">
+
+                    <div class="bottomleft0px padding10px alignv d-flex w100 absolute bg_trns_b_t_exlight">
+                        <div class="fg1 white-text ">
+                            <div class="bold f20px text_ellipse1lines" ng-bind-html="SingleMedia_search._SingleMediaSearch[0].AlbumName | trust" compile-html></div>
+                            <div class="bold4 f15px  _ellipse1lines">  {{SingleMedia_search._SingleMediaAlbum[0].MediaTagType}}<span> by </span>{{SingleMedia_search._SingleMediaAlbum[0].Title}} </div>
+                            @*<div class="bold4 f15px  _ellipse1lines">    {{SingleMedia_search._SingleMediaSearch[0].AlbumCategory}}<span class="withdot_before" ng-if="SingleMedia_search._SingleMediaSearch[0].Tracks!=0">{{SingleMedia_search._SingleMediaSearch[0].Tracks}} Tracks</span>  </div>*@
+
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Post_Like" reaction="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Post_Like" reaction="no_reaction" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative bged row" dompx_value="2" dompx_prop="height" ng-if="SingleMedia_search.ResultTypeID=='4'">
+                    <img ng-if="SingleMedia_search._SingleMediaSearch[0].ArtistImage!=''" ng-src="{{SingleMedia_search._SingleMediaSearch[0].ArtistImage}}" alt_firstleter="{{SingleMedia_search._SingleMediaSearch[0].Title.trim().substring(0,1)}}" class="coversize z-depth-1  w100 grdrainbow" dompx_prop="height" dompx_value="2">
+                    <img src="../../workplace_resfile/images/transparent_img.png" ng-if="SingleMedia_search._SingleMediaSearch[0].ArtistImage==''" alt_firstleter="{{SingleMedia_search._SingleMediaSearch[0].Title.trim().substring(0,1)}}" class="coversize z-depth-1 w100 grdrainbow" dompx_prop="height" dompx_value="2">
+
+                    <div class="bottomleft0px padding10px alignv d-flex w100 absolute bg_trns_b_t_exlight">
+                        <div class="fg1 white-text ">
+                            <div class="bold f20px text_ellipse1lines" ng-bind-html="SingleMedia_search._SingleMediaSearch[0].Title | trust" compile-html></div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Post_Like" reaction="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Post_Like" reaction="no_reaction" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative bged row" dompx_value="2" dompx_prop="height" ng-if="SingleMedia_search.ResultTypeID=='-1' || SingleMedia_search.ResultTypeID=='0'">
+                    <img ng-if="SingleMedia_search._SingleMediaSearch[0].AlbumPic!=''" ng-src="{{SingleMedia_search._SingleMediaSearch[0].AlbumPic}}" alt_firstleter="{{SingleMedia_search._SingleMediaSearch[0].AlbumName.trim().substring(0, 1)}}" class="coversize z-depth-1 w100 grdrainbow" dompx_prop="height" dompx_value="2">
+                    <img src="../workplace_resfile/images/icons/audiothummail.png" ng-if="SingleMedia_search._SingleMediaSearch[0].AlbumPic==''" class="coversize z-depth-1 w100 grdrainbow" dompx_prop="height" dompx_value="2">
+
+                    <div class="bottomleft0px padding10px alignv d-flex w100 absolute bg_trns_b_t_exlight">
+                        <div class="fg1 white-text ">
+                            <div class="bold f20px text_ellipse1lines" ng-bind-html="SingleMedia_search._SingleMediaSearch[0].AlbumName | trust" compile-html></div>
+                            @*<div class="bold4 f15px  _ellipse1lines">  {{SingleMedia_search._SingleMediaAlbum[0].MediaTagType}}<span> by </span>{{SingleMedia_search._SingleMediaAlbum[0].Title}} </div>*@
+                            @*<div class="bold4 f15px  _ellipse1lines">    {{SingleMedia_search._SingleMediaSearch[0].AlbumCategory}}<span class="withdot_before" ng-if="SingleMedia_search._SingleMediaSearch[0].Tracks!=0">{{SingleMedia_search._SingleMediaSearch[0].Tracks}} Tracks</span>  </div>*@
+
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Post_Like" reaction="{{SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="SingleMedia_search._SingleMediaSearch[0]._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Post_Like" reaction="no_reaction" FeedID="{{SingleMedia_search._SingleMediaSearch[0].FeedIDforAlbumPage}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons white-text vam">favorite_border </i></div>
+                            <div class="cr_active"> <i class="material-icons red-text vam">favorite </i> </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grey-text text-darken-1 bold center-align" ng-if="SingleMedia_search.ResultTypeID!='4'">
+                    <span class="withdot_after" ng-if="SingleMedia_search._SingleMediaSearch[0].AlbumCategory!=''">{{SingleMedia_search._SingleMediaSearch[0].AlbumCategory}}</span><span class="" ng-if="SingleMedia_search._SingleMediaSearch[0].Tracks!=0">{{SingleMedia_search._SingleMediaSearch[0].Tracks}} Tracks</span>
+                </div>
+                <div class="center-align mtb15px">
+                    <a href="#!" class="btn brds20px waves-effect bold QueuePlayAll" FeedAlbumID="{{SingleMedia_search._SingleMediaSearch[0].FeedAlbumID}}" ng-if="SingleMedia_search._SingleMediaSearchList.length>1">Play All</a>
+                </div>
+                <div id="TracksDivHeight">
+                    <div class="d-flex mb10px audioSelf_Valuebox  z-depth-1 paddinglr5px brds5px alignv  relative  paddingtb10px bordertop1pxed brds5px TracksDivHeight" ng-repeat="x in SingleMedia_search._SingleMediaSearchList" PageNo="{{x.PageNo}}">
+                        <a href="#!" class="fg1 black-text d-flex OpenSingleTrack InsertQueueView" TrackFeedID="{{x.TrackFeedID}}" TrackID="{{x.TrackID}}" TrackTitle="{{x.TrackTitle}}" Label="{{x.Label}}" CopyrightText="{{x.CopyrightText}}" TrackReleaseDate="{{x.TrackReleaseDate}}" Vlink="{{x.Vlink}}" LabelURL="{{x.LabelURL}}" TrackPic="{{x.TrackPic}}" Track="{{x.Track}}" TrackOriginalAlbum="{{x.TrackOriginalAlbum}}" AlbumPic="{{x.AlbumPic}}" TrackOriginalAlbumPic="{{x.TrackOriginalAlbumPic}}" TrackLyrics="{{x.TrackLyrics}}" TrackRelDate="{{x.TrackRelDate}}">
+                            <img ng-src="{{x.TrackPic}}" class="box50px  vam circle mw50px coversize mr10px">
+                            <div class="fg1">
+                                <div class="f13px bold text_ellipse1lines" ng-bind-html="x.TrackTitle | trust" compile-html></div>
+                                <div class="f10px bold4 text_ellipse1lines">{{x.TrackOriginalAlbum}}<span class="withdot_before">{{x.TrackLanguage}}</span></div>
+                                <div class="f10px bold4 text_ellipse1lines" ng-repeat="y in SingleMedia_search._SingleMediaDetails" ng-if="y.TrackFeedID == x.TrackFeedID && y.MediaTagType=='Singer'">{{y.Artists}}</div>
+                            </div>
+                        </a>
+
+                        @*<div class="box35px mr10px blue-text cr_toggle waves-effect mw35px circle point-flex" zms="">
+                    <input type="checkbox" class="cr_input">
+                    <div class="cr_default">  <i class="material-icons vam">favorite_border </i> </div>
+                    <div class="cr_active">  <i class="material-icons vam scalezero">favorite </i> </div>
+                </div>*@
+                        <a href="#moreoption_musicqueue" class="box35px modal-trigger mr10px material-icons waves-effect mw35px circle point-flex QueueThreedot" TrackFeedID="{{x.TrackFeedID}}" Track="{{x.Track}}" TrackPic="{{x.TrackPic}}" TrackTitle="{{x.TrackTitle}}" Music="" AlbumName="{{x.TrackOriginalAlbum}}" AlbumID="{{x.AlbumID}}" zms>
+                            more_horiz
+                        </a>
+                        <a href="#!" class="box35px ml5px  getaudioselfvalue     waves-effect shadow_softele mw35px circle point-flex" zms audio_reciever_self="{{x.Track}}" style="">
+
+                            <i class="fa fa-play  vam songmode_icon"></i>
+                        </a>
+                        <div class="mzero  absolute bottomleft0px w100">
+                            <div class="rangeslider thumb_off   onvalue_range"><div class="range_timeline brds30px grdrainbow"></div><input type="range" class="range_striker norunner audioself-range" min="0" max="100" value="0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding12px point-flex grey-text text-darken-1 grey mb8px brds5px lighten-4 f15px" ng-if="SingleMedia_search._SingleMediaSearchList.length<1">
+                    <div class="center-align"><i class="fa fa-music mb5px f25px" aria-hidden="true"></i><br>No Tracks</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="fixed-action-btn left toolbar onselfDiscoaudio toolbar-shadow toolbar100px circle overflow_hidden  modal mzero nobg top_unset wfc" bodyscrollmodal="true" backdrop-overlay="false" modal-overlay="false" id="musicplayerwidget">
+      
+        <a class="btn-floating btn-large  white z-depth-3">
+            <div class="discolight z1 opacity_1 nobg circle musicdisco_ref">
+                <img src="~/workplace_resfile/images/icons/musicblink.gif" class="wh100 coversize">
+            </div>
+            <img src="https://cdn.grapevine.work/grapevine.work/IMG_FeedChannelLogo/Spin Music.jpeg" class="wh100 absolute topleft0px wh100 MiniPlayerImage">
+            <i class="large material-icons blue-text">music_note</i>
+        </a>
+        <ul class="z-depth-1 bgsoftgrey">
+            <li class="d-flex flex_col padding10px">
+                <div class="w100 d-flex alignv">
+
+                    <img src="~/workplace_resfile/images/icons/spinmusic_icon.jpeg" class="box40px mw40px shadow_softele brds5px topleft0px wh100 coversize MiniPlayerImage">
+                    <a href="#musicqueue" class="mauto modal-trigger box35px mw35px circle point-flex  shadow_softele OpenQueue  waves-light-white" zms><i class="material-icons blue-text">queue_music</i></a>
+                    <a class="mauto  box35px mw35px circle point-flex  shadow_softele  waves-light-white SingleMusicPlayerPrevBtn" zms><i class="fa fa-step-backward blue-text f15px " aria-hidden="true"></i></a>
+                    <a class="box35px circle mw35px mauto shadow_softele blue-text  waves-effect waves-light-white   point-flex  musicpalypause_ref">  <i class="fa fa-play f15px vam blue-text"></i> </a>
+                    <a class="mauto circle  box35px mw35px point-flex   shadow_softele  waves-light-white SingleMusicPlayerNextBtn" zms><i class="fa fa-step-forward blue-text f15px " aria-hidden="true"></i></a>
+                    <a class="mauto circle  box35px mw35px point-flex   shadow_softele musicplayer_close  waves-light-white modal-close" zms><i class="material-icons red-text">stop</i></a>
+                </div>
+                <div class="w100 d-flex alignv paddingtb10px">
+                    <div class="fg1 whitespace_nowrap shadow_text_black audioself-currentime mymusicref_currenttime">00:00</div>
+                    <div class="rangeslider mlr10px shadow_insetsoftele soft--rangeslider mr10px onvalue_range  brds20px"><div class="range_timeline brds30px grdrainbow mymusicref_rangtimeline"></div><input type="range" class="range_striker  browser-default norunner  mymusicref_range" min="0" max="100" value=""></div>
+                    <div class="fg1 whitespace_nowrap shadow_text_black audioself-duration mymusicref_duration">00:00</div>
+                    <a href="#musicplayscreen" class="box35px modal-trigger blue-text waves-effect ml5px circle mw35px point-flex cirlce">
+                        <i class="fa fa-expand" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </li>
+        </ul>
+          
+    </div>
+
+    <div class="modal right-sheet white" id="musicsonginfo">
+        <div ng-repeat="x in SingleMusicDetails._FeedMediaQueue | limitTo:1">
+            <div class="stickytop w100 mb10px">
+                <div class="relative bged" dompx_value="2" dompx_prop="height">
+                    <div class="absolute z4 d-flex topleft0px padding10px">
+                        <a href="#!" class="box30px z-depth-5 mw35px  brds5px waves-effect  white point-flex modal-close" zms=""><i class="material-icons">chevron_left</i></a>
+                    </div>
+                    <img  ng-src="{{x.TrackPic}}" class="coversize  shadow_softele  z-depth-1  w100 grdrainbow" dompx_prop="height" dompx_value="2">
+
+                    <div class="bottomleft0px padding10px alignv d-flex w100 absolute bg_trns_b_t_exlight">
+                        <div class="fg1 white-text ">
+                            <div class="bold f20px text_ellipse2lines">
+                                {{x.TrackTitle}}
+                            </div>
+                            <div class="bold4 f15px d-flex">
+                                <img  ng-src="{{x.AlbumPic}}" class="circle box25px mw25px coversize">
+                                <div class="ml5px bold4 alignv_s">
+                                    {{x.TrackOriginalAlbum}}
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{x._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Post_Like" reaction="{{x._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" checked class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                        <div class="box30px mauto grey-text text-darken-1 cr_toggle waves-effect mw30px circle point-flex like_post emojibox" ng-if="x._Feed_Like_Reactions.MyLikeTypeID=='0'" LikeTypeID="3" liketype="Post_Like" reaction="no_reaction" FeedID="{{x.TrackFeedID}}" ObjectID="0" zms>
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_default"> <i class="material-icons vam">favorite_border </i> </div>
+                            <div class="cr_active">  <i class="material-icons red-text vam">favorite</i> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s12">
+                    <div class="white d-flex padding10px alignv">
+                        <div class="f25px bold blue-text fg1">Song Info</div>
+                    </div>
+                    <div class="padding10px mb20px z-depth-1 grdrightcornershadeblue brds5px">
+                        <div class="shadow_text_black mb15px text_ellipse2lines grey-text text-darken-4  f17px bold4">Details</div>
+                        <div class="fg1 bold4 f15px">
+                            <span>Released - <span>{{x.TrackRelDate}}</span></span>,
+                            <span>Play Time - <span>{{x.PlayDuration}}</span></span>,
+                            <span> {{x.TrackLanguage}}</span>,
+                            <span ng-bind-html="x.CopyrightText | trust" compile-html></span>
+
+                        </div>
+                    </div>
+                    <a href="#musiclyrics" class="padding10px   shadow_text_black text_ellipse2lines grey-text text-darken-4  f17px bold4 mb20px modal-trigger d-flex z-depth-1  grdrightcornershadeblue  brds5px">
+                        <div class="fg1">Lyrics</div>
+                        <i class="material-icons">chevron_right</i>
+                    </a>
+                    <div class="padding10px mb20px  z-depth-1  grdrightcornershadeblue brds5px">
+                        <div class="shadow_text_black mb15px text_ellipse2lines grey-text text-darken-4  f17px bold4">Singer (s)</div>
+                        <div class="row mb0-im d-flex wrap" ng-repeat="y in SingleMusicDetails._SingleMediaDetails" ng-if="y.MediaTagType=='Singer'">
+                            <a href="#musicalbum" class="modal-trigger col s6 mzero OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}">
+                                <div class="d-flex mb10px black-text">
+                                    <img ng-src="{{z.ArtistPics}}" alt_firstleter="{{z.Artists.trim().substring(0, 1)}}" class="mr10px coversize circle box50px mw50px">
+                                    <div class="bold4 f15px fg1 alignv_s">
+                                        {{z.Artists}}
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="padding10px mb20px  z-depth-1  grdrightcornershadeblue brds5px">
+                        <div class="shadow_text_black mb15px text_ellipse2lines grey-text text-darken-4  f17px bold4">Director (s)</div>
+                        <div class="row mb0-im d-flex wrap" ng-repeat="y in SingleMusicDetails._SingleMediaDetails" ng-if="y.MediaTagType=='Music'">
+                            <a href="#musicalbum" class="modal-trigger col s6 mzero OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}">
+                                <div class="d-flex mb10px black-text">
+                                    <img ng-src="{{z.ArtistPics}}" alt_firstleter="{{z.Artists.trim().substring(0, 1)}}" class="mr10px coversize circle box50px mw50px">
+                                    <div class="bold4 f15px fg1 alignv_s">
+                                        {{z.Artists}}
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="padding10px mb20px  z-depth-1  grdrightcornershadeblue brds5px">
+                        <div class="shadow_text_black mb15px text_ellipse2lines grey-text text-darken-4  f17px bold4"> Cast</div>
+                        <div class="row mb0-im d-flex wrap" ng-repeat="y in SingleMusicDetails._SingleMediaDetails" ng-if="y.MediaTagType=='Actor'">
+                            <a href="#musicalbum" class="modal-trigger col s6 mzero OpenMusicAlbum" ng-repeat="z in y._ArtistDetails" Artists="{{z.Artists}}" rowid="1" ResultTypeID="4" id="{{z.ArtistID}}">
+                                <div class="d-flex mb10px black-text">
+                                    <img ng-src="{{z.ArtistPics}}" alt_firstleter="{{z.Artists.trim().substring(0, 1)}}" class="mr10px coversize circle box50px mw50px">
+                                    <div class="bold4 f15px fg1 alignv_s">
+                                        {{z.Artists}}
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="musiclyrics">
+        <div class="stickytop white z4 d-flex alignv topleft0px  padding10px">
+            <a href="#!" class="box30px shadow_softele mr10px mw35px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons ">chevron_left</i></a>
+            <div class="fg1 bold ml10px text_ellipse1lines">Lyrics - {{SingleMusicPlayer._FeedMediaQueue[0].TrackTitle}}</div>
+        </div>
+        <div class="row mt10px">
+            <div class="col bold4 s12">
+                <div class="onempanses_show" ng-bind-html="SingleMusicPlayer._FeedMediaQueue[0].TrackLyrics | trust" compile-html></div>
+                <div class="anses centerlize d-none wh100">
+                    <div class="wh100 point-flex alignv flex_col">
+                        <img src="~/workplace_resfile/images/icons/lyrics.png" class="actualsize" height="100" />
+
+                        <div class="bold grey-text mt10">No Lyrics</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="musicqueue">
+        <div class="d-flex flex_col wh100">
+            <div class="mh50vh bg_tran_black_light"></div>
+            <div class="fg1 white w100 upwardeffect brds15pxlrt">
+                <div class="stickytop white z4 d-flex overflow-hidden alignv topleft0px mb10px padding10px">
+                    <a href="#!" class="box30px shadow_softele mr10px mw35px brds5px waves-effect white point-flex modal-close"><i class="material-icons">close</i></a>
+                    <div class="fg1 bold mlr10px">Your Queue</div>
+                    <a href="#!" class="bold  border1pxinherit waves-effect  d-flex alignv  paddinglr5px brds20px" id="ClearMusicQueue">
+                        <i class="material-icons vam f15px mr5px">clear_all</i> Clear Queue
+                    </a>
+                    <a href="#!" class="bold  border1pxinherit waves-effect ml5px  d-flex alignv  paddinglr5px brds20px SaveAsQueueToPlaylist">
+                        Save As
+                    </a>
+                </div>
+                <div class="padding10px d-flex alignv" ng-repeat="x in QueueDetails._FeedMediaQueue | limitTo:1">
+                    <img  ng-src="{{x.TrackPic}}" class="box50px vam circle mw50px coversize mr10px">
+                    <div class="fg1">
+                        <div class="f20px bold" ng-bind-html="x.TrackTitle | trust" compile-html></div>
+                        <div class="f15px grey-text text-darken-1 bold4" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                        <div class="f15px grey-text text-darken-1 bold4" ng-bind-html="x.Music | trust" compile-html></div>
+                    </div>
+                    <a class="box35px circle mw35px mauto shadow_softele blue-text  waves-effect waves-light-white   point-flex  musicpalypause_ref" ng-click="CheckQueueSong(x.TrackFeedID)" TrackFeedID="{{x.TrackFeedID}}">  <i class="fa fa-play f15px vam blue-text"></i> </a>
+
+                    <a href="#moreoption_musicqueue" class="box30px shadow_softele modal-trigger  mw35px brds5px waves-effect white point-flex QueueThreedot" TrackTitle="{{x.TrackTitle}}" Music="{{x.Music}}" AlbumName="{{x.AlbumName}}" TrackPic="{{x.TrackPic}}" TrackFeedID="{{x.TrackFeedID}}" AlbumID="{{x.AlbumID}}" zms=""><i class="material-icons">more_horiz </i></a>
+                </div>
+                <div class="padding10px">
+
+                    <div class="d-flex brds5px padding5pxtb borderbottom1pxed alignv overflow_hidden   brds5px" ng-repeat="x in QueueDetails._FeedMediaQueue" ng-if="$index!='0'">
+                        <a href="#!" class="modal-trigger fg1 black-text waves-effect alignv d-flex InsertQueueView" TrackFeedID="{{x.TrackFeedID}}">
+                            <img  ng-src="{{x.TrackPic}}" class="box50px vam brds5px mw50px coversize mr10px">
+                            <div class="fg1">
+                                <div class="f13px bold text_ellipse1lines" ng-bind-html="x.TrackTitle | trust" compile-html></div>
+                                <div class="f10px bold4 text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                                <div class="f10px bold4 text_ellipse1lines" ng-bind-html="x.Music | trust" compile-html></div>
+                            </div>
+                        </a>
+                        <a href="#!" class="box35px ml10px material-icons f15px waves-effect    grey-text text-darken-1 mw35px circle point-flex ClearSingleMusicQueue" TrackFeedID="{{x.TrackFeedID}}">close</a>
+                        <a href="#!" class="box35px ml10px material-icons   grey-text text-darken-1 mw35px circle point-flex">reorder</a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh" backdrop-overlay="false" id="moreoption_musicqueue">
+        <div class="d-flex flex_col wh100">
+            <div class=" bg_tran_black_light"></div>
+            <div class="fg1 paddinglr10px d-flex flex_col alignv just_fend w100 upwardeffect ">
+                <div class="padding10px white w100 brds15pxlrt borderbottom1pxed d-flex alignv">
+                    <img  class="circle box50px mw50px mr10px coversize QueueDTrackPic">
+                    <div class="fg1">
+                        <div class="f20px bold text_ellipse1lines QueueDTitle"></div>
+                        <div class="f15px grey-text text_ellipse1lines text-darken-1 bold4 QueueDAlbumName"></div>
+                        <div class="f15px grey-text text_ellipse1lines text-darken-1 bold4 QueueDMusic"></div>
+                    </div>
+
+                </div>
+                <div class="padding10px w100 white">
+
+                    <div class="d-flex alignv brds5px modal-close waves-effect cr_toggle padding10px5px black-text">
+                        <input type="checkbox" class="cr_input QueueMusicPlaylistFeedID AddtoMusicPlaylist" FeedObjectTypeID="13">
+                        <div class="cr_default">  <i class="material-icons vam">playlist_add </i> </div>
+                        <div class="cr_active">  <i class="material-icons blue-text vam scalezero">playlist_add_check </i> </div>
+                        <div class="ml5px bold4 f15px">Save as</div>
+                    </div>
+                    <a href="#sharepost" class="d-flex alignv brds5px modal-trigger waves-effect padding10px5px black-text ShareMusicFile ShareFeed">
+                        <canvas class="grpv-icons grpv-share coversize mr10px  vam black darken-1" height="25" width="25"></canvas>
+                        <div class="ml5px bold4 f15px">Share</div>
+
+                    </a>
+                    <div class="divider"></div>
+                    <a href="#musicsonginfo" class="d-flex modal-trigger alignv brds5px modal-close waves-effect padding10px5px black-text GetDetailsOnTrackFeedID">
+                        <i class="material-icons mr10px">music_note</i>
+                        <div class="ml5px bold4 f15px fg1">Details</div>
+                        <i class="material-icons">chevron_right</i>
+
+                    </a>
+                    <a href="#musicalbum" class="modal-trigger d-flex alignv brds5px modal-close waves-effect padding10px5px black-text OpenMusicAlbum IdAlbum" rowid="1" ResultTypeID="1" id="">
+                        <i class="material-icons mr10px">album</i>
+                        <div class="ml5px bold4 fg1 f15px">More from Album</div>
+                        <i class="material-icons">chevron_right</i>
+                    </a>
+                </div>
+                <a class="mtb10px blue w100 modal-close white-text modal-close padding10px btn_smt bold point-flex waves-effect waves-light">Cancel</a>
+
+
+            </div>
+        </div>
+
+    </div>
+    <div class="modal white center-sheet darken-4" id="create_music_playlist">
+        <div class="modal-content">
+            <div class="center-align">
+                <p class="f20px">Give your playlist a name</p>
+                <input type="text" class="border1pxed shadow_none mb15px center-align mb20px" id="MusicPlaylistName" placeholder="type playlist name">
+
+                <a class="btn-flat modal-close waves-effect bold">CANCEL</a>
+                <a href="#musicsearch" class="modal-trigger btn-flat bold modal-close waves-effect c_green CreateMusicPlaylist" AlbumID="0">CREATE</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,1186 @@
+﻿
+
+<div class="col s12">
+
+    @*.......work....*@
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12" ng-if="WorkInfo.length>0">
+        <p class="bold_ex f17px c_black   mtb5px">Work</p>
+        <a href="#addworkplace" class="d-block waves-effect f15px modal-trigger paddding5px12px row mb0-im" ng-click="AddWorkDetails()" PopUpIdFor="Work" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px">
+                <div class="material-icons-outlined f20px box35px black-text padding8px grey lighten-2 circle mr10px circular_with_title">card_travel</div>
+                <div class="fg1 fwcheckactive bold ng-binding">Add Work Experience</div>
+            </div>
+        </a>
+        <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in WorkInfo | unique:'name'">
+            @*<img src="../workplace_resfile/images/icons/user_work_icon.png" class="box35px vam coversize mr10px">*@
+
+
+
+            <img src="../workplace_resfile/images/icons/user_work_icon.png" ng-if="x.companylogo==''" alt_firstleter="{{x.name.trim().SubString(0,1)}}" class="box35px vam coversize mr10px">
+            <img ng-src="{{x.companylogo}}" ng-if="x.companylogo!=''" class="box35px vam coversize mr10px">
+            <div class="fg1 d-block wrap w100_div">
+
+                <div class="d-block mb10px">
+                    <div class="bold6 f15px mb2px">{{x.name}}</div>
+                    <div class="f14px black-text hide"> {{x.startyearmonth}} {{x.completionyearmonth!=""?"-":""}} {{x.completionyearmonth}} . {{x.durationperiod}}</div>
+                </div>
+                <div class="d-block" ng-repeat="y in WorkInfo" ng-if="x.name==y.name">
+                    <div class="d-block paddingbottom5px">
+                        <div class="bold6 f15px mb2px relative">
+                            <div class="absolute top grey-text" style="position: absolute;padding: 1px;left: -31px;"><i class="fa fa-circle f10px"></i></div>
+                            {{y.currentdesignation}}
+                        </div>
+                        <div class="f14px black-text relative">
+                            <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.startyearmonth}} {{y.completionyearmonth!=""?"-":""}} {{y.completionyearmonth}}
+
+                        </div>
+
+                        <div class="f14px black-text relative paddingbottom5px d-flex alignv" ng-if="y.employmenttype!=''">
+                            <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.employmenttype}}<span class="f20px d-flex alignv box20px"><span class="mauto f23px mt0" style="line-height: 8px;">.</span></span> {{y.durationperiod}}
+
+                        </div>
+                        <div class="f14px black-text relative pb12px" ng-if="y.industrydescription!=''">
+                            <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.industrydescription}}
+
+                        </div>
+
+                        <div class="f14px black-text relative pb12px" ng-if="y.describework!=''">
+                            <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.describework}}
+
+                        </div>
+
+
+
+                    </div>
+                    @*<div class="d-block paddingbottom5px" ng-if="$last && y.length>1">
+                            <div class="bold6 f14px mb2px relative">
+                                <div class="absolute top grey-text" style="position: absolute;padding: 1px;left: -31px;"><i class="fa fa-circle f10px"></i></div>
+                                {{y.currentdesignation}}
+                            </div>
+                            <div class="f13px black-text relative pb12px">  {{y.startyearmonth}} {{x.completionyearmonth!=""?"-":""}} {{y.completionyearmonth}} . {{y.durationperiod}}</div>
+
+                            <div class="f14px black-text relative pb12px" ng-if="y.employmenttype!=''">
+                                <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.employmenttype}}
+
+                            </div>
+                            <div class="f14px black-text relative pb12px" ng-if="y.industrydescription!=''">
+                                <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.industrydescription}}
+
+                            </div>
+                            <div class="f14px black-text relative pb12px" ng-if="y.describework!=''">
+                                <div class="absolute grey top bottom0" style="position: absolute;padding-left: 1px;left: -26px;"></div> {{y.describework}}
+
+                            </div>
+                        </div>*@
+                </div>
+                @*<div class="fg1 d-flex alignv wrap w100_div mb8px">
+                        <div class="f15px black-text"> <span class="bold"> {{x.workdetails}} </span><span> </span><span class="mlr4px">at</span><span class="bold"> </span><span class="bold"> </span></div>
+                    </div>*@
+                @*<div class="f14px mb5px"><span class="bold6">Skills : </span> Microsoft Azure, Visual Studio, Microsoft Power BI, C#, SQL</div>*@
+            </div>
+
+        </div>
+
+
+
+        <!--<div class="d-flex alignv linkactive paddding5px12px row mb0 borderbottom1pxed hide" ng-repeat="x in WorkInfo">
+            <div class="material-icons-outlined f20px box35px black-text padding8px grey lighten-2 circle mr10px circular_with_title">card_travel</div>-->
+        @*<img src="https://cdn2.iconfinder.com/data/icons/business-and-management-outline-1/24/24_Work_Bag_business_marketing_finance-512.png" height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg>*@
+        <!--<div class="fg1 d-flex alignv wrap w100_div">
+                <div class="f15px black-text"> <span class="ng-binding bold"> {{x.workdetails}}</span><span> </span><span class="mlr4px">at</span><span class="ng-binding bold"> </span><span class="ng-binding bold"> {{x.joining}}</span></div>
+            </div>
+            <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text ShowEditProfilePopUp" PopupId="addworkplace" ng-if="Mode==='Edit'" href="#!">create</a>
+        </div>-->
+    </section>
+    @*.......education....*@
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12" ng-if="EduInfo.length>0">
+        <p class="bold_ex f17px c_black mtb5px">Education</p>
+        <a href="#" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im ShowEducationPop" PopUpIdFor="Education" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <i class="fa fa-mortar-board f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></i>
+                <div class="fg1 fwcheckactive bold ng-binding">Add College</div>
+            </div>
+        </a>
+        <a href="#" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im ShowEducationPop" PopUpIdFor="Education" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <i class="fa fa-mortar-board f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></i>
+                <div class="fg1 fwcheckactive bold ng-binding">Add High School</div>
+            </div>
+        </a>
+        <div ng-if="EduInfo[0].educationqualification!==null">
+            <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in EduInfo | unique:'educationinstitute'">
+                <img src="../workplace_resfile/images/icons/user_education_icon.png" class="box35px vam coversize mr10px">
+                <div class="fg1 d-block alignv wrap w100_div mb8px">
+                    <div class="bold6 f15px mb2px relative">
+                        {{x.educationinstitute}}
+                    </div>
+                    <div class="d-flex alignv wrap w100_div" ng-repeat="y in EduInfo" ng-if="x.educationinstitute==y.educationinstitute">
+                        <div class="f14px black-text bold ng-binding">
+                            {{y.educationqualification1}}{{y.educationdiscipline==""?"":","}}  {{y.educationdiscipline}}{{y.examinationauthority==""?"":","}} {{y.examinationauthority}}
+                        </div>
+
+                        <div class="f13px grey-text mb8px">
+                            {{y.startyearmonth}} {{y.completionyearmonth==""?"":"-"}} {{y.completionyearmonth}} {{y.graduated=="1"?"Graduated":""}}
+                        </div>
+                        <div class="f14px black-text bold ng-binding"></div>
+                        <div class="f13px mb10px" ng-if="y.activitiesnsocieties!=''"><span class="bold6">Activities and Societies : </span> {{y.activitiesnsocieties}}</div>
+                        <div class="f14px black-text bold ng-binding">{{y.edescription}}</div>
+                        <div class="f13px mb10px hide"><span class="bold6">Grade : </span> A</div>
+
+                    </div>
+                </div>
+            </div>
+            @*<div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in EduInfo">
+                    <img src="../workplace_resfile/images/icons/picture.png" class="box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div">
+                        <div class="d-flex alignv">
+                            <div class="f15px black-text bold">{{x.educationqualification}}</div>
+                            <div class="f14px c_ccc">{{x.completionyearmonth}}</div>
+                        </div>
+                    </div>
+                    <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text" ng-if="Mode==='Edit'" href="#!">create</a>
+                </div>*@
+        </div>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px">Places lived</p>
+        <a href="#addcurrentcity" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im hide" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <i class="material-icons  f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">place</i>
+                <div class="fg1 fwcheckactive bold ng-binding">Add City</div>
+            </div>
+        </a>
+        <div class="d-flex linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex alignv borderbottom1pxed w100_div paddingbottom5px">
+                <div class="box35px mw35px blue-grey lighten-3 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto white-text">place</i>
+                </div>
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px black-text">
+                        {{BasicDetail.currentcity}} <span>  </span>
+                    </div>
+                    <div class="f13px c_light_black">Current City</div>
+                </div>
+                <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text" PopUpIdFor="CurrentCity" ng-click="EditCurrentCity();" ng-if="Mode==='Edit'" href="#addcurentcity">create</a>
+            </div>
+        </div>
+        <div class="d-flex linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex alignv borderbottom1pxed w100_div bordernone_lastele paddingbottom5px">
+                @*<i class="material-icons-outlined  f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">place</i>*@
+                <div class="box35px mw35px blue-grey lighten-3 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto white-text">place</i>
+                </div>
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px black-text">
+                        {{BasicDetail.hometown}} <span>  </span>
+                    </div>
+                    <div class="f13px c_light_black ">Hometown</div>
+                </div>
+                <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text" PopUpIdFor="HomeTown" ng-click="EditHometownCity();" ng-if="Mode==='Edit'" href="#addhometown">create</a>
+            </div>
+        </div>
+
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <div class="d-flex alignv">
+            <p class="bold_ex f17px c_black fg1 mtb5px">Contact Info</p>
+            <a class="c_blue bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px grey-text Editname" PopUpIdFor="ContactInfo" ng-if="Mode==='Edit'" href="#Addname">create</a>
+        </div>
+        <a href="#Addname" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im Editname hide" PopUpIdFor="ContactInfo" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">security_update_good</i>
+                </div>
+                @*<div class="material-icons f20px box35px mw35px black-text padding8px grey lighten-2 circle mr10px circular_with_title"></div>*@
+                <div class="fg1 fwcheckactive bold ng-binding">Add phone number confirmation bedge</div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex borderbottom1pxed w100_div paddingbottom5px">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">call</i>
+                </div>
+                @*<span class="material-icons  f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f17px c_black">
+
+                        <div class="f15px black-text"> {{BasicDetail.mobile}}</div>
+                        <div class="f15px c_light_black ">Mobile</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex borderbottom1pxed w100_div paddingbottom5px">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">email</i>
+                </div>
+                @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">email</span>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f17px c_black">
+                        <div class="f15px black-text"> {{BasicDetail.email}}</div>
+                        <div class="f15px c_light_black ">Email</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex borderbottom1pxed w100_div paddingbottom5px">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">person</i>
+                </div>
+                @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">person</span>*@
+                @*<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpkwCh7-HAfdp2zuYqUv9rdui7ZYfPBHPRremoRb39rZSahYA&s" height="25" width="25" class="circle vam coversize mr8px bgf6 mw25px" loadimg>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px black-text">
+                        {{BasicDetail.gender}}
+                    </div>
+                    <div class="f15px c_light_black ">Gender</div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex w100_div">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">place</i>
+                </div>
+                @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">place</span>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px c_black">
+                        <span>{{BasicDetail.address}}</span>
+                    </div>
+                    <div class="f15px c_light_black ">Address</div>
+                </div>
+            </div>
+        </a>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <div class="d-flex alignv">
+            <p class="bold_ex f17px c_black fg1 mtb5px">Basic Info</p>
+            @*<a class="c_blue bold f15px waves-effect modal-trigger f14px mw30px paddinglr2px Editname ShowEditProfilePopUp" PopUpIdFor="BasicInfo" ng-if="Mode==='Edit'" href="#!">Edit</a>*@
+        </div>
+
+        @*<a href="#!" class="d-flex  linkactive paddding5px12px row mb0 w100_div">
+                <div class="d-flex borderbottom1pxed w100_div paddingbottom5px">
+
+                    <span class="material-icons-outlined f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">cake</span>
+                    <div class="fg1 d-flex alignv wrap w100_div">
+                        <div class="bold f15px black-text">
+                            {{BasicDetail.dob}}
+                        </div>
+                        <div class="f15px c_light_black ">Birthday</div>
+                    </div>
+                </div>
+            </a>*@
+
+
+        <div class="d-flex linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex alignv borderbottom1pxed w100_div bordernone_lastele paddingbottom5px">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">cake</i>
+                </div>
+                @*<i class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">cake</i>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px black-text">
+                        {{BasicDetail.dob}} <span>  </span>
+                    </div>
+                    <div class="f15px c_light_black ">Birthday</div>
+                </div>
+                <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text appenddata" PopUpIdFor="HomeTown" ng-if="Mode==='Edit'" href="#dateofbirth">create</a>
+            </div>
+        </div>
+
+        <div class="d-flex linkactive paddding5px12px row mb0 w100_div">
+            <div class="d-flex alignv borderbottom1pxed w100_div bordernone_lastele paddingbottom5px">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">language</i>
+                </div>
+                @*<i class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">language</i>*@
+                <div class="fg1 d-flex alignv wrap w100_div">
+                    <div class="bold f15px black-text">
+                        <span>
+                            {{BasicDetail.language}}
+
+                        </span>
+                        @*<span ng-repeat="x in LangInfo">
+                                {{x.language}}
+                                <span ng-if="LangInfo.length-1 != $index">,</span>
+                            </span>*@
+                    </div>
+                    <div class="f15px c_light_black ">Language</div>
+                </div>
+                <a class="c_blue bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px grey-text GetContactLanguages" ng-if="Mode==='Edit'" href="#addlanguages">create</a>
+            </div>
+        </div>
+
+
+        @*<a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                <div class="d-flex w100_div">
+                    <span class="material-icons-outlined f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">language</span>
+                    <div class="fg1 d-flex alignv wrap w100_div">
+                        <div class="bold f15px black-text">
+                            <span ng-repeat="x in LangInfo">
+                                {{x.language}}
+                                <span ng-if="LangInfo.length-1 != $index">,</span>
+                            </span>
+                        </div>
+                        <div class="f15px c_light_black ">Language</div>
+                    </div>
+                </div>
+            </a>*@
+        @*<a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                    <div class="bold f17px c_black">
+                    </div>
+                    <div class="f15px c_light_black ">Religious Views</div>
+                </div>
+            </a>*@
+    </section>
+
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px">Blood Donations</p>
+        <a href="#" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">security_update_good</i>
+                </div>
+                @*<div class="material-icons f20px box35px mw35px black-text padding8px grey lighten-2 circle mr10px circular_with_title">security_update_good</div>*@
+                <div class="fg1 fwcheckactive bold ng-binding">Add about blood donations</div>
+            </div>
+        </a>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv">
+            <span class="fg1">Followers</span>
+            <a href="#showallfollowers" class="c_blue bold f15px waves-effect modal-trigger ShowAllFollowers" FeedChannelID="{{BasicDetail.feedchannel_id}}">See All</a>
+        </p>
+
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+            <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                <i class="material-icons f23px mauto black-text">person_add</i>
+            </div>
+            @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">person_add</span>*@
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                <div class="bold f15px black-text">
+                    Followed by  <span>{{BasicDetail.followers}}</span> people
+                </div>
+            </div>
+        </a>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12" ng-if="ContactHobbies.length>0">
+        <div class="d-flex alignv mb5px">
+            <p class="bold_ex f17px c_black fg1 mtb5px">Hobbies</p>
+            <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px" href="#hobbies" ng-if="Mode==='Edit'">add</a>
+        </div>
+        <div class="d-block borderbottom1pxed">
+            <div class="d-flex wrap mb8px">
+                <div class="mb5px mr10px grey brds10px lighten-3" ng-repeat="x in ContactHobbies">
+                    <div class="chip blue mzero">
+                        <img ng-src="{{x.hobbyicon}}" class="vam mr8px">
+                        <label class="c_white">{{x.hobby}}</label> <i class="close material-icons RemoveHobbies white-text" ng-if="Mode==='Edit'" HobbyID="{{x.hobbyid}}" ContactID="{{x.contactfeedchannelid}}">close</i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12" ng-if="ContactSkills.length>0">
+        <div class="d-flex alignv mb5px">
+            <p class="bold_ex f17px c_black fg1 mtb5px">Skills</p>
+            <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px GetContactSkillRating" href="#skill" ng-if="Mode==='Edit'">add</a><!-- end ngIf: Mode==='Edit' -->
+        </div>
+        <div class="d-block borderbottom1pxed">
+            <div class="slideritem mb10px">
+                <div class="mr10px waves-effect waves-light-white mwfc center-align heightauto overflow_hidden border1pxinherit grey-text text-lighten-2 padding5px brds5px" ng-repeat="x in ContactSkills">
+                    <i class="close material-icons DeleteSkillRating right0 mr5px absolute f20px black-text" ng-if="Mode==='Edit'" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">close</i>
+                    <img ng-src="{{x.SkillImage}}" class="vam mr8px">
+                    <a href="#!" class="modal-trigger fg1 center-align f13px bold4 padding2px text_ellipse1lines blue-text text-darken-6">{{x.SkillDescription}}</a>
+                    <div class="d-flex alignv mb2px">
+                        <a href="#ratingviewer" class="modal-trigger f13px grey-text paddinglr5px waves-effect text-darken-4 d-block alignv grey brds10px lighten-3 mauto AllSkillUser" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">
+                            <span class="d-block"> {{x.Rating}}   |   {{x.RatingCount}} ratings</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            @*<div class="d-flex wrap mb8px">
+                    <div class="mb5px mr10px grey brds10px lighten-3" ng-repeat="x in ContactSkills">
+                        <div class="chip blue mzero">
+                            <img ng-src="{{x.SkillImage}}" class="vam mr8px">
+                            <label class="c_white">{{x.SkillDescription}}</label>
+
+                            <i class="close material-icons DeleteSkillRating " ng-if="Mode==='Edit'" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">close</i>
+                        </div>
+                        <a href="#{{Mode==='Edit'?'ratingviewer':''}}" class="modal-trigger f13px grey-text paddinglr5px waves-effect  text-darken-4 d-flex alignv AllSkillUser" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">
+                            <span class="">    {{x.Rating}}   |   {{x.RatingCount}} ratings</span>
+                        </a>
+
+                    </div>
+
+                </div>*@
+
+        </div>
+    </section>
+    @*<section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+            <p class="bold_ex f17px c_black mtb5px d-flex alignv">
+                <span class="fg1">Volunteering</span>
+                <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#AddVolunteering_page">add</a>
+                <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger grey-text f20px mw30px paddinglr2px center-align ml5px" href="#!">create</a>
+            </p>
+            <div class="d-block">
+                <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed">
+                    <img src="/workplace_resfile/images/icons/picture.png" class="circle box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div mb8px">
+                        <div class="bold6 f15px mb2px relative">Mentora</div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold">Grupo Boticario</div>
+                            <div class="f13px grey-text">Science and Technology</div>
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold tgneartargetbox">
+                                <span tgneartarget_item="hide" class="">
+                                    Mentora no programa Desenvolve que visa a formacao de futuras pessoas...<a class="d-flex waves-effect mauto blue-text text-oxy" href="#!" tgclass="neartarget">
+                                        <span tgneartarget_item="hide">See More</span>
+                                    </a>
+                                </span>
+                                <span class="upwardeffect hide" tgneartarget_item="hide">﻿Mentora no programa Desenvolve que visa a formacao de futuras pessoas desenvolvedoras, buscando reduzir os gaps de raca e genero na tecnologia no Brasil. Saiba mais sobre o programa: https://desenvolve.grupoboticario.com.br/</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>*@
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv">
+            <span class="fg1">Recommendation</span>
+            @*<a href="#!" class="c_blue bold f15px waves-effect modal-trigger">See All</a>*@
+            <a href="#NewRecommendationmore_popup" class="grey-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" ng-if="Mode==='Edit'">add</a>
+        </p>
+        <div class="d-block">
+            <a href="#RecommendationShowallPending_page" class="waves-effect modal-trigger blue-text border1pxinherit brds30px padding5px10px" RecommendationStatusID="1" Action="Get Given" ng-click="RecommendationShowTab('Get Given','RecommendationReceived');">Show all Pending</a>
+        </div>
+        <div class="d-block">
+            <div class="d-flex alignv white paddingtb10px">
+                <div class="cr_toggle overflow_hidden bold6 f15px">
+                    <input type="radio" class="cr_input" name="Recommendation_tab" tabfor="RecommendationReceived_tab" RecommendationStatusID="2" Action="Get Received" ng-click="RecommendationPublishedShowTab(2,'Get Received','RecommendationReceived');" cr_input_addresspoint="#RecommendationReceived" checked="checked">
+                    <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Received</span></div>
+                    <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Received</span></div>
+                </div>
+                <div class="cr_toggle overflow_hidden bold6 f15px">
+                    <input type="radio" class="cr_input" name="Recommendation_tab" tabfor="RecommendationGiven_tab" RecommendationStatusID="2" Action="Get Given" ng-click="RecommendationPublishedShowTab(2,'Get Given','RecommendationGiven');" cr_input_addresspoint="#RecommendationGiven">
+                    <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Given</span></div>
+                    <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Given</span></div>
+                </div>
+                @*<div class="cr_toggle overflow_hidden bold6 f15px" ng-id="Mode==='Edit'">
+                        <input type="radio" class="cr_input" name="Recommendation_tab" tabfor="RecommendationRequested_tab" RecommendationStatusID="1" Action="Get Received" ng-click="RecommendationShowTab(1,'Get Received','RecommendationRequested');" cr_input_addresspoint="#RecommendationRequested">
+                        <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Requested</span></div>
+                        <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Requested</span></div>
+                    </div>
+                    <div class="cr_toggle overflow_hidden bold6 f15px" ng-id="Mode==='Edit'">
+                        <input type="radio" class="cr_input" name="Recommendation_tab" tabfor="RecommendationRequests_tab" RecommendationStatusID="1" Action="Get Given" ng-click="RecommendationShowTab(1,'Get Given','RecommendationRequests');" cr_input_addresspoint="#RecommendationRequests">
+                        <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Requests</span></div>
+                        <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Requests</span></div>
+                    </div>*@
+            </div>
+            <div class="" id="RecommendationReceived">
+                <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in RecommendationReceivedList">
+                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div mb8px">
+                        <div class="bold6 f15px mb2px relative">
+                            {{x.title}}
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold">
+                                {{x.worktext}}
+                            </div>
+                            <div class="f13px grey-text">
+                                {{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}} {{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold tgneartargetbox">
+                                <span tgneartarget_item="hide" class="">
+                                    {{x.recommendationtext}} {{x.requestmessage}}
+                                    <a class="d-flex waves-effect mauto blue-text text-oxy" href="#!" tgclass="neartarget">
+                                        <span tgneartarget_item="hide">See More</span>
+                                    </a>
+                                </span>
+                                <span class="upwardeffect hide" tgneartarget_item="hide">
+                                    {{x.requestmessage}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="" id="RecommendationGiven" style="display:none;">
+                <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in RecommendationGivenList">
+                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div mb8px">
+                        <div class="bold6 f15px mb2px relative">
+                            {{x.title}}
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold">
+                                {{x.worktext}}
+                            </div>
+                            <div class="f13px grey-text">
+                                {{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}} {{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold tgneartargetbox">
+                                <span tgneartarget_item="hide" class="">
+                                    {{x.requestmessage}}  {{x.recommendationtext}}
+                                    <a class="d-flex waves-effect mauto blue-text text-oxy hide" href="#!" tgclass="neartarget">
+                                        <span tgneartarget_item="hide">See More</span>
+                                    </a>
+                                </span>
+                                <span class="upwardeffect hide" tgneartarget_item="hide">
+                                    {{x.recommendationtext}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="" id="RecommendationRequested" style="display:none;">
+                <div class="right-align mb10px">
+                    <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px" href="#Requestarecommendation_page">add</a>
+                </div>
+                <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in RecommendationRequesteList">
+                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div mb8px mr10px">
+                        <div class="bold6 f15px mb2px relative">
+                            {{x.title}}
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold">
+                                {{x.worktext}}
+                            </div>
+                            <div class="f13px grey-text">
+                                {{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}} {{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold tgneartargetbox">
+                                <span tgneartarget_item="hide" class="">
+                                    {{x.recommendationtext}} {{x.requestmessage}}
+                                    <a class="d-flex waves-effect mauto blue-text text-oxy" href="#!" tgclass="neartarget">
+                                        <span tgneartarget_item="hide">See More</span>
+                                    </a>
+                                </span>
+                                <span class="upwardeffect hide" tgneartarget_item="hide">
+                                    {{x.recommendationtext}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#Requestarecommendation_page" class="bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px green-text right-align">create</a>
+                    <a href="#!" class="red-text bold f15px waves-effect modal-trigger material-icons-outlined f20px mw30px box30px paddinglr2px right-align ml5px">delete</a>
+                </div>
+            </div>
+            <div class="" id="RecommendationRequests" style="display:none;">
+                <div class="right-align">
+                    <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px" href="#!">add</a>
+                </div>
+                <div class="d-flex linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in RecommendationRequests_tabList">
+                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px">
+                    <div class="fg1 d-block alignv wrap w100_div mb8px mr10px">
+                        <div class="bold6 f15px mb2px relative">
+                            {{x.title}}
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold">
+                                {{x.worktext}}
+                            </div>
+                            <div class="f13px grey-text">
+                                {{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}} {{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}
+                            </div>
+                        </div>
+                        <div class="d-flex alignv wrap w100_div mb10px m0_lastele">
+                            <div class="f14px black-text bold tgneartargetbox">
+                                <span tgneartarget_item="hide" class="">
+                                    {{x.recommendationtext}} {{x.requestmessage}}
+                                    <a class="d-flex waves-effect mauto blue-text text-oxy" href="#!" tgclass="neartarget">
+                                        <span tgneartarget_item="hide">See More</span>
+                                    </a>
+                                </span>
+                                <span class="upwardeffect hide" tgneartarget_item="hide">
+                                    {{x.recommendationtext}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#Recommend_page" class="bold f15px waves-effect modal-trigger fa fa-commenting-o f20px mw30px box30px paddinglr2px blue-text right-align"></a>
+                </div>
+            </div>
+
+            <div id="RecommendationShowallPending_page" class="modal right-sheet grey lighten-3">
+                <div class="modal-content no-padding">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="flexgrow1 pageheadertitle user_friendname">Recommendation</div>
+                        <div class="d-block">
+                            <a class="grey-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#NewRecommendationmore_popup">add</a>
+                        </div>
+                    </header>
+                    <div class="d-block white">
+                        <div class="d-flex alignv white paddingtb10px">
+                            <div class="cr_toggle overflow_hidden bold6 f15px">
+                                <input type="radio" class="cr_input" name="RecommendationShowallPending_tab" tabfor="RecommendationShowallPendingReceived_tab" cr_input_addresspoint="#RecommendationShowallPendingReceived" Action="Get Received" ng-click="RecommendationShowTab('Get Received','');">
+                                <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Received</span></div>
+                                <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Received</span></div>
+                            </div>
+                            <div class="cr_toggle overflow_hidden bold6 f15px">
+                                <input type="radio" class="cr_input" name="RecommendationShowallPending_tab" tabfor="RecommendationShowallPendingGiven_tab" Action="Get Given" ng-click="RecommendationShowTab('Get Given','RecommendationGiven');" cr_input_addresspoint="#RecommendationShowallPendingGiven" checked="checked">
+                                <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Given</span></div>
+                                <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Given</span></div>
+                            </div>
+                            @*<div class="cr_toggle overflow_hidden bold6 f15px">
+                            <input type="radio" class="cr_input" name="RecommendationShowallPending_tab" tabfor="RecommendationShowallPending_tab" cr_input_addresspoint="#RecommendationShowallPending" RecommendationStatusID="1" Action="Get Received" ng-click="RecommendationShowTab(1,'Get PendingReceived','');" checked="checked">
+                            <div class="cr_default padding10px border_bt_1pxinherit white-text center-align"><span class="black-text">Pending</span></div>
+                            <div class="cr_active padding10px border_bt_1pxinherit blue-text center-align"><span>Pending</span></div>
+                        </div>*@
+                        </div>
+                        <div class="" id="RecommendationShowallPendingReceived" style="display:none;">
+                            <div class="d-block paddinglr10px left-align" ng-if="RecommendationReceivedList.length>0">
+                                <div class="d-flex paddingtb10px mb0 bottomborder_ccc bordernone_lastele" ng-repeat="x in RecommendationReceivedList">
+
+                                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px z-depth-1">
+                                    <div class="fg1">
+                                        <div class="d-flex aligntop">
+                                            <div class="fg1 d-block alignv wrap w100_div mb8px">
+                                                <div class="f14px black-text relative d-flex alignv"><div class="bold6 f15px mb2px relative mr5px">{{x.title}}</div><div class="f14px grey-text relative d-flex alignv"><a href="#!" class="waves-effect modal-trigger white-text grey darken-2 brds5px paddinglr5px padding2pxtb f12px hide">Requested</a><span class="f20px d-flex alignv box15px-im"><span class="mauto f23px mt0" style="line-height: 2px;">.</span></span>1st</div></div>
+                                                <div class="d-flex alignv wrap w100_div mb8px">
+                                                    <div class="f14px black-text bold">{{x.worktext}}</div>
+                                                    <div class="f14px grey-text">
+                                                        {{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}}{{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="d-flex ml10px">
+                                                <a class="green-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" FeedChannelId="{{x.feedchannelid}}" ng-click="EditRequestRecommendPageSelection()" href="#RecommendationShowallPendingmore_popup">create</a>
+                                                <a class="red-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align ml5px" FeedChannelId="{{x.feedchannelid}}" ng-click="ShowDeleteGivenRecommendation(x.feedchannelid)" href="#Confirmation_RecommendationDelete">delete</a>
+                                                @*<a class="grey-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#RecommendationShowallGivengmore_popup">more_vert</a>*@
+                                            </div>
+                                        </div>
+                                        <div class="d-flex alignv" ng-if="CanEdit=='1'">
+                                            <div class="fg1 d-flex" ng-if="x.recommendationstatusid=='2'">
+                                                <a href="#AllGrapevinemembers_popup" class="waves-effect grey-text text-darken-1 border1pxinherit brds30px paddinglr10px padding2pxtb d-flex alignv f14px">
+                                                    <span class="material-icons f25px mr5px">
+                                                        visibility
+                                                    </span>Public
+                                                </a>
+                                            </div>
+                                            <div class="d-block hide">
+                                                <div class="switch">
+                                                    <label class="d-flex alignv">
+                                                        <span class="f15px left-align d-block bold black-text text-oxy mr10px">off</span>
+                                                        <input type="checkbox">
+                                                        <span class="lever mzero"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <a href="#!" ng-if="x.recommendationstatusid=='1'" ng-click="PublishRecommendation(x.feedchannelid)" class="waves-effect modal-trigger grey-text text-darken-1 border1pxinherit brds30px paddinglr10px padding2pxtb">
+                                                Add to profile
+                                            </a>
+                                        </div>
+                                        <div class="d-flex alignv wrap w100_div mt10px">
+                                            <div class="f14px black-text ng-binding">{{x.recommendationtext}} {{x.requestmessage}} </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="d-block padding20px center-align" ng-if="RecommendationReceivedList.length==0">
+                                <img src="~/workplace_resfile/images/Recommendation_Received_img.png" class="mb10px box150px" />
+                                <div class="f20px">You haven't accepted any recommendations yet</div>
+                            </div>
+                        </div>
+                        <div class="" id="RecommendationShowallPendingGiven" style="display:block;">
+                            <div class="d-block paddinglr10px left-align" ng-if="RecommendationGivenList.length>0">
+                                <div class="d-flex paddingtb10px mb0 bottomborder_ccc bordernone_lastele" ng-repeat="x in RecommendationGivenList">
+                                    <img ng-src="{{x.logo}}" class="circle box35px vam coversize mr10px z-depth-1">
+                                    <div class="fg1">
+                                        <div class="d-flex">
+                                            <div class="fg1 d-block alignv wrap w100_div mb8px">
+                                                <div class="f14px black-text relative d-flex alignv"><div class="bold6 f15px mb2px relative mr5px">{{x.title}}</div><div class="f14px grey-text relative d-flex alignv"><span class="f20px d-flex alignv box15px-im"><span class="mauto f23px mt0" style="line-height: 2px;">.</span></span>1st</div></div>
+                                                <div class="d-flex alignv wrap w100_div mb8px">
+                                                    <div class="f14px black-text bold">{{x.worktext}}</div>
+                                                    <div class="f14px grey-text">{{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}}, {{x.relationshiptext}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex ml10px" ng-if="CanEdit=='1'">
+                                                <a class="green-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" ng-if="x.requestmessage==''" ng-click="EditGivenRecommendation()" FeedChannelId="{{x.feedchannelid}}" href="#RecommendationShowallGivengmore_popup">create</a>
+                                                <a class="red-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align ml5px" FeedChannelId="{{x.feedchannelid}}" ng-click="ShowDeleteGivenRecommendation(x.feedchannelid)" href="#Confirmation_RecommendationDelete">delete</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex alignv" ng-if="CanEdit=='1' && x.requestmessage!='' && x.recommendationstatusid=='1'">
+                                            <a href="#Recommend_page" ng-click="EditGivenRecommendation()" FeedChannelId="{{x.feedchannelid}}" class="waves-effect grey-text text-darken-1 border1pxinherit brds30px modal-trigger paddinglr10px padding2pxtb d-flex alignv f14px">
+                                                Recommend
+                                            </a>
+                                        </div>
+                                        <div class="d-flex alignv wrap w100_div mt10px">
+                                            <div class="f14px black-text">{{x.recommendationtext}} {{x.requestmessage}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-block padding20px center-align" ng-if="RecommendationGivenList.length==0">
+                                <img src="~/workplace_resfile/images/Recommendation_Given_img.png" class="mb10px box150px" />
+                                <div class="block">
+                                    <div class="f20px mb5px">You haven't written any recommendations yet</div>
+                                    <div class="f15px">Help your connections by writing a recommendation</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!--<div class="" id="RecommendationShowallPending">
+                <div class="d-block paddinglr10px">
+
+                    <div class="d-flex paddingtb10px row mb0 bottomborder_ccc" ng-repeat="x in RecommendationReceivedList">
+                        <img src="/workplace_resfile/images/userphotoicon.png" class="circle box35px vam coversize mr10px">
+                        <div class="fg1 d-block alignv wrap w100_div mb8px">
+                            <div class="f14px black-text relative d-flex alignv"><div class="bold6 f15px mb2px relative mr5px">{{x.title}}</div><div class="f14px grey-text relative d-flex alignv"><a href="#!" class="waves-effect modal-trigger white-text green darken-3 brds5px paddinglr5px padding2pxtb f12px">Received</a><span class="f20px d-flex alignv box15px-im"><span class="mauto f23px mt0" style="line-height: 2px;">.</span></span>1st</div></div>
+                            <div class="d-flex alignv wrap w100_div mb8px">
+                                <div class="f14px black-text bold">{{x.worktext}}</div>
+                                <div class="f14px grey-text">{{x.recommendationdate=='' || x.recommendationdate=='01 Jan,1900'?'':x.recommendationdate}} {{x.requestdate=='' || x.requestdate=='01 Jan,1900'?'':x.requestdate}}, {{x.relationshiptext}}</div>
+                            </div><a href="#!" class="waves-effect modal-trigger grey-text text-darken-1 border1pxinherit brds30px paddinglr10px padding2pxtb">Add to profile</a>
+                            <div class="d-flex alignv wrap w100_div mt10px">
+                                <div class="f14px black-text">{{x.recommendationtext}} {{x.requestmessage}}</div>
+                            </div>
+                        </div>
+                        <div class="d-block">
+                            <a class="grey-text bold f23px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#RecommendationShowallPendingmore_popup">more_vert</a>
+                        </div>
+                    </div>-->
+                        @*<div class="d-flex paddingtb10px row mb0 bottomborder_ccc">
+                        <img src="/workplace_resfile/images/userphotoicon.png" class="circle box35px vam coversize mr10px">
+                        <div class="fg1 d-block alignv wrap w100_div mb8px">
+                            <div class="f14px black-text relative d-flex alignv"><div class="bold6 f15px mb2px relative mr5px">Trishna Sharma</div><div class="f14px grey-text relative d-flex alignv"><a href="#!" class="waves-effect modal-trigger white-text grey darken-2 brds5px paddinglr5px padding2pxtb f12px">Requested</a><span class="f20px d-flex alignv box15px-im"><span class="mauto f23px mt0" style="line-height: 2px;">.</span></span>1st</div></div>
+                            <div class="d-flex alignv wrap w100_div mb8px">
+                                <div class="f14px black-text bold">Design Engineer at Inventive It Services</div>
+                                <div class="f14px grey-text">December 16, 2022, Kajal was senior to Trishna but didn't manage Trishna directly</div>
+                            </div>
+                            <a href="#!" class="waves-effect modal-trigger grey-text text-darken-1 border1pxinherit brds30px paddinglr10px padding2pxtb">Recommend</a>
+                        </div>
+                        <div class="d-block">
+                            <a class="grey-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#!">delete</a>
+                        </div>
+                    </div>*@
+                        <!--</div>
+                </div>-->
+                    </div>
+                </div>
+            </div>
+                <div id="Confirmation_RecommendationDelete" class="modal   bottom-sheet mxhight90 brds15pxlrt">
+                    <div class="row padding10px mb0-im">
+                        <div class="f17px col center align mb15px s12 bold4 blue-text text-accent-5 ">
+                            Do you want to Delete ?
+                        </div>
+                        <div class="col s12  padding10px">
+                            <div class="col s6">
+                                <a href="#!" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect" ng-click="DeleteRecommendationData('Delete')">Yes</a>
+                            </div>
+                            <div class="col s6">
+                                <a href="#!" class="btn-flat   grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect" ng-click="CloseConfirmation_RecommendationDeletePopUp()">NO</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @*//---------------more bottom popup-----------------*@
+                <div id="NewRecommendationmore_popup" class="modal bottom-sheet brds15pxlrt mxhight90">
+                    <div class="d-block padding20px">
+                        <div class="d-flex alignv mb15px">
+                            <span class="material-icons-outlined mw30px f20px">
+                                edit
+                            </span>
+                            @*<a href="#Requestarecommendation_page" ng-click="GetRequestRecommendPageSelection()" class="bold fg1 f16px black-text modal-trigger">Ask for a recommendation</a>*@
+                            <a href="#AddRequestarecommendation_page" class="bold fg1 f16px black-text modal-trigger">Ask for a recommendation</a>
+
+                        </div>
+                        <div class="d-flex alignv">
+                            <span class="material-icons-outlined mw30px f20px">
+                                delete
+                            </span>
+                            @*<a href="#Recommend_page" ng-click="GetRecommendPageSelection()" class="bold fg1 f16px black-text modal-trigger">Give recommendation</a>*@
+                            <a href="#Addrecommendation_page" class="bold fg1 f16px black-text modal-trigger">Give recommendation</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="AddRequestarecommendation_page" class="modal right-sheet white">
+                    <header class="pageheader white mt5">
+                        <a href="#!" class="paddingtb10px d-flex alignv" ng-click="CloseAddRequestARecommendationPopUp()"><span class="material-icons f25px">close</span></a>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="d-block padding12pxlr paddingtb10px">
+                            <div class="f18px bold6 mb5px">Ask for a recommendation</div>
+                            <div class="f13px grey-text text-darken-3 mb15px">Help us personalize your request</div>
+                            <div class="d-block mb20px">
+                                <div class="f14px grey-text text-darken-3 ng-binding">Who do you want to ask?</div>
+                            </div>
+                            <div class="d-block mb20px">
+                                <div class="d-block f14px grey-text mb5px text-darken-3">Search for people*</div>
+                                <a href="#searchRequestarecommendation_page" ng-click="SearchUserRecommendationPopUp('AskForRecommendation')" class="modal-trigger bottomborder_ccc mb5px">
+                                    <input placeholder="" id="" type="text" class="validate border_none" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex padding10px stickybottom white alignv bordertop_ccc">
+                        <div class="fg1 d-flex alignv grey-text"><span class="mr5px">1</span>of<span class="mr5px">2</span></div>
+                        <div class="d-flex alignv"><a href="#" class="padding7px10px padding12pxlr-im bold4 modal-trigger center-align z-depth-1 blue darken-2 white-text fg1 waves-effect d-flex alignv brds30px">Continue</a></div>
+                    </div>
+                </div>
+
+                <div id="Addrecommendation_page" class="modal right-sheet white">
+                    <header class="pageheader white mt5">
+                        <a href="#!" class="paddingtb10px d-flex alignv" ng-click="CloseAddRequestARecommendationPopUp()"><span class="material-icons f25px">close</span></a>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="d-block padding12pxlr paddingtb10px">
+                            <div class="f18px bold6 mb5px">Give a recommendation</div>
+                            <div class="f13px grey-text text-darken-3 mb15px">Help us personalize your request</div>
+                            <div class="d-block mb20px">
+                                <div class="f14px grey-text text-darken-3 ng-binding">Who do you want to recommend?</div>
+                            </div>
+                            <div class="d-block mb20px">
+                                <div class="d-block f14px grey-text mb5px text-darken-3">Search for people*</div>
+                                <a href="#searchRequestarecommendation_page" ng-click="SearchUserRecommendationPopUp('GiveRecommendation')" class="modal-trigger bottomborder_ccc mb5px">
+                                    <input placeholder="" id="" type="text" class="validate border_none" />
+                                </a>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex padding10px stickybottom white alignv bordertop_ccc">
+                        <div class="fg1 d-flex alignv grey-text"><span class="mr5px">1</span>of<span class="mr5px">2</span></div>
+                        <div class="d-flex alignv"><a href="#" class="padding7px10px padding12pxlr-im bold4 modal-trigger center-align z-depth-1 blue darken-2 white-text fg1 waves-effect d-flex alignv brds30px">Continue</a></div>
+                    </div>
+                </div>
+                <div id="searchRequestarecommendation_page" class="modal right-sheet white" RecommendPopUpType="">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Search for people</div>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="padding5px10px bottomborder_ccc">
+                            <div class="searchbar flex_dir_unset brds30px border_none">
+                                <input type="text" placeholder="Search.." id="SearchUserForRecommendation" required="" posts="0" feedchannels="1" participanttypeid="1">
+                                <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                                <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px "><i class="material-icons">search</i></a>
+                            </div>
+                        </div>
+                        <div class="d-block paddinglr10px">
+                            <a class="d-flex alignv black-text fg1 modal-trigger paddingtb10px bottomborder_ccc bordernone_lastele" href="#" ng-click="OpenRecommendPopUpAfterSearch()" ChannelID="{{x.FeedChannel_ID}}" ng-repeat="x in SearchFriends._Feed_Channel_List">
+
+
+                                <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="70" width="70" class="mr10px box35px mw35px coversize z-depth-1 circle">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="70" width="70" class="mr10px box35px mw35px coversize z-depth-1 circle">
+
+                                <div class="fg1">
+                                    <div class="bold6 fg1 f15px">{{x.FeedChannelTitle.trim()}}</div>
+                                    <div class="f14px black-text relative paddingbottom5px d-flex alignv">
+                                        <span class="c_ccc d-block f13px" ng-if="x.MutualFriends!='0'">
+                                            {{x.MutualFriends}} Mutual Fiends
+                                        </span>
+                                        <span class="c_ccc d-block f13px" ng-if="x.MutualFriends==='0'">
+                                            No Mutual Fiends
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="RecommendationShowallGivengmore_popup" class="modal bottom-sheet brds15pxlrt mxhight90">
+                    <div class="d-block padding20px">
+                        <div class="d-flex alignv mb15px">
+                            <span class="material-icons-outlined mw30px f20px">
+                                edit
+                            </span><a class="bold fg1 f16px black-text modal-trigger EditGivenRecommendation" FeedChnnelID="" href="#Recommend_page" ng-scope="EditGivenRecommendation()">Revise recommendation</a>
+
+                        </div><div class="d-flex alignv">
+                            <span class="material-icons-outlined mw30px f20px">
+                                delete
+                            </span><a class="bold fg1 f16px black-text DeleteGivenRecommendation modal-trigger"
+                                      FeedChannelId="" href="#Confirmation_RecommendationDelete">Delete recommendation</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="RecommendationShowallPendingmore_popup" class="modal bottom-sheet brds15pxlrt mxhight90">
+                    <div class="d-block padding20px">
+                        <div class="d-flex alignv mb15px">
+                            <span class="material-icons-outlined mw30px f20px">
+                                edit
+                            </span><div class="bold fg1 f16px black-text modal-trigger" href="#Requestarecommendation_page">Ask for a revision</div>
+
+                        </div><div class="d-flex alignv">
+                            <span class="material-icons-outlined mw30px f20px">
+                                delete
+                            </span><div class="bold fg1 f16px black-text DeleteGivenRecommendation" FeedChannelId="" href="#Confirmation_RecommendationDelete">Delete recommendation</div>
+                        </div>
+                    </div>
+                </div>
+                @*//---------------more bottom popup-----------------*@
+
+
+            
+        </div>
+    </section> 
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12" ng-repeat="x in ProfileSectionDetails | unique:'profilesectiontype'">
+        <p class="bold_ex f17px c_black mtb5px d-flex alignv">
+            <span class="fg1">{{x.profilesectiontype}}</span>
+            <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" ng-if="Mode==='Edit'" ng-click="OpenProfileSectionAddForm(x);" href="#AddProfileSectionForm">add</a>
+            <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger grey-text f20px mw30px paddinglr2px center-align ml5px" ng-if="Mode==='Edit'" ng-click="GetProfileSectionSelectedList(x)" href="#ProfileSectionSelectedList_PopUp">create</a>
+        </p>
+        <div class="d-block" ng-repeat="y in ProfileSectionDetails" ng-if="x.profilesectiontype==y.profilesectiontype">
+            <div class="fg1 d-block alignv wrap w100_div mb10px">
+                <div class="bold6 f15px mb2px relative">{{y.title}}</div>
+                <div class="f14px black-text relative d-flex alignv mb8px">
+                    {{y.subtitle}}
+                    <span class="f20px d-flex alignv box20px" ng-if="y.profilesectiondate!='01-Jan-1900'">
+                        <span class="mauto f23px mt0" style="line-height: 8px;">. </span>
+                    </span>Issued {{y.profilesectiondate!='01-Jan-1900'?y.profilesectiondate:''}}
+                    <span class="f20px d-flex alignv box20px" ng-if="y.startmonthyear!='01-Jan-1900'">
+                        <span class="mauto f23px mt0" style="line-height: 8px;">. </span>
+                    </span>{{y.startmonthyear.slice(3,11)!='Jan-1900'?y.startmonthyear.slice(3,11):''}}  {{y.endmonthyear.slice(3,11)!='Jan-1900'?y.endmonthyear.slice(3,11):''}}
+                </div>
+                <div class="bold6 f15px mb2px relative" ng-if="y.extrainformation!==''">{{y.extrrainformationtext}}: {{y.extrainformation}}</div>
+
+
+                <a href="{{y.url}}" target="_blank" class="waves-effect modal-trigger grey-text text-darken-1 border1pxinherit brds30px padding5px10px" ng-if="y.url!=''">See {{y.profilesectiontype}}</a>
+            </div>
+            <div class="d-block" ng-if="y.feedchannelidpiclist!=''">
+                <div class="bold6 f15px mb2px relative">{{y.otherpeopletext}}</div><div class="d-flex alignv paddding5px12px row mb0 borderbottom1pxed">
+                                                                                       <span class="imgellupse">
+                                                                                           <img ng-src="{{z}}" ng-if="z!=''" ng-repeat="z in y.feedchannelidpiclist.split(',') track by $index" class="circle box40px vam coversize mw40px z1">
+                                                                                           <img src="~/workplace_resfile/images/userphotoicon.jpg" ng-if="z==''" ng-repeat="z in y.feedchannelidpiclist.split(',') track by $index" class="circle box40px vam coversize mw40px z1">
+                                                                                           
+
+                                                                                       </span>
+                </div>
+            </div>
+            <div class="bold6 f13px mb2px relative" ng-if="y.worktext!='' || y.educationtext!=''">
+                Associated with {{y.worktext}} {{y.educationtext}}
+            </div>
+            <div class="bold6 f15px mb2px relative">{{y.description}}</div>
+
+        </div>
+    </section>
+    
+    @*<section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black mtb5px d-flex alignv">
+            <div class="fg1">
+                <div class="mb3px">Analytics</div>
+                <div class="d-flex alignv grey-text text-darken-1">
+                    <span class="material-icons mr5px f18px">
+                        visibility
+                    </span> Private to you
+                </div>
+            </div>
+        </p>
+        <div class="d-block">
+            <div class="fg1 d-block alignv wrap w100_div mb10px">
+                <div class="bold6 f15px mb2px relative">tesiting</div>
+                <div class="f14px black-text relative d-flex alignv mb8px">6554654645644<span class="f20px d-flex alignv box20px"><span class="mauto f23px mt0" style="line-height: 8px;">.</span></span>Issued Dec 2022</div>
+                <a href="#!" class="waves-effect modal-trigger grey-text text-darken-1 border1pxinherit brds30px padding5px10px">See patent</a>
+            </div>
+            <div class="d-block">
+                <div class="bold6 f15px mb2px relative">Other investors</div><div class="d-flex alignv paddding5px12px row mb0 borderbottom1pxed">
+                    <span class="imgellupse">
+                        <img src="~/workplace_resfile/images/userphotoicon.jpg" class="circle box40px vam coversize mw40px z1">
+                        <img src="~/workplace_resfile/images/userphotoicon.jpg" class="circle box40px vam coversize mw40px z1">
+                        <img src="~/workplace_resfile/images/userphotoicon.jpg" class="circle box40px vam coversize mw40px z1">
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>*@
+    @*<section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+            <p class="bold_ex f17px c_black mtb5px d-flex alignv">
+                <span class="fg1">Honors & awards</span>
+                <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger f20px mw30px paddinglr2px center-align" href="#AddHonorsandawards_page">add</a>
+                <a class="blue-text bold f15px waves-effect material-icons-outlined modal-trigger grey-text f20px mw30px paddinglr2px center-align ml5px" href="#!">create</a>
+            </p>
+            <div class="d-block">
+                <div class="fg1 d-block alignv wrap w100_div mb8px">
+                    <div class="bold6 f15px mb2px relative">tesiting</div>
+                    <div class="f14px black-text relative d-flex alignv">Issued by testing<span class="f20px d-flex alignv box20px"><span class="mauto f23px mt0" style="line-height: 8px;">.</span></span>Dec 2022</div>
+                    <a href="#!">See patent</a>
+                </div>
+                <div class="d-block">
+                    <div class="d-flex alignv paddding5px12px row mb0 borderbottom1pxed">
+                        <img src="/workplace_resfile/images/icons/picture.png" class="circle box35px vam coversize mr10px">
+                        <div class="bold6 f15px relative">Associated with Inventive It Services</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>*@
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv">
+            <span class="fg1">Following</span>
+            <a href="#userprofile_following" class="c_blue bold f15px waves-effect modal-trigger GetUserFollowings" participanttypeid="0" onlypages="0" onlygroups="0" onlyworkteams="0" onlypeople="0" FeedChannelID="{{BasicDetail.feedchannel_id}}">See All</a>
+        </p>
+
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+            <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                <i class="material-icons f23px mauto black-text">person_add</i>
+            </div>
+            @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">person_add</span>*@
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                <div class="bold f15px black-text">
+                    Following  <span>
+                        {{BasicDetail.following}}
+                    </span> people
+                </div>
+            </div>
+        </a>
+
+    </section>
+
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px">Relationship</p>
+        <a href="#" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im EditRelationship" ng-if="RelationShip.relationship=='' && Mode==='Edit'" PopUpIdFor="EditRelationship">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <i class="material-icons f23px mauto black-text">favorite</i>
+                </div>
+                @*<span class="fa fa-heart-o f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>*@
+                <div class="fg1 fwcheckactive bold ng-binding">Add Relationship</div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 EditRelationship" ng-if="RelationShip.relationship!='' && Mode==='Edit'">
+            <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                <i class="material-icons f23px mauto black-text">favorite</i>
+            </div>
+            @*<span class="fa fa-heart-o f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>*@
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                <div class="bold f15px black-text">
+                    {{RelationShip.relationship}}
+                </div>
+            </div>
+        </a>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px">Family Members</p>
+        <a href="#AddFamilyMembers" class="modal-trigger d-block waves-effect f15px paddding5px12px row mb0-im" PopUpIdFor="FamilyMembers" ng-if="Mode==='Edit'">
+            <div class="d-flex w100_div alignv paddingbottom8px borderbottom1pxed">
+                <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                    <span class="fa fa-pagelines f23px mauto black-text"></span>
+                </div>
+                @*<span class="fa fa-pagelines f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>*@
+                <div class="fg1 fwcheckactive bold ng-binding">Add Family Members</div>
+            </div>
+        </a>
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                @*<div class="d-flex w100_div borderbottom1pxed bordernone_lastele padding5pxtb" ng-repeat="x in CustomerFamilyMemberInfo">
+                        <span class="fa fa-pagelines f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>
+                        <div class="bold f17px c_black">
+                            <div class="bold f15px black-text">{{x.Related_Applicant_Name}}</div>
+                            <div class="bold f15px c_light_black">{{x.Relationship}}</div>
+                        </div>
+                    </div>*@
+                <div class="d-flex w100_div borderbottom1pxed bordernone_lastele padding5pxtb" ng-repeat="x in ContactFamily">
+                    <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                        <i class="material-icons f23px mauto black-text">favorite</i>
+                    </div>
+                    @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">favorite</span>*@
+                    @*<span class="fa fa-pagelines f20px box35px grey lighten-2 padding8px circle black-text mr10px circular_with_title"></span>*@
+                    <div class="bold f17px c_black">
+                        <div class="bold f15px black-text">{{x.relatedtitle}}</div>
+                        <div class="bold f15px c_light_black">{{x.relationship}}</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px">Links</p>
+        @*<a href="#!" class="d-flex  linkactive paddding5px12px row mb0" onclick="checkLoginState('Get Pages')">
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                <div class="d-flex w100_div borderbottom1pxed bordernone_lastele padding5pxtb">
+                    <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                        <i class="material-icons f23px mauto black-text">insert_link</i>
+                    </div>                    
+                    <div class="bold f17px c_black">
+                        <div class="bold f15px c_black">Facebook</div>
+                        <div class="bold f15px c_light_black"></div>
+                    </div>
+                </div>
+            </div>
+        </a>*@
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+            <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                <div class="d-flex w100_div borderbottom1pxed bordernone_lastele padding5pxtb" ng-repeat="x in Social_MediaInfo">
+                    <div class="box35px mw35px grey lighten-2 circle mr10px circular_with_title d-flex alignv">
+                        <i class="material-icons f23px mauto black-text">insert_link</i>
+                    </div>
+                    @*<span class="material-icons f20px box35px mw35px grey lighten-2 padding8px circle black-text mr10px circular_with_title">insert_link</span>*@
+                    <div class="bold f17px c_black">
+                        <div class="bold f15px c_black">{{x.contact_social_media_id}}</div>
+                        <div class="bold f15px c_light_black">{{x.social_media_name}}</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv"><span class="fg1">Groups</span> <a href="#!" class="c_blue bold f15px waves-effect modal-trigger showallGRoups" ContactID="{{BasicDetail.ContactID}}">See All</a></p>
+
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in GroupInfo | limitTo:10">
+            <img ng-src="{{x.logo}}" height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px " alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" loadimg>
+            <div class="fg1  d-flex alignv wrap w100_div">
+                <div class="bold f15px c_black">{{x.feedchanneltitle}}</div>
+                @*<div class="f15px c_black"><span>45</span> Members  </div>*@<div class="f15px c_black"><span></span></div><div class="f15px c_black"><span></span></div>
+
+            </div>
+        </a>
+    </section>
+    <section class="bottomborder_ccc border_none_last_a_fg1 mb12">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv"><span class="fg1">Pages</span> <a href="#!" class="c_blue bold f15px waves-effect modal-trigger showallGRoups" ContactID="{{BasicDetail.ContactID}}">See All</a></p>
+
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in PagesInfo | limitTo:10">
+            <img ng-src="{{x.pic}}" height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px " alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" loadimg>
+            <div class="fg1  d-flex alignv wrap w100_div">
+                <div class="bold f15px c_black">{{x.feedchanneltitle}}</div>
+                @*<div class="f15px c_black"><span>45</span> Members  </div>*@<div class="f15px c_black"><span></span></div><div class="f15px c_black"><span></span></div>
+            </div>
+        </a>
+    </section>
+
+    <!--<section class="bottomborder_ccc">
+        <p class="bold_ex f17px c_black   mtb5px d-flex alignv">
+            <span class="fg1">Followers</span>
+            <a href="#showallfollowers" class="c_blue bold f15px waves-effect modal-trigger ShowAllFollowers" FeedChannelID="{{BasicDetail.feedchannel_id}}">See All</a>
+        </p>
+
+        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed" ng-repeat="x in FollowersInfo">
+            <img ng-src="{{x.Followers_profile_pic}}" height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" alt_firstleter="{{x.Followersname.trim().substring(0,1)}}" loadimg>
+            <div class="fg1  d-flex alignv wrap w100_div">
+                <div class="bold f15px c_black" applicantid="{{x.ParticipantsContactID}}">{{x.Followersname}}</div>-->
+    @*<div class="f15px c_black">Bareilly  </div>*@
+    <!--<div class="f15px c_black"></div><div class="f15px c_black"></div>
+            </div>
+        </a>
+    </section>-->
+
+
+</div>
+
+
+
+

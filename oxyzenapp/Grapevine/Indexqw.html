@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+   
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+   
+     
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+   
+
+</head>
+<body >
+    <div ng-app="Index" ng-controller="GroupChannel" id="feedrefresh">
+        <div class="grey lighten-4 center-align" removeme>
+            <div class="d-flex-inline alignv padding5pxtb" id="AndroidAppLink">
+                <a href="#!" class="box30px mw30px circle waves-effect material-icons point-flex mr10px grey-text text-darken-2 f20px slideup AndroidAppLink" remove>close</a>
+
+                <img loading="lazy" src="../workplace_resfile/images/grapevinelogocircular.png" class="box40px mw40px mr10px brds5px" />
+                <div class="fg1 left-align">
+                    <div class="bold f13px">Grapevine</div>
+                    <div class="bold4 f10px">   OXYZEN DIGITAL ESTATE PVT LTD </div>
+                    <div class="d-flex alignv f10px green-text">
+                        <i class="fa fa-star mr5px"></i>
+                        <i class="fa fa-star mr5px"></i>
+                        <i class="fa fa-star mr5px"></i>
+                        <i class="fa fa-star-half-o mr5px"></i>
+                        <i class="fa fa-star-o mr5px"></i>
+                    </div>
+                </div>
+                <a href="#!" link="http://play.google.com/store/apps/details?id=com.oxyzenhomes.grapevine" class="box30px mw30px circle waves-effect material-icons point-flex mlr10px CopyAppLink" btntype="download" title="Download App">file_download</a>
+                <a href="#!" link="http://play.google.com/store/apps/details?id=com.oxyzenhomes.grapevine" class="box30px mw30px circle waves-effect material-icons point-flex mr10px CopyAppLink" btntype="copy" title="Get Link">link</a>
+            </div>
+        </div>
+        <header class="pageheader borderbottom1pxed white padding7px10px new_header_css   {{isMobile?'GrpvScrollEleActionTrigger':''}}" 
+                scrollzeroremoveclass="static-im " scrolldwnaddclass="static-im " scrollupremoveclass="static-im ">
+            <div class="flexgrow1">
+                <img loading="lazy" src="../../workplace_resfile/images/svg/logo.svg" height="35" class="vam gocompressimage ">
+
+            </div>
+            <a href="#searchAllFeeds" class="modal-trigger c_green ml10px searchAllFeeds"><i class="fa fa-search"></i></a>
+            <a href="#!" class="c_light_black ml10px">|</a>
+            <a href="#!" url="/Grapevine/Notifications.html" class="modal-trigger c_green ml10px OpenURL" ng-if="UserSavedPreferences.NotificationCount  >0 "
+                notification_count="{{UserSavedPreferences.NotificationCount}}"><i class="fa fa-bell-o"></i></a>
+            <!--<a href="#!" url="/Grapevine/Notifications.html" class="modal-trigger c_green ml10px OpenURL" ng-if="UserSavedPreferences.NotificationCount == 0"><i class="fa fa-bell-o"></i></a>-->
+            <a href="#!" class="c_light_black ml10px">|</a>
+            <a href="#!" data-target="index_menu" class="sidenav-trigger c_green d-block ml10px GetAllEntities" edge="right">
+                <i class="vam fa fa-bars deskmobview_on_hide" aria-hidden="true"></i>
+                <img loading="lazy" ng-src="{{LoginInfo.loginInfo[0].image}}" src="#!" height="30" width="30" class="mw30px vam deskmobview_on_show coversize circle tooltipped LoginUserProfilePic" data-position="left" data-tooltip="<img loading='lazy'  src='{{LoginInfo.loginInfo[0].image}}' height='100' width='100' class='coversize'> <div class='whitespace_nowrap f14px mt5'> {{LoginInfo.loginInfo[0].name}}</div> <div class='whitespace_nowrap f10px mt5'>click to open menu</div>">
+            </a>
+        </header>
+        <div class="deskmoview_index">
+            <div class="stickytop top49px   {{isMobile?'GrpvScrollEleActionTrigger':''}}"  scrollzeroaddclass="stickytop" 
+                 scrolldwnremoveclass="stickytop" scrollupaddclass="stickytop">
+                <ul id="tabs-swipe-demo" class="tabs  white  deskmoviewYscroll deskmoview-home_tabs swipe auto-align-tabs hometabs stkafertprimary  activelink_all" style="z-index:101">
+                    <li class="tab"><a href="#home" type="HomePage" class="active GetAllFeeds feedvideo_scroll feedscroll_event waves-effect waves-light-white" notification_count=""><canvas class="grpv-coffee-o grpv-icons vam" height="30" width="30"></canvas> <div class="deskmoview-tab-text">Home</div> </a></li>
+                    <!--<li class="tab">
+                        <a href="#friends" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='1' && x.Count!='0'" class="GetFriendsNotifications waves-effect waves-light-white friendscroll_event GetPartial" PageName="_SuggestedFriends" notification_count="{{x.Count}}">
+                            <canvas class="grpv-friends-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Friends</div>
+                        </a>
+                        <a href="#friends" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='1' && x.Count=='0'" class="GetFriendsNotifications waves-effect waves-light-white friendscroll_event GetPartial" PageName="_SuggestedFriends" notification_count="">
+                            <canvas class="grpv-friends-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Friends</div>
+                        </a>
+                    </li>-->
+                    <li class="tab">
+                        <a href="#videoWatchTab" type="WatchTab" class="waves-effect waves-light-white GetAllFeeds feedvideo_scroll feedscroll_event">
+                            <canvas class="grpv-videowatch grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Watch</div>
+                        </a>
+                    </li>
+                    <li class="tab">
+                       <!-- <a href="#workteam" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='9' && x.Count!='0'" type="Workteam" class="GetFriendsNotifications GetAllFeeds  feedscroll_event waves-effect waves-light-white" notification_count="{{x.Count}}">
+                            <canvas class="grpv-workteam-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text">Workteams</div>
+                        </a>-->
+                        <a href="#workteam" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='9' && x.Count=='0'" type="Workteam" class="GetFriendsNotifications GetAllFeeds  feedscroll_event waves-effect waves-light-white">
+                            <canvas class="grpv-workteam-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text">Workteams</div>
+                        </a>
+                    </li>
+                    <li class="tab">
+                       <!-- <a href="#groups" type="Group" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='7' && x.Count!='0'" class="GetAllFeeds feedscroll_event waves-effect waves-light-white" notification_count="{{x.Count}}">
+                            <canvas class="grpv-group-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Groups</div>
+                        </a>-->
+                        <a href="#groups" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='7' && x.Count=='0'" type="Group" class="GetAllFeeds feedscroll_event waves-effect waves-light-white">
+                            <canvas class="grpv-group-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Groups</div>
+                        </a>
+                    </li>
+                    <li class="tab">
+                        <!--<a href="#grapvinepages" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='7' && x.Count!='0'" type="Page" class="GetAllFeeds waves-effect feedscroll_event waves-light-white" notification_count="{{x.Count}}">
+                            <canvas class="grpv-pages-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Pages</div>
+                        </a>-->
+                        <a href="#grapvinepages" ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='7' && x.Count=='0'" type="Page" class="GetAllFeeds waves-effect feedscroll_event waves-light-white">
+                            <canvas class="grpv-pages-o grpv-icons vam" height="28" width="28"></canvas>
+                            <div class="deskmoview-tab-text"> Pages</div>
+                        </a>
+                    </li>
+                  
+                </ul>
+            </div>
+            <div class="deskmoview-hometabs_side">
+                <div class="darkgray">
+                    <div id="home" class="col s12 darkgray active">
+                        <div class="d-flex alignv white mb5px">
+                            <div class="fg1">
+                                <div class="d-inline">
+                                    <ul class="tabs   bold subTypeTabs">
+                                        <li class="tab"> <a type="HomePage" subtype="Home" class="GetAllFeeds" href="#instanthomeTabs">Home </a></li>
+                                        <li class="tab"> <a type="HomePage" subtype="Favourites" class="GetAllFeeds" href="#instantFavouritesTabs">Favourites </a></li>
+                                        <li class="tab"> <a type="HomePage" subtype="Recent" class="GetAllFeeds" href="#instantrecentTabs">Recent </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <a href="#IntantFeedSelection" class="modal-trigger material-icons box35px point-flex grey-text text-darken-3 mlr10px waves-effect circle f20px">tune</a>
+                        </div>
+                        <div id="instantFavouritesTabs">
+                            <a href="#InstantFeedPreferencesFavourites" ng-click="GetAllUsersFollowing(1,0,0,0,1,0)" class="modal-trigger d-flex fc_inherit  white alignv padding10px waves-effect mb5px">
+                                <i class="material-icons mr10px grey-text text-darken-4 ">settings</i>
+                                <div class="fg1 bold">Manage Favourites</div>
+                                <i class="material-icons">chevron_right</i>
+                            </a>
+                        </div>
+                        <div id="GetGroupBusinessCount">  </div>
+                        <div id="instanthomeTabs">
+                            <div class="show_not_with_another">
+                                <div class="tgneartargetbox mb5px">
+                                    <div class="d-flex white  padding5px10px   alignv">
+                                        <a href="#!" btnFrom="Home" buttonname="Messages" feedtypeid="1" objecttypeid="0" participanttypeid="0" buttonid="4" class="GetAllGroups box35px mw35px circle point-flex waves-effect  mr10px"><canvas class="grpv-msg grpv-icons vam" height="28" width="24"></canvas></a>
+                                        <a href="#!" url="/Grapevine/GrapevineLive.html" class="box35px mw35px circle point-flex waves-effect modal-trigger mr10px  OpenURL" 
+                                           feedobjecttypeid="20">
+                                            <canvas class="grpv-live grpv-icons vam" height="25" width="25"></canvas>
+                                        </a>
+                                        <!--<a href="#feedpostwithphoto" class="modal-trigger box35px mw35px circle point-flex waves-effect  mr10px grey-text text-darken-3 btnWatchSearch"><i class="material-icons">play_circle_outline</i></a>-->
+                                        <a href="#!" class="box35px mw35px circle point-flex waves-effect  mr10px getActivityByCalendar OpenURL" url="/Grapevine/ActivityPage.html">
+                                        <canvas class="grpv-activity-o grpv-icons vam" height="28" width="28"></canvas>
+                                        </a>
+
+                                        <a id="ListingSelect" class="JobsListingPop modal-trigger box35px mw35px circle point-flex waves-effect mr10px">
+                                        <canvas class="grpv-listing-o grpv-icons vam" height="28" width="28"></canvas>
+                                        </a>
+                                        <a class="box35px mw35px circle point-flex waves-effect mr10px OpenURL" notification_count="{{x.Count}}"
+                                           ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='1' && x.Count!='0'" 
+                                           url="/Grapevine/GrapevineFriends.html">
+                                            <canvas class="grpv-friends-o grpv-icons vam" height="28" width="28"></canvas>
+                                        </a>
+
+                                        <!--<a class="box35px mw35px circle point-flex waves-effect mr10px OpenURL" notification_count=""
+                                           ng-repeat="x in UserSavedPreferences._ParticipantCounts" ng-if="x.ParticipantTypeID=='1' && x.Count=='0'" >
+                                            <canvas class="grpv-friends-o grpv-icons vam" height="28" width="28"></canvas>
+                                        </a>-->
+
+                                        <div class="fg1 c_green f15px bold"></div>
+                                        <div class="blue-text cr_toggle white waves-effect  ml5px f14px bold4   paddinglr5px hide" tgneartarget_item="hide">
+                                            <input type="checkbox" class="onid_target cr_input" id="gappview" tgcr_input>
+                                            <div class="cr_default">Row view</div>
+                                            <div class="cr_active">Grid view</div>
+                                        </div>
+                                        <a class="blue-text white waves-effect  ml5px f14px bold4 paddinglr5px" href="#!" tgclass="neartarget">Apps <span tgneartarget_item="hide" class="fa-caret-down fa"></span>  <span class="hide fa fa-caret-up" tgneartarget_item="hide"></span>  </a>
+                                    </div>
+                                    <div class="upwardeffect hide" tgneartarget_item="hide">
+                                        <div class="gappview " tgcr_target="slideritem  scroll_start_div ">
+                                            <div class="row overflow_hidden mb5px nomarginlr mw100per ">
+                                                <div class="col s12 bgsoftgrey  d-flex alignv  paddingtb10px paddinglr5px-im">
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align mauto box25px   d-inline GetNewsSetting   shadow_softele brds5px   waves-light-white waves-effect  GetFeedNews" homebutton="btn" RecentFlag="1" TrendingFlag="0" FollowingFlag="0" AllNewsFlag="0" style=""><img loading="lazy" src="/workplace_resfile/images/icons/hotnews.svg" dompx_prop="height,margin-bottom" dompx_value="10.71428571428571,125" class="vam actualsize"><div class="fz_inherit bold black-text whitespace_nowrap">News</div> <div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#musicplayer" class="modal-trigger center-align box25px  mauto d-inline shadow_softele brds5px waves-light-white waves-effect PlayNowMusic" style=""><img loading="lazy" src="/workplace_resfile/images/icons/musicplayer.svg" dompx_prop="height,margin-bottom" dompx_value="10.71428571428571,125" class="vam actualsize"><div class="fz_inherit bold black-text whitespace_nowrap">Music</div> <div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#musicplayer" class="modal-trigger center-align d-inline box25px mauto shadow_softele brds5px waves-light-white waves-effect PlayNowVideo" style=""><img loading="lazy" src="/workplace_resfile/images/icons/videoplayer.svg" dompx_prop="height,margin-bottom" dompx_value="10.71428571428571,125" class="vam actualsize"><div class="fz_inherit bold black-text whitespace_nowrap">Spinflix</div> <div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#trendingmedia" OnlyGlobal="0" OnlyCountry="0" OnlyState="0" onlyCity="0" OnlyLocality="0" class="center-align mauto box25px d-inline  modal-trigger shadow_softele brds5px   waves-light-white waves-effect   Get_trendings" style=""><img loading="lazy" src="/workplace_resfile/images/icons/trendinghot.svg" dompx_prop="height,margin-bottom" dompx_value="10.71428571428571,125" class="vam actualsize"><div class="fz_inherit bold black-text whitespace_nowrap">Trend</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align mauto box25px d-inline  shadow_softele brds5px   waves-light-white waves-effect   GetAllSpinVideos" style=""><img loading="lazy" src="/workplace_resfile/images/icons/spin.png" dompx_prop="height,margin-bottom" dompx_value="10.71428571428571,125" class="vam actualsize"><div class="fz_inherit bold black-text whitespace_nowrap">Reels</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a href="#!" class="padding2px d-block mwfc"></a>
+                                                </div>
+                                            </div>
+                                            <div class="row overflow_hidden mb5px nomarginlr mw100per">
+                                                <div class="col s12 bgsoftgrey  d-flex alignv paddingtb10px slideritem  scrollsnap_c_a">
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px mauto brds5px   d-inline  shadow_softele  waves-light-white waves-effect GetDatingDetails  "><img loading="lazy" src="../../workplace_resfile/images/icons/dating-icons.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Dating</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px mauto brds5px   d-inline  shadow_softele  waves-light-white waves-effect    GetJobsPage"><img loading="lazy" src="../../workplace_resfile/images/icons/bussinesicon.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Jobs</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px mauto brds5px   d-inline  shadow_softele  waves-light-white waves-effect    GetoffersPage"><img loading="lazy" src="../../workplace_resfile/images/icons/offers.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Offers</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px mauto brds5px   d-inline  shadow_softele  waves-light-white waves-effect   GoRealState"><img loading="lazy" src="../../workplace_resfile/images/icons/realstate.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Homes</div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px mauto brds5px   d-inline  shadow_softele  waves-light-white waves-effect    GetVehicleDetails"><img loading="lazy" src="../../workplace_resfile/images/icons/findcar.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Vehicles </div><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div></a>
+                                                    <a href="#!" class="d-block mwfc"></a>
+                                                </div>
+                                            </div>
+                                            <div class="row overflow_hidden mb5px nomarginlr mw100per">
+                                                <div class="col s12 bgsoftgrey  d-flex alignv  paddingtb10px">
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="/Home/ShopingHomePage" class="center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/eshop.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Shopping </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="#!" class="center-align box25px  brds5px  d-inline mauto shadow_softele  waves-light-white waves-effect OpenCRM"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/crm.png" class=" vam actualsize " dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">CRM </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,46.875,75" href="#hisab-kitab" class="center-align  box25px  d-inline mauto modal-trigger shadow_softele brds5px   waves-light-white waves-effect    GetAllHisabKitabUserPre"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/hisabkitab.png" class=" vam actualsize" dompx_value="10.71428571428571,53.57142857142857" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Hisaab Kitaab</div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,46.875,75" href="#!" ExitApp="/workplace/Taskboard" class="center-align box25px   d-inline mauto modal-trigger shadow_softele brds5px   waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/taskboard.png" class=" vam actualsize" dompx_value="10.71428571428571,53.57142857142857" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Task Board</div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,46.875,75" href="/workplace/Attendence" ExitApp="/workplace/Attendence" class="modal-trigger center-align box25px   d-inline mauto modal-trigger shadow_softele brds5px   waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/attendance.png" class=" vam actualsize" dompx_value="10.71428571428571,53.57142857142857" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Attendance</div></a>
+                                                </div>
+                                            </div>
+                                            <div class="row overflow_hidden mb5px nomarginlr mw100per">
+                                                <div class="col s12 bgsoftgrey  d-flex alignv mzero paddingtb10px">
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" href="/workplace/GrapevineAnalytics" class="center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/analytics.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">Analytics </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" class="visibility_hidden center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/analytics.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">  </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" class="visibility_hidden center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/analytics.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">  </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" class="visibility_hidden center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/analytics.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">  </div></a>
+                                                    <a dompx_prop="width,min-width,height,font-size,padding" dompx_value="5.769230769230769,5.769230769230769,5.769230769230769,31.25,75" class="visibility_hidden center-align box25px  brds5px  d-inline   mauto shadow_softele  waves-light-white waves-effect"><div class="wh100 absolute-im topleft0px grey lighten-3 animation_shining dompx_loader"></div><img loading="lazy" src="../../workplace_resfile/images/icons/analytics.png" class=" vam actualsize" dompx_value="10.71428571428571,125" dompx_prop="height,margin-bottom"> <div class="fz_inherit bold black-text whitespace_nowrap">  </div></a>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb5px">
+                                    <div class="white">
+                                        <div class="d-flex   padding10px borderbottom1pxed">
+                                            <div class="alignv_s">
+                                                <a href="#userprofile" class="modal-trigger waves-effect circle"> <img ng-src="{{LoginInfo.loginInfo[0].image}}" src="#!" alt_firstleter="{{LoginInfo.loginInfo[0].name.trim().substring(0, 1)}}" height="40" width="40" class="vam circle border1pxf1  coversize LoginUserProfilePic"></a>
+                                            </div>
+                                            <a href="#!" class="fc_inherit ml10px fg1 f15px brds30px border1pxccc bold alignv_s padding10px gotofeedsgroup" Profile="Profile"> Write something here...</a>
+                                            <div class="alignv_s">
+                                                <div href="#MobileGallery" class="fileuploadbtn fc_inherit circle   waves-effect  ml5px  point-flex box35px wh100">
+                                                    <i class="fa fa-picture-o  f20px green-text" aria-hidden="true"></i>
+                                                    <input type="file" id="SendToPost" multiple accept="image/*,video/*">
+                                                </div>
+                                                <!--<div name="fileName" class="EditUpl fileuploadbtn box35px wh100" d-file-upload ng-model="main_model.filename" ng-change="GetExcelFile(main_model.filename)" required>
+
+                                            </div>-->
+                                            </div>
+                                        </div>
+                                        <div class="slideritem  grey lighten-5 padding10px5px whitespace_nowrap">
+                                            <a href="#!" class="mwfc modal-trigger border1pxccc mr10px bold fc_inherit brds20px  OpenShortCreatePage  padding5px10px  white d-flex alignv waves-effect     ">
+                                                <i class="material-icons f20px vam mr10px orange-text text-darken-3" aria-hidden="true">movie</i>
+                                                Reel
+                                            </a>
+                                            <a href="#CreateRoom" ng-click="GetAllUsersFollowing(1,0,0,0,1,1)" class="modal-trigger mwfc border1pxccc mr10px bold fc_inherit brds20px    padding5px10px  white d-flex alignv waves-effect    ">
+                                                <i class="material-icons f20px vam mr10px purple-text" aria-hidden="true">video_call</i>
+                                                Create room
+                                            </a>
+                                            <a href="#ShowAllGroupandPages"
+                                               class="mwfc modal-trigger border1pxccc mr10px bold fc_inherit brds20px padding5px10px white d-flex alignv waves-effect GetTimeLineType" SelectUserForPosting="SelectUserForPosting"
+                                               grouptab="Your groups"
+                                               feedchannelparticipanttypeid="7">
+                                                <i class="material-icons f20px vam mr10px blue-text" aria-hidden="true">groups</i>
+                                                Groups
+                                            </a>
+                                            <!--<a href="#golive" class="mwfc modal-trigger border1pxccc mr10px bold fc_inherit brds20px    padding5px10px  white d-flex alignv waves-effect    OpenLivesStream" feedobjecttypeid="20">
+                                            <i class="fa fa-video-camera f20px vam mr10px red-text" aria-hidden="true"></i>
+                                            Live
+                                        </a>-->
+                                            <a href="#livewith_option" onclick='$(".StartLive").attr("FeedObjectTypeID", "8"); $(".StartLive").attr("FeedID", "0")'
+                                               class="mwfc modal-trigger border1pxccc mr10px bold fc_inherit brds20px    padding5px10px  white d-flex alignv waves-effect    OpenLivesStream" feedobjecttypeid="20">
+                                                <canvas class="grpv-icons grpv-live red mr10px" height="25" width="25"></canvas>
+                                                Live
+                                            </a>
+                                            <a href="#!" checkin="checkin" class="mwfc gotofeedsgroup  border1pxccc mr10px bold fc_inherit brds20px    padding5px10px  white d-flex alignv waves-effect  ">
+                                                <i class="fa fa-map-marker f20px vam mr10px red-text" aria-hidden="true"></i>
+                                                Check In
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ul class="tabs bold4 ">
+                                    <li class="tab"><a href="#HomeStories" class="active text-capitalize">Stories</a></li>
+                                    <li class="tab"><a href="#HomeReels" class="text-capitalize" ng-click="GetHomePageShortsRooms('Reels')">Reels</a></li>
+                                    <li class="tab"><a href="#HomeRooms" ng-click="GetHomePageShortsRooms('Rooms')" class="text-capitalize">Rooms</a></li>
+                                </ul>
+                                <div class="grey lighten-5">
+                                    <div class="rightsideeffect" id="HomeStories">
+                                        <div class="row overflow_hidden mb5px nomarginlr ">
+                                            <div class="col s12    d-flex alignv overflow_auto paddingtb10px scrollbaroff">
+                                                <a href="#crearemystory" class="relative brds10px overflow_hidden  modal-trigger  mr10px box20px trnsition_support sz zm" ng-click="Get_BackgroundImages()" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                    <div class="grey wh100 waves-effect waves-light-white relative lighten-4 brds10px overflow_hidden">
+                                                        <div class="padding5px  absolute-im topleft0px">
+                                                            <div class="box40px white  circle point-flex material-icons blue-text">add</div>
+                                                        </div>
+                                                        <img loading="lazy" ng-src="{{LoginInfo.loginInfo[0].image}}" src="#!" alt_firstleter="{{LoginInfo.loginInfo[0].name.trim().substring(0, 1)}}" class="wh100 brds10px coversize absolute topleft0px LoginUserProfilePic">
+                                                        <div class="absolute bold4 w100 padding5px text_ellipse2lines white-text bottomleft0px bg_trns_b_t_exlight">
+                                                            Add to story
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                <div class="d-flex alignv">
+                                                    <a href="#myuploadstoryslider" clickon="matcarousel($('#grapevinestoryslider'),{slideno:0})" ng-repeat="x in LoginUser_Stories | unique: '[originalfeedbyfeedchannelid]'" ng-click="GetUserAllStory()" FeedChannelID="{{x.originalfeedbyfeedchannelid}}" FeedID="{{x.feedid}}" class="relative  brds10px overflow_hidden modal-trigger lengthpostion mr10px box20px trnsition_support  sz zm" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                        <div class="grey wh100  waves-effect waves-light-white relative lighten-4 brds10px overflow_hidden">
+                                                            <div class="padding5px  absolute-im topleft0px">
+                                                                <img loading="lazy" ng-src="{{x.pic}}" alt_firstleter="{{x.title.substring(0,1)}}" class="box40px  coversize z1 border3pxinherit circle">
+                                                            </div>
+                                                            <div class="relative wh100 dompx" role="storypoll" ng-repeat="y in Login_Poll_Details" ng-if="(x.feedobjecttype=='Poll' || x.feedobjecttype=='Event') && y.FeedID==x.feedid">
+                                                                <img loading="lazy" ng-src="{{y.ActivityImagePath}}" class="wh100 brds10px absolute coversize topleft0px" />
+                                                                <div class="pointer_none absolute" dompx_value="{{y.ActivityDescription}}" dompx_prop="top,left">
+                                                                    <div class="center-align" dompx_value="18" dompx_prop="font-size">
+                                                                        <div class="wh100  point-flex  flex_col bold word_break outline_none bold_ex white-text fz_inherit shadow_text_black" dompx_value="12" dompx_prop="padding">{{y.ActivityQuestion}}</div>
+                                                                        <div class="mauto relative z12 overflow_hidden  white" dompx_value="1.7,12" dompx_prop="width,border-radius">
+                                                                            <div class="d-flex-inline  alignv borderbottom1pxed  white" dompx_value="1.7,5.5" dompx_prop="width,height">
+                                                                                <div href="#!" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==0" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre fc_inherit blue-text  overflow_hidden word_break">
+                                                                                    <div> {{z.OptionText}}</div>
+                                                                                    <div class="black-text f1p2em"> {{z.ResponsePercentage}} %</div>
+                                                                                </div>
+                                                                                <div class="wh100 relative d-flex" ng-repeat="z in y._PollOptions" ng-if="$index==1" ng-click="SavePollStoryOption()">
+                                                                                    <div href="#!" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                        <div> {{z.OptionText}}</div>
+                                                                                        <div class="black-text"> {{z.ResponsePercentage}} %</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="d-flex-inline  alignv white" ng-if="y._PollOptions.length>2" dompx_value="1.7,5.5" dompx_prop="width,height">
+                                                                                <div href="#!" ng-repeat="z in y._PollOptions" ng-if="$index==2" ng-click="SavePollStoryOption()" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                    <div> {{z.OptionText}}</div>
+                                                                                    <div class="black-text f1p2em"> {{z.ResponsePercentage}} %</div>
+                                                                                </div>
+                                                                                <div class="wh100 relative d-flex" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==3">
+                                                                                    <div class="w2px borderleft1pxed mlr2px h100per"></div>
+                                                                                    <div href="#!" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                        <div> {{z.OptionText}}</div>
+                                                                                        <div class="black-text"> {{z.ResponsePercentage}} %</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="wh100 brds10px absolute coversize topleft0px f13px fz_inherit_ele" ng-if="x.feedobjecttype=='HTML' || x.feedobjecttype=='News' || x.feedobjecttype=='Text'" ng-bind-html="x.feedtext | trust" compile-html></div>
+
+                                                            <img loading="lazy" ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo' && x.feedimage!=''" class="wh100 brds10px absolute coversize topleft0px" />
+                                                            <img loading="lazy" ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media!='Photo' && x.feedobjecttype_media!=''" class="wh100 brds10px absolute coversize topleft0px" />
+                                                            <div class="absolute bold4 w100 padding5px text_ellipse2lines white-text bottomleft0px bg_trns_b_t_exlight">
+                                                                {{x.title}}
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                    <a href="#myuploadstoryslider" clickon="matcarousel($('#grapevinestoryslider'),{slideno:{{$index + 1}}})" ng-repeat="x in User_Stories | unique: '[originalfeedbyfeedchannelid]'" ng-click="GetUserAllStory()" FeedChannelID="{{x.originalfeedbyfeedchannelid}}" FeedID="{{x.feedid}}" class="relative lengthpostion modal-trigger mr10px box20px trnsition_support  sz zm" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                        <div class="grey wh100  waves-effect waves-light-white relative lighten-4 brds10px overflow_hidden">
+                                                            <div class="padding5px  absolute-im topleft0px">
+                                                                <img loading="lazy" ng-src="{{x.pic}}" alt_firstleter="{{x.title.substring(0,1)}}" class="box40px  coversize z1 border3pxinherit circle">
+                                                            </div>
+                                                            <div class="relative wh100 dompx" role="storypoll" ng-repeat="y in User_Poll_Details" ng-if="x.feedobjecttype=='Poll' && y.FeedID==x.feedid">
+                                                                <img loading="lazy" ng-src="{{y.ActivityImagePath}}" class="wh100 brds10px absolute coversize topleft0px" />
+                                                                <div class="pointer_none absolute" dompx_value="{{y.ActivityDescription}}" dompx_prop="top,left">
+                                                                    <div class="center-align" dompx_value="18" dompx_prop="font-size">
+                                                                        <div class="wh100  point-flex  flex_col bold word_break outline_none bold_ex white-text fz_inherit shadow_text_black" dompx_value="12" dompx_prop="padding">{{y.ActivityQuestion}}</div>
+                                                                        <div class="mauto relative z12 overflow_hidden  white" dompx_value="1.7,12" dompx_prop="width,border-radius">
+                                                                            <div class="d-flex-inline  alignv borderbottom1pxed  white" dompx_value="1.7,5.5" dompx_prop="width,height">
+                                                                                <div href="#!" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==0" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre fc_inherit blue-text  overflow_hidden word_break">
+                                                                                    <div> {{z.OptionText}}</div>
+                                                                                    <div class="black-text f1p2em"> {{z.ResponsePercentage}} %</div>
+                                                                                </div>
+                                                                                <div class="wh100 relative d-flex" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==1">
+                                                                                    <div href="#!" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                        <div> {{z.OptionText}}</div>
+                                                                                        <div class="black-text"> {{z.ResponsePercentage}} %</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="d-flex-inline  alignv white" ng-if="y._PollOptions.length>2" dompx_value="1.7,5.5" dompx_prop="width,height">
+                                                                                <div href="#!" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==2" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                    <div> {{z.OptionText}}</div>
+                                                                                    <div class="black-text f1p2em"> {{z.ResponsePercentage}} %</div>
+                                                                                </div>
+                                                                                <div class="wh100 relative d-flex" ng-repeat="z in y._PollOptions" ng-click="SavePollStoryOption()" ng-if="$index==3">
+                                                                                    <div class="w2px borderleft1pxed mlr2px h100per"></div>
+                                                                                    <div href="#!" class="wh100 center-align relative waves-effect point-flex bold outline_none flex_col  whitespace_pre  blue-text  overflow_hidden word_break">
+                                                                                        <div> {{z.OptionText}}</div>
+                                                                                        <div class="black-text"> {{z.ResponsePercentage}} %</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="wh100 brds10px absolute coversize topleft0px f13px fz_inherit_ele" ng-if="x.feedobjecttype=='HTML' || x.feedobjecttype=='News' || x.feedobjecttype=='Text'" ng-bind-html="x.feedtext | trust" compile-html></div>
+                                                            <img loading="lazy" ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media=='Photo' && x.feedimage!=''" class="wh100 brds10px absolute coversize topleft0px" />
+                                                            <img loading="lazy" ng-src="{{x.feedimage}}" ng-if="x.feedobjecttype_media!='Photo' && x.feedobjecttype_media!=''" class="wh100 brds10px absolute coversize topleft0px" />
+                                                            <div class="absolute bold4 w100 padding5px text_ellipse2lines white-text bottomleft0px bg_trns_b_t_exlight">
+                                                                {{x.title}}
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="col s12 white"><a href="#showallstory" class="blue btn btn_smt d-block modal-trigger lighten-5 waves-effect waves-light mb10px blue-text bold4" ng-click="ShowAllStories()"> Show All Stories </a></div>
+                                        </div>
+                                    </div>
+                                    <div class="d-none rightsideeffect" id="HomeReels">
+                                        <div class="row overflow_hidden mb5px  nomarginlr">
+                                            <div class="col s12    d-flex alignv overflow_auto paddingtb10px scrollbaroff">
+                                                <a href="#!" class="grdtoprighttranswhite waves-effect white-text center-align d-flex flex_col yellow darken-3  relative brds10px mr10px box20px trnsition_support sz zm OpenShortCreatePage" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                    <div class="fg1 point-flex">
+                                                        <div class="relative">
+                                                            <div class="box50px white point-flex circle mb2px mr2px">
+                                                                <i class="material-icons yellow-text text-darken-3">movie</i>
+                                                            </div>
+                                                            <i class="material-icons absolute border2pxinherit point-flex bottomright0px yellow-text text-darken-3 white circle f15px circle ">add</i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="padding5px f10px">Create Spinflix </div>
+                                                </a>
+                                                <div class="d-flex alignv">
+                                                    <a href="#!" ng-repeat="x in HomePageShorts" class="waves-effect relative brds10px overflow_hidden fc_inherit modal-trigger opensinglefeedOwn  mr10px box20px trnsition_support  sz zm" objectid="{{y.ObjectID}}" feedobjecttype="{{x.ObjectType}}" objectcount="{{x.PhotoCount}}" FeedID="{{x.FeedID}}" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                        <img ng-repeat="y in x._FeedObjectFilePath" ng-src="{{y.VideoImagePath}}" class="wh100 coversize vam">
+                                                        <div class="d-flex alignv absolute bottomleft0px w100 white-text bg_trns_b_t_exlight padding5px">
+                                                            <i class="material-icons mr5px">play_arrow</i>
+                                                            <div class="fg1 ">{{x._Feed_Like_Reactions.ShortSeenCount}}</div>
+                                                        </div>
+                                                    </a>
+                                                    <a href="#!" class="waves-effect white relative brds10px overflow_hidden fc_inherit   mr10px box20px trnsition_support  sz zm GetAllSpinVideos" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                        <div class="d-flex flex_col center-align wh100">
+                                                            <div class="fg1 point-flex">
+                                                                <i class="box40px mw40px point-flex circle grey lighten-2 black-text material-icons">arrow_forward</i>
+                                                            </div>
+                                                            <div class="padding5px f13px  bold4">
+                                                                See more reels and shorts videos
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-none rightsideeffect" id="HomeRooms">
+                                        <div class="row overflow_hidden mb5px  nomarginlr">
+                                            <div class="col s12    d-flex alignv overflow_auto paddingtb10px scrollbaroff">
+                                                <a href="#CreateRoom" ng-click="GetAllUsersFollowing(1,0,0,0,1,1)" class="modal-trigger waves-effect grdtoprighttranswhite white-text center-align d-flex flex_col purple darken-3  relative  modal-trigger brds10px mr10px box20px trnsition_support sz zm" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                    <div class="fg1 point-flex">
+                                                        <div class="relative">
+                                                            <div class="box50px white point-flex circle mb2px mr2px">
+                                                                <i class="material-icons purple-text">video_call</i>
+                                                            </div>
+                                                            <i class="material-icons absolute border2pxinherit point-flex bottomright0px purple-text white circle f15px circle ">add</i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="padding5px f10px">Create room </div>
+                                                </a>
+                                                <div class="d-flex alignv">
+                                                    <div ng-repeat="x in HomePageRooms" class="waves-effect  relative brds10px overflow_hidden fc_inherit modal-trigger   mr10px box20px trnsition_support  sz zm" dompx_prop="width,min-width,height" dompx_value="2.2,2.2,2.5">
+                                                        <a href="#!" class="absolute-im topleft0px wh100 waves-effect"></a> <!--fullbox link-->
+                                                        <div class="bg_tran_black wh100">
+                                                            <img ng-src="{{x.ActivityImagePath}}" class="wh100 coversize vam">
+                                                        </div>
+                                                        <div class="absolute d-flex  flex_col topleft0px wh100 white-text  ">
+                                                            <div class="fg1 relative z1">
+                                                                <div class="padding5px">
+                                                                    <div class="d-flex alignv  ">
+                                                                        <img ng-src="{{x.FeedByContactImage}}" class="box35px mw35px coversize circle mr10px">
+                                                                        <div class="fg1 f13px">
+                                                                            <div class="text_ellipse1lines">{{x.FeedByContactName}}</div>
+                                                                            <div class="d-flex alignv text_ellipse1lines"><i class="material-icons f15px mr5px">video_call</i> <span>{{x.Went}} </span></div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="bold f13px text_ellipse2lines">{{x.FeedByContactName}}'s room</div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="padding5px ">
+                                                                <a href="#!"
+                                                                   IsPassword="{{x.IsPassword}}"
+                                                                   ActivityTypeID="{{x.ActivityTypeID}}"
+                                                                   ActivityID="{{x.ActivityID}}"
+                                                                   Admin="{{x.FeedChannelID}}"
+                                                                   ActivityDetails="{{x.ActivityDetails}}"
+                                                                   Attendees="{{x.Attendees}}"
+                                                                   CoHosts="{{x.CoHosts}}"
+                                                                   FeedID="{{x.FeedID}}"
+                                                                   class="blue brds5px waves-effect white-text padding5px10px point-flex JoinLiveMeeting"> <i class="material-icons mr5px">video_call</i> Join</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <a href="#!" class="waves-effect white relative brds10px overflow_hidden fc_inherit modal-trigger opensinglefeedOwn  mr10px box20px trnsition_support  sz zm" dompx_prop="width,min-width,height" dompx_value="4,4,2.5">
+                                                        <div class="d-flex flex_col center-align wh100">
+                                                            <div class="fg1 point-flex">
+                                                                <i class="box40px mw40px point-flex circle grey lighten-2 black-text material-icons">arrow_forward</i>
+                                                            </div>
+                                                            <div class="padding5px f13px  bold4">
+                                                                See more rooms
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fixbackdrop"></div>
+                            </div>
+                        </div>
+                        <div id="instantrecentTabs"></div>
+                    </div>
+                    <div id="groups" class="darkgray" style="display:none;">
+                        <div class="row bgfff mzero">
+                            <div class="col s12 mtb8px">
+                                <div class="d-flex alignv">
+                                    <div class="flexgrow1 bold_ex  f25px">Groups</div>
+                                    <a href="#searchAllgroupsfriends" class="modal-trigger c_5f f23px searchAllgroups GetPartial" PageName="_SearchFriends" ParticipantTypeID="7" posts="0" feedchannels="1"><i class="fa fa-search fa-backcircle"></i></a>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col s12 padddingno">
+                                    <div class="slideritem shadow_none_btn_all  mlr8px_a scrollsnap_c_a padding5pxtb activelink_all">
+                                        <a href="#yourgroups" class="squarebox f17px  bgf6 modal-trigger c_black bold YourManageGroup" TypeButton="Groups" zms><i class="fa fa-group"></i> Your Groups</a>
+                                        <a href="#createnewgroup" class="squarebox f17px  bgf6 modal-trigger c_black bold GetGroupType" zms><i class="fa fa-plus"></i>  Create</a>
+                                        <a href="#groupsdiscover" class="squarebox f17px  bgf6 modal-trigger c_black bold GetAllDiscover" type="Group" zms><i class="fa fa-bandcamp"></i> Discover</a>
+                                        <a href="#mygroupsetting" class="squarebox f17px  bgf6 modal-trigger c_black bold" zms><i class="fa fa-cog"></i> Settings</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col s12 padddingno">
+                                    <div class="slideritem  mlr8px_a scrollsnap_c_a padding5pxtb activelink_all c_light_black_a" id="grouptab">
+                                        <a href="#!" class="w110px sd gotofeedsgroup" zm="sd" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" PageNo="{{crm_get_feed_groups.PageNo}}" feedchannelid="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                                            <img loading="lazy" ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="110" width="110" class="brds5px coversize">
+                                            <img loading="lazy" src="#!" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="110" width="110" class="brds5px coversize">
+                                            <div class="f15px text_ellipse2lines text-center textCapitalize">{{x.FeedChannelTitle}}  </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="workteam" class="darkgray" style="display:none;">
+                        <div class="row bgfff mzero">
+                            <div class="col s12 mtb8px">
+                                <div class="d-flex alignv">
+                                    <div class="flexgrow1 bold_ex  f25px">Workteams</div>
+                                    <a href="#searchAllgroupsfriends" class="modal-trigger c_5f f23px  searchAllgroups GetPartial" PageName="_SearchFriends" ParticipantTypeID="9" posts="0" feedchannels="1"><i class="fa fa-search fa-backcircle"></i></a>
+                                </div>
+                            </div>
+                            <div class="row borderbottom1pxed">
+                                <div class="col s12 padddingno">
+                                    <div class="slideritem shadow_none_btn_all  mlr8px_a scrollsnap_c_a padding5pxtb activelink_all">
+                                        <a href="#yourgroups" class="squarebox f17px  bgf6 modal-trigger c_black bold YourManageGroup" TypeButton="Workteams" zms><i class="fa fa-handshake-o"></i> Your Workteams</a>
+                                        <a href="#group_review" class="squarebox f17px  bgf6 modal-trigger c_black bold GetWorkTeamType " zms><i class="fa fa-plus"></i> Create</a>
+                                        <a href="#groupsdiscover" class="squarebox f17px  bgf6 modal-trigger c_black bold GetAllDiscover" type="Workteam" zms><i class="fa fa-bandcamp"></i> Discover</a>
+                                        <a href="#mygroupsetting" class="squarebox f17px  bgf6 modal-trigger c_black bold " zms><i class="fa fa-cog"></i> Settings</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col s12 padddingno">
+                                    <div class="slideritem c_light_black_a mlr8px_a scrollsnap_c_a padding5pxtb activelink_all c_light_black_a " id="workteamtab">
+                                        <a href="#!" class="w110px sd gotofeedsgroup" zm="sd" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" PageNo="{{crm_get_feed_groups.PageNo}}" feedchannelid="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                                            <img loading="lazy" ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="110" width="110" class="brds5px coversize">
+                                            <div class="f15px text_ellipse2lines text-center textCapitalize">{{x.FeedChannelTitle.trim()}}  </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-none" id="videoWatchTab">
+                        <div class="row  mb5px white">
+                            <div class="col s12 m6">
+                                <div class="d-flex alignv paddingtb10px">
+                                    <div class="fg1 bold_ex  f25px">Watch</div>
+                                    <a href="#YourVideoWatch" class="modal-trigger black-text  fa fa-user f20px circle  grey lighten-3 point-flex waves-effect ml10px box35px mw35px"></a>
+                                    <a href="#watchVideoSearch" class="modal-trigger black-text  fa fa-search f20px circle  grey lighten-3 point-flex waves-effect ml10px box35px mw35px"></a>
+                                </div>
+                            </div>
+                            <div class="col s12 m6">
+                                <div class="slideritem scroll_start_div mb10px subTypeTabsWatch">
+                                    <div class="cr_toggle brds20px mr10px overflow_hidden GetAllFeeds" type="WatchTab">
+                                        <input type="radio" name="vidowatchcategory" subtype="ForYou" class="cr_input" checked="checked">
+                                        <div class="cr_default padding5px10px bold_ex black-text"> For You</div>
+                                        <div class="cr_active padding5px10px  blue lighten-5 bold_ex  blue-text"> For You</div>
+                                    </div>
+                                    <div class="cr_toggle brds20px  mr10px  overflow_hidden GetAllFeeds" type="WatchTab">
+                                        <input type="radio" name="vidowatchcategory" subtype="Live" class="cr_input">
+                                        <div class="cr_default padding5px10px bold_ex black-text"> Live</div>
+                                        <div class="cr_active padding5px10px  blue lighten-5 bold_ex  blue-text">Live</div>
+                                    </div>
+                                    <div class="cr_toggle  brds20px mr10px  overflow_hidden GetAllFeeds" type="WatchTab">
+                                        <input type="radio" name="vidowatchcategory" subtype="Music" class="cr_input">
+                                        <div class="cr_default padding5px10px bold_ex black-text"> Music</div>
+                                        <div class="cr_active padding5px10px  blue lighten-5 bold_ex  blue-text"> Music</div>
+                                    </div>
+                                    <div class="cr_toggle brds20px mr10px  overflow_hidden GetAllFeeds" type="WatchTab">
+                                        <input type="radio" name="vidowatchcategory" subtype="Following" class="cr_input">
+                                        <div class="cr_default padding5px10px bold_ex black-text">Following</div>
+                                        <div class="cr_active padding5px10px  blue lighten-5 bold_ex  blue-text">Following</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb5px">
+                            <div class="col s12 white">
+                                <div class="d-flex alignv paddingtb10px">
+                                    <div class="fg1 bold_ex f20px">New for you</div>
+                                    <a href="#!" class="bold ml10px waves-effect">See all (6)</a>
+                                </div>
+                                <div>
+                                    <div class="row mb5px">
+                                        <div class="col s12 paddingno">
+                                            <div class="padding10px blue lighten-5 d-flex alignv relative">
+                                                <a href="#!" class="absolute topleft0px  wh100 waves-effect"></a>
+                                                <img src="/workplace_resfile/images/videoPlaceholder.jpg" class="mr10px circle coversize box35px mw35px">
+                                                <div class="fg1 text_ellipse2lines bold"> New Video From YRF - Yash</div>
+                                                <a href="#!" class="box35px point-flex black-text mw35px waves-effect circle material-icons">more_horiz</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="videoWatchTabFeeds"></div>
+                    </div>
+                    <div id="allfeeds" class="homespagefeeds">
+                        <div class="welcome_hello white w100 relative">
+                            <img loading="lazy" class="centerlize helloimg">
+                        </div>
+                    </div>
+                </div>
+                <div class="deskmoview-right_side deskmoviewYscroll  deskmobview_on_show">
+                    <div class="black-text bold_ex paddinglr10px mt10 mb8px">Your Pages</div>
+                    <a href="#!" ng-repeat="x in DeskHomeRightPageGroup._PagesGroup" ng-if="x.FeedChannelParticiapntTypeID==='15'" feedchannelid="{{x.FeedChannel_ID}}" participanttypeid="15" class="d-flex-im alignv c_light_black   padding5px10px linkactive waves-effect waves-light deskmobview_hover modal-trigger OpenSinglePage">
+                        <img loading="lazy" ng-src="{{x.Logo}}" alt_firstleter="{{x.Title.trim().substring(0,1)}}" class="mw30px circle bged mr12px" height="30" width="30">
+                        <div class="fg1 text_ellipse1lines bold">  {{x.Title}}</div>
+                    </a>
+                    <a href="#!" ng-if="DeskHomeRightPageGroup._PagesGroup.length>0" participanttypeid="15" class="paddding5px12px bordertop1pxed d-block c_light_black center-align SeeallPageGroupWorkCont">See All  <i class="fa fa-angle-right ml2px"></i></a>
+
+                    <div class="black-text bold_ex mt10 mb8px  paddinglr10px">Your Groups</div>
+                    <a href="#!" zm="sd" ng-repeat="x in DeskHomeRightPageGroup._PagesGroup" ng-if="x.FeedChannelParticiapntTypeID==='7'" feedchannelid="{{x.FeedChannel_ID}}" participanttypeid="7" class="d-flex-im alignv c_light_black   paddding5px12px linkactive waves-effect waves-light deskmobview_hover gotofeedsgroup">
+                        <img loading="lazy" ng-src="{{x.Logo}}" alt_firstleter="{{x.Title.trim().substring(0,1)}}" class="mw30px circle bged mr12px" height="30" width="30">
+                        <div class="fg1 text_ellipse1lines bold">   {{x.Title}}</div>
+                    </a>
+                    <a href="#!" ng-if="DeskHomeRightPageGroup._PagesGroup.length>0" participanttypeid="7" class="modal-trigger paddding5px12px bordertop1pxed d-block c_light_black center-align SeeallPageGroupWorkCont">See All  <i class="fa fa-angle-right ml2px"></i></a>
+                    <div class="black-text bold_ex mt10 mb8px paddinglr10px">Your Workteam</div>
+                    <a href="#!" zm="sd" ng-repeat="x in DeskHomeRightPageGroup._PagesGroup" ng-if="x.FeedChannelParticiapntTypeID==='9'" feedchannelid="{{x.FeedChannel_ID}}" participanttypeid="9" class="d-flex-im alignv c_light_black   paddding5px12px linkactive waves-effect waves-light deskmobview_hover gotofeedsgroup">
+                        <img loading="lazy" ng-src="{{x.Logo}}" alt_firstleter="{{x.Title.trim().substring(0,1)}}" class="mw30px circle bged mr12px" height="30" width="30">
+                        <div class="fg1 text_ellipse1lines bold">   {{x.Title.trim()}}</div>
+                    </a>
+                    <a href="#!" ng-if="DeskHomeRightPageGroup._PagesGroup.length>0" participanttypeid="9" class="modal-trigger paddding5px12px bordertop1pxed d-block c_light_black center-align SeeallPageGroupWorkCont">See All <i class="fa fa-angle-right ml2px"></i></a>
+                    <div class="black-text mt10 mb8px bold_ex paddinglr10px">Your Contact</div>
+
+                    <a href="#!" ng-repeat="x in DeskHomeRightPageGroup._PagesGroup" ng-if="x.FeedChannelParticiapntTypeID==='1'" class="d-flex-im alignv c_light_black   padding5px10px linkactive waves-effect waves-light deskmobview_hover">
+                        <img loading="lazy" ng-src="{{x.Logo}}" alt_firstleter="{{x.Title.trim().substring(0,1)}}" class="mw30px circle bged mr12px" height="30" width="30">
+                        <div class="fg1 text_ellipse1lines bold">   {{x.Title.trim()}}</div>
+                    </a>
+                    <a href="#!" ng-if="DeskHomeRightPageGroup._PagesGroup.length>0" participanttypeid="1" class="modal-trigger paddding5px12px bordertop1pxed d-block c_light_black linkactive center-align SeeallPageGroupWorkCont">See All  <i class="fa fa-angle-right ml2px"></i></a>
+                </div>
+            </div>
+          </div>
+       </div>
+</body>
+</html>
+ 
+<script src="../../workplace_resfile/js/materialize.js"></script>
+<script src="../../workplace_resfile/js/workplace_js.js"></script>
+<script src="../../workplace_resfile/js/hls.js"></script>
+ 

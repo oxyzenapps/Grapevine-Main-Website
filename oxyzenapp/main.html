@@ -1,0 +1,847 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #LocationShowMap .centerMarker,
+        #mapPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #map_canvas .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+
+        * {
+            margin: 0px;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        .bckimg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            top: 0px;
+            left: 0px;
+            z-index: -1;
+        }
+
+        section {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .main--btn {
+            text-transform: uppercase;
+            padding: 10px;
+            background: #f6e54f;
+            color: #614ac2; /* height: 40px; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 15px;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-weight: 600;
+            box-shadow: 0px 5px 10px 1px #0000004f;
+        }
+
+            .main--btn:active {
+                background: #ffec92 !important
+            }
+
+        .fg1 {
+            flex-grow: 1
+        }
+
+        .mzero {
+            margin: 0px !important
+        }
+
+        .sectionscontent {
+            position: absolute;
+            width: calc(100% - 40px);
+            height: calc(100% - 25px);
+            top: 20px;
+            left: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mylinks > a > img {
+            height: 50px;
+            width: 50px;
+            padding: 12px;
+            border-radius: 50px;
+            background: #fff;
+        }
+
+        .brand img {
+            width: 100%;
+        }
+
+        .glass {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            height: 100%;
+            width: 100%;
+            filter: blur(48px);
+            background: #f5f5f59c;
+        }
+
+        .brand {
+            position: relative;
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: center;
+            max-width: 425px;
+            margin: auto;
+        }
+
+        .mylinks {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px
+        }
+
+            .mylinks > a {
+                border-radius: 12px;
+                display: inline-block;
+                background: #f4f0f0;
+                text-decoration: none;
+                margin: auto;
+                text-align: center;
+                box-shadow: -2px 6px 10px 0px #0000002e;
+                min-width: calc(100vw - 82vw);
+                width: calc(100vw - 82vw);
+                padding: 5px;
+                box-sizing: border-box;
+            }
+
+                .mylinks > a:active {
+                    transform: scale(0.9)
+                }
+
+        .bgnone {
+            background: none !important
+        }
+
+        .mainlink {
+            min-height: 100px; /*min-height: calc(100vw - 70vw);*/
+        }
+
+        .linktext {
+            color: #5a5353;
+            text-align: center;
+            font-size: 12px;
+            padding: 0px 0;
+            font-weight: 500;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        footer {
+            padding: 15px 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .actionbox {
+            background: #ffffffa1;
+            padding: 5px 10px;
+            border-radius: 10px; /*margin-bottom: 15px;*/
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            00%;
+        }
+
+        .actionboxContent {
+            width: 100%;
+            overflow: auto;
+        }
+
+        .vshidden {
+            visibility: hidden;
+        }
+    </style>
+    <link href="workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script>
+            $(document).ready(function () {
+                setTimeout(function () {
+                    //window.location.href = "/Grapevine/Index.html";
+                },10000)
+            })
+            var countMap = 0;
+
+            function initialize() {
+                //alert("alert");
+                var request = new XMLHttpRequest();
+                var method = 'GET';
+                //var type = ['establishment|geocode'];
+                //var digits = Math.floor(Math.random() * 9000000000) + 1000000000;
+                var url = "https://maps.googleapis.com/maps/api/js?key={{LoginInfo.loginInfo[0].GoogleApiKey}}&libraries=places&location={{LoginInfo.loginInfo[0].Latitude}},{{LoginInfo.loginInfo[0].Longitude}}&radius=1000";
+                //var url = "https://maps.googleapis.com/maps/api/place/details/json?place_id=" + place_id + "&key=&fields=address_component,adr_address,business_status,formatted_address,geometry,icon,name,permanently_closed,photo,place_id,plus_code,type,url,utc_offset,vicinity&sessiontoken=" + sessiontoken;
+                //var url = "https://maps.googleapis.com/maps/api/place/details/json?place_id=" + place_id + "&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&fields=address_component,adr_address,business_status,formatted_address,geometry,icon,name,permanently_closed,photo,place_id,plus_code,type,url,utc_offset,vicinity&sessiontoken=" + sessiontoken;
+                // var url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&libraries=places&radius=1500&keyword=' + value + '&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE'
+                //var url = 'https://maps.googleapis.com/maps/api/place/nearby/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&sensor=true';
+                //var url = 'https://maps.googleapis.com/maps/api/geocode/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=19.1179,72.8631&sensor=true';
+                var async = false;
+
+                var proxyurl = "https://cors-anywhere.herokuapp.com/";
+                request.open(method, proxyurl + url, async);
+
+                var lat = $("#Latitude").val();
+                var long = $("#Longitude").val();
+
+
+                var mapOptions = {
+                    zoom: 14,
+                    center: new google.maps.LatLng(lat, long),
+                    mapTypeId: google.maps.MapTypeId.ROADMAP,
+                    radius: 1500,
+                    draggable: true
+                };
+                var myMarker = new google.maps.Marker({
+                    position: new google.maps.LatLng(lat, long),
+                    draggable: true
+                });
+                setTimeout(function () {
+                    if (document.getElementById('map_canvas') != null) {
+
+                        map = new google.maps.Map(document.getElementById('map_canvas'),
+                    mapOptions);
+
+                        $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+
+                    }
+                    var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+                    google.maps.event.trigger(map, "resize");
+                    var placestype = ""
+                    var request = {
+                        location: pyrmont,
+                        radius: '1500',
+                        //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+                    };
+
+                    if (document.getElementById('PageLocation') != null) {
+
+                        map = new google.maps.Map(document.getElementById('PageLocation'),
+                    mapOptions);
+                        $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+
+                        google.maps.event.addListener(map, 'dragend', function () {
+                            var lat = map.getCenter().lat();
+                            var lng = map.getCenter().lng()
+                        });
+                    }
+                    if (document.getElementById('LocationShowMap') != null) {
+
+                        map2 = new google.maps.Map(document.getElementById('LocationShowMap'),
+                    mapOptions);
+
+                        $('<div/>').addClass('centerMarker').appendTo(map2.getDiv())
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                    }
+
+                    var pyrmont1 = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+
+                    var placestype = ""
+                    var request = {
+                        location: pyrmont,
+                        radius: '1500',
+                        //type: ['accounting|airport|amuseSetNeament_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+                    };
+                    if (document.getElementById('mapPage') != null) {
+
+                        map2 = new google.maps.Map(document.getElementById('mapPage'),
+                    mapOptions);
+
+
+                        var pyrmont2 = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+                        var request = {
+                            location: pyrmont2,
+                            radius: 200,
+                            types: ['hospital', 'health'] // this is where you set the map to get the hospitals and health related places
+                        };
+                        infowindow = new google.maps.InfoWindow();
+
+                        google.maps.event.trigger(map2, "resize");
+                        $('<div/>').addClass('centerMarker').appendTo(map2.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map2, 'center');
+                        }
+                        that.data('win').open(map2);
+                    });
+                    }
+                    if (document.getElementById('mapPagePartialMap') != null) {
+
+                        map = new google.maps.Map(document.getElementById('mapPagePartialMap'),
+                    mapOptions);
+
+
+                        $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                    }
+                }, 3000)
+
+            }
+            function callback(results, status) {
+                $(".NearByPlaces").html("");
+                if (status == google.maps.places.PlacesServiceStatus.OK) {
+                    for (var i = 0; i < results.length; i++) {
+                        var place = results[i];
+                        var City = place.vicinity.split(",")
+                        City = City[City.length - 1].trim();
+                        var Latitude = place.geometry.location.lat();
+                        var Longitude = place.geometry.location.lng();
+                        $(".NearByPlaces").append("<a href='#!' class='padding12px d-flex linkactive alignv setNearByPlace sendLocation' Address='" + place.vicinity + "' PlaceName='" + place.name + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+
+                    "<div class='hw40px40px circle bged mr8px d-flex alignv justc'>" +
+                    "<img loading='lazy'  src='" + place.icon + "' class='' height='25' width='25'>" +
+                    "</div>" +
+                    "<span class='c_black f17px'>" + place.name + "</span>" +
+
+                    "</a>");
+
+                    }
+                }
+            }
+
+
+            function GetLocation() {
+                geocodeAddress1(geocoder, '');
+            }
+
+
+            function geocodeAddress1(geocoder, resultsMap) {
+                var address = document.getElementById('LocationAutoComplete').value;
+                var cityname = address.split(",");
+                cityname = cityname[cityname.length - 1];
+                $("#CityName").html(cityname);
+                geocoder = new google.maps.Geocoder();
+                geocoder.geocode({ 'address': address }, function (results, status) {
+                    if (status === 'OK') {
+                        $("#LocationAutoComplete").attr("Latitude", results[0].geometry.location.lat());
+                        $("#LocationAutoComplete").attr("Longitude", results[0].geometry.location.lng());
+                        $(".PageLocationAddress").attr("Latitude", results[0].geometry.location.lat());
+                        $(".PageLocationAddress").attr("Longitude", results[0].geometry.location.lng());
+                        $('#mapdiv').show();
+                        $('#mapdiv').attr("visiblity", "show");
+                        if (document.getElementById("map") != null) {
+                            map = new google.maps.Map(document.getElementById('map'), {
+                                center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                                zoom: 13
+                            });
+                            var marker = new google.maps.Marker({
+                                map: map,
+                                position: results[0].geometry.location
+                            });
+                            $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                                //do something onclick
+                                .click(function () {
+                                    var that = $(this);
+                                    if (!that.data('win')) {
+                                        that.data('win', new google.maps.InfoWindow({
+                                            content: 'this is the center'
+                                        }));
+                                        that.data('win').bindTo('position', map, 'center');
+                                    }
+                                    that.data('win').open(map);
+                                });
+                        }
+                        else {
+                            map = new google.maps.Map(document.getElementById('map_job'), {
+                                center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                                zoom: 13
+                            });
+                            var marker = new google.maps.Marker({
+                                map: map,
+                                position: results[0].geometry.location
+                            });
+                            $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                                //do something onclick
+                                .click(function () {
+                                    var that = $(this);
+                                    if (!that.data('win')) {
+                                        that.data('win', new google.maps.InfoWindow({
+                                            content: 'this is the center'
+                                        }));
+                                        that.data('win').bindTo('position', map, 'center');
+                                    }
+                                    that.data('win').open(map);
+                                });
+                        }
+                        map = new google.maps.Map(document.getElementById('group_map'), {
+                            center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                            zoom: 13
+                        });
+                        var marker = new google.maps.Marker({
+                            map: map,
+                            position: results[0].geometry.location
+                        });
+                        $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                        map = new google.maps.Map(document.getElementById('PageLocation'), {
+                            center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                            zoom: 13
+                        });
+                        var marker = new google.maps.Marker({
+                            map: map,
+                            position: results[0].geometry.location
+                        });
+                        $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+
+
+                    } else {
+                        //alert('Geocode was not successful for the following reason: ' + status);
+                    }
+                });
+            }
+    </script>
+</head>
+<body onload="pageLoaded()">
+    <input id="user_FeedChannelID" type="hidden" />
+    <main class="d-flex" id="launch_page" ng-app="main" ng-controller="mainPage">
+        <input type="hidden" id="user_FeedChannelID" ng-model="LoginInfo.FeedChannelID" />
+        <input type="hidden" id="Latitude" ng-model="LoginInfo.Latitude" />
+        <input type="hidden" id="Longitude" ng-model="LoginInfo.Longitude" />
+        <input type="hidden" id="user_address" ng-model="LoginInfo.Address" />
+        <input type="hidden" id="user_name" ng-model="LoginInfo.name" />
+        <input type="hidden" id="user_image" ng-model="LoginInfo.image" />
+        <input type="hidden" id="User_DeviceID" ng-model="LoginInfo.DeviceID" />
+        <input type="hidden" id="user_mobile" ng-model="LoginInfo.mobile" />
+        <input type="hidden" id="user_email" ng-model="LoginInfo.email" />
+        <input type="hidden" id="User_gender" ng-model="LoginInfo.gender" />
+        <input type="hidden" id="GoogleApiKey" ng-model="LoginInfo.GoogleApiKey" />
+        <!--<img loading="lazy" src="/workplace_resfile/images/backgroundlayers.png" class="bckimg">-->
+        <section>
+
+
+            <div class="sectionscontent">
+                <div class="brand"><img src="/workplace_resfile/images/logo_org.png" loading="lazy"></div>
+                <div class="actionbox mainlink bgnone">
+                    <div class="mylinks mzero">
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Messages" feedtypeid="1" objecttypeid="0" participanttypeid="0"><img src="/workplace_resfile/images/messagebluebg.png"> <div class="linktext">Messages</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Work Teams" feedtypeid="0" objecttypeid="0" participanttypeid="9"><img src="/workplace_resfile/images/handbluebg.png"> <div class="linktext">Workteam</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Groups" feedtypeid="0" objecttypeid="0" participanttypeid="7"><img src="/workplace_resfile/images/groupbluebg.png"> <div class="linktext">Groups</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Pages" feedtypeid="0" objecttypeid="0" participanttypeid="15"><img src="/workplace_resfile/images/flagbluebg.png"> <div class="linktext">Pages</div></a>
+                    </div>
+
+                </div>
+                <div class="actionbox fg1 mzero bgnone">
+                    <div class="actionboxContent">
+                        <div class="mylinks">
+                            <a href="/workplace/NewsPage"><img loading="lazy" src="/workplace_resfile/images/icons/hotnews.svg"> <div class="linktext">News</div></a>
+                            <a href="/Grapevine/Index.html?From=MusicIndex"><img loading="lazy" src="/workplace_resfile/images/icons/musicplayer.svg"> <div class="linktext">Music</div></a>
+                            <a href="#!"><img loading="lazy" src="/workplace_resfile/images/icons/videoplayer.svg"> <div class="linktext">Spinflix</div></a>
+                            <a href="#!"><img loading="lazy" src="/workplace_resfile/images/icons/trendinghot.svg"> <div class="linktext">Trend</div></a>
+                        </div>
+                        <div class="mylinks">
+
+                            <a href="/workplace/SpinVideos"><img loading="lazy" src="/workplace_resfile/images/icons/spin.png"> <div class="linktext">Reels</div></a>
+                            <a href="/workplace/Dating?ViewFrom=Android&backpage=https://www.grapevine.work/main.html"><img loading="lazy" src="/workplace_resfile/images/icons/dating-icons.png"> <div class="linktext">Dating</div></a>
+                            <a href="/workplace/JobsPage"><img loading="lazy" src="/workplace_resfile/images/icons/bussinesicon.png"> <div class="linktext">Jobs</div></a>
+                            <a href="/workplace/OffersPage"><img loading="lazy" src="/workplace_resfile/images/icons/offers.png"> <div class="linktext">Offers</div></a>
+                        </div>
+                        <div class="mylinks">
+                            <a href="/workplace/RealState"><img loading="lazy" src="/workplace_resfile/images/icons/realstate.png"> <div class="linktext">Homes</div></a>
+                            <a href="/workplace/Vehicles"><img loading="lazy" src="/workplace_resfile/images/icons/findcar.png"> <div class="linktext">Vehicles</div></a>
+                            <a href="/Home/ShopingHomePage"><img loading="lazy" src="/workplace_resfile/images/icons/eshop.png"> <div class="linktext">Shopping</div></a>
+                            <a href="#!" class="OpenCRM"><img loading="lazy" src="/workplace_resfile/images/icons/crm.png"> <div class="linktext">CRM</div></a>
+                        </div>
+                        <div class="mylinks">
+                            <a href="/home/HisabKitab"><img loading="lazy" src="/workplace_resfile/images/icons/hisabkitab.png"> <div class="linktext">Hisaab Kitaab</div></a>
+                            <a href="/workplace/Taskboard"><img loading="lazy" src="/workplace_resfile/images/icons/taskboard.png"> <div class="linktext">Task board</div></a>
+                            <a href="/workplace/Attendence"><img loading="lazy" src="/workplace_resfile/images/icons/attendance.png"> <div class="linktext">Attendence</div></a>
+                            <!--<a href="/workplace/GrapevineAnalytics"><img loading="lazy" src="https://cdn-icons-png.flaticon.com/512/190/190759.png"> <div class="linktext">Analytics</div></a>-->
+
+
+                        </div>
+                        <div class="mylinks">
+                            <a href="/Grapevine/Indexqw.html"><img loading="lazy" src="/workplace_resfile/images/icons/hisabkitab.png"> <div class="linktext">IndexTest</div></a>
+                            <a href="/Grapevine/Quantum.html"><img loading="lazy" src="/workplace_resfile/images/icons/hisabkitab.png"> <div class="linktext">Quantum</div></a>
+                            <!--<a href="#ManageSocialMedia" class="modal-trigger" ng-click="SaveSocialMedia('Get');ode_insert_social_media();"><img loading="lazy" src="/workplace_resfile/images/icons/social_icon.png"> <div class="linktext">Social</div></a>-->
+                            <a href="#!" ng-click="OpenSocialsAccount();"><img loading="lazy" src="/workplace_resfile/images/icons/social_icon.png"> <div class="linktext">Social</div></a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+        </section>
+        <footer>
+            <a href="/Grapevine/Index.html" class="main--btn fg1">Proceed to timeline</a>
+        </footer>
+        <div id="AllChannels_Popup" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle"></div>
+                    <!--<a href="#!" class="c_5f f25px padding8pxlr search_on_icon_click"><i class="fa fa-search fa-backcircle"></i></a>-->
+                    <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                        <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                        <div class="searchbar search_friends_bar  mr8px border_none">
+
+                            <input type="text" placeholder="Search here...">
+
+                        </div>
+                    </div>
+                </header>
+                <div id="AllChannels">
+
+                </div>
+                <div class="padding10px fixed bottomright10px z1">
+                    <!--<a href="#teammessageslist" class="d-flex alignv fc_inherit z15  relative PostFloat_Participant_plus GetPartial modal-trigger" btnType="plus_btn" pagename="_ChatParticipantList">
+                        <i class="btn-floating btn-large waves-effect waves-light ml20px point-flex "><canvas class="white grpv-icons grpv-msg" height="30" width="25"></canvas></i>
+                    </a>-->
+
+                    <a href="#SelectContact" class="d-flex alignv fc_inherit z15  relative PostFloat_Participant_plus GetPartial modal-trigger" btnType="plus_btn" pagename="_ChatParticipantList">
+                        <i class="btn-floating btn-large waves-effect waves-light ml20px point-flex "><canvas class="white grpv-icons grpv-msg" height="30" width="25"></canvas></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div id="SortItems" class="modal f16px bottom-sheet mxhight90 open">
+            <div class="d-flex alignv padding5px10px borderbottom1pxed">
+                <a href="#!" class="box35px wh100 grey lighten-5 circle waves-effect material-icons point-flex c_light_black modal-close">close</a>
+            </div>
+
+
+            <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle  alignv alignv modal-close">
+                <input type="radio" name="sort" class="cr_input sortby" SortType="Recently Visited">
+                <div class="cr_active">
+                    <i class="material-icons box35px wh100 blue-text point-flex mr8px">radio_button_checked</i>
+                </div>
+                <div class="cr_default">
+                    <i class="material-icons box35px wh100 grey-text point-flex mr8px">radio_button_unchecked</i>
+                </div><div class="fg1">Recently Visited</div>
+
+            </div>
+
+            <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle  alignv alignv modal-close">
+                <input type="radio" name="sort" class="cr_input sortby" SortType="Name">
+                <div class="cr_active">
+                    <i class="material-icons box35px wh100 blue-text point-flex mr8px">radio_button_checked</i>
+                </div>
+                <div class="cr_default">
+                    <i class="material-icons box35px wh100 grey-text point-flex mr8px">radio_button_unchecked</i>
+                </div><div class="fg1">Name</div>
+
+            </div>
+
+
+            <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle  alignv alignv modal-close">
+                <input type="radio" name="sort" class="cr_input sortby" SortType="Favorites">
+                <div class="cr_active">
+                    <i class="material-icons box35px wh100 blue-text point-flex mr8px">radio_button_checked</i>
+                </div>
+                <div class="cr_default">
+                    <i class="material-icons box35px wh100 grey-text point-flex mr8px">radio_button_unchecked</i>
+                </div><div class="fg1">Favorites</div>
+
+            </div>
+
+            <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle  alignv alignv modal-close">
+                <input type="radio" name="sort" class="cr_input sortby" SortType="Top">
+                <div class="cr_active">
+                    <i class="material-icons box35px wh100 blue-text point-flex mr8px">radio_button_checked</i>
+                </div>
+                <div class="cr_default">
+                    <i class="material-icons box35px wh100 grey-text point-flex mr8px">radio_button_unchecked</i>
+                </div><div class="fg1">Top</div>
+
+            </div>
+            <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle  alignv alignv modal-close">
+                <input type="radio" name="sort" class="cr_input sortby" SortType="Latest Activity" checked>
+                <div class="cr_active">
+                    <i class="material-icons box35px wh100 blue-text point-flex mr8px">radio_button_checked</i>
+                </div>
+                <div class="cr_default">
+                    <i class="material-icons box35px wh100 grey-text point-flex mr8px">radio_button_unchecked</i>
+                </div><div class="fg1">Latest Activity</div>
+
+            </div>
+
+        </div>
+        <div id="SelectConfirmCompany" class="modal  bottom-sheet mxhight90 brds15pxlrt">
+            <div class="d-flex alignv w100 padding10px grey lighten-5 stickytop">
+                <a href="#!" class="box30px shadow_softele mw35px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            </div>
+            <div class="padding10px mb0-im">
+
+                <div class="f17px col center align mb15px s12 bold4">
+                    Select Business
+                </div>
+                <div class="AllBussiness">
+
+                </div>
+            </div>
+        </div>
+        <div class="modal hoveronoff right-sheet gravine_browser" modal-overlay="false" id="gravine_browser">
+
+            <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+                <div class="hovershow d-none">
+                    <div class="d-flex alignv ">
+                        <div class="fg1 d-flex alignv just_fend">
+                            <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px modal-close"><i class="fa fa-window-minimize"></i></a>
+                            <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <header class="pageheader white bottomborder_ccc hide">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+                <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex">more_vert</a>
+                <ul class="dropdown-content wfc" id="gravine_browser_option">
+                    <li>
+                        <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                        </div>
+                    </li>
+                    <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                    <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                    <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                    <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                    <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                    <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                    <li class="divider"></li>
+                    <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+                </ul>
+            </header>
+            <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+            <div class="point-flex absolute wh100 topleft0px zindex_minus"><i class="fa fa-spinner fa-spin fa-2x black-text"></i></div>
+        </div>
+
+        <div class="modal right-sheet" id="SelectContact">
+
+            <header class="pageheader bgfff bottomborder_ccc " ng-if="searhMsgContactsBar  != true">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1   black-text ">
+                    <div class="f15px">Select Contact </div>
+                    <div class="f13px grey-text text-darken-1"> 600 contact  {{searhMsgContactsBar}}</div>
+
+
+                </div>
+                <a ng-click="$parent.searhMsgContactsBar=true" class=" waves-effect point-flex box35px mw35px mr10px circle black-text material-icons-outlined ">  search</a>
+            </header>
+            <header class="pageheader bgfff bottomborder_ccc right-sheet " role="search" ng-if="searhMsgContactsBar== true">
+                <a href="#!" class="goback " ng-click="$parent.searhMsgContactsBar = false"><i class="fa fa-arrow-left"></i></a>
+                <div class=" fg1">
+                    <div class="searchbar flex_dir_unset brds30px   border_none white  ">
+                        <input type="text" placeholder="Search contacts..." id="SearchGrapevineContacts" required="" autocomplete="off">
+                        <a href="#!" class="box35px mw35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                        <a href="#!" class="box35px mw35px invalid_disable wh100 circle waves-effect   blue-text ml5px hide">
+                            <i class="material-icons material-icons absoulte topleft0px  point-flex white wh100 circle">search</i>
+                        </a>
+                    </div>
+                </div>
+
+            </header>
+            <div class="row">
+                <main class="col s12 paddingno">
+                    <section class="">
+                        <a class="d-flex waves-effect fc_inherit  alignv  padding10px GetGroupType modal-trigger" href="#createnewgroup">
+                            <i class="material-icons mr10px box35px mw35px point-flex white-text blue  circle ">group_add</i><div class="bold ">New group </div>
+                        </a>
+                        <a class="d-flex waves-effect fc_inherit  alignv  padding10px modal-trigger AddPhoneContact" href="intent://AddPhoneContacts#Intent;scheme=http;" target="noaction">
+                            <i class="material-icons mr10px box35px mw35px point-flex white-text blue  circle ">person_add</i><div class="bold  fg1">New contact</div>
+                            <i class="material-icons  box35px mw35px point-flex   grey-text text-darken-2  circle ">qr_code</i>
+                        </a>
+                        <a class="d-flex waves-effect fc_inherit  alignv  padding10px modal-trigger GetFriendsForInvite" href="#create_grapvinepages">
+                            <i class="material-icons mr10px box35px mw35px point-flex white-text blue  circle ">add_business</i><div class="bold fg1">New Business</div>
+                            <i class="material-icons  box35px mw35px point-flex   grey-text text-darken-2  circle ">qr_code</i>
+                        </a>
+                        <a class="d-flex waves-effect fc_inherit  alignv  padding10px modal-trigger GetAllBroadCastList" href="#messages_broadcasting">
+                            <i class="material-icons mr10px box35px mw35px point-flex white-text blue  circle ">podcasts</i><div class="bold fg1">New  Broadcast List</div>
+                        </a>
+                        <a class="d-flex waves-effect fc_inherit  alignv  padding10px ShareInvitationLink" href="#!">
+                            <i class="material-icons mr10px box35px mw35px point-flex white-text blue  circle ">share</i><div class="bold fg1">Share invite link</div>
+                        </a>
+                    </section>
+                    <section>
+                        <ul class="tabs borderbottom1pxed">
+                            <li class="tab"> <a href="#ChatMsgContacts" class="active">Contacts </a>  </li>
+                            <li class="tab"> <a href="#ChatMsgInvites">Invite </a>  </li>
+                            <li class="tab"> <a href="#ChatMsgGrapevineUsers" class="" pagename="_ChatParticipantList">Grapevine users </a>  </li>
+
+                        </ul>
+                        <div class="divPhoneContacts" id="ChatMsgContacts">
+                        </div>
+                        <div class="divPhoneContacts" id="ChatMsgInvites">
+
+                        </div>
+                        <div class="divPhoneContacts" id="ChatMsgGrapevineUsers">
+                            <div class="col s12 no-padding padding12px_a linkactive_all">
+
+                                <a ng-repeat="x in ChatParticipantList._Feed_Channel_List" FeedChannelLogo="{{x.FeedChannelLogo}}" PageNo="{{x.PageNo}}"
+                                   participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelGroupID="{{x.FeedChannelParticipantGroupID}}"
+                                   FeedChannelID="{{x.FeedChannel_ID}}" FeedChannelTitle="{{x.FeedChannelTitle}}"
+                                   class="c_black d-flex alignv modal-trigger gotofeedsgroup divContacts" ContactName="{{x.FeedChannelTitle}}">
+                                    <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle actualsize border1pxf1">
+                                    <div class="fg1 ml10px">
+                                        <div class="f15px  c_black bold"> {{x.FeedChannelTitle}}</div>
+                                    </div>
+                                    <div class="mlr4px">{{x.FeedChannelParticipantTypeDescription}}</div>
+                                    <div ng-if="x.UnreadFeedCount>100" class="shadow_25black circularbadges smbadges badge bgwa_green c_white">99+</div>
+                                    <div ng-if="x.UnreadFeedCount<=100 && x.UnreadFeedCount!=0" class="shadow_25black circularbadges smbadges badge bgwa_green c_white">{{x.UnreadFeedCount}}</div>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </main>
+    <div id="Chat_Message_Partial">
+
+    </div>
+    <div id="NearByPlacePopup">
+    </div>
+    <div id="FeedPopupsDiv">
+
+    </div>
+
+    <div id="ManageSocialMediaDiv" class="AppendPartial" PageName="_ManageSocialMedia">
+
+    </div>
+</body>
+</html>
+<script src="workplace_resfile/js/grapevine.io.js"></script>
+<!--<script src="workplace_resfile/js/pubnub.4.29.11.min.js"></script>-->
+<script src="Scripts/angular.js"></script>
+
+<script src="workplace_resfile/js/angular.min.js"></script>
+<script src="workplace_resfile/js/angular-filter.js"></script>
+<script src="Scripts/angular-route.min.js"></script>
+<script src="workplace_resfile/js/materialize.js"></script>
+<script src="workplace_resfile/js/workplace_js.js"></script>
+
+<script src="workplace_resfile/js/LaunchPage.js"></script>
+<script src="workplace_resfile/js/ChatMessage.js"></script>
+
+<script src="workplace_resfile/js/FacebookSDK.js"></script>
+<script src="workplace_resfile/js/FacebookLogin.js"></script>
+<script src="workplace_resfile/js/YouTubeLogin.js"></script>
+<script src="workplace_resfile/js/TwitterLogin.js"></script>
+<script src="workplace_resfile/js/LinkedInLogin.js"></script>
+<script src="workplace_resfile/js/AllFeeds.js"></script>
+<!--<script src="workplace_resfile/js/GrapevineMessage.js"></script>-->

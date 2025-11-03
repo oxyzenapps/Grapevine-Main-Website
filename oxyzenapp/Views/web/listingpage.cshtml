@@ -1,0 +1,909 @@
+﻿@using OxyzenHomes.Models
+@model PropertyDetail
+@{
+    ViewBag.Title = "indexhome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .numbertext
+    {
+        position: absolute;
+        margin-top: -14px;
+        margin-left: 2px;
+        font-size: 12px;
+    }
+    .headsortupper
+    {
+        margin: 0 auto;
+        width: 100%;
+        padding-top: 2%;
+        height: 40px;
+        background-color: #08419a;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+    .headsort
+    {
+        margin: 0 auto;
+        width: 100%;
+        color:#08419a;
+        text-transform:uppercase;
+        height: 45px;
+        background-color: #fff;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+     .headsort1
+    {
+        margin: 0 auto;
+        width: 100%;
+        color:#08419a;
+        font-weight:600;
+        text-transform:uppercase;
+        height: 30px;
+        text-align:center;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+    .borright
+    {
+        text-align: center;
+        height: 45px;
+        border-right: solid #d9d9d9 1px;
+    }
+    tr
+    {
+        
+        padding:4px;
+    }
+    td
+    {
+        border-bottom:solid 1px #d9d9d9;
+        padding: 5px;
+    }
+    table
+    {
+      border-collapse: separate !important;
+      border-spacing: 5px !important;
+    }
+</style>
+<link href="~/css/style.css" rel="stylesheet" />
+
+<link href="~/css/slick.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="~/css/slick-theme.css">
+<style type="text/css">
+    html, body {
+    margin: 0;
+    padding: 0;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    }
+
+    * 
+    {
+        box-sizing: border-box;
+    }
+
+    .slider
+    {
+       width: 100%;
+       margin: 0px 0px;
+    }
+
+    .slick-slide
+    {
+           margin: 0px 4px 0px 0px;
+    }
+
+        .slick-slide:first-child 
+        {
+            margin: 0px -15px;
+        }
+        .slick-slide .projecttype:first-child 
+        {
+            margin: 0px -8px;
+            /*width:130px;*/
+            text-align:left;
+        }
+         .slick-slide .projecttype1:first-child 
+         {
+                   margin: 0px 10px;
+                   height: auto;
+                   width: 98%;
+                /*width: 140px;
+                height: 150px;
+                text-align: center;*/
+        }
+        
+             .slick-slide .projecttype3:first-child {
+                margin: 0px -5px;
+                /*width: 200px;
+                text-align: center;*/
+        }
+        .slick-slide img {
+            width: 100%;
+            height: 130px;
+        }
+
+          .slick-slide .projecttype img {
+            width:85%;
+            height:auto;
+        }
+            .slick-slide .projecttype1 img {
+            width:100%;
+            height:auto;
+        }
+            
+           .slick-slide .projecttype3 img {
+            width:100%;
+            height:auto;
+            
+        }
+    .slick-prev:before,
+    .slick-next:before {
+        color: black;
+    }
+    .textboxsearch
+    {
+        margin: 0 0 0px 0 !important;
+        box-sizing: inherit !important;
+        width: 65% !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        height: 28px !important;
+        border-radius: 4px !important;
+        border: none !important;
+    }
+    .outerdiv
+    {
+        background-color: #fff;
+        width: 100%;
+        margin: 0 auto;
+        /*border: solid 1px #e3e3e3;*/
+    }
+    .imageuppercontent
+    {
+        position: relative;
+        top: -30px;
+        width: 65%;
+        padding-top: 6px;
+        margin: 0 auto;
+        color: #ccc;
+        height: 30px;
+        background-color: #000;
+    }
+    p
+      {
+        -webkit-margin-before: 0em;
+        -webkit-margin-after: 0.2em;
+        }
+    .course-description
+     {
+    /*margin-bottom: 8px;*/
+    font-size: 13px;
+    text-align: left;
+    line-height: 17px;
+    color: #3c3e46;
+    padding: 0 0px;
+}
+    .course-description1 {
+    margin-bottom: 3px;
+    font-size: 12px;
+    text-align: left;
+    line-height: 17px;
+    color: rgba(0, 0, 0, 0.62);
+    padding: 0 0px;
+}
+    .course-description2
+     {
+    margin-bottom: 0px;
+    font-size: 12px;
+    text-align: left;
+    line-height: 17px;
+    font-weight: 600;
+    color: #626263;
+    padding: 0 0px;
+}
+     .course-description3
+     {
+    margin-bottom: 4px;
+    font-size: 12px;
+    text-align: left;
+    line-height: 17px;
+    text-transform:uppercase;
+    font-weight: 600;
+    color: #626263;
+    padding: 0 0px;
+}
+     .grid-widget__item {
+    border-width: 1px 2px 2px 1px;
+    border-color: #fff;
+    border-style: solid;
+    -webkit-transition: all;
+    -o-transition: all;
+    transition: all;
+    -webkit-transition-duration: .2s;
+    transition-duration: .2s;
+}
+     .grid-widget__info {
+           position: relative;
+    bottom: 53px;
+    left: 0;
+    width: 94%;
+    text-align:left;
+    color: #fff;
+    padding: 1px 8px 4px;
+    background-color: rgba(0, 0, 0, .4);
+    border-radius: 0 0 3px 3px;
+}
+     .grid-widget__info>small {
+    color: #fff;
+    overflow: hidden;
+    font-size: 11px;
+  
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+     .grid-widget__info>h3 {
+   color: #fff;
+    /* overflow: hidden; */
+    /* text-overflow: ellipsis; */
+    /* white-space: nowrap; */
+    margin: 0 0 0px;
+    font-size: 12px;
+}
+    /*.draggable:first-child{
+                padding: 0px 10px !important;
+        }*/
+    .coursenewstyle
+    {
+    margin: 0px 0px 2px 0px;
+    padding: 5px;
+        font-weight: 400 !important;
+    color:#fff !important;
+    background-color: #08419a;
+    line-height: 18px !important;
+    height: 30px;
+    }
+    .coursenewstyle1
+    {
+    margin: 0px 0px 2px 0px;
+    padding: 5px;
+    font-weight: 400 !important;
+    color:#08419a !important;
+    border-top:solid 1px #ccc;
+    background-color: #fff;
+    line-height: 18px !important;
+    height: 30px;
+    }
+    .infonew
+    {
+    position: relative;
+    height: 54px;
+    bottom: 54px;
+    padding: 5px 7px 0px;
+    color:#fff;
+    background-color: rgba(0, 0, 0, 0.45);
+    width: 100%;
+    font-size: 12px;
+    
+    }
+      .infonew>h3
+      {
+            color: #fff;
+            margin: 0 0 0px;
+            font-size: 12px;
+      }
+        .infonew>small
+      {
+               color: #fff;
+                overflow: hidden;
+                font-size: 11px;
+  
+    text-overflow: ellipsis;
+    white-space: nowrap;
+      }
+
+        /*singlepage css start*/
+        .project-title {
+    font-size: 25px;
+    margin: 2px 0;
+    font-weight: 400;
+    display: inline-block;
+}
+.builder-text {
+    margin-top: 3px;
+    letter-spacing: .5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.project-baseprice {
+    font-size: 15px;
+    margin: 2px 0;
+    color: #353535;
+    font-weight: 400;
+}
+
+.location-view1 {
+    color: #4c4b4b;
+    margin-top: 3px;
+    /* background: url(../img/download.png) 58px top no-repeat; */
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 24px;
+}
+.morecontent span {
+    display: none;
+}
+.morelink {
+    display: block;
+    color:#08419a;
+}
+.maindiv
+{
+     border: #d9d9d9 solid 1px;
+     padding: 0px !important; 
+    width: 95% !important;
+    float: none !important;
+    height:220px;
+ 
+    margin: 0 auto !important;
+}
+.basecss
+{
+    padding: 6px !important;
+    border-bottom: solid 1px #d9d9d9;
+    background-color: #f6f6f6;
+    font-size: 16px;
+    margin-top: 0px;
+}
+.layoutcss
+{
+    margin-top:4px; color:#08419a; font-size:14px;margin-bottom: 6px;
+}
+.bankimage
+{
+    padding-top:10px; padding-bottom:10px; border-bottom:solid 1px #d9d9d9;
+}
+.amenity-icon 
+{
+    font-size: 22px;
+    /*margin-right: 6px;*/
+    display: inline-block;
+    width: 22px;
+    color:#08419a;
+    height: 22px;
+}
+#card-contact .dd-bhk-container {
+    margin-bottom: 10px;
+    font-size: 14px;
+    padding-left: 5px;
+}
+.generic-tag-container .config-tag.selected {
+    color: #fff;
+    background-color: #062b65;
+}
+
+.generic-tag-container .config-tag {
+   display: inline-block;
+    padding: 3px 12px;
+    color: #08419a;
+    border: 1px solid #08419a;
+    border-radius: 40px;
+    font-size: 12px;
+    cursor: pointer;
+    margin: 0px 3px;
+}
+.generic-tag-container .dummy-form-elem {
+    height: 0;
+    border: none;
+}
+.form-element {
+    line-height: 58px;
+    height: 58px;
+    background: #fff;
+    position: relative;
+    margin-bottom: -1px;
+    border: 1px solid #E6E6E6;
+    -webkit-transition: .3s border,.3s height;
+    -o-transition: .3s border,.3s height;
+    transition: .3s border,.3s height;
+}
+.input-container .form-element:last-child {
+    border-bottom: none;
+}
+.form-element .input {
+    /*position: absolute; 
+    top: 0;*/
+    left: 13px;
+    width: 100%;
+    /* height: 100%; */
+    background: 0 0;
+    border: none;
+    outline: 0 !important;
+    -webkit-appearance: none;
+    line-height: 14px;
+    /* padding: 21px 20px; */
+    -moz-appearance: none;
+    appearance: none;
+}
+.btnoffer {
+    font-family: bold 13px 'open sans, lucida grande, lucida sans unicode, helvetica, arial, sans-serif';
+    display: inline-block;
+    height: 33px;
+    line-height: 28px;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 0 15px;
+    border-radius: 4px;
+    margin-right: 2px !important;
+    border: solid 1px #f3da03;
+    background-color: #08419a;
+}
+.input-container {
+    padding: 20px 20px 15px;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+.input-container .sent-button-container {
+    margin-top: 20px;
+    text-align:center;
+}
+ /*singlepage css end*/
+
+</style>
+ 
+<div id="order" class="container fourthpageback ordermain-div" style="padding-top:0% !important;">
+    <div class="row headsortupper" style="margin-left:0px; margin-right:0px;">
+        <div class="row" id="nav" style=" margin-bottom: 2px; margin-top:0px;">
+            <div class="col s12" style="text-align:center;">
+                <div class="col s2" style="padding: 0px; text-align: left; padding-left: 8px;">
+                    <a href="/web/projects"><i class="fa fa-long-arrow-left" style="color:#fff; font-size:24px;"></i></a>
+                    @*<img src="~/images/left_arrow1600.png"  width="12%" height="auto"/>*@
+                </div>
+                @*@for (int i = 0; i > id.ToString(); i++)
+                {*@
+                <div class="col s10 left-align" style="padding:0px;">
+                    <div class="generic-tag-container" id="inner">
+                        @*<div class="config-tag selected" data-id="2" data-name="1 BHK">
+                            <span class="bhk_namesite">Thane West</span>
+                            <span class="config-tag_cross" style="padding-left: 10px; position: relative; right: 0; color: #FFC107; top: 0; font-weight: bold;">X</span>
+                        </div>*@
+                    </div>
+                </div>
+                @*}*@
+            </div>
+        </div>
+    </div>
+
+    <div class="row headsort" style="margin-left:0px; margin-right:0px; line-height:44px;">
+       
+        <div class="col s4 borright">
+            @*<a href="#modal2" style="color:#000;">*@
+            <a href="filter" style="color:#000;">
+                <span style="display:block;">Filter</span>
+            </a>            
+        </div>
+        <div class="col s3 borright">
+            Sort
+        </div>
+        <div class="col s5 borright">
+            Save Search
+        </div>
+        
+    </div>
+@if (Model._projectCount.Count>0)
+{
+    <div class="row headsort1" style="margin-left:0px; margin-right:0px; margin-bottom:0px; line-height:34px;">
+
+        <div class="col s12">
+        
+           @Model._projectCount[0].project_count Results
+        
+        </div>
+    </div>
+}
+    <div id="seachpartial">
+        @Html.Partial("_Search")
+    </div>
+
+
+</div>
+
+
+
+<div id="modal1" class="modal">
+    <div class="row">
+        <h5 style="font-size:17px;padding-left:10px;">Amenities</h5>
+        <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-garden"></i>
+                <span style="display:block;">Garden</span>
+            </div>
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-swimming"></i>
+                <span style="display:block;">Swimming Pool</span>
+            </div>
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-lift"></i>
+                <span style="display:block;">Lift</span>
+            </div>
+         </div>
+
+        <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-garden"></i>
+                <span style="display:block;">Garden</span>
+            </div>
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-swimming"></i>
+                <span style="display:block;">Swimming Pool</span>
+            </div>
+            <div class="col s4 center-align">
+                <i class="amenity-icon icon icon-lift"></i>
+                <span style="display:block;">Lift</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+  
+@*<div id="modal2" class="modal">
+    <div class="row">
+
+        <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+            <div class="col-md-12" style="padding-left: 25px;">
+
+                @Html.Action("filter")
+            </div>
+
+        </div>
+
+    </div>
+</div>*@
+
+<script>
+    $(document).ready(function () {
+
+        var values1 = GetParameterValues("Locality_name");
+        if (values1 != "" && values1 != "undefined" && values1 != undefined) {
+            values1 = values1.replace(/%20/g, " ");
+        }
+        //var values2 = GetParameterValues("Min_Areaname");
+        //var values3 = GetParameterValues("Max_Areaname");
+        //var values4 = GetParameterValues("Min_Valuename");
+        //var values5 = GetParameterValues("Max_Valuename");
+        var values6 = GetParameterValues("project_typename");
+        if (values6 != "" && values6 != "undefined" && values6 != undefined) {
+            values6 = values6.replace(/%20/g, " ");
+        }
+        var values7 = GetParameterValues("Basic_Config_Nameing");
+        if (values7 != "" && values7 != "undefined" && values7 != undefined) {
+            values7 = values7.replace(/%20/g, " ");
+        }
+        var values8 = GetParameterValues("No_of_Bedrooms");
+        var values9 = GetParameterValues("No_of_Toilets");
+        var values10 = GetParameterValues("searchhome");
+        if (values10 != "" && values10 != "undefined" && values10 != undefined) {
+            values10 = values10.replace(/%20/g, " ");
+        }
+        
+        var valu = "";
+        if (values1 != "" && values1 != "undefined" && values1 != undefined) {
+            design(values1);
+        }
+        
+        //design(values2);
+        //design(values3);
+        //design(values4);
+        //design(values5);
+        if (values6 != "" && values6 != "undefined" && values6 != undefined) {
+            design(values6);
+        }
+        if (values7 != "" && values7 != "undefined" && values7 != undefined) {
+            design(values7);
+        }
+        if (values8 != "" && values8 != "undefined" && values8 != undefined) {
+            design(values8);
+        }
+        if (values9 != "" && values9 != "undefined" && values9 != undefined) {
+            design(values9);
+        }
+        if (values10 != "" && values10 != "undefined" && values10 != undefined) {
+            design(values10);
+        }       
+      
+        $("#inner").append(valu);
+
+        function GetParameterValues(param) {
+            var url = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');           
+            for (var i = 0; i < url.length; i++) {
+                var urlparam = url[i].split('=');
+                if (urlparam[0] == param) {                   
+                    return urlparam[1].split("#")[0];
+                }
+            }
+        }
+        function design(values) {
+            if (values != "") {
+                valu += "<div class='config-tag selected' data-id='2' data-name='1 BHK'><span class='bhk_namesite'>" + values + "</span><span class='config-tag_cross' style='padding-left: 10px; position: relative; right: 0; color: #FFC107; top: 0; font-weight: bold;'>X</span></div>";
+            }
+            return valu;
+        }
+    });
+</script>
+
+<script>
+    $(function () {
+        setfooter(2);
+    });
+    $(document).ready(function () {
+        // the "href" attribute of .modal-trigger must specify the modal ID that wants to be triggered
+        $('.modal').modal();
+    });
+    $('#modal1').modal('open');
+    $('#modal2').modal('open');
+</script>
+<script src="~/js/jquery-1.9.1.min.js"></script>
+<script src="~/css/slick.js" type="text/javascript" charset="utf-8"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.materialboxed').materialbox();
+
+        var msg = "";        
+        var Tagtypedata;
+        var ContactId = "";       
+        var projectnamedetail = "";
+        var projectiddetail = "";
+
+        $('.call').click(function () {
+            projectnamedetail = $(this).parent().attr('projectname');
+            projectiddetail = $(this).parent().attr('projectid');
+            applicantcall()
+        })
+        function applicantcall() {
+            $.ajax({
+                type: "Get",
+                url: "/web/Sharebutton",
+                success: function (response) {
+                    ContactId = response;
+                    Tagtypedata = "ProjectID-" + projectiddetail + "-" + projectnamedetail;
+                    sendapi({ 'WebsiteID': '3', 'Interaction_TypeID': '5', 'PageName': 'ListingPage', 'Placement': 'Right', 'ContactId': ContactId, 'Interaction_Message': 'Call', 'Tagtypedata': Tagtypedata, 'project_id': projectiddetail })
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+        $('.whatsapp').click(function () {
+            projectnamedetail = $(this).parent().attr('projectname');
+            projectiddetail = $(this).parent().attr('projectid');
+            applicantwhatsapp()
+        })
+        function applicantwhatsapp() {
+            $.ajax({
+                type: "Get",
+                url: "/web/Sharebutton",
+                success: function (response) {
+                    ContactId = response;
+                    Tagtypedata = "ProjectID-" + projectiddetail + "-" + projectnamedetail;
+                    sendapi({ 'WebsiteID': '3', 'Interaction_TypeID': '5', 'PageName': 'ListingPage', 'Placement': 'Right', 'ContactId': ContactId, 'Interaction_Message': 'Whatsapp', 'Tagtypedata': Tagtypedata, 'project_id': projectiddetail })
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+
+        $('.mail').click(function () {
+            projectnamedetail = $(this).parent().attr('projectname');
+            projectiddetail = $(this).parent().attr('projectid');            
+            applicantmail()
+        })
+        function applicantmail() {
+            $.ajax({
+                type: "Get",
+                url: "/web/Sharebutton",
+                success: function (response) {
+                    ContactId = response;
+                    Tagtypedata = "ProjectID-" + projectiddetail + "-" + projectnamedetail;
+                    sendapi({ 'WebsiteID': '3', 'Interaction_TypeID': '5', 'PageName': 'ListingPage', 'Placement': 'Right', 'ContactId': ContactId, 'Interaction_Message': 'Mail', 'Tagtypedata': Tagtypedata, 'project_id': projectiddetail })
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+        $('.sitevisit').click(function () {
+            projectnamedetail = $(this).parent().attr('projectname');
+            projectiddetail = $(this).parent().attr('projectid');
+            applicantsitevisit()
+        })
+
+        function applicantsitevisit() {
+            $.ajax({
+                type: "Get",
+                url: "/web/Sharebutton",
+                success: function (response) {
+                    ContactId = response;
+                    Tagtypedata = "ProjectID-"+projectiddetail + "-" + projectnamedetail;
+                    sendapi({ 'WebsiteID': '3', 'Interaction_TypeID': '5', 'PageName': 'ListingPage', 'Placement': 'Right', 'ContactId': ContactId, 'Interaction_Message': 'SiteVisit', 'Tagtypedata': Tagtypedata, 'project_id': projectiddetail })
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+        function sendapi(record) {            
+            $.ajax({
+                //type: "POST",
+                //url: "http://www.oxyzenhomes.com/Interactions/Index",
+                //data: record,
+                success: function (response) {
+                    alert("Thanks! Our Sales Advisor will get back you shortly.");
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+    });
+    $(document).on('ready', function ()
+    {
+        //$(".regular").slick({
+        //  dots: true,
+        //  infinite: true,
+        //  slidesToShow: 1,
+        //  slidesToScroll: 1
+        //});
+
+        $(window).scroll(function () {
+            alert("data");
+        });
+        
+        $('.center').slick({
+            centerMode: true,
+            centerPadding: '60px',
+            slidesToShow: 3,
+            responsive: [
+              {
+                  breakpoint: 768,
+                  settings: {
+                      arrows: false,
+                      centerMode: true,
+                      centerPadding: '45px',
+                      slidesToShow: 3
+                  }
+              },
+              {
+                  breakpoint: 480,
+                  settings: {
+                      arrows: false,
+                      centerMode: true,
+                      centerPadding: '20px',
+                      slidesToShow: 1
+                  }
+              }
+            ]
+        });
+
+        
+       
+        
+        $(document).ready(function () {
+            // Configure/customize these variables.
+            var showChar = 100;  // How many characters are shown by default
+            var ellipsestext = "...";
+            var moretext = "Read more";
+            var lesstext = "Read less";
+
+
+            $('.more').each(function () {
+                var content = $(this).html();
+
+                if (content.length > showChar) {
+
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar, content.length - showChar);
+
+                    var html = c + '<span class="moreellipses">' + ellipsestext + '&nbsp;</span><span class="morecontent"><span>' + h + '</span>&nbsp;&nbsp;<a href="#!" class="morelink">' + moretext + '</a></span>';
+
+                    $(this).html(html);
+                }
+
+            });
+
+            $(".morelink").click(function () {
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+                 
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle("blind");
+                $(this).prev().toggle("blind");
+                return false;
+            });
+            function callback() {
+                setTimeout(function () {
+                    $(".more").removeAttr("style").hide().fadeIn();
+                }, 1000);
+            };
+        });
+        //$(".variable").slick({
+        //  dots: true,
+        //  infinite: true,
+        //  variableWidth: true
+        //});
+
+
+
+    
+   
+        //var nav = $('#nav');
+
+        //var navHomeY = nav.offset().top;
+        //var isFixed = false;
+        //var $w = $(".ordermain-div");
+        //window.onscroll = function () { myFunction() };
+        //function myFunction() {
+        //    alert("data");
+        //}
+        //$("#order").on("scroll", function () {
+        //    alert("data");
+        //});
+        //$("#order").scroll(function () {
+        //    alert("data");
+        //    var scrollTop = $w.scrollTop();
+        //    var vpostion = $("#map_canvas").offset().top - 600;
+        //    var shouldBeFixed = scrollTop > navHomeY;
+        //    if (shouldBeFixed && !isFixed && scrollTop < vpostion) {
+        //        nav.css({
+        //            position: 'fixed',
+        //            top: 62,
+        //            left: nav.offset().left,
+        //            width: nav.width()
+        //        });
+
+        //        isFixed = true;
+        //    }
+        //    else if (!shouldBeFixed && isFixed) {
+        //        nav.removeAttr("style");
+
+        //        $("#myNavbar li").each(function () {
+        //            $(this).removeClass("active");
+        //            var datas = $(this).children().attr("href");
+        //            var navs = $(datas);
+        //            navs.removeAttr("style");
+        //        });
+        //        isFixed = false;
+        //    }
+        //    else if (scrollTop > vpostion) {
+        //        nav.removeAttr("style");
+
+        //        nav.css({
+        //            top: vpostion - 500,
+        //        });
+
+        //        isFixed = false;
+        //    }
+        //});
+
+
+
+
+
+    });
+</script>

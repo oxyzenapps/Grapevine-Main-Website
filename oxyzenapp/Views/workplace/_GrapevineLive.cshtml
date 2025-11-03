@@ -1,0 +1,206 @@
+﻿<div ng-controller="GrapevineLive">
+    <div class="bottom-sheet mxhight100 h100vh bgfff modal" id="golive">
+        <div class="d-flex  alignv bgfff padding10px shadow_25black  padding5pxtb stickytop bgfff">
+            <a href="#!" class="modal-close mr8px box35px point-flex wh100 waves-circle waves-effect material-icons c_light_black" videoselfclose="#golive">close</a>
+            <div class="fg1 padding10px brds20px grey lighten-4 border1pxed bold"><i class="fa fa-circle mr8px light-green-text text-accent-2"></i> Live </div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <ul class="tabs borderbottom1pxed videoself_markbox OpenLivesStreampoint">
+                    <li class="tab"><a href="#stream_video" class="active OpenLivesStream" FeedObjectTypeID="20"><i class="material-icons mb5px f20px mr8px vam">ondemand_video</i> Streams </a></li>
+                    <li class="tab"><a href="#live_video" class="OpenLivesStream" FeedObjectTypeID="8"><i class="fa fa-video-camera mr8px"></i> Video</a></li>
+                    <li class="tab"><a href="#live_audio" class="OpenLivesStream" FeedObjectTypeID="7"><i class="fa fa-microphone   mr8px"></i> Audio</a></li>
+                    <li class="tab"><a href="#join_meeting" class="OpenLivesStream" FeedObjectTypeID="32"><i class="fa fa-group   mr8px"></i> Meeting</a></li>
+                </ul>
+                <div id="stream_video" class="active">
+                    <div class="row">
+                        <div class="col s12">
+                            <div class="searchbar flex_dir_unset brds30px mtb10px  padding5pxtb  border_none grey lighten-4">
+                                <input type="text" placeholder="Search stream" required="">
+                                <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box25px f20px point-flex">close</i></a>
+                                <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                            </div>
+                            <div class="row">
+                                <div id="LiveStreamFeeds" class="darkgray col s12 paddingno">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="live_video">
+                    <a href="#livewith_option" onclick='$(".StartLive").attr("FeedObjectTypeID", "8"); $(".StartLive").attr("FeedID", "0")' class="modal-trigger btn-large fg1 point-flex flex blue mtb10px brds20px waves-effect bold_ex f20px">   Start Live</a>
+                    <div class="bold padding10px c_light_black f17px row mb0-im borderbottom1pxed  ">Check out who are/were live !</div>
+                    <div class="row">
+                        <div class="col s12 paddingno">
+                            <div class="d-flex flex_col">
+                                <div class="f25px c_black bold center-align padding10px grey lighten-4 mtb5px">
+                                    Live Video
+                                </div>
+                                <div id="LiveFeeds">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="live_audio">
+                    <a href="#liveaudiowith_option" onclick='$(".StartLive").attr("FeedObjectTypeID", "7");' class="modal-trigger btn-large fg1 point-flex flex blue mtb10px brds20px waves-effect bold_ex f20px">   Start Live</a>
+                    <div class="bold padding10px c_light_black f17px row mb0-im borderbottom1pxed  ">Check out who are/were live !</div>
+                    <div class="row">
+                        <div class="col s12 paddingno">
+                            <div class="d-flex flex_col">
+                                <div class="f25px c_black bold center-align padding10px grey lighten-4 mtb5px">
+                                    Live Audio
+                                </div>
+                                <div id="LiveAudioFeeds">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="join_meeting">
+                    <a href="#!" class="btn-large fg1 point-flex flex blue mtb10px brds20px waves-effect bold_ex f20px" id="JoinMeetingByID">   Join Meeting</a>
+                    <div class="row">
+                        <div class="col s12 paddingno">
+                            <div class="d-flex flex_col">
+                                <div class="f25px c_black bold center-align padding10px grey lighten-4 mtb5px">
+                                    Meetings
+                                </div>
+                                <div id="MeetingFeeds">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet" id="liveaudiowith_option">
+        <div class="padding5px borderbottom1pxed">
+            <a href="#!" class="modal-close box35px wh100 circle point-flex material-icons   c_light_black waves-effect">close</a>
+        </div>
+        <a href="#!" class="crbox modal-close StartLive" media_server="nonms"  Upto="100">
+            <input type="radio" checked name="livewithoption">
+            <div class="cr_content bold">  High Quality, Low Users (Upto 10)  </div>
+        </a>
+        <a href="#!" class="crbox modal-close StartLive" media_server="ms"  Upto="2000">
+            <input type="radio" name="livewithoption">
+            <div class="cr_content bold"> Good Quality, High Users (upto 200)  </div>
+        </a>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90 open" id="livewith_option">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Live</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+
+                <div class="bold f13px mb5px">Live Presentation</div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv modal-close StartLive" media_server="nonms" Upto="10">
+                    <input type="radio" class="cr_input  " name="livewith">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+                        <div class="fg1 bold">
+                            High Quality, Small Audience (5-10 users)
+                            <div class="f13px grey-text text-darken-4 bold4">
+                                Go Live from mobile camera to a group of friends, relatives or any group on grapevine
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv  modal-close StartLive" media_server="ms" Upto="200">
+                    <input type="radio" class="cr_input  " name="livewith">
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+                        <div class="fg1 bold">
+                            Good Quality, Wide Audience (&gt; 10 users)<div class="f13px grey-text text-darken-4 bold4">Go Live from mobile camera through media server to large groups </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bold f13px mb5px">Live Broadcast</div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv  modal-close StartLive" media_server="HLS" Upto="100">
+                    <input type="radio" class="cr_input  " name="livewith">
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+                        <div class="fg1 bold">
+                            Live on Mobile Camera (Unlimited users)<div class="f13px grey-text text-darken-4 bold4">Live broadcast from mobile camera to a large audience </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv  modal-close StartLive" media_server="rtmp" Upto="100">
+                    <input type="radio" class="cr_input  " name="livewith">
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+                        <div class="fg1 bold">
+                            Live Event Broadcast (Unlimited users)<div class="f13px grey-text text-darken-4 bold4">Live broadcast from Video broadcasting hardware/software system to grapevine channels</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="startlive_confimation" class="modal white center-sheet mxhight90">
+
+        <div class="paddingtb10px justify-align">
+            <div class="f18px bold c_black mb8px paddinglr10px"> Start Live video </div>
+
+            <div class="fileuploadbtn w100">
+            <img loading="lazy" src="../../workplace_resfile/images/icons/addimage.png" class="wh100 vam mb8px">
+            <input type="file" accept="image/*" id="getLiveImage" /></div>
+            <div class="f15px mb8px  black-text paddinglr10px">
+            <input type="text" id="LiveSessionDescription" value="This is a short discription of live video ......" /></div>
+        </div>
+        <div class="padding10px bordertop1pxed stickybottom right-align white">
+            <a href="#!" class="modal-close lighten-5 blue-text waves-effect  btn-flat CancelLiveWithImage">Cancel</a>
+            <a class="waves-effect blue  white-text  btn-flat StartLiveWithImage">Next <i class="fa fa-angle-right mb2px ml5px  vam"></i></a>
+        </div>
+    </div>
+
+    <div id="close_all_connection" class="modal center-sheet">
+        <div class="modal-content">
+
+            <div class="f17px c_black d-flex-im ">
+                <div>Connection is already established on another device,do you want to disconnect all.?</div>
+            </div>
+        </div>
+        <div class="right-align padding5px bordertop1pxed">
+            <a href="#!" class="modal-close waves-effect  btn-flat Cancel">Cancel</a>
+            <a href="#!" class="modal-close waves-effect  btn-flat blue-text" id="closeAllConnection">Disconnect</a>
+
+        </div>
+    </div>
+    <div class="center-sheet brds10px modal" id="liveeventmsg">
+        <div class="modal-content">
+            <div class="mb25px">
+                <div class="mb5px ">You can direct your live feed to</div>
+                <div class="f15px mb10px bold"><a href="#!"> rtmp://cdn.grapevine.work:1935/live</a></div>
+                <div class="mb5px "> Your key to live session is <span class="bold rtmpFeedID">123123.</span></div>
+                <div class="italic f13px grey-text text-darken-1">Note Down and Keep in a safe place </div>
+
+            </div>
+            <div class="d-flex aligv">
+                <a href="#!" class="btn-flat fg1 mr5px modal-close bold4 blue-text paddinglr10px  waves-effect CancelLiveWithImage">close</a>
+                <a href="#!" class="btn btn_smt blue bold4 fg1 ml5px waves-effect StartRTMPLive">Create Live Event</a>
+            </div>
+        </div>
+    </div>
+</div>

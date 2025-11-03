@@ -1,0 +1,53 @@
+﻿@if (Model.Count > 0)
+{
+    for (int i = 0; i < Model.Count; i++)
+    {
+<div class="d-flex-inline wfc   paddinglr5px  brds5px mb8px upwardeffect" CommentID="@Model[i].CommentID">
+    <img src="@Model[i].Contact_ProfilePic" alt_fristleter="@Model[i].Contact_Name.Trim().Substring(0,1)" height="30" width="30" class="circle coversize mr10px white mt5">
+    <div class="fg1">
+        <div class="d-flex">
+            <a href="#!" class="fg1 black-text bg_ultra_tran_white lineheight17px  padding5px10px  brds20px waves-effect waves-light">
+                <div class="d-flex alignv">
+                    <div class="f15px text_ellipse1lines ">@Model[i].Contact_Name.Trim() </div>
+                    <span class="withdot_before f14px grey-text text-darken-1 ">@Model[i].CommentDatetime</span>
+                </div>
+                <div class="f14px">@Model[i].Comment</div>
+
+            </a>
+            <div class="align_s_end d-flex align_end withinstance">
+                <span class="imgellupse sm d-flex-im commentreactions" CommentID="@Model[i].CommentID">
+                    @foreach (var item in Model[i]._CommentsLike)
+                    {
+                    <img src="@item.LikeIcons" UserContactID="@Model[i].CommentByContactID" class="vam">
+                    }
+
+
+                </span>
+                <span class="grey-text ml2px commentreactionscount" CommentID="@Model[i].CommentID">
+                    @if (Model[i]._CommentsLike.Count > 0)
+                    {
+                    @Model[i]._CommentsLike.Count
+                    }
+                </span>
+            </div>
+
+            <!--<img src="" height="20" width="20" class="rection_picture">-->
+        </div>
+        <div class="d-flex alignv  ml10px">
+            <a href="#!" class="grey-text bold mr10px f14px paddinglr5px emojibox" CommentID="@Model[i].CommentID" reaction="no_reaction">
+                <div class="cr_toggle d-inline">
+                    <input type="checkbox" class="cr_input reactioninput">
+                    <div class="cr_default likeDescription" CommentID="@Model[i].CommentID">Like</div>
+                    <div class="cr_active d-flex alignv" CommentID="@Model[i].CommentID"> <div class="reaction_text"></div> </div>
+                </div>
+            </a>
+            <a href="#!" class="modal-trigger grey-text bold mr10px f14px    mr10px   paddinglr5px" nearfocus_class="replycommenting">Reply</a>
+
+        </div>
+
+    </div>
+</div>
+
+
+    }
+}

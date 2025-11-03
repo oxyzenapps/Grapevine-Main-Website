@@ -1,0 +1,920 @@
+﻿<div id="index_saved_item" class="modal right-sheet bgfff  ">
+    <div class="modal-content no-padding">
+        <header class="pageheader  bottomborder_ccc bgfff">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle SavedItemTitle">Saved</div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 paddingbottom12 ">
+            <div class="bold_ex f20px mtb8px">Most Recent </div>
+            <div class="d-flex alignv mb8px" ng-repeat="x in SavedItemRecents" ng-if="$index<=2">
+                <a href="#commentwithpost" ng-if="AlbumTypeID==='2'" class="d-flex alignv fg1 modal-trigger GetCommentByFeedID" FeedID="{{x.FeedID}}">
+                    <img ng-src="{{x.PostPic}}" class="coversize mr8px mw100px brds5px" width="100" height="85">
+                    <div class="fg1">
+
+                        <div class="c_light_black f14px" ng-bind-html="x.PostLine | trust" compile-html></div>
+                        <div class="c_light_black f17px text_ellipse2lines"></div>
+                        <div class="f14px c_light_black">Saved to <span class="bgf6 brds5px c_light_black" ng-bind-html="x.AlbumName | trust" compile-html></span></div>
+                    </div>
+                </a>
+                <div class="d-flex  fg1" ng-if="AlbumTypeID==='4'">
+                    <img ng-src="{{x.PostPic}}" class="coversize mr8px mw100px brds5px GetCommentByFeedID modal-trigger" height="100" data-target="commentwithpost" FeedID="{{x.FeedID}}">
+                    <div class="fg1">
+                        <a href="#commentwithpost" class="modal-trigger bold4 mb5px d-block GetCommentByFeedID" FeedID="{{x.FeedID}}">
+                            <div class="grey-text text-darken-1  f13px ng-binding" ng-bind-html="x.PostLine | trust" compile-html></div>
+                            <div class="black-text f15px bold text_ellipse1lines ng-binding">{{x.FeedText}}  </div>
+                            <div class="f14px  grey-text text-darken-4 d-flex alignv">
+                                <div class="whitespace_nowrap mr5px">Saved to </div>
+                                <span class="bgf6 text_ellipse1lines  brds5px c_light_black ng-binding" ng-bind-html="x.AlbumName | trust" compile-html></span>
+                            </div>
+                        </a>
+                        <div class="d-flex alignv">
+                            <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden grey lighten-3 box25px mw25px ng-scope" audio_reciever_self="{{x._Feed_ObjectFilePath[0].FeedObjectFilePath}}">
+                                <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                <div class="timeline_bar_self_play"></div>
+                            </a>
+
+                            <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="x._Feed_ObjectFilePath[0].MyLikeTypeID!='0'" LikeTypeID="{{x._Feed_ObjectFilePath[0].MyLikeTypeID}}" liketype="Post_Like" reaction="{{x._Feed_ObjectFilePath[0].MyLiketypeDescription}}" FeedID="{{x.FeedID}}" ObjectID="{{x.ObjectID}}">
+                                <input type="checkbox" class="cr_input reactioninput">
+                                <div class="cr_default">
+                                    <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="x._Feed_ObjectFilePath[0].MyLikeTypeID==='0'" LikeTypeID="1" liketype="Post_Like" reaction="no_reaction" FeedID="{{x.FeedID}}" ObjectID="{{x.ObjectID}}">
+                                <input type="checkbox" class="cr_input reactioninput">
+                                <div class="cr_default">
+                                    <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                </div>
+                            </div>
+
+                            <div class="center-align  mr10px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                <input type="checkbox" class="cr_input AddtoPlaylist" FeedID="{{x.FeedID}}" FeedObjectTypeID="{{x.ObjectTypeID}}">
+                                <div class="cr_default">
+                                    <div class=" box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                        <i class="material-icons f17px">playlist_add </i>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class=" box25px mw25px  blue-text  circle point-flex">
+                                        <i class="material-icons f17px">playlist_add_check </i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="center-align  mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                <input type="checkbox" class="cr_input Addqueue" FeedID="{{x.FeedID}}">
+                                <div class="cr_default">
+                                    <div class=" box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                        <i class="material-icons f17px">queue </i>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class=" box25px mw25px  blue-text   circle point-flex">
+                                        <i class="material-icons f17px">queue_music </i>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+                <a href="#saveditem_recnet_more_option" FeedID="{{x.FeedID}}" FeedObjectTypeID="{{x.FeedObjectTypeID}}" AlbumID="{{x.AlbumID}}" class="c_light_black mlr5px modal-trigger SetFeedIDToAddInCollection" zms><i class="material-icons">more_horiz</i></a>
+            </div>
+            <a href="#saveditem_recnet_see_all" ng-if="SavedItemRecents.length>2" class="modal-trigger btn btn_smt silver d-block mtb8px modal-trigger waves-effect waves-light SeeAllRecentList">See All </a>
+        </div>
+        <div class="col s12 paddingbottom12">
+            <div class="d-flex alignv">
+                <div class="bold_ex f20px mtb8px fg1" ng-if="SavedItemDetails.length>0">{{SavedItemDetails[0].AlbumTypeName}} </div>
+                <div class="bold_ex f20px mtb8px fg1" ng-if="SavedItemDetails.length==0">Collection</div>
+                <a href="#collection_create_new" class="modal-trigger c_blue f17px mlr5px CreateNewPlayListShowHide">Create New</a>
+            </div>
+            <div class="row mt5">
+                <a href="#!" ng-repeat="x in SavedItemDetails" ng-if="$index<=1" AlbumID="{{x.AlbumID}}" AlbumName="{{x.AlbumName}}" IsAdmin="{{x.IsAdmin}}" IsContributor="{{x.IsContributor}}" ContributorCount="{{x.ContributorCount}}" class="col s6 m4 c_light_black d-block GetCollectionDetails">
+                    <div class="z-depth-1 overflow-hidden d-block waves-effect brds5px bgfff">
+                        <img alticonimg="picture" ng-src="{{x.AlbumPic}}" height="100" class="w100 coversize">
+                        <div class="padding10px">
+                            <div class="bold_ex f17px c_black text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                            <div class="grey-text text-darken-1 f15px"><span>{{x.VisibilityName}}</span><span ng-bind-html="x.PostLine | trust" compile-html></span></div>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+            <a href="#saveditem_collection_see_all" ng-if="SavedItemDetails.length>1" class="modal-trigger btn btn_smt silver d-block mtb8px modal-trigger waves-effect waves-light SeeAllCollection">See All </a>
+
+
+        </div>
+
+    </div>
+
+</div>
+<div id="saveditem_collection_see_all" class="modal right-sheet white onscrollfunction">
+    <div class="modal-content no-padding">
+        @*<header class="pageheader  bottomborder_ccc bgfff">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 Collectiontitle">{{SavedItemDetails[0].AlbumTypeName}}</div>
+            </header>*@
+        <header class="pageheader white  bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="d-flex alignv  fg1 mr10px">
+                <div class="d-flex alignv fg1 brds20px border1pxccc overflow_hidden grey lighten-5">
+                    <input type="text" class="browser-default fg1 border_none padding10px outline_none bgnone f15px" required="" placeholder="Search {{SavedItemDetails[0].AlbumTypeName}}" id="SearchCollectionList">
+                    <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="row CollectionSeeAllDivHeight">
+
+            <div class="col s12 paddingbottom12 borderbottom1pxed">
+                <div class="d-flex alignv mb5px">
+                    <div class="bold_ex f20px mtb8px fg1 grey-text text-darken-4 shadow_text_black">Your {{SavedItemDetails[0].AlbumTypeName}} </div>
+                    <a href="#collection_create_new" class="modal-trigger c_blue f15px paddinglr5px brds5px mlr5px paddinglr5px waves-effect brds5px bold ShowHideAddDiv">Create New</a>
+                </div>
+                <div class="d-flex mb5px alignv paddingtb10px">
+                    <div class="fg1 bold4">
+                        Hide Public {{SavedItemDetails[0].AlbumTypeName}}
+                    </div>
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="HidePublicAlbums">
+                            <span class="lever mzero"></span>
+
+                        </label>
+                    </div>
+
+                </div>
+                <div class="responsive_section mb0-im">
+                    <a href="#!" ng-repeat="x in SavedItemDetails" AlbumID="{{x.AlbumID}}" AlbumName="{{x.AlbumName}}" IsAdmin="{{x.IsAdmin}}" IsContributor="{{x.IsContributor}}" ContributorCount="{{x.ContributorCount}}" class="col s6 mb10px m4 c_light_black d-block GetCollectionDetails" PageNo="{{x.PageNo}}">
+                        <div class="z-depth-1 overflow-hidden d-block waves-effect brds5px bgfff">
+                            <img alticonimg="picture" ng-src="{{x.AlbumPic}}" height="100" class="w100 coversize">
+                            <div class="padding10px">
+                                <div class="bold_ex f17px c_black text_ellipse1lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                                <div class="grey-text text-darken-1 f15px"><span>{{x.VisibilityName}}</span><span ng-bind-html="x.PostLine | trust" compile-html></span></div>
+                            </div>
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+<div id="saveditem_recnet_see_all" class="modal right-sheet white onscrollfunction">
+    <div class="modal-content no-padding ">
+        <header class="pageheader white  bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="d-flex alignv  fg1 mr10px">
+                <div class="d-flex alignv fg1 brds20px border1pxccc overflow_hidden grey lighten-5">
+                    <input type="text" class="browser-default fg1 border_none padding10px outline_none bgnone f15px" required="" placeholder="Search here..." id="SearchRecentList">
+                    <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                </div>
+            </div>
+        </header>
+        <div class="row RecentAllDivHeight">
+            <div class="col s12">
+                <div class="d-flex alignv mb8p">
+                    <div class="bold_ex fg1 f20px mtb8px  grey-text text-darken-4 shadow_text_black  fg1">Recent Lists</div>
+                    <a href="#saved_item_see_dropdown" class="c_blue waves-effect paddinglr5px bold brds5px modal-trigger"><span> All</span> <i class="fa fa-caret-down mr2px"></i></a>
+                </div>
+
+                <div class="d-flex  mb8px  white z-depth-1 FilterItem PageNo" ng-repeat="x in SavedItemRecents" FeedObjectTypeID="{{x.FeedObjectTypeID}}" PageNo="{{x.PageNo}}">
+                    <a href="#commentwithpost" ng-if="AlbumTypeID==='2'" class="d-flex alignv fg1 modal-trigger GetCommentByFeedID" FeedID="{{x.FeedID}}">
+                        <img alticonimg="video" ng-src="{{x.PostPic}}" class="coversize mr8px mw100px brds5px" width="100" height="85">
+                        <div class="fg1">
+
+                            <div class="c_light_black f14px" ng-bind-html="x.PostLine | trust" compile-html></div>
+                            <div class="c_light_black f17px text_ellipse2lines">{{x.FeedText}} </div>
+                            <div class="f14px c_light_black">Saved to<span class="bgf6 brds5px c_light_black" ng-bind-html="x.AlbumName | trust" compile-html></span></div>
+                        </div>
+                    </a>
+                    <div class="d-flex  fg1" ng-if="AlbumTypeID==='4'">
+                        <img ng-src="{{x.PostPic}}" class="coversize  z-depth-1 mr8px mw100px brds5px GetCommentByFeedID modal-trigger" height="100" data-target="commentwithpost" FeedID="{{x.FeedID}}">
+                        <div class="fg1">
+                            <a href="#commentwithpost" class="modal-trigger bold4 mb5px d-block GetCommentByFeedID" FeedID="{{x.FeedID}}">
+                                <div class="grey-text text-darken-1  f13px ng-binding" ng-bind-html="x.PostLine | trust" compile-html></div>
+                                <div class="black-text f15px bold text_ellipse1lines ng-binding">{{x.FeedText}}  </div>
+                                <div class="f14px  grey-text text-darken-4 d-flex alignv">
+                                    <div class="whitespace_nowrap mr5px">Saved to </div>
+                                    <span class="bgf6 text_ellipse1lines  brds5px c_light_black ng-binding" ng-bind-html="x.AlbumName | trust" compile-html></span>
+                                </div>
+                            </a>
+                            <div class="d-flex alignv">
+                                <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden grey lighten-3 box25px mw25px ng-scope" audio_reciever_self="{{x._Feed_ObjectFilePath[0].FeedObjectFilePath}}" ">
+                                    <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                    <div class="timeline_bar_self_play"></div>
+                                </a>
+                                <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="x._Feed_ObjectFilePath[0].MyLikeTypeID!='0'" LikeTypeID="{{x._Feed_ObjectFilePath[0].MyLikeTypeID}}" liketype="Post_Like" reaction="{{x._Feed_ObjectFilePath[0].MyLiketypeDescription}}" FeedID="{{x.FeedID}}" ObjectID="{{x.ObjectID}}">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                </div>
+                                <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="x._Feed_ObjectFilePath[0].MyLikeTypeID==='0'" LikeTypeID="1" liketype="Post_Like" reaction="no_reaction" FeedID="{{x.FeedID}}" ObjectID="{{x.ObjectID}}">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                </div>
+                                <div class="center-align  mr10px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                    <input type="checkbox" class="cr_input AddtoPlaylist" FeedID="{{x.FeedID}}" FeedObjectTypeID="{{x._Feed_ObjectFilePath[0].FeedObjectTypeID}}">
+                                    <div class="cr_default">
+                                        <div class=" box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                            <i class="material-icons f17px">playlist_add </i>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class=" box25px mw25px  blue-text  circle point-flex">
+                                            <i class="material-icons f17px">playlist_add_check </i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="center-align  mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                    <input type="checkbox" class="cr_input Addqueue" FeedID="{{x.FeedID}}">
+                                    <div class="cr_default">
+                                        <div class=" box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                            <i class="material-icons f17px">queue </i>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class=" box25px mw25px  blue-text   circle point-flex">
+                                            <i class="material-icons f17px">queue_music </i>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <a href="#saveditem_recnet_more_option" FeedID="{{x.FeedID}}" FeedObjectTypeID="{{x.FeedObjectTypeID}}" AlbumID="{{x.AlbumID}}" class="c_light_black mlr5px modal-trigger SetFeedIDToAddInCollection" zms><i class="material-icons">more_horiz</i></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<div class="modal bottom-sheet mxhight90" id="saveditem_recnet_more_option">
+    <div class="modal-content paddingno">
+        <a class="modal-close paddding5px12px d-inline c_light_black"><i class="material-icons">close</i></a>
+        <a href="#searchAllAllFeeds" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close GetAllFeedsOverObjecttype">
+            <i class="fa fa-compass c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Find more like this item</div>
+        </a>
+        <a href="#selected_item_move" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px GetAllSavedItems" onclick='$("#selected_item_move").attr("SaveItem", "Add");'>
+            <i class="fa fa-plus-circle c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Add to another collection</div>
+        </a>
+        <a href="#sharepost" class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-trigger ShareFeed" ShareFeedFromCollection="Share">
+            <i class="fa fa-share c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Share</div>
+        </a>
+        <a href="#forwardFeedmessage" class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-trigger forwardto GetPartial" PageName="_ForwardFriends">
+            <i class="fa fa-commenting-o c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Send in message</div>
+        </a>
+        <a href="#commentwithpost" class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-trigger GetCommentByFeedID" ShareFeedFromCollection="Share">
+            <i class="fa fa-address-card-o c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">View original post</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close CopyFeedLink">
+            <i class="fa fa-share c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Copy Link</div>
+        </a>
+        <a class="d-flex alignv c_red mb8px f17px linkactive paddding5px12px modal-close RemoveItemFromCollection ShowHideAddDiv">
+            <span class="mw35px mr8px"> <i class="fa fa-bookmark-o  red_after f25px  relative cross_icon "></i></span>
+            <div class="fg1">Unsave</div>
+        </a>
+    </div>
+</div>
+<div id="searchAllAllFeeds" class="modal right-sheet bgfff onscrollfunction">
+    <div class="modal-content no-padding DivHeightFeeds">
+        <header class="pageheader  bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            @*<div class="flexgrow1 pageheadertitle">Search Friends</div>*@
+            <div class="searchbar search_friends_bar">
+                <input type="text" placeholder="Search here..." id="FilterFeedByObjectType">
+            </div>
+            <a href="#!" class="mlr8px-im c_black" id="SearchFeedGrapevine" opentype="Open"><i class="fa fa-search circular_linkactive"></i></a>
+        </header>
+        <div class="row" id="searchedAllFeedsOverObjectTypeID">
+        </div>
+    </div>
+    @*<div class="col s12">
+            <div class="col s12 mt15px"></div>
+        </div>*@
+
+</div>
+<div class="modal bottom-sheet mxhight90" id="saved_item_see_dropdown">
+    <div class="modal-content paddingno">
+        <a class="modal-close paddding5px12px d-inline c_light_black"><i class="material-icons">close</i></a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="0">
+            <i class="fa fa-list c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">All</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectType="Uncategory">
+            <i class="fa fa-window-close-o c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Uncategorized</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="6">
+            <i class="fa fa-video-camera c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Video</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="5">
+            <i class="fa fa-picture-o c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Photos</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="4">
+            <i class="fa fa-map-marker c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Places</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="1">
+            <i class="fa fa-map-marker c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Posts</div>
+        </a>
+        <a class="d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close ShowItemOnObjectType" FeedObjectTypeID="15">
+            <i class="fa fa-map-marker c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">Links</div>
+        </a>
+
+    </div>
+</div>
+@*<div class="modal" id="collection_create_new">
+        <div class="modal-content">
+            <div class="input-group">
+                <label class="f17px c_black bold">Name your Collection </label>
+                <input type="text" id="CollectionSavedName">
+            </div>
+            <div class="right-align">
+                <a class="btn-flat c_black modal-close">Cancel</a>
+                <a href="#!" class="btn-flat c_blue  modal-trigger modal-close CreateCollectionSaved" AlbumID="0" CreateMode="Home">Create</a>
+            </div>
+        </div>
+    </div>*@
+<div id="saved_item_add_screen" class="modal right-sheet darkgray">
+    <div class="modal-content no-padding paddingno">
+        <header class="pageheader bgfff  bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 SingleAlbumtitle"></div>
+            <img ng-src="{{GetAllCollectionSingle._AlbumDetails[0].AdminPic}}" class="brds5px box40px mw40px mr5px coversize ml5px circle" />
+
+        </header>
+        <div class="row SingleAlbumDetail" ng-repeat="x in GetAllCollectionSingle._AlbumDetails" AlbumID="{{x.AlbumID}}">
+            <div class="col s12 borderbottom1pxed white mtb8px z-depth-1">
+                <div class="bold_ex f20px mtb8px" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                <div class="c_light_black">
+                    <i class="fa fa-lock"></i> {{x.VisibilityName}}
+                </div>
+                <div class="d-flex  mtb8px">
+                    <a href="#add_saveditem" class="modal-trigger btn fg1 blue btn_smt waves-effect waves-light ShowHideAddDiv hide">Add More</a>
+                    <a href="#managecollection" class="modal-trigger silver brds5px mw35px d-flex alignv justc mlr8px waves-effect ShowHideAddDiv hide"><i class="material-icons">more_horiz</i></a>
+
+                </div>
+
+            </div>
+            <div class="col s12 hide  mtb8px white">
+                <div class="padding12px mtb12px center-align">
+                    @*this div show when no collection*@
+
+                    <div class="bold_ex c_black f20px mtb8px">Add Items To This Collection </div>
+                    <div class="c_light_balck f17px mtb8px"> Add from your saved items, or Search Grapevine to easily save items to this collection</div>
+                    <a href="#add_saveditem" class="modal-trigger btn blue btn_smt mtb8px waves-effect waves-light">Add Items</a>
+
+                </div>
+
+            </div>
+            <div class="col s12 SingleCollectionHeight mtb8px">
+
+                <div class="d-flex  mb8px  z-depth-1 white PageNo" ng-repeat="y in GetAllCollectionSingle._AllPhotosAndUploads" ng-if="y._Feed_ObjectFilePath.length>0" PageNo="{{y.PageNo}}" AlbumID="{{y.AlbumID}}">
+                    <div class="d-flex  fg1">
+                        <img alticonimg="video" ng-src="{{y.PostPic}}" class="coversize mr8px mw100px brds5px GetCommentByFeedID modal-trigger" data-target="commentwithpost" FeedID="{{y.FeedID}}" width="100" height="100">
+                        <div class="fg1">
+                            <a href="#commentwithpost" class="modal-trigger bold4 mb5px d-block GetCommentByFeedID" FeedID="{{y.FeedID}}">
+                                <div class="grey-text text-darken-1  f13px" ng-bind-html="y.PostLine | trust" compile-html></div>
+                                <div class="black-text f15px bold text_ellipse1lines">{{y.FeedText}} </div>
+                                <div class="f14px  grey-text text-darken-4 d-flex alignv"><div class="whitespace_nowrap mr5px">Saved to </div> <span class="bgf6 text_ellipse1lines  brds5px c_light_black" ng-bind-html="y.AlbumName | trust" compile-html></span></div>
+                            </a>
+                            <div class="d-flex alignv" ng-if="AlbumTypeID==='4' || AlbumTypeID==='6'">
+                                <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden grey lighten-3 box25px mw25px ng-scope" audio_reciever_self="{{y._Feed_ObjectFilePath[0].FeedObjectFilePath}}">
+                                    <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                    <div class="timeline_bar_self_play"></div>
+                                </a>
+                                <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="y._Feed_ObjectFilePath[0].MyLikeTypeID!='0'" LikeTypeID="{{y._Feed_ObjectFilePath[0].MyLikeTypeID}}" liketype="Post_Like" reaction="{{y._Feed_ObjectFilePath[0].MyLiketypeDescription}}" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                </div>
+                                <div class="center-align  mr10px  grey lighten-3 circle  waves-effect  d-block cr_toggle white-text bold like_post" ng-if="y._Feed_ObjectFilePath[0].MyLikeTypeID==='0'" LikeTypeID="1" liketype="Post_Like" reaction="no_reaction" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons grey darken-3 vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class="box25px mw25px circle point-flex"><canvas class="grpv-icons scalezero_ani blue vam grpv-like" height="15" width="15"></canvas></div>
+                                    </div>
+                                </div>
+
+                                <div class="center-align  mr10px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                    <input type="checkbox" class="cr_input AddtoPlaylist" FeedID="{{y.FeedID}}" FeedObjectTypeID="{{y._Feed_ObjectFilePath[0].FeedObjectTypeID}}">
+                                    <div class="cr_default">
+                                        <div class=" box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                            <i class="material-icons f17px">playlist_add </i>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class=" box25px mw25px  blue-text  circle point-flex">
+                                            <i class="material-icons f17px">playlist_add_check </i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="center-align  mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                    <input type="checkbox" class="cr_input Addqueue" FeedID="{{y.FeedID}}">
+                                    <div class="cr_default">
+                                        <div class=" box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                            <i class="material-icons f17px">queue </i>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active">
+                                        <div class=" box25px mw25px  blue-text   circle point-flex">
+                                            <i class="material-icons f17px">queue_music </i>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <a href="#saveditem_recnet_more_option" FeedID="{{y.FeedID}}" FeedObjectTypeID="{{y.FeedObjectTypeID}}" AlbumID="{{y.AlbumID}}" class="c_light_black mlr5px modal-trigger SetFeedIDToAddInCollection" zms><i class="material-icons">more_horiz</i></a>
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="add_saveditem" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding ">
+        <header class="pageheader bgfff  bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">
+                <a class="d-flex alignv bgf6 brds20px c_light_black  h35px bgf6">
+                    <i class="fa fa-search c_light_balck vam mlr8px"></i>
+                    <div class="fg1 f15px ml5px">Search Grapevine</div>
+                </a>
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12">
+                <ul class="tabs borderbottom1pxed">
+                    <li class="tab"><a href="#saves_items_add" class="active">SAVED ITEMS</a></li>
+                    <li class="tab"><a href="#saves_discover_add" class="">DISCOVER</a></li>
+                </ul>
+                <div class="" id="saves_items_add">
+                    <div class="row mb0">
+                        <div class="col s12 forstickybottom">
+
+                            <div class="d-flex alignv mb8px" ng-repeat="x in SavedItemRecents">
+                                <a href="#!" class="d-flex alignv fg1" FeedID="{{x.FeedID}}">
+                                    <img alticonimg="video" ng-src="{{x.PostPic}}" class="coversize mr8px mw100px brds5px" width="100" height="85">
+                                    <div class="fg1">
+
+                                        <div class="c_light_black f14px" ng-bind-html="x.PostLine | trust" compile-html></div>
+                                        <div class="c_light_black f17px text_ellipse2lines">{{x.FeedText}} </div>
+                                        <div class="f14px c_light_black">Saved to <span class="bgf6 brds5px c_light_black" ng-bind-html="x.AlbumName | trust" compile-html></span></div>
+                                    </div>
+                                </a>
+                                <div class="cr_toggle mlr5px box30px mw30px circle waves-effect point-flex">
+                                    <input type="checkbox" class="cr_input">
+                                    <i class="material-icons cr_default">check_box_outline_blank</i>
+                                    <i class="material-icons cr_active blue-text">check_box</i>
+                                </div>
+                            </div>
+
+                            <div class="mtb10px center-align mtb10px">
+                                <div class="c_light_balck">Don't see what you're looking for ?</div>
+                                <a class="btn silver c_black bold btn_smt">Search Grapevine</a>
+                            </div>
+                        </div>
+                        <div class="col s12 paddingtb10px bgfff stickybottom shadow_25black">
+                            <a class="btn btn_smt d-block">Add <span></span> items</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="" id="saves_discover_add">
+                    <div class="row">
+                        <div class="col s12">
+                            <div class="center-align padding12px">
+
+                                <i class="fa fa-address-card-o fa-3x relative cross_icon mb8px"></i>
+                                <div class="f17px bold_ex">No Related Items Right Now</div>
+                                <div class="f15px">We are working on finding realted items. In the Meanwhile, view your saved items.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal bottom-sheet mxhight90 brds15pxlrt" id="managecollection">
+    <div class="modal-content paddingno">
+        <div class="d-flex alignv paddding5px12px borderbottom1pxed">
+            <a class="modal-close  d-inline c_light_black"><i class="material-icons vam mw35px">close</i></a>
+            <div class="fg1 mr10px f17px bold center-align">Manage Collection</div>
+        </div>
+        <a href="#saved_items_moves_delete" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close">
+            <i class="fa fa-arrows-h c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">
+                <div class="c_black f17px">Items</div>
+                <div class="c_black f15px">Delete or move items</div>
+            </div>
+        </a>
+        <a href="#PrivacyContributors" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close GetAllContributors">
+            <i class="fa fa-user-plus c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">
+                <div class="c_black f17px">Invite</div>
+                <div class="c_black f15px">Invites friends to contribute</div>
+            </div>
+        </a>
+        <a href="#editphoto_saved_item" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px modal-close">
+            <i class="fa fa-pencil c_light_black f25px mw35px mr8px"></i>
+            <div class="fg1">
+                <div class="c_black f17px">Edit</div>
+                <div class="c_black f15px">Change collection name or cover photo</div>
+            </div>
+        </a>
+        <a href="#delete_collection" class="modal-trigger d-flex alignv c_red mb8px f17px linkactive paddding5px12px">
+            <i class="fa fa-trash f25px mw35px mr8px"></i>
+            <div class="fg1">
+                <div class="f17px">Delete Collection</div>
+
+            </div>
+        </a>
+
+    </div>
+</div>
+<div class="modal" id="delete_collection">
+    <div class="modal-content">
+        <div class="bold_ex c_light_black f17px mb8px">Delete this Collection ?</div>
+        <div class="c_light_black f175px mb8px">This Will permanently delete it, but its items will still be in your saved list</div>
+        <div class="right-align">
+            <a class="btn-flat c_light_balck modal-close bold DeleteCollection" AlbumTypeID="{{GetAllCollectionSingle._AlbumDetails[0].AlbumTypeID}}" AlbumName="{{GetAllCollectionSingle._AlbumDetails[0].AlbumName}}" AlbumID="{{GetAllCollectionSingle._AlbumDetails[0].AlbumID}}">Delete</a>
+            <a class="btn-flat c_light_balck modal-close bold">Cancel</a>
+        </div>
+    </div>
+</div>
+<div id="saved_items_moves_delete" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgnone  bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle"> Items</div>
+        </header>
+        <div class="row mb0">
+            <div class="col s12 forstickybottom paddingno">
+                <div class="crbox paddding5px12px linkactive" ng-repeat="y in GetAllCollectionSingle._AllPhotosAndUploads">
+                    <input type="checkbox" class="SelectItemtoRemove" FeedID="{{y.FeedID}}" name="a" checked ng-if="$index===0">
+                    <input type="checkbox" class="SelectItemtoRemove" name="a" ng-if="$index!=0">
+                    <div class="cr_content">
+                        <img ng-src="{{y.PostPic}}" class="brds5px  mw50 mr5px" height="50" width="50" alticonimg="picture">
+                        <div class="flexgrow1 ">
+                            <div class="c_black bold_ex f15px text_ellipse2lines" ng-bind-html="y.FeedText | trust" compile-html></div>
+                            <div class="c_light_black  f14px" ng-bind-html="y.PostLine | trust" compile-html></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col s12 stickybottom d-flex alignv bgfff shadow_25black paddingtb10px">
+                <a class="btn silver wave-effect fg1 btn_smt mr2px DeletePostFromCollection"> Delete</a>
+                <a href="#selected_item_move" class="modal-trigger btn blue   wave-effect wave-light fg1 btn_smt ml2px" onclick='$("#selected_item_move").attr("SaveItem", "Move");$("#selected_item_move").attr("AlbumID", "0")'> Move</a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+@*<div class="modal bottom-sheet mxhight90" id="selected_item_move">
+        <div class="modal-content paddingno PlaylistHeight">
+            <div class="d-flex alignv paddding5px12px ">
+                <a class="modal-close  d-inline c_light_black"><i class="material-icons vam mw35px">close</i></a>
+
+            </div>
+            <a href="#collection_create_new" class="modal-trigger d-flex alignv c_black mb8px f17px linkactive paddding5px12px">
+                <i class="fa fa-plus-circle c_blue f25px mw35px mr8px"></i>
+                <div class="fg1">
+                    <div class="c_black f17px bold">Add  to new Collection</div>
+                    <div class="c_light_black f15px">Create  a new private collection</div>
+                </div>
+            </a>
+
+            <a class="d-flex c_white alignv c_black mb8px f17px linkactive paddding5px12px modal-close SavePostOnCollection" PageName="profile" ng-repeat="x in SavedItemDetails" AlbumID="{{x.AlbumID}}" FeedID="{{x.FeedID}}" PageNo="{{x.PageNo}}">
+                <img ng-src="{{x.AlbumPic}}" class="blue_after mw30 mr8px   circle f15px_after" height="30" width="30" alt_firstleter="u">
+                <div class="fg1">
+                    <div class="c_black f17px bold text_ellipse2lines" ng-bind-html="x.AlbumName | trust" compile-html></div>
+                    <div class="c_light_black f15px">{{x.VisibilityName}}</div>
+                </div>
+            </a>
+
+        </div>
+    </div>*@
+<div id="invitecontributor_saveditem" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader  bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Invite Contributors</div>
+            <a class="mlr5px c_black modal-close">Done</a>
+        </header>
+        <div class="row">
+            <div class="col s12">
+                <div class="d-flex alignv bgf6 brds20px mtb8px">
+                    <i class="fa fa-search c_light_balck vam mlr8px"></i>
+                    <input type="text" class="fg1 border_none shadow_none h35px mzero" placeholder="Search Friends">
+                </div>
+            </div>
+            <div class="col s12 paddingno">
+                <a class="crbox paddding5px12px linkactive">
+                    <input type="checkbox" name="a">
+                    <div class="cr_content">
+                        <img class="circle  mw50 mr8px" height="50" width="50" alticonimg="user">
+                        <div class="flexgrow1 ">
+                            <div class="c_black bold_ex f17px text_ellipse2lines">User Name</div>
+                        </div>
+                    </div>
+                </a>
+                <a class="crbox paddding5px12px linkactive">
+                    <input type="checkbox" name="a">
+                    <div class="cr_content">
+                        <img class="circle  mw50 mr8px" height="50" width="50" alticonimg="user">
+                        <div class="flexgrow1 ">
+                            <div class="c_black bold_ex f17px text_ellipse2lines">User Name</div>
+                        </div>
+                    </div>
+                </a>
+                <a class="crbox paddding5px12px linkactive">
+                    <input type="checkbox" name="a">
+                    <div class="cr_content">
+                        <img class="circle  mw50 mr8px" height="50" width="50" alticonimg="user">
+                        <div class="flexgrow1 ">
+                            <div class="c_black bold_ex f17px text_ellipse2lines">User Name</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<div id="editphoto_saved_item" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader  bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Edit</div>
+            <a class="mlr5px c_black modal-close CreateCollection" FeedID="{{GetAllCollectionSingle._AlbumDetails[0].FeedID}}" AlbumID="{{GetAllCollectionSingle._AlbumDetails[0].AlbumID}}" VisibilityID="{{GetAllCollectionSingle._AlbumDetails[0].VisibilityID}}">Done</a>
+        </header>
+        <div class="row">
+            <div class="col s12">
+
+                <div class="bold_ex f20px mtb8px">Cover photo </div>
+
+                <div class="brds5px mtb8px overflow-hidden relative d-block">
+                    <img @*src="~/workplace_resfile/images/coverphotoitem.png"*@ src="/workplace_resfile/images/transparent_img.png" id="CollectionImage" alticonimg="picture" height="200" class="w100 coversize brds5px vam">
+                    <a href="#selectcoverphoto_saveditem" class="modal-trigger padding10px fa fa-pencil bgf6 d-flex alignv justc absolute bottomright10px c_black brds5px"></a>
+                </div>
+                <div class="bold_ex f20px mtb8px" ng-bind-html="GetAllCollectionSingle._AlbumDetails[0].AlbumName | trust" compile-html></div>
+                <input type="text" class="mzero border1pxccc brds5px paddinglr10px-im boxsize_bb shadow_none" value="{{GetAllCollectionSingle._AlbumDetails[0].AlbumName}}" id="UpdateCollectionName" placeholder="Enter Collection Name">
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+<div id="selectcoverphoto_saveditem" class="modal right-sheet bged">
+    <div class="modal-content no-padding">
+        <header class="pageheader  bottomborder_ccc bgfff">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Select Cover Photo</div>
+            <div class="mlr5px c_black fileuploadbtn">
+                <input type="file" id="UpdateCollectionCoverPhoto" AlbumID="{{GetAllCollectionSingle._AlbumDetails[0].AlbumID}}" FeedID="{{GetAllCollectionSingle._AlbumDetails[0].FeedID}}" accept="image/*" />Upload
+            </div>
+        </header>
+        <div class="row">
+            @*<div class="col s6 mt8px"> <img src="~/workplace_resfile/images/coverphotoitem.png" class="coversize vam w100  brds5px" height="100">   </div>
+                <div class="col s6 mt8px"> <img src="~/workplace_resfile/images/coverphotoitem.png" class="coversize vam w100 brds5px" height="100">   </div>*@
+        </div>
+    </div>
+</div>
+
+
+
+
+<div id="PrivacyContributors" class="modal right-sheet">
+    <div class="modal-content padddingno">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Privacy Setting</div>
+            <a class="mlr5px c_black modal-close SavePrivacyContributors">Done</a>
+
+        </header>
+        <div class="row mzero">
+            <div class="col s12 ">
+                <div class="f20px bold_ex">Who can see  this collection ?</div>
+                <div class="f15px grey-text text-darken-2">Control who can see, comments, react  and follow  this collection</div>
+            </div>
+        </div>
+        <a href="#!" class="crbox  linkactive cr_iconleft iconfillcheck">
+            <input type="radio" name="PlaylistPrivacy" class="PlaylistPrivacy" value="3">
+            <div class="cr_content aligntop">
+                <img src="/workplace_resfile/images/transparent_img.png" @*src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/public.png"*@ height="30" class="vam mr8px">
+                <div class="flexgrow1">
+                    <div class="c_black">Public</div>
+                    <div class="c_light_black f15px">Anyone on or off Grapevine can see this collection.</div>
+
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="crbox  linkactive cr_iconleft iconfillcheck">
+            <input type="radio" name="PlaylistPrivacy" class="PlaylistPrivacy" value="4">
+            <div class="cr_content aligntop">
+                <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                <div class="flexgrow1">
+                    <div class="c_black">Friends</div>
+                    <div class="c_light_black f15px">Only your friends on Grapevine can see this collection.</div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="crbox  linkactive cr_iconleft iconfillcheck">
+            <input type="radio" name="PlaylistPrivacy" class="PlaylistPrivacy" value="11">
+            <div class="cr_content aligntop">
+                <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_specific_user.png" height="30" class="vam mr8px">
+                <div class="flexgrow1">
+                    <div class="c_black">Contributors Only</div>
+                    <div class="c_light_black f15px">Only People you've invited can see and add to this collection.</div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="crbox  linkactive cr_iconleft iconfillcheck">
+            <input type="radio" name="PlaylistPrivacy" class="PlaylistPrivacy" value="7">
+            <div class="cr_content aligntop">
+                <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_onlyme.png" height="30" class="vam mr8px">
+                <div class="flexgrow1">
+                    <div class="c_black">Only me</div>
+                    <div class="c_light_black f15px">Only you can see this collection</div>
+                </div>
+            </div>
+        </a>
+
+        <div class="mb5px disabled" id="ContributorsPrivacyDiv">
+            <div class="padding10px">
+                <div class="f20px bold_ex">Who can add to this  collection ?</div>
+                <div class="f15px grey-text text-darken-2">Control who can add items to this collection</div>
+            </div>
+            <a href="#InviteContribution" class="paddding5px12px modal-trigger d-flex alignv waves-effect">
+
+                <div class="cr_content aligntop">
+                    <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_specific_user.png" height="30" class="vam mr8px">
+                    <div class="fg1">
+                        <div class="c_black f17px bold">Invite Contributors</div>
+                    </div>
+                </div>
+            </a>
+            <div id="SelectedContributorsPrivacy">
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="saved_item_add_screenContributor" class="modal right-sheet darkgray">
+    <header class="pageheader bgfff  bottomborder_ccc">
+        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1"></div>
+
+
+    </header>
+    <div class="row">
+        <div class="col s12 borderbottom1pxed white mb5px" ng-repeat="x in GetAllCollectionSingle._AlbumDetails" AlbumID="{{x.AlbumID}}">
+            <div class="bold_ex f20px mtb8px" ng-bind-html="x.AlbumName | trust" compile-html></div>
+            <div class="d-flex alignv mb5px">
+                <span class="">
+                    <span class="imgellupse">
+
+                        <img ng-repeat="y in x._Output" ng-src="{{y.src}}" class="vam">
+                    </span>
+                    <span class="likecounts c_13px c_black bold4"></span>
+
+                </span>
+            </div>
+            <div class="c_light_black ng-binding">
+                <a href="#!" class="c_light_black ng-binding">
+                    <i class="fa fa-user"></i> <span class="withdot_before">{{x.ContributorCount}} contributor</span>
+                </a>
+            </div>
+            <div class="d-flex  mtb5px">
+                <a href="#add_saveditem" class="modal-trigger d-flex alignv point-flex btn fg1 blue btn_smt waves-effect waves-light ShowHideAddDiv hide"> <i class="material-icons">add</i> Add More</a>
+                <a href="#managecollection" class="modal-trigger silver brds5px mw35px d-flex alignv justc mlr8px waves-effect ShowHideAddDiv hide SetAlbumContributors" ContributorFeedChannelIDs="{{x.ContributorFeedChannelIDs}}" AlbumID="{{x.AlbumID}}"><i class="material-icons">more_horiz</i></a>
+
+            </div>
+
+        </div>
+
+        <div class="col s12 paddingno">
+            <div class="mb5px white paddinglr10px" ng-repeat="y in GetAllCollectionSingle._AllPhotosAndUploads" ng-if="y._Feed_ObjectFilePath.length>0" PageNo="{{y.PageNo}}" AlbumID="{{y.AlbumID}}">
+                <div class="d-flex alignv padding5pxtb">
+                    <span class="">
+                        <span class="imgellupse">
+
+                            <img ng-src="{{y.ContributorPic}}" class="vam">
+
+                        </span>
+                        <span class="likecounts c_13px c_black bold4">
+                            {{x.AddedbyText}}
+                        </span>
+
+                    </span>
+                </div>
+                <div class="d-flex alignv mb8px fg1">
+                    <div class="relative">
+                        <span class="absolute bottomright0px bold4 d-inline z1 mr10px white-text mb5px paddinglr5px brds5px bg_tran_black"></span>
+                        <img alticonimg="video" ng-src="{{y.PostPic}}" class="coversize z-depth-1 brds5px mr8px mw100px brds5px  modal-trigger GetCommentByFeedID" data-target="commentwithpost" FeedID="{{y.FeedID}}" width="100" height="70">
+                    </div>
+                    <div class="fg1">
+                        <div class="bold_ex f15px text_ellipse2lines">{{y.FeedText}}</div>
+                        <div class="bold4 d-flex alignv grey-text text-darken-1 " ng-bind-html="y.PostLine | trust" compile-html></div>
+                    </div>
+                    <a href="#saveditem_recnet_more_option" FeedID="{{y.FeedID}}" FeedObjectTypeID="{{y.FeedObjectTypeID}}" AlbumID="{{y.AlbumID}}" class="c_light_black mlr5px modal-trigger SetFeedIDToAddInCollection"><i class="material-icons">more_horiz</i></a>
+                </div>
+
+                <div class="post_feedback">
+                    <div class="reactions" feedid="" objectid="">
+                    </div>
+                    <div class="d-flex alignv bordertop1pxed paddinglr5px">
+                        <span class="post-time">
+                            <i class="fa fa-clock-o fz_inherit mr5px"></i>{{y.FeedTime}}
+                        </span>
+                        <a class="withdot_before  linkactive whitespace_nowrap black-text f10px">
+                            <img ng-src="{{y.VisibilityICon}}" class="coversize vam " height="15" width="15">
+                        </a>
+                        <div class="feedback-btn">
+                            <a href="#!" class="bold_ex like_post emojibox" ng-if="y._Feed_ObjectFilePath[0].MyLikeTypeID!='0'" LikeTypeID="{{y._Feed_ObjectFilePath[0].MyLikeTypeID}}" liketype="Post_Like" reaction="{{y._Feed_ObjectFilePath[0].MyLiketypeDescription}}" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}">
+                                <div class="cr_toggle d-inline">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                </div>
+                            </a>
+                            <a href="#!" class="bold_ex like_post emojibox" ng-if="y._Feed_ObjectFilePath[0].MyLikeTypeID==='0'" LikeTypeID="1" liketype="Post_Like" reaction="no_reaction" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}">
+                                <div class="cr_toggle d-inline">
+                                    <input type="checkbox" class="cr_input reactioninput">
+                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                </div>
+                            </a>
+                            <a href="#commentwithpost" class="comment-feedback-btn modal-trigger GetCommentByFeedID" FeedID="{{y.FeedID}}"> <i class="fa fa-comment-o" aria-hidden="true"></i>  </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</div>

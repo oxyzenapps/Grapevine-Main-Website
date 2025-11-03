@@ -1,0 +1,147 @@
+﻿<div class="d-flex flex_col wh100">
+  <div class="fg1  relative overflow_auto">
+      <div class="wh100 point-flex absolute bg_tran_white z101" ng-if="listingLoader">
+          <div class="preloader-wrapper big active">
+              <div class="spinner-layer spinner-blue-only">
+                  <div class="circle-clipper left">
+                      <div class="circle"></div>
+                  </div><div class="gap-patch">
+                      <div class="circle"></div>
+                  </div><div class="circle-clipper right">
+                      <div class="circle"></div>
+                  </div>
+              </div>
+          </div>
+      </div>
+        <div class="row ">
+            <div class="col  l6 offset-l3 s12">
+                <div class="right-align mb20px">
+
+                    <button class="waves-effect btn  blue d-flex-inline mr10px point-center  circle box40px" ng-click="filterPopUp()">
+                        <i class="material-icons">filter_alt</i>
+                    </button>
+                    <a href="#addPayrollValues" class="btn blue waves-effect">
+                        <i class="material-icons left">add</i> Add
+                    </a>
+                </div>
+                <div class="red-text center-align padding10px" ng-if="listingData.length==0">No Data</div>
+                <div class="z-depth-1  mb10px" ng-repeat="item in listingData">
+                    <div class="d-flex alignv padding10px borderbottom1pxed mb10px">
+                        <img src="{{item.logo}}" class="box35px mw35px circle mr10px coversize">
+                        <div class="fg1 d-flex alignv">
+                            {{item.title}}
+                        </div>
+                        <a href="#editPayrollValues" ng-click="editPayrollValues(item)" title="Edit" class="box30px mw30px waves-effect circle point-flex blue-text">
+                            <i class="material-icons">edit</i>
+                        </a>
+                        <a class="box30px mw30px waves-effect circle point-flex red-text" title="Delete" ng-click="deletePayrollValue(item)">
+                            <i class="material-icons">delete</i>
+                        </a>
+                    </div>
+                    <!--  <div class="fg1 grey-text text-darken-4"> Group Payroll: <span class="bold_ex">{{item.fyearmonth}}</span> </div>-->
+                    <div class="d-flex alignv paddinglr10px mb5px">
+                        <div class="fg1 grey-text text-darken-2"> Year Month: </div>
+                        <div class="ml10px"> <span class="bold">{{item.fyearmonth}} </span> </div>
+                    </div>
+                    <div class="d-flex alignv  paddinglr10px mb5px">
+                        <div class="fg1 grey-text text-darken-2"> Group Payroll: </div>
+                        <div class="ml10px"> <span class="bold">{{item.groupdescription}} </span> </div>
+                    </div>
+
+                    <div class="d-flex alignv  paddinglr10px mb5px">
+                        <div class="fg1 grey-text text-darken-2">Payroll Component: </div>
+                        <div class="ml10px">  <span class="bold">{{item.paycomponent}} </span> </div>
+                    </div>
+                    <div class="d-flex alignv  paddinglr10px mb5px">
+                        <div class="fg1 grey-text text-darken-2"> Basic Amount: </div>
+                        <div class="ml10px">  <span class="bold">{{item.fbasisamount}} </span> </div>
+                    </div>
+                    <div class="d-flex alignv  paddinglr10px mb5px">
+                        <div class="fg1 grey-text text-darken-2">Amount: </div>
+                        <div class="ml10px">  <span class="bold">{{item.famount}} </span> </div>
+                    </div>
+                   <div style="height:5px"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div ng-if="filters">
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="filters">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a  class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close-is mr5px">
+                <i class="material-icons">close</i>
+            </a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Filters</div>
+        </div>
+        <div class="row mb0-im">
+            <div class="col s12  "   ng-if="filtersReset">
+                <div class=" mh50vh point-flex  bg_tran_white z101" >
+                    <div class="preloader-wrapper big active">
+                        <div class="spinner-layer spinner-blue-only">
+                            <div class="circle-clipper left">
+                                <div class="circle"></div>
+                            </div><div class="gap-patch">
+                                <div class="circle"></div>
+                            </div><div class="circle-clipper right">
+                                <div class="circle"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div></div>
+                <div class="col s12"  ng-if="!filtersReset">
+                    <div class="select-in-box">
+                        <label class="black-text">Executive</label>
+                        <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Executive </div>
+                            <i class="material-icons blue-text " ng-class="{'fa-spin':filterLoader.executive}">{{filterLoader.executive ? 'rotate_right':'expand_more'}}</i>
+                        </a>
+                        <select title="Select Executive" class="wrap-in-element" ng-model="filtersForm.ExecutiveFeedChannelID">
+                            <option class="hide" value="" disabled ></option>
+                            <option ng-selected="filtersForm.ExecutiveFeedChannelID == x.feedchannelid" ng-repeat="x in companyEmployeesListing" value="{{x.feedchannelid}}">{{x.employeename}}</option>
+
+                        </select>
+                    </div>
+                    <div class="select-in-box">
+                        <label class="black-text">Group Payroll</label>
+                        <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Group Payroll</div>
+                            <i class="material-icons blue-text  " ng-class="{'fa-spin':filterLoader.payrollGroup}">{{filterLoader.payrollGroup ? 'rotate_right':'expand_more'}}</i>
+                        </a>
+                        <select title="Select Group Payroll" class="wrap-in-element" ng-model="filtersForm.GroupID" ng-change="filtersForm.PayComponentID =null;getPayrollComponentList(filtersForm.GroupID)" id="GroupID">
+                            <option class="hide" value="" disabled></option>
+                            <option ng-selected="filtersForm.GroupID == x.groupid" ng-repeat="x in payrollGroupListing" value="{{x.groupid}}">{{x.groupdescription}}</option>
+
+                        </select>
+                    </div>
+                    <div class="select-in-box mb25px " ng-if="!filterLoader.payrollComponent">
+                        <label class="black-text">Payroll Component</label>
+                        <a class="select-in-trigger   padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex">
+                            <div class="fg1 select-in-data black-text">Select Payroll Component</div>
+                            <i class="material-icons blue-text " ng-class="{'fa-spin':filterLoader.payrollComponent}">{{filterLoader.payrollComponent ? 'rotate_right':'expand_more'}}</i>
+
+                        </a>
+
+                        <select title="Select Payroll Component" class="wrap-in-element" ng-model="filtersForm.PayComponentID" id="PayComponentID">
+                            <option class="hide" value="" disabled></option>
+                            <option ng-selected="filtersForm.PayComponentID == x.paycomponentid" ng-repeat="x in payrollComponentList" value="{{x.paycomponentid}}">{{x.paycomponent}}</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field mb0-im">
+                        <input type="text" class="relative z1 datepicker  day-off    shadow_none" onchange="M.updateTextFields()" ng-model="filtersForm.YearMonth" name="datePicker" readonly>
+                        <label>Month Year</label>
+                    </div>
+                </div>
+            </div>
+        <div class="padding10px z-depth-1 right-align">
+            <button class="btn    waves-effect mr10px red"  ng-click="clearFilters()">Clear <i class="material-icons left" >clear_all</i></button>
+            <button class="btn    waves-effect green modal-close-is" ng-click="applyFilters()"> <i class="material-icons left">check</i> Apply</button>
+
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,1210 @@
+﻿<div id="yourgroups" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Yours Groups</div>
+            @*<a href="#createnewgroup" class="c_black mlr8px-im modal-trigger GetGroupType CreateGroupShowhide"><i class="material-icons vam">add</i> </a>
+            <a href="#creategroup" class="c_black mlr8px-im modal-trigger CreateWorkteamShowhide"><i class="material-icons vam">add</i> </a>*@
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno_div">
+                <div class="col s12 mtb8px">
+                    <div class="d-flex alignv">
+                        <div class="fg1 f18px bold pagePinnedtitle">Pinned Groups</div>
+                        <a href="#pingroup" class="linkactive waves-effect c_blue modal-trigger bold5 f15px  border1pxinherit paddinglr10px brds20px"> Edit</a>
+                    </div>
+
+                </div>
+                <div class="col s12 bottomborder_ededed">
+                    <p class="c_ccc">To start pining, tab on Edit</p>
+
+                </div>
+                <div class="col s12 bottomborder_ededed">
+
+                    <a href="#!" class="d-flex alignv linkactive row padding12px mb0 gotofeedsgroup" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.pinned>0">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px mw40px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f17px">{{x.FeedChannelTitle}} </div>
+                            <div class="c_light_black f15px">{{x.LastUpdatedTime}}</div>
+
+                        </div>
+                    </a>
+
+
+                </div>
+                <div class="col s12 f18px bold mtb8px pageManagetitle">
+                    Groups You Manage
+                </div>
+               
+                <div class="col s12 bottomborder_ededed" id="OthersGroup">
+                    <a href="#groupsinglepage" class="d-flex alignv linkactive row padding12px mb0 modal-trigger gotofeedsgroup OtherGroupList" ng-repeat="x in crm_get_feed_groupsYourGroupsManage._Feed_Channel_List_Created" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}" PageNo="{{x.PageNo}}" ng-if="x.Managedby===1 && x.pinned===0">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px mw40px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f17px">{{x.FeedChannelTitle}} </div>
+                            <div class="c_light_black f15px">{{x.LastUpdatedTime}}</div>
+
+                        </div>
+                    </a>
+
+                </div>
+                <div class="col s12 mtb8px">
+                    <div class="d-flex alignv">
+                        <div class="fg1 f18px bold">Other Groups</div>
+                        <a href="#SortOrderGroup" class="modal-trigger c_light_black linkactive"><i class="material-icons vam">filter_list</i></a>
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <a href="#!" class="d-flex alignv linkactive row padding12px mb0 gotofeedsgroup" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}"  ng-if="x.Managedby===0">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f17px">{{x.FeedChannelTitle}} </div>
+                            <div class="c_light_black f15px">{{x.LastUpdatedTime}}</div>
+
+                        </div>
+                    </a>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed d-inline z101 YoursGroupscreaetpostFloatbtn bottomright25px" tgcr_target="bottomright25px topleft0px wh100">
+        <div class="cr_toggle wh100">
+            <div class="bg_tran_black wh100 absolute topleft0px YoursGroupscreaetpostFloatbtn hide" tgcr_target="hide"></div>
+            <input type="checkbox" class="cr_input onid_target  " tgcr_input="" id="YoursGroupscreaetpostFloatbtn" tgcr_input_selector="body" tgcr_input_selectorstyle="overflow_hidden">
+            <div class="YoursGroupscreaetpostFloatbtn right-align" tgcr_target="bottomright25px absolute">
+                <div class="d-flex flex_col just_fend align_end YoursGroupscreaetpostFloatbtn upwardeffect hide" tgcr_target="hide">
+                    <div class="mb20px brds5px padding10px">
+                        <div class=" " id="CreatePostMenu" style="">
+                            <div class="right-align d-flex flex_col just_fend align_end">
+                                
+                                <a href="#createnewgroup" class="padding7px10px blue brds30px d-flex alignv mb15px m0_lastele fc_inherit z15 relative GetGroupType CreateGroupShowhide" profile="Profile">
+                                    <div class="white-text bold waves-effect f15px">Create Group</div>
+                                    <i class="white-text waves-effect waves-light ml10px point-flex f20px fa fa-edit"></i>
+                                </a>
+                                <a href="#ShowAllGroupandPages" class="padding7px10px blue brds30px d-flex alignv mb15px m0_lastele fc_inherit z15 relative GetTimeLineType" selectuserforposting="SelectUserForPosting" grouptab="Your groups" feedchannelparticipanttypeid="7" profile="Profile">
+                                    <div class="white-text bold waves-effect f15px">Create Post</div>
+                                    <i class="white-text waves-effect waves-light ml10px point-flex f20px fa fa-edit"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-floating btn-large waves-effect waves-light">
+                    <div class="wh100 YoursGroupscreaetpostFloatbtn" tgcr_target="hide"> <i class="material-icons wh100 point-flex blue">add</i></div>
+                    <div class="wh100 YoursGroupscreaetpostFloatbtn hide" tgcr_target="hide"> <i class="material-icons wh100 point-flex  grey-text text-darken-4 scalezero_ani circle  white">close</i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="groupsdiscover" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Discover</div>
+            <a href="#!" class="c_black mlr8px-im"><i class="material-icons vam">search</i> </a>
+        </header>
+        <div class="row mzero">
+            <div class="col s12 padding10px">
+                <div class="d-flex f17px">
+                    <div class="fg1 bold5">Suggested for You</div>
+                    <a href="#suggestedgroupsall" class="modal-trigger c_blue">See All</a>
+                </div>
+                <div class="c_light_black">{{DiscoverType}} you might be interested in </div>
+                <div class="card overflow_hidden mw210px brds5px" ng-repeat="x in crm_get_feed_groupsSuggested._Feed_Channel_List_Created | limitTo:1">
+                    <a class="c_black block gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" zm="card">
+                        <div class="card-image">
+                            <img ng-src="{{x.FeedChannelBanner}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="150" width="200" class="coversize w100">
+                        </div>
+                        <div class="card-content padding5px-im">
+                            <p class="text_ellipse f17px bold_ex text_ellipse">{{x.FeedChannelTitle.trim()}}</p>
+                            <div class="d-flex">
+                                <div class=""><span>{{x.Members}}</span> Members</div>
+                                <div class="text_ellipse fg1 ml5px"> | <span>{{x.Posts}}</span> </div>
+
+                            </div>
+                            <div class="text_ellipse">
+                                <span class="">
+                                    <span class="imgellupse">
+                                        <img ng-repeat="y in x._FriendsImages | limitTo:5" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                                    </span>
+                                    <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                                </span>
+                            </div>
+
+                        </div>
+                    </a>
+                    <div class="d-flex mtb8px padding5px">
+                        <a href="#!" class="fg1 btn-small blue waves-effect waves-light btn_smt brds5px JoinGroup" from="Suggested" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join {{DiscoverType}}</a>
+                        <a href="#!" class="fg1 btn-small silver waves-effect waves-light btn_smt brds5px JoinGroup" from="Suggested" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+
+                    </div>
+                    <a href="#!" class="righttopinside cir_close_x  f17px c_white">X</a>
+                </div>
+
+            </div>
+            <div class="col s12 padddingno">
+
+
+                <div class="padding12px" ng-repeat="x in crm_get_feed_groupsSuggested._Feed_Channel_List_Created" ng-show="!$first" ng-if="$index <= 3">
+                    <div class="d-flex linkactive  alignv">
+                        <a href="#!" class="fg1 d-flex aligntop gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                            <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black text_ellipse2lines"> {{x.FeedChannelTitle}}</div>
+                                <div class="c_light_black text_ellipse">
+                                    <span><span>{{x.Members}}</span> Members</span>
+                                    |<span>{{x.Posts}}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join</a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+
+                    </div>
+                    <div class="text_ellipse">
+                        <span class="">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="y in x._FriendsImages | limitTo:5" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                            </span>
+                            <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                        </span>
+                    </div>
+                </div>
+               
+
+            </div>
+            <div class="col s12">
+                <a href="#suggestedgroupsall" class="modal-trigger btn-small waves-effect d-block silver btn_smt">See All</a>
+
+            </div>
+
+        </div>
+      
+
+    </div>
+
+</div>
+
+<div id="AllGroupsCategory" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Groups Category</div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 mt8px">
+            <div class="d-flex flexwrap brds5px overflow_hidden SinglePage" mxeqlimgbox="2" gutter="24" mxeql3_link_mr="3" includeheight="">
+                <a href="#Categorygroupsall" class="w110px sd modal-trigger c_light_black center-align" zm="sd" ng-repeat="x in GroupCategory" ng-click="GetGroupsOverCategory()" CRM_FeedWorkTeamTypeID="{{x.CRM_FeedWorkTeamTypeID}}">
+                    <img ng-src="{{x.CommunityGroupTypeIcon}}" class="brds5px coversize">
+                    <div class="f15px text_ellipse2lines" includeheight>{{x.CRM_FeedWorkTeamType}} </div>
+                </a>
+
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+</div>
+
+
+<div id="Populargroupsall" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Popular Near You</div>
+            <a href="#!" class="c_black mlr8px-im"><i class="material-icons vam">search</i> </a>
+        </header>
+
+        <div class="row mzero">
+            <div class="col s12 padddingno">
+
+                <div class="padding12px" ng-repeat="x in crm_get_feed_groupsPopular._Feed_Channel_List_Created">
+                    <div class="d-flex linkactive  alignv">
+                        <a href="#!" class="fg1 d-flex aligntop gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black text_ellipse2lines"> {{x.FeedChannelTitle}}</div>
+                                <div class="c_light_black text_ellipse1lines">
+                                    <span><span>{{x.Members}}</span> Members</span>
+                                    |<span>{{x.Posts}}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join</a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+
+                    </div>
+                    <div class="text_ellipse">
+                        <span class="">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="y in x._FriendsImages" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                            </span>
+                            <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="suggestedgroupsall" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Suggested Groups</div>
+            <a href="#!" class="c_black mlr8px-im search_on_icon_click"><i class="material-icons vam">search</i> </a>
+            <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                <div class="searchbar search_friends_bar  mr8px border_none">
+
+                    <input type="text" ng-model="SearchSuggestedGroups" placeholder="Search here..." class="">
+
+                </div>
+
+
+            </div>
+        </header>
+
+        <div class="row mzero">
+            <div class="col s12 padddingno">
+
+                <div class="padding12px" ng-repeat="x in crm_get_feed_groupsSuggested._Feed_Channel_List_Created | filter:SearchSuggestedGroups">
+                    <div class="d-flex linkactive  alignv">
+                        <a href="#!" class="fg1 d-flex aligntop gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                            <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black text_ellipse2lines bold4 f16px"> {{x.FeedChannelTitle}}</div>
+                                <div class="c_light_black text_ellipse1lines">
+                                    <span><span>{{x.Members}}</span> Members</span>
+                                    |<span>{{x.Posts}}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join</a>
+                        <a href="#!" from="Suggested" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+
+                    </div>
+                    <div class="text_ellipse">
+                        <span class="">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="y in x._FriendsImages | limitTo:5" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                            </span>
+                            <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="freindsgroupsall" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Friend's Groups</div>
+            <a href="#!" class="c_black mlr8px-im search_on_icon_click"><i class="material-icons vam">search</i> </a>
+            <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                <div class="searchbar search_friends_bar  mr8px border_none">
+
+                    <input type="text" ng-model="SearchFriendsGroup" placeholder="Search here..." class="">
+
+                </div>
+
+
+            </div>
+        </header>
+
+        <div class="row mzero">
+            <div class="col s12 padddingno">
+
+                <div class="padding12px" ng-repeat="x in crm_get_feed_groupsFriends._Feed_Channel_List_Created | filter:SearchFriendsGroup">
+                    <div class="d-flex linkactive  alignv">
+                        <a href="#!" class="fg1 d-flex aligntop gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black text_ellipse2lines"> {{x.FeedChannelTitle}}</div>
+                                <div class="c_light_black text_ellipse1lines">
+                                    <span><span>{{x.Members}}</span> Members</span>
+                                    |<span>{{x.Posts}}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" from="Friends" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join</a>
+                        <a href="#!" from="Friends" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+                    </div>
+                    <div class="text_ellipse">
+                        <span class="">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="y in x._FriendsImages" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                            </span>
+                            <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="Categorygroupsall" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">{{Category}} Groups</div>
+            <a href="#!" class="c_black mlr8px-im search_on_icon_click"><i class="material-icons vam">search</i> </a>
+            <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                <div class="searchbar search_friends_bar  mr8px border_none">
+
+                    <input type="text" ng-model="SearchCategoryGroup" placeholder="Search here..." class="">
+
+                </div>
+
+
+            </div>
+        </header>
+
+        <div class="row mzero">
+            <div class="col s12 padddingno">
+
+                <div class="padding12px" ng-repeat="x in crm_get_feed_groupscategory._Feed_Channel_List_Created | filter:SearchCategoryGroup">
+                    <div class="d-flex linkactive  alignv">
+                        <a href="#!" class="fg1 d-flex aligntop gotofeedsgroup" FeedChannelID="{{x.FeedChannel_ID}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black text_ellipse2lines"> {{x.FeedChannelTitle}}</div>
+                                <div class="c_light_black text_ellipse1lines">
+                                    <span><span>{{x.Members}}</span> Members</span>
+                                    |<span>{{x.Posts}}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" from="Friends" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===0" btntype="Join">Join</a>
+                        <a href="#!" from="Friends" class="btn-small silver waves-effect btn_smt ml5px mwfc JoinGroup" btncolor="grey" FeedChannelID="{{x.FeedChannel_ID}}" ng-if="x.IsInvited===1" btntype="Cancel">Cancel</a>
+                    </div>
+                    <div class="text_ellipse">
+                        <span class="">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="y in x._FriendsImages" ng-src="{{y.Images}}" alt_firstleter="{{y.Name.trim().substring(0,1)}}" class="vam">
+
+                            </span>
+                            <span class="c_13px c_black">{{x.MemberText}}</span>
+
+                        </span>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="pingroup" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Pinned {{TabType}}</div>
+
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno_div">
+                <div class="col s12 mtb8px">
+                    <div class="d-flex alignv">
+                        <div class="fg1 f18px bold6">Pinned {{TabType}}</div>
+                        <a href="#!" class="linkactive waves-effect c_light_black tooltipped" data-position="bottom" data-tooltip="<div class='d-flex alignv left-align'><i class='fa fa-thumb-tack fa-2x rot_45 mr8px'></i><div class'fg1'><div>Organize Your Groups </div><div class='c_ccc'>To save a group, pin it to the by topping on the pushpin</div></div></div>"> What's this ?</a>
+                    </div>
+
+                </div>
+                <div class="col s12 bottomborder_ededed">
+                    <p class="grey-text">There are no {{TabType}} pinned yet. Get started by tapping on a pushpin</p>
+
+                    <div class="d-flex alignv row padding12px mb0" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Member" ng-if="x.pinned>0">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6">{{x.FeedChannelTitle}} </div>
+                            <div class="c_light_black f14px">{{x.LastUpdatedTime}}</div>
+
+                        </div>
+                        <a href="#!" class="c_light_black c_blue-im pinnedgroup" FeedChannelID="{{x.FeedChannel_ID}}" tgclass="c_blue-im">
+                            <span class="material-icons rot_45">push_pin</span>
+                        @*<i class='fa fa-thumb-tack  fa-2x rot_45'></i>*@</a>
+                    </div>
+                   
+
+                </div>
+                <div class="col s12 mtb8px">
+                    <div class="d-flex alignv">
+                        <div class="fg1 f18px bold6">Other {{TabType}}</div>
+                        <a href="#SortOrderGroup" class="modal-trigger waves-effect c_light_black linkactive SortFilter"><i class="material-icons vam">filter_list</i></a>
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="d-flex alignv row padding12px mb0" ng-repeat="x in crm_get_feed_groupsYourGroupsManage._Feed_Channel_List_Created" ng-if="x.pinned===0">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="brds5px coversize vam mr8px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6">{{x.FeedChannelTitle}} </div>
+                            <div class="c_light_black f14px">{{x.LastUpdatedTime}}</div>
+                        </div>
+                        <a href="#!" class="c_light_black pinnedgroup" FeedChannelID="{{x.FeedChannel_ID}}" tgclass="c_blue-im">
+                            <span class="material-icons-outlined rot_45">push_pin</span>
+                        @*<i class='fa fa-thumb-tack  fa-2x rot_45'></i>*@</a>
+                    </div>
+                   
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </div>
+
+</div>
+
+
+<div id="createnewgroup" class="modal right-sheet grey lighten-4">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Create Group</div>
+        </header>
+        <div class="row forstickybottom padding10px mb0-im">
+            <div class="col s12 white brds5px paddingtb10px mb10px">
+                <div class="col s12 bottomborder_ccc bordernone_lastele padddingno">
+                    <div class="f17px c_black bold">Cover Photo</div>
+                    <div class="mt5">
+                        <a href="#!" class="fileuploadbtn d-flex alignv linkactive paddding5px12px row mb10px">
+
+                            <img src="~/workplace_resfile/images/covericon.png" height="40" width="40" class="bged brds5px vam coversize mr8px coverphoto">
+                            <span class="c_black">Add Cover Photo</span>
+                            <input type="file" accept="image/*" id="GroupCoverPhoto">
+                        </a>
+                    </div>
+                </div>
+                <div class="col s12 bottomborder_ccc bordernone_lastele padddingno">
+                    <div class="f17px mt10px-only c_black bold">Name</div>
+                    <div class="mb10px mt5">
+                        <input type="text" class="simple_input" id="GroupName" style="height:40px!important" placeholder="Name your group">
+                    </div>
+                </div>
+                </div>
+            <div class="col s12 white brds5px paddingtb10px mb10px">
+                <div class="f17px c_black bold">Privacy</div>
+                <div class="col s12">
+                    <div class="mt5 row mb0-im">
+
+                        <a href="#!" ng-repeat="x in CRM_FeedChannelPrivacyType" ng-if="x.FeedChannelPrivacyType==='Public Group'" class="crbox padding5pxtb paddinglr0px bottomborder_ccc bordernone_lastele linkactive">
+                            <input type="radio" class="GroupPrivacyType" name="a" checked value="{{x.FeedChannelPrivacyTypeID}}">
+                            <div class="cr_content aligntop">
+                                <i class="fa fa-globe f30px  mr8px grouplistitem-fonticons bged"></i>
+                                <div class="flexgrow1">
+                                    <div class="c_black">{{x.FeedChannelPrivacyType}}</div>
+                                    <div class="c_light_black f15px"> {{x.PrivacyText}}</div>
+
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#!" ng-repeat="x in CRM_FeedChannelPrivacyType" ng-if="x.FeedChannelPrivacyType!='Public Group'" class="crbox padding5pxtb paddinglr0px bottomborder_ccc bordernone_lastele linkactive">
+                            <input type="radio" class="GroupPrivacyType" name="a" value="{{x.FeedChannelPrivacyTypeID}}">
+                            <div class="cr_content aligntop">
+                                <i class="fa fa-globe f30px  mr8px grouplistitem-fonticons bged"></i>
+                                <div class="flexgrow1">
+                                    <div class="c_black">{{x.FeedChannelPrivacyType}}</div>
+                                    <div class="c_light_black f15px"> {{x.PrivacyText}}</div>
+
+                                </div>
+                            </div>
+                        </a>
+
+
+                    </div>
+                </div>
+                </div>
+            <div class="col s12 white brds5px paddingtb10px mb10px">
+                <div class="col s12  padddingno">
+                    <div class="f17px c_black bold">Group Type</div>
+                    <div class="mt5">
+
+                        <a href="#groupcratetype" class="d-flex alignv linkactive paddding5px12px row modal-trigger GetGroupCategory">
+                            <div class="fg1">
+                                <div class="c_black f17px GroupType" Grouptypeid="0">Select Group Type</div>
+
+                            </div>
+                            <span class="fa fa-chevron-right mlr8px-im c_black"></span>
+
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col s12  padddingno GroupCategoryDiv hide-im">
+                    <div class="f17px mt10px-only c_black bold">Group Category</div>
+                    <div class="mt5">
+
+                        <a href="#GroupCategoryType" class="d-flex alignv linkactive paddding5px12px row modal-trigger">
+                            <div class="fg1">
+                                <div class="c_black f17px GroupCategory" CategoryID="0">Select Group Category</div>
+
+                            </div>
+                            <span class="fa fa-chevron-right mlr8px-im c_black"></span>
+
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <div class="col s12  padddingno">
+                    <div class="f17px mt10px-only c_black bold">Select Location</div>
+                    <a href="#checkin" class="mt5 input-group modal-trigger">
+                        <input type="text" id="GroupLocation">
+
+
+                    </a>
+                </div>
+                <div class="col s12  padddingno" style="height:200px">
+                    <div id="group_map" class="wh100"></div>
+                </div>
+                <div class="f17px mt10px-only c_black bold">More Option</div>
+
+                <div class="col s12">
+                   <div class="mt5">
+                        <a href="#workteam_invitepage" class="d-flex aligntop linkactive paddingtb10px bottomborder_ccc bordernone_lastele mb0-im row modal-trigger GetFriendsForInvite">
+                            <i class="f30px fa fa-user-plus grouplistitem-fonticons bged mr8px"></i>
+                            <div class="flexgrow1">
+                                <div class="c_black f17px">Invite Members</div>
+                                <div class="c_light_black f15px">We recommend 5-10 friends to get started</div>
+
+                            </div>
+
+                        </a>
+                        <a href="#groupvisiable" class="d-flex aligntop linkactive paddingtb10px bottomborder_ccc bordernone_lastele mb0-im row modal-trigger">
+                            <i class="f30px fa fa-eye grouplistitem-fonticons bged mr8px"></i>
+                            <div class="flexgrow1">
+                                <div class="c_black f17px">Hide Group</div>
+                                <div class="c_light_black f15px">Visible</div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row stickybottom bgfff mb0 shadow_25black">
+            <div class="col s12 padding12pxtb">
+                <a href="#!" class="d-block bold btn-small wave-opacity blue shadow_none brds5px disabled" id="CreateUserGroup">CREATE GROUP</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal bottom-sheet brds15pxlrt mxhight90" id="CreateGroupPrivacy_page">
+    <div class="d-flex alignv mw30px padding10px grey lighten-5 stickytop mt10px">
+        <div class="f16px bold mr10px fg1">What’s Your Question</div>
+        <a href="#!" class="box30px mw35px brds5px waves-effect white point-flex modal-close" zms=""><i class="material-icons">close</i></a>
+
+    </div>
+    <div class="row mb0">
+        <div class="col s12">
+            <div class="d-block alignv">
+
+                <div class="borderbottom1pxinherit mb10px">
+                    <textarea placeholder="Type your question here..." type="text" class="validate border_none heightauto paddingtb10px" rows="10"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s12">
+            <div class="d-block paddingtb8px_a mt10px mb10px">
+                <a href="#!" class="bold4 modal-trigger center-align z-depth-1 blue white-text fg1 brds5px waves-effect bold4 d-block">
+                    Submit
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="mygroupsetting" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">{{TabType}} Settings</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <img src="~/workplace_resfile/images/thumpreess_new.png" class="w100 coversize" />
+                <a href="#groupsettingnotifiction" class="d-flex padding12px aligntop linkactive modal-trigger NotificationSetting">
+                    <i class="material-icons f25px bged grouplistitem-fonticons c_black">notifications</i>
+
+                    <div class="fg1">
+                        <div class="f17px c_black bold5">Notification</div>
+                        <div class="f15px c_light_black">
+                            Edit preferences for receiving notifications
+                        </div>
+
+                    </div>
+
+                </a>
+                <a href="#pingroup" class="d-flex padding12px aligntop linkactive modal-trigger YourManageGroup">
+                    <i class="fa fa-thumb-tack rot_45 f25px bged grouplistitem-fonticons c_black"></i>
+                    <div class="fg1">
+                        <div class="f17px c_black bold5">Pinned Groups</div>
+                        <div class="f15px c_light_black">
+                            Pin your favorite {{TabType}} for quick access
+                        </div>
+
+                    </div>
+
+                </a>
+                <a href="#groupsettingfollowing" class="d-flex padding12px aligntop linkactive modal-trigger">
+                    <i class="fa fa-rss f25px bged grouplistitem-fonticons c_black"></i>
+                    <div class="fg1">
+                        <div class="f17px c_black bold5">Following</div>
+                        <div class="f15px c_light_black">
+                            Follow or unfollow {{TabType}} to control what you see in News Feed
+                        </div>
+
+                    </div>
+
+                </a>
+                <a href="#groupsettingmembership" class="d-flex padding12px aligntop linkactive modal-trigger">
+                    <i class="fa fa-sign-out f25px bged grouplistitem-fonticons c_black"></i>
+                    <div class="fg1">
+                        <div class="f17px c_black bold5">Membership</div>
+                        <div class="f15px c_light_black">
+                            Leave {{TabType}} you're no longer interested in
+                        </div>
+
+                    </div>
+
+                </a>
+
+                <a href="#groupsettingInvites" class="d-flex padding12px aligntop linkactive modal-trigger">
+                    <span class="bged box40px c_black f20px circle alignv center-align d-flex mr10px"><span class="material-icons mauto">drafts</span></span>
+                    <div class="fg1">
+                        <div class="f17px c_black bold5">Invites</div>
+                        <div class="f15px c_light_black">
+                            Send, accept and manage invites to group.
+                        </div>
+
+                    </div>
+
+                </a>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+<div id="groupsettingnotifiction" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">{{TabType}} Notification</div>
+        </header>
+        <div class="row">
+            <div class="d-flex alignv padding12pxlr paddingtb10px bottomborder_ccc stickytop bgfff" style="top:53px">
+                <div class="grey lighten-4 brds30px mr10px paddinglr10px d-flex alignv fg1">
+                    <span class="material-icons f22px mr5px grey-text">search</span>
+                    <div class="filter_searchinputbar posaferpageheader fg1 bgnone">
+                        <input type="text" placeholder="Search" class="mzero border_none" id="SearchGroupForNotification" required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                    </div>
+                </div>
+                @*<i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                <div class="filter_searchinputbar posaferpageheader fg1">
+                    <input type="text" placeholder="Search" class="filter_searchinput mzero" id="SearchGroupForNotification" required="">
+                    <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                </div>*@
+                <a href="#SortOrderGroup" class="modal-trigger waves-effect c_light_black linkactive ml5px"><i class="material-icons vam">filter_list</i></a>
+            </div>
+            <div class="col s12 padddingno Notificationheight" >
+
+
+                <div class="d-flex linkactive padding12pxlr paddingtb10px alignv PageDiv" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" PageNo="{{crm_get_feed_groups.PageNo}}">
+                    <a href="#!" class="fg1 d-flex aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6"> {{x.FeedChannelTitle}}</div>
+                            <div class="c_light_black text_ellipse2lines">You visited {{x.InvitedDateTime}}</div>
+                        </div>
+                    </a>
+                    <a href="#groupwholike" class="padding5px10px silver waves-effect btn_smt ml5px mwfc modal-trigger SetGroupHighlights bold6 f15px" NotificaitonScopeID="{{x.NotificaitonScopeID}}" FeedChannelID="{{x.FeedChannel_ID}}">{{x.NotificaitonScope}} <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+<div id="SortOrderGroup" class="modal white bottom-sheet mxhight90 brds30px brdsbl_none brdsbr_none">
+    <div class="d-flex alignv padding10px5px mt8px borderbottom1pxed">
+        <a href="#!" class="modal-close box35px mw35px circle waves-effect mr5px grey-text point-flex"><i class="material-icons">close</i></a>
+        <div class="fg1 bold black-text f17px bold6 center-align">Sort Order</div><span class="mw35px"></span>
+    </div>
+    <a href="#!" class="f15px bold6 padding10px d-block waves-effect black-text bold GetGroupAsSorted" SortedType="A-Z">Group A-Z</a>
+    <a href="#!" class="f15px bold6 padding10px d-block waves-effect black-text bold GetGroupAsSorted" SortedType="Most Visited">Most Visited</a>
+    <a href="#!" class="f15px bold6 padding10px d-block waves-effect black-text bold GetGroupAsSorted" SortedType="Recently Joined">Recently joined</a>
+</div>
+<div id="groupsettingfollowing" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Following</div>
+        </header>
+        <div class="row">
+            <div class="d-flex alignv padding12pxlr paddingtb10px bottomborder_ccc stickytop bgfff" style="top:53px">
+                <div class="grey lighten-4 brds30px mr10px paddinglr10px d-flex alignv fg1">
+                    <span class="material-icons f22px mr5px grey-text">search</span>
+                    <div class="filter_searchinputbar posaferpageheader fg1 bgnone">
+                        <input type="text" placeholder="Search" class="mzero border_none" required="">
+                    </div>
+                    <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                </div>
+                <a href="#SortOrderGroup" class="modal-trigger waves-effect c_light_black linkactive ml5px"><i class="material-icons vam">filter_list</i></a>
+            </div>
+            <div class="col s12 padddingno Followingheight">
+                <div class="d-flex linkactive padding12pxlr paddingtb10px alignv PageDiv row mzero" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" PageNo="{{crm_get_feed_groups.PageNo}}">
+                    <a href="#!" class="d-flex aligntop col s8 paddingno">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6"> {{x.FeedChannelTitle}}</div>
+                            <div class="c_light_black f14px text_ellipse2lines">You visited {{x.InvitedDateTime}}</div>
+                        </div>
+                    </a>
+                    <div class="col s4 d-flex alignv paddingno">
+                        <div class="fg1"></div>
+                        <a href="#!" class="btn-small silver waves-effect btn_smt ml5px mwfc bold6 FollowGroup" FeedChannelParticiapntTypeID="{{x.FeedChannelParticiapntTypeID}}" isFollow="{{x.IsFollow}}" ng-if="x.IsFollow===0" FeedChannelID="{{x.FeedChannel_ID}}" tgclass="feel"><i class="fa fa-rss"></i> Follow </a>
+                        <a href="#!" class="btn-small silver waves-effect btn_smt ml5px mwfc feel bold6 FollowGroup" FeedChannelParticiapntTypeID="{{x.FeedChannelParticiapntTypeID}}" isFollow="{{x.IsFollow}}" ng-if="x.IsFollow===1" FeedChannelID="{{x.FeedChannel_ID}}" tgclass="feel"><i class="fa fa-rss"></i> Following </a>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+<div id="groupsettingmembership" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Membership</div>
+        </header>
+        <div class="row">
+            <div class="d-flex alignv padding12pxlr paddingtb10px bottomborder_ccc stickytop bgfff" style="top:53px">
+                <div class="grey lighten-4 brds30px mr10px paddinglr10px d-flex alignv fg1">
+                    <span class="material-icons f22px mr5px grey-text">search</span>
+                    <div class="filter_searchinputbar posaferpageheader fg1 bgnone">
+                        <input type="text" placeholder="Search" class="mzero border_none" id="SearchGroupForMembership" required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                    </div>
+                </div>
+                <a href="#SortOrderGroup" class="modal-trigger waves-effect c_light_black linkactive ml5px"><i class="material-icons vam">filter_list</i></a>
+            </div>
+            <div class="col s12 padddingno membershipheight">
+
+                <div class="d-flex linkactive padding12px alignv PageDiv row mzero" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created" PageNo="{{crm_get_feed_groups.PageNo}}">
+                    <a href="#!" class="fg1 d-flex aligntop col s8 paddingno">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6"> {{x.FeedChannelTitle}}</div>
+                            <div class="c_light_black f14px text_ellipse2lines">You visited {{x.InvitedDateTime}}</div>
+                        </div>
+                    </a>
+                    <div class="col s4 d-flex alignv paddingno">
+                        <div class="fg1"></div>
+                        <a href="#leavegroupconfirmation" class="f14px btn-small silver waves-effect btn_smt ml5px mwfc bold6 modal-trigger LeaveGroup" FeedChannelID="{{x.FeedChannel_ID}}">  Leave </a>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+<div id="groupsettingInvites" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Invitations</div>
+        </header>
+        <div class="row">
+            <div class="d-flex alignv padding12pxlr paddingtb10px bottomborder_ccc stickytop bgfff" style="top:53px">
+                <div class="brds30px mr10px paddinglr10px d-flex alignv fg1">
+
+                    Invite friends to your groups
+                </div>
+
+            </div>
+            <div class="col s12 padddingno membershipheight">
+                <div class="d-flex linkactive padding12px alignv row mzero" ng-repeat="x in crm_get_feed_groups._Feed_Channel_List_Created">
+                    <a href="#!" class="fg1 d-flex aligntop col s8 paddingno">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6"> {{x.FeedChannelTitle}}</div>
+                            <div class="c_light_black f14px text_ellipse2lines">Member since {{x.LastUpdatedTime}}</div>
+                        </div>
+                    </a>
+                    <div class="col s4 d-flex alignv paddingno">
+                        <div class="fg1"></div>
+                        <a href="#groupsettingInvitesMember" class="silver feel f14px  padding5px10px waves-effect btn_smt ml5px mwfc bold6 modal-trigger" ng-click="ShowMemberForGroupInvites(x.FeedChannel_ID)">
+                            <span class="mauto d-flex alignv">
+                                <span class="material-icons f20px">
+                                    add
+                                </span>  Invites
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<div id="groupsettingInvitesMember" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Invites</div>
+        </header>
+        <div class="row">
+            <div class="d-flex alignv padding12pxlr paddingtb10px bottomborder_ccc stickytop bgfff" style="top:53px">
+                <div class="grey lighten-4 brds30px mr10px paddinglr10px d-flex alignv fg1">
+                    <span class="material-icons f22px mr5px grey-text">search</span>
+                    <div class="filter_searchinputbar posaferpageheader fg1 bgnone">
+                        <input type="text" placeholder="Search" ng-model="SearchInvitesMember" class="mzero border_none" id="" required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                    </div>
+                </div>
+                <a href="#!" class="modal-trigger waves-effect c_light_black linkactive ml5px"><i class="material-icons vam">filter_list</i></a>
+            </div>
+            <div class="col s12 padddingno membershipheight">
+                <div class="d-flex linkactive padding12px alignv row mzero" ng-repeat="x in usersallfriends |filter: SearchInvitesMember">
+                    <a href="#!" class="fg1 d-flex aligntop col s8 paddingno">
+                        <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="brds5px mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black text_ellipse2lines f16px bold6"> {{x.FeedChannelTitle}}</div>
+                        </div>
+                    </a>
+                    <div class="col s4 d-flex alignv paddingno">
+                        <div class="fg1"></div>
+                        <a href="#!" class="silver feel f14px  padding5px10px waves-effect btn_smt ml5px mwfc bold6 modal-trigger" ng-click="SendGroupInvites($event)" ChannelID="{{x.FriendFeedChannelID}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+                            <span class="mauto d-flex alignv">
+                                 Invites
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="leavegroupconfirmation">
+    <div class="modal-content padddingno">
+        <div class="row mzero">
+            <div class="col s12">
+                <div class="bold f17px c_black mtb8px">Leave Group ?</div>
+                <div class="f15px">Do you want to leave <span>group name</span> </div>
+            </div>
+            <div class="col s12 right-align paddingno">
+                <p><a href="#!" class="c_blue btn-flat waves-effect mr8px modal-close MembersAction">Leave Group</a> </p>
+                <p><a href="#!" class="c_blue btn-flat waves-effect mr8px modal-close">Cancel</a> </p>
+                <p><a href="#leavegroupmoreoption" class="c_blue btn-flat waves-effect mr8px modal-trigger">More Option</a> </p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="modal" id="leavegroupmoreoption">
+    <div class="modal-content padddingno">
+        <div class="row mzero">
+            <div class="col s12">
+                <div class="bold f17px c_black mtb8px">Option</div>
+                <div class="f15px">
+                    You can prevent members from adding you back by choosing to leave the group
+                    permanently. You can also turn off notification for new posts or report this group.
+                </div>
+            </div>
+            <div class="col s12 right-align paddingno">
+                <p><a href="#!" class="c_blue btn-flat waves-effect mr8px MembersAction"  mat_modal-close="leavegroupconfirmation">Leave Group Permanently</a> </p>
+                <p><a href="#!" class="c_blue btn-flat waves-effect mr8px modal-close">Back</a> </p>
+                <p><a href="#!" class="c_blue btn-flat waves-effect mr8px SetGroupNotifications" FeedChannelNotificationScope="Off" mat_modal-close="leavegroupconfirmation">Turn Off Notifications</a> </p>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<div id="groupwholike" class="modal bottom-sheet brds15pxlrt bgfff mxhight90">
+    <div class="modal-content no-padding">
+        
+        <div class="d-flex alignv padding10px5px mt8px borderbottom1pxed">
+            <a href="#!" class="modal-close box35px mw35px circle waves-effect mr5px grey-text point-flex"><i class="material-icons">close</i></a>
+            <div class="fg1 bold black-text f17px bold6 center-align AdminMembers" contactid="APL-4887"> Friends Who Like Group name</div><span class="mw35px"></span>
+        </div>
+        <ul class="c_light_black_a w100 linkactive_all">
+            <li ng-repeat="x in NotificationScope" ng-if="x.FeedChannelNotificationScope!='Off'">
+                <a href="#!" class="modal-close d-flex alignv SetGroupNotifications padding10px" action="Make Admin" FeedChannelNotificationScope="{{x.FeedChannelNotificationScope}}">
+                    <i class="material-icons-outlined grouplisticon" ng-if="x.FeedChannelNotificationScope==='All Posts'">notifications</i>
+                    <i class="material-icons-outlined grouplisticon" ng-if="x.FeedChannelNotificationScope==='High lights'">clear_all</i>
+                    <i class="material-icons-outlined grouplisticon" ng-if="x.FeedChannelNotificationScope==='Friends Posts'">people </i>
+
+                    <div class="fg1" NotificationScopeID="{{x.FeedChannelNotificationScopeID}}">
+                        <div class="c_black bold4 f16px"> {{x.FeedChannelNotificationScope}}</div>
+                        <div class="Grey-text">
+                            {{x.Description}}
+                        </div>
+                    </div>
+                </a>
+            </li>
+            <li class="UnMuteGroup">
+                <a href="#!" class="d-flex aligntop padding10px MutegroupNotification" type="UnMute">
+                    <i class="material-icons-outlined grouplisticon">notifications_on</i>
+                    <div class="fg1">
+                        <div class="c_black  bold4 f16px">On</div>
+                        <div class="Grey-text f14px">
+                            Only mentions and important updates to group settings or privacy
+                        </div>
+                    </div>
+                </a>
+            </li>
+            <li class="MuteGroup" ng-repeat="x in NotificationScope" ng-if="x.FeedChannelNotificationScope==='Off'">
+                <a href="#!" class="d-flex aligntop padding10px MutegroupNotification" type="Mute">
+                    <i class="material-icons-outlined grouplisticon mw30px">notifications_off</i>
+                    <div class="fg1 bold4 f16px">
+                        <div class="c_black"> {{x.FeedChannelNotificationScope}}</div>
+                        <div class="Grey-text">
+                            {{x.Description}}
+                        </div>
+                    </div>
+                </a>
+            </li>
+           
+        </ul>
+
+    </div>
+</div>
+
+
+<div id="choosemembers" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Choose Members</div>
+            <a href="#!" class="c_black"><i class="fa fa-search mlr8px-im"></i> </a>
+        </header>
+        <div class="row ">
+            <div class="col s12 paddingno">
+                <a href="#!" class="crbox paddding5px12px linkactive" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Profile_Pic="{{x.FeedChannelLogo}}" Profile_Name="{{x.FeedChannelTitle.trim()}}" class="GroupMembers">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="vam mr8px circle">
+                        <span class="flexgrow1">{{x.FeedChannelTitle.trim()}}</span>
+                        
+                    </div>
+                </a>
+             
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+<div id="groupvisiable" class="modal bottom-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1 pageheadertitle">Hide Group</div>
+
+        </header>
+        <div class="row ">
+            <div class="col s12  padddingno">
+
+                <div class="mt5">
+
+                    <a href="#!" class="crbox paddding5px12px linkactive modal-close">
+                        <input type="radio" name="a">
+                        <div class="cr_content aligntop">
+                            <i class="fa fa-eye f30px  mr8px grouplistitem-fonticons"></i>
+                            <div class="flexgrow1">
+                                <div class="c_black">Visible</div>
+                                <div class="c_light_black f15px"> Anyone can find the group</div>
+
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#!" class="crbox paddding5px12px linkactive modal-close">
+                        <input type="radio" name="a">
+                        <div class="cr_content aligntop">
+                            <i class="fa fa-eye-slash f30px  mr8px grouplistitem-fonticons"></i>
+                            <div class="flexgrow1">
+                                <div class="c_black">Hidden</div>
+                                <div class="c_light_black f15px"> Only members can find this group</div>
+
+                            </div>
+                        </div>
+                    </a>
+
+
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+
+
+
+<div id="groupcratetype" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Group Settings</div>
+            <a href="#!" class="c_black bold f15px mr8px modal-close">Done</a>
+
+        </header>
+        <div class="row">
+            <div class="col s12 bgfff c_light_black borderbottom1pxed">
+                <div class="padding12pxtb">Group Type</div>
+            </div>
+
+
+
+            <div class="col s12 bgfff onlyonetg" tgparent="">
+
+
+                <a href="#!" ng-repeat="x in GroupCategory" class="d-flex alignv padding12pxtb borderbottom1pxed SelectGroupType" Grouptypeid="{{x.CRM_FeedWorkTeamTypeID}}" GroupType="{{x.CRM_FeedWorkTeamType}}" tgclass="fwcheck">
+                    <img ng-src="{{x.CommunityGroupTypeIcon}}" height="30" width="30" class="circle actualsize mr8px">
+                    <div>
+                        <div class="c_black f17px">{{x.CRM_FeedWorkTeamType}}</div>
+
+                    </div>
+                    <span class="fa fa-chevron-unused mlr8px-im c_blue"></span>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="GroupCategoryType" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Group Settings</div>
+            <a href="#!" class="c_black bold f15px mr8px modal-close">Done</a>
+
+        </header>
+        <div class="row">
+            <div class="col s12 bgfff c_light_black borderbottom1pxed">
+                <div class="padding12pxtb">Category Type</div>
+            </div>
+
+
+
+            <div class="col s12 bgfff ">
+
+                <a href="#!" ng-repeat="x in GetAllGroupCategory" class="d-flex alignv padding12pxtb borderbottom1pxed SelectGroupCategory" Grouptypeid="{{x.CommunitygrouptypeID}}" CategoryID="{{x.CategoryID}}" CategoryDescription="{{x.CategoryDescription}}" tgclass="fwcheck">
+                    <img src="~/workplace_resfile/images/TeamType/TeamAndProjects.jpg" height="30" width="30" class="circle actualsize mr8px">
+                    <div>
+                        <div class="c_black f17px">{{x.CategoryDescription}}</div>
+
+                    </div>
+                    <span class="fa fa-chevron-unused mlr8px-im c_blue"></span>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+

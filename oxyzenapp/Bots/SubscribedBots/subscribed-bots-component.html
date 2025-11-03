@@ -1,0 +1,40 @@
+﻿<div class="h100per paddingtb10px white upwardeffect" ng-controller="subscribedBotsCtrl">
+    <div class="row">
+        <div class="col s12">
+
+            <div class="right-align mb20px">
+                <a href="#addSubscribedBot"  class="btn blue"><i class="material-icons left">add</i> New</a>
+            </div>
+
+            <div>
+                <div class="row padding5px">
+                    <div class="col s12">
+                        <div class="h50vh" loader ng-if="loader.list"></div>
+                        <div class="h50vh" ng-if="list.length == 0" no-data></div>
+                       
+                       <div class="z-depth-1 mb10px" ng-repeat="x in list" ng-if="!loader.list">
+                            <div class="padding5px10px grey lighten-3 borderbottom1pxed d-flex alignv">
+                                <div class="fg1 ">
+                                    <div class="bold_ex">{{x.description}} </div>
+                                    <div class="f13px grey-text text-darken-2">{{x.avatarname}}</div>
+                                </div>
+
+                              <!--  <a href="#addSubscribedBot" ng-click="edit(x)" class="point-flex material-icons box35px waves-effect waves-hover   blue-text ml10px    border_none circle mw35px">edit</a>
+-->
+                                <button ng-click="delete(x)" class="point-flex material-icons box35px waves-effect waves-hover red-text ml10px  border_none circle mw35px" title="Unsubscribe"><span class="material-icons">
+    remove_circle_outline
+</span></button>
+                                
+                            </div>
+                          
+                            
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

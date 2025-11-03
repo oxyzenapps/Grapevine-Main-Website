@@ -1,0 +1,56 @@
+﻿
+
+<div>
+
+    <div class="col s12 paddingno RemoveFriendDiv" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends" PageNo="{{x.PageNo}}"
+         ChannelID="{{x.FeedChannel_ID}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+        <div class="d-flex alignv relative padding12px">
+            <a class="gotoprofile coverboxlink linkactive" ChannelID="{{x.FeedChannel_ID}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+            </a>
+
+            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}"
+                 ng-if="x.FeedChannelLogo!=''" height="60" width="60" class="circle coversize border1pxf1 mw60px padding2px">
+            <img src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''"
+                 alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle coversize border1pxf1 mw60px padding2px">
+
+            <div class="flexgrow1  ml10px">
+                <div class="d-flex alignv">
+                    <span class="bold c_black f17px fg1  gotoprofile" contactid="{{x.FeedChannelParticipantGroupID}}">
+                        <span class="text_ellipse1lines">  {{x.FeedChannelTitle.trim()}}</span>
+
+                        <span class="c_light_black d-block f13px" ng-if="x.MutualFriends!='0'">
+                            {{x.MutualFriends}} Mutual Friend(s)
+                        </span>
+
+                        <span class="c_light_black d-block f13px" ng-if="x.MutualFriends==='0'">
+                            No Mutual Friends
+                        </span>
+                    </span>
+                    <div class="c_ccc right-align">
+                        <div>{{x.FeedChannelParticipantTypeDescription}}</div>
+                        <div>{{x.Duration}}</div>
+                    </div>
+                </div>
+                <div class="d-flex mt5  relative alignv z1">
+                    <a class="waves-effect waves-light padding5px blue white-text bold5 blue flexgrow1 AddFriends center-align"
+                       page="Index" ParticipantID="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FeedChannel_ID}}">Add Friend</a>
+
+                    <a href="#!" class="modal-trigger mw30px box30px  green circle point-flex shadow_25black waves-effect waves-light waves-circle ml10px  gotofeedsgroup"
+                       MessageType="Messages" ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}"
+                       feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}"
+                       feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" ParticipantID="{{x.FeedChannelParticipantGroupID}}">
+                        <canvas height="20" width="20" class="vam grpv-icons grpv-msg white">svg</canvas>
+                    </a>
+
+                </div>
+                <div class="d-flex mt5 hide">
+                    <a class="waves-effect waves-light btn silver flexgrow1 CancelFriends" page="Index"
+                       ParticipantID="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FeedChannel_ID}}">Cancel</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

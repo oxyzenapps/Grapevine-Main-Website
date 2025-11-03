@@ -1,0 +1,121 @@
+﻿
+<div class="modal-content padddingno">
+    <header class="pageheader bgfff borderbottom1pxed ">
+        <a href="#!" class="goback modal-close  "><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 visible_ingage"> Response </div>
+    </header>
+@foreach (var ResponseData in Model._WorkDetailForJobApply)
+{
+    <div class="row mb0">     
+        <div class="col s12 mt10 bgfff">
+            <div class="d-flex alignv mtb5px">
+                <div class="fg1">
+                    <div class="c_black f17px bold"  id="UpdateSingleResponseName" Name="@ResponseData.RespponseName" ResponseByFeedChannelID="@ResponseData.ResponseByFeedChannelID" ResponseText="@ResponseData.ResponseText">@ResponseData.RespponseName</div>
+                    <div class="c_light_black f15px">@ResponseData.CurrentCity</div>
+                </div>
+                <span class="brds5px paddinglr5px border1pxccc c_ccc ml5px">@ResponseData.ResponseStatus</span>
+            </div>
+            <div class="d-flex alignv mb8px">
+                <a href="#!" class="brds5px paddding5px12px  center-align linkactive fg1 silver bold c_black  ShowResponseStatus_Pop" ListingID="@ResponseData.ListingID">
+                    <i class="fa fa-pencil mr2px "></i> EDIT STATUS
+                </a>
+                @if (ResponseData.Starred == "0")
+                {
+                    @*<a href="#!" class="brds5px paddding5px12px c_light_black mlr5px border1pxccc bold activestar_withblue feel UpdateStar" tgclass="activestar_withblue" ListingID="@ResponseData.ListingID" ResponseStatusID="@ResponseData.ResponseStatusID" Starred="0">
+                <i class="fa fa-star"></i>
+            </a>*@
+                    <a href="#job_response_manage_jobs_response" class="modal-trigger brds5px paddding5px12px  mlr5px grey  bold UpdateStar" ListingID="@ResponseData.ListingID" ResponseStatusID="@ResponseData.ResponseStatusID" Starred="@ResponseData.Starred">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-caret-down ml2px"></i>
+                    </a>
+
+                }
+                else if (ResponseData.Starred == "1")
+                {
+                    <a href="#job_response_manage_jobs_response" class="modal-trigger brds5px paddding5px12px  mlr5px green  bold UpdateStar" ListingID="@ResponseData.ListingID" ResponseStatusID="@ResponseData.ResponseStatusID" Starred="@ResponseData.Starred">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-caret-down ml2px"></i>
+                    </a>
+                }
+                else if (ResponseData.Starred == "2")
+                {
+                    <a href="#job_response_manage_jobs_response" class="modal-trigger brds5px paddding5px12px  mlr5px orange  bold UpdateStar" ListingID="@ResponseData.ListingID" ResponseStatusID="@ResponseData.ResponseStatusID" Starred="@ResponseData.Starred">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-caret-down ml2px"></i>
+                    </a>
+                }
+                else if (ResponseData.Starred == "3")
+                {
+                    <a href="#job_response_manage_jobs_response" class="modal-trigger brds5px paddding5px12px  mlr5px yellow  bold UpdateStar" ListingID="@ResponseData.ListingID" ResponseStatusID="@ResponseData.ResponseStatusID" Starred="@ResponseData.Starred">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-caret-down ml2px"></i>
+                    </a>
+                }
+                @foreach (var resume in Model._ProfileDocuments)
+                {
+
+                    <a href="#!" class="brds5px  paddding5px12px  c_black silver  linkactive border1pxccc bold downloadResumes" Path="@resume.Path">
+                        <i class="fa fa-ellipsis-h"></i>
+                    </a>
+                }
+
+            </div>
+        </div>
+ @foreach (var ProfileData in ResponseData._Profiledata)
+ {
+        <div class="col s12 mt10  padddingno bgfff">
+            <div class="paddding5px12px bold   borderbottom1pxed">
+                Contact
+               
+            </div>
+            <a href="#!" class="d-flex alignv linkactive mtb10px f17px c_black paddding5px12px gotofeedsgroup" @*GetAllGroupsMessageForJobs*@ FeedChannelTitle="@ResponseData.RespponseName" FeedChannelLogo="@ResponseData.ProfilePic" FeedChannelGroupID="@ResponseData.ResponseByContactId" FeedChannelID="@ResponseData.ResponseByFeedChannelID" MessageType="Messages" feedtypeid="1" participanttypeid="0" objecttypeid="0" ListingID="@ResponseData.ListingID">
+                <i class="fa fa-comment mr8px f25px mw25px"> </i>
+
+                Send Message
+            </a>
+            <a  href="tel:@ProfileData.mobile" class="d-flex alignv linkactive mtb10px f17px c_black paddding5px12px" Mobile="@ProfileData.mobile" id="UpdateSingleResponseMobile">
+                <i class="fa fa-phone mr8px f25px mw25px c_light_black"> </i>
+                @ProfileData.mobile
+            </a>
+            <a href="mailto:@ProfileData.email" class="d-flex alignv linkactive mtb10px f17px c_black paddding5px12px" Email="@ProfileData.email"  id="UpdateSingleResponseEmail">
+                <i class="fa fa-envelope mr8px f25px mw25px c_light_black"> </i>
+               @ProfileData.email
+            </a>
+            <a href="#!" class="d-flex alignv linkactive mtb10px f17px  c_black paddding5px12px">
+                <i class="fa fa-calendar-o mr8px f25px mw25px c_light_black"> </i>
+               @ResponseData.ResponseStatus
+            </a>
+        </div>
+ }
+        <div class="col s12 mt10  padddingno bgfff">
+            <div class="paddding5px12px  bold  borderbottom1pxed">
+                Work Experience
+            </div>
+@foreach (var WorkData in ResponseData._WorkData)
+{
+        <div class="paddding5px12px   mtb10px">
+            <div class="f17px c_black">@WorkData.workdetails</div>
+            @if(WorkData.CompletionYearMonth!=""){
+            <div class="f14px c_light_black">Finished in @WorkData.CompletionYearMonth</div>
+            }
+        </div>
+}
+        </div>
+        <div class="col s12 mt10  padddingno bgfff">
+            <div class="paddding5px12px  bold  borderbottom1pxed">
+                Education
+            </div>
+@foreach (var Education in ResponseData._Education)
+{
+
+        <div class="paddding5px12px   mtb10px">
+            <div class="f17px c_black">@Education.Education</div>
+            @if(Education.CompletionYearMonth!=""){
+            <div class="f14px c_light_black">Finished in @Education.CompletionYearMonth</div>
+            }
+        </div>
+}
+        </div>
+    </div>
+}
+</div>

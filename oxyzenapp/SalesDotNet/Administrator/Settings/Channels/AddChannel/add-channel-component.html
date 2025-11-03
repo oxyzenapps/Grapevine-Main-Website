@@ -1,0 +1,90 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addChannelCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="channelFormGroup" novalidate>
+              <div class="input-field">
+                  <input type="text" class="relative z1     shadow_none"  ng-model="channelForm.SCMSChannelName" name="ChannelName" required>
+                  <label>Channel Name</label>
+              </div>
+              <div class="select-in-box">
+                  <label class="black-text">Target Stake Holder Type</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.targetStakeHolderType}">{{loader.targetStakeHolderType ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Target Stake Holder Type" class="wrap-in-element" ng-model="channelForm.TargetStakeHolderTypeID" id="TargetStakeHolderTypeID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelForm.TargetStakeHolderTypeID == x.stakeholdertypeid" ng-repeat="x in targetStakeHolderTypeList" value="{{x.stakeholdertypeid}}">{{x.stakeholdertype}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box">
+                  <label class="black-text">Application</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.application}">{{loader.application ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Application" class="wrap-in-element" ng-model="channelForm.ApplicationID" ng-change="applcationChange()" id="ApplicationID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelForm.ApplicationID == x.applicationid" ng-repeat="x in applicationList" value="{{x.applicationid}}">{{x.applicationdescription}}</option>
+
+                  </select>
+              </div>
+              <div  ng-if="dependencyFields">
+              <div class="select-in-box" ng-class="{'disabled-content':!(channelForm.ApplicationID>0)}">
+                  <label class="black-text">Application Sales Channel</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.application}">{{loader.application ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <div class="applicationChannelMsg hide" ng-if="!(applicationSalesChannelList.length > 0 )">
+                      <div class="red-text center-align">Selected application has no application  Sales Channel data. </div>
+                  </div>
+                  <select title="Application Sales Channel" bound-option-data-id=".applicationChannelMsg" class="wrap-in-element" ng-model="channelForm.ApplicationSalesChannelID" id="ApplicationSalesChannelID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelForm.ApplicationSalesChannelID == x.applicationsaleschannelid" ng-repeat="x in applicationSalesChannelList" value="{{x.applicationsaleschannelid}}">{{x.applicationsaleschannel}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box" ng-class="{'disabled-content':!(channelForm.ApplicationID>0)}">
+                  <label class="black-text">Work Space</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.workspace}">{{loader.workspace ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <div class="workspaceListMsg hide" ng-if="!(workSpaceList.length > 0 )">
+                      <div class="red-text center-align">Selected application has no workspace data. </div>
+                  </div>
+                  <select title="Work Space" bound-option-data-id=".workspaceListMsg" class="wrap-in-element" ng-change="workspaceChange()" ng-model="channelForm.WorkSpaceID" id="WorkSpaceID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelForm.WorkSpaceID == x.WorkSpaceID" ng-repeat="x in workSpaceList" value="{{x.WorkSpaceID}}">{{x.WorkSpace}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box" ng-if="workSpaceDependencyField" ng-class="{'disabled-content':!(channelForm.WorkSpaceID>0)}">
+                  <label class="black-text">Space</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.space}">{{loader.space ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <div class="spaceListMsg hide" ng-if="!(spaceList.length > 0 )">
+                      <div class="red-text center-align"> Selected application has no workspace data. </div>
+                  </div>
+                  <select title="Space" bound-option-data-id=".spaceListMsg" class="wrap-in-element" ng-model="channelForm.SpaceID" id="SpaceID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelForm.SpaceID == x.SpaceID" ng-repeat="x in spaceList" value="{{x.SpaceID}}">{{x.Space}}</option>
+
+                  </select>
+              </div>
+              </div>
+              <div class="  right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveGeoLevel()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

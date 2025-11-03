@@ -1,0 +1,52 @@
+﻿<div class="d-flex flex_col wh100">
+  <div class="fg1  relative overflow_auto">
+      <div class="wh100 point-flex absolute bg_tran_white z101" ng-if="listingLoader">
+          <div class="preloader-wrapper big active">
+              <div class="spinner-layer spinner-blue-only">
+                  <div class="circle-clipper left">
+                      <div class="circle"></div>
+                  </div><div class="gap-patch">
+                      <div class="circle"></div>
+                  </div><div class="circle-clipper right">
+                      <div class="circle"></div>
+                  </div>
+              </div>
+          </div>
+      </div>
+        <div class="row ">
+            <div class="col  l6 offset-l3 s12">
+                <div class="right-align mb10px">
+                    <a href="#addPolicyDocuments" ng-if="Admin==1" class="btn blue">
+                        <i class="material-icons left">add</i> New Policy
+                    </a>
+                </div>
+                <div class="red-text center-align padding10px" ng-if="listingData.length==0">No Data</div>
+                <div class="z-depth-1 padding10px mb10px" ng-repeat="item in listingData">
+
+
+                   
+                    <div class="d-flex alignv ">
+                        <div class="fg1 ">
+                            <div class="f13px grey-text text-darken-1">
+                                Date: {{item.effectivedate}}
+                            </div>
+                            <div>
+                            {{item.policytitle}}
+                                </div>
+                        </div>
+                        <a ng-click="downloadFile(item.policydocument,{fileName:item.policytitle})" class="box30px mw30px waves-effect circle point-flex red-text">
+                            <i class="fa fa-file-pdf-o  f20px"></i>
+                        </a>
+                        <a href="#addPolicyDocuments" ng-if="Admin==1" ng-click="editPolicyDoc(item)" class="box30px mw30px waves-effect circle point-flex blue-text">
+                            <i class="material-icons">edit</i>
+                        </a>
+                        <a class="box30px mw30px waves-effect circle point-flex red-text" ng-if="Admin==1" ng-click="deletePolicyConfirm(item)">
+                            <i class="material-icons">delete</i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,309 @@
+﻿@using oxyzenapp.Framework;
+@{
+    //CustomerEntity entity = new CustomerEntity();
+    //var login= entity.CurrentCustomer;
+    //var customerEntity = entity.Contact_information(login.applicant_id);
+ }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0" />
+    <title>Starter Template - Materialize</title>
+    <!-- CSS  -->
+    <link href="~/css/style_gold.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link href="~/css/mater_css/css/materialize.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/swiper.min.css">
+    <link href="~/css/font-awesome.css" rel="stylesheet" />
+    
+    <script src="~/js/jquery-2.1.1.min.js"></script>
+
+    <script src="~/js/jquery-1.9.1.min.js"></script>
+    <style type="text/css">
+        html, body {
+            position: relative;
+            height: 100%;
+        }
+
+        .swiper-container {
+            width: 90%;
+            height: 75%;
+            top: 15%;
+            margin: 0 auto;
+            margin-top: 0px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background-color: transparent;
+            /* Center slide text vertically */
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+        }
+    </style>
+    <style media="screen">
+        #info + .readmore-js-toggle {
+            padding-bottom: 1.5em;
+            border-bottom: 1px solid #999;
+            font-weight: bold;
+        }
+
+        #demo {
+            padding: 2% 2% 2% 2%;
+            text-align: left;
+            font-size: 14px;
+            color: #7f7f7f;
+            line-height: 24px;
+        }
+
+        .body-cont {
+            padding: 20px;
+        }
+
+        .amenities.details-container .amenity-entity {
+            width: 31%;
+            display: inline-block;
+            margin-top: 15px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding-right: 10px;
+        }
+
+        .textcollapse {
+            font-size: 14px;
+            color: #000;
+        }
+
+        .textcollapsesec {
+            font-size: 13px;
+            margin-left: 26px;
+            color: #7f7f7f;
+        }
+    </style>
+</head>
+    <body>
+        @*<nav class="light-blue lighten-1" role="navigation">
+            <div class="nav-wrapper container">
+                <a id="logo-container" href="#" class="brand-logo"><img style="width:70%; height:auto;" src="~/images/logoheader.png" /></a>
+                <a href="#" style="float:right; text-align:right;">
+                    <img src="@customerEntity.profile_pic" width="40" height="40" alt="" class="avatar avatar-256 photo avatar-default">
+                </a>
+                <ul class="right hide-on-med-and-down">
+                    <li><a href="#">Navbar Link</a></li>
+                </ul>
+                <a href="#" data-activates="nav-mobile" class="button-collapse"><i class="material-icons">menu</i></a>
+                <ul id="nav-mobile" class="side-nav fixed">
+                 
+                    <li class="search" style="transition: box-shadow .25s; border-bottom: 1px solid #8a8606;">
+                        <div class="search-wrapper card">
+                        
+                        </div>
+                        <div class="col s12">
+
+                            <div class="col s3 photocontent"><img src="@customerEntity.profile_pic" width="80" height="80" alt="" style="border:solid 1px #fff" class="avatar avatar-256 photo avatar-default" /></div>
+                            <div class="col s9 photocontent1">
+                                <span class="titlename">@customerEntity.full_name</span>
+                                <span class="titleprofile">VIEW PROFILE</span>
+                            </div>
+
+                        </div>
+                    </li>
+                    <li class="bold" style="margin-top:20px;">
+                        <a href="#" class="waves-effect waves-teal">
+                            <span class="btn-floating red "><i class="fa fa-home"></i></span>Home
+                        </a>
+                    </li>
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating purple "><i class="fa fa-home"></i></span>Profile</a></li>
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating orange "><i class="fa fa-home"></i></span>Settings</a></li>
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating red "><i class="fa fa-home"></i></span>Security</a></li>
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating teal "><i class="fa fa-home"></i></span>Referrals</a></li>
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating green "><i class="fa fa-home"></i></span>Reviews</a></li>
+                    <li class="no-padding">
+                        <ul class="collapsible collapsible-accordion">
+                            <li class="bold">
+                                <a class="collapsible-header  waves-effect waves-orange">Agreements</a>
+                                <div class="collapsible-body">
+                                    <ul>
+
+                                        <li><a href="#"><span class="btn-floating green "><i class="fa fa-home"></i></span>App - Terms of Use</a></li>
+                                        <li><a href="#"><span class="btn-floating green "><i class="fa fa-home"></i></span>Buy Transactions</a></li>
+                                        <li><a href="#"><span class="btn-floating green "><i class="fa fa-home"></i></span>Sale Transactions</a></li>
+                                        <li><a href="#"><span class="btn-floating green "><i class="fa fa-home"></i></span>Loan Transaction</a></li>
+                                        <li><a href="#"><span class="btn-floating green "><i class="fa fa-home"></i></span>Over Draft Account</a></li>
+                                                                                
+                                    </ul>
+                                </div>
+                            </li>
+                            
+                            
+                        </ul>
+                    </li>
+                    
+                    <li class="bold"><a href="#" class="waves-effect waves-teal"><span class="btn-floating purple "><i class="fa fa-home"></i></span>Copyright</a></li>
+                    <li class="bold"><a href="../Home/Logout" class="waves-effect waves-teal"><span class="btn-floating purple "><i class="fa fa-home"></i></span>Logout</a></li>
+                    
+                
+                </ul>
+
+            </div>
+        </nav>*@
+        @*<div class="section no-pad-bot" id="index-banner">
+            <div class="container">
+
+                <div class="col s12">
+                    <div class="col s6 left">
+                        <span class="fontheaderdeco">GP00123456GPC</span>
+                    </div>
+                    <div class="col s6 right">
+                        <span class="fontheadername">Hi, @customerEntity.full_name</span>
+                    </div>
+                </div>
+                <div class="row center">
+                <a href="#" id="download-button" class="btn-large waves-effect waves-light orange">Get Started</a>
+            </div>
+            <br><br>
+            </div>
+        </div>*@
+
+
+
+        @RenderBody()
+        @*<footer class="page-footer">
+            <div class="container" style=" width: 100%; color: #fff3d0;">
+                <div class="row">
+                    <div class="col l12 s12" style="">
+                        <div id="footer1" class="col l3 s3 dashboard">
+                            <a href="#">
+                                <div class="arrowindicator" style="right: 253px; left: 0px;"></div>
+                                <span>DASHBOARD</span>
+                            </a>
+                        </div>
+                        <div id="footer2" class="col l3 s3 order ">
+                            <a href="../web/projects">
+                                <span>PROJECTS</span>
+                            </a>
+                        </div>
+                        <div id="footer2" class="col l3 s3 order1 ">
+                            <a href="#">
+                                <span>DEALS</span>
+                            </a>
+                        </div>
+                        <div id="footer3" class="col l3 s3 payments">
+                            <a href="#">
+                                <span>OFFERS</span>
+                            </a>
+                        </div>
+                        <div id="footer4" class="col l3 s3 alerts">
+                            <a href="#">
+                                <span>CRM</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </footer>*@
+
+        <!--  Scripts-->
+     
+        <script src="~/js/swiper.min.js"></script>
+        <script src="~/js/materialize.js"></script>
+        <script src="~/js/init.js"></script>
+        <script>
+    $(document).ready(function () {
+        $('select').material_select();
+    });
+    $('.datepicker').pickadate({
+        selectMonths: true, // Creates a dropdown to control month
+        selectYears: 15 // Creates a dropdown of 15 years to control year
+    });
+
+        </script>
+
+        <!-- Initialize Swiper -->
+        <script>
+        var swiper = new Swiper('.swiper-container', {
+            pagination: '.swiper-pagination',
+            slidesPerView: 1,
+            paginationClickable: true,
+            spaceBetween: 30,
+            keyboardControl: true,
+            nextButton: '.swiper-button-next',
+            prevButton: '.swiper-button-prev',
+        });
+        </script>
+        <script>
+            function setfooter(ID)
+            {
+                if(ID==1)
+                {
+                    $("#footer1").find(".arrowindicator").show();
+                    $("#footer2").find(".arrowindicator").hide();
+                    $("#footer3").find(".arrowindicator").hide();
+                    $("#footer4").find(".arrowindicator").hide();
+                }
+                else if(ID==2)
+                {
+                    $("#footer1").find(".arrowindicator").hide();
+                    $("#footer2").find(".arrowindicator").show();
+                    $("#footer3").find(".arrowindicator").hide();
+                    $("#footer4").find(".arrowindicator").hide();
+                }
+                else if (ID == 3) {
+                    $("#footer1").find(".arrowindicator").hide();
+                    $("#footer2").find(".arrowindicator").hide();
+                    $("#footer3").find(".arrowindicator").show();
+                    $("#footer4").find(".arrowindicator").hide();
+                }
+                else if (ID == 4) {
+                    $("#footer1").find(".arrowindicator").hide();
+                    $("#footer2").find(".arrowindicator").hide();
+                    $("#footer3").find(".arrowindicator").hide();
+                    $("#footer4").find(".arrowindicator").show();
+                }
+            }
+        </script>
+        <script src="~/js/readmore.js"></script>
+        <script type="text/javascript">
+
+            $('#info').readmore({
+                moreLink: '<a href="#">Usage, examples, and options</a>',
+                collapsedHeight: 384,
+                afterToggle: function (trigger, element, expanded) {
+                    if (!expanded) { // The "Close" link was clicked
+                        $('html, body').animate({ scrollTop: element.offset().top }, { duration: 100 });
+                    }
+                }
+            });
+            $('article').readmore({ speed: 500 });
+            function s() {
+                $('article').readmore({ speed: 500 });
+            }
+
+            $(document).ready(function () {
+                $(".z-tab").click(function () {
+                    $('article').readmore({ speed: 500 });
+                });
+            });
+
+        </script>
+    </body>
+
+</html>

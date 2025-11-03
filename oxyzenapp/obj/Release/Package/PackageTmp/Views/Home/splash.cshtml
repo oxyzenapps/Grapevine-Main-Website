@@ -1,0 +1,81 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>:: Oxyzenapp ::</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="~/css/loader.css" />
+    <link rel="stylesheet" href="~/css/fade.css" />
+    <link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet">
+    <script type="text/javascript" src="~/js/jquery-latest.js"></script>
+
+    <script>
+    $(document).ready(function () {
+        $('#progress').removeClass('running');
+        $('#progress').removeClass('running').delay(10).queue(function (next) {
+            $(this).addClass('running');
+            next();
+        });
+        setTimeout(function () {
+
+                $('#splash').remove();
+                window.location.href = "home/slider";
+
+        }, 9000);
+    });
+
+    </script>
+    <script type="text/javascript">
+    $('#splash').ready()
+    {
+        //  $('#main').load('home.html');
+
+    }
+    </script>
+    <style>
+        body
+        {
+            font-family: 'Raleway', sans-serif;
+            font-size: 20px;
+            color: #d4d4d4;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div id="splash" style="">
+        <div id="loader">
+            <div style="top: 12%; width: 100%; position:absolute">
+                <div id="animated-example" class="animated fadeIn" style="margin: 0 auto; text-align: center;">
+                    <img src="~/images/oxyzenlogo.png" width="75%" height="auto" style="text-shadow: 0px 0px 2px #2D1515, 5px 5px 5px rgba(0,0,0,0.7);">
+                </div>
+                <br />
+                <div style="width:100%; margin:0 auto; text-align:center;">
+                    <div >
+                        <span>We are here to find the <br />
+                        perfect home for you</span>
+                    </div>
+                </div>
+                <div style="width:100%; margin:0 auto;color:#fff; text-align:center;">
+                    <ul id="progress">
+                        <li><div id="layer1" class="ball"></div><div id="layer7" class="pulse"></div></li>
+                        <li><div id="layer2" class="ball"></div><div id="layer8" class="pulse"></div></li>
+                        <li><div id="layer3" class="ball"></div><div id="layer9" class="pulse"></div></li>
+                        <li><div id="layer4" class="ball"></div><div id="layer10" class="pulse"></div></li>
+                        <li><div id="layer5" class="ball"></div><div id="layer11" class="pulse"></div></li>
+                    </ul>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+
+    <script src="~/js/jquery-1.11.2.min.js"></script>
+</body>
+</html>

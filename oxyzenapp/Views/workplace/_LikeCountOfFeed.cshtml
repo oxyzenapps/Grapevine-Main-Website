@@ -1,0 +1,189 @@
+﻿@*@if (Model._AllFeeds.Count > 0)
+{
+    if (Model._AllFeeds[0].SharedFeed.Feed_Comment_Count > 0)
+    {
+        <a href="#commentwithpost" class="feedback-response modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID" style="display:flex">
+            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[0].SharedFeed.FeedID">
+
+                @if (Model._AllFeeds[0].SharedFeed.Feed_Like_Count > 0)
+                {
+                    <span>
+                        <span class="imgellupse sm">
+                            @for (int k = 0; k < Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons.Count; k++)
+                            {
+                                if (k <= 2)
+                                {
+                                    if (Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons[k].CommentID == "0")
+                                    {
+                                        <img src="@Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons[k].FeedLikeIcon" class="vam">
+                                    }
+                                    
+
+
+                                }
+
+                            }
+                        </span>
+                        <span class="likecounts c_13px c_black">@Model._AllFeeds[0].SharedFeed.vFeed_Like_Count</span>
+
+                    </span>
+                }
+
+            </div>
+
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Comment_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Comment_Count.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Share_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Share_Count.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Seen_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Seen_Count</span>
+            }
+
+        </a>
+    }
+    else if (Model._AllFeeds[0].SharedFeed.Feed_Like_Count > 0)
+    {
+        <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID" style="display:flex">
+            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[0].SharedFeed.FeedID">
+
+                @if (Model._AllFeeds[0].SharedFeed.Feed_Like_Count > 0)
+                {
+                    <span>
+                        <span class="imgellupse sm">
+                            @for (int k = 0; k < Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons.Count; k++)
+                            {
+                                if (k <= 2)
+                                {
+
+                                    if (Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons[k].CommentID == "0")
+                                    {
+                                        <img src="@Model._AllFeeds[0].SharedFeed._Feed_Likes._Feed_Like_Icons[k].FeedLikeIcon" class="vam">
+                                    }
+
+
+                                }
+
+                            }
+                        </span>
+                        <span class="likecounts c_13px c_black">@Model._AllFeeds[0].SharedFeed.vFeed_Like_Count</span>
+
+                    </span>
+                }
+
+            </div>
+
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Comment_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Comment_Count.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Share_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Share_Count.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed.vFeed_Seen_Count != "")
+            {
+                <span class="comment_count" FeedID="@Model._AllFeeds[0].SharedFeed.FeedID"> @Model._AllFeeds[0].SharedFeed.vFeed_Seen_Count</span>
+            }
+
+        </a>
+    }
+}*@
+
+
+@if (Model._AllFeeds.Count > 0)
+{
+    if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.CommentsCount > 0)
+    {
+        <a href="#commentwithpost" class="feedback-response modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID" style="display:flex">
+            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID">
+
+                @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.LikeCount > 0)
+                {
+                    <span>
+                        <span class="imgellupse sm">
+                            @for (int k = 0; k < Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                            {
+                                if (k <= 2)
+                                {
+                                   
+                                        <img src="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                    
+                                    
+
+
+                                }
+
+                            }
+                        </span>
+                        <span class="likecounts c_13px white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID">@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vLikeCount</span>
+
+                    </span>
+                }
+
+            </div>
+
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vCommentsCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vCommentsCount.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vShareCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vShareCount.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vSeenCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vSeenCount</span>
+            }
+
+        </a>
+    }
+    else if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.LikeCount > 0)
+    {
+        <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID" style="display:flex">
+            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID">
+
+                @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.LikeCount > 0)
+                {
+                    <span>
+                        <span class="imgellupse sm">
+                            @for (int k = 0; k < Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                            {
+                                if (k <= 2)
+                                {
+
+                                        <img src="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                    
+                            
+
+                                }
+
+                            }
+                        </span>
+                        <span class="likecounts c_13px c_black" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID">@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vLikeCount</span>
+
+                    </span>
+                }
+
+            </div>
+
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vCommentsCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vCommentsCount.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vShareCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vShareCount.</span>
+            }
+            @if (Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vSeenCount != "")
+            {
+                <span class="comment_count white-text" FeedID="@Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.FeedID"> @Model._AllFeeds[0].SharedFeed._Feed_Like_Reactions.vSeenCount</span>
+            }
+
+        </a>
+    }
+}

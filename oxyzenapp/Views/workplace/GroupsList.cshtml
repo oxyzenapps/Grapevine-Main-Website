@@ -1,0 +1,149 @@
+﻿ @using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+
+    cookies _cookies = new cookies();
+
+    var ssn = "";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    var UserTypeName = "";
+
+
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Workplce</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    <script>
+        $(document).on("click", ".gotologinprofile", function () {
+            $(".pageloader").addClass("showloader");
+            var Applicant_ID = $("#customer_applicant").val();
+            window.location.href = "/workplace/User_Profile?Contact_ID=" + Applicant_ID + "&backpage=" + window.location.href.replace(/&/g, "!");
+        });
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || 0;
+            }
+        }
+        $(document).ready(function () {
+            $(".pageloader").addClass("showloader");
+            setTimeout(function () {
+                $(".pageloader").removeClass("showloader");
+            }, 3000)
+            if (urlParam("Pagetype") == "SeeAll") {
+                $(".pageheadertitle").html("Select a Group");
+            }
+            else {
+                $(".pageheadertitle").html("Post to a Group");
+            }
+        })
+        $(document).on("click", "#gotohome", function () {
+            var Backpage = urlParam("backpage");
+            $(".pageloader").addClass("showloader");
+            if (Backpage != null && Backpage != "null") {
+                window.location.href = Backpage;
+            }
+            else
+            {
+                window.location.href = "/workplace/Index";
+            }
+
+        });
+        $(document).on("click", ".gotofeedsgroup", function () {
+            var FeedChannelID = $(this).attr("FeedChannelID");
+            var Pagetype = urlParam("Pagetype");
+            $(".pageloader").addClass("showloader");
+            if (Pagetype == "SeeAll") {
+                window.location.href = "/workplace/Feeds_Groups?FeedChannelID=" + FeedChannelID + "&backpage=" + window.location.href.replace(/&/g, "~");
+            }
+            else {
+                window.location.href = "/workplace/Post_Feed?FeedChannelID=" + FeedChannelID + "&Page=Group&backpage=" + window.location.href.replace(/&/g, "!");
+            }
+            //window.location.href = "/workplace/Feeds_Groups?FeedChannelID=" + FeedChannelID + "&backpage=" + window.location.href;
+
+        });
+    </script>
+</head>
+<body class="lightgray">
+    <input type="hidden" id="customer_applicant" value="@CustomerAppId" />
+    <div class="pageloader"></div>
+    <header class="pageheader">
+        <a id="gotohome" class="goback"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Post to a Group</div>
+
+    </header>
+    <div class="filter_searchinputbar posaferpageheader">
+        <input type="text" placeholder="Search Groups" class="filter_searchinput" required>
+        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+    </div>
+
+    <div class="bgfff">
+        <div class="grouplist filter_content_all_child_selector">
+            <p class="padding8pxlr bold">YOUR TIMELINE</p>
+            @if (logininfo.Count > 0)
+            {
+                <a class="grouplistitem gotologinprofile">
+                    <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)">
+                    @logininfo[0].name
+                </a>
+            }
+
+        </div>
+        <div class="grouplist filter_content_all_child_selector">
+
+            <p class="padding8pxlr bold"> YOUR TOP GROUPS</p>
+            
+            @*@if (Model._Feed_Channel_List.Count > 0)
+                {
+                    for (int i = 0; i < Model._Feed_Channel_List.Count; i++)
+                    {
+                            <a class="grouplistitem gotofeedsgroup" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                                <img src="@Model._Feed_Channel_List[i].FeedChannelLogo">
+                                @Model._Feed_Channel_List[i].FeedChannelTitle
+                            </a>
+                    }
+
+                }*@
+
+            @*<a href="mygroup.html" class="grouplistitem">
+                    <img src="https://images.ctfassets.net/g0l02radjx86/477qU7ijxXsK58O87e3XqG/90fb4d988b415cc812154f21077daad1/Avatar-Group-Home-Page_v2_1x.png">
+                    General
+                </a>*@
+
+
+        </div>
+        @Html.Partial("_PrefrencesGroupList", Model)
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+﻿<section class="d-flex flex_col wh100" ng-controller="grapevineAnalyticsContentCtrl">
+ 
+    <div class="d-flex alignv paddinglr10px borderbottom1pxed white stickytop">
+        <a href="#content?type=6" class="relative fc_inherit padding10px bold_ex waves-effect " ng-class="{'blue-text':locationObj.search().type == 6 ||  locationObj.search().type == undefined}">
+
+            Videos
+            <div class="absolute-im bottomleft0px w100    rightsideeffect blue" ng-if="locationObj.search().type == 6 || locationObj.search().type == undefined" style="height:2px"></div>
+
+        </a>
+        <a href="#content?type=50" class="relative fc_inherit padding10px bold_ex waves-effect " ng-class="{'blue-text':locationObj.search().type == 50}">
+
+            Shorts
+            <div class="absolute-im bottomleft0px w100  divider rightsideeffect blue" ng-if="locationObj.search().type == 50 " style="height:2px"></div>
+
+        </a>
+        <a href="#content?type=20" class="relative fc_inherit padding10px bold_ex waves-effect " ng-class="{'blue-text':locationObj.search().type == 20}">
+
+            Live
+            <div class="absolute-im bottomleft0px w100  divider rightsideeffect blue" ng-if="locationObj.search().type == 20" style="height:2px"></div>
+
+        </a>
+        <a href="#content?type=5" class="relative fc_inherit padding10px bold_ex waves-effect " ng-class="{'blue-text':locationObj.search().type == 5}">
+
+            Photos
+            <div class="absolute-im bottomleft0px w100  divider rightsideeffect blue" ng-if="locationObj.search().type == 5" style="height:2px"></div>
+
+        </a>
+
+
+    </div>
+
+
+    <div class="right-align    padding10px black-text white">
+        <button onclick="basicModal($('#ContentFilter'),'open')" class="mwfc border_none waves-effect fc_inherit d-flex-inline alignv  grey lighten-4 brds20px padding5px10px mr10px"><i class="material-icons mr10px">filter_list</i> Filter</button>
+    </div>
+    <div class="row mb0-im w100 fg1 overflow_auto" scrollpagination="angular.element($('#grapevineAnalytics')[0]).scope().GetContent({page:$('#MediaContent').attr('spcount')})"   id="MediaContent">
+        <div class="col s12 white paddingtb10px   ">
+            <div class="ScrollPagination-content">
+            <div ng-repeat="x in content" ng-if="httpsreqloadSts == 0">
+                <video-Content-Directive class="hoverable" repeatin="x"></video-Content-Directive>
+
+            </div>
+            </div>
+            <div class="grey-text center-align" ng-if="MediaContentScrollPaginationSts == 2">No More Content</div>
+            <div class="center-align  " ng-if="MediaContentScrollPaginationSts == 1">
+                <div class="preloader-wrapper   active">
+                    <div class="spinner-layer spinner-blue">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-red">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-yellow">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-green">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="animation_shining overflow_hidden w100 d-flex    grey lighten-4 mb10px padding10px" ng-if="httpsreqloadSts != 0" ng-repeat="x in countLoop(4,0)" >
+                <div class="grey  lighten-5 mr10px"style="width:125px;height:90px;"></div>
+                <div class="fg1">
+                    <div class="padding10px grey  lighten-5 mb10px"></div>
+                    <div class="padding5px grey mb5px  lighten-5 w50per"></div>
+                    <div class="padding5px grey mb5px  lighten-5 w50per"></div>
+                    <div class="padding5px grey  lighten-5 w50per"></div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<div class="modal bottom-sheet wh100 mxhight100     grey lighten-4" id="ContentFilter">
+    <div class="d-flex alignv white padding10px stickytop z15 borderbottom1pxed mb10px">
+        <button class="modal-close bgnone box35px mw35px circle mr10px border_none material-icons waves-effect">close</button>
+        <div class="bold_ex fg1 f20px">Filter</div>
+        <button class="btn-flat waves-effect blue-text bold modal-close"  ng-click="GetContent({SortOrder:ContentFilterSort,IsPosted:ContentFilterDraft == true?0:1,MinViewCount:contentfilterMaxnumberofview,MaxViewCount:contentfilterMinnumberofview,Visible:ContentFilterUnlisted == true?0:1,FeedVisibilityID:ConetntFilterVisibilitystring.toString()})">Apply</button>
+    </div>
+ 
+    <div class="row mb0-im">
+        <div class="padding10px white col s12 mb10px">
+            <div class="f20px  ">Sort by </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="radio" class="cr_input" name="ContentFilterSort" value="null" ng-model="ContentFilterSort" checked>
+                <div class="cr_default"><i class="material-icons vam">radio_button_unchecked</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div>
+                <div class="fg1 ml20px">Most recent (Default)</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="radio" class="cr_input" name="ContentFilterSort" value="seen" ng-model="ContentFilterSort">
+                <div class="cr_default"><i class="material-icons vam">radio_button_unchecked</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div>
+                <div class="fg1 ml20px">Most viewed</div>
+            </div>
+
+
+        </div>
+        <div class="padding10px white col s12 mb10px">
+            <div class="f20px  ">Visibility </div>
+            <input type="text" class="hide"  value="{{ConetntFilterVisibilitystring.toString()}}">
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="checkbox" class="cr_input"   ng-click="ConetntFilterVisibilitystring.indexOf(3) == -1 ? ConetntFilterVisibilitystring.push(3): ConetntFilterVisibilitystring.splice(ConetntFilterVisibilitystring.indexOf(3),1)" ng-model="ContentFilterPublic">
+                <div class="cr_default"><i class="material-icons vam">check_box_outline_blank</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">check_box</i></div>
+                <div class="fg1 ml20px">Public</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="checkbox" class="cr_input"    ng-click="ConetntFilterVisibilitystring.indexOf(7) == -1 ? ConetntFilterVisibilitystring.push(7): ConetntFilterVisibilitystring.splice(ConetntFilterVisibilitystring.indexOf(7),1)" ng-model="ContentFilterPrivate">
+                <div class="cr_default"><i class="material-icons vam">check_box_outline_blank</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">check_box</i></div>
+                <div class="fg1 ml20px">Private</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="checkbox" class="cr_input" ng-model="ContentFilterUnlisted">
+                <div class="cr_default"><i class="material-icons vam">check_box_outline_blank</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">check_box</i></div>
+                <div class="fg1 ml20px">Unlisted</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="checkbox" class="cr_input">
+                <div class="cr_default"><i class="material-icons vam">check_box_outline_blank</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">check_box</i></div>
+                <div class="fg1 ml20px">Has schedule</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="checkbox" class="cr_input"   ng-model="ContentFilterDraft">
+                <div class="cr_default"><i class="material-icons vam">check_box_outline_blank</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">check_box</i></div>
+                <div class="fg1 ml20px">Draft</div>
+            </div>
+
+
+
+        </div>
+        <div class="padding10px white col s12 mb10px">
+            <div class="f20px  ">Views   </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="radio" class="cr_input" value="0" name="ContentFilterViews" ng-model="ContentFilterViews" checked>
+                <div class="cr_default"><i class="material-icons vam">radio_button_unchecked</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div>
+                <div class="fg1 ml20px">More than</div>
+            </div>
+            <div class="cr_toggle grey-text text-darken-3 padding10px d-flex alignv waves-effect">
+                <input type="radio" class="cr_input" value="1" name="ContentFilterViews" ng-model="ContentFilterViews">
+                <div class="cr_default"><i class="material-icons vam">radio_button_unchecked</i></div>
+                <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div>
+                <div class="fg1 ml20px">Less than</div>
+            </div>
+            <div class="padding10px">
+                <div class="input-field ">
+                    <input type="number" class="relative z1 shadow_none"ng-if="ContentFilterViews != 1" ng-model="contentfilterMinnumberofview" required>
+                    <input type="number" class="relative z1 shadow_none" ng-if="ContentFilterViews == 1" ng-model="$parent.contentfilterMaxnumberofview" required>
+                    <label>Number of View</label>
+                </div>
+                <div class="f13px right-align">{{contentfilterMaxnumberofview}} /8</div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+ 

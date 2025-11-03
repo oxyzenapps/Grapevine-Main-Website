@@ -1,0 +1,46 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addGeoLevelsCtrl">
+    <div class="point-flex wh100 red-text {{receivedData.scmschannelid>0 ? 'hide' :''}}"> 
+      <div class="center-align">
+          <div>  Channel not found </div>
+       <a href="/workplace/GrapevineApp/GrapevineSalesDotNet#/channels" class="btn blue waves-effect mtb10px">Go To Channel List</a>    
+      </div>
+    
+    </div>
+  <div class="row padding10px {{receivedData.scmschannelid>0 ? '' :'hide'}}">
+      <div class="col s12 offset-l4 col l4">
+          <form name="addEditGeoLevelFormGroup" novalidate>
+              <div class="input-field">
+                  <input type="text" class="relative z1   grey-text  text-darken-1   shadow_none"  ng-model="addGeoLevelForm.ChannelName" name="ChannelName" readonly required>
+                  <label class="grey-text  text-darken-1">Channel Name</label>
+              </div>
+              <div class="select-in-box">
+                  <label class="black-text">Geo Level</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select Geo Level </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.execugeoLeveltive}">{{loader.geoLevel ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Select Geo Level" class="wrap-in-element" ng-model="addGeoLevelForm.GeoLevelID" id="geoLevel">
+
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="addGeoLevelForm.GeoLevelID == x.geolevelid" ng-repeat="x in geolevelListing" value="{{x.geolevelid}}">{{x.geolevelname}}</option>
+
+
+
+                  </select>
+
+              </div>
+              <div class="input-field">
+                  <input type="text" class="relative z1     shadow_none" ng-model="addGeoLevelForm.GeoLevelName" name="GeoLevelName" required>
+                  <label>Geo Level Name</label>
+              </div>
+              <div class="  right-align">
+                  <button class="btn waves-effect  {{edit ? 'orange':'green'}}    " ng-click="saveGeoLevel()"> {{edit ? 'Update':'Save'}} </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

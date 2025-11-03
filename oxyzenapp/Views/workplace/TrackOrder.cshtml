@@ -1,0 +1,483 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+<body class="smooth_scroll grey lighten-4">
+    <header class="bgyel stickytop Emainheader headersearchoption_off">
+        <div class="d-flex alignv" dompx_prop="height,font-size" dompx_value="6.5,17">
+@foreach (var headline in Model.OrderHeader)
+{
+            <a href="#!" class="material-icons  waves-circle waves-effect point-flex waves-light   c_green fz_inherit callordedetail" ListingOrderID="@headline.ListingOrderID">arrow_back</a>
+}
+            <div class="flexgrow1">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <input type="text" class="mb0-im    shadow_none brds_none border_none wauto fg1 fz_inherit" dompx_prop="height" dompx_value="9" placeholder="Search" required readonly>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">search  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="modal-trigger waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">mic  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit point-flex wh100" notification_count=""> shopping_cart</i></a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block  circle waves-effect waves-light fz_inherit sidenav-trigger" data-target="ecommerce-menu"><i class="vam material-icons fz_inherit point-flex wh100">menu</i></a>
+        </div>
+        <div class="headersearchoption d-flex flex_col h100per">
+            <div class="paddingtb10px " dompx_prop="padding-left,padding-right" dompx_value="36,36">
+                <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc shadow_25black white roboto" dompx_prop="font-size" dompx_value="20">
+                    <a href="#!" nearfocus_class="searchproductfocus" class="c_light_black fa fa-search fz_inherit mr8px ClickValues" dompx_prop="margin-left,margin-right" dompx_value="120,120"></a>
+                    <input type="text" class="mb0-im searchproductfocus  shadow_none brds_none border_none wauto fg1 fz_inherit serchproduct_input SearchString" placeholder="Serach" dompx_prop="height" dompx_value="9" required>
+                    <a href="#!" class="c_light_black material-icons linkactive brds5px fz_inherit textclear">close</a>
+                    <div class="hideonvalid d-flex alignv">
+                        <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                        <a href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></a>
+                    </div>
+                </div>
+            </div>
+            <section class="productsearchsection d-none AllSearchResult">
+                @*<div class="d-flex alignv borderbottom1pxed bgfff stickytop paddingtb10px" dompx_prop="font-size,padding-left,padding-right" dompx_value="18,36,36">
+                    <div class="fg1 fz_inherit bold c_light_black ">Search result</div>
+                    <a href="#!" class="c_light_black      waves-effect point-flex   "><i class="material-icons bold_ex fz_inherit">close</i></a>
+                </div>
+                <div class="d-flex flex_col h100per">
+
+                    <div class="white w100 roboto" dompx_prop="font-size,padding-left,padding-right" dompx_value="22,36,36">
+                        <div class="d-flex alignv borderbottom1pxed padding5px10px linkactive fz_inherit" removeme>
+                            <a href="#!" class="Eoff_search material-icons material-icons fz_inherit   mr12px c_light_black" remove>close</a>
+                            <a href="#!" class="d-flex alignv fz_inherit c_light_black fg1">
+                                <div class="fg1 purple-text darken-4 bold">Mobile Under 10,000</div>
+                                <i class="material-icons rot_nY180 fz_inherit">call_made</i>
+                            </a>
+                        </div>
+                        <div class="d-flex alignv borderbottom1pxed padding5px10px linkactive fz_inherit" removeme>
+                            <a href="#!" class="d-flex alignv fz_inherit c_light_black fg1">
+                                <div class="fg1 black-text darken-4 bold">Mobile Under 10,000 mi</div>
+                                <i class="material-icons rot_nY180 fz_inherit">call_made</i>
+                            </a>
+
+                        </div>
+                    </div>
+                    <a href="#!" class="fg1 d-block"></a>
+                </div>*@
+            </section>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar">
+
+    </ul>
+    @foreach (var header in Model.OrderHeader)
+    {
+        <div class="row">
+            <div class="col s12 white borderbottom1pxed paddingno" dompx_prop="margin-bottom" dompx_value="40">
+                @foreach (var orderline in Model.OderDetailsLines)
+                {
+                    int count = 0;
+                    <a href="#!" class="d-flex borderbottom1pxed   linkactive_light  stickytop  w100  mlr0px white" dompx_prop="min-height,font-size,padding-top,padding-bottom,top" dompx_value="3.5,25,40,40,6.5">
+                        <div class="col s4 relative ">
+                            @foreach (var imagesitem in Model.Images)
+                    {
+
+                        if (@orderline.StockUnitID == @imagesitem.StockUnitID && @imagesitem.StockUnitVariantID == @orderline.StockUnitID)
+                        {
+
+                            if (count == 0)
+                            {
+                                count = 1;
+
+                                        <img src="@imagesitem.ImagePath" alt="" class="centerlize padding10px">
+
+
+                                    }
+
+
+                                }
+
+                            }
+                        </div>
+                        <div class="col s8 alignv_s" dompx_prop="top" dompx_value="6">
+                            <div class="c_light_black fz_inherit bold"> order  <span class="mlr4px">#@header.ListingOrderID </span></div>
+                            <div class="c_light_black fz_inherit bold"> Cash on delivery  <span class="mlr4px c_black">@orderline.Currency @orderline.LineTotal </span></div>
+                            <div class="c_black fz_inherit bold"> Delivery Date  <span class="mlr4px">@header.DeliveryDate   @header.FromTime - @header.ToTime</span></div>
+                            <!--delivery complete-->  <div class="c_green d-none  fz_inherit bold f1p5em">Deliverd 12 may</div>
+                        </div>
+                    </a>
+
+
+                <div class="" for="deliverystatus">
+
+                    @if (@orderline.OrderLineStatus == "Pending")
+                    {
+
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input" checked="checked">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> shopping_cart</span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> shopping_cart</span></i>
+                                    <i class="cr_connector-line grey-text text-lighten-1 cr_default_connector"></i>
+                                    <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Placed</div>
+                                    <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Now your order in progress "></div>
+                                </div>
+
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> shopping_cart</span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> shopping_cart</span></i>
+                                    <i class="cr_connector-line grey-text text-lighten-1 cr_default_connector"></i>
+                                    <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  disabled">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Placed</div>
+                                    <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Now your order in progress "></div>
+                                </div>
+
+                            </a>
+                        </div>
+
+                    }
+
+                    @if (orderline.PackingSlipID == "" || orderline.PackingSlipID == null)
+                    {
+
+                    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                        <div class="col s4 center-align">
+                            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                <input type="checkbox" class="cr_input">
+                                <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">all_inbox</span></i>
+                                <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">all_inbox</span></i>
+                                <i class="cr_connector-line grey-text text-lighten-1"></i>
+                                <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                            </div>
+                        </div>
+                        <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  disabled">
+                            <div class="fg1">
+                                <div class="text-lighten-1 fz_inherit bold f1p2em bold"> Order Packed </div>
+                                <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Your order not packed"></div>
+                            </div>
+
+                        </a>
+                    </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input" checked="checked">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">all_inbox</span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">all_inbox</span></i>
+                                    <i class="cr_connector-line grey-text text-lighten-1"></i>
+                                    <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone ">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold"> Order Packed </div>
+                                    <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Your order  packed"></div>
+                                </div>
+
+                            </a>
+                        </div>
+
+                    }
+                    @if (orderline.BillingID == "" || orderline.BillingID == null)
+                    {
+                    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                        <div class="col s4 center-align">
+                            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                <input type="checkbox" class="cr_input">
+                                <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> assignment</span></i>
+                                <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> assignment</span></i>
+                                <i class="cr_connector-line grey-text text-lighten-1 cr_default_connector"></i>
+                                <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                            </div>
+                        </div>
+                        <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  disabled">
+                            <div class="fg1">
+                                <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Billed</div>
+                                <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Your Order Not Billed"></div>
+                            </div>
+
+                        </a>
+                    </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input" checked="checked">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> assignment</span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> assignment</span></i>
+                                    <i class="cr_connector-line grey-text text-lighten-1 cr_default_connector"></i>
+                                    <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="modal-trigger col linkactive s8 left-align alignv_s d-flex alignv green-text bgnone">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Billed</div>
+                                    <div class="black-text text-lighten-1 fz_inherit bold " placeholder-text="Your Order  Billed"></div>
+                                </div>
+
+                            </a>
+                        </div>
+
+
+
+                    }
+                    @if (orderline.PackingSlipID == "" || orderline.PackingSlipID == null)
+                    {
+
+                    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                        <div class="col s4 center-align">
+                            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                <input type="checkbox" class="cr_input">
+                                <i class="cr_active w_inherit h_inherit">    <span class="fa fa-road circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> </span></i>
+                                <i class="cr_default w_inherit h_inherit">   <span class="fa fa-road circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> </span></i>
+                                <i class="cr_connector-line grey-text text-lighten-1"></i>
+                                <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                            </div>
+                        </div>
+                        <a href="#ordertrackdetail" class="col modal-trigger linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  disabled">
+                            <div class="fg1">
+                                <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Shipped  </div>
+                                <div class="black-text text-lighten-1 fz_inherit bold" placeholder-text="Your order not  Shipped"></div>
+                            </div>
+
+                        </a>
+
+                    </div>
+                    }
+                    else
+                    {
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input" checked="checked">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="fa fa-road circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit"> </span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="fa fa-road circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit"> </span></i>
+                                    <i class="cr_connector-line grey-text text-lighten-1"></i>
+                                    <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="col modal-trigger linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  ">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order Shipped  </div>
+                                    <div class="black-text text-lighten-1 fz_inherit bold" placeholder-text="Your order   Shipped"></div>
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+                    }
+@if (orderline.PackingSlipID == "" || orderline.PackingSlipID == null)
+{
+
+                    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                        <div class="col s4 center-align">
+                            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                <input type="checkbox" class="cr_input">
+                                <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">local_shipping</span></i>
+                                <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">local_shipping</span></i>
+                                <i class="cr_connector-line grey-text text-lighten-1"></i>
+                                <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+                            </div>
+                        </div>
+                        <a href="#ordertrackdetail" class="col modal-trigger linkactive s8 left-align alignv_s d-flex alignv green-text bgnone  disabled">
+                            <div class="fg1">
+                                <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order in Transit</div>
+                                <div class="black-text text-lighten-1 fz_inherit bold" placeholder-text="Not  Now"></div>
+                            </div>
+
+                        </a>
+
+                    </div>
+
+}
+else
+{
+
+    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+        <div class="col s4 center-align">
+            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                <input type="checkbox" class="cr_input" checked="checked">
+                <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">local_shipping</span></i>
+                <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">local_shipping</span></i>
+                <i class="cr_connector-line grey-text text-lighten-1"></i>
+                <i class="cr_connector-line mb1px  green-text text-lighten-1 cr_active_connector  "></i>
+            </div>
+        </div>
+        <a href="#ordertrackdetail" class="col modal-trigger linkactive s8 left-align alignv_s d-flex alignv green-text bgnone">
+            <div class="fg1">
+                <div class="text-lighten-1 fz_inherit bold f1p2em bold">Order in Transit</div>
+                <div class="black-text text-lighten-1 fz_inherit bold" placeholder-text="Not  Now"></div>
+            </div>
+        </a>
+    </div>
+
+}
+                    @if (orderline.OrderLineStatus == "Delivered")
+                    {
+                    <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                        <div class="col s4 center-align">
+                            <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                <input type="checkbox" class="cr_input">
+                                <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">thumb_up_alt</span></i>
+                                <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">thumb_up_alt</span></i>
+
+                            </div>
+                        </div>
+                        <a href="#ordertrackdetail" class="col modal-trigger s8 left-align alignv_s linkactive d-flex alignv green-text bgnone disabled">
+                            <div class="fg1">
+                                <div class="text-lighten-1 fz_inherit bold f1p2em bold">Delivered Successfully</div>
+                                <div class="text-lighten-1 c_black fz_inherit bold" placeholder-text="Delivered yet"></div>
+                            </div>
+
+                        </a>
+                    </div>
+                    }
+                    else
+                    {
+
+                        <div class="d-flex alignv" dompx_prop="min-height,font-size,padding-top,padding-bottom" dompx_value="3.5,25,40,40,40">
+                            <div class="col s4 center-align">
+                                <div class="d-inline shadow_25black circle cr_toggle" dompx_prop="height,width,min-width,font-size" dompx_value="7,7,7,15">
+                                    <input type="checkbox" class="cr_input">
+                                    <i class="cr_active w_inherit h_inherit">    <span class="material-icons circle point-flex white-text fz_inherit green  lighten-1 w_inherit h_inherit">thumb_up_alt</span></i>
+                                    <i class="cr_default w_inherit h_inherit">   <span class="material-icons circle point-flex white fz_inherit green-text text-lighten-1 w_inherit h_inherit">thumb_up_alt</span></i>
+
+                                </div>
+                            </div>
+                            <a href="#ordertrackdetail" class="col modal-trigger s8 left-align alignv_s linkactive d-flex alignv green-text bgnone disabled">
+                                <div class="fg1">
+                                    <div class="text-lighten-1 fz_inherit bold f1p2em bold">Delivered Successfully</div>
+                                    <div class="text-lighten-1 c_black fz_inherit bold" placeholder-text="Not Delivered yet"></div>
+                                </div>
+
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="col s12 center-align"><a href="#ordertrackdetail" class="modal-trigger waves-effect waves-light-white blue-text d-inline padding10px fz_inherit bold">See all updates</a></div>
+                }
+             </div>
+         @foreach (var line2 in Model.OderDetailsLines)
+         {
+            <div class="col s12 white borderbottom1pxed " dompx_prop="font-size,padding,margin-bottom" dompx_value="25,30,40">
+                <div class="black-text   fz_inherit bold f1p5em">Shipped with Grapevine</div>
+                <a href="#!" class="d-blcok w100">
+                    Tracking ID : <span class="ml8px">@line2.ShippingVendorTrackingID</span>
+                </a>
+            </div>
+             foreach (var headerlin in Model.OrderHeader)
+             {
+                 if (headerlin.OrderStatusID == "2" || headerlin.OrderStatusID == "4")
+                 {
+
+                 }
+                 else
+                 {
+                     if (line2.OrderLineStatusID == "2" || line2.OrderLineStatusID == "4")
+                     {
+
+                     }
+                     else
+                     {
+                        <div class="collection">
+                            <a href="#!" class="collection-item waves-effec waves-light-white c_black fz_ingerit CancelRequest" ListingOrderID="@line2.ListingOrderID" OrderLineID="@line2.OrderLineID" ShippingID="@line2.ShippingID"><div class="d-flex alignv"><div class="fg1"> Request Cancellation </div> <i class="fa fa-chevron-right"></i> </div> </a>
+                           </div>
+                             }
+                            }
+
+                            }
+                            <div class="col s12 white borderbottom1pxed " dompx_prop="font-size,padding,margin-bottom" dompx_value="25,30,40">
+                                <div class="black-text   fz_inherit bold f1p5em">Order info</div>
+                                <div class="collection">
+                                    <a href="#!" class="collection-item waves-effec waves-light-white c_black fz_ingerit"><div class="d-flex alignv"><div class="fg1"> Return or replace item </div> <i class="fa fa-chevron-right"></i> </div> </a>
+                                    <a href="/workplace/OrderDetails?ListingOrderID=@line2.ListingOrderID" class="collection-item waves-effec waves-light-white c_black fz_ingerit"><div class="d-flex alignv"><div class="fg1">  View order details </div> <i class="fa fa-chevron-right"></i> </div></a>
+
+                                </div>
+                            </div>
+                            }
+                        </div>
+
+                     }
+
+
+    <div class="modal bottom-sheet white" id="ordertrackdetail">
+        <div class="row" dompx_prop="font-size" dompx_value="25">
+            <div class="col d-flex alignv s12 stickytop white padding5px-im borderbottom1pxed">
+                <a href="#!" class="modal-close box35px mw35px point-flex waves-effect circle c_light_black"><i class="material-icons">close</i></a>
+                <div class="bold_ex fg1 ml10px fz_inherit f1p5em">Shipped with Grapevine</div>
+
+            </div>
+@foreach (var line in Model.OderDetailsLines)
+{
+            <div class="col s12">
+                <div class="bold fz_inherit f1p2em mt10px">Tracking ID: <span class="ml5px">@line.ShippingVendorTrackingID</span></div>
+            </div>
+}
+            <div class="col s12">
+                @*<p class="bold fz_inherit">Tuesday , 12 May</p>*@
+
+                @foreach (var log in Model.LogStatus)
+                {
+                    <section class="d-flex aligntop" dompx_prop="margin-bottom" dompx_value="40">
+                        <span class="c_light_black fz_inherit mw65px">@log.formatStatusDateTime</span>
+                        <div class="fg1 ml8px paddinglr10px paddingbottom12 borderleft1pxed">
+                            <div class="c_black fz_inherit">@log.DeliveryStatusText</div>
+                            <div class="c_black fz_inherit">@log.CustomerDeliveryStatus</div>
+
+                        </div>
+                    </section>
+                }
+                                
+            </div>
+        </div>
+    </div>
+
+
+  
+
+</body>
+</html>

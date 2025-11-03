@@ -1,0 +1,592 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@model Feed_Channel_List
+@{
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+
+    string MDay = "";
+}
+
+<input type="hidden" class="msgSearchID" value="@Model.SearchID" />
+<input type="hidden" class="msgPageNo" value="@Model.PageNo" />
+@*<div class="hide">
+    <div class="mymsg right-align ng-scope mb5px">
+            <div reaction="no_reaction" myfeeds="1" feedid="253721" commentid="0" reactfrom="Messages" class="sender msg emojibox">
+                <div class="padding5px10px" feedid="253721">
+                    <span class=" seemore_container" feedbycontact_name="Udai Goyal" feedbyfeedchannelid="25" feedid="253721">
+                    <span class="seemore_text chat_mymsg" seemore_dotpoint="12" seemore_maxheight="201.797" style="-webkit-line-clamp: 12;max-height: 201.797px;">Done</span>
+                    <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span></span>
+                </div>
+            </div>
+            <div class="right-align">
+                <div class="d-flex just_fend">
+                    <div class="msg_status" feedid="253721">
+                        <span starmsg="0" class="fa fa-star d-none-im"></span>
+                        <span>03:19 PM </span>
+                    </div>
+                    <span msgstatus="seen"></span>
+                </div>
+            </div>
+        </div>
+       <div class="mymsg left-align ng-scope mb5px">
+        <div reaction="no_reaction" myfeeds="1" feedid="253721" commentid="0" reactfrom="Messages" class="receiver msg emojibox">
+            <div class="padding5px10px" feedid="253721">
+                <span class=" seemore_container" feedbycontact_name="Udai Goyal" feedbyfeedchannelid="25" feedid="253721">
+                    <span class="seemore_text chat_mymsg" seemore_dotpoint="12" seemore_maxheight="201.797" style="-webkit-line-clamp: 12;max-height: 201.797px;">Done</span>
+                    <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span>
+                </span>
+            </div>
+        </div>
+        <div class="left-align">
+            <div class="d-flex">
+                <div class="msg_status" feedid="253721">
+                    <span starmsg="0" class="fa fa-star d-none-im"></span>
+                    <span>03:19 PM </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="mymsg right-align ng-scope mb5px">
+             <div reaction="no_reaction" myfeeds="1" feedid="253721" commentid="0" reactfrom="Messages" class="sender msg emojibox">
+                 <div class="d-flex alignv paddinglr5px padding2pxtb" feedid="253721">
+
+                     <div class="ml10px">
+                         <div class="grey-text right-align text-darken-1 f10px text_ellipse1lines">You</div>
+                         <span class=" seemore_container" feedbycontact_name="Udai Goyal" feedbyfeedchannelid="25" feedid="253721">
+                         <span class="seemore_text chat_mymsg" seemore_dotpoint="12" seemore_maxheight="201.797" style="-webkit-line-clamp: 12;max-height: 201.797px;">Done</span>
+                         <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span></span>
+                     </div>
+                     <img src="~/workplace_resfile/images/userphotoicon.jpg" class="msgUserProfile">
+                 </div>
+            </div>
+            <div class="right-align">
+                <div class="d-flex just_fend">
+                    <div class="msg_status" feedid="253721">
+                        <span starmsg="0" class="fa fa-star d-none-im"></span>
+                        <span>03:19 PM </span>
+                    </div>
+                    <span msgstatus="seen"></span>
+
+                </div>
+
+
+            </div>
+        </div>
+    <div class='comp_msg'>
+        <div class="mymsg left-align ng-scope mb5px">
+            <div reaction="no_reaction" myfeeds="1" feedid="253721" commentid="0" reactfrom="Messages" class="receiver msg emojibox">
+                <div class="d-flex alignv paddinglr5px padding2pxtb" feedid="253721">
+                    <img src="~/workplace_resfile/images/userphotoicon.jpg" class="msgUserProfile">
+                    <div class="mr10px">
+                        <div class="grey-text text-lighten-5 f10px text_ellipse1lines">You</div>
+                        <span class="seemore_container" feedbycontact_name="Udai Goyal" feedbyfeedchannelid="25" feedid="253721">
+                            <span class="seemore_text chat_mymsg" seemore_dotpoint="12" seemore_maxheight="201.797" style="-webkit-line-clamp: 12;max-height: 201.797px;">Done</span>
+                            <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="left-align">
+                <div class="d-flex">
+                    <div class="msg_status" feedid="253721">
+                        <span starmsg="0" class="fa fa-star d-none-im"></span>
+                        <span>03:19 PM </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>*@
+
+@*<div class="relative hide">
+        <a href="#!" class="absolute  z1 topleft0px wh100 point-flex material-icons">play</a>
+        <img src="~/workplace_resfile/images/videoPlaceholder.jpg" height="150" class="w100">
+        <div class="absolute topleft0px white-text d-flex alignv bg_trns_b_t_exlight">
+            <div class="fg1">
+                <div class="d-flex alignv">
+                    <i class="material-icons">play_arrow</i>
+
+                </div>
+
+            </div>
+            <span class="ml10px">1:12 pm</span>
+
+
+        </div>
+
+    </div>*@
+
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = Model._AllFeeds.Count - 1; i >= 0; i--)
+    {
+        if (MDay == "")
+        {
+            <div class="comp_msg" mdayDiv="yes" MDay="@Model._AllFeeds[i].MDay" FeedID="@Model._AllFeeds[i].FeedID">
+
+                <div class="mymsg center-align">
+
+                    <div class="chattoast  ">@Model._AllFeeds[i].MDay</div>
+                </div>
+            </div>
+            MDay = Model._AllFeeds[i].MDay;
+
+        }
+        else if (MDay != @Model._AllFeeds[i].MDay)
+        {
+            <div class="comp_msg" mdayDiv="yes" MDay="@Model._AllFeeds[i].MDay" FeedID="@Model._AllFeeds[i].FeedID">
+                <div class="mymsg center-align">
+
+                    <div class="chattoast  ">@Model._AllFeeds[i].MDay</div>
+                </div>
+            </div>
+            MDay = Model._AllFeeds[i].MDay;
+        }
+
+        if (Model._AllFeeds[i].FeedByID == "2")
+        {
+            <div class="comp_msg" mdayDiv="yes" MDay="@Model._AllFeeds[i].MDay">
+                <div class="mymsg center-align">
+                    @if (Model._AllFeeds[i].vFeed_Comment_Count != "")
+                    {
+                        <div class="chattoast OpenMessageFeedComments" FeedID="@Model._AllFeeds[i].FeedID">@Html.Raw(@Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%")) @Model._AllFeeds[i].vFeed_Comment_Count <div>@Model._AllFeeds[i].TimeOfPost</div></div>
+                    }
+                    else
+                    {
+                        <div class="chattoast">@Html.Raw(@Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%")) <div>@Model._AllFeeds[i].TimeOfPost</div></div>
+                    }
+
+                </div>
+            </div>
+        }
+        else
+        {
+            if (Model._AllFeeds[i].MyFeeds == "0")
+            {
+                @Html.Raw("<div class='comp_msg' FeedID='" + Model._AllFeeds[i].FeedID + "' MDay='" + Model._AllFeeds[i].MDay + "' id='msgref_" + Model._AllFeeds[i].FeedID + "' FeedByContactID='" + Model._AllFeeds[i].FeedByContactid + "'><div class='cr_iconleft black-text'> <input type='checkbox' class='cr_input selectedChatToForward' starmsg='" + Model._AllFeeds[i].Starred + "'  FeedID='" + Model._AllFeeds[i].FeedID + "'> <div class='absolute-im cr_active topleft0px wh100 opacity_p1 padding5pxtb d-none'><div class='brds10px blue wh100'></div></div> <div class='cr_content'><div class='mymsg left-align'>" +
+"<ul class='dropdown-content mwfc' id='MessagesOptionListRight_" + Model._AllFeeds[i].FeedID + "'>" +
+"<li><a class='fc_inherit DesktopReplyChat' FeedbyFeedChannelID='" + Model._AllFeeds[i].FeedbyFeedChannelID + "' FeedbyFeedChannelName='" + Model._AllFeeds[i].FeedByContact_Name + "' FeedID='" + Model._AllFeeds[i].FeedID + "'>Reply</a></li> ");
+                if (Model._AllFeeds[i].ParticipantTypeID == "7" || Model._AllFeeds[i].ParticipantTypeID == "9")
+                {
+                    @Html.Raw("<li><a class='fc_inherit DesktopReplyPrivately' btnType='Reply' feedchannellogo='" + Model._AllFeeds[i].FeedByContact_Img + "' FeedChannelParticipantGroupID='" + Model._AllFeeds[i].FeedByContactid + "' FeedbyFeedChannelID='" + Model._AllFeeds[i].FeedbyFeedChannelID + "' FeedbyFeedChannelName='" + Model._AllFeeds[i].FeedByContact_Name + "' FeedID='" + Model._AllFeeds[i].FeedID + "'>Reply Privately</a></li> ");
+                }
+                if (Model._AllFeeds[i].MediaShow)
+                {
+                    @Html.Raw("<li><a class='fc_inherit DownloadFile' FeedID='" + Model._AllFeeds[i].FeedID + "'>Download</a></li>")
+                }
+                @Html.Raw("<li><a class='fc_inherit'>React to message</a></li>" +
+
+                "<li><a class='fc_inherit foward_msg' FeedID='" + Model._AllFeeds[i].FeedID + "'>Forward message</a></li> " +
+                "<li><a href='#labelgroup_popup' class='fc_inherit InsertLabel modal-trigger SetLabelFor' LabelFor='FeedID' FeedID='" + Model._AllFeeds[i].FeedID + "'>Label message</a></li> " +
+                "<li><a class='fc_inherit StarredMessage' FeedID='" + Model._AllFeeds[i].FeedID + "' starmsg='" + Model._AllFeeds[i].Starred + "'>Star message</a></li> " +
+                "<li><a class='fc_inherit'>Report</a></li> " +
+                "<li><a href='#deletepermission' class='modal-trigger fc_inherit OpenDeletePermission' MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' FeedID='" + Model._AllFeeds[i].FeedID + "'>Delete message</a></li> " +
+                "</ul>");
+
+                @Html.Raw("<div class='receiver msg emojibox hoveronoff' reactfrom='Messages' FeedObjectType='" + Model._AllFeeds[i].FeedObjectType + "' CommentID='0' FeedID='" + Model._AllFeeds[i].FeedID + "' MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' reaction='no_reaction'><a data-target='MessagesOptionListRight_" + Model._AllFeeds[i].FeedID + "' class='material-icons hovershow d-none brds5px  absolute-im dropdown-trigger topright0px z15 blue-text white'>expand_more</a>");
+            }
+            else
+            {
+                @Html.Raw("<div class='comp_msg' FeedID='" + Model._AllFeeds[i].FeedID + "' MDay='" + Model._AllFeeds[i].MDay + "' id='msgref_" + Model._AllFeeds[i].FeedID + "' FeedByContactID='" + Model._AllFeeds[i].FeedByContactid + "'><div class='cr_iconleft black-text'> <input type='checkbox' class='cr_input selectedChatToForward' starmsg='" + Model._AllFeeds[i].Starred + "' FeedID='" + Model._AllFeeds[i].FeedID + "'><div class='absolute-im topleft0px wh100 opacity_p1 padding5pxtb cr_active d-none'><div class='brds10px blue wh100'></div></div><div class='cr_content'><div class='mymsg right-align relative mb10px'> " +
+    "<ul class='dropdown-content mwfc' id='MessagesOptionListLeft_" + Model._AllFeeds[i].FeedID + "'>" +
+    "<li><a class='fc_inherit MessageInfo' FeedID='" + Model._AllFeeds[i].FeedID + "' ng-click=\"rightSideWindowfn({wName:'MessageInfo',wBackAction:'close'})\">Message info</a></li> " +
+    "<li><a class='fc_inherit DesktopReplyChat' FeedbyFeedChannelID='" + Model._AllFeeds[i].FeedbyFeedChannelID + "' FeedbyFeedChannelName='" + Model._AllFeeds[i].FeedByContact_Name + "' FeedID='" + Model._AllFeeds[i].FeedID + "'>Reply</a></li> ");
+                if (Model._AllFeeds[i].MediaShow)
+                {
+                    @Html.Raw("<li><a class='fc_inherit DownloadFile' FeedID='" + Model._AllFeeds[i].FeedID + "'>Download</a></li>")
+                }
+                @Html.Raw("<li><a class='fc_inherit'>React to message</a></li>" +
+                "<li><a class='fc_inherit foward_msg' FeedID='" + Model._AllFeeds[i].FeedID + "'>Forward message</a></li> " +
+                "<li><a href='#labelgroup_popup' class='fc_inherit InsertLabel modal-trigger SetLabelFor' LabelFor='FeedID' FeedID='" + Model._AllFeeds[i].FeedID + "'>Label message</a></li> " +
+                "<li><a class='fc_inherit StarredMessage' FeedID='" + Model._AllFeeds[i].FeedID + "' starmsg='" + Model._AllFeeds[i].Starred + "'>Star message</a></li> " +
+                "<li><a href='#deletepermission' class='modal-trigger fc_inherit OpenDeletePermission' MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' FeedID='" + Model._AllFeeds[i].FeedID + "'>Delete message</a></li> " +
+                "</ul>")
+                if (Model._AllFeeds[i].MediaShow)
+                {
+                    @Html.Raw("<a href='#UserSelection' class='d-flex-inline alignv modal-trigger justc box30px mw30px circle mr10px bg_tran_black_light white-text rot_nY180 forwardto' FeedID='" + Model._AllFeeds[i].FeedID + "' btnType='ForwardMedia'> <i class='material-icons'>reply</i> </a>")
+                }
+
+                @Html.Raw("<a  class='d-flex-inline alignv justc box30px mw30px circle mr10px bg_tran_black_light white-text'  reaction='no_reaction'><input  type='checkbox' class='reactioninput pointer_all onclick'   reactfrom='Messages'  CommentID='0'  MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' FeedID='" + Model._AllFeeds[i].FeedID + "'  FeedObjectType='" + Model._AllFeeds[i].FeedObjectType + "'> <i class='material-icons'>emoji_emotions</i> </a> <div class='sender msg emojibox hoveronoff' reactfrom='Messages' FeedObjectType='" + Model._AllFeeds[i].FeedObjectType + "' CommentID='0' FeedID='" + Model._AllFeeds[i].FeedID + "'  MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' reaction='no_reaction'><a data-target='MessagesOptionListLeft_" + Model._AllFeeds[i].FeedID + "' class='material-icons hovershow d-none brds5px absolute-im dropdown-trigger topright0px z15 blue-text white'>expand_more</a>");
+            }
+            if (Model._AllFeeds[i].ParticipantTypeID == "7" || Model._AllFeeds[i].ParticipantTypeID == "9")
+            {
+                if (Model._AllFeeds[i].isDelete == 0)
+                {
+                    @*<div class="d-flex alignv just_fend  paddinglr5px padding2pxtb" feedid="@Model._AllFeeds[i].FeedID">*@
+                    if (Model._AllFeeds[i].MyFeeds == "0")
+                    {
+                        @Html.Raw("<div class='d-flex alignv  paddinglr5px padding2pxtb' feedchannellogo='" + Model._AllFeeds[i].FeedByContact_Img + "' FeedChannelParticipantGroupID='" + Model._AllFeeds[i].FeedByContactid + "' FeedbyFeedChannelID='" + Model._AllFeeds[i].FeedbyFeedChannelID + "' FeedbyFeedChannelName='" + Model._AllFeeds[i].FeedByContact_Name + "' feedid='" + @Model._AllFeeds[i].FeedID + "'>")
+                        <img src="@Model._AllFeeds[i].FeedByContact_Img" class="msgUserProfile">
+                    }
+                    else
+                    {
+                        @Html.Raw("<div class='d-flex alignv just_fend  paddinglr5px padding2pxtb' feedid='" + @Model._AllFeeds[i].FeedID + "'>")
+                    }
+                    <div class="mr10px">
+                        @if (Model._AllFeeds[i].MyFeeds == "0")
+                        {
+                            <a href="#addmsg_dailog" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" class="modal-trigger grey-text text-darken-1 f10px text_ellipse1lines set_user_chat_to_add">@Model._AllFeeds[i].MyFeedByContact_Name</a>
+                        }
+                        else
+                        {
+                            <a href="#addmsg_dailog" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" class="modal-trigger grey-text right-align text-darken-1 f10px text_ellipse1lines set_user_chat_to_add">@Model._AllFeeds[i].MyFeedByContact_Name</a>
+                        }
+                        @if (Model._AllFeeds[i].SharedFeedID == "0")
+                        {
+                            <span class="seemore_container" feedbycontact_name="@Model._AllFeeds[i].FeedByContact_Name" feedbyfeedchannelid="@Model._AllFeeds[i].FeedbyFeedChannelID" feedid="@Model._AllFeeds[i].FeedID">
+                                <span class="seemore_text chat_mymsg s43545" feedid="@Model._AllFeeds[i].FeedID" seemore_dotpoint="10" seemore_maxheight="201.797" style="-webkit-line-clamp: 12;max-height: 201.797px;">@Html.Raw(Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))</span>
+                                <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span>
+                            </span>
+                        }
+
+                    </div>
+                    if (Model._AllFeeds[i].MyFeeds == "1")
+                    {
+                        <img src="@Model._AllFeeds[i].FeedByContact_Img" class="msgUserProfile">
+                    }
+                    @Html.Raw("</div> ");
+                    @*<div class="d-flex alignv paddinglr5px padding2pxtb">
+                            @if (Model._AllFeeds[i].MyFeeds == "0")
+                            {
+                                <img src="@Model._AllFeeds[i].FeedByContact_Img" class="msgUserProfile">
+                            }
+                            <a href="#addmsg_dailog" class="modal-trigger red-text fg1 set_user_chat_to_add" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID"></a>
+                            @if (Model._AllFeeds[i].MyFeeds == "1")
+                            {
+                                <img src="@Model._AllFeeds[i].FeedByContact_Img" class="msgUserProfile">
+                            }
+                        </div>*@
+                }
+
+            }
+            if (Model._AllFeeds[i].SharedFeedID != "0")
+            {
+                if (Model._AllFeeds[i].isDelete == 0)
+                {
+                    if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID)
+                    {
+                        <div class="d-flex alignv f10px padding2px opacity_8 mr5px" FeedID="@Model._AllFeeds[i].FeedID">
+                            <i class="material-icons f15px mlr5px rot_nY180  ">reply</i><i> Forwarded</i>
+                        </div>
+                        <div class="s_r_msgbox">
+                            @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Media"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Location"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "URL"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Webshare"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Event"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Appointments"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Get Together"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Party"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Watch Party"
+                                    )
+                            {
+                                @Html.Partial("~/Views/workplace/_AllMediaMessages.cshtml", Model._AllFeeds[i].SharedFeed)
+                            }
+                            else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Forms")
+                            {
+                                @Html.Partial("~/Views/workplace/_TemplateMessagePartial.cshtml", Model._AllFeeds[i].SharedFeed)
+                            }
+                            @if (Model._AllFeeds[i].SharedFeed.FeedText != null)
+                            {
+                                <span class="chat_mymsg shared" FeedByContact_Name="@Model._AllFeeds[i].SharedFeed.FeedByContact_Name" FeedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">@Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%")) </span>
+                            }
+
+                            <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"></div>
+                        </div>
+
+                    }
+                    else
+                    {
+                        <a href="#msgref_@Model._AllFeeds[i].SharedFeed.FeedID" alt_textcolor="a" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" class="s_r_replybox">
+                            <div class="s_r_boxinfo">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID == logininfo[0].FeedChannelID)
+                                {
+                                    <div class="s_r_name">You</div>
+                                }
+                                else
+                                {
+                                    <div class="s_r_name">@Model._AllFeeds[i].SharedFeed.FeedByContact_Name</div>
+                                }
+
+                                <div class="s_r_msgbox">
+                                    @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Media"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Location"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "URL"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Webshare"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Event"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Appointments"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Get Together"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Party"
+                                      || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Watch Party"
+                                      )
+                                    {
+                                        @Html.Partial("~/Views/workplace/_AllMediaMessages.cshtml", Model._AllFeeds[i].SharedFeed)
+                                    }
+
+
+                                    <span class="chat_mymsg shared" FeedByContact_Name="@Model._AllFeeds[i].SharedFeed.FeedByContact_Name" FeedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">@Html.Raw(@Model._AllFeeds[i].SharedFeed.FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))</span>
+                                    <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"></div>
+                                </div>
+                            </div>
+
+                        </a>
+                    }
+                    <div FeedID="@Model._AllFeeds[i].FeedID">
+                        @if (Model._AllFeeds[i].FeedObjectType != "URL" && Model._AllFeeds[i].FeedObjectType != "Live Location")
+                        {
+                            if (Model._AllFeeds[i].FeedText.Trim() != "" && Model._AllFeeds[i].FeedText.Trim() != "<p><br></p>")
+                            {
+                                <div class="padding5px10px msgBgColor">
+                                    <span class="seemore_container" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name" FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <span class="seemore_text chat_mymsg s123" seemore_dotpoint="10" feedid="@Model._AllFeeds[i].FeedID" seemore_maxheight="201.797">@Html.Raw(Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))</span>
+                                        <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span>
+                                    </span>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            if (Model._AllFeeds[i]._SharedLinkRecord != null)
+                            {
+                                <span class="chat_mymsg" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name" FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].FeedID">
+                                    <a href="@Model._AllFeeds[i]._SharedLinkRecord.LinkURL"> @Model._AllFeeds[i]._SharedLinkRecord.LinkURL</a>
+                                </span>
+                            }
+
+                        }
+                    </div>
+
+                }
+            }
+            else
+            {
+
+                if (Model._AllFeeds[i].isDelete == 0)
+                {
+                    if (Model._AllFeeds[i].FeedObjectType == "Media"
+                                      || Model._AllFeeds[i].FeedObjectType == "Audio Clip"
+                                      || Model._AllFeeds[i].FeedObjectType == "Doc"
+                                      || Model._AllFeeds[i].FeedObjectType == "Location"
+                                      || Model._AllFeeds[i].FeedObjectType == "Live Location"
+                                      || Model._AllFeeds[i].FeedObjectType == "Contact"
+                                      || Model._AllFeeds[i].FeedObjectType == "URL"
+                                      || Model._AllFeeds[i].FeedObjectType == "Webshare"
+                                      || Model._AllFeeds[i].FeedObjectType == "Event"
+                                      || Model._AllFeeds[i].FeedObjectType == "Appointments"
+                                      || Model._AllFeeds[i].FeedObjectType == "Get Together"
+                                      || Model._AllFeeds[i].FeedObjectType == "Party"
+                                      || Model._AllFeeds[i].FeedObjectType == "Watch Party"
+                        )
+                    {
+                        @Html.Partial("~/Views/workplace/_AllMediaMessages.cshtml", Model._AllFeeds[i])
+                    }
+                    else if (Model._AllFeeds[i].FeedObjectType == "Forms")
+                    {
+                        @Html.Partial("~/Views/workplace/_TemplateMessagePartial.cshtml", Model._AllFeeds[i])
+                    }
+                    if (Model._AllFeeds[i].ParticipantTypeID != "7" && Model._AllFeeds[i].ParticipantTypeID != "9")
+                    {
+                        <div FeedID="@Model._AllFeeds[i].FeedID">
+                            @if (Model._AllFeeds[i].FeedObjectType != "URL" && Model._AllFeeds[i].FeedObjectType != "Live Location")
+                            {
+                                if (Model._AllFeeds[i].FeedText.Trim() != "" && Model._AllFeeds[i].FeedText.Trim() != "<p><br></p>")
+                                {<div class="padding5px10px msgBgColor">
+                                        <span class="seemore_container" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name"
+                                              FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <span class="seemore_text chat_mymsg" feedid="@Model._AllFeeds[i].FeedID" seemore_dotpoint="10" seemore_maxheight="201.797">@Html.Raw(Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))</span>
+                                            <span class="bold4 blue-text f13px paddinglr5px brds5px waves-effect ml5pxminus seemore_btn " toggle-text="See Less">See More</span>
+                                        </span>
+                                    </div>
+                                }
+
+                            }
+                            else
+                            {
+                                if (Model._AllFeeds[i]._SharedLinkRecord != null)
+                                {
+                                    <span class="chat_mymsg" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name" FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <a href="@Model._AllFeeds[i]._SharedLinkRecord.LinkURL"> @Model._AllFeeds[i]._SharedLinkRecord.LinkURL</a>
+                                    </span>
+                                }
+
+                            }
+
+                        </div>
+                    }
+
+                }
+
+            }
+
+            if (Model._AllFeeds[i].isDelete > 0 && Model._AllFeeds[i].MyFeeds == "1")
+            {
+                <span class="chat_mymsg deletemsg">
+                    <i class="fa fa-ban mr5px"></i> You deleted this messages
+                </span>
+            }
+            else if (Model._AllFeeds[i].isDelete > 0 && Model._AllFeeds[i].MyFeeds != "1")
+            {
+                <span class="chat_mymsg deletemsg">
+                    <i class="fa fa-ban mr5px"></i> This message was deleted.
+                </span>
+            }
+            @Html.Raw("</div>");
+            if (Model._AllFeeds[i].isDelete == 0)
+            {
+                if (Model._AllFeeds[i].MyFeeds == "0")
+                {
+                    @Html.Raw("<a href='#peoplereacted' class='box30px circle modal-trigger absolute-im bottomright0px right-align  postpopuphome' reactfrom='Messages' FeedID='" + Model._AllFeeds[i].FeedID + "'>")
+                    if (Model._AllFeeds[i]._List_Feed_Likes.Count > 0)
+                    {
+                        foreach (var react in Model._AllFeeds[i]._List_Feed_Likes)
+                        {
+                            @Html.Raw("<img src='" + react.FeedLikeIcon + "' height='15' width='15' class='circle mt5'>")
+                        }
+
+                    }
+                    @Html.Raw("</a> <a class='d-flex-inline alignv justc box30px mw30px circle mr10px bg_tran_black_light white-text'  reaction='no_reaction'><input  type='checkbox' class='reactioninput pointer_all onclick'   reactfrom='Messages'  CommentID='0'  MyFeeds='" + Model._AllFeeds[i].MyFeeds + "' FeedID='" + Model._AllFeeds[i].FeedID + "'  FeedObjectType='" + Model._AllFeeds[i].FeedObjectType + "'> <i class='material-icons'>emoji_emotions</i> </a>");
+                    if (Model._AllFeeds[i].MediaShow)
+                    {
+                        @Html.Raw("<a href='#UserSelection' class='d-flex-inline alignv modal-trigger justc box30px mw30px circle mr10px bg_tran_black_light white-text rot_nY180 forwardto' FeedID='" + Model._AllFeeds[i].FeedID + "' btnType='ForwardMedia'> <i class='material-icons'>reply</i> </a>")
+                    }
+                    @Html.Raw("<div class='left-align'>")
+
+                    @Html.Raw("<div class='d-flex'>")
+                }
+                else
+                {
+                    @Html.Raw("<a href='#peoplereacted' class='box30px circle modal-trigger absolute-im bottomright0px right-align postpopuphome' reactfrom='Messages' FeedID='" + Model._AllFeeds[i].FeedID + "'>")
+                    if (Model._AllFeeds[i]._List_Feed_Likes.Count > 0)
+                    {
+                        foreach (var react in Model._AllFeeds[i]._List_Feed_Likes)
+                        {
+                            @Html.Raw("<img src='" + react.FeedLikeIcon + "' height='15' width='15' class='circle mt5 '>")
+                        }
+
+                    }
+                    @Html.Raw("</a><div class='right-align'>")
+                    @Html.Raw("<div class='d-flex just_fend'>")
+                }
+
+                <div class="msg_status" FeedID="@Model._AllFeeds[i].FeedID">
+                    <span starmsg="@Model._AllFeeds[i].Starred" class="fa fa-star d-none-im 1">@Html.Raw(Model._AllFeeds[i].FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))</span>
+                    @if (Model._AllFeeds[i]._FeedLabels.Count > 1)
+                    {
+                        <span class="material-icons vam" style="color: @Model._AllFeeds[i]._FeedLabels[0].FeedLabelColorCode" labelstatus="multiple"></span> @*''''' for multiple label use ...'multiple'.....*@
+                    }
+                    else if (Model._AllFeeds[i]._FeedLabels.Count == 1)
+                    {
+                        <span class="material-icons vam" style="color: @Model._AllFeeds[i]._FeedLabels[0].FeedLabelColorCode" labelstatus="@Model._AllFeeds[i]._FeedLabels.Count"></span> @*''''' for multiple label use ...'multiple'.....*@
+                    }
+                    <span>@Model._AllFeeds[i].TimeOfPost </span>
+                </div>
+                if (Model._AllFeeds[i].MyFeeds == "1")
+                {
+                    if (Model._AllFeeds[i].IsSeen > 0)
+                    {
+                        <span msgstatus="seen"></span>
+                    }
+                    else
+                    {
+                        <span msgstatus="delivered"></span>
+                    }
+                }
+                @*if (Model._AllFeeds[i].Feed_Like_Count > 0 && (Model._AllFeeds[i].ParticipantTypeID == "7" || Model._AllFeeds[i].ParticipantTypeID == "9" || Model._AllFeeds[i].ParticipantTypeID == "15"))
+                    {
+                        @Html.Raw("<a href='#peoplereacted' class='modal-trigger mb2px d-inline postpopuphome' CommentID='0' FeedID='" + @Model._AllFeeds[i].FeedID + "'>")
+
+                    }
+                    else if (Model._AllFeeds[i].Feed_Like_Count > 0 && Model._AllFeeds[i].ParticipantTypeID == "1")
+                    {
+                        @Html.Raw("<a class='mb2px d-inline'>")
+                    }
+
+                    for (int k = 0; k < Model._AllFeeds[i]._List_Feed_Likes.Count; k++)
+                    {
+                        <img src="@Model._AllFeeds[i]._List_Feed_Likes[k].FeedLikeIcon" class="vam" height="15" width="15">
+
+                    }
+
+                    @Html.Raw("</a>")*@
+
+                @Html.Raw("</div> </div></div> ")
+                @Html.Raw("</div> </div></div> ")
+            }
+
+            @Html.Raw("</div>")
+            @Html.Raw("</div>")
+        }
+    }
+}
+
+    @*bot msg content Design
+        --------------------------
+    <div>
+        <div class="white mb5px brds10px">
+            <img src="https://cdn.grapevine.work/grapevine.work/11681470/IMG-01032023_21_58_04_490734.jpg" class="w100 grdrainbow vam coversize">
+
+            <div class="padding5px10px">
+                <span class="seemore_container see_more_active" feedbycontact_name="Udai Goyal" feedbyfeedchannelid="25" feedid="11681581">
+
+                    <span class="seemore_text chat_mymsg" feedid="11681581" seemore_dotpoint="10" seemore_maxheight="201.797" style="-webkit-line-clamp: 10; max-height: 201.797px;">
+                        Want to look professional and promote your brand at the same time?
+
+                        Get custom-branded Embroidered Polo T-shirts from VistaPrint - add your business name and logo to catch the attention of all the people near you.
+
+                        Key Features:
+                        ⭐Add your Name, Logo &amp; Text
+                        ⭐Upload your complete design
+                        ⭐Or, choose from pre-designed templates
+                        ⭐Available in multiple colours
+                        ⭐Free Shipping
+
+                        Ideal for team wear and work uniforms.
+                        Buy 1 t-shirt starting at ₹. 525😍
+                    </span>
+
+                </span>
+            </div>
+
+
+
+        </div>
+        <footer class="white brds10px overflow_hidden">
+            <div class="point-flex padding5px10px bordertop1pxed ">
+                <a href="#!" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect"><i class="material-icons f25px mr5px">list</i> Buy Now</a>
+            </div>
+
+            <div class="point-flex padding5px10px  bordertop1pxed ">
+                <a href="#!" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect"><i class="material-icons f25px mr5px">phone</i>Call</a>
+            </div><div class="point-flex padding5px10px bordertop1pxed ">
+                <a href="#!" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect"><i class="material-icons f25px mr5px">open_in_new</i>website</a>
+            </div><div class="point-flex padding5px10px bordertop1pxed ">
+                <a href="#!" class="btn-flat blue lighten-5 blue-text point-flex fg1 mlr10px waves-effect">Yes</a>
+                <a href="#!" class="btn-flat blue lighten-5 blue-text point-flex fg1 mlr10px waves-effect">No</a>
+            </div>
+        </footer>
+    </div>
+
+
+    -----------------------------------------
+        iFrame design 
+
+    -----------------------------------------
+    <div class="relative">
+        <iframe class="vam border_none " src="url" height="300"></iframe>
+        <a href="#!" class="material-icons absolute  bottomright0px circle  bg_tran_black_light hoverable padding10px waves-effect">open_in_full</a>
+    </div>*@
+
+
+

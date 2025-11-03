@@ -1,0 +1,43 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+@foreach (var ship in Model.Ship_info)
+{
+<div class="row  mb0-im">
+    <div class="col s12">
+        <div class="brds5px white mt10 padding10px on_switch">
+            <div class="d-flex alignv f20px padding5pxtb borderbottom1pxed"><div class="fg1 black-text "> Shipping ID</div> <span class="ml5px bold_ex">@ship.ShippingVID</span> </div>
+            <div class="d-flex alignv f16px padding5pxtb"><div class="fg1 black-text"> Shipping Date Time</div> <span class="ml5px bold">@ship.formatShippingDateTime</span></div>
+            <div class="d-flex alignv f16px padding5pxtb"><div class="fg1 black-text"> Shipping Vendor</div> <span class="ml5px bold">@ship.ShippingVendor</span> </div>
+            <div class="d-flex alignv f16px padding5pxtb"><div class="fg1 black-text"> Vendor Tracking ID</div> <span class="ml5px bold_ex">@ship.ShippingVendorTrackingID</span> </div>
+            <div class="d-flex alignv f16px padding5pxtb"><div class="fg1 black-text"> Latest Status </div> <span class="ml5px bold_ex paddinglr5px green lighten-5 blue-text brds5px">@ship.CustomerDeliveryStatus</span></div>
+        </div>
+    </div>
+    <div class="col s12 right-align mb15px mt10px">
+        <a href="#add_shippinglog" class="modal-trigger waves-effect waves-light btn btn_smt mr8px UpdateOrderStatus">Add</a>
+    </div>
+    <div class="col s12 mb15 mt10px">
+        <ul class="collapsible shadow_25black border_none white fg1 brds5px mzero">
+            <li class="borderbottom1pxed">
+                <div class="padding5px border_none borderbottom1pxblack_only">
+                    <div class="padding5px bordertop1pxed">
+                        <p class="bold fz_inherit f20px">Tracking id : <span>@ship.ShippingVendorTrackingID</span></p>
+                        <p class="bold fz_inherit">@ship.formatShippingDateTime</p>
+                     @foreach (var log in Model.Ship_Log)
+                     {
+                        <section class="d-flex aligntop" dompx_prop="margin-bottom" dompx_value="40" style="margin-bottom:10.3px;">
+                            <span class="c_light_black fz_inherit mw65px">@log.formatStatusDateTime</span>
+                            <div class="fg1 ml8px paddinglr10px paddingbottom12 borderleft1pxed">
+                                <div class="c_black fz_inherit">@log.CustomerDeliveryStatus</div>
+                                <div class="c_black fz_inherit">@log.DeliveryStatusText</div>
+                            </div>
+                            <a href="#!" class="red-text point-flex mw35px box35px waves-effect circle DeleteShipSatus" DeliveryLogID="@log.DeliveryLogID" ShippingID="@log.ShippingID"><i class="material-icons">delete</i> </a>
+                        </section>
+                     }
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+}
+

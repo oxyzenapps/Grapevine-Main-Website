@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0px;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        .bckimg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            top: 0px;
+            left: 0px;
+            z-index: -1;
+        }
+
+        section {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .main--btn {
+            text-transform: uppercase;
+            padding: 10px;
+            background: #f6e54f;
+            color: #614ac2; /* height: 40px; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            font-size: 15px;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-weight: 600;
+            box-shadow: 0px 5px 10px 1px #0000004f;
+        }
+
+            .main--btn:active {
+                background: #ffec92 !important;
+            }
+
+        .fg1 {
+            flex-grow: 1;
+        }
+
+        .mzero {
+            margin: 0px !important;
+        }
+
+        .sectionscontent {
+            position: absolute;
+            width: calc(100% - 40px);
+            height: calc(100% - 25px);
+            top: 20px;
+            left: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mylinks > a > img {
+            height: 50px;
+            width: 50px;
+            padding: 12px;
+            border-radius: 50px;
+            background: #fff;
+        }
+
+        .brand img {
+            width: 100%;
+        }
+
+        .glass {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            height: 100%;
+            width: 100%;
+            filter: blur(48px);
+            background: #f5f5f59c;
+        }
+
+        .brand {
+            position: relative;
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: center;
+            max-width: 425px;
+        }
+
+        .mylinks {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+            .mylinks > a {
+                border-radius: 12px;
+                display: inline-block;
+                background: #f4f0f0;
+                text-decoration: none;
+                margin: auto;
+                text-align: center;
+                box-shadow: -2px 6px 10px 0px #0000002e;
+                min-width: calc(100vw - 82vw);
+                width: calc(100vw - 82vw);
+                padding: 5px;
+                box-sizing: border-box;
+            }
+
+                .mylinks > a:active {
+                    transform: scale(0.9);
+                }
+
+        .bgnone {
+            background: none !important;
+        }
+
+        .mainlink {
+            min-height: calc(100vw - 70vw);
+        }
+
+        .linktext {
+            color: #5a5353;
+            text-align: center;
+            font-size: 12px;
+            padding: 0px 0;
+            font-weight: 500;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        footer {
+            padding: 15px 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .actionbox {
+            background: #ffffffa1;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            00%;
+        }
+
+        .actionboxContent {
+            width: 100%;
+            overflow: auto;
+        }
+
+        .vshidden {
+            visibility: hidden;
+        }
+    </style>
+    <link href="workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="workplace_resfile/js/jquery.min.js"></script>
+</head>
+<body onload="pageLoaded()">
+    <input id="user_FeedChannelID" type="hidden" />
+    <main class="d-flex" id="launch_page" ng-app="main" ng-controller="GrapevineChat">
+        <section>
+
+
+            <div class="sectionscontent">
+                <div class="brand"><img src="/workplace_resfile/images/logo_org.png" class="imgClick" loading="lazy"></div>
+                <div class="actionbox mainlink">
+                    <div class="mylinks mzero">
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Messages" feedtypeid="1" objecttypeid="0" participanttypeid="0"><img src="/workplace_resfile/images/messagebluebg.png"> <div class="linktext">Messages</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Work Teams" feedtypeid="0" objecttypeid="0" participanttypeid="9"><img src="/workplace_resfile/images/handbluebg.png"> <div class="linktext">Workteam</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Groups" feedtypeid="0" objecttypeid="0" participanttypeid="7"><img src="/workplace_resfile/images/groupbluebg.png"> <div class="linktext">Groups</div></a>
+                        <a href="#AllChannels_Popup" class="modal-trigger GetAllGroups" buttonname="Pages" feedtypeid="0" objecttypeid="0" participanttypeid="15"><img src="/workplace_resfile/images/flagbluebg.png"> <div class="linktext">Pages</div></a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="AllChannels_Popup" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle"></div>
+                <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                    <div class="searchbar search_friends_bar  mr8px border_none">
+
+                        <input type="text" placeholder="Search here..." class="">
+
+                    </div>
+                </div>
+            </header>
+             <div id="AllChannels">
+
+            </div>
+        </div>
+
+    </div>
+    <div id="Chat_Message_Partial"></div>
+
+</body>
+
+</html>
+<script src="Scripts/angular.js"></script>
+
+<script src="workplace_resfile/js/angular.min.js"></script>
+<script src="workplace_resfile/js/angular-filter.js"></script>
+<script src="Scripts/angular-route.min.js"></script>
+<script src="workplace_resfile/js/materialize.js"></script>
+<script src="workplace_resfile/js/workplace_js.js"></script>
+<script src="workplace_resfile/js/grapevine.io_new.js"></script>
+<script src="GrapevineChat.js"></script>
+<!--<script src="GrapevineChatMessage.js"></script>-->
+<script src="workplace_resfile/js/GrapevineMessage.js"></script>

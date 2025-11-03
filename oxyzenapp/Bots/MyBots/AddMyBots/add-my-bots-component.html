@@ -1,0 +1,61 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="addMyBotCtrl">
+    <div class="row padding10px">
+        <div class="col s12 offset-l4 col l4">
+            <div class="center-align mb10px"  ng-if="!details.description">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="actualsize vam mb10px" height="150">
+            </div>
+            <!--<div class="grey-text  d-flex brds10px padding10px border1pxed    alignv text-darken-1 mb10px" ng-if="details.description">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+            </div>-->
+            <form name="FormGroup" novalidate>
+                <div class="input-field">
+                    <input type="text" class="relative z1     shadow_none" ng-model="addForm.BOTDescription" required="">
+                    <label>BOT Name</label>
+                </div>
+                <div class="mb20px">
+                    <div class="select-in-box mb10px">
+                        <label class="select-in-box-label">BOT  Type </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">{{edit ? details.bottype:' Choose BOT type '}} </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.botTypeList}">expand_more</i>
+                        </a>
+                        <select title="BOT  Type" class="wrap-in-element" add-invalid-class  ng-model="addForm.BOTTypeID" required>
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.BOTTypeID == x.bottypeid" ng-repeat="x in botTypeList" value="{{x.bottypeid}}">{{x.bottype}}</option>
+
+                        </select>
+                    </div>
+                      <div class="select-in-box">
+                        <label class="select-in-box-label">BOT Company</label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select BOT  Company </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.applicationEventList}">expand_more</i>
+                        </a>
+                        <select title="BOT Company"
+                                id="allBusinessList"
+                                ng="true"
+                                pagecount="1"
+                                pagination="getAllBusinessList()"
+                                searchonclick="getAllBusinessList()"
+                                searchonclear="getAllBusinessList()"
+                                class="wrap-in-element" add-invalid-class ng-model="addForm.BOTbyEntityFeedChannelID" required>
+
+                            <option html-data="<div class='d-flex alignv'><img src='{{x.EntityLogo}}' alt_firstleter='{{x.EntityName.slice(0,1)}}' class='box40px mw40px circle coversize mr10px'><div class='fg1'>{{x.EntityName}} </div></div>"
+                                    ng-selected="addForm.BOTbyEntityFeedChannelID == x.EntityFeedChannelID"
+                                    ng-repeat="x in allBusinessList" value="{{x.EntityFeedChannelID}}"></option>
+
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="  right-align">
+                    <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="save()">{{edit ? 'Update':'Save'}}  </button>
+                    <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+ 
+</div>

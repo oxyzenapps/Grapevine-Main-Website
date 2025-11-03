@@ -1,0 +1,158 @@
+﻿<div ng-controller="CreateStoryContorller">
+    <div class="modal bottom-sheet white mxhight100 h100per" id="crearemystory">
+        <header class="pageheader grey-text text-darken-2 padding5px white">
+            <a href="#!" class="box35px wh100 fc_inherit modal-close point-flex circle material-icons waves-effect">close</a>
+            <div class="fg1 center-align bold4 black-text">Create Story</div>
+            <a href="#!" class="box35px wh100 fc_inherit f17px point-flex circle material-icons waves-effect">settings</a>
+        </header>
+        <div class="row">
+            <div class="col s12 white  d-flex alignv overflow_auto paddingtb10px scrollbaroff">
+                <div class="d-flex alignv">
+                    <a href="#grapevine_texteditor" class="relative   modal-trigger  mr10px box20px trnsition_support sz zm" dompx_prop="width,min-width,height" dompx_value="3.8,3.8,2.8" style="width:90px;min-width:90px;height:144px;">
+                        <div class="grdtoprighttranswhite purple wh100 flex_col waves-effect point-flex relative brds5px overflow_hidden">
+                            <div class="box40px white mb5px  circle point-flex material-icons black-text">text_fields</div>
+                            <div class="white-text bold4 f15px">Text</div>
+
+                        </div>
+                    </a>
+                    <a href="#addMusic" class="relative  addMusicForVideo  modal-trigger  mr10px box20px trnsition_support sz zm" dompx_prop="width,min-width,height" dompx_value="3.8,3.8,2.8" style="width:90px;min-width:90px;height:144px;">
+                        <div class="grdtoprighttranswhite green  wh100 flex_col waves-effect point-flex relative  brds5px overflow_hidden">
+                            <div class="box40px white mb5px  circle point-flex material-icons black-text">music_note</div>
+                            <div class="white-text bold4 f15px">Music</div>
+
+                        </div>
+                    </a>
+                    <a href="#moodforstory" class="relative  modal-trigger  mr10px box20px trnsition_support sz zm" dompx_prop="width,min-width,height" dompx_value="3.8,3.8,2.8" style="width:90px;min-width:90px;height:144px;">
+                        <div class="grdtoprighttranswhite indigo darken-1  wh100 flex_col waves-effect point-flex relative  brds5px overflow_hidden">
+                            <div class="box40px white mb5px  circle point-flex material-icons black-text">mood</div>
+                            <div class="white-text bold4 f15px">Mood</div>
+
+                        </div>
+                    </a>
+                    <a href="#!" class="relative  modal-trigger  mr10px box20px trnsition_support sz zm" facingmode="user" UploadTo="Story" camera_access="storycamera" dompx_prop="width,min-width,height" dompx_value="3.8,3.8,2.8" style="width:90px;min-width:90px;height:144px;">
+                        <div class="grdtoprighttranswhite pink  wh100 flex_col waves-effect point-flex relative  brds5px overflow_hidden">
+                            <div class="box40px white mb5px  circle point-flex material-icons black-text">mood</div>
+                            <div class="white-text bold4 f15px">Selfie</div>
+
+                        </div>
+                    </a>
+                    <a href="#!" poll_access="grpevinestorypoll" class="relative   mr10px box20px trnsition_support sz zm" dompx_prop="width,min-width,height" dompx_value="3.8,3.8,2.8" style="width:90px;min-width:90px;height:144px;">
+                        <div class="grdtoprighttranswhite yellow darken-3  wh100 flex_col waves-effect point-flex relative  brds5px overflow_hidden">
+                            <div class="box40px white mb5px  circle point-flex material-icons black-text">poll</div>
+                            <div class="white-text bold4 f15px">Poll</div>
+
+                        </div>
+                    </a>
+                </div>
+                <div class="box20px"></div>
+            </div>
+            <div class="col s12 mtb10px">
+                <div class="fileuploadbtn waves-effect mb10px white-text padding10px f17px bold point-flex   grdtoprighttranswhite cyan darken-1  brds10px">
+                    <input type="file" accept="image/*" id="UploadImageToStory">
+                    <img loading="lazy" src="../../workplace_resfile/images/covericon.png" class="box30px mr10px vam coversize mw30px" />
+                    <div>Add Photos To Story</div>
+
+                </div>
+                <div class="waves-effect white-text padding10px f17px bold point-flex   grdtoprighttranswhite lime darken-1 brds10px mb10px" UploadTo="Story" camera_access="storycamera">
+
+                    <i class="material-icons vam box30px mw30px point-flex mr10px">camera_alt</i>
+                    <div>Add Camera Shots To Story</div>
+
+                </div>
+                <div class="waves-effect white-text padding10px f17px bold point-flex   grdtoprighttranswhite cyan darken-1 brds10px mb10px musicVideoReacording" UploadTo="Story" camera_access="storycamera">
+
+                    <img loading="lazy" src="../../workplace_resfile/images/covericon.png" class="box30px mr10px vam coversize mw30px" />
+                    <div>Add Video To Story</div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet mxhight100  wh100" id="grapevine_texteditor">
+        <div class="d-flex wh100 flex_col grd2" tg_on_off>
+            <div class="d-flex padding10px absolute topleft0px z12  w100 alignv white-text shadow_text_black_dark">
+                <a href="#!" class="box35px fc_inherit waves-effect waves-light circle point-flex wh100 modal-close material-icons">close</a>
+                <div class="fg1"></div>
+                <a href="#!" class="padding10px fc_inherit bold4 waves-effect waves-light brds30px tg_on_off on_switch">Done</a>
+            </div>
+            <div class="fg1 w100 relative">
+                <div class="wh100 timline_background_style point-flex padding12px flex_col    bold word_break outline_none mc_htmlblank mop_onfocus   grd2 tg_on_off" id="Share_Story_Comment" contenteditable="true" placeholder-text="Start Typing" background-img></div>
+
+            </div>
+            <div class="absolute bottomleft0px z12 w100 ">
+                <div class="on_switch">
+                    <div class="padding10px center-align">
+                        <div class="text_ui_box text_ui_box_collapse">
+                            <div class="backstyle_header">
+                                <div class="backstyle_header_title">
+                                    Choose Backgorund
+                                </div>
+                                <a href="#!" class="container_trigger ml8px c_black box35px wh100 waves-circle waves-effect point-flex"><i class="material-icons">close</i></a>
+                            </div>
+                            <a href="#!" class="text_ui_toggle"></a>
+                            <div class="background_ui_design moxibox">
+                                <div class="backstyle_title">New</div>
+                                <a href="#!" class="default_backstyle"></a>
+                                <a href="#!" ng-repeat="x in BackgroundImages" background_style="{{x.BgImage}}" font-color="{{x.FontColorCode}}"><img loading="lazy" ng-src="{{x.ThumbNail}}" alticonimg="picture"></a>
+
+                            </div>
+                            <div class="background_ui_design">
+                                <div class="backstyle_title">More</div>
+                            </div>
+                            <a href="#!" class="textui_container container_trigger"><i class="material-icons">apps</i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="off_switch">
+                    <div class="d-flex padding10px w100 alignv white-text">
+                        <a href="#groupprivacy" class="box35px shadow_text_black fc_inherit waves-effect waves-light circle point-flex wh100  relative modal-trigger">
+                            <i class="material-icons">person</i>
+                            <div class="absolute bottomright0px">
+                                <i class="material-icons  mr5px   bg_tran_black_light circle f10px">settings</i>
+                            </div>
+                        </a>
+                        <div class="fg1"></div>
+                        <a href="#!" id="ShareToStory" class="btn btn_smt bold4 waves-effect waves-light blue brds5px">Share to Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="moodforstory">
+        <header class="pageheader mb10px white  bottomborder_ccc">
+            <a href="#!" class="goback fc_inherit modal-close"><i class="fa fa-arrow-left fc_inherit"></i></a>
+            <div class="fg1">Mood</div>
+        </header>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4  ">
+                    <input type="text" placeholder="Search.." required="" id="SearchForProfileDating">
+                    <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px grey-text  text-darken-1"><i class="material-icons box25px f17px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="">
+                    <div class="mb10px">
+                        <div class="bold f15px mb5px">Popular</div>
+                        <div class="d-flex alignv overflow_auto touch_m">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                        </div>
+                    </div>
+                    <div class="mb10px">
+                        <div class="bold f15px mb5px">Popular</div>
+                        <div class="d-flex alignv overflow_auto touch_m">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                            <img loading="lazy" src="../../workplace_resfile/images/loadergif.gif" height="100" class="brds10px mr10px">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="ChannelsSection"></div>
+</div>

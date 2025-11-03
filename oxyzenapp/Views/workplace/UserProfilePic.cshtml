@@ -1,0 +1,425 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models
+@model loginprofilepic
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/logincss.css" rel="stylesheet" />
+
+    <!-- Latest compiled and minified CSS -->
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    @*<script src="~/workplace_resfile/js/NewLogin.js"></script>*@
+
+
+    <script src="https://apis.google.com/js/client:platform.js?onload=renderButton" asyncdefer></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    <script>
+        $(document).ready(function () {
+
+
+        topinput();
+
+        $(".inputsde input").keyup(function(){
+
+            if($(this).val().length > 0){
+               $(this).next().addClass("topinput")
+            }
+            else{
+                 $(this).next().removeClass("topinput");
+            }
+
+        })
+
+    });
+    function topinput()
+    {
+        $(".inputsde input").each(function () {
+            if ($(this).val().length > 0) {
+                $(this).next().addClass("topinput")
+            }
+            else {
+                $(this).next().removeClass("topinput");
+            }
+        })
+    }
+
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.8&appId=392980837841042&autoLogAppEvents=1';
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+    $(window, document, undefined).ready(function () {
+
+        $('input').blur(function () {
+            var $this = $(this);
+            if ($this.val())
+                $this.addClass('used');
+            else
+                $this.removeClass('used');
+        });
+
+        var $ripples = $('.ripples');
+
+        $ripples.on('click.Ripples', function (e) {
+
+            var $this = $(this);
+            var $offset = $this.parent().offset();
+            var $circle = $this.find('.ripplesCircle');
+
+            var x = e.pageX - $offset.left;
+            var y = e.pageY - $offset.top;
+
+            $circle.css({
+                top: y + 'px',
+                left: x + 'px'
+            });
+
+            $this.addClass('is-active');
+
+        });
+
+        $ripples.on('animationend webkitAnimationEnd mozAnimationEnd oanimationend MSAnimationEnd', function (e) {
+            $(this).removeClass('is-active');
+        });
+
+    });
+
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-79146883-1', 'auto');
+    ga('send', 'pageview');
+    </script>
+    <style>
+        .oxyloader {
+            z-index: 9999;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            border: 5px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 5px solid #3F51B5;
+            border-right: 5px solid #3F51B5;
+            border-bottom: 5px solid #3F51B5;
+            width: 30px;
+            height: 30px;
+            animation: spin 2s linear infinite;
+        }
+
+        .userpic {
+            height: 100px;
+            width: 100px;
+            border-radius: 50px;
+        }
+    </style>
+    <script>
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || 0;
+            }
+        }
+        $(document).on("change", "#Userprofilepic", function () {
+            var path = [];
+            var name = [];
+            var insertimg = $(this).attr("uploadimgid")
+            for (var i = 0; i < $(this).get(0).files.length; ++i) {
+                name.push($(this).get(0).files[i].name);
+                path.push(URL.createObjectURL(event.target.files[i]));
+                $(".useruploadpic").attr("src", path[i]);
+            }
+        });
+        $(document).on("click", "#UploadPic", function () {
+            if (window.FormData !== undefined) {
+                $(".oxyloader").show();
+                $(".loginform").hide();
+                var fileUpload = $("#Userprofilepic").get(0);
+                var files = fileUpload.files;
+                //var Propertyid = fileUpload.attributes[3].nodeValue
+                // Create FormData object
+                var fileData = new FormData();
+
+                // Looping over all files and add it to FormData object
+                if (files.length > 0) {
+                    for (var i = 0; i < files.length; i++) {
+                        fileData.append(files[i].name, files[i]);
+                    }
+                    $.ajax({
+                        url: "/workplace/UpdateProfileImage?ContactID=" + urlParam("ContactID") + "&DateOfBirth=" + $("#DateOfBirth").val() + "&type=0",
+                        type: "POST",
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: fileData,
+
+                        success: function (response) {
+                            $.ajax({
+                                url: "/workplace/UpdateProfileImage?ContactID=" + urlParam("ContactID") + "&DateOfBirth=" + $("#DateOfBirth").val() + "&type=1",
+                                type: "POST",
+                                contentType: false, // Not to set any content header
+                                processData: false, // Not to process data
+                                data: fileData,
+
+                                success: function (response) {
+                                    window.location.href = "/workplace/Index?ContactID=" + urlParam("ContactID");
+                                }
+                            })
+                        }
+                    })
+                }
+                else {
+
+                    $.ajax({
+                        url: "/workplace/UpdateProfileImage?ContactID=" + urlParam("ContactID") + "&DateOfBirth=" + $("#DateOfBirth").val() + "&type=",
+                        type: "POST",
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: fileData,
+
+                        success: function (response) {
+
+                        }
+                    })
+
+                    if ($(".useruploadpic").attr("src") != "https://www.hapai.co.nz/sites/default/files/user-img_1.jpg" && $(".useruploadpic").attr("src") != "")
+                    {
+                        window.location.href = "/workplace/Index?ContactID=" + urlParam("ContactID");
+                    }
+                    else {
+                        $(".oxyloader").hide();
+                        $(".loginform").show();
+                        M.toast({ html: "Please upload an image" }, 1000);
+                    }
+
+                }
+
+            }
+        });
+        function Skip() {
+            window.location.href = "/workplace/Index";
+            //var pagename = urlParam("pagename");
+
+        }
+    </script>
+    <link href="~/workplace_resfile/propic_tem_css_js/jquery.mobile-1.4.4.min.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="http://code.jquery.com/mobile/1.4.4/jquery.mobile-1.4.4.min.css" />
+        <link rel="stylesheet" href="http://cdn.jtsage.com/datebox/1.4.4/jqm-datebox-1.4.4.min.css" />
+        <link type="text/css" href="css/demos.css" rel="stylesheet" />
+         NOTE: Script load order is significant!
+        <script type="text/javascript" src="http://code.jquery.com/jquery-2.1.1.js"></script>
+        <script type="text/javascript" src="http://code.jquery.com/mobile/1.4.4/jquery.mobile-1.4.4.min.js"></script>
+
+
+        <script type="text/javascript" src="http://cdn.jtsage.com/datebox/1.4.4/jqm-datebox-1.4.4.core.min.js"></script>
+
+
+        <script type="text/javascript" src="http://cdn.jtsage.com/datebox/1.4.4/jqm-datebox-1.4.4.mode.flipbox.min.js"></script>*@
+
+    <link href="~/workplace_resfile/propic_tem_css_js/jquery.mobile-1.4.4.min.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/propic_tem_css_js/jqm-datebox-1.4.4.min.css" rel="stylesheet" />
+    <link type="text/css" href="css/demos.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/propic_tem_css_js/jquery-2.1.1.js"></script>
+
+    <script src="~/workplace_resfile/propic_tem_css_js/jquery.mobile-1.4.4.min.js"></script>
+    <script src="~/workplace_resfile/propic_tem_css_js/jqm-datebox-1.4.4.core.min.js"></script>
+    <script src="~/workplace_resfile/propic_tem_css_js/jqm-datebox-1.4.4.mode.flipbox.min.js"></script>
+
+    <script type="text/javascript">
+    jQuery.extend(jQuery.mobile,
+    {
+      ajaxEnabled: false
+    });
+
+    </script>
+    <style>
+        .dob_input-m + a {
+            position: absolute !important;
+            right: 0px !important;
+            left: auto !important;
+            top: calc(100% - 18px) !important;
+            display: inline-block;
+            height: 23px;
+        }
+
+        .ui-page-theme-a .ui-body-inherit {
+            background-color: rgba(255, 255, 255, 0);
+            border-color: rgba(0, 0, 128, 0);
+            color: #333;
+            text-shadow: 0 1px 0 #f3f3f3;
+            box-shadow: none;
+            background: #fff;
+        }
+
+        .ui-input-text {
+            margin: 0;
+            border-width: 0px;
+            border-style: none;
+        }
+
+        .ui-mobile label, .ui-controlgroup-label {
+            display: block;
+            margin: 0;
+            color: #333;
+            text-align: left;
+            margin-left: 5px;
+            line-height: 30px;
+        }
+
+        .topinput {
+            text-shadow: none;
+            line-height: 15px;
+            background: rgba(255, 255, 255, 0);
+            padding: 2px 2px;
+            color: #2c9936 !important;
+            border-radius: 10px;
+            top: -22px !important;
+            left: 0px !important;
+            white-space: nowrap;
+            position: absolute;
+        }
+
+        .dob_input-m {
+            color: rgb(44, 153, 54) !important;
+            border-bottom: 1px dotted rgba(0, 0, 0, 0) !important;
+            margin: 0 !important;
+            height: 2.5rem !important;
+            text-shadow: none !important;
+            margin-left: 10px !important;
+            position: relative;
+            bottom: -1px;
+        }
+
+        .ui-datebox-header h4 {
+            display: none;
+        }
+
+        .ui-datebox-container.ui-overlay-shadow.ui-corner-all.fade.ui-body-a.ui-popup.ui-body-inherit {
+            background: #ffed00;
+        }
+
+        .ui-header.ui-bar-a {
+            background: #2a2a2a;
+            color: #fff;
+            text-shadow: none;
+        }
+
+        .lhlinksec a {
+            color: #ffed00 !important;
+            text-shadow: none !important;
+        }
+
+        .ui-btn-icon-notext:after {
+            background-color: rgb(44, 153, 54);
+        }
+
+        .upload_icon-cam {
+            position: relative;
+            top: -25px;
+        }
+
+            .upload_icon-cam i {
+                font-size: 35px;
+                color: #2c9936;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="oxyloader" style="display:none;"></div>
+    <div class="loginform">
+        <div class="logfotophea mytxright">
+
+            <a href="#!" class="textbtn" onclick="Skip();"> Skip <i class="fa fa-chevron-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="lgititle iflogtophea">
+            Sign in
+        </div>
+
+        <div class="lhiinputs">
+
+            @*<div class="mailaccounts">
+
+
+                    <div class="inputsde">
+
+                        <input type="date" id="DateOfBirth" class="used  mzero padding12pxlr-im"><span class="topinput" required><i class="fa fa-calendar-check-o"></i> Date of birth</span>
+                    </div>
+
+
+
+                </div>*@
+
+            <div class="mailaccounts">
+
+
+                <div class="inputsde">
+                    @*<input type="text" id="DateOfBirth" class="used datepicker mzero padding12pxlr-im"><span class="topinput" required><i class="fa fa-calendar-check-o"></i> Date of birth</span>*@
+                    <center>
+                        <input class="dob_input-m" name="mode7" id="DateOfBirth" type="text" data-role="datebox" data-options='{&quot;mode&quot;:&quot;flipbox&quot;}' value="@Model.DOB" readonly=true /><span class="topinput" required><i class="fa fa-calendar-check-o"></i> Date of birth</span>
+                    </center>
+                </div>
+
+
+
+            </div>
+
+            <div class="mailaccounts">
+                <div>
+                    <div class="fileuploadbtn">
+
+                        @if (Model.pic==""||Model.pic==null)
+                        {
+                            <img src="https://www.hapai.co.nz/sites/default/files/user-img_1.jpg" class="coversize useruploadpic" />
+                        }
+                        else
+                        {
+                            <img src="@Model.pic" class="coversize useruploadpic" />
+                        }
+                        <div class="upload_icon-cam"><input type="file" accept="image/*" id="Userprofilepic"><i class="fa fa-camera"></i></div>
+                        <div class="filelable">
+                            <div class="lhlinksec">
+                                <a href="#!" class="hwbtn" id="UploadPic">Continue</a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            @*<div class="lhlinksec">
+                    <a href="#!" class="hwbtn" id="UploadPic"> Continue</a>
+
+                </div>*@
+
+        </div>
+
+
+
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿<div class="h100per paddingtb10px grey lighten-4" ng-controller="channelSettingCtrl">
+ 
+  
+        <div class="row">
+            <div class="col s12 offset-l3 col l6">
+                <div class="right-align mb20px"> <a href="#addChannelSetting" ng-click="assignExe()" class="btn blue waves-effect"><i class="material-icons left">add </i> Add</a> </div>
+                <div  no-data class="h50vh" ng-if="channelPartnerList.length == 0"></div>
+                    <div class="z-depth-1 white mb10px upwardeffect padding10px" ng-repeat="x in channelPartnerList">
+                        <div class=" ">
+                            <div class="d-flex alignv borderbottom1pxed mb5px">
+                                <div class="grey-text text-darken-3 bold_ex mb10px fg1">{{x.applicablefrom | date:'longDate' }} </div>
+                                 <button class="btn-flat material-icons   box35px mw35px waves-effect circle red-text point-flex" ng-click="deleteChannelPartner(x)" title="Delete Channel">delete</button>
+                            </div>
+                            <div class="mb10px">
+                                <div class="f13px grey-text text-darken-2">Sales Credit Structures</div>
+                                <div class="fg1">N/A</div>
+                            </div>
+                            <div class="mb10px">
+                                <div class="f13px grey-text text-darken-2">Sales Credit Structure Name</div>
+                                <div class="fg1">{{x.salescreditstructurename}}</div>
+                            </div>
+                         </div>
+                    </div>
+</div>
+</div>
+    </div>

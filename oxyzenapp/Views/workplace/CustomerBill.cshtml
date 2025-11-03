@@ -1,0 +1,111 @@
+﻿@{
+    Layout = null;
+}
+
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+<body class="smooth_scroll">
+    <header class="bgyel stickytop Emainheader headersearchoption_off">
+        <div class="d-flex alignv" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  waves-circle waves-effect point-flex waves-light   c_green fz_inherit modal-close">arrow_back</a>
+            <div class="flexgrow1">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <input type="text" class="mb0-im    shadow_none brds_none border_none wauto fg1 fz_inherit" dompx_prop="height" dompx_value="9" placeholder="Search" required readonly>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">search  </i> </a>
+            <a href="#!" class="modal-trigger waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">mic  </i> </a>
+            <a href="#!" class="c_green d-block waves-circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit" notification_count=""> shopping_cart</i></a>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mt10px">
+        <div class="col s12">
+
+            @foreach (var orderlist in Model._CustomerOrder)
+            {
+                <section class="white shadow_card mb15px ">
+                    <div class="d-flex alignv borderbottom1pxed   padding10px">
+                        <img src="@orderlist.ProfilePic" class="circle coversize mw50 materialboxed" height="50" width="50">
+                        <div class="fg1 bold f17px mlr8px text_ellipse1lines">@orderlist.Name</div>
+                        <a href="#contactuser" class="dropdown-trigger c_light_black box35px point-flex mw35px waves-effect waves-light-white waves-circle"><i class="material-icons vam">more_vert</i></a>
+                    </div>
+                    <div class="padding10px">
+                        <div class="d-flex alignv f17px mb15px">
+                            @*<a href="#!" class="fg1 blue-text bold_4_5 callordedetail" ListingOrderID="@orderlist.ListingOrderID"> <span class="waves-effect">@orderlist.ListingOrderID <i class="material-icons vam mb4px f18px">open_in_new</i></span></a>*@
+                            <a href="/workplace/CustomerBillPrint?BillID=@orderlist.BillID&ShippingID=@orderlist.ShippingID" class="fg1 blue-text bold_4_5 callordedetail" ListingOrderID="@orderlist.ListingOrderID">@orderlist.BillVID <i class="material-icons vam mb4px f18px">local_printshop</i></a>
+                            @if (@orderlist.OrderStatus == "Pending")
+                            {
+                                <span class="badge orange lighten-5 fz_inherit orange-text bold">@orderlist.OrderStatus  </span>
+                            }
+                            else if (@orderlist.OrderStatus == "Billed")
+                            {
+                                <span class="badge green lighten-5 fz_inherit green-text bold">@orderlist.OrderStatus </span>
+
+                            }
+                            else
+                            {
+                                <span class="badge red lighten-5 fz_inherit red-text bold">@orderlist.OrderStatus </span>
+
+                            }
+                        </div>
+                        <div class="d-flex alignv f17px mb15px ">
+
+                            <div class="fg1 c_light_black bold_4_5 ">Item Quantity : <span class="grey lighten-5 grey-text ml2px border1pxccc brds5px paddinglr5px">@orderlist.Quantity</span></div>
+                            <span class="c_black bold_ex">@orderlist.Currency @orderlist.PackedLineTotal </span>
+                        </div>
+                        <div class="d-flex alignv f17px mb15px">
+                            <div class="fg1 c_light_black  bold_4_5">Bill Date</div>
+                            <span class="bold c_black">@orderlist.FormatBillingDateTime </span>
+
+
+                        </div>
+                        <div class="d-flex alignv f17px mb15px">
+                            <div class="fg1 c_light_black  bold_4_5">Request Delivery Date  </div>
+                            <span class="bold c_black">@orderlist.DeliveryDate </span>
+
+
+                        </div>
+                        <div class="d-flex alignv f17px mb15px">
+                            <div class="fg1 c_light_black  bold_4_5">Time Slots </div>
+                            <span class="bold c_black">@orderlist.FromTime - @orderlist.ToTime</span>
+                        </div>
+
+                    </div>
+                </section>
+            }
+
+        </div>
+    </div>
+
+
+</body>
+</html>

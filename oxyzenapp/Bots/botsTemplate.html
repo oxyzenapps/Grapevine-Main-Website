@@ -1,0 +1,77 @@
+﻿<div class="row mt10">
+    <div class="col s12 l8 offset-l2">
+        <div class="right-align">
+         <a href="#addBotsTemplate?#{{botid}}" class="btn blue"><i class="material-icons left">add</i> New</a>
+            </div>
+         <div ng-if="BotsTemplateList.Data.length >0">
+        <div class="mb10px">Templates </div>
+        <div class="row mb0-im paddinglr5px">
+            <div class="col s12 m6 l4 paddinglr5px-im" ng-repeat="x in BotsTemplateList.Data">
+        <div class="z-depth-1  mb10px white hoverable">
+            <div class="d-flex alignv borderbottom1pxed   padding10px">
+                <div class="fg1 bold_ex">{{x.templatedescription}}</div>
+                <a href="#addBotsTemplate?templateid={{x.bottemplateid}}#{{x.botid}}"  title="Edit" class="box35px mw35px waves-effect waves-hover bgnone border_none point-flex circle ml10px material-icons blue-text">edit</a>
+                <button title="Delete" class="box35px mw35px waves-effect waves-hover bgnone border_none point-flex circle ml10px material-icons red-text" ng-click="delBotTemp(x)">delete</button>
+            </div>
+            <div class="f13px padding10px">
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1 grey-text text-darken-1">Interactive Template</div>
+                    <div class="ml10px bold"><i class="material-icons {{x.interactivetemplate?'blue-text':'grey-text text-darken-1'}}">{{x.interactivetemplate?'toggle_on':'toggle_off'}}</i></div>
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1 grey-text text-darken-1">Response Procedure</div>
+                    <div class="ml10px bold">{{x.getreponseobjectsproc}}</div>
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1 grey-text text-darken-1">Response Url</div>
+                    <div class="ml10px bold">{{x.getreponseobjectsurl}}</div>
+                </div>
+
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1 grey-text text-darken-1">Variable Type</div>
+                    <div class="ml10px bold">{{x.botvariabletypename}}</div>
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1 grey-text text-darken-1">Variable Name</div>
+                    <div class="ml10px bold">{{x.botvariablename}}</div>
+                </div>
+                <div class="mtb10px  ">
+                    <div class="mb5px">Message Template</div>
+                    <div class="border1pxed ">
+                        <div class="padding5px borderbottom1pxed">
+                            <code class="f10px grey-text text-darken-1">Message</code>
+                            <div class="f13px ">{{x.messagetext}}</div>
+                        </div>
+                        <div class="padding5px borderbottom1pxed">
+                            <code class="f10px grey-text text-darken-1">Reply Buttons</code>
+                            <div class="  d-flex flexwrap">
+                                <div class="grey lighten-3 brds5px mr5px mb5px padding5px d-inline bold" ng-repeat="y in x.buttonstring.split('~')">
+                                    {{y}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="padding5px borderbottom1pxed">
+                            <code class="f10px grey-text text-darken-1">Footer Text</code>
+                            <div class="f13px ">{{x.footertext}}</div>
+                        </div>
+
+                        
+
+
+                    </div>
+                </div>
+            </div>
+         </div>
+         </div>
+           
+    </div>
+    </div>
+
+   <div class="padding10px point-flex centerlize" ng-if="BotsTemplateList.Data.length ==0">
+       <div class="">
+       <img src="/workplace_resfile/images/choosetemplate_helper_cycle.png" class="wh100 actualsize">
+       <div class="bold_ex grey-text text-darken-2 center-align">Create New Template</div>
+       </div>
+   </div>
+</div>
+</div>

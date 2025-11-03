@@ -1,0 +1,13 @@
+﻿@foreach (var stockitem in Model.StockUnitList)
+{
+    <div class="d-flex alignv outline_none borderbottom1pxed padding5px">
+        <div class="fg1 text_ellipse1lines bold4 collapsible-header paddingno bgnone border_none">@stockitem.StockUnitName</div>
+        <div class="ml5px whitespace_nowrap"></div>
+        <a href="#!" class="box25px mw25px ml5px circle f20px  point-flex waves-effect material-icons  blue-text CallToShopPop" StockUnitID="@stockitem.StockUnitID" BrandbyFeedChannelID="@stockitem.BrandbyFeedChannelID">edit</a>
+        <a href="#!" class="box25px mw25px circle ml5px f20px point-flex  waves-effect material-icons  red-text DeleteStockUnits"  StockUnitID="@stockitem.StockUnitID" BrandbyFeedChannelID="@stockitem.BrandbyFeedChannelID">delete</a>
+        <a href="#!" class="box25px mw25px circle ml5px  waves-effect point-flex material-icons  black-text collapsible-drp-icon collapsible-header paddingno bgnone border_none GetStockUnitsVarriants" StockUnitName="@stockitem.StockUnitModel"  StockUnitID="@stockitem.StockUnitID" BrandbyFeedChannelID="@stockitem.BrandbyFeedChannelID">expand_more</a>
+    </div>
+    <div class="collapsible-body paddingno grey lighten-4  @stockitem.StockUnitID">
+        
+    </div>
+}

@@ -1,0 +1,209 @@
+﻿<main class="" ng-controller="grapevineAnalyticsContentEditCtrl">
+ 
+    <div class="wh100 point-flex" ng-if="httpsreqloadSts != 0">
+
+        <div class="preloader-wrapper   active">
+            <div class="spinner-layer spinner-blue-only">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                    <div class="circle"></div>
+                </div><div class="circle-clipper right">
+                    <div class="circle"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="white" ng-if="httpsreqloadSts == 0">
+        <div class="padding10px z15 w100   d-flex alignv   white stickytop">
+            <a href="#!" class="box35px mr10px mw35px point-flex grey-text text-darken-3 circle material-icons">arrow_back</a>
+            <div class="fg1 bold_ex f20px">Edit video</div>
+            <button class="btn-flat waves-effect bold_ex blue-text" ng-click="EditContentSubmit()">Save</button>
+        </div>
+        <section id="EditContentFields">
+        <div class="relative black" style="height:200px">
+            <div class="absolute topright0px  padding10px z5 circle">
+                <div class="box35px mw35px point-flex bg_tran_black circle f20px white-text  fileuploadbtn">
+                    <input type="file"/>
+                    <i class="material-icons">edit</i>
+
+                </div>
+
+            </div>
+            <img src="/workplace_resfile/images/coverphotoitem.png" class="wh100 actualsize vam relative z1">
+
+             
+
+        </div>
+        <div class="  white padding10px borderbottom1pxed">
+
+            <div class="f13px grey-text text-darken-1  ">Title</div>
+            <textarea ng-model="EditContentObj.Ttitle" placeholder="Create a title" class="materialize-textarea f20px border_none shadow_none ng-binding"></textarea>
+
+            <div class="right-align f10px grey-text text-darken-1">
+                <span>{{EditContentObj.title.length ==  undefined ? 0 : EditContentObj.title.length }}/100</span>
+
+
+            </div>
+            <div class="f10px red-text  " ng-if="EditContentObj.title.length > 100"> Title too long  </div>
+
+        </div>
+            <div class=" grey-text text-darken-1">
+        <a class="d-flex alignv waves-effect waves-hover fc_inherit padding10px  " domclickmodal="ContentDisCription">
+            <i class="material-icons   center-align  mr10px mw35px">format_align_left</i>
+            <div class="fg1">
+                <div class="f13px">Description</div>
+                <div class="text_ellipse1lines black-text f15px">  {{EditContentObj.description}}</div>
+
+            </div>
+            <i class="material-icons ml10px">chevron_right</i>
+
+
+        </a>
+        <a href="#setvisibility?header=0&footer=0" class="d-flex alignv fc_inherit waves-effect waves-hover   padding10px">
+            <img src="{{EditContentObj.feedvisibilityicon}}" height="25" class="mw35px   actualsize circle mr10px">
+            <div class="fg1">
+                <div class="f13px">Visibility</div>
+                <div class="text_ellipse1lines black-text f15px">{{EditContentObj.feedvisibility}} </div>
+
+            </div>
+            <i class="material-icons ml10px">chevron_right</i>
+
+
+        </a>
+        <a class="d-flex alignv fc_inherit waves-effect waves-hover  padding10px" domclickmodal="SelectAudience">
+            <i class="material-icons  center-align  mr10px mw35px">group</i>
+            <div class="fg1">
+                <div class="f13px">Audience</div>
+                <div class="text_ellipse1lines black-text f15px">{{EditContentObj.kids == true ? "Yes, it's content for  kids ":"No, it's content not for  kids"}}</div>
+
+            </div>
+            <i class="material-icons ml10px">chevron_right</i>
+
+
+        </a>
+        <a href="#addtopplaylist?fid={{EditContentObj.feedid}}" class="d-flex alignv fc_inherit waves-effect waves-hover  padding10px">
+            <i class="material-icons   center-align  mr10px mw35px">playlist_add</i>
+            <div class="fg1">
+
+                <div class="text_ellipse1lines black-text f15px">Add to playlists</div>
+
+            </div>
+            <i class="material-icons ml10px">chevron_right</i>
+
+
+        </a>
+        <a class="d-flex alignv fc_inherit waves-effect waves-hover  padding10px">
+            <i class="material-icons   center-align  mr10px mw35px">read_more</i>
+            <div class="fg1">
+                <div class="f13px">More Option</div>
+                <div class="text_ellipse1lines black-text f15px">Tag,category,comments and More</div>
+
+            </div>
+            <i class="material-icons ml10px">chevron_right</i>
+
+
+
+        </a>
+               </div>
+       </section>
+
+
+
+
+    </div>
+    <div class="center-sheet modal" id="ContentDisCription">
+        <div class="padding10px z15 w100   d-flex alignv   white stickytop">
+            <a class="box35px mr10px mw35px point-flex grey-text text-darken-3 circle material-icons modal-close">close</a>
+            <div class="fg1 bold_ex f20px">Add Discription </div>
+
+        </div>
+        <div class="modal-content">
+            <textarea class="materialize-textarea shadow_none mzero" ng-model="EditContentObj.description"></textarea>
+            <div class="right-align">
+            <button class="btn-flat waves-effect blue-text" ng-if="EditContentObj.description.length > 100" ng-click="EditContentObj.description = null">Clear</button>
+                </div>
+        </div>
+        <div class="d-flex alignv f13px padding10px stickybottom white">
+            <div class="fg1 red-text " > <span ng-if="EditContentObj.description.length > 5000"> Discription is too long </span></div>
+            <span class="grey-text text-darken-1"> {{EditContentObj.description.length}} / 5000</span>
+
+
+        </div>
+
+
+
+    </div>
+
+    <div class="modal right-sheet" id="SelectAudience">
+
+        <div class="padding10px z15 w100  white  d-flex alignv mb10px   white stickytop">
+            <a class="box35px mr10px mw35px point-flex grey-text text-darken-3 circle material-icons modal-close">arrow_back</a>
+            <div class="fg1 bold_ex f20px">Select Audience </div>
+
+        </div>
+        <div class="padding10px">
+            <div class="z-depth-1 brds5px mb10px padding5px white">
+                <div class="bold padding5px">Select the  Video   to not  made for Kids</div>
+
+                <div class="">
+                    <div class="crbox black-text cr_iconleft cr_toggle">
+                        <input type="radio" class="cr_input" name="SelectChildAudience" value="1" ng-checked="EditContentObj.kids == true" ng-model="EditContentObj.kids">
+                        <div class="cr_content">
+                            <span class="ml10px"> Yes, it's content for  kids </span>
+
+                        </div>
+                    </div>
+                    <div class="crbox black-text cr_iconleft cr_toggle">
+                        <input type="radio" class="cr_input" name="SelectChildAudience" value="0" ng-checked="EditContentObj.kids == false" ng-model="EditContentObj.kids">
+                        <div class="cr_content">
+                            <span class="ml10px">   No, it's content not for  kids</span>
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+                 
+            <div ng-if="EditContentObj.kids == false">
+            <div class="bold_ex  grey-text text-darken-1 mb10px">Age restriction</div>
+            <div class="z-depth-1 brds5px mb10px padding5px white">
+                <div class="bold padding5px">Select the  Video  restriction for adult audience</div>
+
+                <div class="">
+                    <div class="crbox black-text cr_iconleft cr_toggle">
+                        <input type="radio" class="cr_input" name="SelectAgeAudience" value="1" ng-checked="EditContentObj.adultaudience == true" ng-model="EditContentObj.adultaudience">
+                        <div class="cr_content">
+                            <span class="ml10px"> Yes, this  content   is restricted  to viewer over 18</span>
+
+                        </div>
+                    </div>
+                    <div class="crbox black-text cr_iconleft cr_toggle">
+                        <input type="radio" class="cr_input" name="SelectAgeAudience" value="0" ng-checked="EditContentObj.adultaudience == false" ng-model="EditContentObj.adultaudience">
+                        <div class="cr_content">
+                            <span class="ml10px">   No,  this  content   is not restricted   to viewer over 18</span>
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+            </div>
+        </div>
+        </div>
+
+
+
+
+     
+
+</main>

@@ -1,0 +1,450 @@
+﻿<div class="modal right-sheet darkgray" id="manage_grapvinelisting">
+    <div class="modal-content padddingno">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close  "><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 center-align">
+                <span class="bold f15px c_black roboto" id="MagageTypeResponse">Manage Job</span><br />
+                <a href="#!" class="c_light_black f13px GellAllGroupsPageManage" onclick="GetFeedChannelDetail('SelectGroupPageForManage','ForList')" ><span id="SelectResponsePageGroup"></span> <i class="fa fa-caret-down ml5px"></i></a>
+            </div>
+            <a href="#!" class="paddinglr5px waves-effect ml2px  mr2px brds5px blue-text f15px CreateNew Types"  @*onclick="GetFeedChannelDetail('selectPagesworkteamgroup','ForList')"*@>Create</a>
+        </header>
+        <ul class="tabs mtb5px stickytop top50px">
+            <li class="tab"><a href="#responses_grapevinelisting" class="active bold">Responses</a></li>
+            <li class="tab"><a href="#post_grapevinelisting" class="bold">Post</a></li>
+            <li class="tab  CheckCategoryType hide GetAllVendorOrders"><a href="#orderid_grapevinelisting" class="bold">Orders </a></li>
+            <li class="tab  CheckCategoryType hide"><a href="#VendorCarts" class="bold">Carts </a></li>
+            <li class="tab  CheckCategoryType hide"><a href="#Categories_grapevinelisting" class="bold  SaveDefaultSettings GetAllSettingsPopData">Settings</a></li>
+            <li class="tab  CheckCategoryType hide"><a href="#VendorTransactions" class="bold  GetVendorTransactions">Transaction</a></li>
+            <li class="tab CheckCategoryType hide"><a href="#mystockitems_grapevinelisting" class="bold   GetAllStockBrandItems">My Brand Items</a></li>
+        </ul>
+        <div id="responses_grapevinelisting" class="darkgray">
+        </div>
+        <div id="post_grapevinelisting">
+            <div class="row" id="ManagePostListings">
+            </div>
+        </div>
+        <div id="orderid_grapevinelisting">
+            <div class="col s12 mb5px  white">
+                <a href="#wharehouse_inmange" class="brds5px padding5px modal-trigger   border1pxccc waves-effect mb5px d-flex-im alignv black-text Getallvendorwarehouse"><div class="fg1">WareHouse</div> <span class="ml5px bold"></span><i class="material-icons ml5px">chevron_right</i></a>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 paddinglr5px-im">
+                    <div class="AllOrders">
+                    </div>
+                </div>
+            </div>
+            <a href="#filterordermanage" class="dropdown-trigger d-inline pull-right mr10px  stickybottom " style="bottom:10px"><i class="fa box40px mt10px   mw40px waves-effect blue white-text circle point-flex fa-filter "></i></a>
+            <ul class="dropdown-content wfc" id="filterordermanage">
+                <li><a href="#!" class="c_light_black ApplyVendorOrder"><i class="fa fa-filter mzero"></i> RWACHS Grouping</a></li>
+                <li><a href="#AllOrderStatus" class="modal-trigger c_light_black GetOrderStatus"><i class="fa fa-filter mzero "></i>Order Status</a></li>
+                <li><a href="#AllSocietyforVendorOrderFilter" class="modal-trigger c_light_black FindSocietyNames"><i class="fa fa-filter mzero"></i>Society / RWA</a></li>
+            </ul>
+        </div>
+        <div id="VendorCarts">
+        </div>
+        <div id="Categories_grapevinelisting">
+            <div class="row  mt5 mh50vh darkgray">
+                <div class="col s12 mb5px  white">
+                    <a href="#VendorSettings" class="brds5px padding5px  border1pxccc waves-effect mtb5px d-flex-im alignv black-text modal-trigger  GetVendorSettings"><div class="fg1">Vendor Settings</div> <i class="material-icons ml5px">chevron_right</i></a>
+                    <a href="#wharehouse_inmange" class="brds5px padding5px modal-trigger   border1pxccc waves-effect mb5px d-flex-im alignv black-text Getallvendorwarehouse"><div class="fg1">WareHouse</div> <span class="ml5px bold"></span><i class="material-icons ml5px">chevron_right</i></a>
+                    <a href="#DeliveryResource" class="brds5px padding5px modal-trigger   border1pxccc waves-effect mb5px d-flex-im alignv black-text GetAllDeliveryResource"><div class="fg1">Delivery Resource</div> <span class="ml5px bold"></span><i class="material-icons ml5px">chevron_right</i></a>
+                </div>
+                <div class="col s12 white padding5px lineheight17px">
+                    <table>
+                        <tbody id="Vendcategories"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="VendorTransactions">
+            <div class="col s12 mb5px  white">
+                <a href="#wharehouse_inmange" class="brds5px padding5px modal-trigger   border1pxccc waves-effect mb5px d-flex-im alignv black-text Getallvendorwarehouse"><div class="fg1">WareHouse</div> <span class="ml5px bold"></span><i class="material-icons ml5px">chevron_right</i></a>
+            </div>
+            <div class="row white ShopVendorTransactions">
+            </div>
+        </div>
+        <div id="mystockitems_grapevinelisting">
+        </div>
+    </div>
+</div>
+
+
+<div id="addtagstockitems" class="modal f16px center-sheet mxhight90">
+    <div class="d-flex alignv padding5px10px  white stickytop borderbottom1pxed">
+        <a href="#!" class="box35px mw35px grey lighten-5 circle modal-close waves-effect material-icons point-flex c_light_black">close</a>
+        <div class="fg1 bold ml10px">Tag name</div>
+    </div>
+    <div class="padding5px white">
+        <input type="text" placeholder="Enter tag name">
+        <div class="right-align">
+            <a href="#!" class="btn modal-close">Done</a>
+        </div>
+
+    </div>
+</div>
+
+<div id="brandnamestoksitems" class="modal right-sheet">
+    <div class="modal-content padddingno">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Add Brand</div>
+        </header>
+        <div class="row mzero">
+            <div class="col s12 forstickybottom">
+                <div class="border1pxccc padding5px10px mt10 brds5px">
+                    <input type="text" placeholder="Enter Brand Name" class="mzero border_none shadow_none" id="StockItemBrandNameBrandName">
+                </div>
+            </div>
+        </div>
+        <div class="padding5px10px white bordertop1pxed stickybottom">
+            <a href="#!" class="btn btn_smt d-block waves-effect waves-light  bold f17px SaveStockBrandName">Save</a>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal right-sheet bgfff" id="stockcreate">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Create Stock Item</div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect" id="SaveStockItems">Save</a>
+    </header>
+    <div class="row SelectedStockUnits2">
+
+    </div>
+</div>
+<div class="modal  bgfff right-sheet" id="addstockitemvarient">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add stock unit variant</div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect " id="AddStockUnitVarriant">Save</a>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close" id="AddUpdateStockVarriant">Close</a>
+    </header>
+    <div class="row mt10 AppendStockUnitVarriant">
+        <div class="col s12 ">
+            <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold mb5px"><i class="fa  fa-user   mw25px  "></i>  Variant Model  </div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mb0 heightauto  c_black" placeholder="Enter Variant Model" required="" id="StockUnitVariantModel">
+            </a>
+            <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetUnitType">
+                <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-pie-chart     mw25px  "></i> <div class="fg1"> Quantity</div> <i class="fa fa-caret-right"></i>   </div>
+                <div class="hide RemoveClassUnit">
+                    <div class="d-flex alignv f15px c_light_black">
+                        <span class="c_light_black   mw25px "></span><div class="c_black SelectUnit">type value</div>
+                    </div>
+                    <div class="d-flex alignv f15px c_light_black">
+                        <span class="c_light_black   mw25px "></span><div class="fg1"> Quantity    </div><div class="c_black" id="EnterQuontity">  value</div>
+                    </div>
+                </div>
+            </a>
+            <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block stockweight">
+                <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-balance-scale    mw25px  "></i> <div class="fg1">Weight</div> <i class="fa fa-caret-right"></i>   </div>
+                <div class="hide WeightClassRemove">
+                    <div class="d-flex alignv f15px c_light_black">
+                        <span class="c_light_black   mw25px"></span><div class="fg1"> Weight  </div><div class="c_black"></div>
+                    </div>
+                    <div class="d-flex alignv f15px c_light_black">
+                        <span class="c_light_black   mw25px"></span><div class="fg1" id="WightUnit">   </div><div class="c_black" id="WightGram"></div>
+                    </div>
+                </div>
+            </a>
+            <a href="#stockdimension" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block openDimensionpop">
+                <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-object-group   mw25px  "></i> <div class="fg1">Dimensions</div> <i class="fa fa-caret-right"></i>   </div>
+                <div class="hide RemoveDimensionClass">
+                    <div class="d-flex align">
+                        <div class="mw25px"></div>
+                        <div class="fg1 c_light_black">
+                            <div class="d-flex alignv"><div class="fg1">  Length </div> <span class="c_black ml5px" id="selectStockLength"> </span></div>
+                            <div class="d-flex alignv"><div class="fg1">  Width </div> <span class="c_black ml5px" id="selectStocWidth"> </span></div>
+                            <div class="d-flex alignv"><div class="fg1">  Height </div> <span class="c_black ml5px" id="selectStockHeight"> </span></div>
+                            <div class="d-flex alignv"><div class="fg1">  Unit </div> <span class="c_black ml5px" id="selectStockUnit"> </span></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetAllSpeficationsfilterforshop">
+                <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-check-square-o   mw25px  "></i> <div class="fg1">Specification</div> <i class="fa fa-caret-right"></i>   </div>
+                <div class="RemoveClassSpecfications">
+                    <div class="d-flex alignv f15px c_light_black"><span class="c_light_black   mw25px fa fa-dot-circle-o"></span><div class="fg1 SpacificationsforStock"></div> </div>
+                </div>
+            </a>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px bold d-flex alignv  c_black mb8px"><i class="fa  fa-picture-o   mw25px  "></i>  Images  </div>
+                <div class="f17px bold alignv  slideritem  c_black">
+                    <a href="#!" class="mr5px box100px waves-effect  bged brds5px point-flex mw100px fileuploadbtn">
+                        <i class="material-icons">add </i>
+                        <input type="file" id="SelectShopImages" multiple accept="image/*">
+                    </a>
+                    <div class="relative mw100px mr5px" removeme="">
+                        <div class="AllselectedImages">
+                            <img src="/workplace_resfile/images/coverphotoitem.png" width="100" height="100" class="coversize vam brds5px ">
+                        </div>
+                        <a href="#!" class="absolute circle linkactive  box20px toprightbtn  point-flex bg_tran_black c_white" remove=""><i class="material-icons f17px">close</i></a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="modal right-sheet white open" id="pricelist">
+    <div class="modal-content padddingno">
+        <header class="pageheader  bottomborder_ccc bgfff">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 f16px black-text" id="Cartname">Standard Price List</div>
+        </header>
+        <div class="row StockUnitPriceList">
+        </div>
+
+    </div>
+</div>
+<div class="modal right-sheet bgfff open" id="AddStandarPrice" tabindex="0" style="z-index: 1005; top: 10%; transform: scaleX(1) scaleY(1);">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 f17px pageheadertitle">Standard price for Stock Item</div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect AddStandarPrice">Add Price</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="f-w-800 mb12 alignv">
+                <a href="#" class="d-flex black-text f15px ml-9px"><span class="material-icons">keyboard_arrow_left</span>stock unit name,stock varriant name</a>
+            </div>
+            <div class="d-flex f17px alignv mb20px selectCounty">
+                <div class="fg1 c_black">Country</div>
+                <span class="c_light_black bold_ex d-flex alignv outline_none">
+                    <span id="Country">India</span>
+                    <span class="material-icons">keyboard_arrow_right</span>
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb20px SelectStae">
+                <div class="fg1 c_black">State</div>
+                <span class="c_light_black bold_ex d-flex alignv outline_none">
+                    <span id="State"></span>
+                    <span class="material-icons">keyboard_arrow_right</span>
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb20px SelectCity">
+                <div class="fg1 c_black">City</div>
+                <span class="c_light_black bold_ex d-flex alignv outline_none ">
+                    <span id="City"></span>
+                    <span class="material-icons">keyboard_arrow_right</span>
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb20px SelectedCurrency">
+                <div class="fg1 c_black">Currency</div>
+                <span class="c_light_black bold_ex d-flex alignv outline_none">
+                    <span id="Currency"></span>
+                    <span class="material-icons">keyboard_arrow_right</span>
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb8px">
+                <div class="fg1 c_black">Price </div>
+                <span class="c_light_black bold_ex  d-flex alignv">
+                    INR &nbsp; <input type="number" class="mb0 cal" id="Price">
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb8px">
+                <div class="fg1 c_black">Taxes  </div>
+                <span class="c_light_black bold_ex  d-flex alignv">
+                    INR &nbsp;<input type="number" class="mb0 cal" id="Taxes">
+                </span>
+            </div>
+            <div class="d-flex f17px alignv mb8px bordertop1pxed paddingtb10px borderbottom1pxed">
+                <div class="fg1 c_black">Total Price  </div>
+                <span class="c_light_black bold_ex  d-flex alignv">
+                    INR &nbsp; <input type="number" class="mb0 " id="Total">
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal bottom-sheet mxhight90 bgfff brds15pxlrt" id="StateCountryCommonPop">
+    <div class="borderbottom1pxed bgfff d-flex alignv padding10px bold_ex f20px center-align stickytop">
+        <a href="#!" class="modal-close waves-effect  c_light_black"><i class="material-icons vam">close</i></a>
+        <div class="bold f17px fg1">select</div>
+    </div>
+    <div class="GetCommonPop">
+    </div>
+</div>
+<div class="modal bottom-sheet mxhight90 bgfff brds15pxlrt" id="StateCountryCommonPop">
+    <div class="borderbottom1pxed bgfff d-flex alignv padding10px bold_ex f20px center-align stickytop">
+        <a href="#!" class="modal-close waves-effect  c_light_black"><i class="material-icons vam">close</i></a>
+        <div class="bold f17px fg1">select</div>
+    </div>
+    <div class="GetCommonPop">
+    </div>
+</div>
+
+
+<div class="modal right-sheet white" id="stcokitemaddstcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"> Add  Stock Items</div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Brand By</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Brand Name">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Item Category</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter CategoryName">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Item Name</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Item Name">
+            </div>
+            <div class="paddingtb10px">
+                <div class="f15px bold4">
+                    Items Search Description
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Items Search Description"></textarea>
+            </div>
+            <div class="paddingtb10px">
+                <div class="f15px bold4">
+                    Item Detailed Description
+
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Item Detailed Description"></textarea>
+            </div>
+
+            <div class="paddingtb10px">
+                <div class="f15px bold4">
+                    Service Terms
+
+
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Service Terms"></textarea>
+            </div>
+
+            <div class="paddingtb10px">
+                <div class="f15px bold4">
+                    Warranty Terms & Conditions
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Warranty Terms & Conditions"></textarea>
+            </div>
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet white open" id="stcokitemaddvarrienststcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">
+            Add Variants
+
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <h6 class="center-align">	Item Name			</h6>
+            <hr>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Variants	Name
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Variant Name
+                       ">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Packed Quantity
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Unit">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Weight
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Unit">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">                    L B H
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter L B H">
+            </div>
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="Addpricestcoststcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">
+            Add/Edit Prices
+
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <h6 class="center-align">
+                Item+Variant
+
+            </h6>
+            <hr>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Country
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Country">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    State
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter State">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    City
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter City">
+            </div>
+
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Currency
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Currency">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Price
+
+                </div>
+                <div class="bold">Rs 400</div>
+            </div><div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Tax
+
+                </div>
+                <div class="bold">Rs 400</div>
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Total
+                </div>
+                <div class="bold">Rs 800</div>
+            </div>
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+</div>

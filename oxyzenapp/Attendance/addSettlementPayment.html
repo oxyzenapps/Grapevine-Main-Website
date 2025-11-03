@@ -1,0 +1,63 @@
+﻿ 
+<div class="d-flex flex_col wh100">
+    <div class="row   w100">
+        <div class="col s12 l10 offset-l1">
+            <div class="d-flex alignv">
+                <img src="{{CreditsSettlementList.userData.logo}}" class="box50px circle mw50px coversize mr10px">
+                <div class="fg1">{{CreditsSettlementList.userData.title}}</div>
+
+            </div>
+            <div class="center-align" ng-if="mob">
+            
+             <div class="d-flex-inline relative  alignv border1pxed  grey lighten-3 brds30px overflow_hidden">
+                 <a ng-click="$parent.CrDrSwtich = 1"  class="mw100px padding5px10px transeffecter waves-effect " ng-class="{'blue white-text rightsideeffect' : CrDrSwtich == 1 ,'grey  lighten-5 grey-text text-darken-3' :  CrDrSwtich != 1}">Credits</a>
+                 <a ng-click="$parent.CrDrSwtich = 2"  class="mw100px padding5px10px   waves-effect  " ng-class="{'blue white-text leftsideeffect' :  CrDrSwtich == 2 ,'grey lighten-5 grey-text text-darken-3' :  CrDrSwtich != 2}">Debits</a>
+             </div>
+             </div>
+        </div>
+    </div>
+    <div class="fg1 overflow_auto ">
+        <div class="row mb0-im h100per overflow_auto f13px">
+            <div class="col s12 l5 offset-l1 h100per overflow_auto modernbar {{CrDrSwtich == 1 || dsk ? '':'hide'}}">
+                <div class="d-flex alignv">
+                    <div class="fg1">
+                        <a class="btn-flat blue-text waves-effect mb10px hoverable"><i class="material-icons left">add</i>   New Expense </a>
+
+                    </div>
+                    <a class="btn-flat blue-text waves-effect mb10px hoverable"><i class="material-icons left">add</i>  New Payment</a>
+
+                </div>
+                <div class=" green lighten-5 padding10px">
+                    <div class="d-inline green  white-text paddinglr5px">Credits</div>
+                    <table class="  highlight  ">
+                        <tr class="stickytop green "><th></th><th>Date</th><th class="center-align">Document ID</th><th class="center-align">Credit</th> <th class="center-align">Paid</th> <th class="right-align">Pending</th> </tr>
+                        <tr ng-repeat="x in CreditsSettlementList.data" class="relative {{$parent.NewPaySettlementSelectionObj.Credit.documentid==x.documentid ? 'yellow lighten-4':''}}"> <td><input type="radio" name="NewPaySettlementSelectCredit" class="contain_input" ng-click="$parent.NewPaySettlementSelectionObj.Credit= x" ng-model="NewPaySettlementSelectionObj.Credit"><i class="material-icons {{$parent.NewPaySettlementSelectionObj.Credit.documentid==x.documentid ? 'green-text':''}}">radio_button_{{$parent.NewPaySettlementSelectionObj.Credit.documentid==x.documentid?'checked':'unchecked'}}</i></td><td class="center-align">{{x.fldate}}</td><td class="center-align"> <div class="bold_ex">{{x.documentid}} </div> <div class="f13px">{{x.narrationstring}}</div></td>  <td class="center-align">{{x.credit}}</td> <td class="center-align">{{x.fsettled}}</td> <td class="right-align">{{x.fpending}}</td></tr>
+                        <tr ng-if="CreditsSettlementList.data.length==0"><td colspan="6"><div class="center-align" >No Cr. Record Found </div></td></tr>
+                    </table>
+                </div>
+
+            </div>
+            <div class="col s12 l5 h100per overflow_auto modernbar {{CrDrSwtich == 2 || dsk  ? '':'hide'}}">
+                <div class="orange lighten-5 padding10px">
+                    <div class="right-align">
+                        <div class="d-inline orange  white-text paddinglr5px">Debits</div>
+
+                    </div>
+                    <table class="highlight  ">
+                        <tr class="stickytop orange"><th></th><th class="center-align">Date</th><th>Document ID</th><th class="center-align">Debit</th> <th class="center-align">Paid</th> <th class="right-align">Pending</th> </tr>
+                        <tr  class="relative {{$parent.NewPaySettlementSelectionObj.Debit.documentid==x.documentid ? 'yellow lighten-4':''}}" ng-repeat="x in DebitsSettlementList.data"><td><input type="radio" name="NewPaySettlementSelectDebit" class="contain_input" ng-click="$parent.NewPaySettlementSelectionObj.Debit = x" ng-model="NewPaySettlementSelectionObj.Debit"><i class="material-icons {{$parent.NewPaySettlementSelectionObj.Debit.documentid==x.documentid ? 'orange-text':''}}">radio_button_{{$parent.NewPaySettlementSelectionObj.Debit.documentid==x.documentid?'checked':'unchecked'}}</i></td><td>{{x.fldate}}</td><td class="center-align">  <div class="bold_ex">{{x.documentid}} </div> <div class="f13px">{{x.narrationstring}}</div></td><td class="center-align">{{x.debit}}</td> <td class="center-align">{{x.fsettled}}</td> <td class="right-align">{{x.fpending}}</td></tr>
+                     <tr ng-if="DebitsSettlementList.data.length==0"><td colspan="6"> <div class="center-align">No Dr. Record Found </div></td></tr>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row  z-depth-1 w100-im stickybottom  white mb0-im {{NewPaySettlementSelectionObj != undefined && NewPaySettlementSelectionObj.Credit != undefined && NewPaySettlementSelectionObj.Debit != undefined   ? '':'disabled-content'}}">
+        <div class="col s12 l6 offset-l3 padding10px">
+            <button class="btn-large   w100 blue grdtoprighttranswhite" ng-click="AddPaymentSettlement(NewPaySettlementSelectionObj)">Settle</button>
+        </div>
+
+    </div>
+</div>

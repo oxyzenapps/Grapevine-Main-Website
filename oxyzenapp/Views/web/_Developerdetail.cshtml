@@ -1,0 +1,36 @@
+﻿
+@model oxyzenapp.Models.SingleProperty
+@{
+    ViewBag.Title = "indexhome";
+    Layout = null;
+    //string currencyis = Model.currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:14px;'></i>");
+
+}
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px; color:#08419a; margin:10px 0px;">About Landmark Developer</h5>
+        <div class="row" style="padding-left: 10px; padding-right: 10px; margin-bottom:0px;">
+            <div class="col s12">
+                <img style="width:45%; height:auto;" src="@Model.developer_logo" />
+            </div>
+            <div class="col s6" style="font-size:13px">
+                @Model.developer_Establishment_year
+                <span style="display:inline-block; color:#626263">Established</span>
+            </div>
+            <div class="col s6" style="font-size:13px">
+                @Model.Total_projects
+                <span style="display:inline-block; color:#626263">Total Projects</span>
+            </div>
+        </div>
+        <section id="demo">
+            <article style="text-align: left; color: rgb(82, 80, 80); font-size:13px;">
+                <div class="col-md-12" style="padding: 0px 10px 10px 10px;">
+                    @*<span class="more">*@
+                    @Html.Raw(Model.developer_HTML_Description)
+                    @*</span>*@
+                </div>
+                </article>
+            </section>
+    </div>
+</div>
+

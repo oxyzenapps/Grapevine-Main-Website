@@ -1,0 +1,2385 @@
+﻿@*START Privacy*@
+@*privacy settings*@
+<div id="userst_privacy_settings" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Privacy Settings</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <a href="#userst_privacy-checkup" class="d-flex linkactive paddding5px12px modal-trigger alignv">
+                <i class="fa fa-lock vam" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Check a few important settings</div>
+                    <div class="f14px c_light_black" style="text-align: justify;">Quickly review some important settings to make sure that you're sharing with the people you want.</div>
+                </div>
+            </a>
+            <a href="#manage_yr_profile-about" class="d-flex linkactive paddding5px12px modal-trigger alignv">
+                <i class="fa fa-user vam" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Manage your profile</div>
+                    <div class="f14px c_light_black" style="text-align: justify;">Go to your profile to change your profile information privacy. such as who can see your date of birth or relationships.</div>
+                </div>
+            </a>
+            <a class="d-flex linkactive paddding5px12px modal-trigger alignv">
+                <i class="fa fa-book vam" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Learn more with Privacy Basics</div>
+                    <div class="f14px c_light_black" style="text-align: justify;">Get answers to common questions with this interactive guide.</div>
+                </div>
+            </a>
+
+            <div class="bgccc c_black bold f14px paddding5px12px mtb5px">Your activity</div>
+
+            <a href="#privacy-future_posts" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can see your future posts?<div class="c_light_black f13px">Friends</div></div>
+                </div>
+            </a>
+            <a href="#privacy_l-past_posts" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Limit who can see past posts?</div>
+                </div>
+            </a>
+            <a href="#privacy_following" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can see the people, Pages and lists you follow?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanSeeyoufollowVID===3">Public</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanSeeyoufollowVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanSeeyoufollowVID===5">Friends Except</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanSeeyoufollowVID===6">Specific Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanSeeyoufollowVID===7">Only Me</div></div>
+                </div>
+            </a>
+            <a href="#story_privacy" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can see your stories?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Activity_WhocanseestoriesVID===3">Public</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Activity_WhocanseestoriesVID===4">Friends</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Activity_WhocanseestoriesVID===8">Custom</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanseehighlightsVID===5">Except friends</div></div>
+                </div>
+            </a>
+            <a href="#privacy_highlight-sett" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can see your highlights?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanseehighlightsVID===3">Public</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanseehighlightsVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanseehighlightsVID===8">Custom</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Activity_WhocanseehighlightsVID===5">Except friends</div></div>
+                </div>
+            </a>
+
+            <div class="bgccc c_black bold f14px paddding5px12px mtb5px">How people can find and contact you</div>
+
+            <a href="#privacy_frind-rqst" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can send you friend requests?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_SendFriendRequestVID===3">Everyone</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_SendFriendRequestVID===9">Friends of Friends</div></div>
+                </div>
+            </a>
+            <a href="#privacy_frnd-lst" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can see your friends list?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_SeeFriendsListVID===3">Public</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Find_Contact_SeeFriendsListVID===4">Friends</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Find_Contact_SeeFriendsListVID===5">Friends Except</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].Find_Contact_SeeFriendsListVID===6">Specific Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_SeeFriendsListVID===7">Only Me</div></div>
+                </div>
+            </a>
+            <a href="#privacy_email-add" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can look you up using the email address you provided?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_EmailLookupVID===3">Everyone</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_EmailLookupVID===9">Friends of friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_EmailLookupVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_EmailLookupVID===7">Only Me</div></div>
+                </div>
+            </a>
+            <a href="#privacy_ph-no" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Who can look you up using the emailphone number you provided?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_PhoneNumberLookupVID===3">Everyone</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_PhoneNumberLookupVID===9">Friends of friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_PhoneNumberLookupVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_PhoneNumberLookupVID===7">Only Me</div></div>
+                </div>
+            </a>
+            <a href="#privacy_srh-eng-rslt" class="d-flex linkactive modal-trigger alignv mtb8px">
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black bold">Do you want search engines outside of Grapevine to link to your Profile?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_ExternalSearchengineLinking===true">Yes</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].Find_Contact_ExternalSearchengineLinking===false">No</div></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@*userst_privacy-checkup*@
+<div id="userst_privacy-checkup" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold">Privacy Checkup</div>
+                <div class="f14px c_light_black mt8px" style="text-align: justify;">We'll guide you through some settings so that you can make the right choices for your account.</div>
+                <div class="f14px c_light_black mt8px" style="text-align: justify;">What topic do you want to start with?</div>
+                <div class="row center-align" style="margin-bottom: 0;">
+                    <div class="col s6">
+                        <div class="brds5px z-depth-1 overflow_hidden mtb5px">
+                            <a href="#userst_privacy-checkup-box1" class="modal-trigger">
+                                <img src="~/workplace_resfile/images/appdownloadscreen.png" class="w100 vam coversize" height="100" />
+                                <div class="f14px c_black bold_ex padding10px5px left-align">Who can see what you share</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s6">
+                        <div class="brds5px z-depth-1 overflow_hidden mtb5px">
+                            <a href="#userst_privacy-checkup-box2" class="modal-trigger">
+                                <img src="~/workplace_resfile/images/appdownloadscreen.png" class="w100 vam coversize" height="100" />
+                                <div class="f14px c_black bold_ex padding10px5px left-align">How to keep your account secure</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s6">
+                        <div class="brds5px z-depth-1 overflow_hidden mtb5px">
+                            <a href="#userst_privacy-checkup-box3" class="modal-trigger">
+                                <img src="~/workplace_resfile/images/appdownloadscreen.png" class="w100 vam coversize" height="100" />
+                                <div class="f14px c_black bold_ex padding10px5px left-align">How people can find you on Grapevine</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s6">
+                        <div class="brds5px z-depth-1 overflow_hidden mtb5px">
+                            <a href="#userst_privacy-checkup-box4" class="modal-trigger">
+                                <img src="~/workplace_resfile/images/appdownloadscreen.png" class="w100 vam coversize" height="100" />
+                                <div class="f14px c_black bold_ex padding10px5px left-align">Your data settings on Grapevine</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="f15px c_light_black padding5px">To check more privacy settings on Grapevine, go to <span class="bold">settings</span>.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*userst_privacy-checkup-box1*@
+<div id="userst_privacy-checkup-box1" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        </header>
+    </div>
+
+    <div class="row">
+        <img height="150" width="200" class="coversize w100">
+        <div class="col s12">
+            <div class="f17px c_black bold_ex">Who can see what you share</div>
+            <div class="f15px c_light_black">We'll walk through the options to make sure that your settings are right for you.</div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Profile information</div>
+                </div>
+            </div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Posts</div>
+                </div>
+            </div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Blocking</div>
+                </div>
+            </div>
+        </div>
+        <div class="button_bottom-fx">
+            <div class="col s12">
+                <a href="#!" class="btn-small shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen">Continue</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*userst_privacy-checkup-box2*@
+<div id="userst_privacy-checkup-box2" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        </header>
+    </div>
+    <div class="row">
+        <img height="150" width="200" class="coversize w100">
+        <div class="col s12">
+            <div class="f17px c_black bold_ex">How to keep your account secure</div>
+            <div class="f15px c_light_black">We'll take you through some steps to help protect your account.</div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Turn on login alerts</div>
+                </div>
+            </div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Your password is OK</div>
+                </div>
+            </div>
+        </div>
+        <div class="button_bottom-fx">
+            <div class="col s12">
+                <a href="#!" class="btn-small shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen">Continue</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*userst_privacy-checkup-box3*@
+<div id="userst_privacy-checkup-box3" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        </header>
+    </div>
+    <div class="row">
+        <img height="150" width="200" class="coversize w100">
+        <div class="col s12">
+            <div class="f17px c_black bold_ex">How people can find you on Grapevine</div>
+            <div class="f15px c_light_black">We'll walk through the options to make sure that your settings are right for you.</div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Friend requests</div>
+                </div>
+            </div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Phoe number and email address</div>
+                </div>
+            </div>
+        </div>
+        <div class="button_bottom-fx">
+            <div class="col s12">
+                <a href="#!" class="btn-small shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen">Continue</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*userst_privacy-checkup-box4*@
+<div id="userst_privacy-checkup-box4" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        </header>
+    </div>
+    <div class="row">
+        <img height="150" width="200" class="coversize w100">
+        <div class="col s12">
+            <div class="f17px c_black bold_ex">Your data settings on Grapevine</div>
+            <div class="f15px c_light_black">We'll walk through the options to make sure that your settings are right for you.</div>
+            <div class="d-flex linkactive alignv mt8px-only">
+                <i class="fa fa-lock vam f20px c_light_black" aria-hidden="true"></i>
+                <div class="fg1 ml10px">
+                    <div class="f15px c_black">Apps and websites</div>
+                </div>
+            </div>
+        </div>
+        <div class="button_bottom-fx">
+            <div class="col s12">
+                <a href="#!" class="btn-small shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen">Continue</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*manage_yr_profile-about*@
+<div id="manage_yr_profile-about" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle user_friendname">About</div>
+        </header>
+        <div class="row">
+            <div class="col s12">
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Work</p>
+
+                    <a href="#!" class="d-flex   linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly</div>
+                            <div class="f15px c_light_black">December 27,2019- Present</div>
+                        </div>
+
+                    </a>
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Education</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Studied at future insitiute of er. and tech.</div>
+                            <div class="f15px c_light_black ">MCA</div>
+                            <div class="f14px c_ccc">Class of 2015</div>
+                            <div class="f14px c_ccc">BCA</div>
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex   linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Studied at GBTU</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex   linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Went to MG inter college</div>
+
+                        </div>
+
+                    </a>
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Places He's Lived</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Noida , India</div>
+                            <div class="f15px c_light_black ">Current City</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly </div>
+                            <div class="f15px c_light_black ">Hometown</div>
+
+                        </div>
+
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Contact Info</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">04587125698</div>
+                            <div class="f15px c_light_black ">Mobile</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly , India</div>
+                            <div class="f15px c_light_black ">Address</div>
+
+                        </div>
+
+                    </a>
+
+
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Basic Info</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Male</div>
+                            <div class="f15px c_light_black ">Gender</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">July 6,1991</div>
+                            <div class="f15px c_light_black ">Birthday</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Hindi and English Language</div>
+                            <div class="f15px c_light_black ">Language</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Hindu</div>
+                            <div class="f15px c_light_black ">Religious Views</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Non Political</div>
+                            <div class="f15px c_light_black ">Political views</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Women</div>
+                            <div class="f15px c_light_black ">Interested In</div>
+
+                        </div>
+
+                    </a>
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Other Name</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Veer sharma</div>
+                            <div class="f15px c_black">Nick name</div>
+                        </div>
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Relationship</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Single</div>
+                        </div>
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px">Family Members</p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">xyz friend name</div>
+                            <div class="bold f15px c_light_black">Newhew</div>
+                        </div>
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc border_none_last_a_fg1">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Check-Ins</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly</div>
+                            <div class="f15px c_light_black f15px ">Uttar pradesh</div>
+                            <div class="f15px c_light_black f14px">Visited on Aug 15,2019</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly</div>
+                            <div class="f15px c_light_black f15px ">Uttar pradesh</div>
+                            <div class="f15px c_light_black f14px">Visited on Aug 15,2019</div>
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1 borderbottom1pxed d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Bareilly</div>
+                            <div class="f15px c_light_black f15px ">Uttar pradesh</div>
+                            <div class="f15px c_light_black f14px">Visited on Aug 15,2019</div>
+
+                        </div>
+
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Sports</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Royal Challenges Banglore</div>
+                            <div class="f15px c_light_black f15px ">Sports Team</div>
+
+
+                        </div>
+
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Royal Challenges Banglore</div>
+                            <div class="f15px c_light_black f15px ">Sports Team</div>
+
+
+                        </div>
+
+                    </a>
+
+
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Movies</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Avengers</div>
+                            <div class="f15px c_light_black f15px ">About 7 year ago</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Avengers</div>
+                            <div class="f15px c_light_black f15px ">About 7 year ago</div>
+                        </div>
+                    </a>
+
+
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">TV Shows</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Comedy Circus</div>
+                            <div class="f15px c_light_black f15px ">About 7 year ago</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Comedy Circus</div>
+                            <div class="f15px c_light_black f15px ">About 7 year ago</div>
+                        </div>
+                    </a>
+
+
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Books</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Boook Name</div>
+                            <div class="f15px c_light_black f15px ">Book</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Cuurent Affaris</div>
+                            <div class="f15px c_light_black f15px ">interest</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Spider</div>
+                            <div class="f15px c_light_black f15px ">Book</div>
+                        </div>
+                    </a>
+
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Apps and Games</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                    </a><div class="fg1  d-flex alignv wrap w100_div">
+                        <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                            <div class="bold f17px c_black">Chess</div>
+                            <div class="f15px c_light_black f15px ">
+                                Local Business/div&gt;
+                            </div>
+                        </a>
+
+
+                    </div>
+                </section>
+                <section class="bottomborder_ccc">
+                    <p class="bold_ex f20px c_black   mtb5px d-flex alignv"><span class="fg1">Likes</span> <a href="#!" class="c_blue bold f17px waves-effect">See All</a></p>
+
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Web 2 tags </div>
+                            <div class="f15px c_light_black f15px ">Web designer</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="d-flex  linkactive paddding5px12px row mb0 borderbottom1pxed">
+                        <img height="40" width="40" class="circle vam coversize mr8px bgf6 mw40px" loadimg="">
+                        <div class="fg1  d-flex alignv wrap w100_div">
+                            <div class="bold f17px c_black">Web 2 tags </div>
+                            <div class="f15px c_light_black f15px ">Web designer</div>
+                        </div>
+                    </a>
+
+
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy-future_posts*@
+<div id="privacy-future_posts" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Future posts</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see your future posts?</div>
+                <div class="c_light_black f13px mtb8px">You decide who can see your posts each time you create a new post. Grapevine will use that audience for future posts unless you change it.</div>
+                <div class="future_posts-boxx border1pxccc">
+                    <div class="blue c_white f14px paddding5px12px">Post to Grapevine</div>
+                    <div class="paddding5px12px bold c_black f14px fg1 d-flex">
+                        <img src="/workplace_resfile/images/userphotoicon.jpg" style="width:50px;height:50px">
+                        <div class="ml10px c_light_black bold">Thakur Saurabh Chilwal <div class="f13px border1pxccc padding5px"><i class="fa fa-user" aria-hidden="true"></i>&nbsp;Friend&nbsp;<i class="fa fa-arrow-circle-down" aria-hidden="true"></i></div></div>
+                    </div>
+                    <div class="fut_podt-tooltip">
+                        <div>Choose who will see your next post.</div>
+                    </div>
+                    <a class="center-align bold_ex f14px btn_smt modal-trigger mtb8px d-block gotofeedsgroup" profile="Profile">TRY IN NOW</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_l-past_posts*@
+<div id="privacy_l-past_posts" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Limit past posts</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Limit who can see past posts on your timeline</div>
+                <div class="c_light_black f13px mtb8px">If you choose to limit your past posts, posts on your timeline that you've shared with Friends of friends, and Public posts, will only be shared with Friends. Anyone tagged in these posts, and their friends, may also still see these posts.</div>
+                <div class="c_light_black f13px mtb8px">If you want to change who can see a specific post, you can go to that post and choose a different audience.</div>
+            </div>
+            <div class="bordertop_ccc bottomborder_ccc">
+                <a href="#limit_past-post-modal" class="bold f14px modal-trigger mtb8px d-block paddding5px12px" style="color: #f00;">LIMIT PAST POSTS</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*limit_past-post-modal*@
+<div id="limit_past-post-modal" class="modal bottom-sheet brds15pxlrt mxhight90" tabindex="0" style="z-index: 1003; display: none; opacity: 0; bottom: -100%;">
+    <div class="modal-content padding5px-im">
+        <div class="grow1 modal-header">
+            <div class="flexgrow1 modal-header-title">
+                <div class="padding5px choose_color-apply">
+                    <div class="c_black f14px bold">Limit all past posts?</div>
+                    <div class="c_light_black f13px">You're about to limit all past posts on your timeline. The only way to undo this will be to change the audience of each post one at a time.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slideritem flexwrap swipe-me" style="overflow: hidden;">
+            <div class="" style="width:100%;">
+                <a class="bold f14px btn_smt modal-trigger d-block paddding5px12px mtb8px UpdateLimitPastPost" visibility="1"style="color: #f00;">Limit past posts</a>
+                <a class="bold f14px btn_smt modal-trigger d-block paddding5px12px mtb8px c_light_black UpdateLimitPastPost" visibility="0">Cancel</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@*privacy_following*@
+<div id="privacy_following" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Following</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see the people, Pages and lists you follow?</div>
+                <div class="c_light_black f13px mtb8px">Remember that the people you follow can see that you're following them.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="ActivityFollowing" class="ActivityFollowing" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="ActivityFollowing" class="ActivityFollowing" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger ExceptFriendsModal" param="Following">
+                        <input type="radio" name="ActivityFollowing" class="ActivityFollowing" visibility="5" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends except...<div class="c_light_black f13px">Don't show to some friends</div></div>
+                    </a>
+                    <div class="moretext" style="display: none;">
+                        <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger SpecificFriendsModal" param="Following">
+                            <input type="radio" name="ActivityFollowing" class="ActivityFollowing" visibility="6" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-user-o ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Specific friends<div class="c_light_black f13px">Only show to some friends</div></div>
+                        </a>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="radio" name="ActivityFollowing" class="ActivityFollowing" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                        </div>
+                    </div>
+                </div>
+                <a class="paddingl35px moreless-button paddingtb10px bottomborder_ccc d-block c_black bold">See more</a>
+            </div>
+
+            @*<script>
+                    $('.moreless-button').click(function () {
+                        $('.moretext').slideToggle();
+                        if ($('.moreless-button').text() == "See more") {
+                            $(this).text("See less")
+                        } else {
+                            $(this).text("See more")
+                        }
+                    });
+                </script>*@
+        </div>
+    </div>
+</div>
+
+@*story_privacy*@
+<div id="story_privacy" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Story Privacy</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see your story?</div>
+                <div class="c_black f14px bold mtb8px">Your story will be visible for 24 hours on Grapevine and Messenger. This setting doesn't apply to live videps you share to your story.</div>
+                <div class="c_black f14px bold mtb8px">Learn more about <a href="#messenger_conn-help" class="btn_smt modal-trigger">Messenger connections</a></div>
+            </div>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-globe vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Public</div>
+                    <div class="f14px c_light_black">Anyone on Grapevine or Messenger</div>
+                </div>
+                <div><input type="radio" name="ActivityStory" class="ActivityStory" visibility="3" style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </a>
+            @*<a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-snowflake-o vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Friends of friends</div>
+                    <div class="f14px c_light_black">Your Grapevine friends and connections</div>
+                </div>
+                <div><input type="radio" name="ActivityStory" class="ActivityStory" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;"></div>
+            </a>*@
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Friends</div>
+                    <div class="f14px c_light_black">Only your Grapevine friends</div>
+                </div>
+                <div><input type="radio" name="ActivityStory" class="ActivityStory" visibility="4" style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </a>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger CustomFriendsModal" param="ActivityStory">
+                <div>
+                    <i class="fa fa-pencil vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Custom</div>
+                    <div class="f14px c_light_black">Choose people to show your story to</div>
+                </div>
+                <div><input type="radio" name="ActivityStory" class="ActivityStory" visibility="8" style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </a>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger ExceptFriendsModal" param="ActivityStoryhidepeople">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Hide Story From</div>
+                </div>
+                <div><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@*custome_frnd-list*@
+<div id="custome_frnd-list" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Select Friends</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="fg1 d-flex alignv bottomborder_ccc">
+                <i class="fa fa-search ml10px mr8px" aria-hidden="true"></i>
+                <input type="text" placeholder="Search" style="margin: 0; border: none;">
+            </div>
+            <div class="paddding5px12px">
+                <a class="d-flex alignv c_black modal-trigger">
+                    <div>
+                        <img height="50" width="50" class="circle mr8px mw50px coversize">
+                    </div>
+                    <div class="fg1">
+                        <div class="c_black text_ellipse2lines ng-binding"> Akshata Padwal</div>
+                    </div>
+                    <div class=""><input type="checkbox" style="opacity: 1; position: relative;"></div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@*HELP CENTER*@
+<div id="messenger_conn-help" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Help Center</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12">
+
+        </div>
+    </div>
+</div>
+
+@*privacy_highlight-sett*@
+<div id="privacy_highlight-sett" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Highlights Settings</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see your highlights?</div>
+                <div class="c_black f14px bold mtb8px">Your highlights can be seen on your profile by the audience you choose here. Ths setting applies to all of your story highlights.</div>
+            </div>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-globe vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Public</div>
+                    <div class="f14px c_light_black">Anyone on Grapevine</div>
+                </div>
+                <div><input type="radio" name="ActivityHighlights" class="ActivityHighlights" visibility="3" style="opacity: 1; pointer-events:auto; position: relative;"></div>            </a>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-snowflake-o vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Friends</div>
+                    <div class="f14px c_light_black">Only your Grapevine friends</div>
+                </div>
+                <div><input type="radio" name="ActivityHighlights" class="ActivityHighlights" visibility="3" style="opacity: 1; pointer-events:auto; position: relative;"></div>            </a>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger CustomFriendsModal" param="ActivityHighlights">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Custom</div>
+                    <div class="f14px c_light_black">Choose people to show your highlights to</div>
+                </div>
+                <div><input type="radio" name="ActivityHighlights" class="ActivityHighlights" visibility="3" style="opacity: 1; pointer-events:auto; position: relative;"></div>            </a>
+            <a href="#!" class="d-flex alignv paddding5px12px c_black modal-trigger ExceptFriendsModal" param="ActivityHighLightshidepeople">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Hide Your Highlights From</div>
+                </div>
+                <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+            </a>
+            <div class="paddding5px12px mtb8px">
+                <a href="#s-a-stry-stteng" class="btn_smt modal-trigger">See All Story Settings</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*s-a-stry-stteng*@
+<div id="s-a-stry-stteng" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px"></div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <img src="/workplace_resfile/images/appdownloadscreen.png" class="w100 vam coversize">
+            <div class="paddding5px12px">
+                <div class="center-align f15px c_light_black">
+                    Choose who can see your stories, and manage your story arcgive.
+                </div>
+                <a href="#story_privacy" class="d-flex alignv c_black modal-trigger mtb8px">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Story privacy</div>
+                        <div class="f14px c_light_black">Control who can see your story.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+                <a href="#sharing_options" class="d-flex alignv mtb8px c_black modal-trigger">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Sharing options</div>
+                        <div class="f14px c_light_black">Control who can share your story.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+                <a href="#story_archive" class="d-flex alignv mtb8px c_black modal-trigger">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Story archive</div>
+                        <div class="f14px c_light_black">Save your stories automatically after they've disappeared.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+                <a href="#privacy-Story_highlight" class="d-flex alignv mtb8px c_black modal-trigger">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Story heighlights</div>
+                        <div class="f14px c_light_black">Decide who can see story highlights on your profile.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+                <a href="#stories_u-muted" class="d-flex alignv mtb8px c_black modal-trigger">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Stories you've muted</div>
+                        <div class="f14px c_light_black">Review people you've previously muted.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Sharing Options*@
+<div id="sharing_options" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Sharing Options</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <a href="#single-priv_acy" class="modal-trigger d-flex alignv bgfff border1pxccc brds5px paddding5px12px">
+                    <div class="f14px c_black bold_ex fg1">
+                        Allow others to share your public stories to their own story?
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+            </div>
+            <div class="paddding5px12px">
+                <a href="#sharing_op-tion" class="modal-trigger d-flex alignv bgfff border1pxccc brds5px paddding5px12px">
+                    <div class="f14px c_black bold_ex fg1">
+                        Allow people to share your stories if you mention them?
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*single-priv_acy*@
+<div id="single-priv_acy" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Privacy</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold">Allow others to share your public stories to their own story?</div>
+                <div class="c_light_black f13px mtb8px">Their story will include you full name and a link to your original story. They control who sees it.</div>
+            </div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bottomborder_ccc bordertop_ccc">
+                <div>
+                    <i class="fa fa-globe vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Public</div>
+                    <div class="f14px c_light_black">Anyone on Grapevine</div>
+                </div>
+                <div class=""><input type="radio" checked style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bottomborder_ccc">
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold ml10px ">No</div>
+                </div>
+                <div class=""><input type="radio" style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*sharing_op-tion*@
+<div id="sharing_op-tion" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Sharing options</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold">Allow others to share your public stories if you mention them?</div>
+                <div class="c_light_black f13px mtb8px">Their story will be visible for an additional 24 hours. They control who sees it.</div>
+            </div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bordertop_ccc bottomborder_ccc">
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Allow</div>
+                </div>
+                <div class=""><input type="radio" style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bottomborder_ccc">
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Don't allow</div>
+                </div>
+                <div class=""><input type="radio" checked style="opacity: 1; pointer-events:auto; position: relative;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Story Archive*@
+<div id="story_archive" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Story Archive</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Save Stories to Archive</div>
+                <div class="c_light_black f13px mtb8px">Turn on Archive to save your stories automatically after they disappear. Only you can see your Story Archive.</div>
+            </div>
+            <div class="paddding5px12px">
+                <div class="d-flex">
+                    <div class="fg1 c_black f14px">Save to Archive</div>
+                    <div class="switch">
+                        <label checked="">
+                            <input type="checkbox" checked="">
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy-Story_highlight*@
+<div id="privacy-Story_highlight" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Highlights Settings</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see your highlights?</div>
+                <div class="c_black f14px bold mtb8px">Your highlights can be seen on your profile by the audience you choose here. Ths setting applies to all of your story highlights.</div>
+            </div>
+            <a class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-globe vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Public</div>
+                    <div class="f14px c_light_black">Anyone on Grapevine</div>
+                </div>
+                <div class=""><input type="checkbox" style="opacity: 1; position: relative;"></div>
+            </a>
+            <a class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-snowflake-o vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Friends</div>
+                    <div class="f14px c_light_black">Only your Grapevine friends</div>
+                </div>
+                <div class=""><input type="checkbox" checked="" style="opacity: 1; position: relative;"></div>
+            </a>
+            <a href="#custome_frnd-list" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Custom</div>
+                    <div class="f14px c_light_black">Choose people to show your highlights to</div>
+                </div>
+                <div class=""><input type="checkbox" style="opacity: 1; position: relative;"></div>
+            </a>
+            <a href="#custome_frnd-list" class="d-flex alignv paddding5px12px c_black modal-trigger">
+                <div>
+                    <i class="fa fa-users vam" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black bold">Hide Your Highlights From</div>
+                </div>
+                <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@*STORY YOU'VE MUTED*@
+<div id="stories_u-muted" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Stories You've Muted</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Muted Stories</div>
+                <div class="c_light_black f13px mtb8px">Only you can see when you mute or unmute someone's story.</div>
+            </div>
+            <div class="bottomborder_ccc bordertop_ccc paddding5px12px">
+                <div class="c_light_black f14px center-align">You haven't muted any stories. If you do, they'll show up here.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_frind-rqst*@
+<div id="privacy_frind-rqst" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Friend request</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px f14px bold bordertop_ccc">Who can send you friend requests?</div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bordertop_ccc bottomborder_ccc">
+                <input type="radio" name="FriendRequest" class="FriendRequest" visibility="3"  style="opacity: 1; position: relative;pointer-events:auto;">
+                <div>
+                    <i class="fa fa-globe vam ml10px" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black">Everyone<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                </div>
+            </div>
+            <div class="d-flex alignv paddding5px12px c_black modal-trigger bottomborder_ccc">
+                <input type="radio" name="FriendRequest" class="FriendRequest" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;">
+                <div>
+                    <i class="fa fa-users vam ml10px" aria-hidden="true"></i>
+                </div>
+                <div class="fg1 ml10px ">
+                    <div class="f14px c_black">Friends of friends<div class="c_light_black f13px">Your friend of friends</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_frnd-lst*@
+<div id="privacy_frnd-lst" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Friend list</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see your friends list?</div>
+                <div class="c_light_black f13px mtb8px">Remember that your friends control who can see their friendships on their own timelines. If people can see your friendship on another timeline, they'll be able to see it in News Feed, search and other places on Grapevine. If you set this to Only me, only you will be able to see your full friends list on your timeline. Other people will only see mutual friends.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="FriendList" class="FriendList" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="FriendList" class="FriendList" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger ExceptFriendsModal" param="FriendsList">
+                        <input type="radio" name="FriendList" class="FriendList" visibility="5" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends except...<div class="c_light_black f13px">Don't show to some friends</div></div>
+                    </a>
+                    <div class="moretext" style="display: none;">
+                        <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger SpecificFriendsModal" param="FriendsList">
+                            <input type="radio" name="FriendList" class="FriendList" visibility="6" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-user-o ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Specific friends<div class="c_light_black f13px">Only show to some friends</div></div>
+                        </a>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="radio" name="FriendList" class="FriendList" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                        </div>
+                    </div>
+                </div>
+                <a class="paddingl35px moreless-button paddingtb10px bottomborder_ccc See_all d-block c_black bold">See more</a>
+            </div>
+
+        </div>
+    </div>
+
+    @*alllist-show*@
+    <div id="alllist-show" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 mr8px">
+                    <div class="c_black f15px">All lists</div>
+                </div>
+            </header>
+        </div>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="paddding5px12px">
+                    <div class="f15px c_black bold_ex">Who can see your friends list?</div>
+                    <div class="c_light_black f13px mtb8px">Remember that your friends control who can see their friendships on their own timelines. If people can see your friendship on another timeline, they'll be able to see it in News Feed, search and other places on Grapevine. If you set this to Only me, only you will be able to see your full friends list on your timeline. Other people will only see mutual friends.</div>
+                </div>
+                <div>
+                    <div>
+                        <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Close friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Class mat<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_email-add*@
+<div id="privacy_email-add" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Email address</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can look you up using the email address you provide?</div>
+                <div class="c_light_black f13px mtb8px">This applies to people who can't see your address on your profile.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyEmail" class="PrivacyEmail" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Everyone<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyEmail" class="PrivacyEmail" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends of friends<div class="c_light_black f13px">Your friends of friends</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyEmail" class="PrivacyEmail" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyEmail" class="PrivacyEmail" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_ph-no*@
+<div id="privacy_ph-no" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Phone number</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can look you up using the phone number you provide?</div>
+                <div class="c_light_black f13px mtb8px">This applies to people who can't see your phone number on your profile.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyPhoneNum" class="PrivacyPhoneNum" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Everyone<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyPhoneNum" class="PrivacyPhoneNum" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends of friends<div class="c_light_black f13px">Your friends of friends</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyPhoneNum" class="PrivacyPhoneNum" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="PrivacyPhoneNum" class="PrivacyPhoneNum" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*privacy_srh-eng-rslt*@
+<div id="privacy_srh-eng-rslt" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Search engine result</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Do you want search engines outside Grapevine to link to your profile?</div>
+                <div class="c_light_black f13px mtb8px">When this setting is on, search engines can link to your profile in their result. This helps people find you more easily.</div>
+            </div>
+            <div class="bottomborder_ccc bordertop_ccc paddding5px12px">
+                <div class="fg1 d-flex grapevine_badges-i-t">
+                    <div class="c_black f14px">Allow search engines outside of Grapevine to link to your Profile</div>
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="PrivacySearchEngine" style="pointer-events:auto;">
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*face recognition*@
+<div id="userst_face_recognition" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Face recognition</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <a href="#messenger_conn-help" class="paddding5px12px modal-trigger d-block">
+                <div class="f14px c_black bold">This setting allows Grapevine to recognise whether you're in a photo or video. For more information about how and when we recognise you, visit the Help Centre.</div>
+            </a>
+            <div class="bgccc paddding5px12px">
+                <div class="c_black f14px bold">Face Recognitio</div>
+            </div>
+            <a href="#face_re-cognation2" class="paddding5px12px modal-trigger d-block">
+                <div class="fg1 d-flex grapevine_badges-i-t">
+                    <div class="c_black f14px">Do you want Grapevine to be able to recognise you in photo and videos?<div class="c_light_black f13px">Yes</div></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@*face_re-cognation2*@
+<div id="face_re-cognation2" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Face recognition</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold">Do you want Grapevine to be able to recognise you in photo and videos</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="checkbox" checked="" style="opacity: 1; position: relative;">
+                        <div class="c_black f15px ml10px">Yes</div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="checkbox" style="opacity: 1; position: relative;">
+                        <div class="c_black f15px ml10px">No</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Timeline & Tagging*@
+<div id="userst_timeline_tagging" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Timeline & Tagging</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px bgccc"><div class="f14px c_black bold">Timeline</div></div>
+            <a href="#post-on_timeline" class="paddding5px12px d-flex mtb10px modal-trigger">
+                <div class="f15px c_black fg1">Who can post on your timeline?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TimelineWhoCanPostVID===4">Friends</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TimelineWhoCanPostVID===7">Only Me</div></div>
+            </a>
+            <a href="#post-on_timeline2" class="paddding5px12px d-flex mtb10px modal-trigger">
+                <div class="f15px c_black fg1">Who can see what others post on your timeline?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TimelineWhoCanSeeVID===3">Public</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TimelineWhoCanSeeVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TimelineWhoCanSeeVID===5">Except Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TimelineWhoCanSeeVID===6">Specific Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TimelineWhoCanSeeVID===7">Only Me</div></div>
+            </a>
+            <a href="#post-on_timeline3" class="paddding5px12px d-flex modal-trigger mtb10px">
+                <div class="f15px c_black fg1">Allow others to share your posts to their story?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TimelineAllowOtherstoshareyourPosts===true">On</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TimelineAllowOtherstoshareyourPosts===false">Off</div></div>
+            </a>
+            <div class="paddding5px12px bgccc"><div class="f14px c_black bold">Tagging</div></div>
+            <a href="#tags-on_tagging" class="paddding5px12px d-flex modal-trigger mtb10px">
+                <div class="f15px c_black fg1">Who can see posts that you're tagged in on your timeline?<div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingWhoCanseepostsVID===3">Public</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingWhoCanseepostsVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingWhoCanseepostsVID===5">Except Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingWhoCanseepostsVID===6">Specific Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingWhoCanseepostsVID===7">Only Me</div></div>
+            </a>
+            <a href="#tags-on_tagging2" class="paddding5px12px d-flex modal-trigger mtb10px">
+                <div class="f15px c_black fg1">When you're tagged in a post, who do you want to add to the audience of the post if they can't already see it?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].TaggingAudienceVID===4">Friends</div><div class="c_light_black f13px" ng-if="GetPrivacySettings[0].TaggingAudienceVID===7">Only Me</div></div>
+            </a>
+            <div class="paddding5px12px bgccc"><div class="f14px c_black bold">Review</div></div>
+            <a href="#tag_review" class="paddding5px12px d-flex modal-trigger mtb10px">
+                <div class="f15px c_black fg1">Review tags that people add to your posts before the tags appear on Grapevine?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].ReviewTagsPeopleAdd===false">Off</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].ReviewTagsPeopleAdd===true">On</div></div>
+            </a>
+            <a href="#timeline_review" class="paddding5px12px d-flex modal-trigger mtb10px">
+                <div class="f15px c_black fg1">Review posts that you're tagged in before the posts appear on your timeline?<div class="c_light_black f13px"ng-if="GetPrivacySettings[0].ReviewTaggedinPosts===false">Off</div><div class="c_light_black f13px"ng-if="GetPrivacySettings[0].ReviewTaggedinPosts===true">On</div></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@*post on timeline*@
+<div id="post-on_timeline" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Posts on timeline</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can post on your timeline?</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="CanPostTimeline" class="CanPostTimeline" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="CanPostTimeline" class="CanPostTimeline" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*post on timeline 2*@
+<div id="post-on_timeline2" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Posts on timeline</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see what others post on your timeline?</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="SeePostTimeline" class="SeePostTimeline" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="SeePostTimeline" class="SeePostTimeline" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="SeePostTimeline" class="SeePostTimeline" visibility="5" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends eccept...<div class="c_light_black f13px">Don't show to some friends</div></div>
+                    </div>
+                        <a  href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger ExceptFriendsModal" param="PostTimeline">
+                            <input type="radio" name="SeePostTimeline" class="SeePostTimeline" visibility="6" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-user-o ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Specific friends<div class="c_light_black f13px">Only show to some friends</div></div>
+                        </a>
+                        <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger SpecificFriendsModal" param="PostTimeline">
+                            <input type="radio" name="SeePostTimeline" class="SeePostTimeline" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                            <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                        </a>
+                </div>
+                <a class="paddingl35px morelesss-button paddingtb10px bottomborder_ccc See_all d-block c_black bold">See more</a>
+            </div>
+
+            @*<script>
+                            //$(document).on("click", ".morelesss-button", function () {
+                            //    if ($('.moretexts').is(":visible") == true && !$(this).hasClass("openmymodal")) {
+                            //        $(".moretexts").slideUp();
+                            //        $(this).text("See all")
+
+                            //    }
+                            //    else if ($(this).hasClass("openmymodal")) {
+                            //        $(".moretexts").slideDown();
+                            //        $("#alllist-showw").modal('open')
+                            //    }
+                            //    else {
+                            //        $(".moretexts").slideDown();
+                            //        $(this).addClass("openmymodal")
+                            //        $(this).text("See all")
+                            //    }
+                            //})
+
+            </script>*@
+        </div>
+    </div>
+    @*alllist-show*@
+    <div id="alllist-showw" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 mr8px">
+                    <div class="c_black f15px">All lists</div>
+                </div>
+            </header>
+        </div>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="paddding5px12px">
+                    <div class="f15px c_black bold_ex">Who can see what others post on your timeline?</div>
+                </div>
+                <div>
+                    <div>
+                        <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Close friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Class mat<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*post-on_timeline 3*@
+<div id="post-on_timeline3" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Privacy</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold_ex">Allow others to share your posts to their story?</div>
+                <div>If you create a public post, anyone on Grapevine can share it to their story. If you tag someone in any post, they can share it to their story. Their story will include you full name and a link to your post, and will be visible for 24 hours. They control who sees it.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex paddding5px12px alignv">
+                        <div class="fg1">
+                            <div class="c_black f15px ml10px">Yes</div>
+                        </div>
+                        <input type="radio" name="OtherstoshareyourPosts" class="OtherstoshareyourPosts" visibility="1" style="opacity: 1; position: relative;pointer-events:auto;">
+                    </div>
+                    <div class="bottomborder_ccc d-flex paddding5px12px alignv">
+                        <div class="fg1">
+                            <div class="c_black f15px ml10px">No</div>
+                        </div>
+                        <input type="radio" name="OtherstoshareyourPosts" class="OtherstoshareyourPosts" visibility="0" style="opacity: 1; position: relative;pointer-events:auto;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*tags-on_tagging*@
+<div id="tags-on_tagging" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Tags on timeline</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f15px c_black bold_ex">Who can see posts that you'r tagged in on your timeline?</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="TagPostTimeline" class="TagPostTimeline" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public<div class="c_light_black f13px">Anyone on or off Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="TagPostTimeline" class="TagPostTimeline" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="TagPostTimeline" class="TagPostTimeline" visibility="5" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends eccept...<div class="c_light_black f13px">Don't show to some friends</div></div>
+                    </div>
+                    <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger ExceptFriendsModal" param="TagTimeline">
+                        <input type="radio" name="TagPostTimeline" class="TagPostTimeline" visibility="6" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-user-o ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Specific friends<div class="c_light_black f13px">Only show to some friends</div></div>
+                    </a>
+                    <a href="#!" class="bottomborder_ccc d-flex fg1 paddding5px12px alignv modal-trigger SpecificFriendsModal" param="TagTimeline">
+                        <input type="radio" name="TagPostTimeline" class="TagPostTimeline" visibility="7" style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                    </a>
+                </div>
+                <a class="paddingl35px morelesss-buttons paddingtb10px bottomborder_ccc See_all d-block c_black bold">See more</a>
+            </div>
+
+            <script>
+
+
+            </script>
+        </div>
+    </div>
+    @*alllist-show*@
+    <div id="alllist-showws" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 mr8px">
+                    <div class="c_black f15px">All lists</div>
+                </div>
+            </header>
+        </div>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="paddding5px12px">
+                    <div class="f15px c_black bold_ex">Who can see what others post on your timeline?</div>
+                </div>
+                <div>
+                    <div>
+                        <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-globe ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Close friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Class mat<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                        <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                            <input type="checkbox" style="opacity: 1; position: relative;">
+                            <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                            <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your custom list</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*tags-on_tagging 2*@
+<div id="tags-on_tagging2" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Tagging</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold_ex">When you're tagged in a post, who do you want to add to the audience of the post if they can't already see it?</div>
+                <div class="f13px c_light_black">They'll be able to see these posts in places such as News Feed and search.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="TagSeePost" class="TagSeePost" visibility="4"  style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-users ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends<div class="c_light_black f13px">Your friends on Grapevine</div></div>
+                    </div>
+                    <div class="bottomborder_ccc d-flex fg1 paddding5px12px alignv">
+                        <input type="radio" name="TagSeePost" class="TagSeePost" visibility="7"  style="opacity: 1; position: relative;pointer-events:auto;">
+                        <i class="fa fa-lock ml10px vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Only me<div class="c_light_black f13px">Only me</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*tag_review*@
+<div id="tag_review" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Tag Review</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold_ex">Review tags that people add to your posts before the tag appear on Grapevine?</div>
+                <div class="f13px c_light_black">If someone who you aren't friends with adds a tag to your post, you'll still be asked to review it.</div>
+                <div class="f13px c_light_black mtb5px">Remember: When you approve a tag, the person tagged and their friends may be able to see your post.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc paddding5px12px">
+                        <div class="d-flex fg1 mtb5px alignv">
+                            <div class="fg1 c_black f14px">Tag review</div>
+                            <div class="switch">
+                                <label checked="">
+                                    <input type="checkbox" id="ReviewAddPeople">
+                                    <span class="lever"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*timeline_review*@
+<div id="timeline_review" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Timeline Review</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold_ex">Review posts that you're tagged in before the posts appear on your timeline?</div>
+                <div class="f13px c_light_black">Note: This only controls what's allowed on your timeline. Posts you're tagged in still appear in search, News Feed and other places on Grapevine.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="bordertop_ccc bottomborder_ccc paddding5px12px">
+                        <div class="d-flex fg1 mtb5px alignv">
+                            <div class="fg1 c_black f14px">Timeline review</div>
+                            <div class="switch">
+                                <label checked="">
+                                    <input type="checkbox" id="ReviewPost">
+                                    <span class="lever"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Public Posts*@
+<div id="userst_public-posts" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            @*<div class="fg1 mr8px">
+                    <div class="c_black f15px">Public Posts</div>
+                </div>*@
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="mtb12px f15px bold_ex c_black">Public Posts</div>
+                <div class="f14px c_black bold mtb10px">Who can Follow Me</div>
+                <div class="f13px c_black mtb5px">Followers see your posts in News Feed. Friends follow your posts by default, but you can also allow people who are not your friends to follow your public posts. Use this setting to choose who can follow you.</div>
+                <div class="f13px c_black mtb5px">Each time you post, you choose which audience you want to share with.</div>
+                <div class="f13px c_black mtb5px">This setting doesn't apply to people who follow you on Marketplace and in buy-and-sell groups. You can manage those settings on Marketplace.</div>
+            </div>
+            <div class="paddding5px12px">
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public</div>
+                    </div>
+                    <input type="radio" name="PublicPost" class="PublicPost" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends</div>
+                    </div>
+                    <input type="radio" name="PublicPost" class="PublicPost" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="f14px c_black bold mtb10px">Public Post Comments</div>
+                <div class="f13px c_black mtb5px">Choose who is allowed to comment on your posts. Remember that in addition to who you choose here, anyone tagged in a post and their friends may be able to comment, too.</div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public</div>
+                    </div>
+                    <input type="radio" name="PublicPostComment" class="PublicPostComment" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends of friends</div>
+                    </div>
+                    <input type="radio" name="PublicPostComment" class="PublicPostComment" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends</div>
+                    </div>
+                    <input type="radio" name="PublicPostComment" class="PublicPostComment" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="f14px c_black bold mtb10px">Public Profile Info</div>
+                <div class="f13px c_black mtb5px">Manage who can like or comment on profile information that is always public, including your profile pictures, profile videos, cover photos, featured photos and updates to your short bio.</div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Public</div>
+                    </div>
+                    <input type="radio" name="PublicProfileInfo" class="PublicProfileInfo" visibility="3" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends of friends</div>
+                    </div>
+                    <input type="radio" name="PublicProfileInfo" class="PublicProfileInfo" visibility="9" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="bottomborder_ccc alignv d-flex paddingtb10px">
+                    <div class="fg1 d-flex alignv">
+                        <i class="fa fa-globe vam" aria-hidden="true"></i>
+                        <div class="c_black f15px ml10px">Friends</div>
+                    </div>
+                    <input type="radio" name="PublicProfileInfo" class="PublicProfileInfo" visibility="4" style="opacity: 1; position: relative;pointer-events:auto;">
+                </div>
+                <div class="mtb10px">
+                    <div class="d-flex fg1 mtb5px alignv">
+                        <div class="fg1 c_black f14px bold">Comment Ranking</div>
+                        <div class="switch">
+                            <label>
+                                <input type="checkbox" id="PublicCommentRanking">
+                                <span class="lever"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*BLOCKING*@
+<div id="userst_blocking" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Blocking</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="f14px c_black bold_ex">Blocked people</div>
+                <div class="f13px c_light_black mtb5px">Once you've blocked someone, that person can do longer see things you post on your Timeline, tag you, invite you to events or groups, start a conversation with you or add you as a friend. This doesn't include apps, games or groups you both participate in.</div>
+            </div>
+            <div>
+                <div>
+                    <div class="paddding5px12px">
+                        <a href="#add-t-block-list" class="d-flex mtb12px alignv modal-trigger">
+                            <i class="fa fa-plus blue c_white padding7px10px" aria-hidden="true"></i>
+                            <div class="fg1 ml10px bold f14px">ADD TO BLOCKED LIST</div>
+                        </a>
+                        <a href="#unblock_modal" class="waves-effect waves-light modal-trigger d-flex mtb12px alignv">
+                            <img height="50" width="50" class="coversize">
+                            <div class="fg1 ml10px bold f15px c_black">Abhishek Sharma</div>
+                            <div class="c_light_black f14px">UNBLOCK</div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*add-t-block-list*@
+<div id="add-t-block-list" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="searchbar round bged fg1 mr8px">
+                <input type="text" placeholder="Type a name or email address"><i class="material-icons searchicon">search</i>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@*UNBLOCK MODAL*@
+<div id="unblock_modal" class="modal">
+    <div class="modal-content">
+        <div class="f15px c_black bold">Unblock Abhishek Sharma?</div>
+        <div class="c_light_black f14px mtb12px">If you unlock Abhishek Sharma, he may be able to see your Timeline or contact you, depending on your settings.</div>
+        <div class="c_light_black f14px mtb12px">Tags that you add Abhishek Sharma previously added to each other may be restored.</div>
+        <div class="c_light_black f14px mtb12px">You'll have to wait 48 hours if you want to block Abhishek Sharma again.</div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex alignv paddding5px12px">
+            <a class="fg1 bold c_light_black f14px left-align">CANCEL</a>
+            <a class="bold f14px">UNBLOCK</a>
+        </div>
+    </div>
+</div>
+
+@*LOCATION SETTINGS*@
+<div id="userst_location" class="modal right-sheet bgccc">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Location Settings</div>
+            </div>
+            <div class="bold f15 mr8px c_black"><i class="fa fa-search" aria-hidden="true"></i></div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="">
+                <a href="#location_access" class="d-flex alignv bgfff c_black modal-trigger paddding5px12px">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Location access</div>
+                        <div class="f14px c_light_black">Control when Grapevine can access this device's precise location with location services and background location.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+                <a href="#location_history" class="d-flex alignv c_black modal-trigger mtb8px paddding5px12px bgfff">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Location history</div>
+                        <div class="f14px c_light_black">View and manage your location history.</div>
+                    </div>
+                    <div class=""><i class="fa fa-angle-right" aria-hidden="true"></i></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Location Access*@
+<div id="location_access" class="modal right-sheet bgccc">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Location access</div>
+            </div>
+            <div class="bold f15 mr8px c_black"><i class="fa fa-search" aria-hidden="true"></i></div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="">
+                <div class="mtb8px f14px c_light_black paddding5px12px">Device settings</div>
+                <a href="#location_services-modal" class="d-flex alignv bgfff c_black waves-effect waves-ligh modal-trigger paddding5px12px">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Location services</div>
+                        <div class="f14px c_light_black">Allow Grapevine to access this device's precise location.</div>
+                    </div>
+                    <div class="f15 c_black">Off</div>
+                </a>
+                <a href="#loc-access_learn_more" class="d-flex alignv c_black modal-trigger mtb8px paddding5px12px bgfff">
+                    <div class="fg1">
+                        <div class="f14px c_black bold">Learn More</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Location services-MODAL*@
+<div id="location_services-modal" class="modal">
+    <div class="modal-content">
+        <div class="f15px c_black bold c_blue">Allow Grapevine to access your location?</div>
+        <div class="c_black f14px mtb12px">Grapevine user this to provide more relevant and personalised experiences, such as helping you to check in, find local events and get better ads.</div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex alignv paddding5px12px">
+            <a class="fg1 bold c_light_black f14px left-align">Deny</a>
+            <a class="bold f14px">Allow</a>
+        </div>
+    </div>
+</div>
+
+@*LEARN MORE LOCATION ACCESS*@
+<div id="loc-access_learn_more" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Learn More</div>
+            </div>
+            <div class="bold f15 mr8px c_black"><i class="fa fa-search" aria-hidden="true"></i></div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="mtb8px f15px c_black bold">Learn more about your Android location settings</div>
+                <div class="f14px c_black">Location services</div>
+                <div class="f14px c_light_black">................................................</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Location History*@
+<div id="location_history" class="modal right-sheet bgccc">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px">Location history</div>
+            </div>
+            <div class="bold f15 mr8px c_black"><i class="fa fa-search" aria-hidden="true"></i></div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Active Status*@
+<div id="userst_active-status" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 mr8px">
+                <div class="c_black f15px center-align">Active Status</div>
+            </div>
+        </header>
+    </div>
+    <div class="row">
+        <div class="col s12 padddingno">
+            <div class="paddding5px12px">
+                <div class="mtb10px">
+                    <div class="d-flex fg1 mtb5px alignv">
+                        <div class="fg1 c_black f14px bold">Comment Ranking</div>
+                        <div class="switch">
+                            <label checked="">
+                                <input type="checkbox" checked>
+                                <span class="lever"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="f_14 c_light_black mtb10px">Your friends and contacts will see when you're active or were recently active. You'll appear active or recently active unless you turn off the setting wherever you're using Messanger or Grapevine. You'll also see when your friends and contacts are active or were recently active.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*END Privacy*@
+
+    <div id="Privacyfriendsexcept" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Friends Except...</div>
+
+            </header>
+            <div class="row stickytop bgfff" style="top:53px">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterFriendsExcept" *@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterFriendsExceptclear"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="FriendsExceptList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="PrivacyFriendsExcept" name="Except">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle.trim()}}</div>
+
+
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+
+
+        </div>
+
+    </div>
+    <div id="Privacyspecificfriends" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Specific Friends</div>
+
+            </header>
+            <div class="row stickytop bgfff" style="top:53px">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterSpecificFriendsList" *@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterSpecificFriendsListclear"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="SpecificFriendsList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="PrivacySpecificFriends" name="Specific">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle.trim()}}</div>
+
+
+                        </div>
+                    </div>
+                </a>
+               
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+    <div id="PrivacyCustomfriends" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Custom Friends</div>
+
+            </header>
+            <div class="row stickytop bgfff" style="top:53px">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterSpecificFriendsList" *@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterSpecificFriendsListclear"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="CustomFriendsList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="PrivacyCustomFriends" name="Custom">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle.trim()}}</div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+   
+

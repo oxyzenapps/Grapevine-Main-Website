@@ -1,0 +1,50 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="addSubscribedBotCtrl">
+    <div class="row padding10px">
+        <div class="col s12 offset-l4 col l4">
+            <div class="center-align mb10px"  ng-if="!details.description">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="actualsize vam mb10px" height="150">
+            </div>
+            <!--<div class="grey-text  d-flex brds10px padding10px border1pxed    alignv text-darken-1 mb10px" ng-if="details.description">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+            </div>-->
+            <form name="FormGroup" novalidate>
+                
+                <div class="mb20px">
+                    <div class="select-in-box mb10px">
+                        <label class="select-in-box-label">BOT   </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">{{edit ? details.description:' Choose BOT'}} </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.botList}">expand_more</i>
+                        </a>
+                        <select title="BOT " class="wrap-in-element" add-invalid-class ng-change="getBotAvatarList(addForm.BOTID)" ng-model="addForm.BOTID" required>
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.BOTTypeID == x.botId" ng-repeat="x in botList" value="{{x.botId}}">{{x.description}}</option>
+
+                        </select>
+                    </div>
+                    <div class="select-in-box mb10px {{addForm.BOTID > 0  ? '':'disabled'}}" ng-if="!loader.avatarList">
+                        <label class="select-in-box-label">BOT  Avatar </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">{{edit ? details.avatarname:' Choose BOT Avatar '}} </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.avatarList}">expand_more</i>
+                        </a>
+                        <select title="BOT  Avatar" class="wrap-in-element" add-invalid-class ng-model="addForm.BOTAvatarID" required>
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.BOTTypeID == x.avatarid" ng-repeat="x in avatarList" value="{{x.avatarid}}">{{x.avatarname}}</option>
+
+                        </select>
+                    </div>
+                    
+                </div>
+
+
+                <div class="  right-align">
+                    <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="save()">{{edit ? 'Update':'Save'}}  </button>
+                    <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+ 
+</div>

@@ -1,0 +1,26 @@
+﻿<div class="d-flex flex_col h100vh" ng-controller="botCtrl">
+
+    <header class="d-flex alignv blue padding10px white-text stickytop mb10px">
+        <button class="point-flex material-icons box35px waves-effect waves-hover bgnone mr10px white-text  border_none circle mw35px">arrow_back</button>
+        <img src="/workplace_resfile/images/icons/chatBot.png" class="box35px mw35px mr10px vam">
+        <div class="fg1 f20px">BOT's</div>
+    </header>
+    <div class="row w100 fg1 mb0-im upwardeffect overflow_auto">
+        <div class="col s12 l6 offset-l3 h100per ">
+            <app-my-bots ng-if="activeTab ==1"></app-my-bots>
+            <app-subscribed-bots ng-if="activeTab ==2"></app-subscribed-bots>
+          
+        </div>
+
+
+    </div>
+    <div class="row w100  mb0-im   white z-depth-1 ">
+        <div class="col s12 l6 offset-l3 ">
+            <div class="d-flex  alignv padding10px5px f15px scroll_start_div overflow_auto w100">
+                <a ng-click="tabChange(1)" class="{{activeTab == 1 ? 'blue-text blue lighten-5':'grey-text text-darken-2'}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><div>My BOT's</div></a>
+                <a ng-click="tabChange(2)"  class="{{activeTab == 2 ? 'blue-text blue lighten-5':'grey-text text-darken-2'}}   point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><div >Subscribed BOT's </div></a>
+            </div>
+        </div>
+    </div>
+</div>
+

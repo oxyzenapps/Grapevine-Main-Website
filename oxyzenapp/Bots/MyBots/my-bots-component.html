@@ -1,0 +1,48 @@
+﻿<div class="h100per paddingtb10px white upwardeffect" ng-controller="myBotsCtrl">
+    <div class="row">
+        <div class="col s12">
+
+            <div class="right-align mb20px">
+                <a href="#addBot"  class="btn blue"><i class="material-icons left">add</i> New</a>
+            </div>
+
+            <div>
+                <div class="row padding5px">
+                    <div class="col s12">
+                        <div class="h50vh" loader ng-if="loader.list"></div>
+                        <div class="h50vh" ng-if="list.length == 0" no-data></div>
+                       
+                       <div class="z-depth-1 mb10px" ng-repeat="x in list" ng-if="!loader.list">
+                            <div class="padding5px10px grey lighten-3 borderbottom1pxed d-flex alignv">
+                                <div class="fg1 ">
+                                    <div class="bold_ex">{{x.description}} </div>
+
+                                    <div class="f13px grey-text text-darken-2">{{x.bottype}}</div>
+                                </div>
+
+                                <a href="#addBot" ng-click="edit(x)" class="point-flex material-icons box35px waves-effect waves-hover   blue-text ml10px    border_none circle mw35px">edit</a>
+
+                                <button ng-click="delete(x)" class="point-flex material-icons box35px waves-effect waves-hover red-text ml10px  border_none circle mw35px">delete</button>
+                                <a href="#botSetting" ng-click="setDataInService(x)" class="point-flex material-icons box35px waves-effect waves-hover   grey-text text-darken-2 ml10px    border_none circle mw35px ">settings</a>
+                            </div>
+                            <a href="#botAvatar" ng-click="setDataInService(x)" class="d-flex fc_inherit alignv waves-effect padding10px linkactive">
+                                <div class="fg1">BOT Avatar</div>
+                                <i class="material-icons blue-text">chevron_right</i>
+                            </a>
+                            <a href="#botTemplate" ng-click="setDataInService(x)" class="d-flex fc_inherit alignv waves-effect padding10px  linkactive">
+                                <div class="fg1">BOT Template</div>
+                                <i class="material-icons blue-text">chevron_right</i>
+                            </a>
+                            <a href="#botDailogFlow" ng-click="setDataInService(x)" class="d-flex fc_inherit alignv waves-effect padding10px linkactive">
+                                <div class="fg1">BOT Dailog Flow</div>
+                                <i class="material-icons blue-text">chevron_right</i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

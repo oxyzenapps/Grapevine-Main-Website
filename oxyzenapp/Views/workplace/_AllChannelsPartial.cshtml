@@ -1,0 +1,95 @@
+﻿<div class="d-flex alignv w100 white padding5px10px">
+    <div class="fg1">
+        <div href="#!" class="drpselect waves-effect d-flex-inline  alignv GetSortItems" participanttypeid="9" grouplist="GroupPopUp"><div class="fg1">Latest Activity</div> <i class="fa fa-angle-down ml5px"></i></div>
+
+    </div>
+    @*<div class="c_light_black ml8px f18px flexgrow1 ParticipantTypes" id="ParticipantTypes">Your Workteams</div>*@
+<a href="#!"class="box35px mw35px waves-effect blue-text  f20px point-flex circle RefreshAllgroups"><i class="fa fa-refresh vam"></i> </a>
+
+
+
+</div>
+@*<div class="broadcast_on_linkboardmsgbtn d-none">
+    <div class="d-flex alignv padding5px borderbottom1pxed d-none ">
+        <div class="fg1">
+            <a href="#createnewgroup" class="modal-trigger bold c_blue waves-effect waves-light mr5px CreateNewGroup">   New Group </a>
+        </div>
+        <a href="#messages_broadcasting" class="modal-trigger c_blue  waves-effect waves-light mr5px bold GetAllBroadCastList">
+            Broadcast List
+        </a>
+        <span class="mlr4px">|</span>
+        <a href="#calllog" class="modal-trigger c_blue  waves-effect waves-light mr5px bold GetAllCallLogs" FeedChannelID="0">
+            Calls
+        </a>
+        <span class="mlr4px">|</span>
+        <a href="#preferences_onmsg" class="modal-trigger c_blue   waves-effect waves-light mr5px bold" onclick='$(".StarredMessageChannel").attr("LabelledFrom", "Preferences");'>  Preferences </a>
+        <a href="#!" class="c_black searchbtn ml5px">
+            <i class="fa fa-search fa-backcircle"></i>
+        </a>
+    </div>
+</div>*@
+@*<div class="search_on_linkboardmsgbtn">
+    <div class="d-flex alignv  padding12pxlr borderbottom1pxed stickytop bgfff paddding5px12px">
+        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+        <div class="filter_searchinputbar posaferpageheader fg1">
+            <input type="text" placeholder="Search" class="filter_searchinput mzero SearchChatFeedChannels" required="">
+
+        </div>
+    </div>
+</div>*@
+<div class="padding5px10px">
+    <div class="searchbar flex_dir_unset brds30px  padding5pxtb  border_none grey lighten-4">
+    <input type="text" placeholder="Search.." id="filterchannel" txtType="Chat" required="">
+    <a href="#!" class="box35px mw35px wh100 textclear circle waves-effect ml5px c_nat_black"> <i class="material-icons box35px point-flex">close</i></a>
+    <a href="#!" class="box35px mw35px invalid_disable wh100 circle waves-effect   blue-text ml5px hide"  > <i class="material-icons material-icons absoulte topleft0px  point-flex white wh100 circle">search</i></a>
+     </div>
+    </div>
+<div class="w100 getlength">
+  <div class="d-flex scroll_last_element_on relative  alignv paddding5px12px linkactive borderbottom1pxed W100 NotMessage" 
+       ng-repeat="x in GetAllGroupsAndPages._Feed_Channel_List">
+        <a href="#!" class="wh100 absolute topleft0px gotofeedsgroup" 
+           ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" IsBlocked="{{x.IsBlocked}}" 
+           FeedChannelBanner="{{x.FeedChannelBanner}}" PageNo="{{x.PageNo}}" FeedChannelID="{{x.FeedChannel_ID}}" 
+           feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" 
+           feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" AgentMode="{{x.AgentMode}}" 
+           AgentFeedChannelID="{{x.AgentFeedChannelID}}" FilterOnFeedChannelID="{{x.FilterOnFeedChannelID}}" CRMActivityChannelID="{{x.CRMActivityChannelID}}"></a>  @*full div click*@
+        <div class="fg1 d-flex alignv">
+
+            <a href="#!" class="relative z1">
+                <img ng-src="{{x.FeedChannelLogo}}" FeedChannelID="{{x.FeedChannel_ID}}" ListingID="0" 
+                     alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60"
+                      class="circle   coversize  userchatprofile  mw60px get_UserSingleStories"> @*for live user -  border4pxinherit green-text*@
+            </a>
+            <div class="fg1 ml10px">
+                <a href="#!" class="Feedchannel_Name  relative z1 f15px  c_black bold gotofeedsgroup user_info"
+                    ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" IsBlocked="{{x.IsBlocked}}" 
+                   FeedChannelBanner="{{x.FeedChannelBanner}}" PageNo="{{x.PageNo}}" FeedChannelID="{{x.FeedChannel_ID}}" 
+                   CRMActivityChannelID="{{x.CRMActivityChannelID}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" AgentMode="{{x.AgentMode}}" AgentFeedChannelID="{{x.AgentFeedChannelID}}" FilterOnFeedChannelID="{{x.FilterOnFeedChannelID}}"> {{x.FeedChannelTitle.trim()}}</a>
+                <div class="f13px  c_blue-dark ParticipantMessage d-flex alignb">
+
+                    <img src="~/workplace_resfile/images/DoubleCheck_blue.png" height="7" ng-if="x.Seen>0 && x.ShowTick>0" class="vam mr5px" />
+                    <img src="~/workplace_resfile/images/DoubleCheck.png" height="7" ng-if="x.Seen===0 && x.ShowTick>0" class="vam mr5px" />
+                    <span class="word_break  text_ellipse2lines" ng-if="x.FeedChannelParticipantTypeDescription==='Work Team' || x.FeedChannelParticipantTypeDescription==='Group'" ng-bind-html="x.LastSeenName+' : '+x.FeedText | trust" compile-html></span>
+                    <span class="word_break  text_ellipse2lines" ng-if="x.FeedChannelParticipantTypeDescription!='Work Team' && x.FeedChannelParticipantTypeDescription!='Group'" ng-bind-html="x.FeedText | trust" compile-html></span>
+                </div>
+                <div class="f13px  c_lightgreen" ng-if="x.FeedChannelParticipantTypeDescription==='Work Team'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+                <div class="f13px  c_lightgreen" ng-if="x.FeedChannelParticipantTypeDescription==='Group'">Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+
+
+            </div>
+        </div>
+        <div class="right-align ml5px">
+            <div class="d-flex alignv just_fend relative z1">
+                <a href="#audiocallwith_option" class="modal-trigger box35px point-flex mw35px waves-circle f20px waves-effect c_green material-icons AudioCallTouserChat" FeedChannelID="{{x.FeedChannel_ID}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}">phone</a>
+                <a href="#videocallwith_option" class="modal-trigger box35px point-flex mw35px waves-circle f20px waves-effect c_green material-icons VideoCallTouserChat" FeedChannelID="{{x.FeedChannel_ID}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}">videocam</a>
+            </div>
+            <div class="f13px c_light_black">{{x.LastSeen}}</div>
+
+            <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount>=100">99+</div>
+            <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount<100 && x.UnreadFeedCount!=0">{{x.UnreadFeedCount}}</div>
+        </div>
+
+
+
+    </div>
+</div>

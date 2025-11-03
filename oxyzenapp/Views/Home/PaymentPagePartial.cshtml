@@ -1,0 +1,106 @@
+﻿ @{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<body class="smooth_scroll">
+    @foreach (var payment in Model.OrderHeader)
+    {
+      <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,24">    
+        <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text fz_inherit modal-close"  ListingOrderID="@payment.ListingOrderID" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+        <div class="fg1 black-text bold  ml5px   fz_inherit">    Pay Now  </div>    
+      </header>
+        <div class="row mb0-im">           
+            <div class="col s12 padding5px">
+                <div class="white padding5px mb8px z-depth-1">
+                    <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                        <div class="fg1 bold4">Current Balance</div>
+                     @payment.Currency_Prefix
+                        <span class="bold black-text"> @Model.LedBalance1</span>
+                    </div>
+                    <a href="#!" class="d-flex waves-effect alignv borderbottom1pxed grey-text text-darken-2 padding5pxtb  f15px">
+                        <div class="fg1 bold4">Accept Credit</div>
+                        <div class="d-flex alignv "><span class="bold black-text">Start Credit</span> <i class="material-icons mr5pxminus">chevron_right</i></div>
+                    </a>                  
+                </div>              
+                <div class="white padding5px mb8px z-depth-1">
+                    <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                        <div class="fg1 bold4">Bill Amount</div>
+                      @payment.Currency_Prefix
+                        <span class="bold black-text"><input type="number" class="browser-default border1pxccc right-align padding5px brds5px" value="@Model.BillAmount1"></span>
+                    </div>
+                    <div class="d-flex alignv grey-text text-darken-2  padding5pxtb f15px">
+                        <div class="fg1 bold4">You Pay now</div>
+                       @payment.Currency_Prefix
+                        <span class="bold black-text"><input type="number" class="browser-default border1pxccc right-align padding5px brds5px" value="@Model.TotalOrderAmount1"></span>
+                    </div>
+                </div>
+                <div class="center-align">
+                    <div class="mb8px d-flex-inline alignv brds20px white overflow_hidden">
+                        <div class="mb2px grey-text text-darken-1 fg1 bold4 f15px"></div>
+                        <div class="cr_toggle d-flex alignv relative">
+                            @if (@Model.OnlinePayment == "True")
+                            {
+                                <input type="radio" name="paymentmode GetPayment" class="cr_input" paymentmode="online" checked>
+                            }
+                            else
+                            {
+                                <input type="radio" name="paymentmode GetPayment" class="cr_input" paymentmode="online">
+                            }
+                            <div class="cr_default padding5px  d-flex alignv">
+                                <div class="d-flex-inline alignv">
+                                    <div class="fg1 ml5px bold mw60px">Online</div>
+                                </div>
+                            </div><div class="cr_active padding5px blue white-text">
+                                <div class="d-flex-inline alignv">
+                                    <div class="fg1 ml5px bold mw60px">Online</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cr_toggle d-flex alignv relative">
+                            @if (@Model.OnlinePayment == "True")
+                            {
+                                <input type="radio" name="paymentmode GetPayment" class="cr_input"  paymentmode="cash">
+                            }
+                            else
+                            {
+                                <input type="radio" name="paymentmode GetPayment" class="cr_input" checked  paymentmode="cash">
+                            }
+                            <div class="cr_default d-flex padding5px   alignv">
+                                <div class="d-flex-inline alignv">
+                                    <div class="fg1 ml5px bold mw60px">Cash On Delivery</div>
+                                </div>
+                            </div>
+                            <div class="cr_active">
+                                <div class="d-flex-inline padding5px   alignv blue white-text">
+                                    <div class="fg1 ml5px bold mw60px">Cash On Delivery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               <div class="CustomPaymentsPage">               
+                   </div>
+                <div class="mb8px center-align">
+                    <a href="#!" class="btn btn_smt point-flex waves-effect brds20px modal-trigger waves-light blue bold d-flex alignv" id="Process_cash" ListingOrderID="@payment.ListingOrderID">PROCEED WITH PAYMENT</a>
+                </div>
+                <div class="mb8px center-align">
+                    <a href="#!" class="btn blue-text btn_smt point-flex brds20px  waves-effect modal-close white bold d-flex alignv">Cancel</a>
+                </div>
+                <div class="white padding5px mb8px z-depth-1">
+                    <div class="mb5px bold borderbottom1pxed padding5pxtb">Account Details for RTGS/NEFT:</div>
+                    <div class="f14px bold4">Punjab national bank</div>
+                    <div class="f14px"> <span class="bold4">IFSC Code : </span><span>4578213652</span></div>
+                    <div class="f14px"> <span class="bold4">Account Number : </span><span>2315522512123416</span></div>
+                    <div class="f14px"> <span class="bold4">Branch : </span><span>Bareilly</span></div>
+                </div>
+            </div>         
+        </div>
+    }
+</body>
+
+
+
+
+
+

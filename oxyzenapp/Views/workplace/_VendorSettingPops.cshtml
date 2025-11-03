@@ -1,0 +1,855 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model Feed_Channel_List
+
+
+<div class="modal right-sheet bgfff" id="Vendorcountrypop">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Country</span></div>
+        @*<a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close ">Save</a>*@
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="row mb0-im">
+                <div class="col s12 VendorCountry">                  
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal right-sheet bgfff" id="VendorStatePop">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>State</span></div>
+        @*<a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close ">Save</a>*@
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="row mb0-im">
+                <div class="col s12 selectVendorState">
+
+                
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="modal right-sheet bgfff" id="VendorCitypop">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>City</span></div>
+        @*<a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close SaveVendorCity">Save</a>*@
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="row mb0-im">
+                <div class="col s12 SelectVendorCity">
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet bgfff" id="VendorCurrencyPop">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Currency</span></div>
+        @*<a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close SaveVendorCurrency">Save</a>*@
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="row mb0-im">
+                <div class="col s12 selectVendorCurrency">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="VendorWareHouseCurrencyPop">   
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Currency</div>
+        </div>
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 selectVendorwarehouseCurrency">                             
+        </div>
+    </div>
+
+
+</div>
+
+
+<div class="modal right-sheet bgfff" id="VendorDeliveryChargespop">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Delivery Charges</span></div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close SaveVendorDeliveryCharges">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">Delivery Charges</div>
+            <input type="text" class="fontawesome paddinglr5px" placeholder="Enter Values" id="VendorDeliveryCharges">
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="ZeroDeliveryChargesOrderAmount">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Order Amount (0.00 Delivery Charges)</span></div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close ZeroDeliveryChargesOrderAmount">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">Order Amount (0.00 Delivery Charges)</div>
+            <input type="text" class="fontawesome paddinglr5px" placeholder="Enter Values" id="VendorZeroDeliveryChargesOrderAmount">
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="FeedListDeliveryLimitID">
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Delivery Limits</div>
+        </div>
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 VendorFeedListDeliveryLimitID">
+                   
+        </div>
+    </div>
+
+</div>
+
+<div class="modal right-sheet bgfff" id="DeliveryType">
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Delivery Type</div>
+        </div>
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 SelectDeliveryType">         
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="Customer_Bill_Prints">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!" class="goback "><i class="fa fa-arrow-left modal-close"></i></a>
+        <div class="flexgrow1 print_off">Tax Invoice</div>
+    </header>
+    <div class="BillPrintResponse">
+     </div>
+</div>
+<div class="modal right-sheet bgfff" id="Customer_Shipping_Print">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!"  class="goback"><i class="fa fa-arrow-left modal-close"></i></a>
+        <div class="flexgrow1 print_off">Shipping Note</div>
+    </header>
+    <div class="ShippingNotePrint">
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="DeliveryRangeInKm">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>DeliveryRangeInKm</span></div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close SaveDeliveryRangeInKm">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">DeliveryRangeInKm</div>
+            <input type="text" class="fontawesome paddinglr5px" placeholder="Enter Values" id="DeliveryRangeInKmvaluse">
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="VendorWareHouseDeliveryType"> 
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Delivery Type</div>
+        </div>
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 SelectwarehouseDeliveryType">
+            <div class="padding10px borderbottom1pxed d-flex-im black-text bold4 waves-effect cr_toggle   alignv alignv modal-close">
+                <input type="radio" class="cr_input" name="dss">
+                <div class="fg1">Option 1 </div>
+                <div class="cr_active"><i class="material-icons blue-text vam">check</i></div>
+            </div>                
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="VendorWareHouseUnit">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Delivery Type</span></div>
+        <a href="#!" class="mr8px c_blue f17px bold paddinglr10px waves-effect modal-close Savewarehouseweightunittype">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">Select Delivery Type</div>
+            <select class="browser-default mt5 SelectwarehouseUnits">
+                @*@foreach (var units in Model.unittype)
+                {
+                    <option value="@units.rowid">@units.Unit_id</option>
+                }*@
+            </select>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet darkgray" id="WareHouseVendorAddresss">
+    <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,24">
+        <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text   modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+        <div class="fg1 black-text bold  ml5px   fz_inherit">Address</div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 padding5px black-text bold" dompx_prop="margin-top,font-size" dompx_value="50,25.78">Select  Address </div>
+        <div id="GetAllVendorAddress" class="col s12 padding5px">            
+        </div>
+    </div>
+</div>
+<div class="modal center-align bottom-sheet" id="selectproduct_qty">
+    <div class="d-flex alignv borderbottom1pxed padding5px">
+        <a href="#!" class="box35px mw35px point-flex black-text waves-effect circle  modal-close material-icons">close</a>
+        <div class="grey-text darken-1 fg1  bold center-align ">Available quantities for</div>
+        <span class="mw35px"></span>
+    </div>
+    <div class="VarrientPopClass">
+    </div>
+</div>
+<div class="modal bottom-sheet " id="ProductTagValuese">
+    <div class="d-flex alignv borderbottom1pxed padding5px">
+        <a href="#!" class="box35px mw35px point-flex black-text waves-effect circle  modal-close material-icons">close</a>
+        <div class="black-text darken-1 fg1  bold center-align text_ellipse1lines StockUnitVarrianttext"></div>
+        <span class="mw35px"></span>
+    </div>
+    <div class="row">
+        <div class="col s12 paddingtb10px allTagValues">
+        </div>
+    </div>
+</div> 
+
+<div class="modal right-sheet darkgray" id="deliverychareges_wharehouse">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Delivery Charges</div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 padding5px">
+            <div class="white mb5px padding5px">
+                <div class="d-flex alignv mb5px borderbottom1pxed">
+                    <div class="fg1 f15px">Delivery Type</div>                    
+                    <select class="browser-default wauto outline_none SelectedDeliveryTypes">
+                        @*@foreach (var deliverytype in Model.DeliveryType)
+                        {
+                            <option value="@deliverytype.FeedListDeliveryTypeID">@deliverytype.FeedListDeliveryType</option>
+                        }*@
+                    </select>
+                </div>
+                <div class="d-flex alignv bold">
+                    <div class="fg1">Order Amount</div>
+                    <div class="">Delivery Charges</div><span class="mw30px ml5px"></span>
+                </div>
+                <div class="DeliveryChargesList">
+                </div>               
+            </div>
+            <div class="white mb5px padding10px5px">
+                <div class="d-flex alignv disabled-content VendorSettingDeliveryChargesinput">
+                    <div class="fg1 d-flex alignv ">
+                        <span class="whitespace_nowrap">Order Amount :</span> <input type="text" class="browser-default ml5px mw50px w50px" id="DeliveryAmountsPlus">
+                    </div><div class="d-flex alignv">
+                        <span class="fg1 whitespace_nowrap">Charges :</span> <input type="text" class="browser-default mw50px ml5px w50px" id="DeliveryChargesPlus">
+                    </div>
+                </div>
+            </div>
+            <div class="mb5px right-align">
+                <a href="#!" class="btn btn_smt  bold waves-effect d-flex-inline alignv VendorSettingsAddButton" ActionType="Insert"><i class="material-icons f17px">add</i>Add</a>
+                <a href="#!" class="btn btn_smt green  bold waves-effect d-flex-inline alignv ml5px hide RemoveClassVendorSettings SaveVendorDeliveryChargesWithDeliveryType" ActionType="Insert"> Save</a>
+                <a href="#!" class="btn btn_smt orange bold waves-effect d-flex-inline alignv ml5px hide RemoveClassVendorSettings modal-close"> Discard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="WareHouseDeliveryLimits">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"><span>Delivery Limits</span></div>     
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">  
+            <div class="row mb0-im">
+                <div class="col s12 WarehouseFeedListDeliveryLimitID">
+                                                   
+                </div>
+            </div>                                    
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="AverageDeliveryWeightPop">
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text SaveAverageDeliveryWeight"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Average Delivery Weight</div>
+        </div>
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">Average Delivery Weight </div>
+            <input type="text" class="fontawesome paddinglr5px" placeholder="Enter Values" id="SaveAverageDeliveryWeightPop">
+        </div>
+        <div class="col s12 mt10px">           
+            <div class="row mb0-im">
+                <div class="col s12 SelectwarehouseUnitsAverage">
+                                                                   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="MaximumWeightPerroutePop">
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text SaveMaximumWeightPerroute"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="">Maximum Weight Perroute</div>
+        </div>
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." class="" required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="c_light_black f14px">Maximum Weight Perroute</div>
+            <input type="text" class="fontawesome paddinglr5px" placeholder="Enter Values" id="SaveMaximumWeightPerroutePop">
+        </div>
+
+        <div class="col s12 mt10px">
+            <div class="row mb0-im">
+                <div class="col s12 SelectwarehouseUnitsPerroute">
+                    
+                </div>
+            </div>
+        </div>    
+    </div>
+</div>
+<div class="modal right-sheet white" id="mywarehouse_details">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Warehouse </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="EditWarehousePartialPages">
+            <div class="col s12 forstickybottom">
+                <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                    <div class="fg1  f15px">Warehouse name</div>
+                    <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Warehouse Name" id="VendorWareHouseName">
+                </div>
+                <div class="">
+                    <a href="#WareHouseVendorAddresss" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetAllVendorWareHouseAddress">
+                        <div class="fg1  f15px">Warehouse Address</div>
+                        <div class="bold f14px " id="VendorWareHoyseAddressType"></div>
+                        <span id="VendorWareHouseAddress"></span>
+                        <i class="material-icons ml5px">chevron_right</i>
+                    </a>
+                </div>
+                <a href="#WareHouseDeliveryLimits" class="d-flex alignv mb8px white brds5px linkactive black-text text-darken-1  borderbottom1pxed f16px paddingtb10px modal-trigger">
+                    <div class="fg1">Delivery Limits</div>
+                    <div class="d-flex alignv "><span class="bold black-text" id="VendorWarehouseDeliveryLimits" FeedListDeliveryLimitID=""></span> <i class="material-icons">chevron_right</i></div>
+                </a>
+                <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                    <div class="fg1  f15px">Delivery Range </div>
+                    <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Delivery Range" id="VendorWareHouseDeliveryRange">&nbsp; KM
+                </div>
+                <a href="#VendorWareHouseDeliveryType" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+                    <div class="fg1  f15px">Primary Delivery  Type</div>
+                    <span class="ml5px bold" id="VendorWareHouseDeliveyType"></span>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+                <a href="#VendorWareHouseCurrencyPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+                    <div class="fg1  f15px">Preferred Currency 	</div>
+                    <span class="ml5px bold" id="VendorWareHouseCurrency"></span>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+                <a href="#!" class="d-flex alignv mb8px white brds5px   grey-text text-darken-1  borderbottom1pxed f16px paddingtb10px">
+                    <div class="fg1">Scheduler Based Delivery</div>
+                    <div class="switch" id="WareHouseSchedulerBasedDelivery">
+                        <label>
+                            <input type="checkbox" id="WareHouseSchedulerBasedDelivery">
+                            <span class="lever mzero">
+                            </span>
+                        </label>
+                    </div>
+                </a>
+                <a href="#AverageDeliveryWeightPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+                    <div class="fg1  f15px">Average Delivery  Weight 	</div>
+                    <span class="ml5px bold" id="VendorWareHouseDeliveryWeight"></span>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+                <a href="#MaximumWeightPerroutePop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+                    <div class="fg1  f15px">Maximum Weight Per route</div>
+                    <span class="ml5px bold" id="VendorWarehouseDeliveryWeightPerRoute"></span>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+
+                <div class="">
+                    <a href="#deliverychareges_wharehouse" class="modal-trigger d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px GetDeliveryChargesForWarehouse">
+                        <div class="fg1  f15px">Delivery Charges</div>
+                        <i class="material-icons ml5px">chevron_right</i>
+                    </a>
+                    <div class="borderbottom1pxed hide padding5pxtb">
+                        <div class="d-flex alignv ">
+                            <div class="fg1  f15px">Delivery Charges</div>
+                            <a href="#deliverychareges_wharehouse" class="modal-trigger material-icons circle ml5px f15px box20px mw20px point-flex waves-effect">edit</a>
+                        </div>
+                        <div class="bold f14px ">Delivery Charges</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light SaveWarehouse"> Save  </a>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal right-sheet darkgray open" id="DeliveryResource">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Delivery Resources</div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 padding5px">
+            <div class="white mb5px padding5px">
+                <div class="d-flex alignv mb5px borderbottom1pxed">
+                    <div class="fg1 f15px">Delivery Type</div>
+                    <select class="browser-default wauto outline_none  DeliveryResourceDeliveryType">
+                        @*@foreach (var deliverytype in Model.DeliveryType)
+                        {
+                            <option value="@deliverytype.FeedListDeliveryTypeID">@deliverytype.FeedListDeliveryType</option>
+                        }*@
+                    </select>
+                </div>
+                <div class="AllDeliveryResourceSlots">             
+                </div>
+
+                <div class="d-flex alignv mb5px borderbottom1pxed">
+                    <div class="fg1 f15px">Time Slots</div>
+                    <select class="browser-default wauto outline_none DeliveryResourceTimeSlots">                                
+                    </select>
+                </div>
+                <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                    <div class="fg1  f15px">Deliveries</div>
+                    <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Values" id="DeliveryResourceDeliveries">
+                </div>
+                <a href="#!" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px">
+                    <div class="fg1  f15px">Route</div>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+                <div class="d-flex alignv bold">
+                    <div class="fg1">Time Slot</div>
+                    <div class="">Deliveries</div><span class="mw30px ml5px"></span>
+                </div>                                       
+            </div>
+            <div class="mb5px right-align">
+                <a href="#!" class="btn btn_smt  bold waves-effect d-flex-inline alignv AddButtonDeliveryResource"><i class="material-icons f17px ">add</i>Add</a>
+                <a href="#!" class="btn btn_smt green  bold waves-effect d-flex-inline alignv ml5px hide SaveDeliveryResource"> Save</a>
+                <a href="#!" class="btn btn_smt orange bold waves-effect d-flex-inline alignv ml5px hide DiscardDeliveryResource modal-close"> Discard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="GetDeliveryOptionItems">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 print_off" id="shipmenttitle"></div>
+    </header>
+    <div class="GetDeliveryOptionItemsDetails">
+
+    </div>
+</div> 
+
+<div class="modal right-sheet bgfff" id="PickingList">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!" class="goback"><i class="fa fa-arrow-left modal-close"></i></a>
+        <div class="flexgrow1 print_off">Picking List</div>
+    </header>
+    <div class="PickingList">
+    </div>
+</div>
+
+<div id="GetVendorPages" class="modal right-sheet bgfff onscrollfunction">
+    <header class="pageheader white borderbottom1pxed  overflow-hidden">
+        <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 black-text text_ellipse ">
+            <div class="pageheadertitleSelect">Select Page</div>
+        </div>
+
+        <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-right"></i></a>
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" id="GetVendorSearchStr" placeholder="Search here..." required="">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex GetShippingPartnervalues"  ><i class="material-icons centerlize">search</i></a>
+            </div>
+        </div>
+    </header>
+    <div class="row ShowallVendorPages">
+        <div class="col s12 paddingno">
+            <a href="#!" feedchannellogo="" imageforjob="" participanttypeid="" feedchannelgroupid="" feedchannelid="" feedchanneltitle="" class="c_black d-flex alignv padding5px gotofeedsgroup">
+                <img alt_firstleter="M" height="50" width="50" class="circle coversize">
+                <div class="f15px fg1  black-text">mukesh</div>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="_MyAccountTransactions">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!" class="goback"><i class="fa fa-arrow-left modal-close"></i></a>
+        <div class="flexgrow1 print_off">Transactions</div>
+    </header>
+    <div class="_MyAccountTransactions">
+
+    </div>
+</div>
+<div class="modal right-sheet darkgray" id="CustomerOrderList">
+    <header class="pageheader bgfff bottomborder_ccc print_off ">
+        <a href="#!" class="goback"><i class="fa fa-arrow-left modal-close"></i></a>
+        <div class="flexgrow1 print_off">Orders</div>
+    </header>
+    <div class="row mb0-im ResponseCustomerOrder">
+    </div>
+</div>
+<div class="modal right-sheet white open" id="createshipping_ordership">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Shipping Details </div>
+    </header>
+    <div class="GetShippingDetails">
+     </div>
+</div>
+
+<div class="modal right-sheet white" id="SelectShippingVendors">
+    <header class="pageheader white  borderbottom1pxed overflow-hidden shadow_25black">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1 ml10px lineheight24px">
+            <div class="bold f17px c_black">Select Shipping Vendor</div>
+        </div>
+        <a href="#!" class="grey-text waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+            <div class="searchbar search_friends_bar  mr8px border_none">
+                <input type="text" placeholder="Search here..." class="">
+            </div>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12 padddingno AllShippingVendors">
+           
+        </div>
+    </div>
+</div>
+
+<div class="modal center-sheet brds20px border1pxinherit scalezero_ani" id="cancelconfirm">
+    <div class="modal-content red lighten-5 red-text text-red-lighten-2" dompx_prop="font-size" dompx_value="22">
+        <div class="d-flex">
+            <i class="fa fa-trash-o mw35px mr8px mt5 fa-2x"></i>
+            Do you want to cancel this order
+        </div>
+    </div>
+    <div class="d-flex bordertop1pxed alignv" dompx_prop="height" dompx_value="7">
+        <a href="#!" class="modal-close c_light_black point-flex bold h_inherit center-align waves-effect waves-light-white mw50per"> DECLINE</a>
+        <a href="#!" class="modal-close c_light_black point-flex bold center-align h_inherit waves-effect waves-light-white borderleft1pxed   fg1 CencelVendorOrder">YES</a>
+    </div>
+</div>
+
+<div class="modal  right-sheet" id="managegrapevineRoutes">
+    <header class="pageheader mb10px bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Routes</div>
+    </header>
+    <div class="row">
+        <div class="col s12 right-align mb10px">
+            <a href="#AddManageRoutes" class="border1pxinherit white modal-trigger btn_smt bold d-felx waves-effect  waves-light-white blue-text alignv padding5px10px"><i class="material-icons vab f20px">add</i> Add</a>
+        </div>
+        <div class="GetAllCustomerRoutes">
+        @*<div class="col s12">
+            <div class="white z-depth-1 mb10px">
+                <div class="d-flex alignv grey lighten-4 padding5px">
+                    <div class="fg1 bold4">Route Name</div>
+                    <a href="#managegrapevineRoutes_addEdit" class="box25px mw25px modal-trigger f15px circle waves-effect point-flex material-icons">edit</a>
+                    <a href="#!" class="box25px mw25px f15px circle waves-effect red-text point-flex material-icons">delete</a>
+                </div>
+                <div class="padding5px">
+                    <div class="borderbottom1pxed padding5pxtb">
+                        <a href="#!" class="d-flex alignv fc_inherit"><div class="fg1 text_ellipse1lines">Route Description</div> </a>
+                        <div class="f12px grey-text text-darken-1 text_ellipse3lines">Route Discription</div>
+                    </div>
+                    <a href="#managegrapevineRoutes_rwa_chs" class="borderbottom1pxed padding5pxtb d-flex alignv modal-trigger waves-effect waves-light-white     fc_inherit"><div class="fg1 text_ellipse1lines">Route RWA/CHS</div> <i class="material-icons">chevron_right</i></a>
+                    <a href="#!" class="d-flex alignv waves-effect borderbottom1pxed padding5pxtb waves-light-white     fc_inherit"><div class="fg1 text_ellipse1lines">Route Customers</div> <i class="material-icons">chevron_right</i></a>
+                    <a href="#managegrapevineRoutes_DeliveryResources" class="d-flex padding5pxtb modal-trigger alignv waves-effect waves-light-white     fc_inherit"><div class="fg1 text_ellipse1lines">Delivery Resources</div> <i class="material-icons">chevron_right</i></a>
+                </div>
+            </div>
+        </div>*@
+</div>
+    </div>
+</div>
+<div class="modal right-sheet open" id="AddManageRoutes">
+    <header class="pageheader mb10px bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Routes</div>
+    </header>
+    <div class="row">
+        <div class="col s12">
+            <div class="white z-depth-1 padding5px mb10px">
+                <div class="grey lighten-5 brds5px padding5px mb10px">
+                    <div class="f13px grey-text text-darken-1">Route Name</div>
+                    <input type="text" placeholder="Enter Route Name" class="mzero" id="WarehouseRoutesName">
+                </div>
+                <div class="grey lighten-5 brds5px padding5px">
+                    <div class="f13px grey-text text-darken-1">Route Discription</div>
+                    <textarea type="text" placeholder="Enter Route Discription" class="materialize-textarea" id="WarehouseRouteDiscriptions"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col s12 mt10px">
+            <a href="#!" class="btn blue waves-effect d-block bold  SaveWareHouseRoutesName">Submit</a>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet open" id="managegrapevineRoutes_rwa_chs">
+    <header class="pageheader mb10px bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1  RoutesRWANames"> RWA/CHA Name - RWA CHA</div>
+    </header>
+    <div class="row">
+        <div class="col s12 right-align mb10px">
+            <a href="#!" class="border1pxinherit white modal-trigger btn_smt bold d-felx waves-effect  waves-light-white blue-text alignv padding5px10px">Create  RWA/CHA Page</a>
+        </div>
+        <div class="col s12">
+            <div class="searchbar flex_dir_unset  border1pxccc brds30px mb15px paddingno   white  ">
+                <input type="text" placeholder="Type here to search RWA/CHS" required="" class="border_none">
+                <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box25px f17px point-flex">close</i></a>
+                <a href="#!" class="box30px  mw30px circle waves-effect point-flex blue-text"><i class="material-icons">search</i></a>
+                <a href="#!" class="blue box35px   ml5px waves-effect point-flex mw50px brds30px bold  white-text GetAllSocietyPop">Add</a>
+            </div>
+            <div class="white z-depth-1 mb10px GetAllRWAForDeliveryRoutes">
+               
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet open" id="managegrapevineRoutes_DeliveryResources">
+    <header class="pageheader mb10px bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1 text_ellipse1lines  DeliveryResouceRouteNames">Routes Name - Delivery Resources</div>
+    </header>
+    <div class="row">
+        <div class="col s12">
+            <div class="white z-depth-1 mb10px padding5px">
+                <div class="d-flex paddingtb10px borderbottom1pxed alignv white">
+                    <div class="fg1">
+                        @*<a href="#managegrapevineRoutes_deliverytype" class="bold4 black-text waves-effect waves-light-white brds30px  dropdown-trigger text_ellipse1lines"><span class="mgRoutes_deliverytype">Delivery Type </span><i class="material-icons vam">expand_more</i></a>
+                        <ul id="managegrapevineRoutes_deliverytype" class="dropdown-content brds5px wfc">
+
+                            <li class="padding5px upwardeffect">
+                                <div class="d-flex-im black-text cr_toggle  alignv alignv">
+                                    <input type="radio" class="cr_input" name="mgRoutes_deliverytype">
+                                    <div class="cr_active absolute brds5px  topleft0px wh100  z-depth-1 zindex_minus blue lighten-5"></div>
+                                    <div class="fg1 padding10px bold4  cr_text">option 1</div>
+                                </div>
+                            </li>
+                        </ul>*@
+                        <div class="d-flex alignv mb5px borderbottom1pxed">
+                            <div class="fg1 f15px">Delivery Type</div>
+                            <br>
+                            <select class="browser-default wauto outline_none  RoutesDeliveryResourceDeliveryType">                
+                                 
+                            </select>
+                        </div>
+                    </div>
+                    <a href="#!" class="f15px  waves-effect brds30px waves-light-white black-text point-flex"> <div class="fg1 ml5px">Route</div> <i class="material-icons">chevron_right</i></a>
+                </div>
+                <div class="padding5pxtb mb10px borderbottom1pxed">
+                    <div class="d-flex bold alignv  mb5px">
+                        <div class="fg1">Time Slot</div>
+                        <div class="ml5px">Deliveries</div>
+                    </div>
+                    <div class="AllDeliveryRoutesResource">
+                    <div class="d-flex   alignv  mb5px">
+                        <div class="fg1 text_ellipse1lines">09:00 - 11:00</div>
+                        <div class="ml5px d-flex alignv"><div class="fg1">5</div> <a href="#!" class="material-icons point-flex ml5px circle waves-effect red-text f17px box25px mw25px">delete</a></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="right-align">
+                    <a href="#managegrapevineRoutes_DeliveryResources_addnew" class="paddinglr5px border1pxinherit modal-trigger d-flex-inline alignv brds5px waves-effect waves-light-white GetTimeSlots"><i class="material-icons f17px">add</i>Add</a>
+                </div>
+            </div>
+            <a href="#!" class="d-block waves-effect waves-light blue btn bold4 mb10px">Save</a>
+            <a href="#!" class="d-block waves-effect waves-light-white btn bold4 grey lighten-3 black-text mb10px">Discard</a>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet" id="managegrapevineRoutes_DeliveryResources_addnew">
+    <header class="pageheader mb10px bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1 f14px">Route Time Slot and Delivery Resources</div>
+    </header>
+    <div class="row">
+        <div class="col s12">
+            <div class="white z-depth-1 padding5px mb10px">
+
+                <div class="grey lighten-5 brds5px padding5px mb10px">
+                    <div class="f13px grey-text text-darken-1">Time Slot</div>
+                    <div class="row mb0-im">
+                        <select class="browser-default wauto outline_none DeliveryResourceRouteTimeSlots"></select>
+                    </div>
+                </div><div class="grey lighten-5 brds5px padding5px mb10px">
+                    <div class="f13px grey-text text-darken-1">Delivery Resources</div>
+                    <input type="text" placeholder="Enter  No. of resources (People)" class="mzero" id="TotalNumberofDeliveryRoutes">
+                </div>
+
+            </div>
+        </div>
+        <div class="col s12 mt10px">
+
+            <a href="#!" class="btn blue waves-effect d-block bold SaveDeliveryResourceRouteTimeSlots">Save</a>
+        </div>
+    </div>
+</div>
+
+<div class="modal bottom-sheet h100vh mxhight100" id="cahoosemail_createjob_grapevine3">
+    <div class="modal-content padddingno">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+            <div class="flexgrow1 center-align lineheight17px">
+                <span class="bold f17px c_black roboto">Choose Email</span><br />
+            </div>
+            <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px" id="confirmemail">Confirm</a>
+        </header>
+        <div class="row  mb0">
+            <div class="col s12 borderbottom1pxed d-flex alignv">
+                <input type="text" class="border_none shadow_none " ng-model="searchemailfriends" placeholder="name@website.com" id="jobemail">
+            </div>
+            <div class="col s12 padddingno allFriendList">              
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="modal right-sheet white" id="GetAllSocetyForRoutes">
+    <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,24">
+        <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text   modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+        <div class="fg1 black-text bold  ml5px   fz_inherit">RWA/CHS</div>
+    </header>
+    <div class="row mb0-im mt5">    
+        <div class="col s12">
+            <div class="d-flex alignv">
+                <div class="input-field fg1">
+                    <input id="Routes_RWA_Society" type="text" class="validate shadow_none invalid Routes_RWA_Society" data-list-target="rhwlist" required="">
+                    <label for="Routes_RWA_Society" class="">Your Apartment Complex, Society, RWA </label>
+                    <div class="collection bgfff z-depth-1 AllSocietyRoues" data-list="rhwlist">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

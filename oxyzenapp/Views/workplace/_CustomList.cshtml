@@ -1,0 +1,263 @@
+﻿<div ng-controller="CustomListPartial">
+
+
+    <div class="d-flex alignv padding10px white bold6 grey lighten-4 mb10px">
+        <div class="fg1"></div>
+        <div class="center-align mr10px m0_lastele">
+            <!--<a href="#GrapevineFriends_CreateList_page" class="modal-trigger padding5px10px grey lighten-3 black-text brds30px wh100 d-block">-->
+            <a href="#AddCustomListName" class="f13px modal-trigger padding5px10px border1pxinherit blue-text brds30px wh100 d-block AddCustomListNamePopUp" ng-click="AddCustomListNamePopUp();">
+                <div class="whitespace_nowrap">
+                    + Create List
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="d-block padding10px">
+        <a href="#GrapevineClosefriendstabs_Friends" class="modal-trigger fg1 bottomborder_ccc bordernone_lastele black-text d-flex alignv" ng-repeat="x in Customlists">
+            <div class="cr_toggle brds30px overflow_hidden fg1">
+                <!--<input type="radio" class="cr_input" name="GrapevineCustomlistsFriendstab" tabfor="Closefriends" value="{{x.customlistname}}" ng-change="GetCustomlistsMembers()" CustomListID="{{x.customlistid}}" cr_input_addresspoint="#GrapevineClosefriendstabs_Friends">-->
+                <input type="radio" class="cr_input GetCustomlistsMembers" value="{{x.customlistname}}" CustomListID="{{x.customlistid}}" name="GrapevineCustomlistsFriendstab" cr_input_addresspoint="#GrapevineClosefriendstabs_Friends">
+                <div class="cr_default paddingtb10px "><div class="fg1 whitespace_nowrap f15px">{{x.customlistname}}<span class="ml5px" ng-if="x.members!='0'">({{x.members}} Contacts) </span></div></div>
+                <div class="cr_active paddingtb10px blue lighten-5 blue-text">
+                    <div class="d-flex alignv upwardeffect">
+
+                        <div class="fg1 whitespace_nowrap bold4 f15px">{{x.customlistname}}<span class="ml5px">(29 Contacts) </span></div>
+                    </div>
+                </div>
+            </div>
+            <i class="material-icons ml10px f20px">chevron_right</i>
+        </a>
+
+    </div>
+
+    @*<div id="GrapevineFriends_Manage_page" class="modal bottom-sheet brds15pxlrt mxhight90">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex align-text_center-a">Manage Close Friends</div>
+        </div>
+        <div class="d-block mb10px">
+            <input class="txt_searchName validate ng-pristine ng-untouched ng-invalid ng-invalid-required" placeholder="Enter Name of Person" ng-model="searchText" type="text" attrid="" id="NameoftheMember" required="" contactid="" friendfeedchannelid="" relatedfeedchannelid="">
+            <div class="cr_toggle d-flex  alignv brds5px grey-text  text-darken-2   waves-effect waves-light padding5px10px">
+                <input type="radio" class="cr_input" name="ManageCloseFriends">
+                <div class="fg1 d-flex alignv">
+                    <img src="../workplace_resfile/images/userphotoicon.jpg" class="box40px coversize mw40px mr10px circle">
+                    <div class="fg1 left-align">
+                        <div class="fg1 f15px">Trishna Sharma</div>
+                    </div>
+                </div>
+                <div class="cr_default"><i class="material-icons-outlined vam grey-text lighten-4 f23px padding5pxtb">check_circle_outline</i></div>
+                <div class="cr_active"><i class="material-icons vam point-flex blue-text f23px padding5pxtb">check_circle</i></div>
+            </div>
+            <div class="cr_toggle d-flex  alignv brds5px grey-text  text-darken-2 waves-effect waves-light padding5px10px">
+                <input type="radio" class="cr_input" name="ManageCloseFriends">
+                <div class="fg1 d-flex alignv">
+                    <img src="../workplace_resfile/images/userphotoicon.jpg" class="box40px coversize mw40px mr10px circle">
+                    <div class="fg1 left-align">
+                        <div class="fg1 f15px">Trishna Sharma</div>
+                    </div>
+                </div>
+                <div class="cr_default"><i class="material-icons-outlined vam grey-text lighten-4 f23px padding5pxtb">check_circle_outline</i></div>
+                <div class="cr_active"><i class="material-icons vam point-flex blue-text f23px padding5pxtb">check_circle</i></div>
+            </div>
+        </div>
+    </div>*@
+
+    <div class="modal grey lighten-4 right-sheet" id="GrapevineClosefriendstabs_Friends">
+        <header class="pageheader  borderbottom1pxed   white  ">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">  {{CustomListName}}  </div>
+        </header>
+        <div class="d-block padding10px">
+            <div class="d-flex right-align mb15px CustomListPopUpAction">
+                <div class="fg1"></div>
+                <a href="#AddCustomList" class="modal-trigger blue-text bold6 border1pxinherit padding5px10px brds5px ManageCustomListPopUp" CustomListID="">Manage</a> @*#GrapevineFriends_Manage_page*@
+                <a href="#GrapevineFriends_dot_page" class="modal-trigger white-text bold6 blue paddinglr10px padding2pxtb brds5px f20px EditCustomListPopUp ml10px border1pxccc" CustomListID=""><i class="fa fa-ellipsis-h" aria-hidden="true"></i></a>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 m6 mb10px" ng-repeat="x in Customlistmember">
+                    <div class="d-flex alignv z-depth-1 padding10px white brds5px">
+                        <img ng-src="{{x.friendpic}}" class="box50px circle mr10px gotoprofile" channelid="{{x.friendfeedchannelid}}" contactid="">
+                        <div class="fg1 gotoprofile" channelid="{{x.friendfeedchannelid}}" contactid="">
+                            <div class="bold6 f15px">{{x.friendname}}</div>
+                        </div>
+                        <a href="#Confirmation_Delete" class="grey lighten-3 d-flex alignv box35px circle modal-trigger DeletCustomList" FeedContactID="{{x.feedchannelid}}" FriendID="{{x.friendfeedchannelid}}" CustomListID="{{x.customlistid}}"><span class="material-icons f20px black-text mauto">cancel</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fg1 d-none" id="GrapevineTestingListtabs_Friends">
+    </div>
+
+
+    <div id="AddCustomListName" class="modal right-sheet grey lighten-4">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                <div class="flexgrow1 pageheadertitle">Create Custom List Name</div>
+
+            </header>
+            <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom">
+                <div class="col s12">
+                    <div class="white brds5px z-depth-1">
+                        <div class="d-flex alignv">
+                            <div class="input-field col s12">
+                                <input class="txt_search" placeholder="Enter New Custom List name" type="text" id="CreateNewCustomListName">
+                                <span class="helper-text c_black">Enter New Custom List name</span>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col s12 borderbottom1pxed"></div>*@
+                </div>
+                </div>
+            <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none modal-close" id="CreateNewCustomList">SAVE</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="AddCustomList" class="modal right-sheet">
+        <div class="modal-content no-padding bgfff">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Member </div>
+            </header>
+            <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                @*<div class="col s12 bgccc">Add  Member</div>*@
+                <div class="input-field col s12 browser-default">
+                    <div style="width:100%" class="bottomborder_ccc d-block mb10px hide">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px">Member</div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element " title="" id="CustomListName">
+                                <option value="Acquaintances">Acquaintances</option>
+                                <option value="Close friends">Close friends</option>
+                                <option value="Family Members"> Family Members</option>
+                                <option value="Co-workers"> Co-workers</option>
+                            </select>
+                        </div>
+                        @*<select class="browser-default border_none " id="CustomListName">
+                            <option value="Acquaintances">Acquaintances</option>
+                            <option value="Close friends">Close friends</option>
+                            <option value="Family Members"> Family Members</option>
+                        </select>*@
+                    </div>
+                    @*<div class="col s12" style="text-align: right; margin-bottom: 10px;color: #f00;"><a href="#AddCustomListName" class="rectbadge d-inline mt5 modal-trigger">Add</a></div>*@
+                    @*<input class="txt_searchName validate " placeholder="Enter Custom List Name" type="text" AttrID="" id="listname" required>
+                    <ul class="collection with_inp_list selecturlcustomlist">
+                        <li class="collection-item selectlistname" listname="Acquaintances">Acquaintances</li>
+                        <li class="collection-item selectlistname" listname="Close friends">Close friends</li>
+                        <li class="collection-item selectlistname" listname="Family Members">Family Members</li>
+                    </ul>*@
+
+                    @*<input class="txt_searchName validate " placeholder="Enter Name of Person" ng-model="searchText" type="text" AttrID="" id="CustomListMember" required>
+                    <ul class="collection with_inp_list z1 bgfff selectuserulFamily">
+                        <li class="collection-item selectuserFamily" ng-repeat="x in search_Friends | filter:searchText" FriendFeedChannelID="{{x.FriendFeedChannelID}}" ContactID="{{x.ParticipantsContactID}}" full_name="{{x.full_name}}">{{x.full_name}}</li>
+                    </ul>*@
+
+                    <div class="d-flex alignv bottomborder_ccc">
+                        <a href="#NameofPerson_list_page" class="fg1 modal-trigger paddingtb10px black-text GetMemberList">Enter Name of Person</a>
+                        <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                    </div>
+                </div>
+                <div class="col s12 borderbottom1pxed"></div>
+                <div class="col s12 mt5">
+                    <div class="d-flex alignv">
+                        <div class="fg1 ">
+                            @*<a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i><span class="VisibiltyCustomMember">Public</span><i class="fa fa-chevron-down"></i></a>*@
+
+                        </div>
+                        <a href="#!" class="btn-small btn-smt blue mlr4px wave-effect SaveCustomList" id="SaveCustomList">Save</a>
+                        <a href="#!" class="btn-small btn-smt silver  wave-effect">Cancel</a>
+
+                    </div>
+                </div>
+                <div class="col s12 center-align hide">
+                    <a href="#!" class="d-inline mt5">Custom List Member</a>
+
+                </div>
+                @*<div id="AllCustomerListMemberinList" class="col s12 padddingno">
+                    <div class="d-flex alignv bottomborder_ccc" ng-repeat="x in Customlistmember">
+                        <div class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon">
+                            <div class="cr_content">
+                                <div class="fg1 d-flex alignv">
+                                    <img id="ProfilePic" ng-src="{{x.friendpic}}" class="coversize circle radiusnone_with_materialboxed" height="30" width="30" alt_firstleter="{{x.firstlattername}}">
+                                    <div class="f14px c_black bold ml10px">{{x.friendname}}</div>
+                                </div>
+                            </div>
+                            <a href="#!" class="c_light_black linkactive  EditCustomList" FeedContactID="{{x.feedchannelid}}" FriendID="{{x.friendfeedchannelid}}" CustomListID="{{x.customlistid}}"><i class="material-icons">edit</i></a>
+                            <a href="#!" class="c_light_black linkactive ml5px DeletCustomList" FeedContactID="{{x.feedchannelid}}" FriendID="{{x.friendfeedchannelid}}" CustomListID="{{x.customlistid}}"><i class="material-icons">delete</i></a>
+                        </div>
+                    </div>
+
+                </div>*@
+
+            </div>
+
+
+        </div>
+    </div>
+
+    <div id="Confirmation_Delete" class="modal   bottom-sheet mxhight90 brds15pxlrt">
+        <div class="row padding10px mb0-im">
+            <div class="f17px col center align mb15px s12 bold4 blue-text text-accent-5 ">
+                Do you want to Delete ?
+            </div>
+            <div class="col s12  padding10px">
+                <div class="col s6">
+                    <a href="#!" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close" ng-click="DeleteData()">Yes</a>
+                </div>
+                <div class="col s6">
+                    <a href="#!" class="btn-flat   grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close">NO</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="GrapevineFriends_dot_page" class="modal bottom-sheet mxhight90">
+        <div class="modal-content paddingno">
+            <div class="d-block padding10px5px">
+                <a href="#!" class="d-flex alignv black-text modal-close padding5px mb5px EditCustomListname" CustomListID="" CustomListName="">
+                    <span class="material-icons-outlined mw35px f23px">
+                        edit
+                    </span>
+                    <div>
+                        Edit List Name
+                    </div>
+                </a>
+                <a href="#Confirmation_Delete" class="d-flex alignv black-text modal-close padding5px mb5px modal-trigger DeletCustomListsname" CustomListID="">
+                    <i class="fa fa-trash-o mw35px f20px"></i>
+                    <div>
+                        Delete List
+                    </div>
+                </a>
+
+                <a href="#AddCustomList" class="modal-trigger d-flex alignv black-text modal-close padding5px mb5px AddCustomList" CustomListID="">
+                    <span class="material-icons-outlined mw35px f23px">
+                        person_add_alt
+                    </span>
+                    <div>
+                        Add/Remove
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="NameofPerson_list_page">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+        </div>
+        <div class="padding10px">
+            <input class="txt_searchName validate" placeholder="Enter Name of Person" ng-model="searchText" type="text" AttrID="" id="NameoftheMember" required>
+        </div>
+        <ul class="collection with_inp_list selectuserulFamily relative-im top0px border_none">
+            <li class="collection-item selectuser padding10px" ng-repeat="x in search_Friends | filter:searchText" ContactID="{{x.ParticipantsContactID}}" FriendFeedChannelID="{{x.FriendFeedChannelID}}" full_name="{{x.full_name}}"><img alt_firstleter="A" height="35" width="35" class="coversize circle mr10px" ng-src="{{x.Profile_Pic}}"> {{x.full_name}}</li>
+        </ul>
+
+    </div>
+
+</div>

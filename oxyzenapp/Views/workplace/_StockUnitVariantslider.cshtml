@@ -1,0 +1,102 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+
+
+@foreach (var stockunit in Model.StockUnit)
+{
+<div class="d-flex slideritem scrollsection allStockUnitVarriant" StockUnitDescription="@stockunit.StockUnitDescription" StockUnitID="@stockunit.StockUnitID">
+@foreach (var StockUnitVariant in Model.StockUnitVariant)
+{
+    <section class="mw80per relative border1pxccc brds2px w100  paddingno  mr10px SelectedVarriantValues"  href="#two!">
+        <div class="absolute-im toprightbtn d-flex alignv">
+        </div>
+        <span class="cr_toggle waves-effect absolute-im topleftbtn white-text CheckBoxHideClass">
+            <input type="checkbox" class="cr_input allSelectedVarriant" StockUnitID="@StockUnitVariant.StockUnitID" StockUnitVariantID="@StockUnitVariant.StockUnitVariantID"  name="a">
+            <i class="cr_default"> <span class="brds5px  material-icons box30px point-flex bg_tran_black">check_box_outline_blank</span></i>
+            <i class="cr_active"> <span class="brds5px  material-icons blue-text white lighten-1 box30px point-flex bg_tran_black_light">check_box</span></i>
+        </span>
+        <div class="carousel carousel-slider carousel_fullwidth" dompx_value="3" dompx_prop="height">            
+            @foreach (var images in Model.StockImages)
+            {
+            <a class="carousel-item active" href="#!">
+                <img src="@images.ImagePath" class="coversize w100" dompx_value="3" dompx_prop="height">
+            </a>
+            }
+
+        </div>
+        <div class="paddinglr5px">
+            <div class="d-flex borderbottom1pxed alignv    padding5pxtb  ">
+                <div class="fg1  f17px">Stock Variant Model No: @StockUnitVariant.StockUnitVariantModel</div>
+                <div class="bold f14px">Weight : @StockUnitVariant.StockUnitWeight @StockUnitVariant.StockUnitWeightUnitName</div>
+            </div>
+            <div class="d-flex borderbottom1pxed f14px bold alignv    padding5pxtb  ">
+                <div class="fg1">Available Quantity   </div>
+                <div class="f14px">@StockUnitVariant.PackedQuantity</div>
+            </div>
+            <div class="borderbottom1pxed padding5pxtb  ">
+                <div class="fg1 bold">Dimensions</div>
+                <div class="d-flex">
+                    <div class="d-inline ml5px border1pxccc border1pxccc  brds5px overflow-hidden"><div class="f10px paddinglr5px bold_ex grey lighten-4">Length</div><div class="paddinglr5px f13px">@StockUnitVariant.StockUnitLength @StockUnitVariant.StockUnitDimensionunitName</div> </div>
+                    <div class="d-inline ml5px border1pxccc border1pxccc  brds5px overflow-hidden"><div class="f10px paddinglr5px bold_ex grey lighten-4">Width</div><div class="paddinglr5px f13px">@StockUnitVariant.StockUnitWidth @StockUnitVariant.StockUnitDimensionunitName</div> </div>
+                    <div class="d-inline ml5px border1pxccc border1pxccc  brds5px overflow-hidden"><div class="f10px paddinglr5px bold_ex grey lighten-4">Height</div><div class="paddinglr5px f13px">@StockUnitVariant.StockUnitHeight @StockUnitVariant.StockUnitDimensionunitName</div> </div>
+                </div>
+            </div>
+            <div class="padding5pxtb  ">
+                <div class="fg1 bold">Specifictions</div>
+                <div class="slideritem borderbottom1pxed ">
+                    @foreach (var Tagvalues in Model.StockTagValues)
+                    {
+                        if (@StockUnitVariant.StockUnitVariantID == @Tagvalues.StockUnitVariantID)
+                        {
+                            <div class="grey lighten-3   whitespace_nowrap center-align  bold_ex f13px grey-text border1pxinherit brds20px padding5px mr8px"> @Tagvalues.FeedListTagValue</div>
+                        }
+
+                    }                                    
+                </div>
+            </div>
+        </div>
+@foreach (var Price in Model.StockUnitPrice)
+{
+    if (@StockUnitVariant.StockUnitVariantID == @Price.StockUnitVariantID)
+    {
+        <div class="d-flex f17px alignv mb8px">
+            <div class="fg1 c_black">Price </div>
+            <span class="c_light_black   d-flex alignv">
+                @Price.Currency_Prefix &nbsp; <input type="number" class="mb0 CalculateTax EnterUserPrice" value="@Price.Total">
+            </span>
+        </div>
+        <div class="d-flex f17px alignv mb8px">
+            <div class="fg1 c_black">Discount </div>
+
+            <span class="c_light_black   d-flex alignv">
+                @Price.Currency_Prefix &nbsp; <input type="number" class="mb0 CalculateTax EnterUserDiscount" value="0.00">
+            </span>
+        </div>
+        <div class="d-flex f17px alignv mb8px">
+            <div class="fg1 c_black">Net Price </div>
+
+            <span class="c_light_black   d-flex alignv">
+                @Price.Currency_Prefix &nbsp; <input type="number" class="mb0 CalculateTax EnterUserNetPrice" value="@Price.Price">
+            </span>
+
+        </div>
+        <div class="d-flex f17px alignv mb8px">
+            <div class="fg1 c_black">Taxes  </div>
+            <span class="c_light_black   d-flex alignv">
+                @Price.Currency_Prefix &nbsp; <input type="number" class="mb0 CalculateTax EnterUserTaxes" value="@Price.Tax">
+            </span>
+        </div>
+        <div class="d-flex f17px alignv mb8px bordertop1pxed paddingtb10px borderbottom1pxed">
+            <div class="fg1 c_black">Total Price  </div>
+            <span class="c_light_black   d-flex alignv">
+                @Price.Currency_Prefix &nbsp;<input type="number" class="mb0 CalculateTax EnterTotalAmount" value="@Price.Total" StockUnitId="@Price.StockUnitId" StockUnitVariantID="@Price.StockUnitVariantID" CountryID="@Price.CountryID" StateID="@Price.StateID" CityID="@Price.CityID" Currency="@Price.Currency">
+            </span>
+        </div>
+
+    }
+}
+    </section>
+
+}
+</div>
+}

@@ -1,0 +1,1605 @@
+﻿ @using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@{
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+}
+<script>
+
+
+
+    $(document).ready(function () {
+
+        //$("#teammessages").scroll(function () {
+        //    alert("scroll is work ")
+
+        //})
+       
+
+        $("[background-img]").each(function () {
+            var address_img = $(this).attr("background-img");
+            $(this).css("background", "url(" + address_img + ")")
+        })
+    });
+
+    $(function () {
+        $(".chatmessage .msg").bind("taphold", tapholdHandler);
+
+        function tapholdHandler(event) {
+            $(this).removeClass("msgtouch");
+            $(this).find(".msgtouchshadow").remove();
+
+            $(this).addClass("msgselected")
+            if ($(this).find(".msgselectshadow").length < 1) {
+                $(this).append("<div class='msgselectshadow'></div>")
+            }
+
+            var lengthselectedmsg = $(this).parent().find(".msgselected").length;
+            if (lengthselectedmsg > 0) {
+                $(".userchatheader").css("display", "none");
+                $(".msgeditheader").css("display", "flex");
+                $(".msgselectcount").text(lengthselectedmsg)
+            }
+            else if (lengthselectedmsg < 1) {
+
+
+                $(".userchatheader").css("display", "flex");
+                $(".msgeditheader").css("display", "none");
+            }
+
+            if (lengthselectedmsg > 1) {
+                $(".msgdotoptionbtn ,.msgreplybtn").hide()
+                $(".msgcopybtn").show();
+            }
+            else if (lengthselectedmsg < 2) {
+                $(".msgdotoptionbtn ,.msgreplybtn").show()
+                $(".msgcopybtn").hide();
+            }
+
+        }
+    });
+
+</script>
+
+<input type="hidden" class="msgSearchID" value="@Model.SearchID"/>
+<input type="hidden" class="msgPageNo" value="@Model.PageNo" />
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = Model._AllFeeds.Count - 1; i >= 0; i--)
+    {
+
+        if (Model._AllFeeds[i].MyFeeds == "0")
+        {
+            <div class="comp_msg" >
+                <div class="mymsg left-align">
+                    @if (Model._AllFeeds[i].Feed_Seen_Count > 0)
+                    {
+                        <div class="receiver msg " msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span class="forward_chat-sms-reciver" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                                <div class="docfilemsg">
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                </div>
+                                            }
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                    <span class="forward_document-user" feedid="11596">
+                                                        <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                        <div>Audio</div>
+                                                    </span>
+                                                </a>
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+
+                                                <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                    <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                        @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                        }
+                                                        <div>Document</div>
+                                                    </span>
+                                                </a>
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                        {
+
+                                            <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                                <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                                                <div  class="paddding5px">
+                                                    <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                    <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                    @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                </div>
+
+                                            </a>
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="videoplayer">
+                                                    <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                    <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                </div>
+                                            }
+
+                                        }
+
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+
+                                            <div class="s_r_msgbox">
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                            <span class="forward_document-user" feedid="11596">
+                                                                <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                                <div>Audio</div>
+                                                            </span>
+                                                        </a>
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                            <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                                }
+                                                                else
+                                                                {
+                                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                                }
+                                                                <div>Document</div>
+                                                            </span>
+                                                        </a>
+                                                        @*<a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                                <span class="forward_document-user" feedid="11596">
+                                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                                    <div>Document</div>
+                                                                </span>
+                                                            </a>*@
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+
+                                                    <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                                                        <div class="paddding5px">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                            @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="docfilemsg">
+                                            <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                        </div>
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                            <span class="forward_document-user" feedid="11596">
+                                                <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                <div>Audio</div>
+                                            </span>
+                                        </a>
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+
+                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                            <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                {
+                                                    <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                {
+                                                    <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                {
+                                                    <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                {
+                                                    <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                }
+                                                else
+                                                {
+                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                }
+                                                <div>Document</div>
+                                            </span>
+                                        </a>
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+
+                                    <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                                        <div class="paddding5px">
+                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                            @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                        </div>
+
+                                    </a>
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="videoplayer">
+                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                        </div>
+                                    }
+
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+
+
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="receiver msg " msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="delivered">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span class="forward_chat-sms-reciver" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                                <div class="docfilemsg">
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                </div>
+                                            }
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                    <span class="forward_document-user" feedid="11596">
+                                                        <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                        <div>Audio</div>
+                                                    </span>
+                                                </a>
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+
+                                                <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                    <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                        @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                        }
+                                                        else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                        {
+                                                            <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                        }
+                                                        <div>Document</div>
+                                                    </span>
+                                                </a>
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                        {
+                                        
+                                                <a class="w_sharelocation" href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude">
+                                                    <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                                                    <div class="paddding5px">
+                                                        <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                        <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                        @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                    </div>
+
+                                                </a>
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="videoplayer">
+                                                    <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                    <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                </div>
+                                            }
+
+                                        }
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+
+                                            <div class="s_r_msgbox">
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                            <span class="forward_document-user" feedid="11596">
+                                                                <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                                <div>Audio</div>
+                                                            </span>
+                                                        </a>
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                            <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                                }
+                                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                                {
+                                                                    <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                                }
+                                                                else
+                                                                {
+                                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                                }
+                                                                <div>Document</div>
+                                                            </span>
+                                                        </a>
+                                                        @*<a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                                <span class="forward_document-user" feedid="11596">
+                                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                                    <div>Document</div>
+                                                                </span>
+                                                            </a>*@
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+
+                                                    <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                                                        <div class="paddding5px">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                            @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="docfilemsg">
+                                            <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                        </div>
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                            <span class="forward_document-user" feedid="11596">
+                                                <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                <div>Audio</div>
+                                            </span>
+                                        </a>
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+
+                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                            <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                {
+                                                    <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                {
+                                                    <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                {
+                                                    <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                }
+                                                else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                {
+                                                    <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                }
+                                                else
+                                                {
+                                                    <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                }
+                                                <div>Document</div>
+                                            </span>
+                                        </a>
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+
+                                    <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                        <div class="paddding5px">
+                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                            @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                        </div>
+
+                                    </a>
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="videoplayer">
+                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                        </div>
+                                    }
+
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+
+
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="comp_msg">
+                <div class="mymsg right-align">
+                   @if (Model._AllFeeds[i].Feed_Seen_Count > 0)
+                   {
+                    <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                        @if (Model._AllFeeds[i].SharedFeedID != "0")
+                        {
+
+                            if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                            {
+                                <span FeedID="@Model._AllFeeds[i].FeedID" class="forward_chat-sms">
+                                    <i class="material-icons rot_nY180">reply</i>Forwarded
+                                </span>
+                                <div class="s_r_msgbox">
+                                    @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="docfilemsg">
+                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                            </div>
+                                        }
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                <span class="forward_document-user" feedid="11596">
+                                                    <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                    <div>Audio</div>
+                                                </span>
+                                            </a>
+                                        }
+
+
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                    @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                    }
+                                                    <div>Document</div>
+                                                </span>
+                                            </a>
+                                        }
+
+
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                    {
+
+                                        <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                            </div>
+
+                                        </a>
+
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="videoplayer">
+                                                <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                            </div>
+                                        }
+
+                                    }
+                                    <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @Model._AllFeeds[i].SharedFeed.FeedText
+                                    </span>
+
+                                    <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="s_r_replybox">
+                                    <div class="s_r_boxinfo">
+                                        @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                        {
+                                            <div class="s_r_name">You</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                        }
+                                        <div class="s_r_msgbox">
+                                            @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <div class="docfilemsg">
+                                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                    </div>
+                                                }
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                            }
+                                                            <div>Document</div>
+                                                        </span>
+                                                    </a>
+                                                }
+
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+
+                                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                            {
+                                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                            }
+                                                            <div>Document</div>
+                                                        </span>
+                                                    </a>
+                                                }
+
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                            {
+
+                                                <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                                    <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                    <div class="paddding5px">
+                                                        <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                        <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                        @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                    </div>
+
+                                                </a>
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <div class="videoplayer">
+                                                        <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                        <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                    </div>
+                                                }
+
+                                            }
+                                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                @Model._AllFeeds[i].SharedFeed.FeedText
+                                            </span>
+
+                                            <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            }
+
+
+                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                @Model._AllFeeds[i].FeedText
+                            </span>
+                        }
+                        else
+                        {
+                            if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <div class="docfilemsg">
+                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                    </div>
+                                }
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                        <span class="forward_document-user" feedid="11596">
+                                            <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                            <div>Audio</div>
+                                        </span>
+                                    </a>
+                                }
+
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+
+                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                            {
+                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                            {
+                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                            {
+                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                            {
+                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                            }
+                                            else
+                                            {
+                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                            }
+                                            <div>Document</div>
+                                        </span>
+                                    </a>
+                                }
+
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                            {
+
+                                <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                    <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                    <div class="paddding5px">
+                                        <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                        <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                        @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                    </div>
+
+                                </a>
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <div class="videoplayer">
+                                        <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                        <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                    </div>
+                                }
+
+                            }
+                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                @Model._AllFeeds[i].FeedText
+                            </span>
+                        }
+
+
+                    </div>
+                   }
+                   else
+                   {
+                    <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="delivered">
+                        @if (Model._AllFeeds[i].SharedFeedID != "0")
+                        {
+
+                            if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                            {
+                                <span FeedID="@Model._AllFeeds[i].FeedID" class="forward_chat-sms">
+                                    <i class="material-icons rot_nY180">reply</i>Forwarded
+                                </span>
+                                <div class="s_r_msgbox">
+                                    @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="docfilemsg">
+                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                            </div>
+                                        }
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                <span class="forward_document-user" feedid="11596">
+                                                    <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                                    <div>Audio</div>
+                                                </span>
+                                            </a>
+                                        }
+
+
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                    @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                    }
+                                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                    {
+                                                        <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                    }
+                                                    <div>Document</div>
+                                                </span>
+                                            </a>
+                                        }
+
+
+                                    }
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                    {
+
+                                        <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                            </div>
+
+                                        </a>
+
+                                    }
+
+                                    else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="videoplayer">
+                                                <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                            </div>
+                                        }
+
+                                    }
+                                    <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @Model._AllFeeds[i].SharedFeed.FeedText
+                                    </span>
+
+                                    <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="s_r_replybox">
+                                    <div class="s_r_boxinfo">
+                                        @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                        {
+                                            <div class="s_r_name">You</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                        }
+                                        <div class="s_r_msgbox">
+                                            @if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <div class="docfilemsg">
+                                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                                    </div>
+                                                }
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                            }
+                                                            <div>Document</div>
+                                                        </span>
+                                                    </a>
+                                                }
+
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+
+                                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                            {
+                                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                                            }
+                                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                                            {
+                                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                                            }
+                                                            <div>Document</div>
+                                                        </span>
+                                                    </a>
+                                                }
+
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                            {
+
+                                                <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                                                    <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                    <div class="paddding5px">
+                                                        <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                        <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                                        @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                                    </div>
+
+                                                </a>
+
+                                            }
+                                            else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                            {
+                                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <div class="videoplayer">
+                                                        <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                        <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                    </div>
+                                                }
+
+                                            }
+                                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                @Model._AllFeeds[i].SharedFeed.FeedText
+                                            </span>
+
+                                            <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            }
+
+
+                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                @Model._AllFeeds[i].FeedText
+                            </span>
+                        }
+                        else
+                        {
+                            if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <div class="docfilemsg">
+                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" tgclass="imgaspop">
+
+                                    </div>
+                                }
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                        <span class="forward_document-user" feedid="11596">
+                                            <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                            <div>Audio</div>
+                                        </span>
+                                    </a>
+                                }
+
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+
+                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                        <span class="forward_document-user" feedid="@Model._AllFeeds[i].FeedID">
+                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "docx")
+                                            {
+                                                <img src="~/workplace_resfile/images/word.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "txt")
+                                            {
+                                                <img src="~/workplace_resfile/images/notepad.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "pdf")
+                                            {
+                                                <img src="~/workplace_resfile/images/pdf.png" class="circle coversize " />
+                                            }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xls" || Model._AllFeeds[i]._FeedObjectFilePath[0].Extension == "xlsx")
+                                            {
+                                                <img src="~/workplace_resfile/images/excel.png" class="circle coversize " />
+                                            }
+                                            else
+                                            {
+                                                <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                            }
+                                            <div>Document</div>
+                                        </span>
+                                    </a>
+                                }
+
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                            {
+
+                                <a class="w_sharelocation" href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude">
+                                    <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                    <div class="paddding5px">
+                                        <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                        <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+                                        @*<div class="c_light_black f10px">www.hdfcdbank.com </div>*@
+                                    </div>
+
+                                </a>
+
+                            }
+                            else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                            {
+                                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <div class="videoplayer">
+                                        <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                        <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                    </div>
+                                }
+
+                            }
+                            <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                @Model._AllFeeds[i].FeedText
+                            </span>
+                        }
+
+
+                    </div>
+                   }
+
+
+                </div>
+            </div>
+
+            //...............share location design............
+
+            @*<div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg" msgtime="02:18 PM " msgstatus="seen">
+                           <div class="w_sharelocation">
+                               <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                               <a class="paddding5px">
+                                   <div class="c_blue">Hotel swaeb tower </div>
+                                   <div class="c_light_black f14px">A-228 bareilly </div>
+                                    <div class="c_light_black f10px">www.hdfcdbank.com </div>
+                               </a>
+
+                           </div>
+                             <span class="chat_mymsg" feedid="18727">
+
+                            </span>
+
+
+                        </div>
+
+                    </div>
+                </div>*@
+
+
+            //...............delete msg design............
+
+            @*<div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg " msgtime="02:18 PM " msgstatus="seen">
+
+                             <span class="chat_mymsg deletemsg">
+                                <i class="fa fa-ban mr5px"></i> You deleted this messages
+                            </span>
+
+
+                        </div>
+
+                    </div>
+                </div>*@
+
+            //...............video design............
+
+            @*<div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg videomsg" msgtime="02:18 PM " msgstatus="seen">
+                           <div class="videoplayer">
+                             <video  src="https://s3.ap-south-1.amazonaws.com/grapevine.work/4432/4432.gra 1280x720 3.78Mbps 2019-12-22 23-00-51.mp4" controls preload="none">
+
+
+                            </video>
+
+                               <a href="#!" download="https://s3.ap-south-1.amazonaws.com/grapevine.work/4432/4432.gra 1280x720 3.78Mbps 2019-12-22 23-00-51.mp4" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                               </div>
+
+
+                             <span class="chat_mymsg">
+
+                            </span>
+
+
+                        </div>
+
+                    </div>
+                </div>*@
+
+
+
+
+
+
+
+            @*<div class="comp_msg">
+                    <div class="mymsg left-align">
+                        <div class="receiver msg " msgtime="10 Hours at 01:56 AM " msgstatus="seen">
+
+                            <span class="forward_chat-sms-reciver" FeedID="">
+                                <i class="material-icons rot_nY180">reply</i>Forwarded
+                            </span>
+                            <div class="s_r_msgbox">
+
+                                <span class="chat_mymsg" feedid="11596">
+                                    Checking forwarded message
+                                </span>
+
+                                <div class="msgtouchshadow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg" msgtime="59 Minutes " msgstatus="seen">
+                            <span feedid="11596" class="forward_chat-sms">
+                                <i class="material-icons rot_nY180">reply</i>Forwarded
+                            </span>
+                            <div class="s_r_msgbox">
+                                <a href="#">
+                                    <span class="forward_document-user" feedid="11596">
+                                        <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                        <div>Document</div>
+                                    </span>
+                                </a>
+                                <div class="msgtouchshadow"></div>
+                            </div>
+                            <span class="chat_mymsg" feedid="11596">
+
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comp_msg">
+                    <div class="mymsg left-align">
+                        <div class="receiver msg " msgtime="10 Hours at 01:56 AM " msgstatus="seen">
+
+                            <span class="forward_chat-sms-reciver" feedid="">
+                                <i class="material-icons rot_nY180">reply</i>Forwarded
+                            </span>
+                            <div class="s_r_msgbox">
+                                <a href="#">
+                                    <span class="forward_document-user" feedid="11596">
+                                        <img src="/workplace_resfile/images/icons/documents.gif" class="circle coversize ">
+                                        <div>Document</div>
+                                    </span>
+                                </a>
+                                <div class="msgtouchshadow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg" msgtime="59 Minutes " msgstatus="seen">
+                            <span feedid="11596" class="forward_chat-sms">
+                                <i class="material-icons rot_nY180">reply</i>Forwarded
+                            </span>
+                            <div class="s_r_msgbox">
+                                <a href="#">
+                                    <span class="forward_document-user" feedid="11596">
+                                        <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                        <div>Audio</div>
+                                    </span>
+                                </a>
+                                <div class="msgtouchshadow"></div>
+                            </div>
+                            <span class="chat_mymsg" feedid="11596">
+
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comp_msg">
+                    <div class="mymsg left-align">
+                        <div class="receiver msg " msgtime="10 Hours at 01:56 AM " msgstatus="seen">
+
+                            <span class="forward_chat-sms-reciver" feedid="">
+                                <i class="material-icons rot_nY180">reply</i>Forwarded
+                            </span>
+                            <div class="s_r_msgbox">
+                                <a href="#">
+                                    <span class="forward_document-user" feedid="11596">
+                                        <img src="/workplace_resfile/images/icons/audio.gif" class="circle coversize ">
+                                        <div>Audio</div>
+                                    </span>
+                                </a>
+                                <div class="msgtouchshadow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+
+            @*<div class="comp_msg">
+                    <div class="mymsg right-align">
+                        <div class="sender msg">
+                            <span class="chat_mymsg">
+                                <a href="#w_sendcontactlist" class="sendcontactlist c_green modal-trigger">
+                                    <div class="borderbottom1pxed d-flex aligntop padding5px">
+                                        <div class="imgellupse ex-imgellupse mw25px">
+                                            <img src="" alt_firstleter="B">
+                                            <img src="" alt_firstleter="B">
+                                            <img src="" alt_firstleter="B">
+
+                                        </div>
+
+                                        <div class="bold">Udai goyal and 5 other</div>
+                                    </div>
+                                    <div class="center-align paddding5px12px bold"> View all</div>
+                                </a>
+
+                            </span>
+
+
+
+                        </div>
+                    </div>
+                </div>*@
+        }
+
+
+
+
+    }
+}
+
+            @*<div class="sender msg" msgtime="11:27 pm" msgstatus="pending">
+                    pending message
+                </div>
+                <div class="receiver msg" msgtime="11:27 pm" msgstatus="pending">
+                    pending message
+                </div>
+                <div class="sender msg" msgtime="11:27 pm" msgstatus="send">
+                    Send message
+                </div>
+                <div class="receiver msg" msgtime="11:27 pm" msgstatus="send">
+                    Send message
+                </div>*@

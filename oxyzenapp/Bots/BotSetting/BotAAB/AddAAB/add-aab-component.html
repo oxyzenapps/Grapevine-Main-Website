@@ -1,0 +1,45 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="addAABCtrl">
+    <div class="row padding10px">
+        <div class="col s12 offset-l4 col l4">
+            <div class="grey-text  d-flex brds10px padding10px border1pxed    alignv text-darken-1 mb10px">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+            </div>
+            <form name="FormGroup" novalidate>
+                <div class="mb20px">
+                    <div class="select-in-box mb10px">
+                        <label class="select-in-box-label">Application </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Application </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.applicationList}">expand_more</i>
+                        </a>
+                        <select title="Application" class="wrap-in-element" add-invalid-class ng-change="getApplicationEvent(addForm.ApplicationID )" ng-model="addForm.ApplicationID" required>
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.ApplicationID == x.applicationid" ng-repeat="x in applicationList" value="{{x.applicationid}}">{{x.applicationdescription}}</option>
+
+                        </select>
+                    </div>
+                    <div class="select-in-box {{addForm.ApplicationID> 0 ? '':'disabled'}}">
+                        <label class="select-in-box-label">Application Event </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Application Event </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.applicationEventList}">expand_more</i>
+                        </a>
+                        <select title="Application Event" class="wrap-in-element" add-invalid-class  ng-model="addForm.ApplicationEventTypeID" required>
+                           
+                            <option ng-selected="addForm.ApplicationEventTypeID == x.applicationfeedeventtypeid" ng-repeat="x in applicationEventList" value="{{x.applicationfeedeventtypeid}}">{{x.applicationfeedsourcetypes}}- {{x.actiononsource}}</option>
+
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="  right-align">
+                    <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="save()">{{edit ? 'Update':'Save'}}  </button>
+                    <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+ 
+</div>

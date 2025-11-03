@@ -1,0 +1,1838 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet"/>
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+ 
+    <style>
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #map_canvas .centerMarker {
+            position: absolute;
+            /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat;
+            /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px;
+            /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body ng-app="Index" ng-controller="GroupChannel" id="feedrefresh" class="grey lighten-4">
+    <input type="hidden" id="user_address" value="@Model.Address" autocomplete="off">
+    <input type="hidden" id="Latitude" value="@Model.latitude" autocomplete="off">
+    <input type="hidden" id="Longitude" value="@Model.longitude" autocomplete="off">
+    <input type="hidden" id="user_name" value="mukesh Kumar Arya" autocomplete="off">
+    <input type="hidden" id="CityID" value="@Model.CityID" autocomplete="off">
+    <input type="hidden" id="LocalityID" value="@Model.LocalityID" autocomplete="off">
+    <input type="hidden" id="Pincode" value="@Model.Pincode" autocomplete="off">
+    <div class="pageloader"></div>
+    <div id="map_canvas" style="display:none"></div>
+    <header class="bgyel stickytop Emainheader scrollchange_allow">
+        <div class="d-flex alignv" dompx_prop="height,font-size,padding" dompx_value="8,17,85">
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="/workplace/Index" class="material-icons  circle waves-effect point-flex waves-light   c_green fz_inherit wh100 point-flex">arrow_back</a>
+            <div class="flexgrow1 mlr8px">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <div class="wauto d-flex alignv fg1 fz_inherit grey-text userselect_none" dompx_prop="height" dompx_value="12">Search</div>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">search  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="modal-trigger waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">mic  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit point-flex wh100" notification_count=""> shopping_cart</i></a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block  circle waves-effect waves-light fz_inherit sidenav-trigger" data-target="ecommerce-menu"><i class="vam material-icons fz_inherit point-flex wh100">menu</i></a>
+        </div>
+        <div class="headersearchoption d-flex flex_col h100per">
+            <div dompx_prop="padding-left,padding-right,padding-bottom" dompx_value="38,38,55">
+                <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc  white roboto" dompx_prop="font-size" dompx_value="20">
+
+                    <input type="text" class="mb0-im searchproductfocus  shadow_none brds_none border_none wauto fg1 fz_inherit serchproduct_input SearchString" placeholder="Search" dompx_prop="height" dompx_value="11" required>
+                    <a href="#!" nearfocus_class="searchproductfocus" class="c_light_black fa fa-search fz_inherit mr8px ClickValues" dompx_prop="margin-left,margin-right" dompx_value="120,120"></a>
+                    <a href="#!" class="c_light_black material-icons linkactive brds5px fz_inherit textclear">close</a>
+                    <div class="hideonvalid d-flex alignv">
+                        <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                        <a href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></a>
+                    </div>
+                </div>
+            </div>
+            <section class="productsearchsection d-none AllSearchResult">
+            </section>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar">
+    </ul>
+    <div class="padding10px white">
+        <div class="slideritem scrollsnap_c_a  bgfff">
+            <a href="#allcategory" class="modal-trigger waves-effect mr8px center-align waves-light d-flex flex_col  ShowAllShopCategories" dompx_prop="width,min-width,font-size,line-height" dompx_value="6,6,33,30" feedlisttopicid="16" feedlistcategoryid="3" feedlistparenttopicid="0" feedlisttopic="Personal care" icon="/Icon/personalcare.png" description="-" iconpath="https://cdn.grapevine.work/grapevine.work/Icon/personalcare.png" style="width:70.83333333333333px;min-width:70.83333333333333px;font-size:12.878787878787879px;line-height:14.166666666666666px;">
+                <div class="fg1">
+                    <i class="material-icons mauto point-flex blue-grd circle white-text mauto" dompx_prop="width,height,margin" dompx_value="8,8,62.5">category</i>
+                </div>
+                <div class="bold black-text text_ellipse3lines   fz_inherit">
+                    All Categories
+                </div>
+            </a>
+            @foreach (var Topics in Model.ListingTopics)
+            {
+                <a href="#!" class="waves-effect mr8px center-align waves-light d-flex flex_col ShopProducts" dompx_prop="width,min-width,font-size,line-height" dompx_value="6,6,33,30" feedlisttopicid="@Topics.FeedListTopicID" feedlistcategoryid="@Topics.FeedListCategoryID" feedlistparenttopicid="@Topics.FeedListParentTopicID" feedlisttopic="@Topics.FeedListTopic" icon="@Topics.Icon" description="@Topics.Description" iconpath="@Topics.IconPath" style="width:70.83333333333333px;min-width:70.83333333333333px;font-size:12.878787878787879px;line-height:14.166666666666666px;">
+                    <div class="fg1 ">
+                        <img src="@Topics.IconPath" class="wh100 vam " zms="">
+                    </div>
+                    <div class="bold black-text text_ellipse3lines   fz_inherit">
+                        @Topics.FeedListTopic
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+    <div class="padding5px10px slideritem scrollsnap_c_a">
+        <a href="#preferredstore" class="d-flex-im mr8px alignv modal-trigger blue white-text bold brds20px lighten-3    whitespace_nowrap" zms>
+            <div class="box30px blue-grd mw30px point-flex white-text circle "><i class="material-icons">storefront</i></div>
+            <div class="mlr8px">Preferred Stores</div>
+        </a>
+        <a href="#!" class="d-flex-im mr8px alignv blue white-text bold brds20px lighten-3   showNerByStore" zms>
+            <div class="box30px blue-grd mw30px point-flex white-text circle "><i class="material-icons">store</i></div>
+            <div class="mlr8px">Nearby Stores</div>
+        </a>
+        <a href="#!" class="d-flex-im alignv blue white-text bold brds20px lighten-3  OpenProLoadedCart" zms>
+            <div class="box30px blue-grd mw30px point-flex white-text circle waves-effect"><i class="material-icons"> shopping_cart</i></div>
+            <div class="mlr8px">Preloaded Carts</div>
+        </a>
+    </div>
+    <div class="modal right-sheet darkgray" id="preferredstore">
+        <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,20">
+            <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text fz_inherit modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+            <div class="fg1 black-text bold  ml5px   fz_inherit"> Preferred Store  </div>
+            <a href="#add_preferredstore" class="modal-trigger waves-effect brds5px paddinglr5px bold mr8px" dompx_prop="font-size" dompx_value="25">Add</a>
+        </header>
+        <div class="row mb0-im">
+            <div class="col s12 padding5px">
+                <section class="mb5px  upwardeffect">
+                    <div class="relative grey lighten-5" dompx_value="2" dompx_prop="height">
+                        <div class="absolute z1 w100 topleft0px bg_trns_t_b_exlight white-text padding5px d-flex alignv">
+                            <div class="fg1 mr5px f15px">Listing Topics Id</div>
+                            <a href="#!" class="box35px mw35px mr5px white-text circle waves-effect point-flex waves-effect"><i class="material-icons f20px">edit</i></a>
+                            <a href="#delted_preffered" class="box35px mw35px  white-text circle waves-effect point-flex waves-effect modal-trigger"><i class="material-icons f20px">delete</i></a>
+                        </div>
+                        <img src="../workplace_resfile/images/upcoming_event.png" class="vam centerlize wh100" />
+
+                    </div>
+                    <div class="padding5px10px d-flex white alignv">
+                        <img src="../workplace_resfile/images/audio_player_img.jpg" class="box50px mw50px circle circle mr8px" />
+                        <div class="fg1">
+                            <div class="d-flex alignv f15px"><div class="fg1 black-text bold text_ellipse1lines">Store Name</div><span class="ml5px grey-text text-darken-1">1. km (Pin)</span></div>
+                            <div class="d-flex alignv f15px">
+                                <div class="fg1 black-text  text_ellipse1lines mr5px">Store Categories</div>
+                                <a href="#!" class="ml5px green-text material-icons f15px box30px mw30px circle point-flex waves-effect mr5px">call</a>
+                                <a href="#!" class="ml5px green-text  f15px box30px mw30px circle point-flex waves-effect"><canvas class="grpv-icons grpv-msg green" height="20" width="20"></canvas></a>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="mb5px upwardeffect">
+                    <div class="relative grey lighten-5" dompx_value="2" dompx_prop="height">
+                        <div class="absolute z1 w100 topleft0px bg_trns_t_b_exlight white-text padding5px d-flex alignv">
+                            <div class="fg1 mr5px f15px">Listing Topics Id</div>
+                            <a href="#!" class="box35px mw35px mr5px white-text circle waves-effect point-flex waves-effect"><i class="material-icons f20px">edit</i></a>
+                            <a href="#delted_preffered" class="box35px mw35px  white-text circle waves-effect point-flex waves-effect modal-trigger"><i class="material-icons f20px">delete</i></a>
+                        </div>
+                        <img src="../workplace_resfile/images/upcoming_event.png" class="vam centerlize wh100" />
+
+                    </div>
+                    <div class="padding5px10px d-flex white alignv">
+                        <img src="../workplace_resfile/images/audio_player_img.jpg" class="box50px mw50px circle circle mr8px" />
+                        <div class="fg1">
+                            <div class="d-flex alignv f15px"><div class="fg1 black-text bold text_ellipse1lines">Store Name</div><span class="ml5px grey-text text-darken-1">1. km (Pin)</span></div>
+                            <div class="d-flex alignv f15px">
+                                <div class="fg1 black-text  text_ellipse1lines mr5px">Store Categories</div>
+                                <a href="#!" class="ml5px green-text material-icons f15px box30px mw30px circle point-flex waves-effect mr5px">call</a>
+                                <a href="#!" class="ml5px green-text  f15px box30px mw30px circle point-flex waves-effect"><canvas class="grpv-icons grpv-msg green" height="20" width="20"></canvas></a>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal right-sheet darkgray" id="add_preferredstore">
+        <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,20">
+            <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text fz_inherit modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+            <div class="fg1 black-text bold  ml5px   fz_inherit"> Add Preferred Store  </div>
+        </header>
+        <div class="row">
+            <div class="col s12 padding5px">
+                <div class="mb15px white paddinglr5px paddingtb10px">
+
+                    <a href="#!" class="border1pxccc waves-effect black-text mb8px brds5px d-flex alignv padding5px10px">
+                        <div class="fg1">Select Category </div>
+                        <div class="ml5px bold">Category</div>
+                        <i class="material-icons ml5px vam">chevron_right</i>
+                    </a><a href="#!" class="border1pxccc waves-effect black-text  brds5px d-block padding5px10px">
+                        <div class="d-flex alignv">
+                            <div class="fg1">My Preferred Store</div>
+
+                            <i class="material-icons ml5px vam">chevron_right</i>
+                        </div>
+                        <div class="black-text f15px  text-darken-1 bold">mukesh genral store</div>
+
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+    <div id="delted_preffered" class="modal center-sheet">
+        <div class="modal-content">
+            <div class="f17px c_black d-flex-im alignv">
+                <i class="material-icons mr12px c_light_balck">delete</i>
+                <div>Delete ?</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect  btn-flat">Cancel</a>
+            <a href="#!" class="modal-close waves-effect   btn-flat blue-text">Yes</a>
+
+        </div>
+    </div>
+    <div class="carousel_fullwidth carousel carousel-slider mb8px" dompx_prop="height" dompx_value="2.5">
+        <a class="carousel-item" href="#!"><img src="https://rukminim1.flixcart.com/flap/640/284/image/205bdcc3fc07146f.jpg?q=90"></a>
+        <a class="carousel-item" href="#"><img src="https://rukminim1.flixcart.com/flap/640/284/image/ccafe902ed4a1f9b.jpg?q=90"></a>
+        <a class="carousel-item" href="#!"><img src="https://rukminim1.flixcart.com/flap/640/284/image/205bdcc3fc07146f.jpg?q=90"></a>
+    </div>
+    <div class="modal right-sheet white" id="allcategory">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="8.4,20">
+            <a href="#!" class="material-icons  circle waves-effect point-flex waves-light modal-close   c_green fz_inherit modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+            <div class="fg1 c_green   fz_inherit">
+                All Categories
+            </div>
+
+        </header>
+
+        <div class="row mb0-im mt10">
+            <div class="border_none d-flex wrap AllshopCategories">
+                @*<td class="col s4 padding5px">
+                        <a href="#!" class="w100 shadow_15black border1pxccc brds5px   waves-effect" dompx_prop="padding" dompx_value="55">
+                            <div class="relative" dompx_prop="height" dompx_value="3.5">
+                                <img src="https://rukminim1.flixcart.com/image/240/240/jzog9e80/television/k/d/n/samsung-ua32n4010arxxl-ua32n4010arlxl-original-imafjmywvqfqvftv.jpeg?q=60" class="centerlize">
+                            </div>
+                            <div class="black-text center-align boldd" dompx_prop="font-size" dompx_value="30">Vegetables</div>
+                        </a>
+                    </td>*@
+
+            </div>
+
+
+        </div>
+    </div>
+    <ul id="ecommerce-menu" class="sidenav edge_right">
+        <li class="bgyel">
+            <div class="user-view paddding5px12px">
+
+                <a href="#!" class="d-flex alignv">
+                    <img class="circle" src="https://cdn.pinkvilla.com/files/styles/contentpreview/public/akshay_kumar_2_2.jpg?itok=HdsFhU2T">
+
+                    <span class="ml10px c_green bold f1p2em">Akshay</span>
+                </a>
+
+                <!--<a href="#email"><span class="white-text email">ak@gmail.com</span></a>-->
+            </div>
+        </li>
+
+        <li>
+            <a href="../html_pages/orderdatail.html" class="d-flex-im alignv padding12px">
+                <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+                Your Order
+            </a>
+        </li>
+
+    </ul>
+    <div class="modal right-sheet grey open" id="AddNewCart" tabindex="0" style="z-index: 1009;opacity: 1; top: 10%; transform: scaleX(1) scaleY(1);">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 f16px black-text" id="Cartname">Near by Stores and Business</div>
+                <a href="#!" class="mlr8px f16px black-text waves-effect padding5px brds5px"><i class="fa fa-filter" aria-hidden="true"></i></a>
+            </header>
+            <div class="row mb0">
+                <div class="col s12">
+                    <div class="this-is main-all">
+                        <div class="row">
+                            <div class="col s2">
+                                <div class="ml5px mt5px h-w-logoout">
+
+                                    <a href="#storebanner" class="modal-trigger">
+                                        <img src="../workplace_resfile/images/icons/shop-img.png" style="width: 67px;height: 66px;">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col s10 col-thre">
+                                <div class="seceend d-fflex f17px black-text fbold ml7per ">
+                                    <div>Store Name</div>
+                                    <div>1.0<span class="ml5px">km</span></div>
+                                </div>
+                            </div>
+                            <div class="col s10 col-pad">
+                                <div class="seceend d-fflex col-sec ml5per fbold">
+                                    <div class="fbold black-text">
+                                        <a href="#" class="black-text">Store Categories</a>
+                                    </div>
+                                    <div class="icone-backg"><i class="fa fa-phone" aria-hidden="true"></i></div>
+                                    <div class="icone-backg"><canvas height="25" width="25" class="vam grpv-icons grpv-msg white">svg</canvas></div>
+                                    <div class="icone-backg"><i class="fa fa-map-marker" aria-hidden="true"></i></div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet grey open" id="storebanner">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 f16px black-text" id="Cartname">Nearby Store and Bussiness</div>
+            </header>
+            <div class="padding10px white d-flex alignv  mtb5px">
+                <div class="f17px fg1"> <a href="#!" class="mlr8px f16px waves-effect black-text padding5px brds5px"><i class="fa fa-filter" aria-hidden="true"></i></a> </div>
+                <select class="browser-default border1pxccc wauto brds5px" id="selectviewtype">
+                    <option value="1" selected>Box View</option>
+                    <option value="0">List View</option>
+                    <option value="2">MAP View</option>
+                </select>
+            </div>
+            <div class="NearByStore">
+            </div>
+        </div>
+    </div>
+    <div class="gravine_browser">
+        <iframe id="gravine_browser_iframe" class="gravine_browser_frame" name="gravine_browser"></iframe>
+    </div>
+    <div id="teammessages" class="modal right-sheet scroll_last_element bgmsgimg mymsg_data_scroll">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgyel userchatheader d-none" id="SingleHeader">
+                <a href="#!" class="goback modal-close c_green-im RefreshFeedChannels" onclick='$(".PostFloat_Participant").show();'><i class="fa fa-arrow-left"></i></a>
+                <img src="" height="40" width="40" class="circle coversize border1pxfff bgfff MessageBoxUserProfilePic mw40px">
+                <div class="flexgrow1 c_green text_ellipse ">
+                    <a href="#userchat_userinfo" class="c_green modal-trigger GetAllMedia">
+                        <div class="MessageBoxUserProfileName"> User</div>
+                        <div class="f10px d-none" id="typingstatus">is typing...</div>
+                    </a>
+                </div>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px VideoCallTouser"><i class="material-icons  mlr8px-im vam">videocam</i></a>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px AudioCallToUser"><i class="material-icons mlr8px-im vam">phone</i></a>
+                @*<a href="#chatoption" class="c_green waves-effect waves-circle mw45px dropdown-trigger mr2px" getleftpostion><i class="material-icons  vam">more_vert</i></a>*@
+                <!-- dot more option -->
+                <ul id='chatoption' class='dropdown-content c_light_black_a whitespace_wrap_a widthfc'>
+                    @*<li><a href="#!">View contact</a></li>*@
+                    @*<li><a href="#chat_option_media" class="modal-trigger GetAllMedia">Media , link and docs</a></li>*@
+
+                    <li><a href="#!">Search</a></li>
+                    @*<li class="Unmute"><a class="UnMuteNotification"> Unmute notification</a></li>
+                        <li class="Mute"><a href="#chatoption_mute_notification" class="modal-trigger"> Mute notification</a></li>*@
+                    @*<li><a href="#chatoption_wallpaper" class="modal-trigger">Wallpaper</a></li>*@
+                    <li><a href="#labelgroup_popup" class="modal-trigger">Label group</a></li>
+                    <li>
+                        <a href="#moreoption" class="dropdown-trigger-nested"> <div class="d-flex alignv"><div class="fg1">More</div> <i class="fa fa-caret-right vam"></i></div></a>
+
+
+                    </li>
+                </ul>
+                <ul id='moreoption' class='dropdown-content nested c_light_black_a whitespace_wrap_a widthfc'>
+                    <li><a href="#chatoption_more_report" class="modal-trigger">Report</a></li>
+                    <li><a href="#chatoption_more_block" class="modal-trigger">Block</a></li>
+
+                    <li><a href="#chatoption_more_clearchat" class="modal-trigger">Clear chat</a></li>
+                    <li><a href="#!">Export chat</a></li>
+                    <li><a href="#!">Add shortcut</a></li>
+
+                </ul>
+
+            </header>
+            @*.......group chat.. header...*@
+            <header class="pageheader bgyel userchatheader" id="GroupHeader">
+                <a href="#!" class="goback modal-close c_green-im RefreshFeedChannels" onclick='$(".PostFloat_Participant").show();'><i class="fa fa-arrow-left"></i></a>
+                <img src="" height="40" width="40" class="circle coversize border1pxfff bgfff MessageBoxUserProfilePic mw40px">
+                <div class="flexgrow1 c_green text_ellipse ml5px">
+                    <a href="#groupchat_groupinfo" class="modal-trigger">
+                        <div class="MessageBoxUserProfileName c_green-im"> User</div>
+                        <div class="f13px c_black text_ellipse" id="GroupMembers">Udai goyal, Harshit rastogi, +91 3223232373</div>
+                    </a>
+                    <div class="f10px d-none" id="typingstatus">is typing...</div>
+
+                </div>
+
+
+
+
+
+                <a href="#groupcall_chat" class="c_green waves-effect waves-circle mw45px modal-trigger"><i class="material-icons mlr8px-im vam">add_ic_call</i></a>
+                @*<a href="#groupchatoption" class="c_green waves-effect waves-circle mw45px dropdown-trigger mr2px"><i class="material-icons  vam">more_vert</i></a>*@
+                <!-- dot more option -->
+                <ul id='groupchatoption' class='dropdown-content c_light_black_a whitespace_wrap_a widthfc'>
+                    @*<li><a href="#groupchat_groupinfo" class="modal-trigger">Group info</a></li>*@
+                    <li><a href="#chat_option_media" class="modal-trigger GetAllMedia">Group media</a></li>
+
+                    <li><a href="#!">Search</a></li>
+                    <li class="Unmute"><a class="UnMuteNotification"> Unmute notification</a></li>
+                    <li class="Mute"><a href="#chatoption_mute_notification" class="modal-trigger"> Mute notification</a></li>
+                    @*<li><a href="#chatoption_wallpaper" class="modal-trigger">Wallpaper</a></li>*@
+                    <li><a href="#labelgroup_popup" For="Group" class="modal-trigger SetLabelFor">Label group</a></li>
+                    <li>
+                        <a href="#groupchat_moreoption" class="dropdown-trigger-nested"> <div class="d-flex alignv"><div class="fg1">More</div> <i class="fa fa-caret-right vam"></i></div></a>
+
+
+                    </li>
+                </ul>
+                <ul id='groupchat_moreoption' class='dropdown-content nested c_light_black_a whitespace_wrap_a widthfc'>
+                    <li><a href="#group_chatoption_more_report" class="modal-trigger GetReportingReason">Report</a></li>
+                    <li><a href="#group_chatoption_more_exit" class="modal-trigger">Exit Group</a></li>
+
+                    <li><a href="#chatoption_more_clearchat" class="modal-trigger">Clear chat</a></li>
+                    <li><a href="#!">Export chat</a></li>
+                    <li><a href="#!">Add shortcut</a></li>
+
+                </ul>
+
+            </header>
+            @*---Page Header----*@
+            <header class="pageheader bgyel userchatheader" id="PageHeader">
+                <a href="#!" class="goback modal-close c_green-im RefreshFeedChannels" onclick='$(".PostFloat_Participant").show();'><i class="fa fa-arrow-left"></i></a>
+                <img src="" height="40" width="40" class="circle coversize border1pxfff bgfff MessageBoxUserProfilePic mw40px">
+                <div class="flexgrow1 c_green text_ellipse ml5px">
+                    <a href="#pagechat_pageinfo" class="modal-trigger">
+                        <div class="MessageBoxUserProfileName c_green-im"> User</div>
+                        <div class="f13px c_black text_ellipse" id="PageMembers">Udai goyal, Harshit rastogi, +91 3223232373</div>
+                    </a>
+                    <div class="f10px d-none" id="typingstatus">is typing...</div>
+
+                </div>
+
+
+
+
+
+                <a href="#groupcall_chat" class="c_green waves-effect waves-circle mw45px modal-trigger"><i class="material-icons mlr8px-im vam">add_ic_call</i></a>
+                @*<a href="#groupchatoption" class="c_green waves-effect waves-circle mw45px dropdown-trigger mr2px"><i class="material-icons  vam">more_vert</i></a>*@
+                <!-- dot more option -->
+                <ul id='groupchatoption' class='dropdown-content c_light_black_a whitespace_wrap_a widthfc'>
+                    @*<li><a href="#groupchat_groupinfo" class="modal-trigger">Group info</a></li>*@
+                    <li><a href="#chat_option_media" class="modal-trigger GetAllMedia">Page media</a></li>
+
+                    <li><a href="#!">Search</a></li>
+                    <li class="Unmute"><a class="UnMuteNotification"> Unmute notification</a></li>
+                    <li class="Mute"><a href="#chatoption_mute_notification" class="modal-trigger"> Mute notification</a></li>
+                    @*<li><a href="#chatoption_wallpaper" class="modal-trigger">Wallpaper</a></li>*@
+                    <li><a href="#labelgroup_popup" For="Group" class="modal-trigger SetLabelFor">Label Page</a></li>
+                    <li>
+                        <a href="#groupchat_moreoption" class="dropdown-trigger-nested"> <div class="d-flex alignv"><div class="fg1">More</div> <i class="fa fa-caret-right vam"></i></div></a>
+
+
+                    </li>
+                </ul>
+                <ul id='groupchat_moreoption' class='dropdown-content nested c_light_black_a whitespace_wrap_a widthfc'>
+                    <li><a href="#group_chatoption_more_report" class="modal-trigger GetReportingReason">Report</a></li>
+                    <li><a href="#group_chatoption_more_exit" class="modal-trigger">Exit Page</a></li>
+
+                    <li><a href="#chatoption_more_clearchat" class="modal-trigger">Clear chat</a></li>
+                    <li><a href="#!">Export chat</a></li>
+                    <li><a href="#!">Add shortcut</a></li>
+
+                </ul>
+
+            </header>
+            @*...........broadcasting header*@
+            <header class="pageheader bgyel userchatheader" id="BroadcastHeader">
+                <a href="#!" class="goback modal-close c_green-im" onclick='$(".PostFloat_Participant").show();'><i class="fa fa-arrow-left"></i></a>
+                <img src="~/workplace_resfile/images/announceimg.png" height="40" width="40" class="circle coversize border1pxfff bgfff   mw40px">
+                <div class="flexgrow1 c_green text_ellipse ml5px">
+                    <a href="#broadcastchatt_broadcastinfo" class="modal-trigger">
+                        <div class="c_green-im" id="BroadcastName"> <span class="mr2px">2</span> recipients</div>
+                        <div class="f13px c_black text_ellipse" id="BroadcastMembers">Udai goyal, Harshit rastogi, +91 3223232373</div>
+                    </a>
+
+
+                </div>
+                @*<a href="#broadcastchatoption" class="c_green waves-effect waves-circle mw45px dropdown-trigger mr2px"><i class="material-icons  vam">more_vert</i></a>*@
+                <!-- dot more option -->
+                <ul id='broadcastchatoption' class='dropdown-content c_light_black_a whitespace_wrap_a widthfc'>
+                    @*<li><a href="#broadcastchatt_broadcastinfo" class="modal-trigger">Broadcast list info</a></li>*@
+                    <li><a href="#chat_option_media" class="modal-trigger">Broadcast list  media</a></li>
+
+                    <li><a href="#!">Search</a></li>
+                    @*<li class="Unmute"><a class="UnMuteNotification"> Unmute notification</a></li>
+                        <li class="Mute"><a href="#chatoption_mute_notification" class="modal-trigger"> Mute notification</a></li>*@
+                    @*<li><a href="#chatoption_wallpaper" class="modal-trigger">Wallpaper</a></li>*@
+                    <li><a href="#labelgroup_popup" class="modal-trigger">Label group</a></li>
+                    <li>
+                        <a href="#broadcastchatoption_moreoption" class="dropdown-trigger-nested"> <div class="d-flex alignv"><div class="fg1">More</div> <i class="fa fa-caret-right vam"></i></div></a>
+
+
+                    </li>
+                </ul>
+                <ul id='broadcastchatoption_moreoption' class='dropdown-content nested c_light_black_a whitespace_wrap_a widthfc'>
+
+
+
+                    <li><a href="#chatoption_more_clearchat" class="modal-trigger">Clear chat</a></li>
+                    <li><a href="#!">Export chat</a></li>
+                    <li><a href="#!">Add shortcut</a></li>
+                </ul>
+            </header>
+            <header class="pageheader bgyel msgeditheader d-none">
+                <a href="#!" class="goback  c_green-im unselectmsgbtn"><i class="fa fa-arrow-left"></i></a>
+
+                <div class="flexgrow1 pageheadertitle c_green text_ellipse msgselectcount ml10px">5</div>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px msgreplybtn"><i class="material-icons  mlr8px-im vas">reply</i></a>
+                <a href="#labelgroup_popup" For="FeedID" class="modal-trigger c_green waves-effect waves-circle mw45px SetLabelFor"><i class="mr8px  material-icons  mlr8px-im vas">label</i></a>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px msgstarbtn addstar_on_msg_click StarredMessage" unstared><i class="material-icons mlr8px-im vas">star</i></a>
+
+                <a href="#!" class="c_green waves-effect waves-circle mw45px msgdeletebtn" id="DeleteMessage"><i class="material-icons mlr8px-im vas">delete</i></a>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px msgcopybtn d-none"><i class="material-icons mlr8px-im vas rot_90">filter_none</i></a>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px msgsharebtn d-none"><i class="material-icons mlr8px-im vas">share</i></a>
+                <a href="#forwardmessage" class="c_green waves-effect waves-circle mw45px msgforwardbtn modal-trigger forwardto"><i class="material-icons mlr8px-im rot_nY180 vas">reply</i></a>
+                <a href="#!" data-target="msgoption" class="c_green waves-effect waves-circle mw45px msgdotoptionbtn dropdown-trigger"><i class="material-icons mlr8px-im vas">more_vert</i></a>
+
+                <ul id='msgoption' class='dropdown-content c_light_black_a whitespace_wrap_a widthfc'>
+                    <li class="Privateli"><a href="#!" class="ReplyPrivately">Reply Privately</a></li>
+                    <li class="MessageToMemberli"><a href="#!" class="MessageToMember">Message</a></li>
+                    <li><a href="#msgeditheader_msginfo" class="modal-trigger MessageInfo">Info</a></li>
+                    <li class="Copyli"><a href="#!" class="CopyMsg" onclick="M.toast({html: 'Message copied', classes: 'rounded'})">Copy</a></li>
+                </ul>
+
+
+            </header>
+            <div class="chatmessage row" id="AllMessages">
+
+
+
+            </div>
+            <div id="typingstatus"></div>
+            <div class="msgchatcontentbox">
+                <div class="msginputbox enablechangeme ">
+                    <div class="inputaction ">
+                        <a href="#!" class="c_light_black waves-effect waves-circle vam"><i class="material-icons"> tag_faces</i></a>
+                        <textarea placeholder="Type a message" id="TextMessage" class="inputtextmsg enablechange materialize-textarea scrolllastinput"></textarea>
+                        <a href="#!" data-target="dropdown1" class="c_light_black waves-effect waves-circle vam dropdown-trigger"><i class="material-icons rot_n45">  attach_file </i></a>
+                        @*<a href="intent://opencontact&BEGIN:VCARD!VERSION:3.0!FN:Ambulance!TEL;TYPE=WORK,VOICE:102!END:VCARD#Intent;" class="c_light_black waves-effect waves-circle vam hideontext"  target="noaction">*@
+                        <a href="#!" class="c_light_black waves-effect waves-circle vam hideontext fileuploadbtn">
+                            <input type="file" id="SendImagesFromCamera" accept="capture/*" />
+                            <i class="material-icons">  camera_alt </i>
+                        </a>
+                    </div>
+                    <a href="#!" class="waves-effect waves-circle bgyel c_green circle hw40px47px ml5px hideontext fileuploadbtn"><input type="file" accept="microphone/*" id="SendRecordAudioToUser" @*onclick="ok.performClick('Hello')"*@ /><i class="material-icons vam"> mic </i></a>
+                    <a href="#!" class="waves-effect waves-circle bgyel c_green circle hw40px47px ml5px hide showontext scrolllastbtn" id="SendMessage"><i class="material-icons vam"> send </i></a>
+
+                    <div id='dropdown1' class='dropdown-content upperwidthdrop_content'>
+
+                        <div class="row mzero">
+                            <div class="col s12 center-align m8px_a padding15px c_light_black_a w70px_a ">
+                                <a href="#!" class="d-inline fileuploadbtn">
+                                    <input type="file" id="SendFileToUser" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain"><img src="~/workplace_resfile/images/icons/documents.gif" height="50" width="50" class="circle coversize ">
+                                    <div>Document</div>
+                                </a>
+                                <a href="intent://opencamera#Intent;scheme=https;package=org.wikipedia;action=android.intent.action.SEND;S.android.intent.extra.REFERRER_NAME=https%3A%2F%2Fwww.google.pt;launchFlags=0x8080000;end" class="d-inline fileuploadbtn" target="noaction">
+                                    <input type="file" id="SendCameraToUser" capture accept="capture/*"><img src="~/workplace_resfile/images/icons/camera.gif" height="50" width="50" class="circle coversize ">
+                                    <div>Camera</div>
+
+                                </a>
+                                <a href="#!" class="d-inline fileuploadbtn ">
+                                    <img src="~/workplace_resfile/images/icons/gallery.gif" height="50" width="50" class="circle coversize ">
+                                    <input type="file" accept="image/*,video/*" id="SendImagesToUser" multiple>
+                                    <div>Gallery</div>
+                                </a>@*modalid- gallerysendpick*@
+                                <br>
+                                <a href="#!" class="d-inline fileuploadbtn">
+                                    <input type="file" id="SendAudioToUser" accept="audio/*"><img src="~/workplace_resfile/images/icons/audio.gif" height="50" width="50" class="circle coversize ">
+                                    <div>Audio</div>
+                                </a>
+                                <a href="#w_chatlocation" class="d-inline  modal-trigger overflow-hidden">
+                                    <img src="~/workplace_resfile/images/icons/location.gif" height="50" width="50" class="circle coversize ">
+                                    <div>Location</div>
+                                </a>
+                                <a href="intent://getcontacts#Intent;scheme=https;package=org.wikipedia;action=android.intent.action.SEND;S.android.intent.extra.REFERRER_NAME=https%3A%2F%2Fwww.google.pt;launchFlags=0x8080000;end" class="d-inline overflow-hidden SendContactToUser" target="noaction">
+                                    <img src="~/workplace_resfile/images/icons/contacts.gif" height="50" width="50" class="circle coversize ">
+                                    <div>Contact</div>
+                                </a>
+                                @*<a class="d-inline overflow-hidden">
+                                        <input type="file" id="SendContactToUser" accept="contact/*"> <img src="~/workplace_resfile/images/icons/contacts.gif" height="50" width="50" class="circle coversize ">
+                                        <div>Contact</div>
+                                    </a>*@
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet h100vh mxhight100" id="joblocation_grapevine">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im" id="joblocationcancle">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Choose Location</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px" id="locationconfirm">Confirm</a>
+            </header>
+            <div class="row d-flex flex_col h100vh_adj51px mb0">
+                <div class="col s12 borderbottom1pxed d-flex alignv">
+                    <i class="material-icons mr8px">search</i>
+                    <input type="text" class="border_none shadow_none" id="joblocation" placeholder="Search by name or enter an address">
+                </div>
+                <div class="wh100" id="map_job">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="checkin" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close backtopost" id="jobback" onclick="GetLocation()"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Location</div>
+                <a href="#!" class="dropdown-trigger c_light_black mlr8px-im" data-target='checkplace'><i class="material-icons">edit</i></a>
+                <ul id='checkplace' class='dropdown-content w100-im mxwidth300px' style="width:100%;">
+                    <li><a href="#!" class="c_black">Suggest Edits</a></li>
+                    <li><a href="#!" class="c_black">Report Duplicates</a></li>
+                    <li><a href="#!" class="c_black">Inappropriate Content</a></li>
+                    <li><a href="#!" class="c_black">Not a Public Place</a></li>
+
+
+                </ul>
+
+            </header>
+            <div class="row">
+                <div class="col s12 bottomborder_ededed stickytop bgfff" style="top:52px">
+                    <div class="d-flex alignv">
+                        <i class="fa fa-search c_ccc f25px mr8px"></i>
+                        <input type="text" class="borderinput flexgrow1 border_none mzero" id="LocationAutoComplete" placeholder="Search">
+                        <a @*href="#tagpeopleforpost"*@ class="modal-close c_light_black mw40px center-align" onclick="GetLocation()"><i class="fa fa-chevron-right"></i></a>
+                    </div>
+
+
+                </div>
+                <div class="col s12 bged padding5pxtb">
+
+                    RECENT PLACES
+
+                </div>
+                <div class="col s12 paddingno">
+                    <div class="mtb8px_a NearByPlaces" id="NearByPlaces">
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+            @*<div class="row">
+                    <div class="col s12">
+                        <div class="card relative">
+                            <div class="card-image waves-effect waves-block waves-light">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.194606071498!2d79.45183911455379!3d28.38318960207415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a000c53559f4cb%3A0x1e5df2ab23df924f!2sInventive%20IT%20Services%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1576378656618!5m2!1sen!2sin" height="200" class="w100 border_none activator"></iframe>
+                            </div>
+                            <div class="card-content">
+                                <div class="d-flex alignv">
+                                    <img src="https://i.ytimg.com/vi/YaoLhIOTFRs/maxresdefault.jpg" height="40" width="40" class="circle border1pxf1 vam mr8px">
+                                    <div>
+                                        <div class="c_black">Bareilly</div>
+                                        <div class="c_ccc f15px">city</div>
+                                        <div class="c_ccc f15px">19,39,493 visits</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <a href="#!" class="cornerright   f25px c_black"><i class="fa fa-times-circle"></i></a>
+                        </div>
+                    </div>
+                </div>*@
+
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="pickupaddress">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                My Addresses
+            </div>
+        </header>
+        <div class="row">
+            <a href="#!" class="col s12 white shadow_card d-flex-im waves-effect waves-light-white alignv bold  blue-text OpenNewAdd_Pop" dompx_prop="height,font-size,margin-bottom" dompx_value="7,20,30">
+                <i class="material-icons mr12px f1p2em">add</i>
+                Add a new address
+            </a>
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Select Delivery Address </div>
+            <div id="AllAddress">
+                <div class="col s12 white shadow_card upwardeffect_viewport modal-close SelectAddress" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                    <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                    <ul id='addresschangeoption' class='dropdown-content wfc'>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                    </ul>
+                    <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                        <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                        <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                            Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+                        </div>
+                        @*<div class="fz_inherit">
+                                8532005043
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+            @*<div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                    <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                    <ul id='addresschangeoption' class='dropdown-content wfc'>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                    </ul>
+                    <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                        <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                        <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                            Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                        </div>
+                        <div class="fz_inherit">
+                            8532005043
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                    <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                    <ul id='addresschangeoption' class='dropdown-content wfc'>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                    </ul>
+                    <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                        <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                        <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                            Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                        </div>
+                        <div class="fz_inherit">
+                            8532005043
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col s12 white shadow_card" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                    <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                    <ul id='addresschangeoption' class='dropdown-content wfc'>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">edit</i> Edit</a></li>
+                        <li><a href="#!" class="d-flex alignv c_light_black" dompx_prop="font-size" dompx_value="25"><i class="material-icons mzero fz_inherit">delete</i> Delete</a></li>
+                    </ul>
+                    <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                        <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                        <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                            Junnaction bareilly , Badi bzar ,indra chok , kona nagr bareilly - uttr pradesh 232323
+
+                        </div>
+                        <div class="fz_inherit">
+                            8532005043
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+
+    </div>
+    <div class="modal right-sheet white" id="addnewaddress">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Add a new Addresses
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 white borderbottom1pxed">
+                @*<a class="shadow_25black d-flex-im waves-effect waves-light-white alignv justc brds5px bold  blue-text" dompx_prop="height,font-size,margin-bottom,margin-top" dompx_value="8,20,30,25">
+                        <i class="material-icons mr12px f1p2em">location_searching</i>
+                        Use my current location
+                    </a>*@
+                @*<div class="grey-text bold center-align" dompx_prop="margin-bottom,font-size" dompx_value="25,25">  Tap to auto fill address fields</div>*@
+            </div>
+            <div class="col s12 shadow_card">
+                <div class="row mt10px">
+
+                    <div class="input-field col s12">
+                        <select id="SelectAddressType">
+                            <option value="0">Select  Address Type </option>
+                            @foreach (var addtype in Model._AddressType)
+                            {
+                                if (@addtype.ContactAddressTypeID == "1")
+                                {
+                                    <option value="@addtype.ContactAddressTypeID" selected>@addtype.ContactAddressType</option>
+                                }
+                                else
+                                {
+                                    <option value="@addtype.ContactAddressTypeID">@addtype.ContactAddressType</option>
+                                }
+
+                            }
+
+                        </select>
+                        <label for="sate">Address Type  <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="AddressNickName" type="text" class="validate" value="My Home" required>
+                        <label for="AddressNickName">Address NickName <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="City" type="text" class="validate  shadow_none" data-list-target="lastname" required>
+                        <label for="City">Select  City </label>
+                        <div class="collection   bgfff z-depth-1" data-list="lastname">
+                            @foreach (var City in Model._City)
+                            {
+                                <a href="#!" class="data-list-item collection-item grey-text text-darken-5 setCityId" district_id="@City.district_id"> @City.district_name </a>
+
+                            }
+                        </div>
+                    </div>
+                    @*<div class="input-field col s12">
+                            <select id="City" class="browser-default">
+                                <option value="0">Select  City </option>
+                                @foreach (var City in Model._City)
+                                {
+                                    <option value="@City.district_id">@City.district_name</option>
+                                }
+                            </select>
+                        </div>*@
+                    <div class="input-field col s12">
+                        <textarea id="FlatUnitNoBuildingName" class="materialize-textarea validate"></textarea>
+                        <label for="FlatUnitNoBuildingName">Flat No/Unit No   <sup>*</sup></label>
+                    </div>
+                    <div class="col s12">
+                        <a href="#!" class="c_blue  f15px modal-trigger  GetAllSociety">Select Society/RWA</a>
+                        &nbsp;:<span id="SelectedSociety"></span>
+                        <div class="input-field ">
+                            <textarea id="address1" type="text" class="validate materialize-textarea" required></textarea>
+                            <label for="address1">Address Line 1  <sup>*</sup></label>
+                        </div>
+                    </div>
+                    <div class="input-field col s12">
+                        <textarea id="address2" class="materialize-textarea validate"></textarea>
+                        <label for="address2">Address Line 2   <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="pincode" type="number" class="validate" required>
+                        <label for="pincode">Pincode <sup>*</sup></label>
+                    </div>
+                    <div class="input-field col s12">
+                        <select id="CityLocality" class="browser-default">
+                            <option value="0">Select  Locality </option>
+                        </select>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="landmark1" type="text" class="validate" required>
+                        <label for="landmark1">Landmark1 (Optional)</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <input id="landmark2" type="text" class="validate" required>
+                        <label for="landmark2">Landmark1 (Optional)</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect SaveAddress modal-close" id="AddNewAddress">Save </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="GetAllSociety">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Society
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Flat No/Unit No</div>
+            <div class="col s12">
+                <input type="text" id="FlatNo">
+            </div>
+            <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Select Society </div>
+            <div class="col s12">
+                <input type="text" id="GetSo_Name">
+                <a href="#!" class="btn blue FindSociety">find</a>
+            </div>
+            <div id="AllSociety">
+                @*<div class="col s12 white shadow_card upwardeffect_viewport modal-close SelectAddress" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+                        <a href="#addresschangeoption" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                        <div class="c_nat_black" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22">
+                            <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">Mukesh Kumar Arya <small class="mlr4px grey padding5px brds5px grey-text lighten-4">Home</small></div>
+                            <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40">
+                            </div>
+                        </div>
+                    </div>*@
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="GiftMessage">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Gift Message
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 white relative" dompx_prop="height" dompx_value="2">
+                <img src="~/workplace_resfile/images/giftsimage.png" class="centerlize">
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px grey lighten-5 brds20px">
+                    <small class="black-text   bold">Gift Message</small>
+                    <textarea class="materialize-textarea" placeholder="Type Gift Message" id="GiftMessages"></textarea>
+                </div>
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px grey lighten-5 brds20px">
+                    <small class="black-text   bold">Delivery Instruction</small>
+                    <textarea class="materialize-textarea" placeholder="Type  Delivery Instruction" id="DelieveryIns"></textarea>
+                </div>
+            </div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <a href="#selectPackaging" onetimetriggred="selectpackaging" class="modal-trigger  btn bgyel btn_smt brds5px mb8px c_green-im bold_ex d-block waves-effect"><i class="material-icons vab">add</i> Add Design Packing</a>
+                <div class="padding10px grey lighten-5 brds20px">
+                    <div class="d-flex alignv">
+                        <small class="black-text   bold fg1">Design Packaging</small>
+                        <a href="#selectPackaging" class="box20px modal-trigger mw20px bgyel c_green-im circle waves-effect point-flex" onetimetriggred="selectpackaging"><i class="material-icons f13px">edit</i></a>
+                    </div>
+                    <div class="d-flex alignv white brds20px overflow_hidden mtb12px">
+                        <img src="https://www.theamericanconservative.com/wp-content/uploads/2018/04/postal.jpg" class="mr10px coversize" height="100" width="100">
+                        <div class="fg1 bold">PrasticPack - Simple Plastic Pack</div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="input-field col s12">
+                <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect  modal-close" id="AddGiftInformations">Save </a>
+            </div>
+        </div>
+        @*<div class="row">
+                <div class="container-fluid mt10">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <p class="boldme"> Gift Message</p><p>
+                                <textarea class="form-control lightopcitybg" rows="5" id="GiftMessages" placeholder="Type here gift message...."></textarea>
+                            </p>
+                        </div>
+                        <div class="col-xs-12">
+                            <p class="boldme"> Delievery Instruction</p><p>
+                                <textarea class="form-control lightopcitybg" rows="5" id="DelieveryIns" placeholder="Type here delivery instruction..."></textarea>
+                            </p>
+                        </div>
+                        <div class="col-xs-12 text-left boldme">
+                            Select Design Packaging
+                            <div class="col-xs-12 text-center boxshadowcorner mtb8">
+                                <div class="smallcard Packingcard hide mautolr" data-toggle="modal" data-target="#selectpacking" id="PackagingImages">
+                                    <img src="https://cdn.novabills.com/gold.novabills.com/Img_Packaging/SILVER-DELIVERING-COIN-PACK.jpg" class="size60round selectedPackaging">
+                                    <br><small class="boldme">
+                                        PlasticPacks - Simple Plastic Packs
+                                    </small>
+                                </div>
+                                <a href="#selectpacking" data-toggle="modal" class="fillbtn mtb8 btn addingpack"><i class="fa fa-plus"></i> Add Design Packaging  </a>
+                            </div>
+                        </div>
+                        <div class="input-field col s12">
+                            <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect  modal-close" id="AddGiftInformations">Save </a>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+
+    </div>
+    <div class="modal bottom-sheet mxhight90" id="selectPackaging">
+        <div class="padding5px d-flex alignv white borderbottom1pxed">
+            <a href="#!" class="point-flex c_light_black modal-close box35px mw30px material-icons circle waves-effect">close</a>
+            <div class="ml10px bold">Select Packaging</div>
+        </div>
+        <div class="carousel default selectpackaging mt10px" dompx_prop="height" dompx_value="1.6">
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://www.theamericanconservative.com/wp-content/uploads/2018/04/postal.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2015/03/1426064914package_manager-1024x682.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+            <a class="carousel-item modal-close" href="#!">
+                <img src="https://images.startups.co.uk/wp-content/uploads/2001/11/How-to-start-a-parcel-courier-franchise.jpg" class="coversize vam" height="150">
+                <div class="absolute topleft0px wh100">
+                    <div class="point-flex wh100 cr_toggle">
+                        <input type="radio" name="selectpackaging" class="cr_input">
+                        <div class="cr_default">
+                            <i class="material-icons box35px circle grey lighten-5 green-tex opacity_8 point-flex grey-text text-lighten-3">check</i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="material-icons box35px circle green lighten-5 green-text point-flex">check</i>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="modal bottom-sheet h100vh mxhight100" id="cahoosemail_createjob_grapevine">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Choose Email</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px" id="confirmemail">Confirm</a>
+            </header>
+            <div class="row  mb0">
+                <div class="col s12 borderbottom1pxed d-flex alignv">
+                    <input type="text" class="border_none shadow_none " placeholder="name@website.com" id="DeliveryPersonName">
+                </div>
+                <div class="col s12 padddingno allFriendList">
+                    @*<a href="#!" class="crbox iconfillcheck paddding5px12px linkactive" ng-repeat="x in usersallfriends | filter:searchemailfriends">
+                            <input type="radio" class="friendemail" friendsfeedchannelId="{{x.FriendFeedChannelID}}" feedchannelid="{{x.FeedChannel_ID}} " friendname="{{x.FeedChannelTitle}}" name="a">
+                            <div class="cr_content">
+                                <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="" height="50" width="50" class="circle mw50px mr8px coversize friendemail">
+                                <div class="flexgrow1">
+                                    <div class="c_black ng-binding friendname">{{x.FeedChannelTitle}}</div>
+                                </div>
+                            </div>
+                        </a>*@
+                    <a href="#!" class="crbox iconfillcheck paddding5px12px linkactive">
+                        <input type="radio">
+                        <div class="cr_content">
+                            <img alt_firstleter="a" height="50" width="50" class="circle mw50px mr8px coversize">
+                            <div class="flexgrow1">
+                                <div class="c_black ng-binding">Jobs</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mh50vh" id="picktime_order">
+        <div class="d-flex alignv borderbottom1pxed stickytop bgfff">
+            <a href="#!" class="modal-close mlr4px c_light_black box35px mw35 waves-circle waves-effect waves-light-white"><i class="material-icons vam">close</i> </a>
+
+            <div class="bold ml8px f17px">Select Pickup Time</div>
+        </div>
+        @foreach (var time in Model.timeslots)
+        {
+            <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+                <input type="radio" name="a" value="1" class="Timeslotss" TimeDuration="8:00AM - 9:59AM">
+                <div class="cr_content paddingl35px">8:00AM - 9:59AM</div>
+            </a>
+        }
+
+
+    </div>
+    <div class="modal bottom-sheet mh50vh brds15pxlrt" id="pickdate_order">
+        <div class="d-flex alignv borderbottom1pxed stickytop bgfff">
+            <a href="#!" class="modal-close mlr4px c_light_black box35px mw35 waves-circle waves-effect waves-light-white"><i class="material-icons vam">close</i> </a>
+
+            <div class="bold ml8px f17px">Select Pickup Date</div>
+        </div>
+
+        <a href="#!" class="crbox fg1 left-align   modal-close cr_iconleft">
+            <input type="radio" name="a">
+            <div class="cr_content paddingl35px">12/12/12</div>
+        </a>
+
+    </div>
+    <div class="modal right-sheet bgfff" id="ShopListingItems">
+        <div class="ShopListingItems">
+
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="CheckOutPage">
+        <div class="CheckOutPage">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="ConfirmationPages">
+        <div class="ConfirmationPages">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="PaymentPage">
+        <div class="PaymentPage">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="PaymentDonePartialPage">
+        <div class="PaymentDonePartialPage">
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff open" id="CartDetails" tabindex="0" style="z-index: 1009;opacity: 1; top: 10%; transform: scaleX(1) scaleY(1);">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 f17px blue-text" id="Cartname"></div>
+                <a href="#!" class="mlr8px f16px waves-effect padding5px brds5px"></a>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <div class="row m-b-0 bckg">
+                        <div class="col s12">
+                            <div class="tmani d-f-a-c">
+                                <div class="te-le">
+                                    <a href="#" class="clac f-w600ppx">Minimum Order Value</a>
+                                </div>
+                                <div class="ml10px f12px fg1">
+                                    <a href="#" class="clac f12px f-w600ppx" id="MinimumcartValues"></a>
+                                </div>
+                                <span class="mr10px">|</span>
+                                <div class="">
+                                    <a href="#" class="clac f12px f-w600ppx">Cart Now Value:</a>
+                                    <span class="f12px" id="NowCartValues"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-b-0">
+                        <div class="col s12">
+                            <ul class="tabs t-h-i">
+                                <li class="tab  line-hh" style="line-height: 30px;"><a href="#test5">Cart Now</a></li>
+                                <li class="tab  line-hh" style="line-height: 30px;"><a class="active" href="#test1">Add Item</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="test5" class="row pad">
+                        <div id="CartListings">
+                            <div class="col s4"><div class="img-ci-w"><img src="../Images/orange.jpg" class="circle border1pxccc" style="width:100%;height:100%;"></div></div>
+                            <div class="col s8 d-flex alignk ">
+                                <div class="f15px fg1">Bhindi</div>
+                                <a href="#" class="f15px modal-trigger f18px alin-i-c black-text"><i class="material-icons colrgray">delete </i></a>
+                            </div>
+                            <div class="col s8 d-flex alignk">
+                                <div class="f15px fg1">Bhindi</div>
+                                <div class="indecrement_control d-none mt20px" style="display: block;">
+                                    <div class="d-flex  alignv d-none" style="margin-left: 31px;margin-top: -20px;">
+                                        <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding2px UpdateQuantity"><i class="fa fa-minus vam" style="font-size: 20px;"></i></a>
+                                        <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex" id="ItemQuotity">1</div>
+                                        <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit linkactive_light waves-effect brds5px point-flex padding2px UpdateQuantity" listingid="92" stockunitvariantid="1" stockunitid="11" price="0" discount="0" netprice="0" taxes="0" totalprice="2" data-count="10"><i class="fa fa-plus vam" style="font-size: 20px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s8 d-flex alignk">
+                                <div class="f15px fg1">500g</div>
+                                <div class="f15px">INR 3440</div>
+                            </div>
+                            <div class="row alignk ma-bb">
+                                <div class="col s6">
+                                    <div class="hhff">Total</div>
+                                </div>
+                                <div class="col s6">
+                                    <div class="text-align">INR 3440</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div id="test1" class="col s12">
+                        <div id="AllStocksItems"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="PreLoadedcartPages">
+        <div class="PreLoadedcartPages">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="ProductSiglePages">
+        @Html.Partial("_GrapeVineShopHeader")
+        <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+        <div class="row mb0-im" id="jobs_single_page">
+        </div>
+    </div>
+    <div class="modal right-sheet grey lighten-4" id="Shortnotes">
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  modal-close waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Note
+            </div>
+        </header>
+        <div class="row">
+
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px grey lighten-5 brds20px">
+                    <small class="black-text   bold">Enter Note</small>
+                    <textarea class="materialize-textarea" placeholder="Type Gift Message" id="ShortNotMessage"></textarea>
+                </div>
+            </div>
+
+            <div class="input-field col s12">
+                <a href="#!" class="btn btn_smt blue btn-small darken-5 waves-effect  modal-close SaveShortnotes">Save </a>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal right-sheet bgfff" id="_MyAccountTransactions">
+        <div class="_MyAccountTransactions">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="CustomerRewards">
+        <div class="CustomerRewards">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="CustomerOrderList">
+        @Html.Partial("_GrapeVineShopHeader")
+
+        <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+        <div class="row mt10px ResponseCustomerOrder">
+        </div>
+    </div>
+    <div class="modal right-sheet darkgray" id="CustomerBillList">
+        <div class="CustomerBillList">
+
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="PaymentTransactionsPartial">
+        <div class="PaymentTransactionsPartial">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="_MyAccountTransactions">
+        <div class="_MyAccountTransactions">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="CustomerRewards">
+        <div class="CustomerRewards">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="OrderDetails">
+        <div class="OrderDetails">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="CustomerOrderPrint">
+        <div class="CustomerOrderPrint">
+
+        </div>
+    </div>
+    <div class="modal right-sheet bgfff" id="PaymentPrintSlips">
+        <div class="PaymentPrintSlips">
+
+        </div>
+    </div>
+    <div class="modal center-sheet brds20px border1pxinherit scalezero_ani" id="cancelconfirm">
+        <div class="modal-content red lighten-5 red-text text-red-lighten-2" dompx_prop="font-size" dompx_value="22">
+            <div class="d-flex">
+                <i class="fa fa-trash-o mw35px mr8px mt5 fa-2x"></i>
+                Do you want to cancel this order
+            </div>
+
+        </div>
+        <div class="d-flex bordertop1pxed alignv" dompx_prop="height" dompx_value="7">
+
+            <a href="#!" class="modal-close c_light_black point-flex bold h_inherit center-align waves-effect waves-light-white mw50per"> DECLINE</a>
+            <a href="#!" class="modal-close c_light_black point-flex bold center-align h_inherit waves-effect waves-light-white borderleft1pxed   fg1 CanCelOrder">YES</a>
+
+
+        </div>
+    </div>
+</body>
+</html>
+
+<script src="~/workplace_resfile/LiveVideoStreamJs/RecordRTC.js"></script>
+<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+<script src="~/workplace_resfile/js/jquery.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&callback=initialize"></script>
+<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/nouislider.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/AllFeeds.js"></script>
+<script src="~/workplace_resfile/js/pulldownrefresh.js"></script>
+<script src="~/workplace_resfile/js/LifeEvent.js"></script>
+<script src="~/workplace_resfile/js/IndexPage.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var WidgetID = 0;
+        $.ajax({
+            url: "/Home/crm_feed_Widget_Button",
+            type: 'Get',
+            data: { WidgetID:WidgetID},
+            async: false,
+            success: function (response) {
+                $.each(response, function (i)
+                {
+                    if (response[i].PageURL == "" || response[i].PageURL == undefined)
+                    {
+                        //$("#" + response[i].WidgetButtonID).attr("href", "");
+                        //$("#" + response[i].WidgetButtonID).attr("href", "/Main/Products?ItemVariantID=&ItemID=&TagValues=0&WidgetID=" + response[i].WidgetID + "&SortString=&DesignIDList=&fromPage=JewelleryPage&ApplyCookies=yes");
+                    } else {
+
+                        $("#" + response[i].WidgetButtonID).attr("href", "");
+                        $("#" + response[i].WidgetButtonID).attr("href", response[i].PageURL + "?FeedListCategoryID=3&StockUnitIDList=" + response[i].StockUnitIDList + "&TopicIDList=" + response[i].TopicIDList + "&TagValueIDList=" + response[i].TagIDList + "");
+                    }
+
+
+                });
+
+            }
+        });
+
+        //jQuery(function ($)
+        //{
+        //    // Asynchronously load the googlemap API on webpage 
+        //    var js = document.createElement('script');
+        //    js.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&callback=initialize";
+
+        //    document.body.appendChild(js);
+        //});
+        function initialize()
+        {
+            var gmap;
+            var bounds = new google.maps.LatLngBounds();
+            var mapOptions = {
+                mapTypeId: 'roadmap'
+            };
+
+            // Display a google map on the web page
+            gmap = new google.maps.Map(document.getElementById("gmap_canvas"), mapOptions);
+            gmap.setTilt(45);
+
+            // Multiple location Markers
+            var myLocations = [
+                ['Oxyzen', 28.390710699999996, 79.45059559999999, 'Bareilly, Uttar Pradesh 243122, India'],
+                ['OxyZen Digital State', 28.3913785, 79.4491165, 'Near Phoenix Mall, Gaganvihar Colony']
+            ];
+
+
+            // Info Window Content
+            var infoPopupWindowContent = [];
+            var temp = ''
+            for (i = 0; i < myLocations.length; i++) {
+                temp = ['<div class="info_content OpenPageStore" myLocations="' + myLocations[i][0] + '">' + '<div style="display:flex;width:100%;    align-items: center"><img src="https://cdn.grapevine.work/grapevine.work/Page/Logo/93997_oxyzen logo (1).png" style="height:30px;width:30px;border-radius:50%; margin-right:8px"><h3>' + myLocations[i][0] + '</h3> </div>' + '<p>' + myLocations[i][3] + '</p>' + '</div>'];
+                infoPopupWindowContent.push(temp);
+
+            }
+            // Show multiple location markers on the google map  
+            var infoPopupWindow = new google.maps.InfoWindow(), marker, i;
+
+            // generate the markers & place each one on the google map  
+            for (i = 0; i < myLocations.length; i++) {
+                var position = new google.maps.LatLng(myLocations[i][1], myLocations[i][2]);
+                bounds.extend(position);
+                marker = new google.maps.Marker({
+                    position: position,
+                    map: gmap,
+                    title: myLocations[i][0]
+                });
+
+                // Set each location marker to a infowindow    
+                google.maps.event.addListener(marker, 'click', (function (marker, i) {
+                    return function () {
+                        infoPopupWindow.setContent(infoPopupWindowContent[i][0]);
+                        infoPopupWindow.open(gmap, marker);
+                    }
+                })(marker, i));
+                // Ot Fitting Automatically center the screen
+                gmap.fitBounds(bounds);
+            }
+            // Customize google map zoom level once fitBounds run
+            var boundsListener = google.maps.event.addListener((gmap), '', function (event) {
+                this.setZoom(12);
+                google.maps.event.removeListener(boundsListener);
+            });
+
+        }
+
+        $("#MapView").modal("open");
+      
+
+    });
+
+
+
+    function initialize() {
+        var lat = $("#Latitude").val();
+        var long = $("#Longitude").val();
+        //var latt = $("#latt").val();
+        //var longi = $("#longi").val();
+
+        //$("#Latitude").val(lat);
+        //$("#longitude").val(long);
+
+        var mapOptions = {
+            zoom: 14,
+            center: new google.maps.LatLng(lat, long),
+            mapTypeId: google.maps.MapTypeId.ROADMAP,
+            radius: 1500,
+
+        };
+        setTimeout(function () {
+            map = new google.maps.Map(document.getElementById('map_canvas'),
+         mapOptions);
+            //google.maps.event.addListener(map,'dragend', function() {
+            //    document.getElementById('lattitude').value = map.getCenter().lat();
+            //    document.getElementById('longitude').value = map.getCenter().lng();
+            //});
+            $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map, 'center');
+                  }
+                  that.data('win').open(map);
+              });
+
+
+            var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+            google.maps.event.trigger(map, "resize");
+            var placestype = ""
+            var request = {
+                location: pyrmont,
+                radius: '1500',
+                //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+            };
+
+            //service = new google.maps.places.PlacesService(map);
+            //service.nearbySearch(request, callback);
+
+            map = new google.maps.Map(document.getElementById('PageLocation'),
+         mapOptions);
+            //google.maps.event.addListener(map,'dragend', function() {
+            //    document.getElementById('lattitude').value = map.getCenter().lat();
+            //    document.getElementById('longitude').value = map.getCenter().lng();
+            //});
+            $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map, 'center');
+                  }
+                  that.data('win').open(map);
+              });
+
+
+
+            map1 = new google.maps.Map(document.getElementById('map_job'),
+       mapOptions);
+
+            $('<div/>').addClass('centerMarker').appendTo(map1.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map1, 'center');
+                  }
+                  that.data('win').open(map1);
+              });
+
+            var pyrmont1 = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+            google.maps.event.trigger(map1, "resize");
+            var placestype = ""
+            var request = {
+                location: pyrmont,
+                radius: '1500',
+                //type: ['accounting|airport|amuseSetNeament_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+            };
+
+            //service1 = new google.maps.places.PlacesService(map1);
+            //service1.nearbySearch(request, callback);
+
+        }, 3000)
+
+    }
+    function callback(results, status) {
+        $(".NearByPlaces").html("");
+        if (status == google.maps.places.PlacesServiceStatus.OK) {
+            for (var i = 0; i < results.length; i++) {
+                var place = results[i];
+                var City = place.vicinity.split(",")
+                City = City[City.length - 1].trim();
+                var Latitude = place.geometry.location.lat();
+                var Longitude = place.geometry.location.lng();
+                $(".NearByPlaces").append("<a href='#!' class='padding12px d-flex linkactive alignv setNearByPlace sendLocation' Address='" + place.vicinity + "' PlaceName='" + place.name + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+
+                            "<div class='hw40px40px circle bged mr8px d-flex alignv justc'>" +
+                                "<img src='" + place.icon + "' class='' height='25' width='25'>" +
+                            "</div>" +
+                            "<span class='c_black f17px'>" + place.name + "</span>" +
+
+                        "</a>");
+
+            }
+        }
+    }
+
+
+    $(document).on("keyup", "#LocationAutoComplete", function () {
+        if ($(this).val().length > 3) {
+            GetPlaces($(this).val());
+        }
+
+    })
+
+    function GetPlaces(value) {
+        return new Promise(function (resolve, reject) {
+            var request = new XMLHttpRequest();
+
+            var method = 'GET';
+            var type = 'establishment'
+            var url = "https://maps.googleapis.com/maps/api/place/autocomplete/xml?input=" + value + "&types=" + type + "&origin=" + $("#Latitude").val() + "," + $("#Longitude").val() + "&offset=0&location=" + $("#Latitude").val() + "," + $("#Longitude").val() + "&radius=20000&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE";
+            // var url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&libraries=places&radius=1500&keyword=' + value + '&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE'
+            //var url = 'https://maps.googleapis.com/maps/api/place/nearby/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&sensor=true';
+            //var url = 'https://maps.googleapis.com/maps/api/geocode/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=19.1179,72.8631&sensor=true';
+            var async = false;
+
+            var proxyurl = "https://cors-anywhere.herokuapp.com/";
+            request.open(method, proxyurl + url, async);
+            request.onreadystatechange = function () {
+                if (request.readyState == 4) {
+                    if (request.status == 200) {
+                        var data = $.parseXML(request.responseText);
+                        $(".NearByPlaces").html("");
+                        var structured_formatting = $(data).find("structured_formatting");
+                        var PlaceName = [];
+                        var Address = [];
+                        var distance = [];
+                        $(data).find("description").each(function (i) {
+                            var place = $(this).text();
+                            var placestring = "";
+                            if (i % 2 == 1) {
+                                PlaceName.push(place);
+                            }
+
+                        });
+                        $(data).find("distance_meters").each(function () {
+                            var place = $(this).text();
+                            place = parseFloat(place) / 1000;
+
+                            distance.push(place + " km");
+
+                        });
+                        $(data).find("description").each(function (i) {
+                            var place = $(this).text();
+                            if (i % 2 == 0) {
+                                Address.push(place);
+                            }
+
+                        });
+
+                        $.each(PlaceName, function (i) {
+                            $(".NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' PlaceName='" + PlaceName[i] + "' Address='" + Address[i] + "' Longitude='' Latitude=''>" +
+                       "<img src='~/workplace_resfile/images/hotelicon.png' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+                       "<div class='fg1 ml5px'>" +
+                           "<div class='c_black bold f17px'>" + PlaceName[i] + "</div>" +
+                           "<div class='c_light_black f13px'>" + Address[i] + "</div>" +
+                           "<div class='c_light_black f13px'> <i class='fa fa-map-signs' aria-hidden='true'></i> " + distance[i] + "</div>" +
+                           //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+                       "</div>" +
+                   "</a>")
+                        })
+
+                    }
+                    else {
+                        reject(request.status);
+                    }
+                }
+            };
+            request.send();
+        });
+    };
+
+    $(document).on("click", ".setNearByPlace", function () {
+
+        var Address = $(this).attr("Address");
+        var Longitude = $(this).attr("Longitude");
+        var Latitude = $(this).attr("Latitude"); PageLocation
+        var PlaceName = $(this).attr("PlaceName");
+        var City = $(this).attr("cityname");
+        //Address = PlaceName + "," + Address;
+        $("#LocationAutoComplete").attr("Latitude", Latitude);
+        $("#LocationAutoComplete").attr("Longitude", Longitude);
+        $("#LocationAutoComplete").attr("Address", Address);
+        $("#LocationAutoComplete").val(PlaceName);
+        $("#EventLocation").val(PlaceName);
+        $("#GroupLocation").val(PlaceName);
+        $("#GroupLocation").attr("Address", Address);
+        $("#GroupLocation").attr("Longitude", Longitude);
+        $("#GroupLocation").attr("Latitude", Latitude);
+        $(".PageLocationAddress").attr("PlaceName", PlaceName);
+
+        $(".PageLocationAddress").attr("Address", Address);
+        $(".PageLocationAddress").attr("Longitude", Longitude);
+        $(".PageLocationAddress").attr("Latitude", Latitude);
+        Address = Address.split(",");
+        Address = Address[Address.length - 1];
+        $("#CityName").html(Address);
+        $("#jobloc").html(Address);
+        $(".enable-valid-me").addClass("enable-valid-enable");
+        GetLocation();
+    })
+
+
+    function GetLocation() {
+        geocodeAddress1(geocoder, '');
+    }
+
+
+    function geocodeAddress1(geocoder, resultsMap) {
+        var address = document.getElementById('LocationAutoComplete').value;
+        var cityname = address.split(",");
+        cityname = cityname[cityname.length - 1];
+        $("#CityName").html(cityname);
+        geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ 'address': address }, function (results, status) {
+            if (status === 'OK') {
+                //resultsMap.setCenter(results[0].geometry.location);
+                //alert(results[0].geometry.location.lat());
+                //alert(results[0].geometry.location.lng());
+                $("#LocationAutoComplete").attr("Latitude", results[0].geometry.location.lat());
+                $("#LocationAutoComplete").attr("Longitude", results[0].geometry.location.lng());
+                //$("#tagpeopleforpost").modal("open");
+                //$("#withinkm").show();
+                $('#mapdiv').show();
+                $('#mapdiv').attr("visiblity", "show");
+                if (document.getElementById("map") != null) {
+                    map = new google.maps.Map(document.getElementById('map'), {
+                        center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                        zoom: 13
+                    });
+                    var marker = new google.maps.Marker({
+                        map: map,
+                        position: results[0].geometry.location
+                    });
+                    $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map, 'center');
+                  }
+                  that.data('win').open(map);
+              });
+                }
+                else {
+                    map = new google.maps.Map(document.getElementById('map_job'), {
+                        center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                        zoom: 13
+                    });
+                    var marker = new google.maps.Marker({
+                        map: map,
+                        position: results[0].geometry.location
+                    });
+                    $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map, 'center');
+                  }
+                  that.data('win').open(map);
+              });
+                }
+                map = new google.maps.Map(document.getElementById('group_map'), {
+                    center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                    zoom: 13
+                });
+                var marker = new google.maps.Marker({
+                    map: map,
+                    position: results[0].geometry.location
+                });
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+          //do something onclick
+          .click(function () {
+              var that = $(this);
+              if (!that.data('win')) {
+                  that.data('win', new google.maps.InfoWindow({
+                      content: 'this is the center'
+                  }));
+                  that.data('win').bindTo('position', map, 'center');
+              }
+              that.data('win').open(map);
+          });
+                map = new google.maps.Map(document.getElementById('PageLocation'), {
+                    center: { lat: results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                    zoom: 13
+                });
+                var marker = new google.maps.Marker({
+                    map: map,
+                    position: results[0].geometry.location
+                });
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+          //do something onclick
+          .click(function () {
+              var that = $(this);
+              if (!that.data('win')) {
+                  that.data('win', new google.maps.InfoWindow({
+                      content: 'this is the center'
+                  }));
+                  that.data('win').bindTo('position', map, 'center');
+              }
+              that.data('win').open(map);
+          });
+
+
+            } else {
+                //alert('Geocode was not successful for the following reason: ' + status);
+            }
+        });
+    }
+    var pageID = 1;
+    $(document).on('click', '.ShopProducts', function ()
+    {
+        pageID = 1;
+    });
+    $(document).ready(function ()
+    {
+        
+   
+        $.ajax({
+            type: "GET",
+            url: "/Home/GetAllWishList",
+            data: {},
+            async: false,
+            success: function (response) {
+                $.each(response, function (i) {
+                    $("#WishList-" + response[i].TagValue).prop('checked', 'checked')
+                });
+            }
+        });
+    
+        $("#ShopListingItems").scroll(function (e)
+        {
+            var windowheight = $(window).height();
+            var documentheight = $(document).height();
+            var scrolltop = $(window).scrollTop();
+            var x = windowheight + scrolltop + 5;
+            var FeedListCategoryID = $(".GetFeedListTopicID").attr("feedlistcategoryid");
+            var SearchString = "";
+            var FeedListTopicID = $(".GetFeedListTopicID").attr("feedlisttopicid");
+            var TopicIDList = $(".GetFeedListTopicID").attr("feedlisttopicid");
+            var TagValueIDList = "";
+            var StockUnitIDList = "";
+            var ListingByFeedChannelID = "";
+            var PageSize = "10";
+            if (x == documentheight || x > documentheight)
+            {
+                pageID = pageID + 1;
+                GetProdcts(FeedListCategoryID, SearchString, FeedListTopicID, TopicIDList, TagValueIDList, StockUnitIDList, ListingByFeedChannelID, pageID, PageSize);
+            }
+        })
+    });
+    function GetProdcts(FeedListCategoryID, SearchString, FeedListTopicID, TopicIDList, TagValueIDList, StockUnitIDList, ListingByFeedChannelID,pageID,PageSize) {
+
+        $.ajax({
+            type: "GET",
+            url: "/Home/GetShopProducts",
+            data: { FeedListCategoryID: FeedListCategoryID, SearchString: SearchString, FeedListTopicID: FeedListTopicID, TopicIDList: TopicIDList, TagValueIDList: TagValueIDList, StockUnitIDList: StockUnitIDList, ListingByFeedChannelID: ListingByFeedChannelID, pageID: pageID, PageSize: PageSize },
+            async: false,
+            success: function (response) {
+                if (response == "" || response == " ") {
+
+                }
+                else {
+                    $("#Search_Products").append(response);
+                }
+
+            }
+        })
+    }
+
+</script>
+

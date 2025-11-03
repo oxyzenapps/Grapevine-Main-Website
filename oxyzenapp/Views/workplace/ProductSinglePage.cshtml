@@ -1,0 +1,160 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&callback=initialize"></script>
+</head>
+<body class="smooth_scroll">
+    <header class="bgyel stickytop Emainheader headersearchoption_off">
+        <div class="d-flex alignv" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons  waves-circle waves-effect point-flex waves-light   c_green fz_inherit BackToListingPages">arrow_back</a>
+            <div class="flexgrow1">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <input type="text" class="mb0-im    shadow_none brds_none border_none wauto fg1 fz_inherit" dompx_prop="height" dompx_value="9" placeholder="Search" required readonly>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">search  </i> </a>
+            <a href="#!" class="modal-trigger waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">mic  </i> </a>
+            <a href="../html_pages/paymentdetail.html" class="c_green d-block waves-circle waves-effect waves-light fz_inherit"><i class="vam material-icons fz_inherit" notification_count=""> shopping_cart</i></a>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mt10px" id="jobs_single_page">     
+    </div>
+</body>
+</html>
+<script>
+    $(document).ready(function ()
+    {
+        var FeedChannelID = urlParam("FeedChannelID");
+        var StockUnitVariantID = urlParam("StockUnitVariantID");
+        var StockUnitID = urlParam("StockUnitID");
+
+        var FeedID = urlParam("FeedID");
+        var latitude = "28.3908642";
+        var longitude = "79.4505833";
+
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetSingleJobPartialPage",
+            data: {StockUnitID: StockUnitID, StockUnitVariantID:"0",FeedChannelID: FeedChannelID, FeedID: FeedID },
+            async: false,
+            success: function (response) {
+                $("#jobs_single_page").html(" ");
+                $("#jobs_single_page").append(response);
+                $(".pageheader").addClass("hide");
+                setTimeout(function () { dom_pxvalue() }, 1000);
+                initialize(latitude, longitude);
+
+                var stockunitvariantmodel = $(".click_c_active").attr("stockunitvariantmodel");
+                $("#varriantModel").html(", " + stockunitvariantmodel);
+
+            }
+        });
+
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetAllFeeds",
+            data: { FeedChannelID: "0", ContactID: "", FeedBy: "", PageNo: "1", SearchID: "0", FeedID: FeedID, ActivityID: "0", ListingID: "0", Isposted: "0", ExcludeContactID: "0", DateUpto: "0" },
+            async: false,
+            success: function (response) {
+                $("#LikeCommintShare").append(" ");
+                $("#LikeCommintShare").append(response);
+            }
+        });
+
+        //$.ajax({
+        //    type: "GET",
+        //    url: "/workplace/StockUnitVariantSlider",
+        //    data: { StockUnitID: StockUnitID, StockUnitVariantID: StockUnitVariantID },
+        //    async: false,
+        //    success: function (response) {
+        //        $(".StockUnitVariantSlider").html(" ");
+        //        $(".StockUnitVariantSlider").append(response);
+        //        $('.carousel_fullwidth.carousel.carousel-slider').carousel({
+        //            fullWidth: true,
+        //            indicators: true,
+        //        });
+                
+        //        setTimeout(function () { dom_pxvalue() }, 1000);
+
+        //    }
+        //})
+
+        $(".CheckBoxHideClass").addClass("hide");
+        $('#LikeCommintShare .carousel.carousel-slider').carousel({
+
+            fullWidth: true,
+            indicators: true,
+
+        });
+        
+       
+    });
+    
+
+    function initialize() {
+        var myLatlng = new google.maps.LatLng("28.3908642","79.4505833");
+        var myOptions = {
+            zoom: 16,
+            center: myLatlng,
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        }
+        map = new google.maps.Map(document.getElementById("map"), myOptions);
+        var marker = new google.maps.Marker({
+            position: myLatlng,
+            map: map,
+            title: "Fast marker"
+        });
+    }
+
+ 
+    $(document).on('click', '.BackToListingPages', function ()
+    {
+
+        var ListingCategoryID = urlParam("ListingCategoryID");
+        var FeedListTopicID = urlParam("FeedListTopicID");
+
+        window.location.href = "/workplace/ShopProducts?FeedListCategoryID=" + ListingCategoryID + "&FeedListTopicID=" + FeedListTopicID;
+
+    });
+
+    function urlParam(name) {
+        var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+        if (results == null) {
+            return null;
+        }
+        else {
+            return decodeURI(results[1]) || 0;
+        }
+    }
+   
+    </script>
+

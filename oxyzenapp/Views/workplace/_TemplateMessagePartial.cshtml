@@ -1,0 +1,143 @@
+﻿@if (Model._MessageTemplates[0].EmbeddedFormURL == null || Model._MessageTemplates[0].EmbeddedFormURL == "")
+{
+    <div>
+        <div class="white mb5px brds10px">
+            @if (Model._MessageTemplates[0].MessageFeedID != "0")
+            {
+                if (Model._MessageTemplates[0].MediaType == "IMAGE")
+                {
+                    <img src="@Model._MessageTemplates[0]._FeedObjectFilePath[0].FeedObjectFilePath" class="mymsgmedia grdrainbow vam coversize">
+                }
+                else if (Model._MessageTemplates[0].MediaType == "VIDEO")
+                {
+                    <div class="border2px_fff  bordercol_trans fg1 padding2px" dompx_prop="height,width" dompx_value="1.37,1.37">
+
+                        <div class="wh100 relative" video_reciever_self="@Model._MessageTemplates[0]._FeedObjectFilePath[0].FeedObjectFilePath">
+
+                            <div class="wh100 point-flex absolute-im topleft0px videoself_controlsbox">
+                                <div class="box80px mlr10px  waves-effect f25px white-text  bg_tran_black   mw80px circle point-flex    cr_toggle">
+                                    <input type="checkbox" class="cr_input videpself_playcontrol">
+                                    <div class="cr_default"><i class="fa fa-play fz_inherit box80px point-flex vam"> </i></div>
+                                    <div class="cr_active"><i class="fa fa-pause fz_inherit box80px point-flex vam"> </i></div>
+
+                                </div>
+                            </div>
+
+                            <div class="videoduation_display white-text bg_tran_black_light">
+                                <i class="fa fa-video-camera mr8px" aria-hidden="true"></i>
+                                <span class="gpchat_videoduration">00:00</span>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+                else if (Model._MessageTemplates[0].MediaType == "Audio")
+                {
+                    <div class="d-flex alignv padding10px black-text  audioSelf_Valuebox AudioChatMsg onselfDiscoaudio">
+                        <div class="mw50px box50px grey bg_tran_black_light circle relative    point-flex flex_col">
+                            <i class="material-icons-outlined vam">headphones</i>
+                            <div class="discolight opacity_1 nobg z1 circle">
+                                <img src="~/workplace_resfile/images/mp3waves.gif" class="wh100   coversize filter_invert" />
+                            </div>
+                        </div>
+                        <div class="mlr10px">
+                            <div class="d-flex alignv">
+                                <a href="#!" class="getaudioselfvalue waves-effect circle box25px   mw25px point-flex set_audio_file"
+                                   FeedByContact_Name="@Model.FeedByContact_Name"
+                                   FeedbyFeedChannelID="@Model.FeedbyFeedChannelID"
+                                   FeedByContact_Img="@Model.FeedByContact_Img"
+                                   FeedID="@Model.FeedID"
+                                   audio_reciever_self="@Model._MessageTemplates[0]._FeedObjectFilePath[0].FeedObjectFilePath">
+                                    <i class="fa fa-play  songmode_icon"></i>
+                                </a>
+                                <div class="rangeslider black mb5px ml10px  onvalue_range  "><div class="range_timeline blue brds30px"></div><input type="range" class="range_striker msgslideoff audioself-range browser-default" min="0" max="100" value="0"></div>
+                            </div>
+                            <div class="text_ellipse1lines" feedid="@Model.FeedID">@Model._MessageTemplates[0]._FeedObjectFilePath[0].FileName</div>
+                            <div class="whitespace_nowrap f10px d-flex alignv"><i class="material-icons mr5px fz_inherit">query_builder</i>@Model._MessageTemplates[0]._FeedObjectFilePath[0].PDuration</div>
+
+                        </div>
+
+                    </div>
+                }
+                else if (Model._MessageTemplates[0].MediaType == "DOCUMENT")
+                {
+                    <div class="docfilemsg" FeedID="@Model.FeedID">
+                        <div infoframeaddress="@Model._MessageTemplates[0]._FeedObjectFilePath[0].FeedObjectFilePath" class="d-block c_black infoframebtn">
+                            <div class="bg_tran_black_light d-flex alignv padding10px">
+                                <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._MessageTemplates[0]._FeedObjectFilePath[0].Extension"></i>
+                                <div class="fg1 text_ellipse mt5">
+                                    <div class="text_ellipse1lines bold">@Model._MessageTemplates[0]._FeedObjectFilePath[0].FileName</div>
+                                    <div class="text_ellipse  f12px d-inline" FeedByFeedChannelID="@Model.FeedbyFeedChannelID" feedid="@Model.FeedID">@Model._MessageTemplates[0]._FeedObjectFilePath[0].FileSize</div>
+                                </div>
+                                <a href="@Model._MessageTemplates[0]._FeedObjectFilePath[0].FeedObjectFilePath" download class="box35px ml20px mw35px point-flex bg_tran_black_light circle material-icons">download</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                @Html.Raw(Model._MessageTemplates[0].HeaderText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))
+            }
+
+
+            <div class="padding5px10px">
+                <span class="seemore_container see_more_active" FeedByContact_Name="@Model.FeedByContact_Name"
+                      FeedbyFeedChannelID="@Model.FeedbyFeedChannelID" FeedID="@Model.FeedID">
+
+                    <span class="seemore_text chat_mymsg" feedid="@Model.FeedID"
+                          seemore_dotpoint="10" seemore_maxheight="201.797" style="-webkit-line-clamp: 10; max-height: 201.797px;">
+                        @Html.Raw(Model._MessageTemplates[0].Message.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))
+                    </span>
+
+                </span>
+            </div>
+
+
+
+        </div>
+        <footer class="white brds10px overflow_hidden">
+@if (Model._MessageTemplates[0].OptionsTextList != null && Model._MessageTemplates[0].OptionsTextList != "" && Model._MessageTemplates[0].OptionsTextList != "[]")
+{
+            <div class="point-flex padding5px10px bordertop1pxed ">
+                <a href="#!" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect ShowChatOptionLists" OptionsText="@Model._MessageTemplates[0].OptionsText" feedbyfeedchannelid="@Model.FeedbyFeedChannelID"
+                    FeedID="@Model.FeedID" optionList="@Model._MessageTemplates[0].OptionsTextList"><i class="material-icons f25px mr5px">list</i> @Model._MessageTemplates[0].OptionsText</a>
+            </div>
+            }
+            @if (Model._MessageTemplates[0].CallBackNumber != null && Model._MessageTemplates[0].CallBackNumber != "")
+            {
+                <div class="point-flex padding5px10px  bordertop1pxed ">
+                    <a href="tel:@Model._MessageTemplates[0].CallBackNumber" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect">
+                        <i class="material-icons f25px mr5px">phone</i>@Model._MessageTemplates[0].CallBackText
+                    </a>
+                </div>
+            }
+            @if (Model._MessageTemplates[0].URLToOpen != null && Model._MessageTemplates[0].URLToOpen != "")
+            {
+                <div class="point-flex padding5px10px  bordertop1pxed ">
+                    <a href="@Model._MessageTemplates[0].URLToOpen" target="_blank" class="btn-flat blue-text point-flex fg1 mlr10px waves-effect">
+                        <i class="material-icons f25px mr5px">open_in_new</i>@Model._MessageTemplates[0].URLText
+                    </a>
+                </div>
+            }
+            @if (Model._MessageTemplates[0]._ReplyButtonText != null)
+            {
+                <div class="point-flex padding5px10px bordertop1pxed ">
+
+                    @for (int i = 0; i < Model._MessageTemplates[0]._ReplyButtonText.Count; i++)
+                    {
+                        <a href="#!" ButtonText="@Model._MessageTemplates[0]._ReplyButtonText[i].reply.title" feedbyfeedchannelid="@Model.FeedbyFeedChannelID"
+                           class="btn-flat blue lighten-5 blue-text point-flex fg1 mlr10px waves-effect btnFormReply" FeedID="@Model.FeedID">@Model._MessageTemplates[0]._ReplyButtonText[i].reply.title</a>
+                    }
+                </div>
+            }
+        </footer>
+    </div>
+}
+else
+{
+    <div class="relative">
+        <iframe class="vam border_none " src="@Model._MessageTemplates[0].EmbeddedFormURL" height="300"></iframe>
+        <a href="#!" class="material-icons absolute  bottomright0px circle  bg_tran_black_light hoverable padding10px waves-effect">open_in_full</a>
+    </div>
+}

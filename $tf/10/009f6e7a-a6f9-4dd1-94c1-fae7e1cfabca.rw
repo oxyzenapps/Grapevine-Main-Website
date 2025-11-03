@@ -1,0 +1,123 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<div class="col s12 padding5px">
+    <a href="#Vendorcountrypop" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger">
+        <div class="fg1">Price Country</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorCountryID" CountryID="@Model.CountryID">@Model.Country</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#VendorStatePop" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger GetAllStateName">
+        <div class="fg1">Price State</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorPriceStateID" StateID="@Model.StateID">@Model.State_Name</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#VendorCitypop" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger GetAllCity">
+        <div class="fg1">Price City</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorCityID" CityID="@Model.CityID">@Model.district_name</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#VendorCurrencyPop" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger">
+        <div class="fg1">Currency</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorCurrency" Currency="INR">@Model.Currency_Prefix</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#FeedListDeliveryLimitID" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger">
+        <div class="fg1">Delivery Limits</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorFeedListDeliveryLimitID" FeedListDeliveryLimitID="@Model.FeedListDeliveryLimitID">@Model.FeedListDeliveryLimit</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#DeliveryType" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger">
+        <div class="fg1">Delivery Type</div>
+        <div class="d-flex alignv "><span class="bold black-text" id="VendorFeedListDeliveryTypeID" FeedListDeliveryTypeID="@Model.FeedListDeliveryTypeID">@Model.DeliveryType</span> <i class="material-icons">chevron_right</i></div>
+    </a>
+    <a href="#!" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px">
+        <div class="fg1">Scheduler Based Delivery</div>
+        <div class="switch">
+            <label>
+                @if (@Model.SchedulerBasedDelivery == "True")
+                {
+                    <input type="checkbox" id="SchedulerBasedDelivery" checked>
+                }
+                else
+                {
+                    <input type="checkbox" id="SchedulerBasedDelivery">
+                }
+                <span class="lever"></span>
+            </label>
+        </div>
+    </a>
+    <a href="#DeliveryRangeInKm" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger">
+        <div class="fg1">Delivery Range </div>
+        <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" value="@Model.DeliveryRangeInKm" placeholder="Enter Delivery Range" id="VendorDeliveryRangeInKm" DeliveryRangeInKm="@Model.DeliveryRangeInKm">&nbsp; KM      
+    </a>
+    <a href="#!" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px">
+        <div class="fg1">Participate In Reward Points</div>
+        <div class="switch">
+            <label>
+                @if(@Model.ParticipateInRewardPoints=="True")
+                {
+                    <input type="checkbox" id="ParticipateInRewardPoints" checked>
+                }
+                else
+                {
+                    <input type="checkbox" id="ParticipateInRewardPoints">
+                }
+                <span class="lever"></span>
+
+            </label>
+        </div>
+    </a>
+    <a href="#!" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px">
+        <div class="fg1">Online Payment</div>
+        <div class="switch" id="OnlinePayment">
+            <label>
+                @if (@Model.OnlinePayment=="True")
+                {
+                    <input type="checkbox" id="OnlinePayment" checked>
+                }
+                else
+                {
+                    <input type="checkbox" id="OnlinePayment">
+                }
+                <span class="lever"></span>
+
+            </label>
+        </div>
+    </a>  
+    <a href="#!" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px">
+        <div class="fg1">Direct Delivery</div>
+        <div class="switch">
+            <label>
+                @if (@Model.DirectDelivery=="True")
+                {
+                    <input type="checkbox" id="DirectDelivery" checked>
+                }
+                else
+                {
+                    <input type="checkbox" id="DirectDelivery">
+                }
+                <span class="lever"></span>
+
+            </label>
+        </div>
+    </a>
+    <a href="#!" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px">
+        <div class="fg1">User Select DateTime Slot Yes/No</div>
+        <div class="switch">
+            <label>
+                @if (@Model.UserSelectsDateTimeSlot=="True")
+                {
+                    <input type="checkbox" id="UserSelectsDateTimeSlot" checked>
+                }
+                else
+                {
+                    <input type="checkbox" id="UserSelectsDateTimeSlot">
+                }
+                <span class="lever"></span>
+
+            </label>
+        </div>
+    </a>
+    <a href="#deliverychareges_wharehouse" class="d-flex alignv mb8px white brds5px linkactive grey-text text-darken-1  borderbottom1pxed f16px padding10px modal-trigger GetDeliveryChargesDetails">
+        <div class="fg1">Delivery Charges</div>
+        <div class="d-flex alignv "><span class="bold black-text"></span> <i class="material-icons">chevron_right</i></div>
+    </a>   
+</div>

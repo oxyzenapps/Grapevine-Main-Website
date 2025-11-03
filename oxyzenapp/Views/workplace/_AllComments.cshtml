@@ -1,0 +1,312 @@
+﻿@using OxyzenHomes.Models;
+@model List<Feed_Comments>
+    @if (Model.Count > 0)
+    {
+        for (int i = 0; i < Model.Count; i++)
+        {
+            if (Model[i].ReplytoCommentID == "0")
+            {
+
+
+            <div class="msg_comment_box">
+                <div class="c_userpro">
+                <img src="@Model[i].Contact_ProfilePic" alt_firstleter="@Model[i].Contact_Name.Trim().Substring(0, 1)">
+               
+                </div>
+                <div class="c_msgcontent">
+                    <div class="c_msgtext">
+                        <div class="c_username bold">@Model[i].Contact_Name</div>
+                        <div class="c_msginput"> @Model[i].Comment </div>
+
+                    </div>
+                    <div class="c_msgfile setmodalattr">
+                        @if (Model[i].FeedObjectType == "Photo")
+                        {
+                            <img src="@Model[i].ObjectFilePath"/>
+                        }
+                        else if (Model[i].FeedObjectType == "Video Clip")
+                        {
+                            <video src="@Model[i].ObjectFilePath"></video>
+                        }
+                    </div>
+                    <div class="c_msgfeedback tg">
+                        <a href="#!" class="bold">@Model[i].CommentDatetime</a>
+                        @if (Model[i].MyLikeTypeID != "0")
+                        {
+                            <a href="#!" class="emojibox" reaction="@Model[i].MyLiketypeDescription" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID">
+                                <div class="cr_toggle d-inline">
+                                    <input type="checkbox" checked class="cr_input reactioninput" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID">
+                                    <div class="cr_default">
+                                        <div class="point-flex">
+                                            <div class="">@Model[i].MyLiketypeDescription</div>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active d-flex alignv">
+                                        <div class="point-flex">
+                                            <div class="reaction_text"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="#!" class="emojibox" reaction="no_reaction" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID">
+                                <div class="cr_toggle d-inline">
+                                    <input type="checkbox" class="cr_input reactioninput" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID">
+                                    <div class="cr_default">
+                                        <div class="point-flex">
+                                            <div class="">Like</div>
+                                        </div>
+                                    </div>
+                                    <div class="cr_active d-flex alignv">
+                                        <div class="point-flex">
+                                            <div class="reaction_text"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+
+
+                        @if (Model[i].Like_Count != "0" && Model[i].Like_Count != null)
+                        {
+                            <a href="#peoplereacted" class="modal-trigger imgellupse sm likecount postpopuphome" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID" style="display:block!important">
+                        @foreach (var item in Model[i]._CommentsLike)
+                        {
+                            <img src="@item.LikeIcons" class="vam" />
+
+                        }
+                         @Model[i].Like_Count</a>
+                        }
+                        @*else
+                        {
+                            <span class="likecount"><i class="material-icons">thumb_up</i> @Model[i]._CommentsLike.Like_Count</span>
+                        }*@
+                        
+                        <a class="focusbtn ReplyToComment" focusid="commentinput" FeedID="@Model[i].FeedID" ContactName="@Model[i].Contact_Name" CommentID="@Model[i].CommentID">Reply</a>
+                    </div>
+                    @if (Model[i]._List_Feed_Comments.Count > 0)
+                    {
+                        <div class="replybox">
+                            @foreach (var item in Model[i]._List_Feed_Comments)
+                            {
+                                <div class="msg_comment_box">
+                                    <div class="c_userpro">
+                                    <img src="@item.Contact_ProfilePic" alt_firstleter="@item.Contact_Name.Trim().Substring(0, 1)">
+                                     <div class="w2px grey lighten-2"></div>
+                                    </div>
+                                    <div class="c_msgcontent">
+                                        <div class="c_msgtext">
+                                            <div class="c_username">@item.Contact_Name</div>
+                                            <div class="c_msginput"> @item.Comment  </div>
+
+                                        </div>
+                                        <div class="c_msgfile setmodalattr">
+                                            @if (item.FeedObjectType == "Photo")
+                                            {
+                                                <img src="@item.ObjectFilePath" />
+                                            }
+                                            else if(item.FeedObjectType == "Video Clip")
+                                            {
+                                                <video src="@item.ObjectFilePath"></video>
+                                            }
+                                        </div>
+                                        <div class="c_msgfeedback tg">
+                                            <a href="#!" class="bold">@item.CommentDatetime</a>
+
+                                          @if (item.MyLikeTypeID != "0")
+                                          {
+                                            <a href="#!" class="emojibox" reaction="@item.MyLiketypeDescription" FeedID="@item.FeedID" CommentID="@item.CommentID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" checked class="cr_input reactioninput" FeedID="@item.FeedID" CommentID="@item.CommentID">
+                                                    <div class="cr_default">
+                                                        <div class="point-flex">
+                                                            <div class="">@item.MyLiketypeDescription</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="cr_active d-flex alignv">
+                                                        <div class="point-flex">
+                                                            <div class="reaction_text"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                          }
+                                          else
+                                          {
+                                            <a href="#!" class="emojibox" reaction="no_reaction" FeedID="@item.FeedID" CommentID="@item.CommentID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" class="cr_input reactioninput" FeedID="@item.FeedID" CommentID="@item.CommentID">
+                                                    <div class="cr_default">
+                                                        <div class="point-flex">
+                                                            <div class="">Like</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="cr_active d-flex alignv">
+                                                        <div class="point-flex">
+                                                            <div class="reaction_text"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                          }
+                                            @if (item.Like_Count != "0" && item.Like_Count != null)
+                                            {
+                                                <a href="#peoplereacted" class="modal-trigger imgellupse sm likecount postpopuphome" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID" style="display:block!important">
+                                                    @foreach (var like in item._CommentsLike)
+                                                    {
+                                                        <img src="@like.LikeIcons" class="vam" />
+
+                                                    }
+                                                    </a>
+                                            }
+                                                    @*@if (@item.Like_Count != "0" && item.Like_Count != null)
+                                                    {
+                                                        <span class="likecount" style="display:block!important"><i class="material-icons">thumb_up</i> @item.Like_Count</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="likecount"><i class="material-icons">thumb_up</i> @item.Like_Count</span>
+                                                    }*@
+
+                                                    <a class="focusbtn ReplyToComment" focusid="commentinput" FeedID="@item.FeedID" ContactName="@item.Contact_Name" CommentID="@item.CommentID">Reply</a>
+
+</div>
+                                        @if (item._List_Feed_Comments.Count > 0)
+                                        {
+                                            <div class="replybox">
+                                                @foreach (var item1 in item._List_Feed_Comments)
+                                                {
+                                                    <div class="msg_comment_box">
+                                                        <div class="c_userpro"><img src="@item1.Contact_ProfilePic" alt_firstleter="@item.Contact_Name.Trim().Substring(0, 1)"></div>
+                                                        <div class="c_msgcontent">
+                                                            <div class="c_msgtext">
+                                                                <div class="c_username">@item1.Contact_Name</div>
+                                                                <div class="c_msginput"> @item1.Comment </div>
+
+                                                            </div>
+                                                            <div class="c_msgfile setmodalattr">
+                                                                @if (item1.FeedObjectType == "Photo")
+                                                                {
+                                                                    <img src="@item1.ObjectFilePath" />
+                                                                }
+                                                                else if (item1.FeedObjectType == "Video Clip")
+                                                                {
+                                                                    <video src="@item1.ObjectFilePath"></video>
+                                                                }
+                                                            </div>
+                                                            <div class="c_msgfeedback tg">
+                                                                <a href="#!" class="bold">@item1.CommentDatetime</a>
+                                                               @if (item1.MyLikeTypeID != "0")
+                                                               {
+                                                                <a href="#!" class="emojibox" reaction="@item1.MyLiketypeDescription" FeedID="@item1.FeedID" CommentID="@item1.CommentID">
+                                                                    <div class="cr_toggle d-inline">
+                                                                        <input type="checkbox" checked class="cr_input reactioninput" FeedID="@item1.FeedID" CommentID="@item1.CommentID">
+                                                                        <div class="cr_default">
+                                                                            <div class="point-flex">
+                                                                                <div class="">@item1.MyLiketypeDescription</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cr_active d-flex alignv">
+                                                                            <div class="point-flex">
+                                                                                <div class="reaction_text"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </a>
+                                                               }
+                                                               else
+                                                               {
+                                                                <a href="#!" class="emojibox" reaction="no_reaction" FeedID="@item1.FeedID" CommentID="@item1.CommentID">
+                                                                    <div class="cr_toggle d-inline">
+                                                                        <input type="checkbox" class="cr_input reactioninput" FeedID="@item1.FeedID" CommentID="@item1.CommentID">
+                                                                        <div class="cr_default">
+                                                                            <div class="point-flex">
+                                                                                <div class="">Like</div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="cr_active d-flex alignv">
+                                                                            <div class="point-flex">
+                                                                                <div class="reaction_text"></div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </a>
+                                                               }
+                                                                @if (item1.Like_Count != "0" && item1.Like_Count != null)
+                                                                {
+                                                                    <a href="#peoplereacted" class="modal-trigger imgellupse sm likecount postpopuphome" FeedID="@Model[i].FeedID" CommentID="@Model[i].CommentID"  style="display:block!important">
+                                                                        @foreach (var like in item1._CommentsLike)
+                                                                        {
+                                                                            <img src="@like.LikeIcons" class="vam" />
+
+                                                                        }
+                                                                    </a>
+                                                                }
+
+                                                                @*@if (item1.Like_Count != "0" && item1.Like_Count != null)
+                                                                {
+                                                                    <span class="likecount" style="display:block!important"><i class="material-icons">thumb_up</i> @item1.Like_Count</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span class="likecount"><i class="material-icons">thumb_up</i> @item1.Like_Count</span>
+                                                                }*@
+
+                                                                <a class="focusbtn ReplyToComment" focusid="commentinput" FeedID="@item1.FeedID" ContactName="@item1.Contact_Name" CommentID="@item1.CommentID">Reply</a>
+
+                                                            </div>
+                                                            
+
+                                                        </div>
+
+                                                    </div>
+                                                }
+
+
+
+                                            </div>
+                                        }
+
+                            </div>
+
+                        </div>
+                            }
+                            
+
+
+                        </div>
+                    }
+                    
+
+                </div>
+
+            </div>
+            }
+        }
+
+    }
+@*<div class="msg_comment_box">
+    <div class="c_userpro"><img src="https://s3.ap-south-1.amazonaws.com/ode.oxyzen/my-account/uploads/Profile/com.Nova.rider.jpg"></div>
+    <div class="c_msgcontent">
+        <div class="c_msgtext">
+            <div class="c_username">Test</div>
+            <div class="c_msginput"> JHSdhajhdg </div>
+
+        </div>
+        <div class="c_msgfile setmodalattr">
+
+        </div>
+        <div class="c_msgfeedback tg">
+            <a href="#!" class="bold">19m</a>
+            <a href="#!" class="likecounttg">Like</a>
+            <span class="likecount"><i class="material-icons">thumb_up</i> 1</span>
+            <a href="#replycommentbox" class="modal-trigger">Reply</a>
+
+        </div>
+
+
+    </div>
+
+</div>*@

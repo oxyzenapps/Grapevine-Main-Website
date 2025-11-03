@@ -1,0 +1,68 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+<body class="smooth_scroll">
+    <header class="bgyel stickytop Emainheader headersearchoption_off">
+        <div class="d-flex alignv" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="/workplace/ShopingHomePage" class="material-icons  waves-circle waves-effect point-flex waves-light   c_green fz_inherit">arrow_back</a>
+            <div class="flexgrow1">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <input type="text" class="mb0-im    shadow_none brds_none border_none wauto fg1 fz_inherit" dompx_prop="height" dompx_value="9" placeholder="Search" required readonly>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">search  </i> </a>
+            <a href="#!" class="modal-trigger waves-effect  waves-circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit">mic  </i> </a>
+            <a href="#!" class="c_green d-block waves-circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit" notification_count=""> shopping_cart</i></a>
+        </div>   
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mt10px ResponseCustomerOrder">
+      
+    </div>
+</body>
+</html>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: "/Home/GetCustomerOrder",
+            type: 'GET',
+            data: {},
+            async: false,
+            success: function (response)
+            {
+                $(".ResponseCustomerOrder").html("");
+                $(".ResponseCustomerOrder").append(response);
+                
+            }
+        });
+
+    });
+    </script>

@@ -1,0 +1,101 @@
+﻿<div class="modal right-sheet white on" ope_callback="ManageTeamfn({ManagerFeedChannelID:{{CompanyAttendenceAdmin.column1 == 1 ? 0 : LoginIDInScope.feeduser.feedchannelid}}})" id="TeamPresence">
+    <div class="d-flex flex_col wh100">
+        <div class="grdtoprighttranswhite GrpvAttendanceHeaderBgStyle blue">
+
+            <div class="d-flex alignv mb5px white-text f15px padding10px relative z101">
+                <a href="#!" class="box30px circle f20px fc_inherit mw30px point-flex material-icons mr10px waves-effect modal-close">arrow_back</a>
+                <div class="fc_inherit d-flex alignv fg1 bold f25px">
+                    Team Presence
+                </div>
+                <a href="#!" selectbox="#AttendenceStatusList" class=" material-icons waves-effect  fc_inherit box30px mw30px point-flex circle">filter_alt</a>
+
+            </div>
+            <div class="brds20px brdsbr_none brdsbl_none white padding10px   relative"></div>
+        </div>
+
+        <div class="fg1 overflow_auto w100 d-flex flex_col">
+            <div class="mb10px-im stickytop z15 paddinglr10px white   ">
+
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search Executive by  name" ng-model="ManagePresenceDataFilter" required="">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex" ng-click="ManagePresenceDataFilter = null">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px BindVehicleModel"><i class="material-icons">search</i></a>
+                </div>
+            </div>
+            <div class="row mb0-im  w100  d-flex    fg1  overflow_auto">
+                <div class="col l3 s12 d-flex flex_col">
+
+                    <div class="bold_ex f20px stickytop z15 mb10px white d-flex alignv" ng-if="(ManagePresenceData).length - 1 != 0">
+                        <input type="text" ng-model="$parent.TeamPresencedate" id="TeamPresencedateByfilter" onchange="ManageTeamfn({ PresenceDate: $(this).val() })" class="opacity_0 absolute-im cursor-pointer  topleft0px wh100 datepicker">
+                        <span class="onempanses_show">{{TeamPresencedate}}</span><span class="anses d-none">Today</span> <i class="material-icons blue-text ml10px f20px">edit</i>
+                    </div>
+                    <div class="fg1  modernbar overflow_auto relative ManageTeamElepagination" ng-class="{'ScrollPaginationStop':ManagePresenceDataTracker == true}" ScrollPagination="ManageTeamfn({PageID:{{PagenationPage}}},{{ManagePresenceDataTracker}})" ScrollPaginationOffset="10">
+                        <div class="ScrollPagination-content">
+                            <div class="z-depth-1 padding5px d-flex relative  mb10px hoverable  ansestor    fc_inherit" ng-repeat="x in ManagePresenceData | filter:ManagePresenceDataFilter" ng-if="x.feedchannelid != LoginIDInScope.feeduser.feedchannelid">
+                                <a href="#logFullDetails" ng-click="$parent.$parent.LogFullDetailsContentID = 4" class="modal-trigger waves-effect absolute-im topleft0px wh100" clickon="LogInfo({ExecutiveFeedChannelID:{{x.feedchannelid}},LogDateTime:'{{TeamPresencedate}}',oncon:0})"></a>
+                                <img src="{{x.logo}}" alt_firstleter="{{x.title.slice(0,1)}}" class="box50px waves-effect brds5px materialboxed mw50px coversize mr10px">
+                                <div class="fg1">
+                                    <div class="d-flex  alignv">
+                                        <div class="fg1 text_ellipse1lines bold">{{x.title}}   </div>
+
+                                        <span class="paddinglr10px ml10px   whitespace_nowrap  brds30px" style="background:{{s.bgcolor}};color:{{s.textcolor}}" ng-repeat="s in presenceSts" ng-if="s.attendancestatusid == x.attendacnestatus">{{s.attendancestatus}}</span>
+                                        <a href="#LeaveDetails" class="waves-hover modal-trigger box30px mw30px point-flex material-icons ml10px waves-effect circle" clickon="GetCal({ManagerFeedChannelID:'{{x.feedchannelid}}'})" ng-click="$parent.$parent.LeaveContentID = 1">date_range</a>
+
+                                    </div>
+                                    <div class="f13px">
+                                        <div class=" grey-text text-darken-1">{{x.roledescription}}</div>
+                                        <div class="d-flex  alignv">
+                                            <div class="fg1   ">Check In : <span class="onempanses_show">{{x.checkintime}}</span><span class="anses d-none">-- : -- --</span></div>
+                                            <div class="">Check Out :<span class="onempanses_show">{{x.checkouttime}}</span><span class="anses d-none">-- : -- --</span> </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div ng-if="(ManagePresenceData).length - 1  != 0  && AttendenceLogDetailSts == 1 && ManagePresenceDataTracker != false">
+                            <div class="row mb0-im  paddinglr5px">
+                                <div class="col s12   paddinglr5px" ng-repeat="x in countLoop(5,1)">
+                                    <div class="padding10px grey animation_shining lighten-4 mb10px d-flex alignv ">
+                                        <div class="box40px grey lighten-2 mw40px brds5px mr10px"></div>
+                                        <div class="fg1">
+                                            <div class="padding5px lighten-2 grey mb5px"></div>
+                                            <div class="padding5px lighten-2 grey mb5px mw80per"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="center-align bold mb10px" ng-if=" ManagePresenceDataTracker == false">No more executive</div>
+                        <div class="bold" ng-if="(ManagePresenceData).length - 1 == 0  && AttendenceLogDetailSts == 0">
+                            <div class="absolute topleft0px point-flex wh100 z1 ">
+                                <div class="bg_tran_white grey-text z-depth-2 text-darken-3 padding10px brds10px point-flex" style="min-height:200px;width:80%;">
+                                    No one reporting you
+                                </div>
+                            </div>
+                            <img src="~/workplace_resfile/images/human_tree.png" class="wh100 actualsize opacity_3 filter_grysc absolute topleft0px">
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="fg1 col l7 d-flex flex_col paddinglr5px" ng-if="dsk== true">
+                    <div class="bold grey-text text-darken-1">   Details</div>
+                    <div class="fg1 paddingtb10px">
+                        <div class="border1pxccc padding5px wh100 brds5px white">pending</div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>

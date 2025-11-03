@@ -1,0 +1,13 @@
+﻿
+<a href="#!" class="padding12px btn-small waves-effect w100 bgfff d-flex aligntop btn_smt heightauto btn_smt align-left-im brds_none Forwardtofriends" 
+   ng-repeat="x in usersallfriends | filter:SearchFriendToForward" PageNo="{{x.PageNo}}" FeedChannelLogo="{{x.FeedChannelLogo}}" FeedChannelID="{{x.FeedChannel_ID}}" FeedChannelParticiapntTypeID="{{x.FeedChannelParticiapntTypeID}}" full_name="{{x.FeedChannelTitle.trim()}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+    <span class="img_check">
+        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="circle coversize vam">
+        @*<img ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="circle coversize vam">*@
+    </span>
+    <div class="fg1 ml10px lineheight24px">
+        <div class="c_black bold f17px">{{x.FeedChannelTitle.trim()}}</div>
+        <div class="c_light_black f15px">Available</div>
+    </div>
+    <span class="c_light_black mlr4px">Mobile</span>
+</a>

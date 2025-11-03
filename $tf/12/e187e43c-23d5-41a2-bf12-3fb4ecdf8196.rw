@@ -1,0 +1,62 @@
+﻿@{
+    Layout = null;
+}
+
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+<body class="smooth_scroll">
+    @Html.Partial("_GrapeVineShopHeader")
+    
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <style>
+        row .minorseprator {
+            display: flex;
+            align-content: center;
+        }
+
+        .minorseprator {
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+
+
+    <div class="row">
+        <div class="col s12">
+            <div class="row minorseprator">
+                <div class="col s3 "> </div>
+                <div class="col s3"> </div>
+                <div class="col s3 text-center">Amount </div>
+                <div class="col s3 text-center">Balance</div>
+            </div>
+        </div>
+        @foreach (var payments in Model.PaymentsList)
+        {
+            <div class="col s12">
+                <div class="row minorseprator">
+                    <div class="col s2 text-left">@payments.FormatTransactionDateTime <div class="year"> </div></div>
+                    <div class="col s4 text-center"><p style="margin:0px;" class="VaultCaption">@payments.TransactionType</p><a class="navalink printvaultbill">@payments.TransactionDocumentVID</a></div>
+                    <div class="col s3 text-right">@payments.Currency @payments.amount</div>
+                    <div class="col s3 text-right">@payments.Currency @payments.Balance</div>
+                </div>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

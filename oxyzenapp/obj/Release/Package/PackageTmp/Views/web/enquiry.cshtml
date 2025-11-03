@@ -1,0 +1,153 @@
+﻿@using oxyzenapp.Models
+@model  Addenquiry
+
+@{
+    Layout = null;
+}
+
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <div class="input-container">
+            <div class="not-sent">
+                <div class="dd-bhk-container tags">
+                    <div class="prev-text tl">I would like to know more about</div>
+
+                    <div class="generic-tag-container">
+                        @foreach (var item in Model._enquiry)
+                        {
+                            <div class="config-tag selected" data-id="2" data-name="1 BHK">
+                                <span class="bhk_namesite">@item.Basic_Config_Name</span>
+                                <span class="config-tag_cross" style="padding-left: 10px; position: relative; right: 0; color: #FFC107; top: 0; font-weight: bold;">X</span>
+                            </div>
+                        }
+                        <div class="dummy-form-elem form-element">
+                            <div class="input-helper">
+                                <div class="up-arrow"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <form class="contact-form" autocomplete="on" novalidate="">
+                    <div class="form-element invalid">
+                        <input placeholder="Name" class="input txtname" id="inputName" required="" name="name" pattern="(.*[^\s]+.*)+" value="">
+                        <div class="input-helper"><div class="up-arrow"></div><div class="helper-text"></div></div>
+                    </div>
+                    <div class="form-element with-country-code invalid filled">
+
+                        <input class="input txtcountry-code" id="inputCountryCode" value="+91" name="country_code" type="select" required="" readonly="" data-text="true" data-length="3" data-url_name="in" style="width: 10%;">
+                        <input class="input txtphone" placeholder="Mobile No." id="inputContact" required="" name="phone" type="tel" country-code="true" pattern="^[0-9]{10}$" style="height:55px; width:69%;    left: 20%; margin-top:0px; max-width:none;" value="">
+                        <div class="input-helper"><div class="up-arrow"></div><div class="helper-text"></div></div>
+                    </div>
+                    <div class="form-element invalid">
+                        <input placeholder="Email" class="txtemail input" id="inputEmail" required="" name="email" type="email" pattern="^[a-zA-Z0-9.!#$%&amp;’*+/=?^_`{|}~-]+[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$" value="">
+                        <div class="input-helper"><div class="up-arrow"></div><div class="helper-text"></div></div>
+                    </div>
+                    <div class="form-field sent-button-container">
+                        <input class="block btnoffer  submit-button btnsingleprobcallback" type="button" value="Call Back" style="color: #fff; width: 48%; padding: 5px; height: 35px;display: inline !important;line-height: 14px;margin-right: 7px;">
+                        <input class="block btnoffer  submit-button btnsitevisit" type="button" value="Arrange Visit" style="color: #fff; width: 48%; padding: 5px; height: 35px;display: inline !important;line-height: 14px;margin-right: 0">
+                    </div>
+                    <div class="hide on-error-container"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/jquery-1.9.1.min.js"></script>
+<script>
+
+    //$(".reviewsection").delegate(".btnsingleprobcallback", "click", function () {
+
+    $(".btnsingleprobcallback").click(function ()
+    {
+        var i = 0;
+        var txtname = $(".txtname").val();
+        var txtphone = $(".txtphone").val();
+        var txtcountry_code = $(".txtcountry-code").val();
+        var txtemail = $(".txtemail").val();
+        var reviewtype = 'Site Visit';
+        var msg = "";
+        var projectname=$(".project-title").text();
+        var ProjectID = GetParameterValues('Project_id');
+        var Tagtypedata = "ProjectID-" + ProjectID + projectname;
+
+
+
+
+        $(".bhk_namesite").each(function () {
+            msg += $(this).html() + ",";
+        });
+
+        msg = msg.substring(0, msg.length - 1);
+    if (txtname == "" || txtphone == "" || txtcountry_code == "" || txtemail == "") {
+        alert("Please Enter all fields.");
+        i = 1;
+    }
+    var filter = /^[0-9][0-9]{9}$/;
+    if (!filter.test(txtphone)) {
+        $(".txtphone").css({ "border": "1px solid red" });
+        $(".txtphone").focus();
+        i = 1;
+    } else {
+        $(".txtphone").css({ "border": "" });
+    }
+
+
+    if(i==0)
+    {
+         sendapi({ 'WebsiteID': '3', 'Interaction_TypeID': '10', 'PageName': 'SingleProperty', 'Form_ButtonID': '1', 'Placement': 'Right', 'CallerPhoneNumber': txtcountry_code + txtphone, 'Name': txtname, 'Email': txtemail, 'Interaction_Message': msg, 'Tagtypedata': Tagtypedata, 'project_id': ProjectID })
+
+
+
+    }
+
+    });
+    function sendapi(record) {
+        $.ajax({
+            type: "POST",
+            url: "http://www.oxyzenhomes.com/Interactions/Index",
+            data: record,
+            success: function (response) {
+
+                alert("Thanks! Our Sales Advisor will get back you shortly.");
+
+            },
+            error: function (response) {
+            }
+        });
+    }
+    function GetParameterValues(param) {
+        var url = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < url.length; i++) {
+            var urlparam = url[i].split('=');
+            if (urlparam[0] == param) {
+                return urlparam[1].split("#")[0];
+            }
+        }
+    }
+
+    function mobilevalid($mobileval) {
+        var filter = /^[0-9][0-9]{9}$/;
+        if (!filter.test($mobileval)) {
+            $(".txtphone").css({ "border": "1px solid red" });
+            $(".txtphone").focus();
+        } else {
+            $(".txtphone").css({ "border": "" });
+        }
+        return filter.test($mobileval);
+    }
+
+    @*function validateEmail1($email) {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+            if (!emailReg.test($email)) {
+                $(".txtcbemail").css({ "border": "1px solid red" });
+                $(".txtcbemail").focus();
+            } else {
+                $(".txtcbemail").css({ "border": "" });
+            }
+            return emailReg.test($email);
+        }*@
+
+
+
+</script>

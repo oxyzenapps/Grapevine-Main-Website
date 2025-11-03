@@ -1,0 +1,146 @@
+﻿<div class="d-flex flex_col wh100">
+<div class="center-align mb10px stickytop">
+    <div class="d-flex-inline relative  alignv border1pxed  grey lighten-3 brds30px overflow_hidden">
+        <a ng-click="PaymentDetailsTabs(1)" class="mw100px padding5px10px transeffecter waves-effect " ng-class="{'blue white-text rightsideeffect' : pmntStmtTabs == 1 ,'grey  lighten-5 grey-text text-darken-3' : pmntStmtTabs != 1}">All</a>
+        <a ng-click="PaymentDetailsTabs(2)"  class="mw100px padding5px10px   waves-effect  " ng-class="{'blue white-text leftsideeffect' : pmntStmtTabs == 2 ,'grey lighten-5 grey-text text-darken-3' : pmntStmtTabs != 2}">Settlement</a>
+        <a ng-click="PaymentDetailsTabs(3)"  class="mw100px padding5px10px   waves-effect  " ng-class="{'blue white-text leftsideeffect' : pmntStmtTabs == 3 ,'grey lighten-5 grey-text text-darken-3' : pmntStmtTabs != 3}">Outstanding </a>
+
+    </div>
+
+
+</div>
+
+<div class="row mb0-im overflow_auto wh100 "   ng-if="pmntStmtTabs==1">
+    <input type="text" class="hide" ng-change="getPaymentDetails({spcount:getPaymentDetailsPagination,SearchString:paymentDetailListSearchFilter})" ng-model="getPaymentDetailsPagination" id="getPaymentDetailsPagination">
+    <div class="col s12 l6 offset-l3 overflow_auto h100per modernbar PaymentDetailsPaginationBox"  scrollpagination=" $('#getPaymentDetailsPagination').val($('.PaymentDetailsPaginationBox').attr('spcount'));$('#getPaymentDetailsPagination')[0].dispatchEvent(new Event('change'));" spcount="0">
+        <div class="right-align mb10px">
+
+            <button ng-click="AddEditPaymentDetails()" class="btn-flat blue-text waves-effect hoverable" title="Add New Payment"><i class="material-icons left">add</i> New</button>
+
+        </div>
+        
+        <div class="mb10px-im {{paymentDetailListSearchFilter.length>0 ?'stickytop':''}}" ng-if="paymentDetailList.data.length>0 || paymentDetailListSearchFilter.length > 0">
+            <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white">
+                <input type="text" placeholder="Here to search" ng-change="getPaymentDetails({SearchString:paymentDetailListSearchFilter})" ng-model="$parent.paymentDetailListSearchFilter" required>
+                <a   class="box35px mw35px textclear    circle waves-effect ml5px c_nat_black" ng-click="$parent.paymentDetailListSearchFilter=null;getPaymentDetails({SearchString:''})"> <i class="material-icons f17px box35px point-flex">close</i></a>
+                <!--<a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px hide"><i class="material-icons">search</i></a>-->
+            </div>
+        </div>
+        <div payment-details-list-directive class="ScrollPagination-content">
+             
+        </div>
+       
+    </div>
+</div>
+
+<div class="row w100" ng-if="pmntStmtTabs==2">
+
+    <div class="col s12 l6 offset-l3">
+        <div class="d-flex alignv">
+            <div class="fg1">
+                <a  class="btn-flat blue-text waves-effect mb10px hoverable"><i class="material-icons left">add</i> New Ledger</a>
+
+            </div>
+            <a href="#addSettlementPayment#{{paymentSettlementFeedChannelId}}" class="btn-flat blue-text waves-effect mb10px hoverable"><i class="material-icons left">add</i> New Settlement</a>
+
+        </div>
+        <div>
+            <div class="mb25px select-in-box white padding5px">
+
+                <div>
+                    <input type="text" ng-change="getPaymentSettlement({FeedChannelID:paymentSettlementFeedChannelId})" class="hide mce_inpclear ng-pristine ng-untouched ng-valid" id="paymentSettlementFeedChannelId" ng-model="paymentSettlementFeedChannelId">
+                    <a title="Choose company or contact" ng-click="$parent.$parent.GrpvSearchObj = {valtoele:'#paymentSettlementFeedChannelId',htmldataEle:'#paymentSettlementTrigger'};GrapevineSearch({SelectID:'#GrpvSearch',selectedOption:paymentSettlementFeedChannelId,title:'Settlement'});" id="paymentSettlementTrigger" class="fc_inherit bottomborder_ccc paddingtb10px d-flex">
+                         
+                        <div class="  fg1">
+                        <div class="d-flex alignv" ng-if="UserDetailsInfo != null">
+                            <img src="{{UserDetailsInfo.Logo}}" class="box40px mw40px mr10px circle">
+                            <div class="fg1">{{UserDetailsInfo.Title}}</div>
+
+                        </div>
+                        <span ng-if="UserDetailsInfo == null"> Select company or contact  </span>
+                        </div>
+                        <i class="material-icons ml10px  ng-binding  blue-text ">
+                            expand_more
+                        </i>
+
+                    </a>
+               </div>
+
+            </div>
+            <div class="mb10px m0_lastele d-block  hoverable" ng-if="paymentSettlementList.Loading==false" ng-repeat="x in paymentSettlementList.data">
+                <div class="d-flex alignv padding5px">
+                    <div class="fg1">
+                        <div class="bold6 mr5px f14px">Settiment ID: {{x.settlementid}}</div>
+                    </div>
+                    <div class="bold6 mr5px f14px">{{x.fsettledamonut}}</div>
+                    <button ng-click="DelPaymentSettlement({SDocumentID:settlementid})" class="box35px mw35px point-flex circle waves-effect red-text bgnone border_none  material-icons-outlined ml8px f20px waves-hover" title="Delete ?">delete_outline</button>
+                </div>
+                <div class="d-block relative border1pxccc mb10px m0_lastele brds5px">
+                    <div class="padding5px relative" style="background: #fffde7ad;">
+                        <a href="#!" class="modal-trigger waves-effect absolute-im wh100 topleft0px singleonoff tg_on_off"></a>
+                        <div class="d-flex alignv">
+
+                            <div class="fg1 whitespace_nowrap">
+                                <div class="row d-flex alignv mb10px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.billdate}}</div> <div class="bold f12px">Document Date   </div> </div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.billnumber}}</div> <div class="bold f12px">Document ID  </div> </div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.fnetbillamonut}}</div><div class="bold f12px"> Amount</div></div>
+                                </div>
+                                <div class="row d-flex alignv mb10px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.fbillpaid}}</div><div class="bold f12px">Paid</div></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.fbillpending}}</div><div class="bold f12px">Pending</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="padding5px relative" style="background: #f1f8e9c9;">
+
+                        <div class="d-flex alignv">
+
+                            <div class="fg1 whitespace_nowrap">
+                                <div class="  d-flex alignv mb10px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.paymentdate}}</div><div class="bold f12px    ">Document Date  </div></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.documentid}}</div><div class="bold f12px     ">Document ID </div></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.fnetamount}}</div><div class="bold f12px     ">Amount</div></div>
+                                </div>
+                                <div class="row d-flex alignv mb10px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.famountsettled}}</div><div class="bold f12px">Settled</div></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"></div>
+                                    <div class="paddingno col s4 d-block center-align fg1 mr5px m0_lastele"><div class="bold6 f14px">{{x.famountpending}}</div><div class="bold f12px">Pending</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="padding10px center-align bold_ex mtb10px grey-text text-darken-2" ng-if="paymentSettlementList.data.length==0">No Record Found</div>
+        </div>
+        <div class="grey lighten-2 animation_shining overflow_hidden w100 mb10px" style="height:200px;" ng-if="paymentSettlementList.Loading" ng-repeat="x in countLoop(6,0)"></div>
+
+    </div>
+</div>
+<div class="row w100" ng-if="pmntStmtTabs==3">
+    <div class="col s12 l6 offset-l3">
+        <div  class="d-flex alignv padding10px relative z-depth-1 white mb10px fc_inherit   hoverable" ng-repeat="x in getOutStanddingList.data" ng-if="getOutStanddingList.Loading==false">
+              <img loading="lazy" src="{{x.pic}}" class="box35px mw35px circle mr10px relative z1 coversize" grpvimgpannel="{{x.pic}}" alt_firtleter="{{x.title.splice(0,1)}}"/>
+            <div class="fg1">
+                 <a href="#accountladger#{{x.feedchannelid}}" class="fc_inherit waves-effect">
+                     {{x.title}}
+                     <div class="f13px blue-text">Check Ledger</div>
+                 </a>
+            </div>
+            <div class="ml10px">
+                <a href="#addSettlementPayment#{{x.feedchannelid}}" class="fc_inherit waves-effect"> 
+                {{x.foutstanding}}  
+                <div class="f13px blue-text right-align">New Settlement</div>
+                </a>
+           </div>
+        </div>
+        <div class="padding10px grey-text text-darken-3" ng-if="getOutStanddingList.data.length== 0">No outsanding record found</div>
+        <div class="grey lighten-2  animation_shining overflow_hidden mb10px" ng-repeat="x in countLoop(6,0)" style="height:50px" ng-if="getOutStanddingList.Loading"></div>
+    </div>
+</div>
+
+</div>
+ <!-- directive: settlement-Bills -->

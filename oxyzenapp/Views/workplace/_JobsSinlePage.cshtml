@@ -1,0 +1,455 @@
+﻿@using OxyzenHomes.Models;
+@model FeedChannelPages
+<header class="pageheader bgfff borderbottom1pxed">
+    <a href="#!" class="goback modal-close gobackjobsinglepage"><i class="fa fa-arrow-left"></i></a>
+    <div class="flexgrow1 center-align lineheight17px text_ellipse1lines">
+        <span id="singlejobtitle1"></span>
+    </div>
+    <div class="mw40px"></div>
+</header>
+@{
+    int count = 0;
+    int ItemCount = 0;
+    int ItemCount2 = 0;
+    string ItemCount3 ="0";
+    }
+@foreach (var SinglePageData in Model._BindJobListingValueUnit)
+{    
+    <div class="row mb0-im forstickybottom darkgray">
+        <div id="LikeCommintShare" class="col s12  bgfff">
+        </div>   
+        <div class="StickyOutLocator col s12"></div>
+        <div class="col s12 bgfff mb8px">
+            <div class="f15px c_light_balck mt5">
+                @if (SinglePageData.ListingCategoryID == "3")
+                {
+                    foreach (var AllItems in Model._STOCKS)
+                    {
+                        if (ItemCount == 0)
+                        {
+                 <div class="d-flex alignv">
+                    <a href="#!" class="d-block fg1  btn btn_smt mtb10px waves-effect waves-light  modal-close  SaveCartItems hide ShopingCart" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Discount" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice">Shop Now</a>
+                    <a href="#!" class="box40px mw40pxpx blue-text text-darken-1 grey lighten-3 circle waves-effect point-flex   ml5px"><img src="../workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px"></a>
+                 </div>                        
+                            ItemCount++;
+                        }
+                    }
+                }
+                else
+
+                {
+                    <div class="d-flex alignv">
+                        <a href="#!" class="d-block fg1 modal-trigger btn btn_smt mtb10px waves-effect waves-light singlejobbuttonName" style="background:@SinglePageData.ButtonColor !important"><span id="singlejobbuttonName">@SinglePageData.ButtonName</span></a>
+                        <a href="#!" class="box40px mw40pxpx blue-text text-darken-1 grey lighten-3 circle waves-effect point-flex   ml5px"><img src="../workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px"></a>
+                    </div>
+                }
+            </div>
+            </div>
+   <div class="col s12">      
+       <div class="row mb0-im  ">
+           @if (SinglePageData.Expires == 1)
+           {
+               <div class="col s12 mh50px point-flex bold f16px borderbottom1pxed grey lighten-4 mb8px white">
+                   <div class="fg1">  Expiry Date  </div>
+                   <div class="mw50per mr8px">
+                       <div class="d-flex alignv">
+                           <div>
+
+                               <input type="text" class="mb8px" value="@SinglePageData.ExpiryDate">
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           }
+       </div>
+</div>
+@if (@SinglePageData.ListingCategoryID == "3")
+{   
+    <div class="col s12 mb8px white">
+        @*<div class="borderbottom1pxed padding10px row mb0-im">
+          <div class="fg1 bold grey-text text-darken-1 f14px">Listing By</div>
+          <div class="fg1  f15px black-text">@SinglePageData.FeedChannelTitle</div>     
+        </div>*@
+        <div class="col s12 bgfff mb8px">
+            <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">Listing By   @SinglePageData.FeedChannelTitle</div>
+            <a href="#!" class="d-flex alignv c_black  borderbottom1pxed paddingtb10px">
+                <img src="@SinglePageData.FeedChannelProfileImage" alticonimg="picture" class="mr8px mw50 circle" height="50" width="50" alt_firstleter="@SinglePageData.FeedChannelTitle.Trim().Substring(0, 1)">
+                <div class="fg1">
+                    <div class="c_black f15px bold"><span>@SinglePageData.FeedChannelTitle</span></div>                  
+                </div>
+            </a>
+        </div>
+
+        <div class="row mb0-im">
+                     <div class="col s12 white">
+                    <div class="d-flex alignv padding2pxtb" dompx_prop="font-size" dompx_value="25">
+                        <a href="#!" class="point-flex waves-effect box35px mw35px  black-text  circle GetVarriantModel" click_carousel_prev="stockitem"><i class="material-icons">chevron_left</i></a>
+                        <div class="f14px black-text fg1 center-align bold mtb5px">@SinglePageData.StockUnitName <span id="varriantModel"></span></div>
+                        <a href="#!" class="point-flex waves-effect box35px mw35px   black-text  circle GetVarriantModel" click_carousel_next="stockitem"><i class="material-icons">chevron_right</i></a>
+                    </div>
+      
+
+                    <div class="click_carousel stockitem">
+@{
+
+    int @slidercount = 0;
+    int @image = 0;
+
+}
+@foreach (var StockUnitVariant in Model.StockUnitVariant)
+{
+    if (slidercount == 0)
+    {
+     <div class="click_carousel_item click_c_active" StockUnitVariantModel="@StockUnitVariant.StockUnitVariantModel" StockUnitVariantID="@StockUnitVariant.StockUnitVariantID">
+     <div class="row mb0-im">
+@foreach (var images in Model.StockImages)
+{
+    if (@images.StockUnitID == @StockUnitVariant.StockUnitID && @images.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+    {
+        image++;
+    }
+}
+@if (image == 1)
+{
+ <div class="carousel carousel-slider carousel_fullwidth" dompx_prop="height" dompx_value="2.4">
+@foreach (var images in Model.StockImages)
+{
+    if (@images.StockUnitID == @StockUnitVariant.StockUnitID && @images.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+    {
+<a class="carousel-item" href="#!"><img src="@images.ImagePath" class="actualsize"  dompx_prop="height" dompx_value="2.4"></a>
+
+    }
+}
+ </div>
+}
+</div>
+
+                            @foreach (var StockPrice in Model._STOCKS)
+                            {
+                                if (@StockPrice.StockUnitID == @StockUnitVariant.StockUnitID && @StockPrice.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+                                {
+                                     
+                                        
+                                         <div class="overflow-hidden" tg_on_off="" id="ItemPrice-@StockPrice.StockUnitVariantID" StockUnitVariantID="@StockPrice.StockUnitVariantID" Currency="@StockPrice.Currency" Price="@StockPrice.Price" Discount="@StockPrice.Discount"  NetPrice="@StockPrice.NetPrice" Taxes="@StockPrice.Taxes" TotalPrice="@StockPrice.TotalPrice">
+                                        <a href="#!" class="padding5pxtb f15px blac-text d-flex alignv tg_on_off" dompx_prop="font-size" dompx_value="24">
+                                            <div class="black-text fg1 bold">Final Price</div>
+                                            <div class="ml5px grey-text text-darken-1">
+                                                <span class="mr5px bold     black-text">@StockPrice.Currency_Prefix @StockPrice.NetPrice</span>
+                                                <i class="fa fa-chevron-down  on_drp_switch"></i>
+                                            </div>
+                                        </a>
+                                        <div class="bordertop1pxed borderbottom1pxed f14px padding5pxtb off_switch upwardeffect" dompx_prop="font-size" dompx_value="25">
+                                            <div class="black-text   padding2pxtb   fg1  d-flex-im alignv">
+                                                <div class="fg1">Basic Price</div>
+                                                <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.TotalPrice </span>
+                                            </div>
+                                            <div class="black-text   padding2pxtb   fg1 f13px d-flex-im alignv">
+                                                <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">  Discount  </div>
+                                                <span class="material-icons f14px">remove</span> <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Discount</span>
+                                            </div>
+                                            <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">
+                                                <div class="fg1">Net Price</div>
+                                                <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Price</span>
+                                            </div>
+                                            <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">
+                                                <div class="fg1">Taxes</div>
+                                                <span class="material-icons f14px">add</span>  <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Taxes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="f14px" dompx_prop="font-size" dompx_value="25">
+                                        <div class="d-flex alignv  padding2pxtb">
+                                            <div class="mw50per w50per"><span class="bold">Sold together</span> :  <span>@StockUnitVariant.PackedQuantity  @StockUnitVariant.QuantityUnit</span></div>
+                                            <div class="mw50per w50per right-align"><span class="bold">Availability</span> :  <span>@StockPrice.AvailableUnit @StockUnitVariant.QuantityUnit </span></div>
+                                        </div>
+                                        <div class="d-flex alignv  padding2pxtb">
+                                            <div class="fg1 bold"> Weight </div>
+                                            <div> @StockUnitVariant.StockUnitWeight @StockUnitVariant.StockUnitWeightUnitName</div>
+                                        </div>
+
+                                        @if (StockUnitVariant.StockUnitHeight == null || StockUnitVariant.StockUnitHeight == "0" || StockUnitVariant.StockUnitHeight == "")
+                                        {
+
+                                        }
+                                        else
+                                        {
+                                            <div class="d-flex alignv  padding2pxtb">
+                                                <div class="fg1 bold"> Dimensions</div>
+                                                <div> <span class="bold">L</span> <span>@StockUnitVariant.StockUnitLength @StockUnitVariant.StockUnitDimensionunitName </span> x <span class="bold">W </span>  <span>@StockUnitVariant.StockUnitWidth @StockUnitVariant.StockUnitDimensionunitName </span> x  <span class="bold">H </span> @StockUnitVariant.StockUnitHeight @StockUnitVariant.StockUnitDimensionunitName</div>
+                                            </div>
+                                        }
+                                       
+                                         
+
+                                    </div>
+                                }
+                            }
+                            @if (Model.StockTagValues.Count > 0)
+                            {
+
+                                <div class="d-flex wrap alignv f13px padding2pxtb" dompx_prop="font-size" dompx_value="27.72">
+                                    @foreach (var tagvalues in Model.StockTagValues)
+                                    {
+                                        if (@tagvalues.StockUnitID == @StockUnitVariant.StockUnitID && @tagvalues.StockUnitVariantID==@StockUnitVariant.StockUnitVariantID)
+                                        {
+
+                                            <div class="border1pxinherit  paddinglr5px paddingtb2px grey lighten-5 bold brds5px grey-text text-darken-1 mr5px mb5px">@tagvalues.FeedListTagValue</div>
+                                        }
+
+                                    }
+                                </div>
+                            }
+         <div class="col s12 bgfff mb8px">
+             <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">Brand by  @SinglePageData.FeedChannelTitle</div>
+             <a href="#!" class="d-flex alignv c_black  borderbottom1pxed paddingtb10px">
+                 <img src="@SinglePageData.BrandByFeedChannelLogo" alticonimg="picture" class="mr8px mw50 circle" height="50" width="50" alt_firstleter="@SinglePageData.BrandbyFeedChannelTitle.Trim().Substring(0, 1)">
+                 <div class="fg1">
+                     <div class="c_black f15px bold"><span>@SinglePageData.BrandbyFeedChannelTitle</span></div>
+                 </div>
+             </a>
+         </div>
+                        </div>
+        slidercount = 1;
+    }
+    else
+    {
+        <div class="click_carousel_item " StockUnitVariantModel="@StockUnitVariant.StockUnitVariantModel" StockUnitVariantID="@StockUnitVariant.StockUnitVariantID">
+            <div class="row mb0-im">
+             @foreach (var images in Model.StockImages)
+             {
+                 if (@images.StockUnitID == @StockUnitVariant.StockUnitID && @images.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+                 {
+                     image++;
+                 }
+
+             }
+            @if (image == 1)
+            {
+                <div class="carousel carousel-slider carousel_fullwidth" dompx_prop="height" dompx_value="2.4">
+                    @foreach (var images in Model.StockImages)
+                    {
+                        if (@images.StockUnitID == @StockUnitVariant.StockUnitID && @images.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+                        {
+                            <a class="carousel-item" href="#!"><img src="@images.ImagePath" class="actualsize"  dompx_prop="height" dompx_value="2.4"></a>
+                        }
+                    }
+                </div>
+            }
+            </div>
+            @foreach (var StockPrice in Model._STOCKS)
+                            {
+                                if (@StockPrice.StockUnitID == @StockUnitVariant.StockUnitID && @StockPrice.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+                                {
+                   
+                    <div class="overflow-hidden" tg_on_off="" id="ItemPrice-@StockPrice.StockUnitVariantID" StockUnitVariantID="@StockPrice.StockUnitVariantID" Currency="@StockPrice.Currency" Price="@StockPrice.Price" Discount="@StockPrice.Discount"  NetPrice="@StockPrice.NetPrice" Taxes="@StockPrice.Taxes" TotalPrice="@StockPrice.TotalPrice">
+                        <a href="#!" class="padding5pxtb f15px blac-text d-flex alignv tg_on_off" dompx_prop="font-size" dompx_value="24">
+                            <div class=" black-text fg1 bold">Final Price</div>
+                            <div class="ml5px grey-text text-darken-1">
+                                <span class="mr5px bold     black-text">@StockPrice.Currency_Prefix @StockPrice.NetPrice</span>
+                                <i class="fa fa-chevron-down  on_drp_switch"></i>
+                            </div>
+                        </a>
+                        <div class="bordertop1pxed borderbottom1pxed f14px padding5pxtb off_switch upwardeffect" dompx_prop="font-size" dompx_value="25">
+                            <div class="black-text   padding2pxtb   fg1  d-flex-im alignv">
+                                <div class="fg1">Basic Price</div>
+                                <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.TotalPrice </span>
+                            </div>
+                            <div class="black-text   padding2pxtb   fg1 f13px d-flex-im alignv">
+                                <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">  Discount  </div>
+                                <span class="material-icons f14px">remove</span> <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Discount</span>
+                            </div>
+                            <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">
+                                <div class="fg1">Net Price</div>
+                                <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Price</span>
+                            </div>
+                            <div class="black-text   padding2pxtb   fg1   d-flex-im alignv">
+                                <div class="fg1">Taxes</div>
+                                <span class="material-icons f14px">add</span>  <span class="bold ml5px">@StockPrice.Currency_Prefix @StockPrice.Taxes</span>
+                            </div>
+                        </div>
+                    </div>
+            
+            <div class="f14px" dompx_prop="font-size" dompx_value="25">
+                <div class="d-flex alignv  padding2pxtb">
+                    <div class="mw50per w50per"><span class="bold">Sold together</span> :  <span>@StockUnitVariant.PackedQuantity  @StockUnitVariant.QuantityUnit</span></div>
+                    <div class="mw50per w50per right-align"><span class="bold">Availability</span> :  <span>@StockPrice.AvailableUnit @StockUnitVariant.QuantityUnit </span></div>
+                </div>
+                <div class="d-flex alignv  padding2pxtb">
+                    <div class="fg1 bold"> Weight </div>
+                    <div> @StockUnitVariant.StockUnitWeight @StockUnitVariant.StockUnitWeightUnitName</div>
+                </div>
+
+                
+                @if (StockUnitVariant.StockUnitHeight==null||StockUnitVariant.StockUnitHeight=="0"||StockUnitVariant.StockUnitHeight=="")
+                {
+
+                }
+                else
+                {
+                    <div class="d-flex alignv  padding2pxtb">
+                        <div class="fg1 bold"> Dimensions</div>
+                        <div> <span class="bold">L</span> <span>@StockUnitVariant.StockUnitLength @StockUnitVariant.StockUnitDimensionunitName </span> x <span class="bold">W </span>  <span>@StockUnitVariant.StockUnitWidth @StockUnitVariant.StockUnitDimensionunitName </span> x  <span class="bold">H </span> @StockUnitVariant.StockUnitHeight @StockUnitVariant.StockUnitDimensionunitName</div>
+                    </div>
+                }
+                         
+            </div>
+                }
+            }
+            @if (Model.StockTagValues.Count > 0)
+            {
+
+    <div class="d-flex wrap alignv f13px padding2pxtb" dompx_prop="font-size" dompx_value="27.72">
+@foreach (var tagvalues in Model.StockTagValues)
+{
+    if (@tagvalues.StockUnitID == @StockUnitVariant.StockUnitID && @tagvalues.StockUnitVariantID == @StockUnitVariant.StockUnitVariantID)
+    {
+
+        <div class="border1pxinherit  paddinglr5px paddingtb2px grey lighten-5 bold brds5px grey-text text-darken-1 mr5px mb5px">@tagvalues.FeedListTagValue</div>
+    }
+
+}
+    </div>
+    @*<div class="d-flex alignv  padding2pxtb borderbottom1pxed padding10px row mb0-im">
+        <div class="fg1 bold grey-text text-darken-1 f15px">Brand by</div>
+        <img src="@SinglePageData.BrandByFeedChannelLogo" class="circle box20px mw20px mlr8px materialboxed"> <div class="fg1  f15px black-text">@SinglePageData.BrandbyFeedChannelTitle</div>
+    </div>*@
+
+    <div class="col s12 bgfff mb8px">
+        <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">Brand by  @SinglePageData.FeedChannelTitle</div>
+        <a href="#!" class="d-flex alignv c_black  borderbottom1pxed paddingtb10px">
+            <img src="@SinglePageData.BrandByFeedChannelLogo" alticonimg="picture" class="mr8px mw50 circle" height="50" width="50" alt_firstleter="@SinglePageData.BrandbyFeedChannelTitle.Trim().Substring(0, 1)">
+            <div class="fg1">
+                <div class="c_black f15px bold"><span>@SinglePageData.BrandbyFeedChannelTitle</span></div>              
+            </div>
+        </a>
+    </div>
+
+            }
+            
+        </div>
+
+    }
+}
+                    </div>
+                </div>
+            </div>  
+     </div>  
+}
+            @*<div class="col s12">
+                <a href="#!" class="d-flex alignv c_black mtb10px">
+                    <img src="@SinglePageData.BrandByFeedChannelLogo" class="circle bged box60px mr8px">
+                    <div class="fg1 bold f17px">@SinglePageData.BrandbyFeedChannelTitle</div>
+                </a>
+                <div class="divider mb15px "></div>
+            </div>*@
+             
+            <div class="col s12 bgfff mb8px">
+                <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">@SinglePageData.ListingCategory Listing  Details</div>
+                <div class="c_light_balck mtb8px">
+                    <span>
+                    @Html.Raw(@SinglePageData.ListingDescription);
+                    </span>
+
+
+                </div>
+
+                <div id="mapproducts" class="h130px-im empty_hide w100 overflow-hidden "></div>
+@foreach (var places in Model._Place)
+{
+    <div class="d-flex alignv paddingtb10px f17px c_light_black">
+        <span id="singlePagejobmap" class="fg1"></span>
+        <a href="geo:@places.Latitude, @places.Longitude?q=@places.Latitude, @places.Longitude" target="noaction" class="d-flex alignv bold border1pxccc padding5px brds5px waves-effect ">
+            <i class="material-icons mw35 ">place</i>
+            Get Directions
+        </a>
+    </div>
+                
+}
+              </div>
+            <div class="col s12 bgfff mb8px">
+                <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">@SinglePageData.ListingCategory by  @SinglePageData.FeedChannelTitle</div>
+                <a href="#!" class="d-flex alignv c_black  borderbottom1pxed paddingtb10px">
+                    <img src="@SinglePageData.FeedChannelProfileImage" alticonimg="picture" class="mr8px mw50 circle" height="50" width="50" alt_firstleter="@SinglePageData.FeedChannelTitle.Trim().Substring(0, 1)">
+                    <div class="fg1">
+                        <div class="c_black f15px bold"><span >@SinglePageData.FeedChannelTitle</span></div>
+                        <div class="c_light_black f14px"><span></span>@SinglePageData.PageCategory</div>
+                    </div>
+                </a>          
+                @if (SinglePageData.FeedChannelParticiapntType == "Group")
+                {
+                    //members
+                    <a href="#!" class="d-flex alignv c_black bold f17px borderbottom1pxed padding10px row mb0 ">
+                        <div class="fg1">                         
+                            <div class="c_light_black f15px"><span></span>@SinglePageData.Members</div>
+                        </div>
+                    </a>
+                }
+                else if (SinglePageData.FeedChannelParticiapntType == "Pages")
+                {
+                    //likes
+                    <a href="#!" class="d-flex alignv c_black bold f17px borderbottom1pxed padding10px row mb0 ">
+                        <div class="fg1">
+                            <div class="c_light_black f15px"><span></span>@SinglePageData.Members</div>
+                        </div>
+                    </a>
+                }
+                else if (SinglePageData.FeedChannelParticiapntType == "People")
+                {
+                    //friends
+                    <a href="#!" class="d-flex alignv c_black bold f17px borderbottom1pxed padding10px row mb0 ">
+                        <div class="fg1">
+                            <div class="c_light_black f15px"><span></span>@SinglePageData.Members</div>
+                        </div>
+                    </a>
+
+                }
+
+                <a href="#!" class="center-align d-block waves-effect c_light_black bold f15px  padding5px10px brds5px mtb5px">
+                    Visit Page  @SinglePageData.FeedChannelParticiapntType <i class="fa fa-chevron-right vam ml5px f15px"></i>
+                </a>
+               
+            </div>
+            <div class="col s12 bgfff mb8px">
+                <div class="c_black bold f17px borderbottom1pxed padding10px row mb0-im">@SinglePageData.FeedChannelParticiapntType Info</div>
+                <a href="#!" class="d-flex alignv c_black bold f17px borderbottom1pxed paddingtb10px">
+                    <div class="fg1">
+                        <div class="c_black f15px bold"><span>Created On</span></div>
+                        <div class="c_light_black f14px"><span>@SinglePageData.ChannelCreationDateTime</span></div>
+                    </div>
+                </a>           
+            </div>
+        </div>
+    if (@SinglePageData.ListingCategoryID == "3")
+    {
+        foreach (var AllItems in Model._STOCKS)
+        {
+            if(ItemCount3=="0")
+            {
+                <div class="padding10px d-flex alignv stickybottom white bordertop1pxed">                   
+                        <a href="#!" class="d-block  btn btn_smt  fg1 waves-effect waves-light  modal-close  SaveCartItems ShopingCart" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Discount" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice">Shop Now</a>
+                        <a href="#!" class="box40px mw40pxpx blue-text text-darken-1 grey lighten-3 circle waves-effect point-flex   ml5px"><img src="../workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px"></a>                 
+                    @{
+                    ItemCount3="1";                    
+                    }                 
+                </div>
+
+
+            }
+           
+
+        }
+    }
+    @*else
+    {
+        <div class="padding10px d-flex alignv stickybottom bordertop1pxed white">
+            <a href="#!" class="d-block   modal-trigger btn btn_smt   waves-effect waves-light  modal-close  singlejobbuttonName" style="background:@SinglePageData.ButtonColor !important"><span id="singlejobbuttonName">@SinglePageData.ButtonName</span></a>
+            <a href="#!" class="box40px mw40pxpx blue-text text-darken-1 grey lighten-3 circle waves-effect point-flex   ml5px"><img src="../workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px"></a>
+            </div>
+    }*@
+
+
+}
+
+
+
+

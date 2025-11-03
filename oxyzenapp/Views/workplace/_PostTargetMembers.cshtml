@@ -1,0 +1,23 @@
+﻿@using OxyzenHomes.Models;
+@model List<GroupAdminMembers>
+
+@if (Model.Count > 0)
+{
+    <p class="padding8pxlr"> Tagged People </p>
+    for (int i=0;i<Model.Count;i++)
+    {
+
+        <a class="grouplistitem"  tgclass="fwcheck">
+            <img src="@Model[i].ProfilePic" class="grouplistitem-fonticons gotoprofile" alt_firstleter="@Model[i].full_name.Trim().Substring(0,1)" contactid="@Model[i].MemberID">
+
+            <span class="flexgrow1">@Model[i].full_name</span>
+            @if (Model[i].IsFriend != "1")
+            {
+                <i class="fa fa-user-plus secondary-grouplisticon c_lightgreen addfriend f25px" contactid="@Model[i].MemberID"></i>
+            }
+           
+
+        </a>
+
+    }
+}

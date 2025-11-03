@@ -1,0 +1,377 @@
+﻿ <!--loader screen-->
+<div class="h100vh grey lighten-3 d-flex flex_col  fixed z101 w100 topleft0px" ng-if="AttendenceLogDetail != null  && AttendenceLogDetail.length == 0">
+    <div class="d-flex alignv mb5px white-text f15px padding10px">
+        <a href="#!" class="box30px circle mw30px mr10px grey  lighten-1"> </a>
+        <div class="fg1     grey  lighten-1 padding5px"> </div>
+    </div>
+    <div class="fg1 padding10px d-flex flex_col">
+        <div class=" grey lighten-2  relative  brds5px fg1 mb10px padding10px animation_shining overflow_h">
+            <div class="d-flex alignv white-text mb20px">
+                <div class="box50px mw50px brds10px  mr10px grey lighten-4"></div>
+                <div class="fg1">
+                    <div class="padding5px grey lighten-4 mb5px"> </div>
+                    <div class="padding5px grey lighten-4 w50per"> </div>
+                </div>
+            </div>
+            <img src="../workplace_resfile/images/HumaaansSpace.png" class="wh100 filter_grysc absolute opacity_3 topleft0px   actualsize op_bottom">
+        </div>
+    </div>
+    <div class="d-flex alignv row  mzero z-depth-1">
+        <div class="   padding10px wh100   col s12 btn    d-block     grey lighten-1"> </div>
+    </div>
+</div>
+<!--  main screen-->
+<div class="d-flex flex_col w100 h100vh blue grdtoprighttranswhite overflow_auto GrpvAttendanceHeaderBgStyle" role="mainscreen">
+
+    <div class="d-flex flex_col h100per overflow_auto  relative">
+
+        <div class="d-flex alignv mb5px white-text f15px padding10px">
+            <a ng-if="!dsk"
+               onclick="grpvsidenav()"
+               data-target="attendance-slide-out"
+               class="sidenav-trigger box30px circle fc_inherit AppClose mw30px point-flex material-icons mr10px waves-effect">
+                menu
+            </a>
+            <div ng-if="dsk"
+                 class="box30px circle fc_inherit AppClose mw30px point-flex material-icons mr10px waves-effect  ">
+                <input class="cr_input pointer_all wh100 cursor-pointer" type="checkbox" ng-model="$parent.mainMenuCollapse">
+                {{mainMenuCollapse ?  'menu_open':'menu'}}
+            </div>
+            <div class="fg1 bold f25px">  Profile</div>
+         <!--   <button class="box35px mw35px circle waves-effect mr10px point-flex" onclick="getLocation()"><i class="material-icons">location_on</i></button>-->
+            <div>
+                <input type="text" class="hide" id="exemaincompany" onchange="EntryUpdateCompanyToUser({ updateEid: $(this).val()})">
+                <a href="#!" class="d-flex alignv waves-effect  fc_inherit    brds10px" title="{{AttendenceMainUserlogDetail[0].companyname
+                }}"
+                onclick="CompanySelectionListfn()"
+                selectbox="#SelectCompany" selectbox_selected="{{AttendenceLogDetail[0].companyfeedchannelid}}"
+                ng-click="$parent.SelectCompanyObj = {valtoele:'#exemaincompany',optionboundhtmlid:'#SelectedcompanyContenthtml',except:AttendenceMainUserlogDetail[0].enityfeedchannelid}">
+                <img alt_firstleter="{{AttendenceMainUserlogDetail[0].companyname.slice(0,1)}}" src="{{AttendenceMainUserlogDetail[0].companylogo}}" class="box35px mw35px circle white  coversize">
+                <div class="whitespace_nowrap ml10px f13px">{{AttendenceMainUserlogDetail[0].companyname}}</div>
+                <i class="material-icons">expand_more</i>
+                </a>
+                <div class="d-none" id="SelectedcompanyContenthtml">
+
+                    <div class="relative mb5px padding5px overflow_hidden brds5px  d-flex alignv  ">
+                        <div class="blue-text">
+                            <div class="wh100 absolute   topleft0px lighten-3 zindex_minus blue">
+                                <div class="absolute topleft0px wh100 opacity_3 blue"></div>
+                                <i class="fa fa-check  right-align just_fend fc_inherit flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4   borderbottom1pxed alignv padding10px5px bg_tran_white data searchStringEle">
+                            <div class="d-flex alignv">
+                                <img alt_firstleter="{{AttendenceMainUserlogDetail[0].companyname.slice(0,1)}}" src="{{AttendenceMainUserlogDetail[0].companylogo}}" class="box40px mw40px circle coversize mr10px">
+                                <div class="fg1 ">{{AttendenceMainUserlogDetail[0].full_name}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex fg1 overflow_auto">
+            <div class="border"  style=" border-radius: 20px; overflow: hidden; margin:{{dsk ? '0px 0px 10px 10px':'0px'}};">
+            <div id="attendance-slide-out" class="sidenav sidenav-left  modernbar  input_width_run  {{dsk? 'relative-im z-depth-0   no-padding':''}} " ng-style="{'transform': dsk ? 'translate(0)' : '','height': dsk ? '100%' : '','width':mainMenuCollapse?'100px':''}">
+                <div class="d-flex alignv padding10px mb10px grey lighten-4 borderbottom1pxed  stickytop" ng-if="!dsk">
+                    <a class="box40px point-flex material-icons circle waves-effect mr10px sidenav-close">close</a>
+                    <div class="bold f20px">Menu</div>
+
+                </div>
+                <ul class="mzero">
+                    <li><a class="sidenav-close waves-effect modal-trigger" href="#logFullDetails" ng-click="$parent.LogFullDetailsContentID = 1" onclick="LogInfo({LogDateTime:0,oncon:0})"><i class="material-icons">login</i>Check In</a></li>
+                    <li><a class="sidenav-close waves-effect modal-trigger" href="#logFullDetails" ng-click="$parent.LogFullDetailsContentID = 2" onclick="LogInfo({LogDateTime:0,oncon:0})"><i class="material-icons">lunch_dining</i>Break</a></li>
+                    <li><a href="#logFullDetails" ng-click="$parent.LogFullDetailsContentID = 3" onclick="LogInfo({LogDateTime:0,oncon:0})" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">logout</i>Check Out</a></li>
+                    <li><div class="divider"></div></li>
+                    <li><a href="#LeaveDetails" onclick="GetCal()" ng-click="$parent.LeaveContentID = 1" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">calendar_month</i>My  Calender</a></li>
+                    <li><a class="sidenav-close waves-effect modal-trigger" href="#LeaveStsInfo" clickon="GetLeave({LeaveTypeID:0})" ng-click="$parent.$parent.LeaveTypeidSelector = [0,x.leavetype,null].toString()"><i class="material-icons">beach_access</i>My Leaves</a></li>
+                    <li><a href="#AllocateLeave" onclick="GetCompanyExecutiveLeave({spaction:'reset'})" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">balance</i>My Leave Balances</a></li>
+                    <li><a href="#LeaveDetails" ng-click="$parent.LeaveContentID = 3;$parent.Admin =0" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">holiday_village</i>Holidays</a></li>
+                    <li><div class="divider"></div></li>
+                    <li><a href="#payRoll" ng-click="updateAdmin(0)" clickon="ExecutivePayScale({oncon:'PayRoll',YearMonth:'{{currentdatetime.split(' ')[0]}} {{currentdatetime.split(' ')[1]-1}} {{currentdatetime.split(' ')[2]}}'})" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">receipt_long</i>My Pay Slip</a></li>
+                    <li><a class="sidenav-close waves-effect" href="#poi"  ng-click="updateAdmin(0)"><i class="material-icons">remember_me</i>My POI</a></li>
+                    <li><a href="#AdvanceDetails" ng-click="updateAdmin(0)" clickon="GetExecutiveAdvanceSummary();GetExecutiveAdvanceDetails()" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">currency_rupee</i>My Advances</a></li>
+                    <li><a href="#PostSaleTeamExpanses" clickon="GetGrpPostSaleTeamExp({ ExecutiveFeedChannelID: {{LoginIDInScope.feeduser.feedchannelid}}})" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">payments</i>Claim Expenses</a></li>
+                    <li><a class="sidenav-close waves-effect" href="#accountladger"><i class="material-icons">list_alt</i>Account Ledger</a></li>
+                    <li><a class="sidenav-close waves-effect" href="#BankDetails"><i class="material-icons">account_balance</i>Bank Details</a></li>
+                    <li><div class="divider"></div></li>
+                    <li><a href="#CompanyDocuments" ng-click="updateAdmin(0);GetEmployeeDocument({documentid:0,documentdate:currentdatetime})" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">description</i>My Documents</a></li>
+                    <li><a href="#visitingCard" ng-click="updateAdmin(0)" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">assignment_ind</i>Visit Card</a></li>
+                    <li><a href="#policyDocuments" ng-click="updateAdmin(0)" class="modal-trigger sidenav-close waves-effect"><i class="material-icons">local_police</i>Company Policy</a></li>
+                </ul>
+                <div class="d-flex alignv padding10px   white  stickybottom">
+
+                    <a href="/Grapevine/Index.html" class="btn waves-effect fg1 d-block brds30px grey lighten-2 blue-text">Go Back</a>
+
+
+                </div>
+            </div>
+           </div>
+                <div class="d-flex flex_col fg1">
+                <div class="paddinglr10px d-flex flex_col   overflow_auto">
+                    <div class="d-flex alignv white-text mb20px">
+                        <div class="relative mr10px">
+                            <img src="{{AttendenceMainUserlogDetail[0].executivepic}}" grpvimgpannel="{{AttendenceMainUserlogDetail[0].executivepic}}" alt_firstleter="{{AttendenceMainUserlogDetail[0].executivename.slice(0,1)}}" class="box50px mw50px brds10px coversize  z-depth-1">
+                            <!--@*<i class="material-icons absolute-im topright0px red-text f13px">circle</i>*@-->
+                        </div>
+                        <div class="fg1">
+                            <div class="f20px text_ellipse1lines">{{AttendenceMainUserlogDetail[0].executivename}}</div>
+                            <div class="f13px grey-text text-lighten-4">{{AttendenceMainUserlogDetail[0].jobdescription}}</div>
+
+                        </div>
+                        <a href="#ManageTeam" class="modal-trigger paddinglr10px brds5px bold waves-effect white waves-effect whitespace_nowrap hoverable" ng-click="$parent.Admin = 1">Manage Team</a>
+                        <!--<a href="#manageteam" class="paddinglr10px brds5px bold waves-effect white waves-effect whitespace_nowrap hoverable">Manage Team</a>-->
+                    </div>
+
+                    <div class="d-flex alignv mb10px">
+                        <img src="../workplace_resfile/images/icons/calender.png" height="30" width="30" class="coversize mr10px">
+
+                        <div class="bold white-text">
+                            {{currentdatetime}}
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="fg1  w100  d-flex      row " ng-class="{'flex_col  mb0-im':mob == true,' mb10px-im paddinglr5px':dsk==true,'overflow_auto':quickscreenlink}">
+                    <div class="col s12 l2  paddinglr5px-im" ng-if="AttendenceMainUserlogDetail[0].nonpayroll == false" ng-class="{'d-flex flex_col overflow_auto fg1':quickscreenlink}">
+                        <div class="bg_tran_black_light  brds5px white-text  text-uppercase padding5px10px bold4 fg1 d-flex flex_col overflow_auto " ng-class="{'h100per':dsk==true,'mb20px':mob==true}">
+                            <div class="fg1 overflow_auto">
+                                <div class="brds5px " ng-class="{'border1pxinherit mb10px mt5':quickscreenlink}">
+                                    <a href="#logFullDetails" ng-click="$parent.$parent.LogFullDetailsContentID = 1" onclick="LogInfo({LogDateTime:0,oncon:0})" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit padding10px5px">
+                                        <div class="fg1">Check in </div>
+                                        <span class="ml10px ansestor" ng-repeat="x in AttendenceLogDetail" ng-if="x.timelogtypeid == 1">{{x.flogdatetime.slice(12,20)}}</span>
+                                        <span class="ml10px anses">--:-- --</span>
+                                        <i class="material-icons-outlined  f15px ml10px">info</i>
+                                    </a>
+                                    <div ng-class="{'border_none_last_a':dsk==false}" ng-if="AttendenceLogDetail != null || AttendenceLogDetail[0].timelogtypeid == -1 || quickscreenlink == true || dsk == true">
+
+                                        <a href="#logFullDetails" ng-click="$parent.$parent.$parent.LogFullDetailsContentID = 2" onclick="LogInfo({LogDateTime:0,oncon:0})" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit   padding10px5px">
+                                            <div class="fg1">Break</div>
+                                            <span class="ml10px ansestor">{{(AttendenceLogDetail|filter:{timelogtypeid :-2}).length}}</span>
+                                            <span class="ml10px anses">----</span>
+                                            <i class="material-icons-outlined   f15px ml10px">info</i>
+                                        </a>
+                                        <a href="#logFullDetails" ng-click="$parent.$parent.$parent.LogFullDetailsContentID = 3" onclick="LogInfo({LogDateTime:0,oncon:0})" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit   padding10px5px">
+                                            <div class="fg1">Check out</div>
+                                            <span class="ml10px ansestor" ng-repeat="x in AttendenceLogDetail" ng-if="x.timelogtypeid == -1">{{x.flogdatetime.slice(12,20)}}</span>
+                                            <span class="ml10px anses">--:-- --</span>
+                                            <i class="material-icons-outlined  f15px ml10px">info</i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <!--<div ng-if="quickscreenlink == true || dsk == true">
+                        <div class="upwardeffect mb10px  brds5px" ng-class="{'border1pxinherit':dsk == false}">
+                            <a href="#LeaveDetails" onclick="GetCal()" ng-click="$parent.$parent.$parent.LeaveContentID = 1" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                                <div class="fg1">My Calender </div>
+
+                                <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                            </a>-->
+                                <!--@*<a href="#LeaveDetails" ng-click="$parent.LeaveContentID = 2" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                    *@-->
+                                <!--<a href="#LeaveStsInfo" clickon="GetLeave({LeaveTypeID:0})" ng-click="$parent.$parent.$parent.$parent.LeaveTypeidSelector = [0,x.leavetype,null].toString()" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">My Leaves </div>
+
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#AllocateLeave" onclick="GetCompanyExecutiveLeave({spaction:'reset'})" ng-click="$parent.$parent.$parent.$parent.Admin = 0" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">My Leave Balances</div>
+
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#LeaveDetails" ng-click="$parent.$parent.$parent.LeaveContentID = 3;$parent.$parent.Admin =0" class="modal-trigger hoverable waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">Holidays </div>
+
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+
+                    </div>
+                    <div class="upwardeffect mb10px border1pxinherit brds5px">
+                        <a href="#payRoll" ng-click="$parent.$parent.$parent.Admin = 0" clickon="ExecutivePayScale({oncon:'PayRoll',YearMonth:'{{currentdatetime.split(' ')[0]}} {{currentdatetime.split(' ')[1]-1}} {{currentdatetime.split(' ')[2]}}'})" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">My Pay Slip </div>
+
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#poi" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">My POI </div>
+
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#AdvanceDetails" ng-click="$parent.$parent.$parent.Admin = 0" clickon="GetExecutiveAdvanceSummary();GetExecutiveAdvanceDetails()" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">My Advances </div>
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#PostSaleTeamExpanses" clickon="GetGrpPostSaleTeamExp({ ExecutiveFeedChannelID: {{LoginIDInScope.feeduser.feedchannelid}}})" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">Claim Expenses </div>
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#accountladger" class="waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">Account Ledger </div>
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>
+                        <a href="#BankDetails" class="waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                            <div class="fg1">Bank Details </div>
+                            <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                        </a>-->
+                                <!--<a href="#!" ng-if="LoginIDInScope.feeduser.feedchannelid == 2144" onclick="testingA()" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                        <div class="fg1">Special Button  </div>
+                        <span class="ml10px">2 h</span>
+                        <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                    </a>-->
+                                <!--</div>
+                        <div class="upwardeffect mb10px border1pxinherit brds5px">
+
+                            <a href="#CompanyDocuments" ng-click="$parent.$parent.$parent.Admin = 0;GetEmployeeDocument({documentid:0,documentdate:currentdatetime})" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                                <div class="fg1">My Documents</div>
+                                <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                            </a>
+
+                            <a href="#visitingCard" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                                <div class="fg1">Visit Card </div>
+                                <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                            </a>
+                            <a href="#policyDocuments" ng-click="$parent.$parent.$parent.Admin = 0" class="modal-trigger waves-effect fc_inherit d-flex alignv borderbottom1pxinherit bordernone_lastele padding10px5px">
+                                <div class="fg1">Company Policy </div>
+                                <i class="material-icons-outlined  f15px ml10px">chevron_right</i>
+                            </a>
+                        </div>
+
+
+                    </div>-->
+                            </div>
+                            <!--  <div ng-if="mob== true">
+                      <div class="cr_toggle box30px  circle point-flex mlr_auto  waves-effect mt5px ">
+                          <input type="checkbox" ng-model="$parent.$parent.quickscreenlink" class="cr_input ng-valid ng-dirty ng-valid-parse ng-touched">
+                          <i class="material-icons cr_default ">expand_more</i>
+                          <i class="material-icons cr_active">expand_less</i>
+
+                      </div>
+                  </div>-->
+                        </div>
+                    </div>
+                    <div class="col  fg1 s12 l8" ng-class="{'flex_col paddingno':mob == true,'paddinglr5px-im':dsk== true,'hide':quickscreenlink == true && mob == true,}">
+                        <div class="wh100 white  paddingtb10px  point-flex relative" ng-class="{'brds15pxlrt':mob == true,'brds5px':dsk== true}">
+                            <img src="{{AttendenceLogDetail == null || AttendenceLogDetail[0].timelogtypeid == -1 ? '../workplace_resfile/images/Worktime.png':'../workplace_resfile/images/HumaaansSpace.png'}}" class="wh100   absolute opacity_3 topleft0px   actualsize op_bottom">
+                            <div class="slideritem scrolldiv  wh100">
+                                <div class="z1 w100 paddinglr10px wh100 mw100per">
+                                    <div class=" d-flex flex_col wh100" ng-if="AttendenceMainUserlogDetail[0].nonpayroll == false">
+                                        <div class="overflow_h relative wh100 brds10px fg1">
+                                            <div class="wh100 overflow_h hide" ng-class="{'ansestor on':UserMapLocation.sts =='success' && UserMapLocation.mapId =='#AttendenceCheckInLocation'}" id="AttendenceCheckInLocation">
+
+                                            </div>
+                                            <div class="anses wh100" ng-if="UserMapLocation.sts !='nodata' ">
+                                                <div class="wh100 point-flex relative ">
+                                                    <div class="white lighten-1  red-text  absolute topleft0px wh100 point-flex"></div>
+                                                    <img src="../workplace_resfile/images/maprefresh.gif" class="centerlize coversize vam">
+                                                </div>
+                                            </div>
+                                            <div class="bg_tran_white_light wh100 point-flex" ng-if="UserMapLocation.sts =='nodata'   && UserMapLocation.mapId =='#AttendenceCheckInLocation'">
+                                                <div>
+                                                    <div class="center-align">
+                                                        <i class="material-icons f30px red-text">  fmd_bad</i>
+                                                        <div class="bold f15 mb10px grey-text text-darken-1">We are not fetching your location. Please Check  device location. if location is disable then Enable the Device Location and Refresh </div>
+                                                        <a href="#!" class="btn  pink waves-effect" ng-click="$parent.UserMapLocation.sts ='loading'" clickon="UserMapLocationfn({mapId:'#AttendenceCheckInLocation',type:'CurrentLocation',ContactID:'{{LoginIDInScope.loginuser.aplId}}'})">Refresh</a>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="paddingtb10px d-flex alignv white" ng-if="UserMapLocation.sts =='success'">
+                                            <i class="material-icons blue-text">place</i> <div class="ml10px"> {{UserMapLocation.Address}}</div>
+                                        </div>
+
+                                    </div>
+
+                                    <!--@*<div class="wh100 overflow_auto  hide" ng-if="AttendenceMainUserlogDetail[0].nonpayroll == true">
+                            <div class="bold f13px">Team Presence</div>
+                            <ul class="tabs stickytop">
+                                <li class="tab"><a href="#homeTeampresenceAll" class="active">All</a></li>
+                                <li class="tab"><a href="#homeTeampresenceAbsent">Absent</a></li>
+                                <li class="tab"><a href="#homeTeampresencePresent">Present</a></li>
+
+                            </ul>
+                            <div id="homeTeampresenceAll">Pending</div>
+                            <div id="homeTeampresenceAbsent">Pending</div>
+                            <div id="homeTeampresencePresent">Pending</div>
+
+                        </div>*@-->
+
+
+                                </div>
+
+                                <div class="relative z1 w100 padding10px w100 mw100per point-flex UserWorkTimeSlide">
+                                    <div class="padding center-align mb10px">
+                                        <div class="f15px bold4  shadow_text_black grey-text text-darken-1">Time</div><div class="d-flex-inline blue-text mauto f30px bold">
+                                            <span class="mlr5px"> {{currentdatetime.slice(12,14)}}</span>
+                                            <span class="mlr5px">{{currentdatetime.slice(15,17)}}</span>
+                                            <span class="mlr5px f15px">{{currentdatetime.slice(17,19)}}</span>
+                                        </div>
+                                        <div class="f20px"></div>
+                                    </div>
+
+                                </div>
+                                <div class="z1 w100 padding10px wh100 mw100per">
+                                    <div class="relative brds5px wh100 overflow_hidden mb10px padding10px">
+                                        <div class="grey lighten-1 opacity_3 absolute topleft0px wh100"></div>
+                                        <div class="f13px bold">Upcoming Event</div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="z-depth-1 white">
+                    <div ng-if="LoginIDInScope.feeduser.feedchannelid == 228658">
+                        <a href="#!" class="point-flex btn-large btn_smt brds_none white-text center-align  col s6  waves-effect bold    d-block blue grdtoprighttranswhite" onclick="LogCheckInOut({ TimeLogTypeID:1})">Check In</a>
+                        <a href="#addPoi" title="Point of intent" class=" box60px mw60px mh60px   point-flex circle  waves-effect  waves-light  orange border4pxinherit  white-text top0px " style="z-index: 2;min-height:60px">
+                            <i class="material-icons f30px animation_slideupaction">add_a_photo</i>
+
+                        </a>
+
+                    </div>
+                        <!--<div class="f10px">q<div class="TestingMsg"> </div> </div>-->
+
+                        <div ng-if="AttendenceMainUserlogDetail[0].nonpayroll == false && AttendenceMainUserStatusInfo[0].statusid != 2">
+                            <div class="d-flex wh100 alignv row  mzero upwardeffect relative" ng-class="{'disabled-content':AttendenceLogDetailSts == 1}" ng-if="quickscreenlink != true &&  UserMapLocation.sts =='success' && UserMapLocation.updlocsts == 1">
+                                <a ng-if="!(AttendenceLogDetail[0].timelogtypeid == -1)" href="#addPoi" title="Point of intent" class=" box60px mw60px mh60px   point-flex circle centerlize  waves-effect  waves-light absolute-im orange border4pxinherit  white-text top0px " style="z-index: 2;min-height:60px">
+                                    <i class="material-icons f30px animation_slideupaction">add_a_photo</i>
+
+                                </a>
+                                <a href="#!" class="  point-flex btn-large btn_smt brds_none white-text center-align  col s6  waves-effect bold    d-block blue grdtoprighttranswhite" onclick="LogCheckInOut({ TimeLogTypeID:1})" ng-if="AttendenceLogDetail == null">Check In</a>
+                                <a href="#CompensatorySubmit" class="lineheight_unset  point-flex btn-large btn_smt brds_none   center-align  col s6  waves-effect bold  d-block   grdtoprighttranswhite modal-trigger" ng-if="AttendenceLogDetail == null" style="color:{{(presenceSts|filter:{attendancestatusid:2})[0].textcolor}}; background:{{(presenceSts|filter:{attendancestatusid:2})[0].bgcolor}};">Compensatory off ?</a>
+                                <a href="#!" class="  point-flex btn-large btn_smt brds_none white-text center-align  col s12  waves-effect bold  d-block red grdtoprighttranswhite" onclick="LogBreak({ TimeLogTypeID:2,LogText:'Break Over'})" ng-if="AttendenceLogDetail != null && AttendenceLogDetail[0].timelogtypeid == '-2'">Break Over</a>
+                                <a href="#BreakReason" class="  point-flex modal-trigger btn-large brds_none btn_smt white-text center-align  col s6  waves-effect bold  d-block orange grdtoprighttranswhite" ng-if="AttendenceLogDetail != null && AttendenceLogDetail[0].timelogtypeid == 1 || AttendenceLogDetail[0].timelogtypeid == 2 && AttendenceLogDetail[0].timelogtypeid != -2">Break</a>
+                                <a href="#TodayLeftDetails" onclick="timedetailsleft()" class="modal-trigger  point-flex btn-large btn_smt brds_none white-text center-align  col s6  waves-effect bold  d-block pink grdtoprighttranswhite" ng-if="AttendenceLogDetail != null && AttendenceLogDetail[0].timelogtypeid == 1 || AttendenceLogDetail[0].timelogtypeid == 2  && AttendenceLogDetail[0].timelogtypeid != -2">
+                                    <div class="lineheight17px">
+                                        Check Out
+                                        <span class="f10px ml5px d-block ">Time left : {{Todaytimeleftinfo[0].fbalancetime.slice(0,5)}} </span>
+                                    </div>
+
+                                </a>
+                            </div>
+                            <div class="  upwardeffect point-flex padding10px white-text center-align    bold  d-block yellow darken-3 grdtoprighttranswhite" ng-if="UserMapLocation.updlocsts == -1 && AttendenceLogDetail[0].timelogtypeid != -1">
+
+                                Log in on your mobile device and turn on location services to {{AttendenceLogDetail[0].timelogtypeid == -2?'break over':''}} {{AttendenceLogDetail == null?'check-in':''}}{{AttendenceLogDetail[0].timelogtypeid == 1 || AttendenceLogDetail[0].timelogtypeid == 2  ?'Break  and check-out':''}} .
+                            </div>
+                            <div class="h100per upwardeffect point-flex padding10px white-text center-align      bold  d-block green grdtoprighttranswhite" ng-if="AttendenceLogDetail[0].timelogtypeid == -1">
+                                <!-- Good work. Now you check in tommrow-->Logout successful.
+                                <a href="#TodayLeftDetails" class="modal-trigger  material-icons   circle yellow-text f20px  ml10px  waves-effect">info</a>
+
+                            </div>
+                        </div>
+                        <div class="upwardeffect point-flex padding10px white-text center-align    bold  d-block  blue     grdtoprighttranswhite" ng-if="AttendenceMainUserlogDetail[0].nonpayroll == true">
+                            You are currently not listed on selected company payroll.
+                        </div>
+                        <div class="upwardeffect point-flex padding10px white-text center-align      bold  d-block  blue     grdtoprighttranswhite" ng-if="AttendenceMainUserlogDetail[0].nonpayroll == false && AttendenceMainUserStatusInfo[0].statusid == 2">
+                            Today, you are on Comp Off
+                        </div>
+                    </div>
+
+            </div>
+          </div>
+        </div>
+   
+</div>
+
+ 

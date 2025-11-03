@@ -1,0 +1,55 @@
+﻿
+<div class="modal bottom-sheet upwardeffect brds15pxlrt mxhight90" id="SettlementsBills">
+   <div  class="stickytop white"   modal-header-b title="Settled Bills"></div>
+<div class="relative padding10px" singleonoff="">
+    <div class="relative mb10px border1pxccc brds5px white ng-scope" tg_on_off="" ng-repeat="x in SettlementBillsList.data " ng-if="SettlementBillsList.Loading==false">
+        <div class="padding10px relative">
+            <a  class="absolute-im  waves-effect topleft0px wh100-im singleonoff tg_on_off"> </a>
+            <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">{{x.documentid}}</div>
+                    <div class="bold f12px">Document ID</div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">{{x.fnet}} </div>
+                    <div class="bold f12px">Net</div>
+                </div>
+              
+            </div>
+            <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">{{x.settled}}</div>
+                    <div class="bold f12px">Settle</div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">{{x.fpending}} </div>
+                    <div class="bold f12px">Pending</div>
+                </div>
+            </div>
+          <div class=" ">
+              <div class="f13px grey-text text-darken-1">Description</div>
+              <div class="">{{x.description.length>0 ?x.description: 'No Discription'}}</div>
+
+          </div>
+        </div>
+        <div class="off_switch grey lighten-4 padding5pxtb">
+         <div class="row d-flex alignv mb10px mlr0px m0_lastele paddinglr10px mb5px ng-scope" ng-repeat="y in SettleComm">
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">Raj Baug </div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">Flat No: Bldg no.8 Flat no.003</div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px ng-binding">₹ 68,800.00</div>
+                </div>
+            </div> 
+        </div>
+    </div> 
+   <div class="mh50vh  padding10px red lighten-5 point-flex"  ng-if="SettlementBillsList.data.length ==0">No Settled Bills found</div>
+   <div class="padding10px grey mb10px lighten-3 animation_shining overflow_hidden" style="height:70px;" ng-if="SettlementBillsList.Loading" ng-repeat="x in countLoop(6,0)"></div>
+</div>
+</div>

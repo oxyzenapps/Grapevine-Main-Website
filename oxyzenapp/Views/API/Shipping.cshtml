@@ -1,0 +1,438 @@
+﻿<div class="modal right-sheet white open hisab-kitab-all-entries-cover" id="hisab-kitab-new-entry-main">
+    <div class="new-entry-crd-cover">
+        <div class="z4 d-flex alignv topleft0px mb10px pt-0 padding10px">
+            <a href="#!" class="box30px   z-depth-1 mw35px  brds5px waves-effect  white point-flex modal-close" zms="" style=""><i class="fa fa-chevron-left hk-main-bck" aria-hidden="true"></i></a>
+            <h3 class="heading-sub2 heading-hk-new-entry">New Entry</h3>
+        </div>
+        <div class="row d-flex h-k-all-entries-rec-cover">
+            <div class="col s2">
+                <img src="../workplace_resfile/images/logo-hk-ae.jpg" />
+            </div>
+            <div class="col s4">
+                <p class="f-600" id="RecordSaleHishabMain">Record a Sale</p>
+                <p><a class="hk-ne-header-post-btn ml-0 pl-0 clr-blk f-14 mt-10  PostCreateEntry" href="#!">< New Entry ></a></p>
+            </div>
+            <div class="col s6">
+                <p class="right-align hk-ne-header-post"><a href="#!" class="CreateNewEntry f-15">Save</a> <a class="btn hk-ne-header-post-btn  PostCreateEntry" href="#!">Post</a> </p>
+                @*<div class="row hk-ne-header-er-cvr hk-ix-head-pick-cvr d-flex">
+
+                    <div>
+
+                        <input type="text" class="datepicker" placeholder="Date" />
+
+
+                    </div>
+
+                    <div>
+
+                        <input type="text" class="timepicker" placeholder="Time" />
+                    </div>
+
+                    <div>
+                        <span><a href="#!"><i class="material-icons">clear</i> Remove</a></span>
+                    </div>
+                </div>*@
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="row hk-ne-header-er-cvr hk-ix-head-pick-cvr d-flex">
+
+                    <div class="hk-ix-head-pick-cvr-date">
+
+                        <input type="text" class="datepicker " placeholder="Date" />
+
+
+                    </div>
+
+                    <div class="hk-ix-head-pick-cvr-time">
+
+                        <input type="text" class="timepicker " placeholder="Time" />
+                    </div>
+
+                    <div>
+                        <span><a href="#!"><i class="material-icons">clear</i> Remove</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="new-entry-crd-cover">
+        <div class="row align-f-center hk-ne-add-entries h-k-all-entries-snc">
+            <div class="row mb-10">
+                <div class="col s4">
+                    <p class="f-600 mt-10 hk-ne-sc-sh">
+                        <a class="modal-trigger" href="#hisab-kitab-select-customer">
+                            <span id="SaleCustomerNameRecord" CustomerID="0">Select a Customer</span>
+                            @*<i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i>*@
+                        </a>
+                    </p>
+                </div>
+                <div class="col s8 right-align hisab-kitab-all-entries-icos-cover">
+                    <a href="#!" class="box30px clr-link mw35px brds5px waves-effect white point-flex" id="SaleToHishabMainPhone">
+                        <i class="material-icons">call</i>
+                    </a>
+
+                    <a href="#!" class="box30px  mw35px brds5px waves-effect white point-flex" id="SaleToHishabMainMesg">
+                        <canvas height="25" width="25" class="vam grpv-icons grpv-msg clr-link-bg">svg</canvas>
+
+                    </a>
+                    <a class="modal-trigger " href="#hisab-kitab-select-customer">
+                        @*<span id="SaleCustomerNameRecord" CustomerID="0">Select a Customer</span>*@
+                        <i class="material-icons mt-10 fr hk-ne-sc-ico f-22">keyboard_arrow_right</i>
+                    </a>
+                </div>
+
+                @*<div class="col s2">
+                    <p class="f-600 hk-ne-sc-sh">
+                        <a class="modal-trigger" href="#hisab-kitab-select-customer">
+                            <span id="SaleCustomerNameRecord" CustomerID="0">Select a Customer</span>
+                            <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i>
+                        </a>
+                    </p>
+                </div>*@
+
+
+            </div>
+            <div class="row">
+                <div class="col s2">
+                    <img class="" src="../workplace_resfile/images/logo-hk-ae.jpg" />
+                </div>
+                <div class="col s10">
+
+                    <div class="row hk-new-entry-inp-fld-cover">
+                        <div class="hk-new-entry-inp-fld-txt">
+                            <p id="SaleCustomerConnectedRecord">Connected since 4 months</p>
+
+                        </div>
+                        <div class="pos-rel">
+                            <div class="hk-new-entry-inp-fld-cover">
+                                <span class="red-text hk-new-entry-inp-fld-typ" id="SaleCustomerTypeRecord">cr</span><input class="hk-new-entry-inp-fld right-align GetCurrentValues" type="text" id="SaleCustomerTypeAmountRecord" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-10">
+                        <div class="col s8">
+
+                            <p class="right-align"><i>Previous Balance</i></p>
+                        </div>
+                        <div class="col s4">
+                            <p class="right-align hk-balance black-text f-400"><i><span class="red-text" d="SaleCustomerPreviousBalanceRecord">Db <span class="DEbitCustomerPreviusBalance"></span></span></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row d-flex align-f-center h-k-all-entries-snc">
+            <div class="col s2">
+                <img class="mt-10" src="../workplace_resfile/images/logo-hk-ae.jpg" />
+            </div>
+            <div class="col s10">
+                <div class="row">
+                    <div class="col s12">
+                        <p class="f-600 hk-ne-sc-sh">
+                            <a class="modal-trigger   GetAllAccoutHeads" href="#hisab-kitab-select-account-head">
+                                <span id="SaleCustomerSaleHeadRecord" AccountHeadNumber="0">Select sales head </span>
+                                <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i>
+                            </a>
+                        </p>
+
+                    </div>
+                </div>
+                <div class="row hk-new-entry-inp-fld-cover">
+                    <div class="hk-new-entry-inp-fld-txt">
+                        <p id="SaleCustomerSaleHeadMonthRecord">Under Group Name</p>
+
+                    </div>
+                    <div class="pos-rel">
+                        <div class="hk-new-entry-inp-fld-cover">
+                            <span class="green-text hk-new-entry-inp-fld-typ" id="SaleCustomerSaleHeadEntryTypeRecord">db</span><input class="hk-new-entry-inp-fld right-align GetCurrentValues" type="text" id="SaleCustomerSaleHeadEntryAmountRecord" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-10">
+                    <div class="col s8">
+
+                        <p class="right-align"><i>Previous Balance</i></p>
+                    </div>
+                    <div class="col s4">
+                        <p class="right-align hk-balance black-text f-400"><i class="green-text">Cr <span class="CreditCustomerPreviusBalance"></span></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-20 mb-10 h-k-all-entries-snc">
+        <div class="col s8">
+            <p class="right-align f-15">
+                Add new line
+            </p>
+        </div>
+        <div class="col s4 right-align">
+            <p class="f-400 hk-new-ent-details-click f-15"> Details <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_down</i></p>
+        </div>
+    </div>
+    <div class="hk-new-ent-details">
+        <div class="new-entry-crd-cover">
+            <div class="row  h-k-all-entries-snc">
+                <div class="col s12">
+                    <div class="row">
+                        <div class="col s12">
+                            <p class="f-400"><a href="#!">Line of Business <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i></a></p>
+                        </div>
+                    </div>
+                    <div class="row hk-ad-tr-row">
+                        <div class="col s8">
+                            <p>Adjusted Transactions</p>
+                        </div>
+                        <div class="col s4">
+                            <p class="f-400 right-align"><a href="#!">Select <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i></a></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s8">
+                            <p class="hk-balance-lev-2"><i>Paid on 12122</i></p>
+                        </div>
+                        <div class="col s4">
+                            <p class="right-align">-2500</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s7">
+                            <p class="hk-balance-lev-2"><i>Paid on 12122</i></p>
+                        </div>
+                        <div class="col s5">
+                            <p class="right-align">-2500</p>
+                        </div>
+                    </div>
+                    <div class="row hk-ad-bl-btm-row">
+                        <div class="col s7">
+                            <p class="f-600">Balance</p>
+                        </div>
+                        <div class="col s5">
+                            <p class="right-align f-600"><span class="hk-ne-balance-data">5000</span></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s5">
+                            <p class="f-600">Next Due on</p>
+                        </div>
+                        <div class="col s7">
+                            <p class="right-align"><a href="#hisab-kitab-next-due-on" class="modal-trigger"><i>21 Oct 2020, 09:00 PM</i></a></p>
+                        </div>
+                    </div>
+                    <div class="row mt-10">
+                        <div class="col s5">
+                            <p class="f-600"><a class="modal-trigger" href="#hisab-kitab-reminder">Reminder</a></p>
+                        </div>
+                        <div class="col s7">
+                            <p class="right-align"><a href="#!">2 reminders <i class="material-icons fr hk-ne-sc-ico">keyboard_arrow_right</i></a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="new-entry-crd-cover">
+            <div class="row mb-last h-k-all-entries-snc">
+                <div class="col s4">
+                    <p class="f-600">Note</p>
+                </div>
+                <div class="col s8">
+                    <p class="right-align hk-new-ent-atlk-p"><a href="#!"><i class="fa fa-paperclip" aria-hidden="true"></i></a> Attach <a href="#!"><i class="fa fa-link" aria-hidden="true"></i> Link</a></p>
+                </div>
+            </div>
+
+
+
+            <div class="row mt-10">
+                <div class="col s12">
+                    <p class="right-align">
+                        <span class="material-icons note-input-btn">
+                            keyboard_arrow_up
+                        </span>
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="row note-input-row">
+                <div class="col s12">
+                    <input type="text" placeholder="Enter Note" />
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="modal right-sheet white open hisab-kitab-all-entries-cover" id="hisab-kitab-reminder">
+
+
+    <div class="z4 hk-reminder-header  alignv topleft0px mb10px padding10px">
+
+        <div class="row">
+            <div class="col d-flex s6">
+                <a href="#!" class="box30px   z-depth-1 mw35px  brds5px waves-effect  white point-flex modal-close" zms="" style=""><i class="fa fa-chevron-left hk-main-bck" aria-hidden="true"></i></a>
+                <h3 class="heading-sub2 heading-hk-new-entry">Reminder</h3>
+            </div>
+            <div class="col s6">
+                <h3 class="heading-sub2 hk-reminder-header-t-id right-align heading-hk-new-entry">Transaction ID</h3>
+            </div>
+        </div>
+
+
+
+        <!--<div class="fg1 bold4 mlr10px right-align musicName">SPIN MUSIC</div>
+        <img src="https://cdn.grapevine.work/grapevine.work/IMG_FeedChannelLogo/Spin Music.jpeg" class="box40px mw40px brds5px musicImage">-->
+
+    </div>
+
+
+    <!--<div class="row">
+        <div class="col s12">
+            <h3 class="heading-sub2">New Entry</h3>
+        </div>
+    </div>-->
+
+
+
+
+    <div class="hk-reminder-cover">
+        <div class="hkrc-border-mar">
+
+
+            <div class="row">
+                <!--<div class="col s6">
+                    <p>Transaction ID</p>
+                </div>-->
+                <div class="col s12">
+                    <p class="right-align"><a class="btn-floating btn-large waves-effect waves-light hk-reminder-cover-new-click"><i class="material-icons">add</i></a></p>
+                </div>
+            </div>
+
+            <div class="hk-reminder-cover-new hkrc-border-mar">
+
+                <!--<div class="row">
+                    <div class="col s12">
+                        <p>New Reminder</p>
+                    </div>
+
+                </div>-->
+
+
+                <div class="row">
+                    <div class="col s12">
+                        <textarea placeholder="Reminder Text"></textarea>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col s12 right-align">
+                        <button class="btn waves-effect waves-light" type="submit" name="action">
+                            Send
+                            <i class="material-icons right">send</i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col s4">
+                    <p>Title</p>
+                </div>
+                <div class="col s8">
+                    <p class="right-align">Sent / Received On</p>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="row">
+                <div class="col s12">
+                    <textarea placeholder="Reminder Text"></textarea>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col s12 right-align">
+                    <button class="btn waves-effect waves-light" type="submit" name="action">
+                        Reply
+                        <i class="material-icons right">send</i>
+                    </button>
+                </div>
+            </div>
+
+
+        </div>
+
+
+
+
+    </div>
+
+</div>
+<div class="modal right-sheet hisab-kitab-all-entries-filter-period" id="hisab-kitab-next-due-on">
+    <div class="d-flex alignv w100 padding10px grey lighten-5 stickytop">
+        <a href="#!" class="box30px  shadow_softele mw35px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+        <div class="fg1 pl-15 ml15px f-16 text_ellipse1lines f-600 ">Select Next Due Date</div>
+
+
+    </div>
+
+    <div class="padding10px">
+
+        <a href="#!" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+            <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">date_range</i>
+            <div class="fg1 whitespace_nowrap">Date</div>
+            <div>
+                <input class="datepicker " placeholder="Select Date" />
+            </div>
+
+        </a>
+        <a href="#!" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+            <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">query_builder</i>
+            <div class="fg1 whitespace_nowrap">Time</div>
+            <div>
+                <input class="timepicker " placeholder="Select Time" />
+            </div>
+
+        </a>
+
+
+
+
+        <div class="row">
+            <div class="col right-align s12">
+                <a href="#!" class="btn">Apply</a>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+</div>

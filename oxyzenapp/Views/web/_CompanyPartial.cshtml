@@ -1,0 +1,42 @@
+﻿@if (Model.CompanyProfile.Count > 0)
+{
+    foreach (var item in Model.CompanyProfile)
+    {
+        <div class="com_content">
+            <div class="c_info_header">
+                <a href="#company_profiledetail" class="fg1 d-flex alignv modal-trigger Get_CompanyID linkloader_focus" Company_ID="@item.Company_ID" PageID="@item.PageID">
+                    @if (item.CompanyLogo != "")
+                    {
+                        <img src="@item.CompanyLogo" class="logoimg_c_info vam">
+                    }
+                    else
+                    {
+                        <img src="https://www.oxyzenhomes.com/Images/office.jpg" class="logoimg_c_info">
+                    }
+                    <div class="c_info_title ml5px fg1">
+                        <div>@item.name </div>
+                        @if (item.PageFeedChannelID != "0")
+                        {
+                            <div class="f13px bold4  grey-text text-darken-1">#@item.PageFeedChannelID</div>
+                        }
+                    </div>
+                </a>
+                @if (Model.CompanyProfile[0].Extra == "RegisterCompany")
+                {
+                    <div class="rightbtnC">
+                        @*<a href="#!" class="popbtnC edit_buttoncode" value="@item.Company_ID"><i class="fa fa-edit modal-trigger" data-target="yesnomodal" aria-hidden="true"></i></a>*@
+                        <a href="#!" class="popbtnC d-none Link_buttoncode" Company_ID="@item.Company_ID" Company_Typeid="@item.Company_Typeid"><i class="fa fa-link"></i></a>
+                        <a href="#!" class="popbtnC delete_buttoncode" value="@item.Company_ID"><i class="fa fa-trash"></i></a>
+                    </div>
+                }
+
+            </div>
+
+
+            @*so-----*@
+
+        </div>
+
+    }
+
+}

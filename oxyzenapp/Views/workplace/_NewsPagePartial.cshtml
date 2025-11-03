@@ -1,0 +1,658 @@
+﻿<div ng-app="NewsPage" ng-controller="NewsPageController">
+    <div class="d-flex flex_col wh100">
+        <div class="d-flex alignv w100 padding10px grey lighten-5 stickytop">
+            <a href="~/workplace/Index" class="box30px shadow_softele mw30px brds5px waves-effect white point-flex CloseNewsIframe" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">News &amp; Views <sub class="bold3 f10px">{{NewsType}}</sub></div>
+            <span class="bold f13px text_ellipse1lines grey-text grey lighten-4 brds5px paddinglr5px text-darken-3">{{selected_group.communitygrouptype}}</span>
+            <img ng-src="{{selected_group.grouptypeicon}}" class="box25px mw25px coversize ml5px circle" />
+            <div class="box35px shadow_softele  circle   wh100 point-flex waves-effect  blue-text circle  ml10px">
+                <i class="material-icons f20px vam SelectViewType" viewtype="1">view_agenda</i>  @*view 1 slider view*@
+                <i class="material-icons hide vam f20px SelectViewType" viewtype="2">call_to_action</i>   @*view 2 row view*@
+                <i class="material-icons hide vam f20px SelectViewType" viewtype="3">view_carousel</i>  @*view 3 card view*@
+            </div>
+
+        </div>
+        <div class="wh100 fg1">
+            <div class="d-flex flex_col wh100">
+                <div class="slideritem scrolldiv padding5px10px mtb5px">
+                    <div dbclickmodal="newscategory_option" class="cr_toggle mlr10px  point-flex Get_Single_News_Type_Detail" ng-repeat="x in News_Type" communitygrouptypeid="{{x.communitygrouptypeid}}">
+                        <input type="radio" class="cr_input" checked name="newscategory" ng-if="selected_group.communitygrouptypeid==x.communitygrouptypeid">
+                        <input type="radio" class="cr_input" name="newscategory" ng-if="selected_group.communitygrouptypeid!=x.communictygrouptypeid">
+                        <div class="cr_default"> <div class="center-align whitespace_nowrap blue brds10px bold4  padding5px10px mw80px lighten-5 black-text">{{x.communitygrouptype}}</div></div>
+                        <div class="cr_active"><div class="center-align whitespace_nowrap blue brds10px bold4 padding5px10px mw80px white-text ">{{x.communitygrouptype}}</div></div>
+
+                    </div>
+
+                </div>
+                @*view 1 slider view*@
+                <div id="SliderView" class="slideritemknock fg1  wh100 d-flex alignv overflow_auto panx newsknock newsviewchange SliderView" tgcr_target="flex_col padding5px slideritemknock panx">
+                    <div ng-repeat="x in News_By_Type" class="mauto trnsition_support slideritemknock_item d-flex flex_col wh100 padding5px newsviewchange" tgcr_target="scale_p1 mauto  brds30px z-depth-1 mb10px flex_col alignv" dompx_prop="min-width" dompx_value="1.2">
+                        <div class="relative fg1 bged wh100 brds30px overflow_hidden  newsviewchange " tgcr_target="box150px mw150px">
+                            <div class="wh100-im carousel carousel-slider grapevinenewsslider  modal-trigger newsviewchange" tgcr_target="pointer_none" data-target="grpv_singlenews" ng-click="Get_Single_News()">
+                                <div class="carousel-item newsviewchange " tgcr_target="mh_inherit" ng-repeat="y in x.image.split('~')">
+                                    <img ng-src="{{x.grouptypeicon}}" ng-if="y.trim()==''" class="wh100 coversize">
+                                    <img ng-src="{{y}}" ng-if="y.trim()!=''" class="wh100 coversize">
+                                </div>
+                                <div class="carousel-item" ng-if="x.image.trim()==''"><img ng-src="{{x.groupcategoryicon}}" class="wh100 coversize"></div>
+
+                            </div>
+                            <div class="absolute topleft0px h100per mw30px z1"></div>
+                            <div class="absolute topright0px h100per mw30px z1"></div>
+                            <div class="absolute topright0px  padding10px mw30px z1">
+                                <div class="d-flex alignv bg_tran_black white-text  brds30px">
+                                    <img alt_firstleter="{{x.categorydescription.trim().substring(0,1)}}" class="box20px mw20px  circle vam coversize" ng-src="{{x.groupcategoryicon}}">
+                                    <div class="fg1 paddinglr5px bold4 f10px ng-binding">{{x.categorydescription}}</div>
+                                </div>
+                            </div>
+                            <div class="absolute w100 d-flex alignv bottomleft0px bg_trns_b_t_exlight padding10px">
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="Like" ng-if="x.myliketypeid!='0'">
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img" checked>
+                                        <div class="cr_default "><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+
+                                </div>
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="no_reaction" ng-if="x.myliketypeid=='0'">
+
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img">
+                                        <div class="cr_default"><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+                                </div>
+                                <div class="fg1 white-text right-align">
+                                    <a href="#commentwithpost" class="modal-trigger ml5px d-flex-inline justc alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f20px GetCommentByFeedID" feedid="{{x.feedid}}"> <i class="fa fa-comment-o vam" aria-hidden="true"></i>  </a>
+                                    <a href="#sharepost" class="modal-trigger d-flex-inline justc ml5px  alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f17px ShareFeed" feedid="{{x.feedid}}"> <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>  </a>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="padding5px10px relative">
+                            <div class="absolute wh100 z1 topleft0px  modal-trigger" data-target="grpv_singlenews" ng-click="Get_Single_News()"></div>
+                            <div class="f15px  bold text_ellipse2lines"><i ng-bind-html="x.title | trust" compile-html></i></div>
+                            <div class="f13px grey-text text-darken-2 mb5px bold4 text_ellipse3lines" ng-bind-html="x.description | trust" compile-html></div>
+                            <div class="d-flex alignv f12px bold4">
+                                <img ng-src="{{x.sourcelogo}}" height="25" width="25" class="coversize circle mw25px mr5px">
+                                <div class="fg1">
+                                    <div class="grey-text text-darken-1 d-flex alignv w100">
+                                        <div class="d-flex alignv fg1">
+                                            <div class="text_ellipse1lines">  {{x.sourcetitle}}  </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='0'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="cr_active bold4">Follow</div>
+                                                <div class="bold4 cr_default">Unfollow</div>
+                                            </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='1'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="bold4 cr_default">Follow</div>
+                                                <div class="cr_active bold4">Unfollow</div>
+                                            </div>
+
+                                        </div>
+                                        <span class="blue-text bold4 ml5px whitespace_nowrap">See more</span>
+                                    </div>
+
+                                    <div class="red-text d-flex f10px alignv text_ellipse1lines text_ellipse1lines"> {{x.pubdate}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                @*view 2 satrt rowview*@
+                <div class="fg1  wh100 d-flex alignv overflow_auto   newsknock  flex_col padding5px RowView">
+                    <div ng-repeat="x in News_By_Type" class="trnsition_support upwardeffect_viewport brds30px  d-flex   wh100 padding5px  scale_p1 z-depth-1 mb10px  alignv" dompx_prop="min-width" dompx_value="1.2">
+                        <div class="relative fg1 bged wh100 brds30px overflow_hidden box150px mw150px">
+                            <div class="wh100-im    modal-trigger scrolldiv slideritem" data-target="grpv_singlenews" ng-click="Get_Single_News()">
+                                <div class="box150px mw150px" ng-repeat="y in x.image.split('~')">
+                                    <img ng-src="{{y}}" ng-if="y.trim()!=''" class="wh100 coversize">
+                                    <img ng-src="{{x.grouptypeicon}}" ng-if="y.trim()==''" class="wh100 coversize">
+                                </div>
+                                <div class="box150px mw150px" ng-if="x.image.trim()==''"><img ng-src="{{x.groupcategoryicon}}" class="wh100 coversize"></div>
+
+                            </div>
+
+                            <div class="absolute topright0px  padding10px mw30px z1">
+                                <div class="d-flex alignv bg_tran_black white-text  brds30px">
+                                    <img alt_firstleter="{{x.categorydescription.trim().substring(0,1)}}" class="box20px mw20px  circle vam coversize" ng-src="{{x.groupcategoryicon}}">
+                                    <div class="fg1 paddinglr5px bold4 f10px ng-binding">{{x.categorydescription}}</div>
+                                </div>
+                            </div>
+                            <div class="absolute w100 d-flex alignv bottomleft0px bg_trns_b_t_exlight padding10px">
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="Like" ng-if="x.myliketypeid!='0'">
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img" checked>
+                                        <div class="cr_default "><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+
+                                </div>
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="no_reaction" ng-if="x.myliketypeid=='0'">
+
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img">
+                                        <div class="cr_default"><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+                                </div>
+                                <div class="fg1 white-text right-align">
+                                    <a href="#commentwithpost" class="modal-trigger ml5px d-flex-inline justc alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f20px GetCommentByFeedID" feedid="{{x.feedid}}"> <i class="fa fa-comment-o vam" aria-hidden="true"></i>  </a>
+                                    <a href="#sharepost" class="modal-trigger d-flex-inline justc ml5px  alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f17px ShareFeed" feedid="{{x.feedid}}"> <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>  </a>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="padding5px10px relative">
+                            <div class="absolute wh100 z1 topleft0px  modal-trigger" data-target="grpv_singlenews" ng-click="Get_Single_News()"></div>
+                            <div class="f15px  bold text_ellipse2lines"><i ng-bind-html="x.title | trust" compile-html></i></div>
+                            <div class="f13px grey-text text-darken-2 mb5px bold4 text_ellipse3lines" ng-bind-html="x.description | trust" compile-html></div>
+                            <div class="d-flex alignv f12px bold4">
+                                <img ng-src="{{x.sourcelogo}}" height="25" width="25" class="coversize circle mw25px mr5px">
+                                <div class="fg1">
+                                    <div class="grey-text text-darken-1 d-flex alignv w100">
+                                        <div class="d-flex alignv fg1">
+                                            <div class="text_ellipse1lines">  {{x.sourcetitle}}  </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='0'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="cr_active bold4">Follow</div>
+                                                <div class="bold4 cr_default">Unfollow</div>
+                                            </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='1'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="bold4 cr_default">Follow</div>
+                                                <div class="cr_active bold4">Unfollow</div>
+                                            </div>
+                                        </div>
+                                        <span class="blue-text bold4 ml5px whitespace_nowrap">See more</span>
+                                    </div>
+
+                                    <div class="red-text d-flex f10px alignv text_ellipse1lines text_ellipse1lines"> {{x.pubdate}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*view 3 satrt card view*@
+                <div class="fg1  wh100 d-flex alignv overflow_auto     flex_col padding5px CardView hide">
+                    <div ng-repeat="x in News_By_Type" class="trnsition_support    d-flex flex_col  wh100 padding5px    z-depth-1 mb10px  alignv" dompx_prop="min-width" dompx_value="1.2">
+                        <div class="relative fg1 bged wh100  overflow_hidden box150px w100-im">
+                            <div class="wh100-im carousel carousel-slider grapevinenewsslider  modal-trigger" data-target="grpv_singlenews" ng-click="Get_Single_News()">
+                                <div class="carousel-item mh_inherit" ng-repeat="y in x.image.split('~')">
+                                    <img ng-src="{{y}}" ng-if="y.trim()!=''" class="wh100 coversize">
+                                    <img ng-src="{{x.grouptypeicon}}" ng-if="y.trim()==''" class="wh100 coversize">
+                                </div>
+                                <div class="carousel-item mh_inherit" ng-if="x.image.trim()==''"><img ng-src="{{x.groupcategoryicon}}" class="wh100 coversize"></div>
+
+                            </div>
+
+                            <div class="absolute topright0px  padding10px mw30px z1">
+                                <div class="d-flex alignv bg_tran_black white-text  brds30px">
+                                    <img alt_firstleter="{{x.categorydescription.trim().substring(0,1)}}" class="box20px mw20px  circle vam coversize" ng-src="{{x.groupcategoryicon}}">
+                                    <div class="fg1 paddinglr5px bold4 f10px">{{x.categorydescription}}</div>
+
+                                </div>
+                            </div>
+                            <div class="absolute w100 d-flex alignv bottomleft0px bg_trns_b_t_exlight padding10px">
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="Like" ng-if="x.myliketypeid!='0'">
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img" checked>
+                                        <div class="cr_default "><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+
+                                </div>
+                                <div class="box30px mw30px waves-effect circle point-flex like_post emojibox" reaction="no_reaction" ng-if="x.myliketypeid=='0'">
+
+                                    <div class="cr_toggle d-inline" FeedID="{{x.feedid}}" LikeTypeID="1">
+                                        <input type="checkbox" class="cr_input reactioninput like_post_img">
+                                        <div class="cr_default"><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                                    </div>
+                                </div>
+                                <div class="fg1 white-text right-align">
+                                    <a href="#commentwithpost" class="modal-trigger ml5px d-flex-inline justc alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f20px GetCommentByFeedID" feedid="{{x.feedid}}"> <i class="fa fa-comment-o vam" aria-hidden="true"></i>  </a>
+                                    <a href="#sharepost" class="modal-trigger d-flex-inline justc ml5px  alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f17px ShareFeed" feedid="{{x.feedid}}"> <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>  </a>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="padding5px10px relative w100">
+                            <div class="absolute wh100 z1 topleft0px  modal-trigger" data-target="grpv_singlenews" ng-click="Get_Single_News()"></div>
+                            <div class="f15px  bold text_ellipse2lines"><i ng-bind-html="x.title | trust" compile-html></i></div>
+                            <div class="f13px grey-text text-darken-2 mb5px bold4 text_ellipse3lines" ng-bind-html="x.description | trust" compile-html></div>
+                            <div class="d-flex alignv f12px bold4">
+                                <img ng-src="{{x.sourcelogo}}" height="25" width="25" class="coversize circle mw25px mr5px">
+                                <div class="fg1">
+                                    <div class="grey-text text-darken-1 d-flex alignv w100">
+                                        <div class=" d-flex alignv fg1">
+                                            <div class="text_ellipse1lines">  {{x.sourcetitle}}  </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='0'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="cr_active bold4">Follow</div>
+                                                <div class="bold4 cr_default">Unfollow</div>
+                                            </div>
+                                            <div class="border1pxinherit point-flex mw60px whitespace_nowrap ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="x.isfollowing=='1'" isfollow="{{x.isfollowing}}" feedbyfeedchannelid="{{x.newssourcefeedchannelid}}">
+                                                <input type="checkbox" checked class="cr_input">
+                                                <div class="bold4 cr_default">Follow</div>
+                                                <div class="cr_active bold4">Unfollow</div>
+                                            </div>
+
+                                        </div>
+                                        <span class="blue-text bold4 ml5px whitespace_nowrap">See more</span>
+                                    </div>
+
+                                    <div class="red-text d-flex f10px alignv text_ellipse1lines text_ellipse1lines"> {{x.pubdate}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*view 3 feedview end*@
+            </div>
+
+
+
+        </div>
+        <div class="stickybottom d-flex bordertop1pxed white" dompx_prop="min-height" dompx_value="8.85">
+            <div class="fg1 waves-effect waves-light-white point-flex cr_toggle GetFeedNews" RecentFlag="1" TrendingFlag="0" FollowingFlag="0" AllNewsFlag="0">
+                <input type="radio" class="cr_input" checked name="grpv_news">
+                <div class="cr_default"><img src="~/workplace_resfile/images/icons/electricsign.png" class="vam" height="30" width="30"></div>
+                <div class="cr_active"><img src="~/workplace_resfile/images/icons/electricsign_fill.png" class="vam" height="30" width="30"></div>
+            </div>
+            <div class="fg1 waves-effect waves-light-white point-flex cr_toggle GetFeedNews" RecentFlag="0" TrendingFlag="1" FollowingFlag="0" AllNewsFlag="0">
+                <input type="radio" class="cr_input" name="grpv_news">
+
+                <div class="cr_default"><img src="~/workplace_resfile/images/icons/wavesign.png" class="vam" height="30" width="30"></div>
+                <div class="cr_active"><img src="~/workplace_resfile/images/icons/wavesign_fill.png" class="vam" height="30" width="30"></div>
+            </div>
+            <div class="fg1 waves-effect waves-light-white point-flex cr_toggle GetFeedNews" RecentFlag="0" TrendingFlag="0" FollowingFlag="0" AllNewsFlag="1">
+                <input type="radio" class="cr_input" name="grpv_news">
+
+                <div class="cr_default"><img src="~/workplace_resfile/images/icons/cubesign.png" class="vam" height="30" width="30"></div>
+                <div class="cr_active"><img src="~/workplace_resfile/images/icons/cubesign_fill.png" class="vam" height="30" width="30"></div>
+            </div>
+
+            <div class="fg1 waves-effect waves-light-white point-flex cr_toggle GetFeedNews" RecentFlag="0" TrendingFlag="0" FollowingFlag="1" AllNewsFlag="0">
+                <input type="radio" class="cr_input" name="grpv_news">
+
+                <div class="cr_default"><img src="~/workplace_resfile/images/icons/usersign.png" class="vam" height="30" width="30"></div>
+                <div class="cr_active"><img src="~/workplace_resfile/images/icons/usersign_fill.png" class="vam" height="30" width="30"></div>
+            </div>
+            <a href="#grpv_newslive" class="fg1 modal-trigger waves-effect waves-light-white point-flex t material-icons orange-text GetFeedNews" RecentFlag="0" TrendingFlag="0" FollowingFlag="0" AllNewsFlag="0" LiveNews="1">live_tv</a>
+            <a href="#grpv_newsSettings" class="fg1 modal-trigger waves-effect waves-light-white point-flex GetNewsSetting">
+
+                <div class="cr_default"><img src="~/workplace_resfile/images/icons/settingssign.png" class="vam" height="30" width="30"></div>
+
+            </a>
+
+        </div>
+    </div>
+
+
+
+    <div class="modal right-sheet open" id="grpv_newslive">
+        <div class="d-flex alignv w100 padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele mw30px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Live</div>
+
+
+        </div>
+        <div class="padding10px">
+
+            <a href="#grpv_livetvnews" target="newslivetv" ng-repeat="x in LiveNews" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv" ng-click="GetSingleLiveNews()">
+                <img ng-src="{{x.channellogo}}" class="box40px circle mw40px mr10px coversize">
+                <div class="fg1">{{x.feedchanneltitle}}</div>
+
+                <i class="material-icons blue-text box35px wh100 circle point-flex">play_circle_outline</i>
+            </a>
+
+        </div>
+
+    </div>
+    <div class="modal right-sheet  grdbottomshadelightgray night-theme " id="grpv_livetvnews">
+        <div class="stickytop z12">
+            <div class="grpv_newstv">
+                <div class="d-flex alignv  bg_trns_t_b_exlight fixed z12 w100 padding10px">
+
+                    <div class="fg1 f20px text_ellipse1lines bold_ex "> </div>
+                    <div class="cr_toggle blue-text box30px mw30px f20px bg_tran_black white-text   circle ml5px point-flex waves-effect waves-light-white"><input type="checkbox" tgfullscreenClass="grpv_newstv" class="cr_input"><div class="cr_default"><i class="material-icons vam fz_inherit box30px  point-flex">fullscreen</i></div><div class="cr_active"><i class="material-icons vam fz_inherit box30px point-flex">fullscreen_exit</i></div></div>
+                </div>
+
+                <iframe name="newslivetv" class="black  border_none fs_wh100 vam w100" dompx_prop="height" dompx_value="1.5"> </iframe>
+                <div class="black  border_none fs_wh100 vam w100 mh_unset" id="newslivetvplayer" dompx_prop="height" dompx_value="1.5">
+                    <a href="#!" class="videoselfclick_request z1  d-block absolute topleft0px wh100"></a>
+                    <div class="absolute z12 videoselfloader white-text d-none topleft0px wh100">
+                        <div class="point-flex wh100">
+                            <i class="fa fa-spinner shadow_text_black fa-2x fa-spin" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="videoself_controlsbox z4 absolute w100 bottomleft0px centerlize_video">
+                        <div class="d-flex  alignv padding5px  bg_trns_b_t white-text bold4">
+                            <div class="cr_toggle white-text box35px wh100 circle point-flex waves-effect waves-light"><input type="checkbox" class="cr_input videpself_playcontrol"><div class="cr_default"><i class="material-icons vam">play_circle_outline</i></div><div class="cr_active"><i class="material-icons vam">pause_circle_outline</i></div></div>
+                            <div class="fg1"></div>
+
+                            <div class="cr_toggle white-text box35px wh100 circle point-flex waves-effect ml5px waves-light"><input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default"><i class="material-icons vam">volume_off</i></div><div class="cr_active"><i class="material-icons vam">volume_up</i></div></div>
+
+                            <a href="#!" class="box35px wh100 modal-trigger  ml5px  white-text circle point-flex material-icons waves-effect waves-light">settings</a>
+                        </div>
+                        <!-- end ngIf: SingleLiveNews.newssourcefeedchannelid!=x.newssourcefeedchannelid -->
+                    </div>
+                </div>
+            </div>
+            <a class="z-depth-5   waves-effect waves-light padding5px white-text black d-flex -flex modal-close" href="#!" style=""><i class="material-icons">chevron_left</i> Go Back</a>
+        </div>
+
+        <div class="row mt15px">
+            <div class="col s4 l2 mb15px" ng-repeat="x in LiveNews" ng-if="SingleLiveNews.newssourcefeedchannelid!=x.newssourcefeedchannelid" ng-click="GetSingleLiveNews()">
+                <a class="d-block alignv brds10px paddinglr10px shadow_insetsoftele w100 waves-effect" zms>
+                    <img ng-src="{{x.channellogo}}" class="wh100 vam  mt10px brds10px  coversize" dompx_prop="height" dompx_value="4.5">
+                    <div class="padding5pxtb grey-text f13px text-lighten-4 bold d-flex alignv"> <i class="material-icons blue-text  mr5px circle point-flex">play_circle_outline</i><div class="text_ellipse1lines">{{x.feedchanneltitle}}</div></div>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal right-sheet" id="grpv_newsSettings">
+        <div class="d-flex alignv w100 padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele mw30px brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Settings-News &amp; Views </div>
+
+
+        </div>
+        <div class="padding10px">
+
+            <a href="#select_languages" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+                <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">language</i>
+                <div class="fg1 whitespace_nowrap">Language</div>
+                <span class="mlr5px grey-text ml5px text-darken-2 text_ellipse1lines f14px">{{LanguageName}}</span>
+                <i class="material-icons">chevron_right</i>
+            </a>
+
+            <a href="#newsmap" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+                <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">location_on</i>
+                <div class="fg1">Home Location</div>
+                <i class="material-icons">chevron_right</i>
+            </a>
+            <a href="#citiesforlocal_news" class="d-flex modal-trigger waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+                <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">location_city</i>
+                <div class="fg1">Cities for local news</div>
+                <i class="material-icons">chevron_right</i>
+            </a>
+            <a href="#newsettings_PreferredNewsSources" class="d-flex modal-trigger white waves-effect waves-light-white mb15px z-depth-1 padding10px black-text bold4 f17px borderbottom1pxed   alignv">
+                <i class="material-icons grey-text box40px mw40px circle point-flex bged text-darken-2 mr10px">read_more</i>
+                <div class="fg1">Preferred News Sources</div>
+                <i class="material-icons">chevron_right</i>
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+    <div class="modal right-sheet" id="newsettings_PreferredNewsSources">
+        <div class="d-flex alignv mb10px w100 padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close SaveNewsSettings" settingtype="Sources" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Preferred News Sources</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px">  Select News Source</div>
+
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px d-flex alignv" ng-repeat="x in SelectedSources">
+                    <input type="checkbox" class="cr_input News_Sources" ng-if="x.newssourcestatus==1" checked newssourcefeedchannelid="{{x.newssourcefeedchannelid}}">
+                    <input type="checkbox" class="cr_input News_Sources" ng-if="x.newssourcestatus==0" newssourcefeedchannelid="{{x.newssourcefeedchannelid}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4 borderbottom1pxed alignv padding10px5px bg_tran_white">
+
+                        <img ng-src="{{x.logo}}" class="box40px circle mw40px mr10px coversize">
+                        <div class="fg1">{{x.pagename}}</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal right-sheet white open" id="newsmap">
+        <div class="d-flex h100vh flex_col w100">
+            <div class="relative">
+                <div class="d-flex white alignv  w100 padding10px   stickytop">
+                    <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close" zms="" style=""><i class="material-icons">chevron_left</i></a>
+                    <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Location</div>
+                    <a href="#!" class="black-text waves-effect circle mw40px box40px point-flex  search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                    <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                        <a href="#!" class="goback search_on_icon_click ClearCohostFilter"><i class="fa fa-arrow-right"></i></a>
+
+                        <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                            <input type="text" placeholder="Search here..." required="">
+                            <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                            <a href="#!" class="scalezero_ani invalid_disable box35px wh100 circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons centerlize">search</i></a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute mzero collection  w100 hide z-depth-1 border_none upwardeffect">
+                    <a href="#!" class="collection-item borderbottom1pxed  padding5px brds0px black-text waves-effect d-flex-im aligntop">
+                        <img src="~/workplace_resfile/images/mappin.png" class="wh100 box35px circle mr10px">
+                        <div class="fg1">
+                            <div class="f15px black-text bold4">Mumbai</div>
+                            <div class="f13px black-text d-flex aligntop"><i class="fa fa-map-marker mw20px grey-text text-darken-1 center-align vam mt5"></i> <span>Mumbai, Maharastra , India</span></div>
+                            <div class="f13px black-text d-flex aligntop"><i class="fa fa-map-signs vam mw20px grey-text text-darken-1 center-align mt5"></i> <span>90 km</span></div>
+                        </div>
+                    </a>
+                    <a href="#!" class="collection-item borderbottom1pxed  padding5px brds0px black-text waves-effect d-flex-im aligntop">
+                        <img src="~/workplace_resfile/images/mappin.png" class="wh100 box35px circle mr10px">
+                        <div class="fg1">
+                            <div class="f15px black-text bold4">Mumbai</div>
+                            <div class="f13px black-text d-flex aligntop"><i class="fa fa-map-marker mw20px grey-text text-darken-1 center-align vam mt5"></i> <span>Mumbai, Maharastra , India</span></div>
+                            <div class="f13px black-text d-flex aligntop"><i class="fa fa-map-signs vam mw20px grey-text text-darken-1 center-align mt5"></i> <span>90 km</span></div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+            <div class="fg1" background-img="~/workplace_resfile/images/mappin.png"></div>
+            <div class="white padding10px">
+                <a href="#!" class="blue btn btn_smt waves-effect bold waves-light point-flex">Save</a>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal right-sheet" id="select_languages">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close SaveNewsSettings" SettingType="Language" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Languages</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select Language</div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in SelectedLanguage">
+                    <input type="checkbox" class="cr_input News_Languages" checked="checked" ng-if="x.languagestatus==1" language="{{x.description}}" languageid="{{x.languageid}}">
+                    <input type="checkbox" class="cr_input News_Languages" ng-if="x.languagestatus==0" languageid="{{x.languageid}}" language="{{x.description}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+
+                        {{x.description}}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal center-sheet brds10px" id="select_languages_mini">
+        <div class="d-flex alignv mb10px w100 padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close SaveNewsSettings" SettingType="Language" zms="" style=""><i class="material-icons">close</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Languages</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select Language</div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in SelectedLanguage">
+                    <input type="checkbox" class="cr_input News_Languages" checked="checked" ng-if="x.languagestatus==1" language="{{x.description}}" languageid="{{x.languageid}}">
+                    <input type="checkbox" class="cr_input News_Languages" ng-if="x.languagestatus==0" languageid="{{x.languageid}}" language="{{x.description}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+
+                        {{x.description}}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet open" id="citiesforlocal_news">
+        <div class="d-flex alignv mb10px w100 padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close SaveNewsSettings" SettingType="Cities" zms="" style=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Cities for local news</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="" ng-model="txtCitiesSearch">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select cities</div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in SelectedCity | filter: txtCitiesSearch">
+                    <input type="checkbox" class="cr_input News_Cities" checked ng-if="x.localnewscitystatus==1" CityID="{{x.categoryid}}">
+                    <input type="checkbox" class="cr_input News_Cities" ng-if="x.localnewscitystatus==0" CityID="{{x.categoryid}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">{{x.categorydescription}}</div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <div class="modal right-sheet" id="grpv_singlenews">
+        <div class="d-flex alignv bg_trns_t_b_exlight fixed z12 w100 padding10px">
+            <a href="#!" class="box30px   z-depth-5 mw35px  brds5px waves-effect  white point-flex modal-close" zms=""><i class="material-icons">chevron_left</i></a>
+            <div class="fg1 f20px text_ellipse1lines bold_ex "> </div>
+            <div class="ml5px d-flex alignv">
+                <div class="d-flex alignv grey lighten-3  brds30px">
+                    <img ng-src="{{selected_group.grouptypeicon}}" alt_firstleter="{{single_new.communitygrouptype.trim().substring(0,1)}}" src="~/workplace_resfile/images/transparent_img.png" class="box20px mw20px  circle vam coversize">
+                    <div class="fg1 paddinglr5px bold4 f10px ">{{selected_group.communitygrouptype}}</div>
+                </div>
+                <i class="material-icons white-text">chevron_right</i>
+                <div class="d-flex alignv grey lighten-3  brds30px">
+                    <img ng-src="{{single_new.groupcategoryicon}}" alt_firstleter="{{single_new.categorydescription.trim().substring(0,1)}}" src="~/workplace_resfile/images/transparent_img.png" class="box20px mw20px  circle vam coversize">
+                    <div class="fg1 paddinglr5px f10px bold4" ng-bind-html="single_new.categorydescription | trust" compile-html></div>
+                </div>
+
+            </div>
+        </div>
+        <div class="relative  mb10px overflow_hidden" dompx_prop="height" dompx_value="1.5">
+            <div class="wh100-im carousel carousel-slider grapevineSinglenewsslider" dompx_prop="height" dompx_value="1.5">
+                <div class="carousel-item" ng-repeat="y in single_new.image.split('~')"><img ng-src="{{y}}" class="wh100 coversize"></div>
+                <div class="carousel-item" ng-if="single_new.image.trim()==''"><img ng-src="{{selected_group.grouptypeicon}}" class="wh100 coversize"></div>
+
+            </div>
+            <div class="absolute w100 d-flex alignv bottomleft0px bg_trns_b_t_exlight padding10px">
+                <div class="box30px mw30px waves-effect circle point-flex  like_post emojibox" reaction="Like" ng-if="single_new.myliketypeid!='0'">
+                    <div class="cr_toggle d-inline" FeedID="{{single_new.feedid}}" LikeTypeID="1">
+                        <input type="checkbox" class="cr_input reactioninput like_post_img" checked>
+                        <div class="cr_default "><canvas class="white   grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                    </div>
+
+                </div>
+                <div class="box30px mw30px waves-effect circle point-flex  like_post emojibox" reaction="no_reaction" ng-if="single_new.myliketypeid=='0'">
+
+                    <div class="cr_toggle d-inline" FeedID="{{single_new.feedid}}" LikeTypeID="1">
+                        <input type="checkbox" class="cr_input reactioninput like_post_img">
+                        <div class="cr_default"><canvas class="white  grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture mzero" height="20" width="20"></canvas>  </div>
+                    </div>
+                </div>
+                <div class="fg1 white-text right-align">
+                    <a href="#commentwithpost" class="modal-trigger ml5px d-flex-inline justc alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f20px GetCommentByFeedID" FeedID="{{single_new.feedid}}"> <i class="fa fa-comment-o vam" aria-hidden="true"></i>  </a>
+                    <a href="#sharepost" class="modal-trigger d-flex-inline justc ml5px  alignv box30px mw30px waves-effect circle d-flex-inline  fc_inherit f17px ShareFeed" FeedID="{{single_new.feedid}}"> <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>  </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <a class="d-flex alignv mb10px f12px bold4" href="#!">
+                    <img ng-src="{{single_new.sourcelogo}}" height="25" width="25" class="coversize circle mw20px mr5px">
+                    <div class="fg1">
+                        <div class="grey-text text-darken-3 d-flex alignv w100">
+                            <div class="text_ellipse1lines fg1 gotoprofile" feedchannelparticiapnttypeid="{{single_new.feedchannelparticiapnttypeid}}" feedchanneltitle="{{single_new.sourcetitle}}" channelid="{{single_new.newssourcefeedchannelid}}" ng-bind-html="single_new.sourcetitle | trust" compile-html></div>
+                        </div>
+                        <div class="red-text d-flex f10px alignv text_ellipse1lines ng-binding">{{single_new.pubdate}}</div>
+                    </div>
+                    <div class="border1pxinherit ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="single_new.isfollowing=='0'" isfollow="{{single_new.isfollowing}}" feedbyfeedchannelid="{{single_new.newssourcefeedchannelid}}">
+                        <input type="checkbox" checked class="cr_input">
+                        <div class="cr_active bold4">Follow</div>
+                        <div class="bold4 cr_default">Unfollow</div>
+                    </div>
+
+                    <div class="border1pxinherit ml5px paddinglr5px brds10px   cr_toggle blue-text  waves-effect FollowFriend" ng-if="single_new.isfollowing=='1'" isfollow="{{single_new.isfollowing}}" feedbyfeedchannelid="{{single_new.newssourcefeedchannelid}}">
+                        <input type="checkbox" checked class="cr_input">
+                        <div class="bold4 cr_default">Follow</div>
+                        <div class="cr_active bold4">Unfollow</div>
+                    </div>
+                </a>
+                <div class="bold f17px mb5px">{{single_new.title}}</div>
+                <div class="bold4 f15px grey-text text-darken-1 mb10px brds5px padding5px grey lighten-4" ng-bind-html="single_new.description | trust" compile-html></div>
+                <div class="f15px black-text   mb10px   padding5px unexpected_html grey lighten-4 " ng-if="single_new.contentencoded.trim()!=''" ng-bind-html="single_new.contentencoded | trust" compile-html></div>
+                <a href="#!" class="blue-text blue lighten-5 waves-effect padding5px mb10px f15px brds5px w100" openwithbrowser="{{single_new.link}}">
+                    {{single_new.link}}
+
+                </a>
+                <blockquote class="grey-text grey padding5pxtb lighten-4 text-darken-1" ng-if="single_new.author.trim()!=''">
+                    <div class="fg1 black-text f10px">  Author</div>
+                    <div class="d-flex alignv"> <i class="fg1 ml10px"> {{single_new.author}}</i></div>
+
+                </blockquote>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

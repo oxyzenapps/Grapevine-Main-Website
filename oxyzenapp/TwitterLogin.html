@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in with Twitter</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/oauth-1.0a/2.3.0/oauth-1.0a.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="workplace_resfile/js/XAuth.js"></script>
+
+</head>
+<body>
+    <button id="twitter-login" >Sign in with Twitter</button>
+    <!--<script>
+        function generateRandomState(length = 32) {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let state = '';
+            for (let i = 0; i < length; i++) {
+                state += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return state;
+        }
+        $(document).on("click", "#twitter-login", function () {
+
+            checkXLoginState();
+            //const redirectUri = "https://www.grapevine.work/Grapevine/Index.html?LoginFrom=X";
+            //const state = generateRandomState();
+            //const scopes = "tweet.read tweet.write users.read";
+            //const clientId = "YTZzQW9BNy1Fbk8zd2k0cXFLNWI6MTpjaQ";
+            //const authUrl = `https://twitter.com/i/oauth2/authorize?response_type=code&client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}&state=${state}&code_challenge=secure_code_challenge&code_challenge_method=plain`;
+            //window.location.href = authUrl;
+        });
+
+        function generateCodeVerifier() {
+            const array = new Uint8Array(32);
+            window.crypto.getRandomValues(array);
+            return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
+        }
+
+        function generateCodeChallenge(verifier) {
+            return verifier; // For plain method
+        }
+        function checkXLoginState() {
+            const clientId = "YTZzQW9BNy1Fbk8zd2k0cXFLNWI6MTpjaQ";
+            const redirectUri = "https://www.grapevine.work/Grapevine/Index.html?LoginFrom=X";
+            const codeVerifier = generateCodeVerifier();
+            const codeChallenge = generateCodeChallenge(codeVerifier);
+
+            // Store code_verifier in sessionStorage for later use
+            //sessionStorage.setItem('code_verifier', codeVerifier);
+
+            const scopes = "tweet.read tweet.write users.read offline.access";
+            const state = generateRandomState();
+
+            const authUrl = `https://twitter.com/i/oauth2/authorize?response_type=code&client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}&state=${state}&code_challenge=${codeChallenge}&code_challenge_method=plain`;
+            window.location.href = authUrl;
+        }
+
+
+        function getXAccessToken(code, codeVerifier) {
+            $.ajax({
+                type: "POST",
+                url: "/web/GenerateXAuthToken",
+                data: {
+                    code: code,
+                    code_verifier: codeVerifier
+                },
+                success: function (response) {
+                    // Parse the response if it's a string
+                    const tokenData = typeof response === 'string' ? JSON.parse(response) : response;
+
+                    // Store the tokens securely
+                    localStorage.setItem('x_access_token', tokenData.access_token);
+                    localStorage.setItem('x_refresh_token', tokenData.refresh_token);
+
+                    // Now you can use the access token to post to X
+                    postToX(tokenData.access_token);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Failed to get access token:", error);
+                    // Handle error appropriately
+                }
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const codeVerifier = "secure_code_challenge"; // This should match what you used in the initial request
+
+        if (code) {
+            getXAccessToken(code, codeVerifier);
+        }
+        
+    </script>-->
+</body>
+</html>

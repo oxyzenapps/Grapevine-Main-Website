@@ -1,0 +1,67 @@
+﻿@foreach (var tran in Model.BalanceList)
+{
+    if (@tran.GroupOrAccount == "Group")
+    {
+        <div class="new-entry-crd-cover pb-5 pt-0 hisab-kitab-account-settings-hd-nd-gp-itmes-cover yellow lighten-5 GetDrillLibilties CheckAccountHeadExits @tran.AccountGroupNumber  GetCurrentRowValues"  AccountGroupDescription="@tran.AccountGroupDescription" AccountHeadDescription="@tran.AccountHeadDescription" Title="@tran.Title" Balance="@tran.Balance2" FormattedBalance="@tran.FormattedBalance"  FormattedOpeningBalance="@tran.FormattedOpeningBalance" FormattedClosingBalance="@tran.FormattedClosingBalance"   GroupOrAccount="@tran.GroupOrAccount"   Level="@tran.Level"  divname="@tran.AccountGroupDescription" AccountGroupTypeNumber="@tran.AccountGroupTypeNumber" AccountGroupNumber="@tran.AccountGroupNumber" AccountHeadNumber="@tran.AccountHeadNumber">
+            <div class="row mb-5">
+                @if (@tran.GroupOrAccount == "Group")
+                {
+                    <div class="col s12">
+                        <p class="f-14 f-400 mb-0 mt-5"><img class="box20px mw20px coversize ml5px circle" src="#!" alt_firstleter="@tran.AccountGroupDescription.Trim().Substring(0, 1)">&nbsp;<b>@tran.AccountGroupDescription</b></p>
+                    </div>
+                }
+                else if (@tran.GroupOrAccount == "Account" && @tran.Title == "")
+                {
+
+                    <div class="col s12">
+                        <p class="f-14 f-400 mb-0 mt-5"><img class="box20px mw20px coversize ml5px circle" src="#!" alt_firstleter="@tran.AccountHeadDescription.Trim().Substring(0, 1)">&nbsp;<i>@tran.AccountHeadDescription</i></p>
+                    </div>
+                }
+                else if (@tran.GroupOrAccount == "Account" && @tran.Title != "")
+                {
+                    <div class="col s12">
+                        <p class="f-14 f-400 mb-0 mt-5"><img class="box20px mw20px coversize ml5px circle" src="#!" alt_firstleter="@tran.Title.Trim().Substring(0, 1)">&nbsp;<i>@tran.Title</i></p>
+                    </div>
+                }
+
+            </div>
+            <div class="row pt-0 mb-5">
+                <div class="col s3 pr-3 pl-3 ">
+                    <h3 class="f-14 my-0 right-align f-500">@tran.FormattedOpeningBalance</h3>
+                </div>
+                <div class="col s3 pr-3 pl-3 ">
+                    @if (@tran.Balance2 > 0)
+                    {
+                        <p class="f-14 my-0 right-align f-500">@tran.FormattedBalance</p>
+                    }
+                    else
+                    {
+                        <p class="f-14 my-0 right-align f-500"></p>
+                    }
+
+                </div>
+                <div class="col s3 pr-3 pl-3 ">
+                    @if (@tran.Balance2 < 0)
+                    {
+                        <p class="f-14 my-0 right-align f-500">@tran.FormattedBalance</p>
+                    }
+                    else
+                    {
+                        <p class="f-14 my-0 right-align f-500"></p>
+                    }
+
+                </div>
+                <div class="col s3 pr-3 pl-3 ">
+                    <p class="f-14 my-0 right-align f-500">@tran.FormattedClosingBalance</p>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+
+    }
+
+
+}
+

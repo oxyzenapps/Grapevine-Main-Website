@@ -1,0 +1,85 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="addBotAvatarCtrl">
+    <div class="row padding10px">
+        <div class="col s12 offset-l4 col l4">
+            <div class="grey-text  d-flex brds10px padding10px border1pxed    alignv text-darken-1 mb10px">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+            </div>
+            <form name="avatarFormGroup" novalidate>
+                <div class="mb20px">
+
+
+                    <div class="mb10px">
+                        <div class="f12px  mb10px"> Avatar Icon </div>
+                        <div class="  mb20px center-align">
+                            <div class="relative d-inline">
+                                <div class="   mr10px relative circle z-depth-1 fileuploadbtn" style="height: 100px;width: 100px;min-width:100px; margin: auto;">
+                                    <button class="wh100 opacity_0   absolute-im" style="z-index:5" ng-if="avatarIconList.length >  0" onclickmodal="IconSelection"></button>
+                                   <input type="file" class="" accept="image/*" title="Upload Avatar Icon" ng-if="avatarIconList.length == 0" id="avatarIConUploader"> 
+                                    <img src="{{ avatarForm.BOTAvatarIconCDN}}" altimg="/workplace_resfile/images/icons/addimage.png" class="wh100 fileuploadimg">
+
+                                </div>
+                                <button ng-if="edit" class="box30px white waves-effect f20px point-flex absolute bottomright0px material-icons blue-text absolute-im border1pxinherit circle  ">edit </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+
+
+                        <input type="text" class="relative z1   date-picker  shadow_none" ng-model="avatarForm.BOTAvatarName" name="BOTAvatarName" required="">
+
+                        <label>Avatar Name</label>
+                    </div>
+
+                </div>
+
+
+                <div class="  right-align">
+                    <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="save()">{{edit ? 'Update':'Save'}}  </button>
+                    <button class="btn waves-effect  red    " ng-click="close()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="modal bottom-sheet brds15pxlrt mxhight90 "  ng-if="avatarIconList.length >  0" id="IconSelection">
+        <div class="stickytop grey lighten-5 mb10px">
+            <div class="d-flex alignv   mw30px padding10px">
+                <button title="Close" class="popupfliphover blue-text box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close-is mr5px">
+                    <i class="material-icons popupfliphoverele">close</i>
+                </button>
+                <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Avatar Icon</div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s12 ">
+
+                <div>
+
+                    <div class="grey-text brds5px text-darken-2 mb10px point-flex  fileuploadbtn" style=" height: 100px;  border: 1px dashed #616161;">
+                        <input type="file" accept="image/*" class="modal-close-is"  title="Upload Avatar Icon" id="avatarIConUploader" imgsetonele=".fileuploadimg">
+                        Upload Image
+                    </div>
+                </div>
+                <div style="height:10px"> </div>
+                <div class="grey lighten-3 relative point-flex mtb10px" style="height:2px">
+                    <div class="grey lighten-3 box30px point-flex circle border1pxccc"> Or </div>
+                </div>
+                <div class="grey-text darken-2 mb10px">Select BOT Icons</div>
+                <div class=" d-flex wrap">
+                    <button class="browser-default  mb10px  mr10px padding5px modal-close-is" ng-click="setAvatarIcon(x)" zms ng-repeat="x in avatarIconList"> <img src="{{x.avatarimageurlCdn}}" class="box50px mw50px objectFitCover z-depth-1 "> </button>
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+</div>

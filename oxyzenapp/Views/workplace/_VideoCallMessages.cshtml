@@ -1,0 +1,21 @@
+﻿
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = Model._AllFeeds.Count - 1; i >= 0; i--)
+    {
+        if (Model._AllFeeds[i].FeedObjectType == "Text")
+        {
+            <div class="d-flex-inline  alignv padding5px bg_tran_white brds5px mb15px upwardeffect">
+                <img src="@Model._AllFeeds[i].FeedByContact_Img" alt_fristleter="@Model._AllFeeds[i].FeedByContact_Name.Trim().Substring(0,1)" height="50" width="50" class="circle mr8px white border1pxfff">
+                <div class="fg1 c_black">
+                    <div class="bold_ex f16px text_ellipse1lines">@Model._AllFeeds[i].FeedByContact_Name.Trim()</div>
+                    <div class="bold_ex f14px">@Model._AllFeeds[i].FeedText</div>
+
+                </div>
+            </div>
+          
+        }
+
+
+    }
+}

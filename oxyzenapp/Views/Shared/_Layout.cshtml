@@ -1,0 +1,636 @@
+﻿main id =  id="PaymentByUser"
+......................................
+
+
+<div class="modal right-sheet darkgray open" id="PaymentByUser">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Payment</div>
+    </header>
+
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="white padding5px mb8px z-depth-1">
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <div class="fg1 bold4">Current Balence</div>
+                    <i class="fa fa-inr mr5px mt2"></i>
+                    <span class="bold black-text">250</span>
+                </div>
+                <a href="#!" class="d-flex waves-effect alignv borderbottom1pxed grey-text text-darken-2 padding5pxtb  f15px">
+                    <div class="fg1 bold4">Accept Credit</div>
+                    <div class="d-flex alignv "><span class="bold black-text">Start Credit</span> <i class="material-icons mr5pxminus">chevron_right</i></div>
+                </a>
+                <div class="d-flex alignv grey-text text-darken-2 padding5pxtb f15px">
+                    <div class="fg1 bold4">Current Balence</div>
+                    <i class="fa fa-inr mr5px f15px"></i>
+                    <span class="bold black-text">250</span>
+                </div>
+            </div>
+            <div class="center-align">
+                <div class="mb8px d-flex-inline alignv brds20px white overflow_hidden">
+                    <div class="mb2px grey-text text-darken-1 fg1 bold4 f15px"></div>
+                    <div class="cr_toggle d-flex alignv relative">
+                        <input type="radio" name="paymentmode" class="cr_input">
+                        <div class="cr_default padding5px  d-flex alignv">
+                            <div class="d-flex-inline alignv">
+                                <div class="fg1 ml5px bold mw60px">Add</div>
+                            </div>
+                        </div><div class="cr_active padding5px blue white-text">
+                            <div class="d-flex-inline alignv">
+                                <div class="fg1 ml5px bold mw60px">Add</div>
+                            </div>
+                        </div>
+                    </div><div class="cr_toggle d-flex alignv relative">
+                        <input type="radio" name="paymentmode" class="cr_input">
+                        <div class="cr_default d-flex padding5px   alignv">
+                            <div class="d-flex-inline alignv">
+
+                                <div class="fg1 ml5px bold mw60px">Withdraw</div>
+                            </div>
+                        </div><div class="cr_active">
+                            <div class="d-flex-inline padding5px   alignv blue white-text">
+
+                                <div class="fg1 ml5px bold mw60px">Withdraw</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="white padding5px mb8px z-depth-1">
+
+
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <div class="fg1 bold4">Bill Amount</div>
+                    <i class="fa fa-inr mr5px mt2"></i>
+                    <span class="bold black-text"><input type="number" class="browser-default border1pxccc right-align padding5px brds5px" placeholder="Enter Amount"></span>
+                </div>
+
+                <div class="d-flex alignv grey-text text-darken-2  padding5pxtb f15px">
+                    <div class="fg1 bold4">You Pay now</div>
+                    <i class="fa fa-inr mr5px mt2"></i>
+                    <span class="bold black-text"><input type="number" class="browser-default border1pxccc right-align padding5px brds5px" placeholder="Enter Amount"></span>
+                </div>
+            </div>
+            <div class="white padding5px mb8px z-depth-1" singleonoff>
+                <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+                    <div class="d-flex alignv grey-text text-darken-2  f15px">
+                        <div class="crbox cr_iconleft fg1 paddingno">
+                            <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                            <div class="cr_content   f15px grey-text text-darken-2">
+                                <div class="ml5px">
+                                    Cards
+                                </div>
+                            </div>
+                        </div>
+                        <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv modal-trigger" href="#PaymentByUser_MyCards"><span class="bold black-text">Saved Cards</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+                    </div>
+                    <div class="off_switch upwardeffect grey lighten-4">
+                        <div class="paddingtb10px">
+                            <div class="mybankcard visacard card_saved_state  shadow_none cardselected" contactcardsid="1080">
+                                <div class="valign padddingno_div flexwrap">
+                                    <div class="col-xs-12">
+                                        <div class="inputbox">
+                                            <input type="text" class="form-control NameOfCardHolder" value="mukesh" id="nickname1" required="">
+                                            <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                        </div>
+                                    </div>
+                                    <div class="col s12">
+                                        <div class="inputbox cardnumberinput">
+                                            <input type="text" class="form-control CardNumber" value="6081XXXXXXXX6651" required="">
+                                            <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 mt5"></div>
+                                    <div class="col s6">Card Expiry</div>
+                                    <div class="col s6  right-align">
+                                        <span class="bankselect">
+                                            <select id="card_month1" class="ExpiryMonth browser-default">
+                                                <option value="0">MM</option>
+                                                <option value="1">1</option>
+
+                                            </select>
+                                        </span>
+                                        <span class="bankselect">
+                                            <select id="select_year1" class="ExpiryYear browser-default">
+                                                <option value="0">Year</option>
+                                                <option value="2014">2014</option>
+
+                                            </select>
+                                        </span>
+                                    </div>
+                                    <div class="col s12 mtb12  right-align">
+                                        <input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">
+                                        <img class="bankcardlogo" >
+                                    </div>
+                                    <div class="col s12 divider"></div>
+                                    <div class="col s12 mtb10px center-align hidenon_edit">
+                                        <a href="#!" class="btn btn_smt  mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                                        <a href="#!" class="btn-flat btn_smt blue-text bold edit_mode_toggle"> Discard</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+                    <div class="d-flex alignv grey-text text-darken-2  f15px">
+                        <div class="crbox cr_iconleft fg1 paddingno">
+                            <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                            <div class="cr_content   f15px grey-text text-darken-2">
+                                <div class="ml5px">
+                                    Net Banking
+                                </div>
+                            </div>
+                        </div>
+                        <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv modal-trigger" href="#PaymentByUser_MyBanks"><span class="bold black-text">Select Bank</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+                    </div>
+                    <div class="off_switch upwardeffect grey padding10px lighten-4">
+                        <div class="bankinformtion bankselected shadow_none">
+                            <img src="https://cdn.oxyzenhomes.com/ode.oxyzen/Bank/IMG_BankLogo/CANARA BANK.jpg" class="bankimage vam">
+                            <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i> CANARA BANK</div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+                    <div class="d-flex alignv grey-text text-darken-2  f15px">
+                        <div class="crbox cr_iconleft fg1 paddingno">
+                            <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                            <div class="cr_content   f15px grey-text text-darken-2">
+                                <div class="ml5px">
+                                    UPI
+                                </div>
+                            </div>
+                        </div>
+                        <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv modal-trigger" href="#PaymentByUser_MyUpiId"><span class="bold black-text">Select UPI</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+                    </div>
+                    <div class="off_switch upwardeffect grey padding10px lighten-4">
+                        <div class="d-flex alignv padding5px white brds5px">
+                            <img src="../workplace_resfile/images/icons/upiicon.png" class="box40px mw40px mr10px">
+                            <div class="bold_ex">7845121245</div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+                    <div class="d-flex alignv grey-text text-darken-2  f15px">
+                        <div class="crbox cr_iconleft fg1 paddingno">
+                            <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                            <div class="cr_content   f15px grey-text text-darken-2">
+                                <div class="ml5px">
+                                    Wallet
+                                </div>
+                            </div>
+                        </div>
+                        <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv modal-trigger" href="#PaymentByUser_MyWallet"><span class="bold black-text">Select Wallet</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+                    </div>
+                    <div class="off_switch upwardeffect grey padding10px lighten-4">
+                        <div class="d-flex alignv padding5px white brds5px">
+                            <img src="../workplace_resfile/images/icons/paytm.jpg" class="box40px mw40px mr10px">
+                            <div class="bold_ex">7845121245</div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+                    <div class="d-flex alignv grey-text text-darken-2  f15px">
+                        <div class="crbox cr_iconleft fg1 paddingno">
+                            <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                            <div class="cr_content   f15px grey-text text-darken-2">
+                                <div class="ml5px">
+                                    RTGS/NEFT UTR Number
+                                </div>
+                            </div>
+                        </div>
+                        <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv " href="#!"><span class="bold black-text">Select Bank</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+                    </div>
+                    <div class="off_switch upwardeffect grey padding10px lighten-4">
+                        <input type="text" class="browser-default border_none brds5px w100 padding10px border1pxccc " placeholder="Enter UTR No.">
+
+                    </div>
+                </div>
+            </div>
+            <div class="mb8px center-align">
+                <a href="#!" class="btn btn_smt point-flex waves-effect brds20px modal-trigger waves-light blue bold d-flex alignv">PROCEED WITH PAYMENT</a>
+            </div>
+            <div class="mb8px center-align">
+                <a href="#!" class="btn blue-text btn_smt point-flex brds20px  waves-effect modal-trigger white bold d-flex alignv">Cancel</a>
+            </div>
+            <div class="white padding5px mb8px z-depth-1">
+
+
+
+                <div class="mb5px bold borderbottom1pxed padding5pxtb">  Account Details for RTGS/NEFT:</div>
+                <div class="f14px bold4">Punjab national bank</div>
+
+                <div class="f14px"> <span class="bold4">IFSC Code : </span><span>4578213652</span></div><div class="f14px"> <span class="bold4">Account Number : </span><span>2315522512123416</span></div><div class="f14px"> <span class="bold4">Branch : </span><span>Bareilly</span></div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet darkgray" id="PaymentByUser_MyCards">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">My Cards</div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="mb8px right-align">
+                <a href="#PaymentByUser_MyNewCards" class="btn btn_smt waves-effect modal-trigger waves-light blue bold d-flex-inline alignv"><i class="material-icons mr5px">add</i> New Card</a>
+            </div>
+
+            <div class="mybankcard visacard card_saved_state   cardselected" contactcardsid="1080">
+                <div class="valign padddingno_div flexwrap">
+                    <div class="col s12 right-align show_saved_state">
+                        <div class="iconlinkgroup">
+                            <a href="#!" class="edit_mode_toggle UpdateCustomerCard" contactcardsid="1080"><i class="fa fa-edit"></i></a>
+                            <a href="#!" class="delete_card" contactcardsid="1080"><i class="fa fa-trash-o"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="inputbox">
+                            <input type="text" class="form-control NameOfCardHolder" value="mukesh" id="nickname1" required="">
+                            <span><i class="material-icons"> person</i> Account Holder Name</span>
+                        </div>
+                    </div>
+                    <div class="col s12">
+                        <div class="inputbox cardnumberinput">
+                            <input type="text" class="form-control CardNumber" value="6081XXXXXXXX6651" required="">
+                            <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                        </div>
+                    </div>
+                    <div class="col s12 mt5"></div>
+                    <div class="col s6">Card Expiry</div>
+                    <div class="col s6  right-align">
+                        <span class="bankselect">
+                            <select id="card_month1" class="ExpiryMonth browser-default">
+                                <option value="0">MM</option>
+                                <option value="1">1</option>
+
+                            </select>
+                        </span>
+                        <span class="bankselect">
+                            <select id="select_year1" class="ExpiryYear browser-default">
+                                <option value="0">Year</option>
+                                <option value="2014">2014</option>
+
+                            </select>
+                        </span>
+                    </div>
+                    <div class="col s12 mtb12  right-align">
+                        <input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">
+                        <img class="bankcardlogo" >
+                    </div>
+                    <div class="col s12 divider"></div>
+                    <div class="col s12 mtb10px center-align hidenon_edit">
+                        <a href="#!" class="btn btn_smt  mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                        <a href="#!" class="btn-flat btn_smt blue-text bold edit_mode_toggle"> Discard</a>
+                    </div>
+                </div>
+            </div><div class="mybankcard visacard card_saved_state " contactcardsid="1080">
+                <div class="valign padddingno_div flexwrap">
+                    <div class="col s12 right-align show_saved_state">
+                        <div class="iconlinkgroup">
+                            <a href="#!" class="edit_mode_toggle UpdateCustomerCard" contactcardsid="1080"><i class="fa fa-edit"></i></a>
+                            <a href="#!" class="delete_card" contactcardsid="1080"><i class="fa fa-trash-o"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-xs-12">
+                        <div class="inputbox">
+                            <input type="text" class="form-control NameOfCardHolder" value="mukesh" id="nickname1" required="">
+                            <span><i class="material-icons"> person</i> Account Holder Name</span>
+                        </div>
+                    </div>
+                    <div class="col s12">
+                        <div class="inputbox cardnumberinput">
+                            <input type="text" class="form-control CardNumber" value="6081XXXXXXXX6651" required="">
+                            <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                        </div>
+                    </div>
+                    <div class="col s12 mt5"></div>
+                    <div class="col s6">Card Expiry</div>
+                    <div class="col s6  right-align">
+                        <span class="bankselect">
+                            <select id="card_month1" class="ExpiryMonth browser-default">
+                                <option value="0">MM</option>
+                                <option value="1">1</option>
+
+                            </select>
+                        </span>
+                        <span class="bankselect">
+                            <select id="select_year1" class="ExpiryYear browser-default">
+                                <option value="0">Year</option>
+                                <option value="2014">2014</option>
+
+                            </select>
+                        </span>
+                    </div>
+                    <div class="col s12 mtb12  right-align">
+                        <input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">
+                        <img class="bankcardlogo" >
+                    </div>
+                    <div class="col s12 divider"></div>
+                    <div class="col s12 mtb10px center-align hidenon_edit">
+                        <a href="#!" class="btn btn_smt  mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                        <a href="#!" class="btn-flat btn_smt blue-text bold edit_mode_toggle"> Discard</a>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray open" id="PaymentByUser_MyNewCards">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Add New Card</div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="mybankcard visacard card_edit_state simplecard  max-width-auto notselected">
+                <div class="valign nopaddingdiv flexwrap">
+                    <div class="row mb0-im paddingno_div d-flex wrap">
+                        <div class="col s12">We Accept</div>
+                        <div class="col s2 mzero" id="visacard"><img src="/workplace_resfile/images/transparent_img.png" @*src="/Areas/images/visalogo.gif"*@ class="img35icon vam"></div>
+                        <div class="col s2 mzero" id="mastercard"><img src="https://cdn.mos.cms.futurecdn.net/H3evjLMg9aGDBbaEw9EF2m-320-80.jpg" class="img35icon vam"></div>
+                        <div class="col s2 mzero" id="rupaycard"><img src="http://www.medianama.com/wp-content/uploads/rupay.jpg" class="img35icon vam"></div>
+                        <div class="col s12 mb8"></div>
+
+                        <div class="col s12 hidenon_edit">
+                            <div class="inputbox">
+                                <input type="text" class="form-control validatefield" required="" id="CardHolderName">
+                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                            </div>
+                        </div>
+                        <div class="col s12">
+                            <div class="inputbox cardnumberinput validate">
+                                <input type="number" class="form-control CardValidation validatefield" required="" id="CustomerCardNumber">
+                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                <lable class="validmsg" style="display: inline;">Enter Valid Card Number</lable>
+                            </div>
+                        </div>
+                        <div class="col s6">Card Expiry</div>
+                        <div class="col s6 right-align whitespace_nowrap">
+                            <span class="bankselect ">
+                                <select class="validatefield browser-default" id="CardSelectedMonth">
+                                    <option value="0">MM</option>
+                                    <option value="1">01</option>
+                                    <option value="2">02</option>
+                                    <option value="3">03</option>
+                                    <option value="4">04</option>
+                                    <option value="5">05</option>
+                                    <option value="6">06</option>
+                                    <option value="7">07</option>
+                                    <option value="8">08</option>
+                                    <option value="9">09</option>
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="11">12</option>
+                                </select>
+                            </span>
+                            <span class="bankselect">
+                                <select class="validatefield browser-default" id="CardSelectedYear">
+                                    <option value="0">YY</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">20251</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                    <option value="2029">2029</option>
+                                    <option value="2030">2030</option>
+                                    <option value="2031">2031</option>
+                                </select>
+                            </span>
+                        </div>
+                        <div class="col s12 mtb5px text-right">    </div>
+                        <div class="col-xs-12 minorseprator"></div>
+                        <div class="col s12 mt10px center-align hidenon_edit">
+                            <a href="#!" class="btn  hidden Save_Card waves-effect waves-light"> Add Card </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray" id="PaymentByUser_MyBanks">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">My Banks</div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="bankinformtion waves-effect select-dropdown DefualtBanks" bankid="11">
+                <img src="https://cdn.oxyzenhomes.com/ode.oxyzen/Bank/IMG_BankLogo/ANDHRA BANK.jpg" class="bankimage vam">
+                <div class="bankinformation_title d-flex aligntop"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i><div class="alignv_s"> ANDHRA BANK</div></div>
+            </div>
+            <div class="bankinformtion waves-effect select-dropdown DefualtBanks" bankid="11">
+                <img src="https://cdn.oxyzenhomes.com/ode.oxyzen/Bank/IMG_BankLogo/ANDHRA BANK.jpg" class="bankimage vam">
+                <div class="bankinformation_title d-flex aligntop"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i><div class="alignv_s"> ANDHRA BANK</div></div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray open" id="PaymentByUser_MyUpiId">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">UPI</div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="mb8px right-align">
+                <a href="#PaymentByUser_MyNewUpi" class="btn btn_smt waves-effect modal-trigger waves-light blue bold d-flex-inline alignv"><i class="material-icons mr5px">add</i> New</a>
+            </div>
+            <div class="white padding5px mb8px z-depth-1">
+
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex fg1 alignv  white brds5px waves-effect black-text" href="#!">
+                        <img src="../workplace_resfile/images/icons/upiicon.png" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245@upi</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div>
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex fg1 alignv  white brds5px waves-effect black-text" href="#!">
+                        <img src="../workplace_resfile/images/icons/upiicon.png" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245@upi</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div><div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex fg1 alignv  white brds5px waves-effect black-text" href="#!">
+                        <img src="../workplace_resfile/images/icons/upiicon.png" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245@upi</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div>
+
+
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray open" id="PaymentByUser_MyNewUpi">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">UPI</div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+
+            <div class="white padding5px mb8px borderbox z-depth-1">
+                <div class="f15px bold black-text mb5px">UPI Virtual Address</div>
+                <input type="text" class="border1pxccc white brds5px w100 browser-default padding10px" placeholder="Enter upi virtual Id">
+            </div>
+            <div class="mb8px center-align">
+                <a href="#!" class="btn btn_smt point-flex waves-effect modal-trigger waves-light blue bold d-flex alignv">Save</a>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray open" id="PaymentByUser_MyWallet">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Wallet </div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+            <div class="mb8px right-align">
+                <a href="#PaymentByUser_MyNewWallet" class="btn btn_smt waves-effect modal-trigger waves-light blue bold d-flex-inline alignv"><i class="material-icons mr5px">add</i> New</a>
+            </div>
+            <div class="white padding5px mb8px z-depth-1">
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex black-text fg1 alignv  white brds5px waves-effect" href="#!">
+                        <img src="../workplace_resfile/images/icons/paytm.jpg" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div>
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex black-text fg1 alignv  white brds5px waves-effect" href="#!">
+                        <img src="../workplace_resfile/images/icons/paytm.jpg" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div>
+                <div class="d-flex alignv grey-text text-darken-2 borderbottom1pxed padding5pxtb f15px">
+                    <a class="d-flex black-text fg1 alignv  white brds5px waves-effect" href="#!">
+                        <img src="../workplace_resfile/images/icons/paytm.jpg" class="box40px mw40px mr10px">
+                        <div class="bold_ex">7845121245</div>
+                    </a>
+                    <a href="#!" class="box35px mw35px point-flex circle waves-effect material-icons mrlpx">edit</a><a href="#!" class="box35px mw35px point-flex waves-effect red-text circle material-icons mrlpx">delete</a>
+
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet darkgray open" id="PaymentByUser_MyNewWallet">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Wallet </div>
+    </header>
+    <div class="row">
+        <div class="col s12 padding5px">
+
+            <div class="bold f13px mb5px white brds20px  paddinglr5px">Wallet Network</div>
+
+            <div class="white padding5px mb8px z-depth-1">
+                <div class="crbox cr_iconleft">
+                    <input type="radio" name="modapay">
+                    <div class="cr_content padding5pxtb">
+                        <div class="d-flex alignv ml10px">
+                            <img src="../workplace_resfile/images/icons/paytm.jpg" height="50" width="50" class="circle mw50px">
+                            <div class="ml10px bold">Paytm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="white padding5px mb8px z-depth-1">
+                <div class="crbox cr_iconleft">
+                    <input type="radio" name="modapay">
+                    <div class="cr_content padding5pxtb">
+                        <div class="d-flex alignv ml10px">
+                            <img src="../workplace_resfile/images/icons/phonepayicon.png" height="50" width="50" class="circle mw50px">
+                            <div class="ml10px bold">Phone Pay</div>
+                        </div>
+                    </div>
+                </div>
+            </div><div class="white padding5px mb8px z-depth-1">
+                <div class="crbox cr_iconleft">
+                    <input type="radio" name="modapay">
+                    <div class="cr_content padding5pxtb">
+                        <div class="d-flex alignv ml10px">
+                            <img src="../workplace_resfile/images/icons/olamoney.png" height="50" width="50" class="circle mw50px">
+                            <div class="ml10px bold">Ola Pay</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+        <div class="col s12 padding5px">
+
+            <div class="white padding5px mb8px borderbox z-depth-1">
+                <div class="f15px bold black-text mb5px">Linked Mobile No. </div>
+                <input type="number" class="border1pxccc white brds5px w100 browser-default padding10px" placeholder="Enter Linked MObile No. ">
+            </div>
+            <div class="mb8px center-align">
+                <a href="#!" class="btn btn_smt point-flex waves-effect modal-trigger waves-light blue bold d-flex alignv">Add Wallet</a>
+            </div>
+
+
+
+
+        </div>
+    </div>
+
+
+</div>

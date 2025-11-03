@@ -1,0 +1,26 @@
+﻿<div class="  w100   padding10px white brds5px" ng-if="GetPaymentDetailsPayrollData != null">
+    <div class="center-align mb10px">
+        <div class="padding10px d-inline grey lighten-3 brds10px ">
+            <div class="f13px">Transaction Id</div>
+            <div class="f15px blue-text ng-binding">
+                {{GetPaymentDetailsPayrollData.paymentledgerid}}
+            </div>
+
+        </div>
+    </div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Date </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.paymentdatetime}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Pay to    </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.paymenttotitle}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Pay by   </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.paymentbytitle}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Pay amount </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.fnetamonut }}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1"> Bank Name </div> <span class="ml10px bold_ex d-flex alignv"><img ng-src="{{GetPaymentDetailsPayrollData.banklogo}}" class="actualsize box30px mw30px mr10px" ng-if="GetPaymentDetailsPayrollData.banklogo.length > 0"> {{GetPaymentDetailsPayrollData.banktitle}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Instrument No. </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.instrumentid}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Instrument Type </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.paymentinstrument_description}}</span></div>
+    <div class="d-flex  alignv paddingtb10px borderbottom1pxed"><div class="fg1 grey-text text-darken-1">Channel </div> <span class="ml10px bold_ex">{{GetPaymentDetailsPayrollData.paymentchannel}}</span></div>
+
+    <div class="padding10px brds5px border1pxed mt10">
+        <div class="fg1 grey-text text-darken-1">Discription</div>
+
+        <div class="  ">{{GetPaymentDetailsPayrollData.paymentdescription}}</div>
+    </div>
+</div>
+<div class="red-text bold_ex mh50vh point-flex" ng-if="GetPaymentDetailsPayrollData == null">Payment   not done yet </div>

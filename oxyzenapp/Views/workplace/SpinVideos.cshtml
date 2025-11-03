@@ -1,0 +1,254 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+    //var @Model.loginInfo = obj.retrivelogininfo();
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Spin Videos</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css_pirkhar.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    <link href="https://vjs.zencdn.net/7.8.4/video-js.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>
+
+    <!-- Google Tag Manager -->
+    <script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PKG2VVDX');</script>
+    <!-- End Google Tag Manager -->
+
+</head>
+<body  id="Spin_Videos">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKG2VVDX"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+            <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+            <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+            <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+            <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+            <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+            <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+            <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+            <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+            <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+            <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+    }
+    <input type="hidden" id="fromUuid" />
+    <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <div ng-app="Index"  ng-controller="SpinVideosController">
+
+
+        
+        <div class="darktheme overflow_hidden flowing shortvideosscroll modal right-sheet" tgcr_target="autoscroll" id="shortvideos" LatestFlag="1" PopularFlag="0" SuggestedFlag="0" Following="0">
+            <div class="d-flex absolute z12 onspinclearview_hide topleft0px  bg_trns_t_b_exlight    w100 padding5px">
+                <a href="#exit_spinvideo" class="box50px cameracontrolbtn mw50px waves-effect waves-light modal-trigger point-flex circle shadow_text_black white-text material-icons shadow_text_black_dark f30px gobackPageIframe"> arrow_back</a>
+
+                <div class="fg1 weq center-align   white-text alignv_s">
+
+                    <a href="#latest_spin_trendingmedia" ng-click="GetCreators(1,3)" class="paddinglr5px sv_pausebtn   white-text waves-effect waves-light bold brds5px d-flex-inline alignv f17px modal-trigger"> Latest SPINs <i class="material-icons">expand_more</i></a>
+
+                </div>
+
+                <div class="alignv_s">
+                    <a href="#!" camera_access="shortvideocamera" UploadTo="Spin" class="brds20px musicVideoReacording sv_pausebtn d-flex alignv bold waves-effect waves-light bg_tran_black_light white-text padding5px10px">    <canvas class="grpv-icons grpv-camera-o white" height="25" width="25"></canvas></a>
+                </div>
+                @if (Model.loginInfo.Count > 0)
+            {
+                    <a href="#shortprofilevideo" class="waves-effect  mw40px w40px sv_pausebtn circle alignv_s mlr10px modal-trigger GetAllSpinVideosJson" GetType="FeedBy" ContactID="@CustomerAppId" FeedChannelID="@Model.loginInfo[0].FeedChannelID" FeedObjectTypeID="50">
+                        @if (Model.loginInfo.Count > 0)
+                    {
+                            <img src="@Model.loginInfo[0].image" class="circle bg_ultra_tran_white  coversize" height="40" width="40">
+                    }
+                    else
+                    {
+                            <img src="../workplace_resfile/images/userphotoicon.jpg" class="circle  coversize" height="40" width="40">
+                    }
+
+                    </a>
+            }
+            </div>
+
+            <div class="slide_vert shortvideo_container d-flex flex_col h100vh  w100 SpinVideos_html" id="SpinVideos">
+
+            </div>
+        </div>
+        <div id="exit_spinvideo" class="modal darktheme bottom-sheet mxhight90 brds15pxlrt">
+            <div class="row padding10px mb0-im">
+                <div class="f17px col center align mb15px s12 bold4">
+                    Exit spin ?
+                </div>
+                <div class="col s12  padding10px">
+                    <div class="col s6">
+                        <a href="#!" id="CloseShortVideos" class="btn-flat grey  grey darken-2  d-block btn_smt center-align  white-text ml10px waves-effect CloseShortVideos">Yes</a>
+                    </div>
+                    <div class="col s6">
+                        <a href="#!" class="btn-flat grey darken-2   d-block btn_smt center-align  white-text ml10px waves-effect modal-close">NO</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="more_spinvideo" class="modal darktheme bottom-sheet mxhight90 brds15pxlrt">
+
+            <div class="d-flex alignv padding5px borderbottom1pxed mb5px">
+                <a href="#!" class="modal-close box35px wh100 circle waves-effect mr5px grey-text point-flex"><i class="material-icons">close</i></a>
+                <div class="fg1 bold black-text f17px center-align"></div><span class="wh100"></span>
+            </div>
+
+            <a href="#morereport_Grapevine" class="padding10px modal-trigger d-flex bold4 waves-effect alignv white-text">
+                <i class="material-icons black-text box35px bged wh100 mr10px point-flex circle">report_problem</i>
+                <div class="fg1">
+                    <div> Find Support or Report Video </div>
+                    <div class="grey-text text-lighten-3 f14px">I'm concerned about this video</div>
+                </div>
+            </a>
+            <a href="intent://ShareToAnother&amp;https://www.grapevine.work/workplace/SingleFeed?FeedID=1288542#Intent;scheme=https;" class="padding10px d-flex bold4 waves-effect alignv white-text ShareSpinFeedLink">
+                <i class="material-icons black-text box35px bged wh100 mr10px point-flex circle">link</i>Copy  link
+            </a>
+
+
+
+        </div>
+
+
+
+        <div class="modal right-sheet darktheme overflow_hidden flowing" id="shortvideos_single">
+            <div class="d-flex absolute z12  topleft0px  bg_trns_t_b_exlight    w100 padding5px">
+                <a href="#!" class="box50px cameracontrolbtn mw50px waves-effect waves-light modal-close point-flex circle shadow_text_black white-text material-icons shadow_text_black_dark f30px"> arrow_back</a>
+                <div class="fg1 weq sv_playpausebtn white-text  ">
+                </div>
+                <div class="alignv_s">
+                    <a href="#!" camera_access="shortvideocamera" UploadTo="Spin" class="brds20px musicVideoReacording sv_pausebtn d-flex alignv bold waves-effect waves-light bg_tran_black_light white-text padding5px10px"> <i class="material-icons mr8px">camera_alt</i> Create </a>
+                </div>
+                <a href="#shortprofilevideo" class="waves-effect  mw40px w40px sv_pausebtn circle alignv_s mlr10px modal-trigger GetAllSpinVideosJson" ContactID="@CustomerAppId" FeedChannelID="0" FeedObjectTypeID="50">
+                    @if (Model.loginInfo.Count > 0)
+                {
+                        <img src="@Model.loginInfo[0].image" class="circle bg_ultra_tran_white  coversize" height="40" width="40">
+                }
+                else
+                {
+                        <img src="../workplace_resfile/images/userphotoicon.jpg" class="circle  coversize" height="40" width="40">
+                }
+
+                </a>
+            </div>
+
+            <div class="slide_vert shortvideo_container d-flex flex_col h100vh  w100 SpinVideos_html" id="SpinVideos_single">
+
+            </div>
+        </div>
+
+
+        <div id="ChannelsSection"></div>
+
+        <div class="modal hoveronoff right-sheet gravine_browser topleft0px" backdrop-overlay="false" modal-overlay="false" id="gravine_browser" eclose_callback="gravine_browserClose" ops_callback="gravine_browserOpen">
+            <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+                <div class="hovershow">
+                    <div class="d-flex alignv">
+                        <div class="fg1 d-flex alignv just_fend">
+                            <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                            <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <header class="pageheader white bottomborder_ccc hide">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+                <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex">more_vert</a>
+                <ul class="dropdown-content wfc" id="gravine_browser_option">
+                    <li>
+                        <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                        </div>
+                    </li>
+                    <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                    <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                    <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                    <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                    <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                    <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                    <li class="divider"></li>
+                    <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+                </ul>
+            </header>
+            <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+        </div>
+
+        @Html.Partial("~/Views/workplace/_FeedPopUps.cshtml", Model)
+        @Html.Partial("~/Views/workplace/_FileProgressBar.cshtml")
+        @Html.Partial("~/Views/workplace/_SpinVideosPopups.cshtml")
+    </div>
+    <div id="Chat_Message_Partial">   </div>
+</body>
+</html>
+@*<script src="~/workplace_resfile/js/pubnub.4.29.11.min.js"></script>*@
+<script src="~/workplace_resfile/js/grapevine.io.js"></script>
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/dash.all.min.js"></script>
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="~/workplace_resfile/js/hls.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+
+<script src="~/workplace_resfile/js/AllFeeds.js"></script>
+<script src="~/workplace_resfile/js/IndexPage.js"></script>
+<script src="~/workplace_resfile/js/ChatMessage.js"></script>
+<script src="~/workplace_resfile/js/SpinVideos.js"></script>
+<script src="~/workplace_resfile/js/Channels.js"></script>
+<script src="https://vjs.zencdn.net/7.8.4/video.js"></script>

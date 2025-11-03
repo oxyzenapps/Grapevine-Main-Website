@@ -1,0 +1,42 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+@{
+    Layout = null;
+}
+@if (@Model.GetFeedlistStore.Count > 0)
+{
+    foreach (var store in Model.GetFeedlistStore)
+    {
+        <section class="mb5px  upwardeffect">
+            <div class="relative grey lighten-5" dompx_value="2" dompx_prop="height">
+                <div class="absolute z1 w100 topleft0px bg_trns_t_b_exlight white-text padding5px d-flex alignv">
+                    <div class="fg1 mr5px f15px">@store.FeedListTopic</div>
+                    <a href="#!" class="box35px mw35px mr5px white-text circle waves-effect point-flex waves-effect EditStore" FeedChannelID="@store.FeedChannelID" ListFeedCategoryID="@store.ListFeedCategoryID" ListFeedTopicID="@store.ListFeedTopicID" VendorFeedChannelID="@store.VendorFeedChannelID"  Name="@store.Name" FeedListTopic="@store.FeedListTopic"><i class="material-icons f20px">edit</i></a>
+
+                    <a href="#delted_preffered" class="box35px mw35px  white-text circle waves-effect point-flex waves-effect modal-trigger SetDelStoredata"   FeedChannelID="@store.FeedChannelID" ListFeedCategoryID="@store.ListFeedCategoryID" VendorFeedChannelID="@store.VendorFeedChannelID" ListFeedTopicID="@store.ListFeedTopicID"><i class="material-icons f20px">delete</i></a>
+                </div>
+                <img src="@store.Banner" class="vam centerlize wh100" />
+            </div>
+            <div class="padding5px10px d-flex white alignv">
+                <img src="@store.Logo" class="box50px mw50px circle circle mr8px" />
+                <div class="fg1">
+                    <div class="d-flex alignv f15px"><div class="fg1 black-text bold text_ellipse1lines">@store.Name</div><span class="ml5px grey-text text-darken-1">1. km (Pin)</span></div>
+                    <div class="d-flex alignv f15px">
+                        <div class="fg1 black-text  text_ellipse1lines mr5px">@store.FeedListCategory </div>
+                        <a href="tel:@store.Mobile" class="ml5px green-text material-icons f15px box30px mw30px circle point-flex waves-effect">call</a>
+                        <a href="#!" class="ml5px green-text  f15px box30px mw30px circle point-flex waves-effect gotofeedsgroup" participanttypeid="15" feedchannelbanner="@store.Banner" feedchannelid="@store.VendorFeedChannelID" feedchannellogo="@store.Logo" feedchanneltitle="@store.Name" type="Feed"><canvas class="grpv-icons grpv-msg green" height="20" width="20"></canvas></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+
+}
+else
+{
+
+    <section class="mb5px  upwardeffect">
+       <span>Store Not Founds</span>
+    </section>
+}

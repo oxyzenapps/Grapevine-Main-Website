@@ -1,0 +1,108 @@
+﻿<div class="d-block padding8pxlr bordertop_ccc" ng-repeat="x in Bill_Ob">
+    <div class="bold6 black-text mb10px f16px italic mt8px">Billed:</div>
+    <div class="light-green lighten-5">
+        <div class="row d-flex alignv padding5px10px mlr0px m0_lastele mb0-im">
+            <div class="paddingno col s6 d-block lcr-align fg1">
+                <div class="bold6 f15px">{{x.billnumber}}<span ng-if="x.autobilled==true">(A)</span></div>
+
+            </div>
+            <div class="paddingno col s6 d-block lcr-align fg1" ng-if="Partial.Bills!='View'">
+                <div class="d-flex alignv">
+                    <a href="#!" ng-click="PrintBill()" class="box25px mw25px point-flex circle waves-effect blue-text text-oxy material-icons-outlined ml8px f20px">print</a>
+                    <a href="#!" class="box25px mw25px point-flex circle waves-effect blue-text text-oxy ml10px f20px"><canvas class="grpv-msg grpv-icons vam blue oxy" height="25" width="20"></canvas></a>
+                    <a href="#!" ng-if="Partial.Bills=='Edit'" ng-click="EditBill('Edit')" class="box25px mw25px point-flex circle waves-effect green-text text-oxy material-icons-outlined ml8px f20px">edit</a>
+                    <a href="#Confirmation_Delete" ng-if="Partial.Bills=='Edit'" ng-click="DeleteBill(x.billnumber)" class="modal-trigger box25px mw25px point-flex circle waves-effect red-text text-oxy material-icons-outlined ml8px f20px">delete_outline</a>
+                </div>
+            </div>
+        </div>
+        <div class="wh100 white">
+            <div class="light-green lighten-5 mb10px padding5px">
+
+                <div class="row alignv mb15px m0_lastele" id="BillTo_CommBill" style="display:block;">
+                    <div class="d-flex alignv">
+                        <div class="bold6 black-text f16px mr10px italic mr10px">To</div>
+                        <div class="paddingno col s12 d-flex alignv fg1">
+                            <div class="d-flex alignv fg1">
+                                <a href="#!" class="waves-effect modal-trigger d-flex alignv">
+                                    <img ng-src="{{x.billtologo}}" class="box30px coversize circle">
+                                    <div class="ml5px"><div class="bold black-text f15px">{{x.billtotitle}}</div></div>
+                                </a>
+                            </div>
+                            <a href="#Ledger_Page" ng-if="Partial.Bills!='View'" ng-click="GetLedger('0',x.billtofeedchannelid,'Ledger')" class="waves-effect modal-trigger black-text bold f14px">Ledger</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row alignv mb5px m0_lastele" id="BillBy_CommBill">
+                    <div class="d-flex alignv">
+                        <div class="bold6 black-text f16px mr10px italic mr10px"> By </div>
+                        <div class="paddingno col s12 d-flex alignv fg1">
+                            <div class="d-flex alignv fg1">
+                                <a href="#!" class="waves-effect modal-trigger d-flex alignv">
+                                    <img ng-src="{{x.billbylogo}}" class="box30px coversize circle">
+                                    <div class="ml5px"><div class="bold black-text f15px">{{x.billbytitle}}</div></div>
+                                </a>
+                            </div>
+                            <a href="#Ledger_Page" ng-if="Partial.Bills!='View'" ng-click="GetLedger(x.billbyfeedchannelid,'0','Ledger')" class="waves-effect modal-trigger black-text bold f14px">Ledger</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-block row mb5px">
+                    <div class="d-block padding8px brds5px">
+                        <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                            <div class="paddingno col s4 d-block lcr-align fg1"><div class="bold f14px">{{x.fbilldatetime}}</div><div class="bold f12px">Bill Date({{x.billage}} days)</div></div>
+                            <div class="paddingno col s4 d-block lcr-align fg1"><div class="bold6 f14px"><span class="green-text" ng-if="x.billdirection==-1">{{x.fbilldirection}}</span><span class="red-text" ng-if="x.billdirection==1">{{x.fbilldirection}}</span></div><div class="bold f12px">Bill Direction</div></div>
+                            <div class="paddingno col s4 d-block lcr-align fg1"><div class="bold f14px">{{x.famount}}</div><div class="bold f12px">Net Bill Amount</div></div>
+                        </div>
+                        <div class="row d-flex alignv mb10px m0_lastele">
+                            <a href="#PaymentDetails_popup" ng-class="{'disabled-content': Partial.Payment=='View'}" class="waves-effect waves-light-white brds5px modal-trigger paddingno col s4 d-block lcr-align fg1" ng-click="GetCommPaid(x.billnumber)"><div class="bold f15px">{{x.fpaid}}</div><div class="bold f12px">Paid</div></a>
+                            <div class="paddingno col s4 d-block lcr-align fg1"><div class="bold f15px">{{x.fbalance}}</div><div class="bold f12px">Balance</div></div>
+                            <div class="paddingno col s4 d-block lcr-align fg1">
+                                <div class="bold f15px">
+
+                                </div><a href="#!" ng-click="GetPayment('Bill')" ng-if="x.balance>0 && Partial.Bills!='View'" class="modal-trigger waves-effect blue-text ml8px f13px bold6 padding5px10px blue lighten-5 border1pxinherit brds5px ">+ Pay</a>
+                                @*</div><a href="#Payments_page" ng-click="GetPayment()" ng-if="x.balance>0 && Partial.Bills!='View'" class="modal-trigger waves-effect blue-text ml8px f13px bold6 padding5px10px blue lighten-5 border1pxinherit brds5px ">+ Pay</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-block row mb5px">
+                    <div class="bold black-text mb10px f16px italic">Adjusted</div>
+                    <div class="d-block" ng-repeat="y in Bill_Ob1" ng-if="y.billnumber==x.billnumber">
+                        <div class="row d-flex alignv mb8px mlr0px m0_lastele" ng-if="y.toprofit>0">
+                            <div class="paddingno col s4 d-block lcr-align m0_lastele"><div class="bold f13px">{{y.tocommissionledgertitle}}</div></div>
+                            <div class="paddingno col s8 d-block lcr-align ml5px m0_lastele">
+                                <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{y.ftoprofit}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{y.ftoamount}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align m5px m0_lastele"><div class="bold f13px">{{y.ftopending}}</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex alignv mb8px mlr0px m0_lastele" ng-if="y.fromprofit>0">
+                            <div class="paddingno col s4 d-block lcr-align m0_lastele"><div class="bold f13px">{{y.fromcommissionledgertitle}}</div></div>
+                            <div class="paddingno col s8 d-block lcr-align ml5px m0_lastele">
+                                <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{y.ffromprofit}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{y.ffromamount}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align m5px m0_lastele"><div class="bold f13px">{{y.ffrompending}}</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex alignv mb8px mlr0px m0_lastele">
+                            <div class="paddingno col s4 d-block lcr-align ml5px m0_lastele"></div>
+                            <div class="paddingno col s8 d-block lcr-align ml5px m0_lastele">
+                                <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px">Total</div></div>
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px">Adjusted</div></div>
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px">Pending</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Workplce</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+
+    <script src="~/workplace_resfile/js/AllFeeds.js"></script>
+    <script>
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || 0;
+            }
+        }
+
+        $(document).on("click", "#backtohome", function () {
+            var backurl = urlParam("backpage");
+    
+            window.location.href = backurl.replace(/~/g, "&");
+        })
+    </script>
+</head>
+<body>
+    <header class="pageheader">
+        <a id="backtohome" class="goback"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">
+            <div class="searchbar">
+                <input type="text" placeholder="search"><i class="material-icons searchicon">search</i>
+            </div>
+        </div>
+
+    </header>
+    <div class="user-profile-sec bgfff">
+        <div class="viewprofile">
+            <a class="userprofilecover" href="#!">
+                <div class="postdoc"><img src="https://wallpaperstock.net/beach-sunset-wallpapers_54687_852x480.jpg"></div>
+
+            </a>
+            <a class="userprofilepicture modal-trigger afterbeforenone" href="#!">
+
+                <img src="https://s3.ap-south-1.amazonaws.com/ode.oxyzen/my-account/uploads/Profile/IMG_20170916_124651.jpg">
+            </a>
+
+
+
+        </div>
+
+        <div class="profile-name">Udai Premkrishan Goyal </div>
+
+        <div class="slideritem mlrauto_a mtb8px width65px_a">
+            <a href="#editprofile" class="circular_with_title modal-trigger">
+                <i class="fa fa-user-plus circular-fonticon xs"></i>
+                <div class="circular_title">Add Friend</div>
+
+            </a>
+            <a href="#!" class="circular_with_title">
+                <i class="material-icons circular-fonticon xs">chat</i>
+
+                <div class="circular_title">Message </div>
+
+            </a>
+            <a href="#viewprofilemore" class="circular_with_title modal-trigger">
+                <i class="material-icons circular-fonticon xs">more_horiz</i>
+
+                <div class="circular_title">More</div>
+
+            </a>
+
+
+        </div>
+
+        <div class="row bottomborder_ccc pb12px">
+            <a href="#!" class="linkwithfontsizeicon"> <i class="fa fa-briefcase fzicon" aria-hidden="true"></i> <span>Work at Inentive </span></a>
+            <a href="#!" class="linkwithfontsizeicon"> <i class="material-icons grouplisti fzicon">language</i> <span>English (UK)</span> </a>
+            <a href="#!" class="linkwithfontsizeicon"> <i class="fa fa-envelope fzicon" aria-hidden="true"></i> goyal.udai@gmail.com </a>
+            <a href="#!" class="linkwithfontsizeicon"> <i class="material-icons fzicon">  more_horiz </i> See More </a>
+        </div>
+
+
+        <div class="row padddingno_div">
+            <div class="col s12 f25px bold c_black">Friends </div>
+            <div class="col s12 f17px bold c_ccc"> <span>4</span> mutual friends </div>
+            <div class="col s12">
+                <div class="d-flex wrap mt8px-only">
+                    <a href="#!" class="c_black m4px w110px">
+                        <img src="https://partner.tabeertours.com/agent_resources/images/testimonial.jpg" height="110" width="110" class="brds5px">
+                        <div class="f17px">Harshit Rastogi</div>
+
+                    </a>
+                    <a href="#!" class="c_black m4px w110px">
+                        <img src="https://partner.tabeertours.com/agent_resources/images/testimonial.jpg" height="110" width="110" class="brds5px">
+                        <div class="f17px ">Harshit Rastogi</div>
+
+                    </a>
+                    <a href="#!" class="c_black m4px w110px">
+                        <img src="https://partner.tabeertours.com/agent_resources/images/testimonial.jpg" height="110" width="110" class="brds5px">
+                        <div class="f17px ">Harshit Rastogi</div>
+
+                    </a>
+                    <a href="#!" class="c_black m4px w110px">
+                        <img src="https://partner.tabeertours.com/agent_resources/images/testimonial.jpg" height="110" width="110" class="brds5px">
+                        <div class="f17px">Harshit Rastogi</div>
+
+                    </a>
+
+                </div>
+                <div class="col s12 mt5">
+                    <a href="#!" class="btn-small silver waves-effect btn_smt d-block">See All Friends</a>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+    </div>
+
+    <div id="viewprofilemore" class="modal bottom-sheet brds15pxlrt">
+        <div class="modal-content padding5px-im">
+            <div class="grouplist mtb8px_a">
+                <a href="#!" class="grouplistitem">   <i class="grouplisticon fa fa-exclamation-triangle" aria-hidden="true"></i>  Find Support or Report Profile </a>
+                <a href="#!" class="grouplistitem"> <i class="fa fa-ban grouplisticon" aria-hidden="true"></i> Block </a>
+                <a href="#!" class="grouplistitem">  <i class="fa fa-link grouplisticon" aria-hidden="true"></i> Copy Link To Profile </a>
+                <a href="#!" class="grouplistitem">   <i class="fa fa-search grouplisticon" aria-hidden="true"></i> Search Profile </a>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

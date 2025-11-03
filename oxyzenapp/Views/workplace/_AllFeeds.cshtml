@@ -1,0 +1,2492 @@
+﻿@using OxyzenHomes.Models
+@model Feed_Channel_List
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@{
+    int count = 0;
+    var CustomerAppId = "";
+    cookies _cookies = new cookies();
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    CustomerEntity obj = new CustomerEntity();
+    var loginInfo = obj.retrivelogininfo();
+
+
+}
+
+@*<span class="cr_toggle blue-text">
+        <input type="checkbox" class="cr_input">
+        <span class="cr_active">Follow</span>
+        <span class="cr_default">Unfollow</span>
+    </span>*@
+
+
+@if (Model._AllFeeds.Count > 0)
+{
+    <input type="hidden" class="SearchID" value="@Model.SearchID" />
+    <input type="hidden" class="PageNo" value="@Model.PageNo" />
+    for (int i = 0; i < Model._AllFeeds.Count; i++)
+    {
+        if (Model._AllFeeds[i].SharedFeedID != "0")
+        {
+            <div class="mypost postwithgroup sharepost" FeedID="@Model._AllFeeds[i].FeedID" FeedByContactid="@Model._AllFeeds[i].FeedByContactid" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                <div class="header-primary FeedClick">
+                    <div class="header_left mw50px center-align">
+                        <a class="userprofile gotoprofile" contactid="" FeedChannelTitle="@Model._AllFeeds[i].FeedChannelTitle" 
+                           FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" ChannelID="@Model._AllFeeds[i].FeedChannelID">
+                        <img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" /></a>
+                    </div>
+                    <div class="header_center  mw50px_50px-adj d-flex aligntop">
+
+                        @if (Model._AllFeeds[i].FeedTagString != "")
+                        {
+
+                            <a href="#!" class="imgellupse" FeedID="@Model._AllFeeds[i].FeedID">
+                                <span>@Html.Raw(@Model._AllFeeds[i].FeedTagString.Replace("[" + Model._AllFeeds[i].FeelingIcon + "]", "<img src='" + Model._AllFeeds[i].FeelingIcon + "' height='15' width='15'>"))</span>
+                                @*@if (Model.loginInfo.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                                        {*@
+                                <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                    @if (Model._AllFeeds[i].IsFollow == "1")
+                                    {
+                                        <input type="checkbox" checked class="cr_input">
+                                        <b class="cr_default bold4">Follow</b>
+                                        <b class="cr_active bold4">Unfollow</b>
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" class="cr_input">
+                                        <b class="cr_default bold4">Follow</b>
+                                        <b class="cr_active bold4">Unfollow</b>
+                                    }
+
+
+                                </span>
+                                @*}
+                                    }*@
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="post_user_name gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" ChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                @Model._AllFeeds[i].FeedByContact_Name
+                            </span>
+                            if (Model._AllFeeds[i].FeedTagString == "")
+                            {
+                                <span class="post_group d-flex alignv"><a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+                        @Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)</span>
+                            }
+                            else
+                            {
+                                <span><a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+                        @Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)</span>
+
+                            }
+
+
+                            if (Model._AllFeeds[i]._GroupMembers.Count > 0)
+                            {
+                                <span class="post_group">
+                                    <a href="#invitefriends" class="imgellupse modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @for (int k = 0; k < Model._AllFeeds[i]._GroupMembers.Count; k++)
+                                        {
+                                            if (k <= 3)
+                                            {
+                                                <img src="@Model._AllFeeds[i]._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i]._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                                            }
+                                        }
+
+                                    </a>
+                                    @if (Model._AllFeeds[i]._GroupMembers.Count > 3)
+                                    {
+                                        <span>+@(Model._AllFeeds[i].SharedFeed._GroupMembers.Count - 3) other</span>
+                                    }
+                                </span>
+
+                            }
+
+                            //if (Model.loginInfo.Count > 0)
+                            //{
+                            //    if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                            //    {
+                            <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                @if (Model._AllFeeds[i].IsFollow == "1")
+                                {
+                                    <input type="checkbox" checked class="cr_input">
+                                    <b class="cr_default bold4">Follow</b>
+                                    <b class="cr_active bold4">Unfollow</b>
+                                }
+                                else
+                                {
+                                    <input type="checkbox" class="cr_input">
+                                    <b class="cr_default bold4">Follow</b>
+                                    <b class="cr_active bold4">Unfollow</b>
+                                }
+                            </span>
+                            @*}
+                                }*@
+                        }
+
+
+                        @if (Model._AllFeeds[i].AdFeedID > 0)
+                        {
+                            <div class="">
+                                Advertisement
+                            </div>
+                        }
+                        @*else
+                            {
+                                <div class="post_time">
+                                    @Model._AllFeeds[i].TimeOfPost
+                                </div>
+                            }*@
+
+
+
+
+                    </div>
+                    <div class="header_right  mw50px center-align">
+                        <a class="blackicon d-block  EventsOnFeeds" FeedChannelID="@Model._AllFeeds[i].FeedChannelID" NotificationsAllowed="@Model._AllFeeds[i].NotificationsAllowed" SavePost="@Model._AllFeeds[i].SavedCount" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID" FeedByFeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" Visible="@Model._AllFeeds[i].Visible" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ObjectType="@Model._AllFeeds[i].ObjectType" FeedID="@Model._AllFeeds[i].FeedID"><i class="material-icons"> more_horiz </i></a>
+                    </div>
+
+                </div>
+
+                @if (Model._AllFeeds[i].FeedText != "")
+                {
+                    <div class="post-text-container seemore_container">
+                        <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                        <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                    </div>
+
+                }
+
+                @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "JSON")
+                {
+                    if (Model._AllFeeds[i].SharedFeed.FeedText_Json._ListKeys.Count > 0)
+                    {
+                        <div class="post-content  modal-trigger" data-target="commentwithpost">
+                            @if (Model._AllFeeds[i].FeedText != "")
+                            {
+                                <div class="post-text-container seemore_container">
+                                    <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                                    <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                                </div>
+                            }
+                            <div class="mypost postwithgroup" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                <div class="header-primary">
+                                    <div class="header_left mw50px center-align">
+                                        <a href="#userprofile" class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].SharedFeed.ApplicationLogo" alt_firstleter="@Model._AllFeeds[i].SharedFeed.ApplicationDescription.Trim().Substring(0, 1)" class="box35px mw35px" /></a>
+                                    </div>
+                                    <div class="header_center  mw50px_50px-adj d-flex aligntop">
+                                        <span class="post_user_name">@Model._AllFeeds[i].SharedFeed.ApplicationDescription</span>
+
+                                        @if (Model._AllFeeds[i].SharedFeed._GroupMembers.Count > 0)
+                                        {
+                                            <span class="post_group">
+                                                <a href="#invitefriends" class="imgellupse modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                    @for (int k = 0; k < Model._AllFeeds[i].SharedFeed._GroupMembers.Count; k++)
+                                                    {
+                                                        if (k <= 3)
+                                                        {
+                                                            <img src="@Model._AllFeeds[i].SharedFeed._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i].SharedFeed._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                                                        }
+
+
+                                                    }
+
+                                                </a>
+                                                @if (Model._AllFeeds[i].SharedFeed._GroupMembers.Count > 3)
+                                                {
+                                                    <span>+@(Model._AllFeeds[i].SharedFeed._GroupMembers.Count - 3) other</span>
+                                                }
+                                            </span>
+
+                                        }
+
+
+
+
+                                        @if (Model._AllFeeds[i].SharedFeed.AdFeedID > 0)
+                                        {
+                                            <div class="">
+                                                Advertisement
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="post_time">
+                                                @Model._AllFeeds[i].SharedFeed.TimeOfPost
+                                            </div>
+                                        }
+
+                                    </div>
+                                    @*<div class="header_right  mw50px center-align">
+                                            <a class="blackicon d-block EventsOnFeeds" NotificationsAllowed="@Model._AllFeeds[i].NotificationsAllowed" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID" FeedByFeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ObjectType="@Model._AllFeeds[i].SharedFeed.ObjectType" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"><i class="material-icons"> more_horiz </i></a>
+                                        </div>*@
+
+                                </div>
+
+                                <div class="post-content">
+                                    <div class="responseive">
+                                        <table class="grd1 first_td_bold  last-td-right-align padding8px-15px_td">
+                                            @for (int j = 0; j < Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues.Count; j++)
+                                            {
+                                                if (Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values != "")
+                                                {
+                                                    <tr>
+                                                        <td> @Model._AllFeeds[i].SharedFeed.FeedText_Json._ListKeys[j].Keys</td>
+                                                        <td>
+
+                                                            @if (Model._AllFeeds[i].SharedFeed.FeedText_Json._ListKeys[j].Keys.Contains("mobile"))
+                                                            {
+                                                                <a href="tel:@Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values" class="relative waves-effect brds5px waves-light z1">@Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values</a>
+                                                            }
+                                                            else if (Model._AllFeeds[i].SharedFeed.FeedText_Json._ListKeys[j].Keys.Contains("mail"))
+                                                            {
+                                                                <a href="mailto:@Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values" class="relative waves-effect brds5px waves-light z1">@Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values</a>
+                                                            }
+                                                            else
+                                                            {
+                                                                @Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values
+                                                            }
+
+                                                        </td>
+                                                    </tr>
+                                                }
+
+
+                                            }
+                                            @*@Model._AllFeeds[i].SharedFeed.FeedText_Json._ListValues[j].values*@
+
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+
+                        </div>
+
+                    }
+                }
+                <div class="post-content">
+
+                    <div class="mypost postwithgroup" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                        <div class="header-primary">
+                            <div class="header_left mw50px center-align">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedChannelTitle != "" && Model._AllFeeds[i].SharedFeed.FeedChannelTitle != null)
+                                {
+                                    <a class="userprofile gotoprofile"
+                                        FeedChannelParticiapntTypeID="@Model._AllFeeds[i].SharedFeed.FeedChannelParticiapntTypeID" 
+                                       FeedChannelTitle="@Model._AllFeeds[i].SharedFeed.FeedChannelTitle"
+                                        contactid="" 
+                                       ChannelID="@Model._AllFeeds[i].FeedChannelID">
+                                <img src="@Model._AllFeeds[i].SharedFeed.FeedChannel_Img" 
+                                     alt_firstleter="@Model._AllFeeds[i].SharedFeed.FeedChannelTitle.Trim().Substring(0, 1)" /></a>
+                                }
+                                else
+                                {
+                                    <a class="userprofile gotoprofile" 
+                                       FeedChannelParticiapntTypeID="@Model._AllFeeds[i].SharedFeed.FeedChannelParticiapntTypeID" 
+                                       FeedChannelTitle="@Model._AllFeeds[i].SharedFeed.FeedChannelTitle" 
+                                       contactid="" 
+                                       ChannelID="@Model._AllFeeds[i].FeedChannelID"><img src="@Model._AllFeeds[i].SharedFeed.FeedChannel_Img" alt_firstleter="G" /></a>
+                                }
+
+                            </div>
+                            <div class="header_center  mw50px_50px-adj d-flex aligntop">
+
+
+                                @if (Model._AllFeeds[i].SharedFeed.FeedTagString != "" && Model._AllFeeds[i].SharedFeed.FeedTagString != null)
+                                {
+                                    <a href="#!" class="imgellupse c_black bold" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <span>@Html.Raw(@Model._AllFeeds[i].SharedFeed.FeedTagString.Replace("[" + Model._AllFeeds[i].FeelingIcon + "]", "<img src='" + Model._AllFeeds[i].SharedFeed.FeelingIcon + "' height='15' width='15'>"))</span>
+                                        @*@if (Model.loginInfo.Count > 0)
+                                            {
+                                                if (Model._AllFeeds[i].SharedFeed.FeedByContactid != Model.loginInfo[0].ContactID)
+                                                {*@
+                                        <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].SharedFeed.IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID">
+
+                                            @if (Model._AllFeeds[i].SharedFeed.IsFollow == "1")
+                                            {
+                                                <input type="checkbox" checked class="cr_input">
+                                                <b class="cr_default bold4">Follow</b>
+                                                <b class="cr_active bold4">Unfollow</b>
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" class="cr_input">
+                                                <b class="cr_default bold4">Follow</b>
+                                                <b class="cr_active bold4">Unfollow</b>
+                                            }
+                                        </span>
+                                        @*}
+                                            }*@
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="post_user_name gotoprofile" contactid="@Model._AllFeeds[i].SharedFeed.FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].SharedFeed.FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" ChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">@Model._AllFeeds[i].SharedFeed.FeedByContact_Name</span>
+                                    if (Model._AllFeeds[i].SharedFeed.FeedTagString == "")
+                                    {
+                                        <span class="post_group d-flex alignv"><a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+                                @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedChannelTitleGoTo)</span>
+                                    }
+                                    else
+                                    {
+                                        <span><a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+                                @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedChannelTitleGoTo)</span>
+                                    }
+
+                                    if (Model._AllFeeds[i].SharedFeed._GroupMembers != null)
+                                    {
+                                        if (Model._AllFeeds[i].SharedFeed._GroupMembers.Count > 0)
+                                        {
+                                            <span class="post_group">
+                                                <a href="#invitefriends" class="imgellupse modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                    @for (int k = 0; k < Model._AllFeeds[i].SharedFeed._GroupMembers.Count; k++)
+                                                    {
+                                                        if (k <= 3)
+                                                        {
+                                                            <img src="@Model._AllFeeds[i].SharedFeed._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i].SharedFeed._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                                                        }
+
+
+                                                    }
+
+                                                </a>
+                                                @if (Model._AllFeeds[i].SharedFeed._GroupMembers.Count > 3)
+                                                {
+                                                    <span>+@(Model._AllFeeds[i].SharedFeed._GroupMembers.Count - 3) other</span>
+
+                                                }
+                                            </span>
+
+                                        }
+                                    }
+                                    //if (Model.loginInfo.Count > 0)
+                                    //{
+                                    //    if (Model._AllFeeds[i].SharedFeed.FeedByContactid != Model.loginInfo[0].ContactID)
+                                    //    {
+                                    <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].SharedFeed.IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID">
+                                        @if (Model._AllFeeds[i].SharedFeed.IsFollow == "1")
+                                        {
+                                            <input type="checkbox" checked class="cr_input">
+                                            <b class="cr_default bold4">Follow</b>
+                                            <b class="cr_active bold4">Unfollow</b>
+                                        }
+                                        else
+                                        {
+                                            <input type="checkbox" class="cr_input">
+                                            <b class="cr_default bold4">Follow</b>
+                                            <b class="cr_active bold4">Unfollow</b>
+                                        }
+                                    </span>
+                                    @*}
+                                        }*@
+
+
+                                }
+
+
+
+
+
+                                @if (Model._AllFeeds[i].SharedFeed.AdFeedID > 0)
+                                {
+                                    <div class="">
+                                        Advertisement
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="post_time">
+                                        @Model._AllFeeds[i].SharedFeed.TimeOfPost
+                                    </div>
+                                }
+
+
+                            </div>
+                            @*<div class="header_right  mw50px center-align">
+                                    <a class="blackicon d-block EventsOnFeeds" NotificationsAllowed="@Model._AllFeeds[i].NotificationsAllowed" SavePost="@Model._AllFeeds[i].SavedCount" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID" FeedByFeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ObjectType="@Model._AllFeeds[i].SharedFeed.ObjectType" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"><i class="material-icons"> more_horiz </i></a>
+                                </div>*@
+
+                        </div>
+                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Text" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "HTML" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Life Event")
+                        {
+
+
+                            <div class="post-content GetCommentByFeedID" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedText != "")
+                                {
+                                    if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "HTML" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Life Event")
+                                    {
+                                        @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)
+                                    }
+                                    else
+                                    {
+                                        <div class="post-text-container seemore_container">
+                                            <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
+                                            <div class="seemore_btn c_blue bold  brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+
+                                        </div>
+                                    }
+
+                                }
+
+                            </div>
+
+
+
+                        }
+                        //else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Media" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Recommend" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Photo" || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Stream")
+                        else if (Model._AllFeeds[i].SharedFeed.MediaShow)
+                        {
+
+
+                            <div class="post-content">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedText != "")
+                                {
+                                    <div class="post-text-container seemore_container">
+                                        <div class="post-text seemore_text" FeedID="@Model._AllFeeds[i].FeedID" seemore_dotpoint="3" seemore_maxheight="72">    @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
+                                        <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                                    </div>
+                                }
+
+                                <div class="uploadimages" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+
+                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                    {
+                                        foreach (var item in Model._AllFeeds[i].SharedFeed._FeedObjectFilePath)
+                                        {
+                                            if (item.FeedObjectType == "Photo")
+                                            {
+                                                <a class="postdoc opensinglefeed" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedObjectType="@item.FeedObjectType" ObjectCount="@Model._AllFeeds[i].SharedFeed.PhotoCount" tgclass="" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                    <img src="@item.FeedObjectFilePath">
+                                                </a>
+                                            }
+                                            else if (item.FeedObjectType == "Video Clip" || item.FeedObjectType == "Live Stream" || item.FeedObjectType == "Short Videos")
+                                            {
+                                                <div class="postdoc " tgclass="">
+                                                    @*opensinglefeed" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"*@
+
+                                                    <div FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedObjectType="@item.FeedObjectType" ObjectCount="@Model._AllFeeds[i].SharedFeed.VideoCount" id="video_@item.ObjectID" videoselfposter="@item.VideoImagePath" video_reciever_self="@item.FeedObjectFilePath">
+
+                                                        <a href="#!" class="opensinglefeed absolute topleft0px wh100 z1" ObjectID="@item.ObjectID" FeedObjectType="@item.FeedObjectType" ObjectCount="@Model._AllFeeds[i].SharedFeed.VideoCount" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"></a>
+                                                        <img src="@item.VideoImagePath" class="videoposter" />
+                                                        <div class="absolute bottomright0px padding10px">
+                                                            <div class="cr_toggle white-text box35px circle point-flex waves-effect waves-light">
+                                                                <input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default">
+                                                                    <i class="material-icons vam">volume_off</i>
+                                                                </div><div class="cr_active"><i class="material-icons vam">volume_up</i></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="absolute videoselfloader d-none bottomleft0px padding10px">
+                                                            <div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light">
+                                                                <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+                                                            </div>
+                                                        </div>
+                                                        <div class="afterwatchedControls z4 bg_tran_black wh100 absolute topleft0px">
+                                                            <div class="d-flex  point-flex wh100">
+                                                                <div class="d-flex">
+                                                                    <a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                                        <i class="material-icons mauto box50px circle border1pxinherit point-flex">ondemand_video</i>
+                                                                        <div class="f15px">More Videos Watch</div>
+                                                                    </a>
+                                                                    <a class="d-inline videowatchagain padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                                        <i class="material-icons mauto box50px circle point-flex border1pxinherit">replay</i>
+                                                                        <div class="f15px">Watch again</div>
+                                                                    </a>
+                                                                    <a href="#sharepost" FeedText="@Model._AllFeeds[i].FeedText" ObjectTypeSrc="@item.FeedObjectFilePath" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID" class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px  modal-trigger ShareFeed">
+                                                                        <i class="material-icons mauto box50px circle point-flex border1pxinherit">share</i>
+                                                                        <div class="f15px">Share</div>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        @*<div FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" id="video_@item.ObjectID" video_reciever_self="@item.FeedObjectFilePath">
+                                                                <a href="#!" class="opensinglefeed absolute topleft0px wh100 z1" FeedID="@Model._AllFeeds[i].FeedID"></a>
+                                                                <div class="absolute bottomright0px padding10px"><div class="cr_toggle white-text box35px circle point-flex waves-effect waves-light"><input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default"><i class="material-icons vam">volume_off</i></div><div class="cr_active"><i class="material-icons vam">volume_up</i></div></div></div>
+                                                                <div class="absolute videoselfloader d-none bottomleft0px padding10px"><div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></div></div>
+                                                                <div class="afterwatchedControls z4 bg_tran_black wh100 absolute topleft0px"><div class="d-flex  point-flex wh100"><div class="d-flex"><a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px"><i class="material-icons mauto box50px circle border1pxinherit point-flex">ondemand_video</i><div class="f15px">More Videos Watch</div></a><a class="d-inline videowatchagain padding5px center-align w80px mw100px white-text waves-effect brds5px"><i class="material-icons mauto box50px circle point-flex border1pxinherit">replay</i><div class="f15px">Watch again</div></a><a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px"><i class="material-icons mauto box50px circle point-flex border1pxinherit">share</i><div class="f15px">Share</div></a></div></div></div>
+                                                            </div>*@
+                                                    </div>
+                                                </div>
+
+                                            }
+                                            else if (item.FeedObjectType == "Audio Clip")
+                                            {
+
+
+                                                <div class="w100 fg1 relative onselfDiscoaudio ">
+                                                    <div class="discolight z1"></div>
+                                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectType != "Photo")
+                                                    {
+                                                        <div class="relative grdrainbow">
+                                                            <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                                                        </div>
+                                                    }
+                                                    <div class="d-flex alignv absolute z4 audioSelf_Valuebox w100 bg_trns_b_t_exlight  padding5px  bottomleft0px">
+                                                        <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden white  box50px mw50px getaudioselfvalue" audio_reciever_self="@item.FeedObjectFilePath">
+                                                            <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                                            <!--<div class="timeline_bar_self_play"></div>-->
+                                                        </a>
+                                                        <div class="fg1 white-text">
+                                                            <div class="d-flex alignv f14px padding5pxtb">
+                                                                <div class="bold4 fg1 f15px text_ellipse1lines">@item.FileName</div>
+                                                                <div class="d-flex alignv whitespace_nowrap mr10px"><span class="audioself-currentime mr5px">00:00</span>  <span> / </span>  <span class="audioself-duration ml5px">  00:00 </span></div>
+                                                            </div>
+                                                            <div class="d-flex alignv">
+
+                                                                <div class="rangeslider mr10px onvalue_range"><div class="range_timeline"></div><input type="range" class="range_striker audioself-range" min="0" max="100" value="0"></div>
+                                                                <div class="center-align  mr10px mw25px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                                                    {
+                                                                        <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedObjectTypeID="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count-1].FeedObjectTypeID">
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedObjectTypeID="13">
+                                                                    }
+                                                                    <div class="cr_default">
+                                                                        <div class="box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                                                            <i class="material-icons f17px">playlist_add </i>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="cr_active">
+                                                                        <div class="box25px mw25px  blue-text  circle point-flex">
+                                                                            <i class="material-icons f17px">playlist_add_check </i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="center-align  mw25px mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                                                    <input type="checkbox" class="cr_input Addqueue" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                                    <div class="cr_default">
+                                                                        <div class="box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                                                            <i class="material-icons f17px">queue </i>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="cr_active">
+                                                                        <div class="box25px mw25px  blue-text   circle point-flex">
+                                                                            <i class="material-icons f17px">queue_music </i>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+
+
+                                            }
+                                        }
+                                    }
+                                </div>
+
+                            </div>
+
+
+                        }
+                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc")
+                        {
+
+
+                            <div class="post-content">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedText != "")
+                                {
+
+                                    <div class="post-text-container seemore_container">
+                                        <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">    @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
+                                        <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                                    </div>
+                                }
+                                <div class="fileviewer" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                    {
+                                        foreach (var item in Model._AllFeeds[i].SharedFeed._FeedObjectFilePath)
+                                        {
+                                                <a href="#!" fileUrl="@item.FeedObjectFilePath" FeedObjectAccessTypeiD="@item.FeedObjectAccessTypeiD" class="paddding5px12px bged d-flex alignv DownloadDocFile">
+
+                                                    <i class="fa fa-2x fa-file-image-o"></i>
+                                                    <div class="fg1 ml10px">
+                                                        <div class="f13px c_light_black">IMAGE</div>
+                                                        <div class="f15px c_black">@item.FileName</div>
+                                                    </div>
+
+                                                </a>
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+
+                        }
+                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip")
+                        {
+                            <div class="post-content">
+
+                                <div class="w100 fg1 relative onselfDiscoaudio ">
+                                    <div class="discolight z1"></div>
+                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectType != "Photo")
+                                    {
+                                        <div class="relative grdrainbow">
+                                            <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                                        </div>
+                                    }
+                                    <div class="d-flex alignv absolute z4 audioSelf_Valuebox w100 bg_trns_b_t_exlight  padding5px  bottomleft0px">
+                                        @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden white  box50px mw50px getaudioselfvalue" audio_reciever_self="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath.Replace(" ","+")">
+                                                <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                                <!--<div class="timeline_bar_self_play"></div>-->
+                                            </a>
+
+                                        }
+
+                                        <div class="fg1 white-text">
+                                            <div class="d-flex alignv f14px padding5pxtb">
+                                                <div class="bold4 fg1 f15px text_ellipse1lines">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName </div>
+                                                <div class="d-flex alignv whitespace_nowrap mr10px"><span class="audioself-currentime mr5px">00:00</span>  <span> / </span>  <span class="audioself-duration ml5px">  00:00 </span></div>
+                                            </div>
+                                            <div class="d-flex alignv">
+
+                                                <div class="rangeslider mr10px onvalue_range"><div class="range_timeline"></div><input type="range" class="range_striker audioself-range" min="0" max="100" value="0"></div>
+                                                <div class="center-align  mr10px mw25px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedObjectTypeID="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count-1].FeedObjectTypeID">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedObjectTypeID="13">
+                                                    }
+                                                    <div class="cr_default">
+                                                        <div class=" box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                                            <i class="material-icons f17px">playlist_add </i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="cr_active">
+                                                        <div class=" box25px mw25px  blue-text  circle point-flex">
+                                                            <i class="material-icons f17px">playlist_add_check </i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="center-align  mw25px mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                                    <input type="checkbox" class="cr_input Addqueue" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                    <div class="cr_default">
+                                                        <div class=" box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                                            <i class="material-icons f17px">queue </i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="cr_active">
+                                                        <div class=" box25px mw25px  blue-text   circle point-flex">
+                                                            <i class="material-icons f17px">queue_music </i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="audioplayer pointer_none w100 fg1">
+
+                                    @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectType != "Photo")
+                                    {
+                                        <div class="relative">
+                                            <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                                        </div>
+                                    }
+                                    <div class="audio_actionbox">
+
+                                        <div class="feedaudiocontrol">
+                                            <a href="#!" class="feedpplaytbn waves-effect"><i class="fa fa-refresh fa-spin"></i></a>
+                                            <div class="fg1">
+                                                <div class="feedauidoname text_ellipse1lines">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName </div>
+                                                <div class="d-flex alignv">
+                                                    <div class="feedaudiotime"><span class="feedaudio_ct">00:00</span> /  <span class="feedauido_du">00:00 </span></div>
+                                                    <div class="rangeslider feedaudio_range"><div class="range_timeline"></div><input type="range" class="range_striker" min="0" max="100" value="0"></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <audio src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath.Replace(" ","+")" class="audioplayerfeed" onloadeddata="fa_onloadeddata();"></audio>
+                                        }
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+
+                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Poll" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails!=null)
+                        {
+
+                            <div class="post-content">
+                                <div class="paddinglr10px">
+                                    <div class="col s12 SelectEventFeed" ActivityTypeID="1" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID">
+                                        <div class="row mb0">
+                                            <img src="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityImagePath" class="coversize vam w100">
+                                            <div class="d-flex bged paddding5px12px">
+                                                <span class="c_light_black fg1 d-flex alignv f17px">@Html.Raw(@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDescription) </span>
+                                                @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.PaidActivity == "True")
+                                                {
+                                                    <div class="chip mzero whitespace_nowrap bgfff">
+                                                        <i class="fa fa-inr mr5px"></i>
+                                                        <span class="c_black f20px">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ParticipationAmount</span>
+                                                    </div>
+                                                }
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col s12">
+                                        <div class="f15px mtb5px">@Html.Raw(@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails)</div>
+                                        <fieldset class="roboto ">
+                                            <legend> <i class="fa fa-question-o"></i> </legend>
+                                            <div class="c_black mtb5px bold f17px">@Html.Raw(@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityQuestion)</div>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col s12 ">
+                                        @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails !=null && Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions.Count > 0)
+                                        {
+                                            for (int j = 0; j < Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions.Count; j++)
+                                            {
+                                                <div class="mb12">
+                                                    <div class="d-flex alignv paddingleft5px">
+                                                        <div class="crbox fg1 left-align padddingno activeno cr_iconleft ">
+                                                            @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPastEvent == "0")
+                                                            {
+                                                                if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AllowMultipleAnswers == "True")
+                                                                {
+                                                                    if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                                    {
+                                                                        <input type="checkbox" class="PollOptionCheck" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input type="checkbox" class="PollOptionCheck" value="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" checked ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                                    {
+                                                                        <input type="radio" name="option-@Model._AllFeeds[i].FeedID" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" class="PollOptionCheck" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input type="radio" checked value="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" name="option-@Model._AllFeeds[i].FeedID" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" class="PollOptionCheck" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                                    }
+                                                                }
+                                                            }
+
+
+                                                            @*<input type="checkbox" class="PollOptionCheck" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ActivityID">
+
+                                                                }
+                                                                else
+                                                                {
+                                                                <input type="radio" name="option-@Model._AllFeeds[i].FeedID" class="PollOptionCheck" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ActivityID">*@
+
+
+
+                                                            <div class="cr_content paddingl35px">
+
+                                                                <div class="border1pxf1 brds5px d-flex alignv   fg1 padding5px padding12pxtb relative">
+
+                                                                    @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].Winner == "True")
+                                                                    {
+                                                                        <canvas class="back_loadstatus bglightgreen_ex" width-percentage="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ResponsePercentage"></canvas>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <canvas class="back_loadstatus" width-percentage="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ResponsePercentage"></canvas>
+                                                                    }
+
+
+                                                                    <div class="border_none shadow_none padding12pxlr-im fg1 mb0-im f14px z1 relative"> @Html.Raw(@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionText)</div>
+
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+                                                        @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID == loginInfo[0].FeedChannelID)
+                                                        {
+                                                            <a optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" class="f18px c_light_black ml5px linkactive DeleteOption"><i class="material-icons vam">close</i></a>
+                                                        }
+
+                                                    </div>
+                                                    @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ResponseCount != "0")
+                                                    {
+                                                        <a href="#pollvoter_explorer" class="paddingl35px d-flex alignv modal-trigger GetAllReactions" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].FeedChannelID" optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID" FeedID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID">
+                                                            @foreach (var item in Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j]._PollOptionReaction)
+                                                            {
+                                                                <img src="@item.ProfilePic" class="vam mr8px circle mw25px w25px f15px_after" alt_firstleter="@item.FeedChannelTitle.Trim().Substring(0, 1)" height="25" width="25">
+                                                            }
+                                                            <div class="c_black f13px"> <span>@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].ResponseCount</span> Voter(s)</div>
+                                                        </a>
+                                                    }
+
+
+                                                </div>
+                                            }
+                                        }
+                                        @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AddOptionbyOthers == "True" && Model._AllFeeds[i]._ActivityPollDetails.IsPastEvent == "0")
+                                        {
+                                            <div class="paddingleft5px mb12" tg_on_off>
+                                                <div class="off_switch">
+                                                    <div class="d-flex alignv paddingleft5px mb12">
+                                                        <div class="border1pxf1 brds5px d-flex alignv  padding5px fg1">
+                                                            <input type="text" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" placeholder="Add Option" class="border_none shadow_none padding12pxlr-im fg1 mb0-im InputTextOption">
+                                                            <a FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" SharedFeedID="@Model._AllFeeds[i].SharedFeed.FeedID" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" class="btn-small blue shadow_none tg_on_off waves-effect AddPollActivity">Add</a>
+                                                        </div>
+                                                        <a class="f18px c_light_black ml5px linkactive tg_on_off"><i class="material-icons vam">close</i></a>
+                                                    </div>
+                                                </div>
+                                                <div class="paddinglr33px brds5px d-flex alignv   fg1 on_switch">
+                                                    <a ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" class="borderdashed_1pxed brds5px c_light_black nobg btn btn_smt padding12pxlr-im fg1 mb0-im waves-effect waves-light d-block tg_on_off"> + Add a poll option</a>
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        }
+                        else if ((Model._AllFeeds[i].SharedFeed.FeedObjectType == "Event"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Appointments"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Get Together"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Party"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Watch Party")
+                            && Model._AllFeeds[i].SharedFeed._ActivityPollDetails!=null
+
+                            )
+                        {
+
+
+                            <div class="post-content">
+                                <div class="row mzero">
+                                    <div class="col s12 paddingno">
+
+                                        <div class="card bgfff mzero shadow_none SelectEventFeed" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" ActivityTypeID="2" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID">
+                                            <div class="card-content white-text padddingno">
+                                                <img src="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityImagePath" height="200" class="w100 vam coversize" id="ImageLink">
+                                            </div>
+
+                                            <div class="d-flex aligntop grey lighten-5 padding5px10px">
+                                                <div class="fg1">
+                                                    @*<div class="f15px c_red bold ">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.EventWeekName, @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.EventStartDate</div>*@
+                                                    <div class="f15px c_red bold ">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.EventDateTime</div>
+
+                                                    <div class="c_black f14px bold">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails</div>
+
+                                                    <div class="my_text-ellips f15px c_light_black">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDescription</div>
+                                                    <div class="c_light_black  my_text-ellips f13px">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.Went</div>
+                                                </div>
+                                                <span class="f14px mt5 black-text bold border1pxinherit padding5px brds5px mw80px center-align">@Model._AllFeeds[i].SharedFeed.FeedObjectType</span>
+                                            </div>
+                                        </div>
+                                        <div class="col s12 padding5pxtb">
+                                            @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPastEvent == "0")
+                                            {
+                                                <div class="c_black bold   f14px">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityQuestion</div>
+                                                for (int j = 0; j < Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions.Count; j++)
+                                                {
+                                                    <div class="col s6">
+                                                        <div class="cr_toggle d-flex alignv">
+                                                            @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AllowMultipleAnswers == "True" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "1")
+                                                            {
+                                                                <input type="checkbox" checked value="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                            }
+                                                            else if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AllowMultipleAnswers == "True" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                            {
+                                                                <input type="checkbox" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                            }
+                                                            else if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AllowMultipleAnswers == "False" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "1")
+                                                            {
+                                                                <input type="radio" checked value="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" name="Option-@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                            }
+                                                            else if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AllowMultipleAnswers == "False" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                            {
+                                                                <input type="radio" name="Option-@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID">
+                                                            }
+
+                                                            <div class="cr_default"><span class="material-icons f17px text-lighten-3 vam grey-text"> radio_button_checked</span></div>
+                                                            <div class="cr_active"><span class="material-icons f17px blue-text vam"> radio_button_checked</span></div>
+                                                            <div class="bold ml5px f13px">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails._PollOptions[j].OptionText</div>
+                                                        </div>
+                                                    </div>
+                                                }
+
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio")
+                        {
+                            <div class="post-content">@Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
+                        }
+                        else if ((Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Meeting"
+                             || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Event"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Event")
+                            && Model._AllFeeds[i].SharedFeed._ActivityPollDetails!=null
+                            )
+                        {
+                            <div class="post-content">
+
+                                <img src="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityImagePath" class="w100 coversize vam SelectEventFeed" ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID" ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID" FeedChannelID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.FeedID">
+
+
+                                <div class="padding10px">
+                                    <div class="red-text f15px bold"> @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.EventDateTime </div>
+                                    <div class="f20px black-text bold_ex">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails</div>
+                                    <div class="grey-text f15px"> @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeName @*<span class="withdot_before"> @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ParticipationAmount</span>*@ </div>
+                                    <div class="center-align">
+                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Event"
+                                        || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Event")
+
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID == loginInfo[0].FeedChannelID)
+                                            {
+                                                <a href="#!"
+                                                   IsPassword="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPassword"
+                                                   ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID"
+                                                   ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID"
+                                                   Admin="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID"
+                                                   ActivityDetails="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails"
+                                                   Attendees="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.Attendees"
+                                                   CoHosts="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.CoHosts"
+                                                   FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"
+                                                   class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Start Live</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="#!"
+                                                   IsPassword="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPassword"
+                                                   ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID"
+                                                   ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID"
+                                                   Admin="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID"
+                                                   ActivityDetails="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails"
+                                                   Attendees="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.Attendees"
+                                                   CoHosts="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.CoHosts"
+                                                   FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"
+                                                   class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Join Live</a>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <a href="#!"
+                                               IsPassword="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPassword"
+                                               ActivityTypeID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeID"
+                                               ActivityID="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityID"
+                                               Admin="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID"
+                                               ActivityDetails="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails"
+                                               Attendees="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.Attendees"
+                                               CoHosts="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.CoHosts"
+                                               FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"
+                                               class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Join Meeting</a>
+                                        }
+                                        @*<a href="#!" Admin="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID" ActivityDetails="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails" Attendees="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.Attendees" CoHosts="@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.CoHosts" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Join Meeting  </a>*@
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Webshare")
+                        {
+
+                            <div class="post-content">
+                                @if (Model._AllFeeds[i].SharedFeed.FeedText != "")
+                                {
+                                    <div class="post-text-container seemore_container">
+                                        <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">  @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
+                                        <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                                    </div>
+                                }
+
+
+                                @if (Model._AllFeeds[i].SharedFeed._SharedLinkRecord != null && Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkURL != "")
+                                {
+                                    @*intent://opencamera#Intent;scheme=https;package=org.wikipedia;action=android.intent.action.SEND;S.android.intent.extra.REFERRER_NAME=https%3A%2F%2Fwww.google.pt;launchFlags=0x8080000;end*@
+                                    @*<a href="@Model._AllFeeds[i]._SharedLinkRecord.LinkURL" target="gravine_browser">*@
+                                    <div class="relative">
+                                        <a href="intent://@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkURL#Intent;scheme=https;open=sharedlink;package=org.wikipedia;action=android.intent.action.SEND;S.android.intent.extra.REFERRER_NAME=https%3A%2F%2Fwww.google.pt;launchFlags=0x8080000;end" class="FeedLinkClick">
+                                            @*class="openapplinks"*@
+                                            <div class="row mzero" Website="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.WebsiteURL" WebsiteTitle="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkTitle" post_url="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkURL" description="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkDescription">
+                                                <div class="col s12 paddingno">
+                                                    <div class="card bgfff mzero shadow_none">
+                                                        <div class="card-content white-text padddingno">
+                                                            @if (Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkImagePath != "")
+                                                            {
+                                                                <img src="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkImagePath" class="w100 vam coversize" id="ImageLink">
+                                                            }
+
+
+
+                                                        </div>
+                                                        <div class="card-action bged padding10px mh82px">
+                                                            <div class="c_light_black f13px">@Html.Raw(@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.WebsiteName)</div>
+                                                            <div class="c_black bold_ex text_ellipse2lines">@Html.Raw(@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.LinkTitle)</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#sharelinkinfo" FeedID="@Model._AllFeeds[i].SharedFeed._SharedLinkRecord.FeedID" class="cardaction_line_btn modal-trigger GetAllWebShare_Info"><i class="fa fa-info"></i> </a>
+                                    </div>
+                                }
+
+
+
+                            </div>
+
+                        }
+                        else
+                        {
+                            if (Model._AllFeeds[i].SharedFeed.FeedText != "")
+                            {
+                                <div class="post-content">
+
+
+                                    @Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)
+
+
+
+                                </div>
+                            }
+
+                        }
+                        <div class="post_feedback FeedClick 1">
+                            <div class="reactions" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" ObjectID="0">
+                                @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions != null)
+                                {
+                                    if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.CommentsCount > 0)
+                                    {
+                                        <a href="#!" class="feedback-response" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" style="display:flex">
+                                            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">
+
+                                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                    <span>
+                                                        <span class="imgellupse sm">
+                                                            @for (int k = 0; k < Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                            {
+                                                                if (k <= 2)
+                                                                {
+                                                                    <img src="@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+                                                                }
+
+                                                            }
+                                                        </span>
+                                                        <span class="likecounts c_13px c_black">@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vLikeCount</span>
+
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vCommentsCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vCommentsCount.</span>
+                                            }
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vShareCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vShareCount.</span>
+                                            }
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vSeenCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vSeenCount</span>
+                                            }
+
+                                        </a>
+                                    }
+                                    else if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.LikeCount > 0)
+                                    {
+                                        <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" CommentID="0" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" style="display:flex">
+                                            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">
+
+                                                @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                    <span>
+                                                        <span class="imgellupse sm">
+                                                            @for (int k = 0; k < Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                            {
+                                                                if (k <= 2)
+                                                                {
+                                                                    <img src="@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+                                                                }
+
+                                                            }
+                                                        </span>
+                                                        <span class="likecounts c_13px c_black">@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vLikeCount</span>
+
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vCommentsCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vCommentsCount.</span>
+                                            }
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vShareCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vShareCount.</span>
+                                            }
+                                            @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vSeenCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> @Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.vSeenCount</span>
+                                            }
+
+                                        </a>
+                                    }
+                                }
+                            </div>
+                            @*<div class="d-flex alignv bordertop1pxed paddinglr5px">
+                                    <span class="whitespace_nowrap black-text post-time">
+                                        <i class="fa fa-calendar fz_inherit mr5px"></i>@Model._AllFeeds[i].TimeOfPost
+                                    </span>
+                                    @if (CustomerAppId == Model._AllFeeds[i].SharedFeed.FeedByContactid)
+                                    {
+
+                                        <a href='#groupprivacy' ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" class='withdot_before modal-trigger linkactive whitespace_nowrap black-text f10px GetAllReactions' FeedID="@Model._AllFeeds[i].SharedFeed.FeedID" FeedVisibilityID="@Model._AllFeeds[i].SharedFeed.FeedVisibilityID">
+                                            <img src="@Model._AllFeeds[i].SharedFeed.FeedVisibilityIcon" class="coversize vam " height="15" width="15"> <i class="fa fa-caret-down"></i>
+                                        </a>
+
+                                    }
+                                    else
+                                    {
+                                        <a class='withdot_before  linkactive whitespace_nowrap black-text f10px'>
+                                            <img src="@Model._AllFeeds[i].SharedFeed.FeedVisibilityIcon" class="coversize vam " height="15" width="15">
+                                        </a>
+                                    }
+
+
+
+                                    <div class="feedback-btn">
+                                        @if (Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.MyLikeTypeID != "0")
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i].SharedFeed._Feed_Like_Reactions.MyLikeTypeID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" checked class="cr_input reactioninput">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="no_reaction" LikeTypeID="1" liketype="Post_Like" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" class="cr_input reactioninput">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+
+
+                                        <a href="#commentwithpost" class="comment-feedback-btn modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID"> <i class="fa fa-comment-o" aria-hidden="true"></i> </a>
+                                        <a href="#sharepost" class="share-feedback-btn modal-trigger ShareFeed" ApplicationLogo="@Model._AllFeeds[i].SharedFeed.ApplicationLogo" FeedText="@Model._AllFeeds[i].SharedFeed.FeedText" FeedObjectType="@Model._AllFeeds[i].SharedFeed.FeedObjectType" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                            <canvas class="grpv-icons grpv-share coversize vam black" height="25" width="25"></canvas>
+                                        </a>
+                                        <a href="#!" class="gotofeedsgroup" type="Feed" ParticipantTypeID="@Model._AllFeeds[i].SharedFeed.FeedByParticipantTypeID" FeedChannelBanner="@Model._AllFeeds[i].SharedFeed.FeedByContact_Banner" FeedChannelID="@Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID" feedchannellogo="@Model._AllFeeds[i].SharedFeed.FeedByContact_Img" feedchanneltitle="@Model._AllFeeds[i].SharedFeed.FeedByContact_Name" feedchannelgroupid="@Model._AllFeeds[i].SharedFeed.FeedByContactid">
+                                            <canvas class="grpv-icons grpv-msg coversize vam black" height="20" width="20"></canvas>
+                                        </a>
+                                    </div>
+                                </div>*@
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="post_feedback FeedClick 2">
+                    <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.CommentsCount > 0)
+                        {
+                            <a href="#commentwithpost" class="feedback-response modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                    {
+                                        <span>
+                                            <span class="imgellupse sm">
+                                                @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                {
+                                                    if (k <= 2)
+                                                    {
+                                                        <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+
+                                                    }
+
+                                                }
+                                            </span>
+                                            <span class="likecounts c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                        </span>
+                                    }
+
+                                </div>
+
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                }
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                }
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                }
+
+                            </a>
+                        }
+                        else if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                        {
+                            <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" FeedID="@Model._AllFeeds[i].FeedID" CommentID="0" style="display:flex">
+                                <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                    {
+                                        <span>
+                                            <span class="imgellupse sm">
+                                                @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                {
+                                                    if (k <= 2)
+                                                    {
+
+                                                        @*if (Model._AllFeeds[i]._Feed_Likes._Feed_Like_Icons[k].CommentID == "0" && Model._AllFeeds[i]._Feed_Likes._Feed_Like_Icons[k].ObjectID == "0")
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._Feed_Likes._Feed_Like_Icons[k].FeedLikeIcon" class="vam">
+                                                            }*@
+
+                                                        <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+                                                    }
+
+                                                }
+                                            </span>
+                                            <span class="likecounts c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                        </span>
+                                    }
+
+                                </div>
+
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                }
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                }
+                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                {
+                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                }
+
+                            </a>
+                        }
+                    </div>
+                    <div class="d-flex alignv bordertop1pxed paddinglr5px">
+                        <span class="post-time">
+                            <i class="fa fa-clock-o fz_inherit mr5px"></i>@Model._AllFeeds[i].TimeOfPost
+                        </span>
+                        @if (CustomerAppId == Model._AllFeeds[i].FeedByContactid)
+                        {
+
+                            <a href='#groupprivacy' ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" class='withdot_before modal-trigger linkactive whitespace_nowrap black-text f10px  GetAllReactions' FeedID="@Model._AllFeeds[i].FeedID" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID">
+                                <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam ownprop" height="15" width="15"> <i class="fa fa-caret-down"></i>
+                            </a>
+
+                        }
+                        else
+                        {
+                            <a class='withdot_before  linkactive whitespace_nowrap black-text f10px'>
+                                <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam ownprop" height="15" width="15">
+                            </a>
+                        }
+                        <div class="feedback-btn">
+                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != "0")
+                            {
+                                <a href="#!" class="bold_ex  like_post useemojirection emojibox" ObjectID="0" reaction="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                    <div class="cr_toggle d-inline">
+                                        <input type="checkbox" checked class="cr_input reactioninput" CommentID="0" ObjectID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                    </div>
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="#!" class="bold_ex  like_post useemojirection emojibox" reaction="no_reaction" ObjectID="0" LikeTypeID="1" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                    <div class="cr_toggle d-inline">
+                                        <input type="checkbox" class="cr_input reactioninput" ObjectID="0" CommentID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                        <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                    </div>
+                                </a>
+                            }
+
+
+                            <a href="#commentwithpost" class="comment-feedback-btn modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID"> <i class="fa fa-comment-o" aria-hidden="true"></i> @*Comment*@ </a>
+                            @if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath != null)
+                            {
+                                if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                {
+                                    <a href="#sharepost" class="share-feedback-btn modal-trigger ShareFeed" FeedText="@Model._AllFeeds[i].SharedFeed.FeedText" ObjectTypeSrc="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" FeedObjectType="@Model._AllFeeds[i].SharedFeed.FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID"> <canvas class="grpv-icons grpv-share coversize vam black" height="25" width="25"></canvas> @*Share*@ </a>
+                                }
+                            }
+
+                            else
+                            {
+                                <a href="#sharepost" class="share-feedback-btn modal-trigger ShareFeed" FeedText="@Model._AllFeeds[i].SharedFeed.FeedText" ApplicationLogo="@Model._AllFeeds[i].SharedFeed.ApplicationLogo" FeedObjectType="@Model._AllFeeds[i].SharedFeed.FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID"><canvas class="grpv-icons grpv-share coversize vam black" height="25" width="25"></canvas> </a>
+                            }
+                            <a href="#!" class="gotofeedsgroup" type="Feed" ParticipantTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" FeedChannelBanner="@Model._AllFeeds[i].FeedByContact_Banner" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" feedchannellogo="@Model._AllFeeds[i].FeedByContact_Img" feedchanneltitle="@Model._AllFeeds[i].FeedByContact_Name" feedchannelgroupid="@Model._AllFeeds[i].FeedByContactid">
+                                <canvas class="grpv-icons grpv-msg coversize vam black" height="20" width="20"></canvas>
+                            </a>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="priviewcomments bordertop1pxed padding10px empty_hide">
+                    <div class="MainFeed_Comments" FeedID="@Model._AllFeeds[i].FeedID">
+                        @Html.Partial("_AllComments", Model._AllFeeds[i]._Feed_Comments)
+                    </div>
+
+                    @if (Model._AllFeeds[i]._Feed_Comments.Count > 0)
+                    {
+                        <div class="d-flex alignv">
+                            @if (loginInfo.Count > 0)
+                            {
+                                <img src="@loginInfo[0].image" alticonimg="user" height="40" width="40" class="mw40px coversize circle mr8px">
+                            }
+                            else
+                            {
+                                <img alticonimg="user" height="40" width="40" class="mw40px coversize circle mr8px">
+                            }
+                            <a href="#commentwithpost" FeedID="@Model._AllFeeds[i].FeedID" class="modal-trigger bged grey-text brds20px paddding5px12px d-flex fg1 alignv GetCommentByFeedID">
+                                <div class="fg1">Write a comment</div>
+                                <div class="material-icons center-align mw35px mt2">camera_alt</div>
+                                <div class="material-icons center-align mw35px">gif</div>
+                            </a>
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+
+
+        }
+        else
+        {
+             
+<div class="mypost postwithgroup mb5px w100" FeedID="@Model._AllFeeds[i].FeedID" FeedByContactid="@Model._AllFeeds[i].FeedByContactid" FeedByContact_Name="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" FeedbyFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+    <div class="d-block">
+    <div class="header-primary FeedClick mb8px">
+        <div class="header_left mw50px center-align">
+            @if (Model._AllFeeds[i].FeedObjectType != "JSON")
+            {
+                if (Model._AllFeeds[i].FeedChannelTitle.Trim() != "")
+                {
+                    <a class="userprofile gotoprofile" contactid="" 
+                       FeedChannelTitle="@Model._AllFeeds[i].FeedChannelTitle"
+                        FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" 
+                       ChannelID="@Model._AllFeeds[i].FeedChannelID">
+            <img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" /></a>
+                }
+                else
+                {
+                    <a class="userprofile gotoprofile" contactid="" 
+                       FeedChannelTitle="@Model._AllFeeds[i].FeedChannelTitle" 
+                       FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" 
+                       ChannelID="@Model._AllFeeds[i].FeedChannelID">
+            <img src="@Model._AllFeeds[i].FeedChannel_Img" /></a>
+                }
+            }
+            else
+            {
+                <a href="#userprofile" class="userprofile">
+            <img src="@Model._AllFeeds[i].ApplicationLogo" alt_firstleter="@Model._AllFeeds[i].ApplicationDescription.Trim().Substring(0, 1)" /></a>
+            }
+
+        </div>
+        <div class="header_center  mw50px_50px-adj">
+            @if (Model._AllFeeds[i].FeedObjectType == "JSON")
+            {
+                <span class="post_user_name">@Model._AllFeeds[i].ApplicationDescription</span>
+            }
+            else
+            {
+
+
+                if (Model._AllFeeds[i].FeedTagString != "")
+                {
+                    <a href="#!" class="imgellupse c_black bold" FeedID="@Model._AllFeeds[i].FeedID">
+                        <span>@Html.Raw(@Model._AllFeeds[i].FeedTagString.Replace("[" + Model._AllFeeds[i].FeelingIcon + "]", "<img src='" + Model._AllFeeds[i].FeelingIcon + "' height='15' width='15'>"))</span>
+                        @*@if (Model.loginInfo.Count > 0)
+                            {
+                                if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                                {*@
+                        <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                            @if (Model._AllFeeds[i].IsFollow == "1")
+                            {
+                                <input type="checkbox" checked class="cr_input">
+                                <b class="cr_default bold4">Follow</b>
+                                <b class="cr_active bold4">Unfollow</b>
+                            }
+                            else
+                            {
+                                <input type="checkbox" class="cr_input">
+                                <b class="cr_default bold4">Follow</b>
+                                <b class="cr_active bold4">Unfollow</b>
+                            }
+                        </span>
+                        @*}
+                            }*@
+                    </a>
+                }
+                else
+                {
+                    <span class="post_user_name gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" ChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                        @Model._AllFeeds[i].FeedByContact_Name
+                    </span>
+
+                    @*<span class="post_group d-flex alignv"><a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+            @Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)</span>*@
+                    //if (Model.loginInfo.Count > 0)
+                    //{
+                    //    if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                    //    {
+                    <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect mw60px" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                        @if (Model._AllFeeds[i].IsFollow == "1")
+                        {
+                            <input type="checkbox" checked class="cr_input">
+                            <b class="cr_default bold4">Follow</b>
+                            <b class="cr_active bold4">Unfollow</b>
+                        }
+                        else
+                        {
+                            <input type="checkbox" class="cr_input">
+                            <b class="cr_default bold4">Follow</b>
+                            <b class="cr_active bold4">Unfollow</b>
+                        }
+                    </span>
+                    @*}
+                        }*@
+                }
+            }
+
+
+            @if (Model._AllFeeds[i]._GroupMembers.Count > 0)
+            {
+                <span class="post_group">
+                    <a href="#invitefriends" class="imgellupse modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].FeedID">
+                        @for (int k = 0; k < Model._AllFeeds[i]._GroupMembers.Count; k++)
+                        {
+                            if (k <= 3)
+                            {
+                                <img src="@Model._AllFeeds[i]._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i]._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                            }
+
+
+                        }
+
+                    </a>
+                    @if (Model._AllFeeds[i]._GroupMembers.Count > 3)
+                    {
+                        <span>+@(Model._AllFeeds[i]._GroupMembers.Count - 3) other</span>
+                    }
+                </span>
+
+            }
+
+
+            @if (Model._AllFeeds[i].AdFeedID > 0)
+            {
+                <div class="">
+                    Advertisement
+                </div>
+            }
+            @*else
+                {
+                    <div class="post_time">
+                        @Model._AllFeeds[i].TimeOfPost
+                    </div>
+                }*@
+
+
+        </div>
+        <div class="header_right  mw50px center-align">
+            <a class="blackicon d-block EventsOnFeeds" FeedChannelID="@Model._AllFeeds[i].FeedChannelID" NotificationsAllowed="@Model._AllFeeds[i].NotificationsAllowed" Pinned="@Model._AllFeeds[i].Pinned" Announcement="@Model._AllFeeds[i].Announcement" PageName="@Model.PageName" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" SavePost="@Model._AllFeeds[i].SavedCount" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID" Visible="@Model._AllFeeds[i].Visible" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedByFeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ObjectType="@Model._AllFeeds[i].ObjectType" FeedID="@Model._AllFeeds[i].FeedID"><i class="material-icons"> more_horiz </i></a>
+        </div>
+        </div>
+        @if (Model._AllFeeds[i].FeedByParticipantTypeID != "1")
+        {
+            <span class="d-flex alignv ml20px mt20pxminus">
+                <a class="userprofile box35px mw35px mr5px"><img src="@Model._AllFeeds[i].FeedChannel_Img" alt_firstleter="@Model._AllFeeds[i].FeedChannelTitle.Trim().Substring(0, 1)" class="box35px mw35px"></a>
+                @Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)@*@@@Model._AllFeeds[i].FeedChannelTitle*@
+            </span>
+        }
+        
+    </div>
+    @if (Model._AllFeeds[i].FeedObjectType == "JSON")
+    {
+        if (Model._AllFeeds[i].FeedText_Json._ListKeys.Count > 0)
+        {
+            <div class="post-content">
+                <div class="responseive relative">
+                    <a href="#commentwithpost" class="modal-trigger wh100 waves-effect waves-light absolute topleft0px GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID"></a>
+                    <table class="grd1 first_td_bold  last-td-right-align padding8px-15px_td">
+                        @for (int j = 0; j < Model._AllFeeds[i].FeedText_Json._ListValues.Count; j++)
+                        {
+                            if (Model._AllFeeds[i].FeedText_Json._ListValues[j].values != "")
+                            {
+
+                                <tr>
+                                    <td> @Model._AllFeeds[i].FeedText_Json._ListKeys[j].Keys</td>
+
+                                    <td>
+                                        @if (Model._AllFeeds[i].FeedText_Json._ListKeys[j].Keys.Contains("mobile"))
+                                        {
+                                            <a href="tel:@Model._AllFeeds[i].FeedText_Json._ListValues[j].values" class="relative waves-effect brds5px waves-light z1">@Model._AllFeeds[i].FeedText_Json._ListValues[j].values</a>
+                                        }
+                                        else if (Model._AllFeeds[i].FeedText_Json._ListKeys[j].Keys.Contains("mail"))
+                                        {
+                                            <a href="mailto:@Model._AllFeeds[i].FeedText_Json._ListValues[j].values" class="relative waves-effect brds5px waves-light z1">@Model._AllFeeds[i].FeedText_Json._ListValues[j].values</a>
+
+                                        }
+                                        else
+                                        {
+                                            @Model._AllFeeds[i].FeedText_Json._ListValues[j].values
+                                        }
+
+                                    </td>
+                                </tr>
+                            }
+
+
+                        }
+
+
+                    </table>
+                </div>
+            </div>
+        }
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Text" || Model._AllFeeds[i].FeedObjectType == "HTML" || Model._AllFeeds[i].FeedObjectType == "Life Event")
+    {
+        <div class="post-content">
+            @if (Model._AllFeeds[i].FeedText != "")
+            {
+                if (Model._AllFeeds[i].FeedObjectType == "HTML" || Model._AllFeeds[i].FeedObjectType == "Life Event")
+                {
+                    @Html.Raw(Model._AllFeeds[i].FeedText)
+                }
+                else
+                {
+                    <div class="post-text-container seemore_container">
+                        <div class="post-text seemore_text GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" seemore_dotpoint="3" seemore_maxheight="72">  @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                        <div class="seemore_btn c_blue bold  brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                    </div>
+                }
+
+            }
+        </div>
+    }
+    //else if (Model._AllFeeds[i].FeedObjectType == "Media" || Model._AllFeeds[i].FeedObjectType == "Photo" || Model._AllFeeds[i].FeedObjectType == "Live Stream" || Model._AllFeeds[i].FeedObjectType == "Recommend")
+    else if (Model._AllFeeds[i].MediaShow)
+    {
+        <div class="post-content">
+            @if (Model._AllFeeds[i].FeedText != "")
+            {<div class="post-text-container seemore_container">
+                    <div class="post-text seemore_text" FeedID="@Model._AllFeeds[i].FeedID" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                    <div class="seemore_btn c_blue bold  brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                </div>
+
+            }
+
+            <div class="uploadimages" FeedID="@Model._AllFeeds[i].FeedID">
+
+                @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                {
+                    foreach (var item in Model._AllFeeds[i]._FeedObjectFilePath)
+                    {
+                        if (item.FeedObjectType == "Photo")
+                        {
+
+                            <a class="postdoc opensinglefeed" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedObjectType="@item.FeedObjectType" ObjectCount="@Model._AllFeeds[i].PhotoCount" tgclass="" FeedID="@Model._AllFeeds[i].FeedID">
+                                <img src="@item.FeedObjectFilePath">
+                            </a>
+
+                        }
+                        
+                        else if (item.FeedObjectType == "Video Clip" || item.FeedObjectType == "Short Videos" || item.FeedObjectType == "Live Stream")
+                        {
+
+                            <div class="postdoc" tgclass="">
+
+
+
+                                <div FeedID="@Model._AllFeeds[i].FeedID" id="video_@item.ObjectID" videoselfposter="@item.VideoImagePath" video_reciever_self="@item.FeedObjectFilePath">
+                                    <a href="#!" class="opensinglefeed absolute topleft0px wh100 z1" ObjectID="@item.ObjectID" FeedObjectType="@item.FeedObjectType" ObjectCount="@Model._AllFeeds[i].VideoCount" FeedID="@Model._AllFeeds[i].FeedID"></a>
+                                    <img src="@item.VideoImagePath" class="videoposter" />
+                                    <div class="absolute bottomright0px padding10px">
+                                        <div class="cr_toggle white-text box35px circle point-flex waves-effect waves-light">
+                                            <input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default">
+                                                <i class="material-icons vam">volume_off</i>
+                                            </div><div class="cr_active"><i class="material-icons vam">volume_up</i></div>
+                                        </div>
+                                    </div>
+                                    <div class="absolute videoselfloader d-none bottomleft0px padding10px">
+                                        <div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light">
+                                            <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                    <div class="afterwatchedControls z4 bg_tran_black wh100 absolute topleft0px">
+                                        <div class="d-flex  point-flex wh100">
+                                            <div class="d-flex">
+                                                <a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                    <i class="material-icons mauto box50px circle border1pxinherit point-flex">ondemand_video</i>
+                                                    <div class="f15px">More Videos Watch</div>
+                                                </a>
+                                                <a class="d-inline videowatchagain padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                    <i class="material-icons mauto box50px circle point-flex border1pxinherit">replay</i>
+                                                    <div class="f15px">Watch again</div>
+                                                </a>
+                                                <a href="#sharepost" FeedText="@Model._AllFeeds[i].FeedText" ObjectTypeSrc="@item.FeedObjectFilePath" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID" class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px  modal-trigger ShareFeed">
+                                                    <i class="material-icons mauto box50px circle point-flex border1pxinherit">share</i>
+                                                    <div class="f15px">Share</div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            @*<div class="gchat_videoplayer video_onloading post_feed">
+                                    <video src="@item.FeedObjectFilePath" preload="metadata" onloadedmetadata="durationof_gpvideo()"></video>
+                                    <a href="#!" class="gchat_videoplayer_play_pause fa fa-play"><span class="Gvloader"></span></a>
+                                    <div class="videoduation_display white-text bg_tran_black_light"><i class="fa fa-video-camera mr8px" aria-hidden="true"></i> <span class="gpchat_videoduration">00:00</span></div>
+                                </div>*@
+
+                        }
+                        else if (item.FeedObjectType == "Audio Clip")
+                        {
+                            <div class="w100 fg1 relative onselfDiscoaudio ">
+                                <div class="discolight z1"></div>
+                                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectType != "Photo")
+                                {
+                                    <div class="relative grdrainbow">
+                                        <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                                    </div>
+                                }
+                                <div class="d-flex alignv absolute z4 audioSelf_Valuebox w100 bg_trns_b_t_exlight  padding5px  bottomleft0px">
+                                    <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden white box50px mw50px getaudioselfvalue" audio_reciever_self="@item.FeedObjectFilePath">
+                                        <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                        <!--<div class="timeline_bar_self_play"></div>-->
+                                    </a>
+                                    <div class="fg1 white-text">
+                                        <div class="d-flex alignv f14px padding5pxtb">
+                                            <div class="bold4 fg1 f15px text_ellipse1lines">@item.FileName</div>
+                                            <div class="d-flex alignv whitespace_nowrap mr10px"><span class="audioself-currentime mr5px">00:00</span>  <span> / </span>  <span class="audioself-duration ml5px">  00:00 </span></div>
+                                        </div>
+                                        <div class="d-flex alignv">
+
+                                            <div class="rangeslider mr10px onvalue_range"><div class="range_timeline"></div><input type="range" class="range_striker audioself-range" min="0" max="100" value="0"></div>
+                                            <div class="center-align  mr10px mw25px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                {
+                                                    <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].FeedID" FeedObjectTypeID="@Model._AllFeeds[i]._FeedObjectFilePath[Model._AllFeeds[i]._FeedObjectFilePath.Count - 1].FeedObjectTypeID">
+                                                }
+                                                else
+                                                {
+                                                    <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].FeedID" FeedObjectTypeID="13">
+                                                }
+                                                <div class="cr_default">
+                                                    <div class="box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                                        <i class="material-icons f17px">playlist_add </i>
+                                                    </div>
+                                                </div>
+                                                <div class="cr_active">
+                                                    <div class="box25px mw25px  blue-text  circle point-flex">
+                                                        <i class="material-icons f17px">playlist_add_check </i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="center-align  mw25px mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                                <input type="checkbox" class="cr_input Addqueue" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <div class="cr_default">
+                                                    <div class="box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                                        <i class="material-icons f17px">queue </i>
+                                                    </div>
+                                                </div>
+                                                <div class="cr_active">
+                                                    <div class="box25px mw25px  blue-text   circle point-flex">
+                                                        <i class="material-icons f17px">queue_music </i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+                        else if (item.FeedObjectType == "Doc")
+                        {
+                            
+                                <div class="fileviewer" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <a href="#!" fileUrl="@item.FeedObjectFilePath" FeedObjectAccessTypeiD="@item.FeedObjectAccessTypeiD" class="paddding5px12px bged d-flex alignv DownloadDocFile">
+
+                                                <i class="fa fa-2x fa-file-image-o"></i>
+                                                <div class="fg1 ml10px">
+                                                    <div class="f13px c_light_black">File</div>
+                                                    <div class="f15px c_black">@item.FileName</div>
+                                                </div>
+
+                                            </a>
+                                </div>
+                        }
+
+                    }
+                }
+            </div>
+
+        </div>
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+    {
+        <div class="post-content">
+            @if (Model._AllFeeds[i].FeedText != "")
+            {<div class="post-text-container seemore_container">
+                    <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                    <div class="seemore_btn c_blue bold  brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                </div>
+
+            }
+            <div class="fileviewer" FeedID="@Model._AllFeeds[i].FeedID">
+                @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                {
+                    foreach (var item in Model._AllFeeds[i]._FeedObjectFilePath)
+                    {
+                        <a href="#!" fileUrl="@item.FeedObjectFilePath" FeedObjectAccessTypeiD="@item.FeedObjectAccessTypeiD" class="paddding5px12px bged d-flex alignv DownloadDocFile">
+
+                            <i class="fa fa-2x fa-file-image-o"></i>
+                            <div class="fg1 ml10px">
+                                <div class="f13px c_light_black">File</div>
+                                <div class="f15px c_black">@item.FileName</div>
+                            </div>
+
+                        </a>
+                    }
+                }
+
+
+            </div>
+
+        </div>
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+    {
+        <div class="post-content">
+            <div class="w100 fg1 relative onselfDiscoaudio ">
+                <div class="discolight z1"></div>
+                @if (Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectType != "Photo")
+                {
+                    <div class="relative grdrainbow">
+                        <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                    </div>
+                }
+                <div class="d-flex alignv absolute z4 audioSelf_Valuebox w100 bg_trns_b_t_exlight  padding5px  bottomleft0px">
+                    @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                    {
+                        <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden white  box50px mw50px getaudioselfvalue" audio_reciever_self="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath.Replace(" ","+")">
+                            <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                            <!--<div class="timeline_bar_self_play"></div>-->
+                        </a>
+                    }
+
+                    <div class="fg1 white-text">
+                        <div class="d-flex alignv f14px padding5pxtb">
+                            <div class="bold4 fg1 f15px text_ellipse1lines">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName </div>
+                            <div class="d-flex alignv whitespace_nowrap mr10px"><span class="audioself-currentime mr5px">00:00</span>  <span> / </span>  <span class="audioself-duration ml5px">  00:00 </span></div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="rangeslider mr10px onvalue_range"><div class="range_timeline"></div><input type="range" class="range_striker audioself-range" min="0" max="100" value="0"></div>
+                            <div class="center-align  mr10px mw25px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                {
+                                    <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].FeedID" FeedObjectTypeID="@Model._AllFeeds[i]._FeedObjectFilePath[Model._AllFeeds[i]._FeedObjectFilePath.Count - 1].FeedObjectTypeID">
+                                }
+                                else
+                                {
+                                    <input type="checkbox" class="cr_input AddtoPlaylistFeed" FeedID="@Model._AllFeeds[i].FeedID" FeedObjectTypeID="13">
+                                }
+                                <div class="cr_default">
+                                    <div class=" box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                        <i class="material-icons f17px">playlist_add </i>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class=" box25px mw25px  blue-text  circle point-flex">
+                                        <i class="material-icons f17px">playlist_add_check </i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="center-align  mw25px mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                <input type="checkbox" class="cr_input Addqueue" FeedID="@Model._AllFeeds[i].FeedID">
+                                <div class="cr_default">
+                                    <div class=" box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                        <i class="material-icons f17px">queue </i>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class=" box25px mw25px  blue-text   circle point-flex">
+                                        <i class="material-icons f17px">queue_music </i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    }
+
+    else if (Model._AllFeeds[i].FeedObjectType == "Webshare")
+    {
+
+        <div class="post-content">
+            @if (Model._AllFeeds[i].FeedText != "")
+            {
+                <div class="post-text-container seemore_container">
+                    <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                    <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                </div>
+
+            }
+
+
+            @if (Model._AllFeeds[i]._SharedLinkRecord != null && Model._AllFeeds[i]._SharedLinkRecord.LinkURL != "")
+            {
+                <div class="relative">
+                    <a href="intent://@Model._AllFeeds[i]._SharedLinkRecord.LinkURL#Intent;scheme=https;open=sharedlink;end" class="FeedLinkClick">
+                        @*class="openapplinks"*@
+                        <div class="row mzero" Website="@Model._AllFeeds[i]._SharedLinkRecord.WebsiteURL" WebsiteTitle="@Model._AllFeeds[i]._SharedLinkRecord.LinkTitle" post_url="@Model._AllFeeds[i]._SharedLinkRecord.LinkURL" description="@Model._AllFeeds[i]._SharedLinkRecord.LinkDescription">
+                            <div class="col s12 paddingno">
+                                <div class="card bgfff mzero shadow_none">
+                                    <div class="card-content white-text padddingno">
+                                        @if (Model._AllFeeds[i]._SharedLinkRecord.LinkImagePath != "")
+                                        {
+                                            <img src="@Model._AllFeeds[i]._SharedLinkRecord.LinkImagePath" class="w100 vam coversize" id="ImageLink">
+                                        }
+                                    </div>
+                                    <div class="card-action bged padding10px mh82px">
+                                        <div class="c_light_black f13px">@Html.Raw(@Model._AllFeeds[i]._SharedLinkRecord.WebsiteName) </div>
+                                        <div class="c_black bold_ex text_ellipse2lines">@Html.Raw(@Model._AllFeeds[i]._SharedLinkRecord.LinkTitle)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#sharelinkinfo" FeedID="@Model._AllFeeds[i]._SharedLinkRecord.FeedID" class="cardaction_line_btn modal-trigger GetAllWebShare_Info"><i class="fa fa-info"></i> </a>
+                </div>
+            }
+        </div>
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Location")
+    {
+        <div class="post-content">
+            <div class="post-text-container seemore_container">
+                <div class="post-text seemore_text" seemore_dotpoint="3" seemore_maxheight="72">   @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                <div class="seemore_btn c_blue bold  brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+            </div>
+
+            <div >
+
+                <div class="row mzero">
+                    <div class="col s12 paddingno">
+                        <div class="card bgfff mzero shadow_none">
+                            <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" target="noaction" class="absolute-im waves-effect z1 wh100  topleft0px"></a>
+                            <div class="card-content white-text padddingno">
+                                <div class="w100 FeedLocation" FeedID="@Model._AllFeeds[i].FeedID" Latitude="@Model._AllFeeds[i]._crm_FeedLocation.Latitude" Longitude="@Model._AllFeeds[i]._crm_FeedLocation.Longitude" address="@Model._AllFeeds[i]._crm_FeedLocation.Place" @*background-img="https://3d.bk.tudelft.nl/ken/img/blog/new-google-maps.png"*@ style="height:200px">
+
+                                </div>
+                            </div>
+                            <div class="card-action padding10px">
+                                <div class="d-flex alignv">
+                                    <img src="~/workplace_resfile/images/mappin.png" height="50" width="50" class="vam circle mr8px mw50px widthauto border1pxccc">
+                                    <div class="fg1">
+                                        <div class="c_black f16px bold_ex"> @Model._AllFeeds[i]._crm_FeedLocation.CItyName</div>
+                                        <div class="c_light_black f14px my_text-ellips mlr0px">@Html.Raw(@Model._AllFeeds[i]._crm_FeedLocation.DisplayString) </div>
+                                        <div class="c_light_black f13px"><span>@Model._AllFeeds[i]._crm_FeedLocation.CheckInString</span> @*Check-ins*@</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Poll")
+    {
+        <div class="post-content">
+            <div class="paddinglr10px">
+                <div class="col s12 SelectEventFeed" ActivityTypeID="1" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i]._ActivityPollDetails.FeedID">
+                    <div class="row mb0">
+                        <img src="@Model._AllFeeds[i]._ActivityPollDetails.ActivityImagePath" class="coversize vam w100">
+                        <div class="d-flex bged paddding5px12px">
+                            <span class="c_light_black fg1 d-flex alignv f17px">@Html.Raw(Model._AllFeeds[i]._ActivityPollDetails.ActivityDescription) </span>
+                            @if (Model._AllFeeds[i]._ActivityPollDetails.PaidActivity == "True")
+                            {
+                                <div class="chip mzero whitespace_nowrap bgfff">
+                                    <i class="fa fa-inr mr5px"></i>
+                                    <span class="c_black f20px">@Model._AllFeeds[i]._ActivityPollDetails.ParticipationAmount</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="f15px mtb5px">
+                        @Html.Raw(@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails)
+
+                    </div>
+
+                    <fieldset class="roboto">
+                        <legend> <i class="fa fa-question-circle-o"></i> </legend>
+                        <div class="c_black mtb5px bold f17px">@Html.Raw(@Model._AllFeeds[i]._ActivityPollDetails.ActivityQuestion)</div>
+                    </fieldset>
+                </div>
+                <div class="col s12 ">
+                    @if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions != null)
+                    {
+                        if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions.Count > 0)
+                        {
+                            for (int j = 0; j < Model._AllFeeds[i]._ActivityPollDetails._PollOptions.Count; j++)
+                            {
+                                <div class="mb12">
+                                    <div class="d-flex alignv paddingleft5px">
+                                        <div class="crbox fg1 left-align padddingno activeno cr_iconleft">
+                                            @if (Model._AllFeeds[i]._ActivityPollDetails.IsPastEvent == "0")
+                                            {
+                                                if (Model._AllFeeds[i]._ActivityPollDetails.AllowMultipleAnswers == "True")
+                                                {
+                                                    if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                    {
+                                                        <input type="checkbox" class="PollOptionCheck" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="PollOptionCheck" checked value="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID">
+                                                    }
+
+
+                                                }
+                                                else
+                                                {
+                                                    if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                                    {
+                                                        <input type="radio" name="option-@Model._AllFeeds[i].FeedID" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" class="PollOptionCheck" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="radio" checked name="option-@Model._AllFeeds[i].FeedID" value="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" class="PollOptionCheck" FeedID="@Model._AllFeeds[i].FeedID" AddedbyFeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" OptionID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                                    }
+
+                                                }
+                                            }
+
+
+                                            <div class="cr_content paddingl35px">
+
+                                                <div class="border1pxf1 brds5px d-flex alignv   fg1 padding5px padding12pxtb   relative">
+                                                    @if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].Winner == "True")
+                                                    {
+                                                        <canvas class="back_loadstatus bglightgreen_ex" width-percentage="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].ResponsePercentage"></canvas>
+                                                    }
+                                                    else
+                                                    {
+                                                        <canvas class="back_loadstatus" width-percentage="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].ResponsePercentage"></canvas>
+                                                    }
+
+                                                    <div class="border_none shadow_none padding12pxlr-im fg1 mb0-im f14px z1  relative"> @Html.Raw(@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionText)</div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        @if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID == loginInfo[0].FeedChannelID)
+                                        {
+                                            <a optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" class="f18px c_light_black ml5px linkactive DeleteOption"><i class="material-icons vam">close</i></a>
+                                        }
+
+                                    </div>
+                                    @if (Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].ResponseCount != "0")
+                                    {
+                                        <a href="#pollvoter_explorer" class="paddingl35px d-flex alignv modal-trigger GetAllReactions" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].FeedChannelID" optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID" FeedID="@Model._AllFeeds[i]._ActivityPollDetails.FeedID">
+                                            @foreach (var item in Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j]._PollOptionReaction)
+                                            {
+                                                <img src="@item.ProfilePic" class="vam mr8px circle mw25px w25px f15px_after" alt_firstleter="@item.FeedChannelTitle.Trim().Substring(0,1)" height="25" width="25">
+                                            }
+
+                                            <div class="c_black f13px"> <span>@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].ResponseCount</span> Voter(s)</div>
+                                        </a>
+                                    }
+
+                                </div>
+                            }
+                        }
+                        if (Model._AllFeeds[i]._ActivityPollDetails.AddOptionbyOthers == "True" && Model._AllFeeds[i]._ActivityPollDetails.IsPastEvent == "0")
+                        {
+                            <div class="paddingleft5px mb12" tg_on_off>
+                                <div class="off_switch">
+                                    <div class="d-flex alignv paddingleft5px mb12">
+                                        <div class="border1pxf1 brds5px d-flex alignv  padding5px fg1">
+                                            <input type="text" FeedID="@Model._AllFeeds[i].FeedID" placeholder="Add Option" class="border_none shadow_none padding12pxlr-im fg1 mb0-im InputTextOption">
+                                            <a FeedID="@Model._AllFeeds[i].FeedID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" class="btn-small blue shadow_none tg_on_off waves-effect AddPollActivity">Add</a>
+                                        </div>
+                                        <a class="f18px c_light_black ml5px linkactive tg_on_off"><i class="material-icons vam">close</i></a>
+                                    </div>
+                                </div>
+                                <div class="paddinglr33px brds5px d-flex alignv   fg1 on_switch">
+                                    <a ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" class="borderdashed_1pxed brds5px c_light_black nobg btn btn_smt padding12pxlr-im fg1 mb0-im waves-effect waves-light d-block tg_on_off"> + Add a poll option</a>
+                                </div>
+
+                            </div>
+                        }
+                    }
+
+
+
+                </div>
+            </div>
+
+        </div>
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Event"
+        || Model._AllFeeds[i].FeedObjectType == "Appointments"
+        || Model._AllFeeds[i].FeedObjectType == "Get Together"
+        || Model._AllFeeds[i].FeedObjectType == "Party"
+        )
+    {
+        <div class="post-content">
+            <div class="row mzero">
+                <div class="col s12 paddingno">
+                    <div class="card bgfff mzero shadow_none SelectEventFeed" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i]._ActivityPollDetails.FeedID">
+                        <div class="card-content white-text padddingno">
+                            <img src="@Model._AllFeeds[i]._ActivityPollDetails.ActivityImagePath" height="200" class="w100 vam coversize" id="ImageLink">
+                        </div>
+
+                        <div class="d-flex align_end grey lighten-5 padding5px10px">
+                            <div class="fg1">
+                                @*<div class="f15px c_red bold ">@Model._AllFeeds[i]._ActivityPollDetails.EventWeekName, @Model._AllFeeds[i]._ActivityPollDetails.EventStartDate</div>*@
+                                <div class="grey-text text-darken-1 f13px bold6 mb3px">@Model._AllFeeds[i]._ActivityPollDetails.EventDateTime</div>
+
+                                <div class="black-text f20px lineheight24px bold_ex mb3px">@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails</div>
+
+                                <div class="my_text-ellips f15px c_light_black">@Model._AllFeeds[i]._ActivityPollDetails.ActivityDescription</div>
+
+                                <div class="c_light_black  my_text-ellips f13px">@Model._AllFeeds[i]._ActivityPollDetails.Went</div>
+
+
+                            </div>
+                            <span class="f14px mt5 black-text bold border1pxinherit padding5px brds5px mw80px center-align">@Model._AllFeeds[i].FeedObjectType</span>
+                        </div>
+                    </div>
+                    <div class="col s12 padding5pxtb paddinglr0px">
+                        @if (Model._AllFeeds[i]._ActivityPollDetails.IsPastEvent == "0")
+                        {
+                            <div class="bold_ex f15px mb15px col s12">@Model._AllFeeds[i]._ActivityPollDetails.ActivityQuestion</div>
+                            for (int j = 0; j < Model._AllFeeds[i]._ActivityPollDetails._PollOptions.Count; j++)
+                            {
+                                <div class="col s6">
+                                    <div class="cr_toggle waves-effect brds5px bold overflow_hidden fg1 w100 mb8px">
+                                        @if (Model._AllFeeds[i]._ActivityPollDetails.AllowMultipleAnswers == "True" && Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "1")
+                                        {
+                                            <input type="checkbox" checked value="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i]._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                        }
+                                        else if (Model._AllFeeds[i]._ActivityPollDetails.AllowMultipleAnswers == "True" && Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                        {
+                                            <input type="checkbox" class="cr_input PollOptionCheckGroup" activityid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i]._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                        }
+                                        else if (Model._AllFeeds[i]._ActivityPollDetails.AllowMultipleAnswers == "False" && Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "1")
+                                        {
+                                            <input type="radio" checked value="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" name="Option-@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" class="cr_input browser-default PollOptionCheckGroup" activityid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i]._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                        }
+                                        else if (Model._AllFeeds[i]._ActivityPollDetails.AllowMultipleAnswers == "False" && Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].MyResponse == "0")
+                                        {
+                                            <input type="radio" name="Option-@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" class="cr_input browser-default PollOptionCheckGroup" activityid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" feedchannelid="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" feedid="@Model._AllFeeds[i]._ActivityPollDetails.FeedID" addedbyfeedchannelid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].AddedbyFeedChannelID" optionid="@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionID" activitytypeid="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID">
+                                        }
+                                        <div class="cr_default blue-text border1pxinherit brds5px"><div class="d-block center-align alignv padding5px10px brds5px">@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionText</div></div>
+                                        <div class="cr_active blue lighten-5 blue-text text-lighten-5 border1pxinherit brds5px w100"><div class="d-block center-align alignv padding5px10px blue-text">@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionText</div></div>
+                                        
+                                        @*<div class="cr_default"><span class="material-icons f17px text-lighten-3 vam grey-text"> radio_button_checked</span></div>
+                                        <div class="cr_active"><span class="material-icons f17px blue-text vam"> radio_button_checked</span></div>
+                                        <div class="bold ml5px f13px">@Model._AllFeeds[i]._ActivityPollDetails._PollOptions[j].OptionText</div>*@
+                                    </div>
+                                </div>
+                            }
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Live Video"
+                                    || Model._AllFeeds[i].FeedObjectType == "Live Audio")
+    {
+        <div class="post-content">@Html.Raw(Model._AllFeeds[i].FeedText)</div>
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Live Meeting"
+         || Model._AllFeeds[i].FeedObjectType == "Live Video Event"
+                            || Model._AllFeeds[i].FeedObjectType == "Live Audio Event"
+        )
+    {
+        <div class="post-content ">
+
+            <img src="@Model._AllFeeds[i]._ActivityPollDetails.ActivityImagePath" class="w100 coversize vam SelectEventFeed" ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID" ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID" FeedChannelID="@Model._AllFeeds[i]._ActivityPollDetails.FeedChannelID" FeedID="@Model._AllFeeds[i]._ActivityPollDetails.FeedID">
+
+
+            <div class="padding10px">
+                <div class="red-text f15px bold"> @Model._AllFeeds[i]._ActivityPollDetails.EventDateTime </div>
+                <div class="f20px black-text bold_ex">@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails</div>
+                <div class="grey-text f15px"> @Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeName @*<span class="withdot_before"> @Model._AllFeeds[i]._ActivityPollDetails.ParticipationAmount</span>*@ </div>
+                <div class="center-align">
+                    @if (Model._AllFeeds[i].FeedObjectType == "Live Video Event"
+                                                    || Model._AllFeeds[i].FeedObjectType == "Live Audio Event")
+
+                    {
+                        if (Model._AllFeeds[i].FeedbyFeedChannelID == loginInfo[0].FeedChannelID)
+                        {
+                            <a href="#!"
+                               IsPassword="@Model._AllFeeds[i]._ActivityPollDetails.IsPassword"
+                               ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID"
+                               ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID"
+                               Admin="@Model._AllFeeds[i].FeedbyFeedChannelID"
+                               ActivityDetails="@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails"
+                               Attendees="@Model._AllFeeds[i]._ActivityPollDetails.Attendees"
+                               CoHosts="@Model._AllFeeds[i]._ActivityPollDetails.CoHosts"
+                               FeedID="@Model._AllFeeds[i].FeedID"
+                               class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Start Live</a>
+                        }
+                        else
+                        {
+                            <a href="#!"
+                               IsPassword="@Model._AllFeeds[i]._ActivityPollDetails.IsPassword"
+                               ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID"
+                               ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID"
+                               Admin="@Model._AllFeeds[i].FeedbyFeedChannelID"
+                               ActivityDetails="@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails"
+                               Attendees="@Model._AllFeeds[i]._ActivityPollDetails.Attendees"
+                               CoHosts="@Model._AllFeeds[i]._ActivityPollDetails.CoHosts"
+                               FeedID="@Model._AllFeeds[i].FeedID"
+                               class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Join Live</a>
+                        }
+                    }
+                    else
+                    {
+                        <a href="#!"
+                           IsPassword="@Model._AllFeeds[i]._ActivityPollDetails.IsPassword"
+                           ActivityTypeID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeID"
+                           ActivityID="@Model._AllFeeds[i]._ActivityPollDetails.ActivityID"
+                           Admin="@Model._AllFeeds[i].FeedbyFeedChannelID"
+                           ActivityDetails="@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails"
+                           Attendees="@Model._AllFeeds[i]._ActivityPollDetails.Attendees"
+                           CoHosts="@Model._AllFeeds[i]._ActivityPollDetails.CoHosts"
+                           FeedID="@Model._AllFeeds[i].FeedID"
+                           class="btn btn_smt d-inline mb10px green mtb10px waves-effect waves-light JoinLiveMeeting">Join Meeting</a>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    }
+    else if (Model._AllFeeds[i].FeedObjectType == "Jobs" || Model._AllFeeds[i].FeedObjectType == "Offers" || Model._AllFeeds[i].FeedObjectType == "Shop" || Model._AllFeeds[i].FeedObjectType == "Dating" || Model._AllFeeds[i].FeedObjectType == "Real Estate")
+    {
+        if (Model._AllFeeds[i].FeedText != "")
+        {
+
+            if (Model._AllFeeds[i]._BindJobListingValueUnit.Count > 0)
+            {
+                <div class="post-content" ListingID="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingID" ListingTitle="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingTitle" FeedChannelTitle="@Model._AllFeeds[i]._BindJobListingValueUnit[0].FeedChannelTitle" FeedChannellogo="@Model._AllFeeds[i]._BindJobListingValueUnit[0].FeedChannellogo" DurationforSinglePage="@Model._AllFeeds[i]._BindJobListingValueUnit[0].DurationforSinglePage" ButtonColor="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ButtonColor" FullWide="@Model._AllFeeds[i]._BindJobListingValueUnit[0].FullWide" PageCategory="@Model._AllFeeds[i]._BindJobListingValueUnit[0].PageCategory" ButtonIcon="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ButtonIcon" ButtonName="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ButtonName" ListingCommercial="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingCommercial" ChannelCreationDateTime="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ChannelCreationDateTime" Members="@Model._AllFeeds[i]._BindJobListingValueUnit[0].Members" FeedChannelParticiapntTypeID="@Model._AllFeeds[i]._BindJobListingValueUnit[0].FeedChannelParticiapntTypeID" sallaryfrom="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingValueFrom" sallartto="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingValueTo" SallaryType="" Place="" PlaceName="" ListingContractType="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingContractType" ListingDescription="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingDescription" FeedID="@Model._AllFeeds[i]._BindJobListingValueUnit[0].FeedID" ListingCategoryID="@Model._AllFeeds[i]._BindJobListingValueUnit[0].ListingCategoryID " ListingTopicID="" Longitude="" Latitude="">
+                    @Html.Raw(Model._AllFeeds[i].FeedText)
+                </div>
+            }
+            else
+            {
+                <div class="post-content">
+                    @Html.Raw(Model._AllFeeds[i].FeedText)
+                </div>
+            }
+
+        }
+
+    }
+    else
+    {
+        if (Model._AllFeeds[i].FeedText != "")
+        {
+            <div class="post-content" FeedID="@Model._AllFeeds[i].FeedID">
+                @Html.Raw(Model._AllFeeds[i].FeedText)
+            </div>
+        }
+
+    }
+    <div class="post_feedback FeedClick 3">
+        <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+            @if (Model._AllFeeds[i]._Feed_Like_Reactions.CommentsCount > 0)
+            {
+                <a href="#commentwithpost" class="feedback-response modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                    <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                        {
+                            <span>
+                                <span class="imgellupse sm">
+                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                    {
+                                        if (k <= 2)
+                                        {
+                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                        }
+
+                                    }
+                                </span>
+                                <span class="likecounts c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                            </span>
+                        }
+
+                    </div>
+
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                    }
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                    }
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                    }
+
+                </a>
+            }
+            else if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+            {
+                <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" CommentID="0" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                    <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                        {
+                            <span>
+                                <span class="imgellupse sm">
+                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                    {
+                                        if (k <= 2)
+                                        {
+                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                        }
+
+                                    }
+                                </span>
+                                <span class="likecounts c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                            </span>
+                        }
+
+                    </div>
+
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                    }
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                    }
+                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                    {
+                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                    }
+
+                </a>
+            }
+        </div>
+        <div class="d-flex alignv bordertop1pxed paddinglr5px">
+            <span class="post-time">
+                <i class="fa fa-clock-o fz_inherit mr5px"></i>@Model._AllFeeds[i].TimeOfPost
+            </span>
+            @if (CustomerAppId == Model._AllFeeds[i].FeedByContactid)
+            {
+
+                <a href='#groupprivacy' class='withdot_before modal-trigger linkactive whitespace_nowrap black-text f10px GetAllReactions' FeedID="@Model._AllFeeds[i].FeedID" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID">
+                    <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam ownprop" height="15" width="15"> <i class="fa fa-caret-down"></i>
+                </a>
+
+            }
+            else
+            {
+                <a class='withdot_before  linkactive whitespace_nowrap black-text f10px'>
+                    <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam ownprop" height="15" width="15">
+                </a>
+            }
+
+
+            <div class="feedback-btn">
+
+                @if (Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != "0")
+                {
+                    <a href="#!" class="bold_ex  like_post useemojirection emojibox" ObjectID="0" reaction="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                        <div class="cr_toggle d-inline">
+                            <input type="checkbox" checked class="cr_input reactioninput" CommentID="0" ObjectID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                            <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                            <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                        </div>
+
+                    </a>
+                }
+                else
+                {
+                    <a href="#!" class="bold_ex  like_post useemojirection emojibox" reaction="no_reaction" ObjectID="0" LikeTypeID="1" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                        <div class="cr_toggle d-inline">
+                            <input type="checkbox" class="cr_input reactioninput" CommentID="0" ObjectID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                            <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                            <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                        </div>
+
+                    </a>
+                }
+
+
+                <a href="#commentwithpost" class="comment-feedback-btn modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID"> <i class="fa fa-comment-o" aria-hidden="true"></i> @*Comment*@ </a>
+                <a href="#sharepost" class="share-feedback-btn modal-trigger ShareFeed" ApplicationLogo="@Model._AllFeeds[i].ApplicationLogo" FeedText="@Model._AllFeeds[i].FeedText" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID"><canvas class="grpv-icons grpv-share coversize vam black" height="25" width="25"></canvas> @*Share*@ </a>
+                <a href="#!" class="gotofeedsgroup" type="Feed" ParticipantTypeID="@Model._AllFeeds[i].FeedByParticipantTypeID" FeedChannelBanner="@Model._AllFeeds[i].FeedByContact_Banner" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" feedchannellogo="@Model._AllFeeds[i].FeedByContact_Img" feedchanneltitle="@Model._AllFeeds[i].FeedByContact_Name" feedchannelgroupid="@Model._AllFeeds[i].FeedByContactid">
+                    <canvas class="grpv-icons grpv-msg coversize vam black" height="20" width="20"></canvas>
+                </a>
+            </div>
+        </div>
+
+
+
+    </div>
+    @if (Model.Visible == "0")
+    {
+        <div class="d-flex  bold padding10px white">
+            <a href="#!" class="fg1 padding5px brds5px waves-effect  point-flex border1pxinherit blue-text mr10px ApprovePendingPost" Visible="1" FeedID="@Model._AllFeeds[i].FeedID">APPROVE</a>
+            <a href="#!" class="fg1 red-text padding5px brds5px  waves-effect  point-flex  border1pxinherit mr10px DeclinePendingPost"  IsFlagged="1" FeedID="@Model._AllFeeds[i].FeedID">DECLINE</a>
+            <a href="#more_pendingPost_options" class="modal-trigger fg1 padding5px brds5px  waves-effect  point-flex border1pxinherit grey-text text-darken-2  material-icons GetDetailPendingPost" FeedID="@Model._AllFeeds[i].FeedID" FeedByContactid="@Model._AllFeeds[i].FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">more_horiz</a>
+        </div>
+    }
+    <div class="d-block alignv paddinglr10px ReviewPosts_HideAddToProfile hide">
+        <div class="fg1 mb10px">
+            <a href="#!" class="modal-trigger waves-effect waves-light padding5px10px c_nat_black f15px brds5px center-align fg1 grey lighten-3 f15px d-flex alignv"><div class="d-flex alignv mauto" ng-click="ReviewPostsHideAddToProfile('Hide from Profile')">Hide</div> </a>
+        </div>
+        <div class="fg1 mb10px">
+            <a href="#!" class="modal-trigger waves-effect waves-light padding5px10px white-text f15px brds5px center-align fg1 blue f15px d-flex alignv"><div class="d-flex alignv mauto" ng-click="ReviewPostsHideAddToProfile('Add to Profile')"> Add to Profile</div> </a>
+        </div>
+    </div>
+    <div class="priviewcomments bordertop1pxed padding10px empty_hide">
+        <div class="MainFeed_Comments" FeedID="@Model._AllFeeds[i].FeedID">
+            @Html.Partial("_AllComments", Model._AllFeeds[i]._Feed_Comments)
+        </div>
+
+        @if (Model._AllFeeds[i]._Feed_Comments.Count > 0)
+        {
+            <div class="d-flex alignv">
+                @if (loginInfo.Count > 0)
+                {
+                    <img src="@loginInfo[0].image" alticonimg="user" height="35" width="35" class="mw35px coversize circle mr8px">
+                }
+                else
+                {
+                    <img alticonimg="user" height="40" width="40" class="mw40px coversize circle mr8px">
+                }
+
+                <a href="#commentwithpost" FeedID="@Model._AllFeeds[i].FeedID" class="modal-trigger bged grey-text brds20px paddding5px12px d-flex fg1 alignv GetCommentByFeedID">
+                    <div class="fg1">Write a comment</div>
+                    <div class="material-icons center-align mw35px mt2">camera_alt</div>
+                    <div class="material-icons center-align mw35px">gif</div>
+                </a>
+            </div>
+        }
+
+    </div>
+
+</div>
+        }
+
+
+
+        if (i == 0 && Model.PageNo == "2" && Model.PageName == "Index")
+        {
+            <div class="mt10px white padding10px SuggestedFriendsPartial">
+                <div class="d-flex alignv mb8px">
+                    <div class="black-text fg1 f15px bold">People you may Know</div>
+                    <a href="#!" class="c_light_black linkactive brds5px"><i class="material-icons vam">more_horiz</i></a>
+                </div>
+                <div class="slideritem scrolldiv right_pagination" id="Peopleyou_may_Know">
+                    @Html.Partial("_SuggestedFriendsSlider")
+
+                </div>
+
+            </div>
+        }
+
+    }
+}
+

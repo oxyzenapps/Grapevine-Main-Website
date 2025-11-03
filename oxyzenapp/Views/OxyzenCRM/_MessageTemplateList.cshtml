@@ -1,0 +1,165 @@
+﻿<div class="padding8px" ng-repeat="(key,value) in CampaignMessages | groupBy:'[formname]'">
+    <div class="d-block">
+        <a href="#Messages_details_page" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white" ng-click="GetSelectedCompaignMessage()"> </a>
+        <div class="d-flex alignv mb5px">
+            <div class="fg1 bold6 f15px">{{key}}</div>
+            @*<a href="#!" ng-click="GetCampaignMessageList(value[0].listcampaignid,'Edit',value[0].projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>*@
+            <a href="#!" ng-click="GetCampaignMessageList(value[0].listcampaignid,'Edit',value[0].projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>
+            <a href="#!" ng-click="GetCampaignMessageList(value[0].listcampaignid,'Delete',value[0].projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons-outlined red-text">delete</a>
+        </div>
+        <div class="d-flex alignv">
+            <div class="fg1">Message Purpose</div>
+            <div class="ml10px">{{value[0].messagepurpose}}</div>
+        </div>
+    </div>
+    <div class="paddingno">
+        <div class="relative d-flex paddingtb10px black-text">
+            
+            @*<div class="fg1">
+                <div class="f15px bold6">{{y.languagedescription}} </div>
+                <div class="f15px">{{y.headertext}}</div>
+            </div>*@
+            <div class="fg1">
+                <div class="f15px bold5 ng-binding">Language</div>
+            </div>
+            <div class="ml10px">
+                <div class="f15px bold6 ng-binding">{{value[0].languagedescription}}</div>
+            </div>
+            @*<a href="#!" ng-click="CreateCampaignListMessageTemplate(y.projectid)"class="circle modal-trigger mr5px box25px f20px mw25px waves-effect point-flex material-icons-outlined green-text">update</a>
+            <div class="padding2px"><span class="material-icons">chevron_right</span></div>*@
+        </div>
+    </div>
+    <div class="d-block mb10px" ng-if="value[0].embeddedformurl!='' && value[0].embeddedformurl!=null">
+        <div class="d-block alignv">
+            <div class="fg1">Embedded Form URL:</div>
+            <div class="box50px w100-im">{{value[0].embeddedformurl}}</div>
+        </div>
+    </div>
+    <div class=" brds5px z-depth-1 white mb15px" singleonoff="">
+        <div class="overflow_hidden" tg_on_off="">
+            <div class="d-flex alignv relative padding7px10px borderbottom1pxed f14px">
+                @*<a href="#Messages_details_page" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white" ng-click="GetSelectedCompaignMessage()"> </a>*@
+                <div class="fg1 bold italic">Messaging Channels</div>
+                <a href="#AddMessageFromChannels_popup" ng-click="AddFormChannels('Add')" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">add</a>
+                <div class="box25px mw25px waves-effect point-flex singleonoff tg_on_off waves-effect">
+                    <i class="material-icons on_drp_switch ml10px f20px">expand_more</i>
+                </div>
+            </div>
+            <div class="upwardeffect grey lighten-5 bottomborder_ccc mx50vh overflow_auto off_switch">
+                <div class="d-block border1pxccc padding5px relative d-flex" ng-repeat="y in value">
+                    @*<a href="#Messages_details_page" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white" ng-click="GetSelectedCompaignMessage()"> </a>*@
+                    @*<div class="d-flex alignv">
+                        <div class="fg1"></div>
+                        <a href="#AddMessageFromChannels_popup" ng-click="AddFormChannels('Add')" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">add</a>
+                    </div>*@
+                    <div class="d-flex alignv mb5px">
+                        <div class="fg1">
+                            <div class="d-flex alignv">
+                                <img class="box30px mw30px actualsize circle brds50px z-depth-1 mr10px"
+                                     ng-src="{{y.channellogo}}">
+                                <div class="fg1">
+                                    <div class="bold4 fg1 f15px">{{y.channel_description}}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#!" ng-click="CreateCampaignListMessageTemplate(y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons blue-text">refresh</a>
+                        <a href="#AddMessageFromChannels_popup" ng-click="AddFormChannels('Edit')" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>
+                        @*<a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Edit',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>*@
+                        <a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Delete Activity Channel',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons-outlined red-text">delete</a>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template Name</div>
+                        <div class="ml10px">{{y.templatename}}</div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template ID</div>
+                        <div class="ml10px">{{y.templateid}}</div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template Status</div>
+                        <div class="ml10px">{{y.templatestatusid}}</div>
+                    </div>
+
+                    <div class="d-flex alignv">
+                        <div class="fg1">Updated On</div>
+                        <div class="ml10px">{{y.statusdatetime}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<div class="padding8px ng-scope" ng-repeat="y in CampaignMessages">
+    <div class="d-block">
+        <div class="d-flex alignv mb5px">
+            <div class="fg1 bold6 f15px">Form Name</div>
+            <a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Edit',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>
+            <a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Delete',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons-outlined red-text">delete</a>
+        </div>
+    <div class="d-flex alignv">
+            <div class="fg1">Message Purpose</div>
+            <div class="ml10px ng-binding">Welcome Message</div>
+        </div>
+    </div>
+    <div class="paddingno">
+        <div class="relative d-flex paddingtb10px black-text">
+            <a href="#Messages_details_page" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white" ng-click="GetSelectedCompaignMessage()"> </a>
+            <div class="fg1">
+                <div class="f15px bold6 ng-binding">Language</div>
+            </div>
+            <div class="ml10px">
+                <div class="f15px bold6 ng-binding">English  </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-block border1pxccc mb10px padding5px">
+        <div class="d-block alignv">
+            <div class="fg1">Embedded Form URL:</div>
+            <div class="ml10px box50px w100-im"></div>
+        </div>
+    </div>
+    <div class=" brds5px z-depth-1 white mb15px" singleonoff="">
+        <div class="overflow_hidden onoff_switch" tg_on_off="">
+            <div class="d-flex alignv relative padding7px10px borderbottom1pxed f14px">
+                <a href="#!" class="wh100 absolute-im waves-effect topleft0px singleonoff tg_on_off"></a>
+                <div class="fg1 bold italic">Form Channels</div>
+                <a href="#!" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">add</a>
+                <i class="material-icons on_drp_switch ml10px f18px">expand_more</i>
+            </div>
+            <div class="upwardeffect grey lighten-5 bottomborder_ccc mx50vh overflow_auto off_switch">
+                <div class="d-block border1pxccc padding5px">
+                    <div class="d-flex alignv mb5px">
+                        <div class="fg1">
+                            <div class="d-flex alignv">
+                                <img class="box30px mw30px actualsize circle brds50px z-depth-1 mr10px" src="https://cdn.grapevine.work/grapevine.work/IMG_FeedChannelLogo/oxyzen prime realty logo.jpg">
+                                <div class="fg1">
+                                    <div class="bold4 fg1 f15px">Name</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Edit',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons green-text">edit</a>
+                        <a href="#!" ng-click="GetCampaignMessageList(y.listcampaignid,'Delete',y.projectid)" class="circle modal-trigger ml5px box25px f17px mw25px waves-effect point-flex material-icons-outlined red-text">delete</a>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template Name</div>
+                        <div class="ml10px">xyx</div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template ID</div>
+                        <div class="ml10px">xxx</div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Template Status</div>
+                        <div class="ml10px ng-binding">yyy</div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1">Updated On</div>
+                        <div class="ml10px">Date Time </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>*@

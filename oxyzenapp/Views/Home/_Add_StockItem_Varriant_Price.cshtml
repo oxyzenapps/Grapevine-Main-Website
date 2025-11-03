@@ -1,0 +1,278 @@
+﻿<div class="row  mt5">
+    <div class="col s12 white padding5px">
+        <div class="right-align mb5px">
+            <a href="#brandnamestoksitems" class="paddinglr5px white-text modal-trigger orange btn_smt brds5px bold waves-effect waves-light GetBrandByFeedChannelIDForBrand" BrandByFeedChannelID="@Model.BrandByFeedChannelID">Add Brand</a>
+        </div>
+        <main singleonoff="">
+
+            @foreach (var brand in Model.BrandList)
+            {
+                <section class="overflow_hidden" tg_on_off="">
+                    <div class="d-flex alignv borderbottom1pxed padding5pxtb ">
+                        <div class="fg1 text_ellipse1lines  tg_on_off singleonoff bold">@brand.Brands</div>
+                        <div class="ml5px whitespace_nowrap  tg_on_off singleonoff">@brand.StockUnits  Stock Units/ @brand.Variants Variants</div>
+                        <a href="#!" class="box25px mw25px ml5px circle f20px  point-flex waves-effect material-icons  blue-text EditBrand"  Brands="@brand.Brands"  BrandByFeedChannelID="@brand.BrandByFeedChannelID" FeedListTagValueID="@brand.FeedListTagValueID">edit</a>
+                        <a href="#!" class="box25px mw25px circle ml5px f20px point-flex  waves-effect material-icons  red-text  DelBrand"  Brands="@brand.Brands"   BrandByFeedChannelID="@brand.BrandByFeedChannelID" FeedListTagValueID="@brand.FeedListTagValueID">delete</a>
+                        <a href="#!" class="box25px mw25px circle ml5px  waves-effect point-flex material-icons on_drp_switch  black-text tg_on_off singleonoff   GetStockUnits"  Brands="@brand.Brands">expand_more</a>
+                    </div>
+                    <div class="upwardeffect off_switch padding5pxtb grey lighten-5 borderbottom1pxed">
+                        <div class="right-align mb5px">
+                            <a href="#!" class="paddinglr5px blue-text   btn_smt brds5px bold waves-effect underline CallToShopPop" FeedListTagValueID="@brand.FeedListTagValueID" Brands="@brand.Brands"> Add Stock Items</a>
+                        </div>
+                        <ul class="collapsible mzero  shadow_none popout onactivepopout">
+                            <li class="mzero @brand.Brands">
+                               
+                            </li>
+                     
+                        </ul>
+                    </div>
+                </section>
+            }
+
+             
+
+     
+          
+            
+        </main>
+
+
+    </div>
+
+
+</div>
+
+
+@*<div id="addtagstockitems" class="modal f16px center-sheet mxhight90">
+    <div class="d-flex alignv padding5px10px  white stickytop borderbottom1pxed">
+        <a href="#!" class="box35px mw35px grey lighten-5 circle modal-close waves-effect material-icons point-flex c_light_black">close</a>
+        <div class="fg1 bold ml10px">Tag name</div>
+    </div>
+    <div class="padding5px white">
+        <input type="text" placeholder="Enter tag name">
+        <div class="right-align">
+            <a href="#!" class="btn modal-close">Done</a>
+        </div>
+
+
+
+
+    </div>
+</div>
+<div id="brandnamestoksitems" class="modal right-sheet">
+    <div class="modal-content padddingno">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Add Brand</div>
+
+        </header>
+        <div class="row mzero">
+            <div class="col s12 forstickybottom">
+                <div class="border1pxccc padding5px10px mt10 brds5px">
+                    <input type="text" placeholder="Enter Brand Name" class="mzero border_none shadow_none">
+                </div>
+            </div>
+        </div>
+        <div class="padding5px10px white bordertop1pxed stickybottom">
+            <a href="#!" class="btn btn_smt d-block waves-effect waves-light  bold f17px">Save</a>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="stcokitemaddstcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1"> Add  Stock Items</div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Brand By</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Brand Name">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Item Category</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter CategoryName">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">Item Name</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Item Name">
+            </div>
+            <div class=" paddingtb10px">
+                <div class="f15px bold4">
+                    Items Search Description
+
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Items Search Description"></textarea>
+            </div>
+            <div class=" paddingtb10px">
+                <div class="f15px bold4">
+                    Item Detailed Description
+
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Item Detailed Description"></textarea>
+            </div>
+
+            <div class=" paddingtb10px">
+                <div class="f15px bold4">
+                    Service Terms
+
+
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Service Terms"></textarea>
+            </div>
+
+            <div class=" paddingtb10px">
+                <div class="f15px bold4">
+                    Warranty Terms & Conditions
+                </div>
+                <textarea class="materialize-textarea" placeholder="Enter Warranty Terms & Conditions"></textarea>
+            </div>
+
+
+
+
+
+
+
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet white open" id="stcokitemaddvarrienststcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">
+            Add Variants
+
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <h6 class="center-align">	Item Name			</h6>
+            <hr>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Variants	Name
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Variant Name
+                       ">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Packed Quantity
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Unit">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Weight
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Unit">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    L B H
+
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter L B H">
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+
+
+</div>
+<div class="modal right-sheet white" id="Addpricestcoststcokitems">
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">
+            Add/Edit Prices
+
+        </div>
+    </header>
+    <div class="row mb0-im">
+        <div class="col s12 forstickybottom">
+            <h6 class="center-align">
+                Item+Variant
+
+            </h6>
+            <hr>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Country
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Country">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    State
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter State">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    City
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter City">
+            </div>
+
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Currency
+
+                </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder=" Enter Currency">
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Price
+
+                </div>
+                <div class="bold">Rs 400</div>
+            </div><div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Tax
+
+                </div>
+                <div class="bold">Rs 400</div>
+            </div>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px bold4">
+                    Total
+                </div>
+                <div class="bold">Rs 800</div>
+            </div>
+        </div>
+        <div class="col s12 white stickybottom padding10px bordertop1pxed">
+            <a href="#!" class="waves-effect btn d-block f15px btn_smt waves-effect waves-light"> Save  </a>
+        </div>
+    </div>
+
+
+</div>*@

@@ -1,0 +1,167 @@
+﻿
+@using OxyzenHomes.Models;
+@model FeedChannelPages
+
+@if (Model.Type == "PublishedJobs")
+{
+    <section class="col s12 padddingno  bgfff">
+        <div class="paddding5px12px mb8px borderbottom1pxed bold_ex roboto">Published @Model.ListingCategory</div>
+        @foreach (var AllPostListings1 in Model._BindJobListingValueUnit)
+        {
+            if (AllPostListings1.Isposted == 1)
+            {
+
+                <div class="d-flex paddding5px12px alignv " ListingID="@AllPostListings1.ListingID">
+                    <a href="#!" class="fg1 d-flex bindpostedjobsinglepage" ListingID="@AllPostListings1.ListingID" ListingTitle="@AllPostListings1.ListingTitle" FeedChannelTitle="@AllPostListings1.FeedChannelTitle" FeedChannellogo="@AllPostListings1.FeedChannellogo" DurationforSinglePage="@AllPostListings1.DurationforSinglePage" ButtonColor="@AllPostListings1.ButtonColor" FullWide="@AllPostListings1.FullWide" PageCategory="@AllPostListings1.PageCategory" ButtonIcon="@AllPostListings1.ButtonIcon" ButtonName="@AllPostListings1.ButtonName" ListingCommercial="@AllPostListings1.ListingCommercial" ChannelCreationDateTime="@AllPostListings1.ChannelCreationDateTime" Members="@AllPostListings1.Members" FeedChannelParticiapntTypeID="@AllPostListings1.FeedChannelParticiapntTypeID" sallaryfrom="@AllPostListings1.ListingValueFrom" sallartto="@AllPostListings1.ListingValueTo" SallaryType="" Place="" PlaceName="" ListingContractType="@AllPostListings1.ListingContractType" ListingDescription="@AllPostListings1.ListingDescription" FeedID="@AllPostListings1.FeedID" ListingCategoryID="@AllPostListings1.ListingCategoryID " ListingTopicID="" Longitude="" Latitude="">
+                        @if (@AllPostListings1.FeedChannelTitle == null || @AllPostListings1.FeedChannelTitle == "")
+                        {
+                            <img height="45" width="45" src="@AllPostListings1.FeedChannelProfileImage" class="coversize mw65px mr8px">
+                        }
+                        else
+                        {
+                            <img height="45" width="45" src="@AllPostListings1.FeedChannelProfileImage" class="coversize mw65px mr8px" alt_firstleter="@AllPostListings1.FeedChannelTitle.Trim().Substring(0, 1)">
+                        }
+                        <div class="fg1 roboto">
+                            @foreach (var AllTopics in Model._TopicsList)
+                            {
+                                if (AllPostListings1.ListingID == @AllTopics.ListingID)
+                                {
+                                    <div class="c_black  bold f17px">@AllTopics.FeedListTopic</div>
+                                }
+                            }
+
+                            <div class="c_black  bold f17px">@AllPostListings1.ListingTitle</div>
+                            <div class="f17px bold_ex  c_green">@AllPostListings1.ListingContractType <span class="withdot_before mlr2px"></span> @AllPostListings1.ListingCommercial </div>
+                            <div class="c_light_black  f14px">
+                                <span>Schedule Date : &nbsp; @AllPostListings1.ScheduleDate</span>
+
+                                @if (@AllPostListings1.Expires == 1)
+                                {
+                                    <span>| Expiry Date : &nbsp;</span> <span>@AllPostListings1.ExpiryDate</span>
+
+                                }
+
+
+                            </div>
+                            <div class="c_lightgreen    f15px">Published</div>
+                            <div class="c_light_black  f14px"> <span>@AllPostListings1.Newviews &nbsp; views</span> | <span> @AllPostListings1.NewApplicationCount &nbsp;new Application </span></div>
+                        </div>
+                    </a>
+                    <a href="#!" class="c_light_black paddinglr5px brds5px border1pxccc d-inline linkactive ExpirejobListing" ListingID="@AllPostListings1.ListingID" ActionID="3">Expire</a>
+                </div>
+
+            }
+
+        }
+
+    </section>
+}
+else if (Model.Type == "DraftJobs")
+{
+    <section class="col s12 padddingno mt10 bgfff">
+        <div class="paddding5px12px mb8px borderbottom1pxed bold_ex roboto">Draft @Model.ListingCategory</div>
+
+        @foreach (var AllPostListings2 in Model._BindJobListingValueUnit)
+        {
+            if (AllPostListings2.Isposted == 0)
+            {
+                <div class="d-flex paddding5px12px alignv draftjob " ListingID="@AllPostListings2.ListingID">
+                    <a href="#!" class="fg1 d-flex  bindpostedjobsinglepage" ListingID="@AllPostListings2.ListingID" ListingTitle="@AllPostListings2.ListingTitle" FeedChannelTitle="@AllPostListings2.FeedChannelTitle" FeedChannellogo="@AllPostListings2.FeedChannellogo" DurationforSinglePage="@AllPostListings2.DurationforSinglePage" ButtonColor="@AllPostListings2.ButtonColor" FullWide="@AllPostListings2.FullWide" PageCategory="@AllPostListings2.PageCategory" ButtonIcon="@AllPostListings2.ButtonIcon" ButtonName="@AllPostListings2.ButtonName" ListingCommercial="@AllPostListings2.ListingCommercial" ChannelCreationDateTime="@AllPostListings2.ChannelCreationDateTime" Members="@AllPostListings2.Members" FeedChannelParticiapntTypeID="@AllPostListings2.FeedChannelParticiapntTypeID" sallaryfrom="@AllPostListings2.ListingValueFrom" sallartto="@AllPostListings2.ListingValueTo" SallaryType="" Place="" PlaceName="" ListingContractType="@AllPostListings2.ListingContractType" ListingDescription="@AllPostListings2.ListingDescription" FeedID="@AllPostListings2.FeedID" ListingCategoryID="@AllPostListings2.ListingCategoryID " ListingTopicID="" Longitude="" Latitude="">
+                        @if (@AllPostListings2.FeedChannelTitle == null || @AllPostListings2.FeedChannelTitle == "")
+
+                        {
+                            <img height="45" width="45" src="@AllPostListings2.FeedChannelProfileImage" class="coversize mw65px mr8px">
+                        }
+                        else
+                        {
+                            <img height="45" width="45" src="@AllPostListings2.FeedChannelProfileImage" class="coversize mw65px mr8px" alt_firstleter="@AllPostListings2.FeedChannelTitle.Trim().Substring(0, 1)">
+                        }
+                        <div class="fg1 roboto">
+                            @foreach (var AllTopics in Model._TopicsList)
+                            {
+                                if (AllPostListings2.ListingID == @AllTopics.ListingID)
+                                {
+                                    <div class="c_black  bold f17px">@AllTopics.FeedListTopic</div>
+                                }
+                            }
+
+                            <div class="c_black  bold f17px">@AllPostListings2.ListingTitle</div>
+                            <div class="f17px bold_ex  c_green">@AllPostListings2.ListingContractType <span class="withdot_before mlr2px"></span> @AllPostListings2.ListingCommercial </div>
+                            <div class="c_light_black  f14px">
+                                <span>Schedule Date : &nbsp; @AllPostListings2.ScheduleDate</span>
+                                @if (@AllPostListings2.Expires == 1)
+                                {
+                                    <span>| Expiry Date : &nbsp;</span> <span>@AllPostListings2.ExpiryDate</span>
+
+                                }
+
+
+                            </div>
+
+                            <div class="c_lightgreen    f15px">Draft</div>
+                            <div class="c_light_black  f14px"> <span>@AllPostListings2.Newviews &nbsp; views</span> | <span> @AllPostListings2.NewApplicationCount &nbsp;new Application </span></div>
+                        </div>
+                    </a>
+                    <a href="#!" class="c_light_black paddinglr5px brds5px border1pxccc d-inline linkactive postjobListing" ListingID="@AllPostListings2.ListingID" ActionId="1">POST</a>
+                    @*<a href="#!" class="c_light_black paddinglr5px brds5px border1pxccc d-inline linkactive editjobListing" ExpiryDate="@AllPostListings2.ScheduleDate"  ScheduleDate="@AllPostListings2.ScheduleDate" ListingID="@AllPostListings2.ListingID" ListingByFeedChannelID="@AllPostListings2.ListingByFeedChannelID" FeedID="@AllPostListings2.FeedID" ListingTitle="@AllPostListings2.ListingTitle" ListingDescription="@AllPostListings2.ListingDescription" ListingValueFrom="@AllPostListings2.ListingValueFrom" ListingValueTo="@AllPostListings2.ListingValueTo" ListingValueUnitID="@AllPostListings2.ListingValueUnitID" FeedChannelID="@AllPostListings2.FeedChannelID" FeedChannelProfileImage="@AllPostListings2.FeedChannelProfileImage" FeedChannelTitle="@AllPostListings2.FeedChannelTitle" ListingCategory="@AllPostListings2.ListingCategory" ListingContractType="@AllPostListings2.ListingContractType" ListingValueUnit="@AllPostListings2.ListingValueUnit" Place="" PlaceName="" ListingCategoryID="@AllPostListings2.ListingCategoryID" Latitude="" Longitude="" FeedChannelDigitalContactID="" ListingContractTypeId="@AllPostListings2.ListingContractTypeId">EDIT</a>*@
+                    <a href="#!" class="c_light_black paddinglr5px brds5px border1pxccc d-inline linkactive editjobList Types" ListingID="@AllPostListings2.ListingID" FeedID="@AllPostListings2.FeedID" ListingByFeedChannelID="@AllPostListings2.ListingByFeedChannelID" ListingCategoryID="@AllPostListings2.ListingCategoryID">EDIT</a>
+                    <a href="#!" class="c_light_black paddinglr5px brds5px border1pxccc d-inline linkactive removejobListing" ListingID="@AllPostListings2.ListingID" ActionID="2">REMOVE</a>
+
+                </div>
+            }
+        }
+
+    </section>
+}
+else if (Model.Type == "ExpiredJobs")
+{
+    <section class="col s12 padddingno mt10 bgfff">
+        <div class="paddding5px12px mb8px borderbottom1pxed bold_ex roboto">Expired @Model.ListingCategory</div>
+        @foreach (var AllPostListings in Model._BindJobListingValueUnit)
+        {
+            if (AllPostListings.IsPastListing == "1")
+            {
+                <div class="d-flex paddding5px12px alignv " ListingID="@AllPostListings.ListingID">
+                    <a href="#!" class="fg1 d-flex bindpostedjobsinglepage" ListingID="@AllPostListings.ListingID" ListingTitle="@AllPostListings.ListingTitle" FeedChannelTitle="@AllPostListings.FeedChannelTitle" FeedChannellogo="@AllPostListings.FeedChannellogo" DurationforSinglePage="@AllPostListings.DurationforSinglePage" ButtonColor="@AllPostListings.ButtonColor" FullWide="@AllPostListings.FullWide" PageCategory="@AllPostListings.PageCategory" ButtonIcon="@AllPostListings.ButtonIcon" ButtonName="@AllPostListings.ButtonName" ListingCommercial="@AllPostListings.ListingCommercial" ChannelCreationDateTime="@AllPostListings.ChannelCreationDateTime" Members="@AllPostListings.Members" FeedChannelParticiapntTypeID="@AllPostListings.FeedChannelParticiapntTypeID" sallaryfrom="@AllPostListings.ListingValueFrom" sallartto="@AllPostListings.ListingValueTo" SallaryType="" Place="" PlaceName="" ListingContractType="@AllPostListings.ListingContractType" ListingDescription="@AllPostListings.ListingDescription" FeedID="@AllPostListings.FeedID" ListingCategoryID="@AllPostListings.ListingCategoryID " ListingTopicID="" Longitude="" Latitude="">
+                        @if (@AllPostListings.FeedChannelTitle == null || @AllPostListings.FeedChannelTitle == "")
+                        {
+                            <img height="45" width="45" src="@AllPostListings.FeedChannelProfileImage" class="coversize mw65px mr8px">
+                        }
+                        else
+                        {
+                            <img height="45" width="45" src="@AllPostListings.FeedChannelProfileImage" class="coversize mw65px mr8px" alt_firstleter="@AllPostListings.FeedChannelTitle.Trim().Substring(0, 1)">
+                        }
+                        <div class="fg1 roboto">
+                            @foreach (var AllTopics in Model._TopicsList)
+                            {
+                                if (AllPostListings.ListingID == @AllTopics.ListingID)
+                                {
+                                    <div class="c_black  bold f17px">@AllTopics.FeedListTopic</div>
+                                }
+                            }
+
+                            <div class="c_black  bold f17px">@AllPostListings.ListingTitle</div>
+                            <div class="f17px bold_ex  c_green">@AllPostListings.ListingContractType <span class="withdot_before mlr2px"></span> @AllPostListings.ListingCommercial </div>
+                            <div class="c_light_black  f14px">
+                                <span>Schedule Date : &nbsp; @AllPostListings.ScheduleDate</span>
+                                @if (@AllPostListings.Expires == 1)
+                                {
+                                    <span>| Expiry Date : &nbsp;</span> <span>@AllPostListings.NewApplicationCount</span>
+
+                                }
+                            </div>
+                            <div class="c_lightgreen    f15px">Published</div>
+                            <div class="c_light_black  bold f14px">@AllPostListings.ExpiryDate</div>
+                            <div class="c_light_black  f14px"> <span>@AllPostListings.Newviews &nbsp; views</span> | <span> @AllPostListings.NewApplicationCount &nbsp;new Application </span></div>
+                        </div>
+                    </a>
+                </div>
+
+            }
+
+        }
+
+    </section>
+}
+
+

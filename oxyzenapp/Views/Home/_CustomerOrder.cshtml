@@ -1,0 +1,47 @@
+﻿
+<div class="col s12 padding5px">
+    @if (Model._CustomerOrder.Count > 0)
+    {
+        foreach (var orderlist in Model._CustomerOrder)
+        {
+            <section class="white  mb5px">
+                <div class="d-flex alignv borderbottom1pxed  padding5px">
+                    <img src="@orderlist.ProfilePic" class="circle coversize mw30px materialboxed" height="30" width="30">
+                    <div class="fg1 bold f15px mlr8px text_ellipse1lines">@orderlist.Name</div>
+                    <a href="#contactuser" class="dropdown-trigger green-text text-lighten-3 box35px point-flex mw35px waves-effect  circle  OrderPrint" ListingOrderID="@orderlist.ListingOrderID"><i class="material-icons vam">local_printshop</i></a> 
+                </div>
+                <div class="padding5px black-text f15px">
+                    <div class="d-flex alignv mb5px">
+                        <a href="#!" class="fg1 blue-text bold callordedetail" ListingOrderID="@orderlist.ListingOrderID"> <span class="waves-effect">@orderlist.ListingOrderVID <i class="material-icons vam mb4px f18px">edit</i></span></a>
+                      
+                        @if (@orderlist.OrderStatus == "Pending")
+                        {
+                            <span class="badge orange lighten-5 fz_inherit orange-text bold">@orderlist.OrderStatus  </span>
+                        }
+                        else if (@orderlist.OrderStatus == "Billed")
+                        {
+                            <span class="badge green lighten-5 fz_inherit green-text bold">@orderlist.OrderStatus </span>
+
+                        }
+                        else
+                        {
+                            <span class="badge red lighten-5 fz_inherit red-text bold">@orderlist.OrderStatus </span>
+                        }
+                    </div>
+                    <div class="d-flex alignv mb5px">
+
+                        <div class="fg1">Item : <span class="grey lighten-5 grey-text ml2px border1pxccc brds5px paddinglr5px">@orderlist.ItemCount</span></div>
+                        <span class="bold">@orderlist.Currency @orderlist.Total </span>
+                    </div>               
+                </div>
+            </section>
+        }
+    }
+    else
+    {
+
+        <span>No Order Found </span>
+    }
+
+</div>
+

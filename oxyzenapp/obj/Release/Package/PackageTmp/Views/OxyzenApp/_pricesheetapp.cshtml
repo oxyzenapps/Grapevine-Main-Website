@@ -1,0 +1,730 @@
+﻿@using OxyzenHomes.Models
+@model pricesheetdata
+@{
+    //string currencyis = "<i class='fa fa-inr' aria-hidden='true' style='font-size:17px;'></i>";
+    //if (Model._PropertyDetail.Count > 0)
+    //{
+    //    currencyis = @Model._PropertyDetail[0].currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:13px;'></i>");
+    //}
+    string _pricepaymentschedule_currency = "";
+    string SalesPrice_currency = "";
+    string Price_currency = "";
+    
+    if (Model._pricepaymentschedule.Count > 0)
+    {
+        _pricepaymentschedule_currency = @Model._pricepaymentschedule[0].Currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:12px;'></i>");
+
+    }
+    if (Model._pricesheet.Count > 0)
+    {
+        SalesPrice_currency = @Model._pricesheet[0].SalesPrice_currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:12px;'></i>");
+        Price_currency = @Model._pricesheet[1].priceCurrency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:12px;'></i>");
+
+    }
+
+
+}
+
+
+
+<style>
+    .list-inline {
+        list-style: outside none none;
+        margin-left: -5px;
+        padding-left: 0;
+    }
+
+        .list-inline > li {
+            display: inline-block;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+    .social {
+        background: url('http://arunendapally.com/themes/CustomTheme/ss.png');
+        width: 32px;
+        height: 32px;
+        display: inline-block;
+        background-repeat: no-repeat;
+    }
+
+    .facebook {
+        background-position: -0px -0px;
+       
+    }
+
+    .linkedin {
+        background-position: -0px -42px;
+    }
+
+    .twitter {
+        background-position: -0px -84px;
+    }
+
+    .googleplus {
+        background-position: -0px -126px;
+    }
+</style>
+<script src="~/JS/tabbingstyle.js"></script>
+<link href="~/css/tabbingstyle.css" rel="stylesheet"/>
+
+
+
+<script>
+
+    @*var s = '@Model.project_logo';
+    var ss = "@Model.developer_logo";
+    //console.log(ss);
+    //console.log(s);
+    //alert(s);
+    //s = "http://localhost:60219/Images/thumb-5.jpg";
+    function toDataUrl(url, callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.onload = function () {
+            var reader = new FileReader();
+            reader.onloadend = function () {
+                callback(reader.result);
+            }
+            reader.readAsDataURL(xhr.response);
+        };
+        xhr.open('GET', url);
+        xhr.responseType = 'blob';
+        xhr.send();
+    }
+
+    toDataUrl(s, function (base64Img) {
+        console.log(base64Img);
+        var psprjctlogo = base64Img;
+        $("#pricesheet").find(".psprjctlogo").attr("src", psprjctlogo);
+    });
+    toDataUrl(ss, function (base64Img) {
+        var psdvlprlogo = base64Img;
+        $("#pricesheet").find(".psdvlprlogo").attr("src", psdvlprlogo);
+    });*@
+
+</script>
+
+<div style="width:100%;  background-color:#fff; border-radius:6px;  font-family:Arial, Helvetica, sans-serif" id="downloadpricesheet" class="downloadpricesheet">
+
+    <div class="row" style="padding:2px 0px;margin-bottom:0px;  font-family:Arial, Helvetica, sans-serif">
+        <div class="contents" style="padding: 0px 0px !important; width: 950px; margin-bottom: 10px; min-height:111px">
+            <div class="col-md-4" style="margin-top:10px; width:233px; font-size:16px; float:left;  margin:0 auto; padding-top: 16px;display:inline;"><img src="http://www.oxyzenhomes.com/Images/oxizen-logo.png"></div>
+            <div class="col-md-4" style="margin-top:10px; width:233px; font-size:16px; float:left;   margin:0 auto;display:inline;"><img src="@Model.project_logo" style="width:100px;height:auto"></div>
+            <div class="col-md-4" style="margin-top:10px;  width:133px; font-size:16px; float:left;   margin:0 auto;display:inline;"><img src="@Model.developer_logo" style="width:100px;height:auto"></div>
+        </div>
+
+        @*<table style="width:1024px">
+                <tr>
+                    <td style="width:50px">&nbsp;</td>
+                    <td style="text-align:left;width:300px"></td>
+                    <td style="width:100px">&nbsp;</td>
+                    <td style="text-align:left;width:300px"></td>
+                    <td style="width:100px">&nbsp;</td>
+                    <td style="text-align:left;width:300px"></td>
+                    <td style="width:50px">&nbsp;</td>
+                </tr>
+            </table>*@
+        <div class="col-md-12" style="width:90%; text-align:center; border-top: solid 1px #e9e9e9; margin-bottom:10px; font-family:Arial, Helvetica, sans-serif">
+            <h3 class="projecthead">@Model.name</h3>
+            <div class="col-md-12" style="width:100%;">@Model.locality_name, @Model.region_name, @Model.city_name</div>
+            <div class="col-md-12" style="margin-top:10px; font-size:16px; width:100%; margin-top:10px;"><span>Price Details</span></div>
+            <table style="width:100%; margin: 10px 0px; border-top: solid 1px #e9e9e9; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr>
+                        <td style="padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                            Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+                        </td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                            <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+
+
+            <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border="1" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                            @Model.Building_Name
+                        </td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">PLC :</span> </td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.Generate_Unit_Name</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.bhk_details</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">&nbsp;</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                            <span style="color:#08419A">Saleable Area :</span> @Model.Salable_Area @Model.unit_name
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table style="width:100%; margin: 10px 0px; border: 1px solid #f1f1f1 !important; background-color:#fff ;  text-align: left; font-size: 12px; line-height: 19px;" border="1" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr style="background-color: #f7f7f7;  text-align: center; color: #3c3c3c;">
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Charge Type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Calculation type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Area Type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Area<br><span style="font-size:11px">@Model._pricesheet[1].Area_Unit_name</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Rate<br><span style="font-size:11px">@Html.Raw(Price_currency) @Model._pricesheet[1].Area_Unit_name</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Amount<br><span style="font-size:11px">@Html.Raw(Price_currency)</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Payable at</th>
+                    </tr>
+                    @for (int i = 0; i < Model._pricesheet.Count; i++)
+                    {
+                        if (@Model._pricesheet[i].VersionNo == "")
+                        {
+                            <tr>
+                                <td colspan="7" style="padding: 3px 6px; border:solid 1px #e8e8e8; font-size: 13px; color: #1f419a;">@Model._pricesheet[i].Charge_type</td>
+                            </tr>
+                        }
+                        else if (@Model._pricesheet[i].VersionNo != "")
+                        {
+                            <tr>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricesheet[i].chargename</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricesheet[i].Calculation</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricesheet[i].Area_Description</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricesheet[i].area</td>
+
+                                @if (@Model._pricesheet[i].paymentStage_Description != "")
+                                {
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricesheet[i].Rate</td>
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricesheet[i].Total_Value</td>
+                                }
+                                @if (@Model._pricesheet[i].paymentStage_Description == "")
+                                {
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;  font-weight:700;color: #08419a;" colspan="2">Sub-total  = @Model._pricesheet[i].Total_Value</td>
+                                }
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricesheet[i].paymentStage_Description</td>
+                            </tr>
+                        }
+                    }
+
+
+
+                    <tr>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right; font-weight:700;color: #08419a;" colspan="2">Final Total (AV+MC+GT) = @Model._pricesheet[0].final_value</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-weight:600">As on @Model.currentdate</td>
+                        <td colspan="3" style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important; text-align:right;font-weight:600">Valid for Next two(2) working days</td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+
+        </div>
+    </div>
+    <p style="page-break-after:always;">&nbsp;</p>
+
+    <div class="row" style="padding:5px 0px;margin-bottom:0px;">
+        <div class="col-md-12" style="width:100%; text-align:center; font-family:Arial, Helvetica, sans-serif">
+            <div class="lightpage">
+
+                <div class="contents" style="padding: 0px 0px !important;">
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;"></div>
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;"><span>Payment Schedule</span></div>
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;"></div>
+                    <div id="Payment" aria-labelledby="mi-id-2" class="mi-tabs-panel mi-widget-content mi-corner-bottom" role="tabpanel" aria-expanded="false" aria-hidden="true" style=" padding:0px; ">
+
+                        <table style="width:100%;  margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+
+                                    </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+
+
+
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border=" 1" cellspacing="0" cellpadding="0" class="pricetab">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.Building_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">PLC :</span> </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.Generate_Unit_Name</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.bhk_details</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">&nbsp;</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        <span style="color:#08419A">Saleable Area :</span> @Model.Salable_Area @Model.unit_name
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width:100%;" border="1" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr style="background-color: #f7f7f7; text-align: center; color: #3c3c3c;">
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Stage No</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Payment Stage Description</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Payment Type</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Stage %</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Cumulative %</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Amount<br><span style="font-size:13px">@Html.Raw(_pricepaymentschedule_currency)</span></th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;">Cumulative Amount<br><span style="font-size:11px">@Html.Raw(_pricepaymentschedule_currency)</span></th>
+                                </tr>
+                                @for (int i = 0; i < Model._pricepaymentschedule.Count; i++)
+                                {
+                                    <tr>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricepaymentschedule[i].stageno</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricepaymentschedule[i].Stage_Description</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">@Model._pricepaymentschedule[i].Payment_Stage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricepaymentschedule[i].Percentage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricepaymentschedule[i].Cumulative_Percentage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricepaymentschedule[i].per_amount</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right">@Model._pricepaymentschedule[i].cumu_peramt</td>
+                                    </tr>
+
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <p style="page-break-after:always;">&nbsp;</p>
+    <div class="row" style="padding:5px 0px;margin-bottom:0px;">
+        <div class="col-md-12" style="width:100%; text-align:center; font-family:Arial, Helvetica, sans-serif">
+            <div class="lightpage">
+
+                <div class="contents" style="padding: 0px 0px !important;">
+
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;"></div>
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;"><span>Terms &amp; Conditions</span></div>
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;"></div>
+
+                    <div id="Terms" aria-labelledby="mi-id-3" class="mi-tabs-panel mi-widget-content mi-corner-bottom" role="tabpanel" aria-expanded="false" aria-hidden="true" style=" padding:0px;">
+                        <table style="width:100%;  margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+
+                                    </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+
+
+
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+
+                        <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border="1" cellspacing="0" cellpadding="0" class="pricetab">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.Building_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">PLC :</span> </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.Generate_Unit_Name</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">@Model.bhk_details</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">&nbsp;</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;">
+                                        <span style="color:#08419A">Saleable Area :</span>@Model.Salable_Area @Model.unit_name
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <div style="text-align:left; padding: 3px 6px; font-size: 13px; color: #1f419a;">
+                            Terms &amp; Conditions
+                        </div>
+                        <div style="text-align:left">
+                            @Html.Raw(@Model.Project_Terms_And_Condition)
+                        </div>
+                        <div class="inner">
+                            <div style="text-align:left; font-size: 12px; color: #08419a; font-weight: 600; margin: 7px 0px;   padding-top: 10px;"> Disclaimer:</div>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;">Above are computer generated prices based on latest information updated by the developers. </li>
+                                <!--<li>The prices may be at a variance when taking  quotes from developers directly from their office or project site.</li>-->
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;">We make our best efforts to keep prices up-to-date, but there is always a time gap betwen prices revision and its updation on website.</li>
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;">Please contact developers for final prices, discounts or current offers. </li>
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;">www.oxyzenhomes.com is not responsible for any dispute arising out of the price list displayed above.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+<div style="width:100%;  background-color:#fff; border-radius:6px;visibility:hidden; font-family:Arial, Helvetica, sans-serif" id="downloadpricesheetwordfile" class="downloadpricesheetwordfile">
+
+    <div class="row" style="padding:2px 0px;margin-bottom:0px;  font-family:Arial, Helvetica, sans-serif">
+
+
+        <div class="content" style="padding: 0px 0px !important; width: 850px; margin-bottom: 10px; min-height:111px">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="margin-top:10px; width:15%; font-size:16px; float:left;  margin:0 auto; padding-top: 16px;display:inline; text-align:left"><img src="http://www.oxyzenhomes.com/Images/oxizen-logo.png"></td>
+
+                    <td style="margin-top:10px; width:13%; font-size:16px; float:left;   margin:0 auto;display:inline; text-align:left"><img src="@Model.project_logo" style="width:100px;height:auto"></td>
+
+                    <td style="margin-top:10px;  width:13%; font-size:16px; float:left;   margin:0 auto;display:inline; text-align:left"><img src="@Model.developer_logo" style="width:100px;height:auto"></td>
+                </tr>
+            </table>
+            @*<div class="" style="margin-top:10px; width:233px; font-size:16px; float:left;  margin:0 auto; padding-top: 16px;display:inline;"><img src="http://www.oxyzenhomes.com/Images/oxizen-logo.png"></div>
+                <div class="" style="margin-top:10px; width:233px; font-size:16px; float:left;   margin:0 auto;display:inline;"><img src="@Model.project_logo" style="width:100px;height:auto"></div>
+                <div class="" style="margin-top:10px;  width:133px; font-size:16px; float:left;   margin:0 auto;display:inline;"><img src="@Model.developer_logo" style="width:100px;height:auto"></div>*@
+        </div>
+
+        @*<table style="width:1024px">
+                            <tr>
+                                <td style="width:50px">&nbsp;</td>
+                                <td style="text-align:left;width:300px"></td>
+                                <td style="width:100px">&nbsp;</td>
+                                <td style="text-align:left;width:300px"></td>
+                                <td style="width:100px">&nbsp;</td>
+                                <td style="text-align:lef
+            soNormal ><span><img width="170"  height="45"  src="file:///C:\Users\shailly\AppData\Local\Temp\ksohtml\wpsE131.tmp.jpg" ></span></p><!--EndFragment--></body></ht;width:300px"></td>
+                                <td style="width:50px">&nbsp;</td>
+                            </tr>
+                        </table>*@
+        <div class="col-md-12" style="width:100%; text-align:center; border-top: solid 1px #e9e9e9; margin-bottom:10px; font-family:Arial, Helvetica, sans-serif">
+            <h3 class="projecthead" style="font-family:Arial, Helvetica, sans-serif">@Model.name</h3>
+            <div class="col-md-12" style="width:100%;font-family:Arial, Helvetica, sans-serif">@Model.locality_name, @Model.region_name, @Model.city_name</div>
+            <div class="col-md-12" style="margin-top:10px; font-size:16px; width:100%; margin-top:10px;font-family:Arial, Helvetica, sans-serif"><span>Price Details</span></div>
+            <table style="width:100%; margin: 10px 0px; border-top: solid 1px #e9e9e9; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr>
+                        <td style="padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none; width:50%;font-family:Arial, Helvetica, sans-serif">
+                            Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+                        </td>
+
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none; width:50%; text-align:right;font-family:Arial, Helvetica, sans-serif">
+                            <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+
+
+            <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border="1" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">
+                            @Model.Building_Name
+                        </td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">PLC :</span> </td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.Generate_Unit_Name</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.bhk_details</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">&nbsp;</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                        <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">
+                            <span style="color:#08419A">Saleable Area :</span> @Model.Salable_Area @Model.unit_name
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table style="width:100%; margin: 10px 0px; border: 1px solid #f1f1f1 !important; background-color:#fff ;  text-align: left; font-size: 12px; line-height: 19px;" border="1" cellspacing="0" cellpadding="0">
+                <tbody>
+                    <tr style="background-color: #f7f7f7;  text-align: center; color: #3c3c3c;">
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Charge Type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Calculation type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Area Type</th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Area<br><span style="font-size:11px">@Model._pricesheet[1].Area_Unit_name</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Rate<br><span style="font-size:11px">@Html.Raw(Price_currency) @Model._pricesheet[1].Area_Unit_name</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Amount<br><span style="font-size:11px">@Html.Raw(Price_currency)</span></th>
+                        <th style="border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Payable at</th>
+                    </tr>
+                    @for (int i = 0; i < Model._pricesheet.Count; i++)
+                    {
+                        if (@Model._pricesheet[i].VersionNo == "")
+                        {
+                            <tr>
+                                <td colspan="7" style="padding: 3px 6px; border:solid 1px #e8e8e8; font-size: 13px; color: #1f419a;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].Charge_type</td>
+                            </tr>
+                        }
+                        else if (@Model._pricesheet[i].VersionNo != "")
+                        {
+                            <tr>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].chargename</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].Calculation</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].Area_Description</td>
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].area</td>
+
+                                @if (@Model._pricesheet[i].paymentStage_Description != "")
+                                {
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].Rate</td>
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].Total_Value</td>
+                                }
+                                @if (@Model._pricesheet[i].paymentStage_Description == "")
+                                {
+                                    <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;  font-weight:700;color: #08419a;font-family:Arial, Helvetica, sans-serif" colspan="2">Sub-total  = @Model._pricesheet[i].Total_Value</td>
+                                }
+                                <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricesheet[i].paymentStage_Description</td>
+                            </tr>
+                        }
+                    }
+
+
+
+                    <tr>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right; font-weight:700;color: #08419a;v" colspan="2">Final Total (AV+MC+GT) = @Model._pricesheet[0].final_value</td>
+                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-weight:600;font-family:Arial, Helvetica, sans-serif">As on @Model.currentdate</td>
+                        <td colspan="3" style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important; text-align:right;font-weight:600;font-family:Arial, Helvetica, sans-serif">Valid for Next two(2) working days</td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+
+        </div>
+    </div>
+    <p style="page-break-after:always;">&nbsp;</p>
+
+    <div class="row" style="padding:5px 0px;margin-bottom:0px;">
+        <div class="col-md-12" style="width:100%; text-align:center; font-family:Arial, Helvetica, sans-serif">
+            <div class="lightpage">
+
+                <div class="contents" style="padding: 0px 0px !important;">
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;font-family:Arial, Helvetica, sans-serif"></div>
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;font-family:Arial, Helvetica, sans-serif"><span>Payment Schedule</span></div>
+                    <div class="col-md-4" style="margin-top:10px; font-size:16px; text-align:center; margin:0 auto;font-family:Arial, Helvetica, sans-serif"></div>
+                    <div id="Payment" aria-labelledby="mi-id-2" class="mi-tabs-panel mi-widget-content mi-corner-bottom" role="tabpanel" aria-expanded="false" aria-hidden="true" style=" padding:0px; font-family:Arial, Helvetica, sans-serif">
+
+                        <table style="width:100%;  margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none; width:50%;font-family:Arial, Helvetica, sans-serif">
+                                        Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+
+                                    </td>
+
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none; text-align:right; width:50%">
+                                        <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;font-family:Arial, Helvetica, sans-serif">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border=" 1" cellspacing="0" cellpadding="0" class="pricetab">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.Building_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">PLC :</span> </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.Generate_Unit_Name</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.bhk_details</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">&nbsp;</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">
+                                        <span style="color:#08419A;font-family:Arial, Helvetica, sans-serif">Saleable Area :</span> @Model.Salable_Area @Model.unit_name
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width:100%;" border="1" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr style="background-color: #f7f7f7; text-align: center; color: #3c3c3c;">
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Stage No</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Payment Stage Description</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Payment Type</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Stage %</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Cumulative %</th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Amount<br><span style="font-size:13px">@Html.Raw(_pricepaymentschedule_currency)</span></th>
+                                    <th style="font-size: 11.6px;border: 1px solid #e8e8e8 !important; font-weight: normal; text-align: center;font-family:Arial, Helvetica, sans-serif">Cumulative Amount<br><span style="font-size:11px">@Html.Raw(_pricepaymentschedule_currency)</span></th>
+                                </tr>
+                                @for (int i = 0; i < Model._pricepaymentschedule.Count; i++)
+                                {
+                                    <tr>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].stageno</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].Stage_Description</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].Payment_Stage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].Percentage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].Cumulative_Percentage</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].per_amount</td>
+                                        <td style="font-size: 11.6px; padding: 1px 5px; color: #424242; border: 1px solid #e8e8e8 !important;text-align:right;font-family:Arial, Helvetica, sans-serif">@Model._pricepaymentschedule[i].cumu_peramt</td>
+                                    </tr>
+
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <p style="page-break-after:always;">&nbsp;</p>
+    <div class="row" style="padding:5px 0px;margin-bottom:0px;">
+        <div class="col-md-12" style="width:100%; text-align:center; font-family:Arial, Helvetica, sans-serif">
+            <div class="lightpage">
+
+                <div class="contents" style="padding: 0px 0px !important;">
+
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;"></div>
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;font-family:Arial, Helvetica, sans-serif"><span>Terms &amp; Conditions</span></div>
+                    <div class="col-md-4" style="margin-top:10px; margin:0 auto; font-size:16px; text-align:center;"></div>
+
+                    <div id="Terms" aria-labelledby="mi-id-3" class="mi-tabs-panel mi-widget-content mi-corner-bottom" role="tabpanel" aria-expanded="false" aria-hidden="true" style=" padding:0px;">
+                        <table style="width:100%;  margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; text-align: left;" cellspacing="0" cellpadding="0">
+                            <tbody>
+                                <tr>
+                                    <td style="font-family:Arial, Helvetica, sans-serif;padding: 3px 8px;font-size: 15px; text-align:left; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none; width:50%">
+                                        Saleable Rate @Html.Raw(SalesPrice_currency) <span>@Model._pricesheet[0].SalesPrice</span> p @Model._pricesheet[0].SalesPrice_areaunit
+
+                                    </td>
+
+                                    <td style="font-family:Arial, Helvetica, sans-serif;padding: 3px 8px; font-size: 12px; color: #676767;  border-top:none; border-bottom:none; border-left: none; border-right: none; text-align:right; width:50%">
+                                        <h2 style="font-size: 15px;margin: 0px; text-align:right; color: #676767;font-family:Arial, Helvetica, sans-serif">Booking Amount : @Html.Raw(Model.booking_currency) @Model.booking_amount</h2>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+
+                        <table style="width:100%; background-color: #fffef5; margin: 10px 0px; font-family:Arial, Helvetica, sans-serif; border-right: 1px solid #f9ee9c !important;border-left: 1px solid #f9ee9c !important;border-bottom: 1px solid #f9ee9c !important; border-top: 1px solid #f9ee9c !important; text-align: left;" border="1" cellspacing="0" cellpadding="0" class="pricetab">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.Building_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Wing :</span> @Model.Wing_Name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Floor :</span> @Model.FloorNumber</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Unit :</span>  @Model.Unit_Code</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">PLC :</span> </td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.Generate_Unit_Name</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">@Model.bhk_details</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif" colspan="2"><span style="color:#08419A">RERA Carpet Area :</span> @Model.CARPET_AREA_RERA @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">&nbsp;</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif"><span style="color:#08419A">Carpet Area :</span> @Model.Carpet_Area @Model.unit_name</td>
+                                    <td style="padding: 3px 8px; font-size: 12px; color: #676767; border-top:none; border-bottom:none; border-left: none; border-right: none;font-family:Arial, Helvetica, sans-serif">
+                                        <span style="color:#08419A;font-family:Arial, Helvetica, sans-serif">Saleable Area :</span>@Model.Salable_Area @Model.unit_name
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <div style="text-align:left; padding: 3px 6px; font-size: 13px; color: #1f419a;font-family:Arial, Helvetica, sans-serif">
+                            Terms &amp; Conditions
+                        </div>
+                        <div style="text-align:left;font-family:Arial, Helvetica, sans-serif">
+                            @Html.Raw(@Model.Project_Terms_And_Condition)
+                        </div>
+                        <div class="inner">
+                            <div style="text-align:left; font-size: 12px; color: #08419a; font-weight: 600; margin: 7px 0px;   padding-top: 10px;font-family:Arial, Helvetica, sans-serif"> Disclaimer:</div>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;font-family:Arial, Helvetica, sans-serif">Above are computer generated prices based on latest information updated by the developers. </li>
+                                <!--<li>The prices may be at a variance when taking  quotes from developers directly from their office or project site.</li>-->
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;font-family:Arial, Helvetica, sans-serif">We make our best efforts to keep prices up-to-date, but there is always a time gap betwen prices revision and its updation on website.</li>
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;font-family:Arial, Helvetica, sans-serif">Please contact developers for final prices, discounts or current offers. </li>
+                                <li style="padding-left: 16px; font-size: 12px; color: #444444; line-height: 21px; font-weight: 500; text-align: justify; margin-bottom: 6px;font-family:Arial, Helvetica, sans-serif">www.oxyzenhomes.com is not responsible for any dispute arising out of the price list displayed above.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    
+
+</div>
+@*<div id="content" class="abc">
+    <ul class="list-inline">
+        <li>
+            <a target="_blank" href="https://facebook.com/sharer.php?u=http://www.oxyzenhomes.com/Profile/Profile" class="social facebook"></a>
+        </li>
+        <li>
+            <a target="_blank" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=www.oxyzenhomes.com" class="social linkedin"></a>
+        </li>
+        <li>
+            <a target="_blank" href="https://twitter.com/intent/tweet?url=103.241.146.22:707/dashboard.html" class="social twitter"></a>
+        </li>
+        <li>
+            <a target="_blank" href="https://plus.google.com/share?url=http://arunendapally.com/post/hello" class="social googleplus"></a>
+        </li>
+    </ul>
+</div>*@

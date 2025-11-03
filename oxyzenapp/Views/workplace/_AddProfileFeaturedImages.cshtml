@@ -1,0 +1,442 @@
+﻿
+    <div ng-controller="AddProfileFeaturedImages">
+
+        <div class="row  bottomborder_ccc mb15px" ng-if="Mode=='Display' && BindFeaturedSetList.length>0">
+            <div class="d-flex col s12 alignv">
+                <div class="f15px bol6d black-text fg1 mb10px">Featured </div>
+            </div>
+            <div class="row mb15px bottomborder_ccc" >
+                
+                <div class="slideritem scroll_start_div padding5px">
+
+                    <div class="center-align w80px mw80px ml5px paddingl10px brds5px" ng-repeat="x in BindFeaturedSetList">
+                        <a class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit d-flex alignv brds5px" href="#FeaturedImagesStory" ng-click="GetFeaturedImagesStory(x.featuredsettitle)">
+                            <div class="text-center grey-text text-darken-1 relative">
+                                <img height="100" alticon="" ng-src="{{x.coveredimagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="3">
+                                <div class="absolute bottom0 bg_trns_b_t_exlight w100-im left-align paddinglr5px padding2pxtb border_none box50px d-flex align_end">
+                                    <div class="white-text bold f13px">+ 1</div>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="bold6 f13px">{{x.featuredsettitle}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <div class="row  bottomborder_ccc mb15px" ng-if="BindFeaturedSetList.length>0 && (FromPage=='Edit_User_Profile' || Mode=='Edit')">
+                <div class=" d-flex col s12 alignv">
+                    <div class="f15px bold black-text fg1 mb10px">Featured </div>
+                </div>
+                <div class="slideritem scroll_start_div padding5px">
+                    @*FromPage=='Edit_User_Profile' && Mode!=='Display'*@
+                    <div class="center-align w80px mw80px ml5px paddingl10px brds5px">
+                        <a class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit d-flex alignv brds5px" href="#AddtoFeatured_page" ng-click="BindAlbumListFeaturedPage('new');">
+                            <div class="text-center grey-text text-darken-1 d-flex alignv w100" dompx_prop="height" dompx_value="3">
+                                <div class="text-center mauto grey-text text-darken-1">
+                                    <span class="material-icons-outlined f30px">add</span>
+
+                                </div>
+
+                            </div>
+                        </a>
+                        <div class="bold6 f13px">Add more</div>
+                    </div>
+                    <div class="center-align w80px mw80px ml5px paddingl10px brds5px" ng-repeat="x in BindFeaturedSetList">
+                        <a class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit d-flex alignv brds5px" href="#Featured_delete_bottom_popup" ng-click="GetFeaturedSetTitle(x.objectid,x.featuredsettitle,x.coveredimagepath);">
+                            <div class="text-center grey-text text-darken-1 relative">
+                                <img height="100" alticon="" ng-src="{{x.coveredimagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="3">
+                                <div class="absolute bottom0 bg_trns_b_t w100-im left-align paddinglr5px padding2pxtb border_none box50px d-flex align_end">
+                                <div class="white-text bold f13px">+ 1</div>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="bold6 f13px">{{x.featuredsettitle}}</div>
+                    </div>
+
+                </div>
+            </div>
+
+
+                @*<div class="slideritem scroll_start_div padding5px" ng-if="BindFeaturedSetList.length>0 && FromPage=='User_Profile' && Mode!=='Display'">
+                <div class="center-align mw80px ml5px paddingl10px brds5px">
+                    <a class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit d-flex alignv brds5px" href="#AddtoFeatured_page" ng-click="BindAlbumListFeaturedPage('new');">
+                        <div class="text-center grey-text text-darken-1 d-flex alignv w100" dompx_prop="height" dompx_value="3">
+                            <div class="text-center mauto grey-text text-darken-1">
+                                <span class="material-icons-outlined f30px">add</span>
+
+                            </div>
+
+                        </div>
+                    </a>
+                    <div class="bold6 f13px">Add more</div>
+                </div>
+                <div class="center-align mw80px ml5px paddingl10px brds5px" ng-repeat="x in BindFeaturedSetList">
+                    <a class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit d-flex alignv brds5px" href="#FeaturedImagesStory" ng-click="GetFeaturedImagesStory(x.featuredsettitle)">
+                        <div class="text-center grey-text text-darken-1">
+                            <img height="100" alticon="" ng-src="{{x.coveredimagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="3">
+
+                        </div>
+                    </a>
+                    <div class="bold6 f13px">{{x.featuredsettitle}}</div>
+                </div
+            </div>*@
+
+                <div class="modal center-sheet upwardeffect mxhight100 darktheme mxhight100  wh100-im  overflow_hidden" id="FeaturedImagesStory">
+                    <div class="padding20px absolute topright0px z5">
+                        <a href="#!" class="modal-close box35px mw35px material-icons point-flex waves-effect link-hover-dark circle grey-text text-lighten-1">close</a>
+
+                    </div>
+                    <div class="absolute topleft0px wh100">
+                        <div class="wh100 absolute topleft0px darktheme opacity_8"></div>
+                        <img class="wh100 vam filter_blur40px coversize absolute topleft0px ng-scope" ng-src="{{FeaturedImagesStoriesSlider[0].imagepath}}">
+                    </div>
+                    <div class="row mb0-im overflow_hidden wh100">
+                        <div class="col s12 l6 offset-l3 h100per relative">
+                            <div class="point-flex wh100 overflow_hidden">
+                                <div class="wh100 overflow_hidden" screenlevelchange="storyscreencontainer">
+                                    <div onscreenboxslidefinish="$('#MyStatusViewScreen').modal('close')" carouselcycletofn="screenlavel($('#MyStatusViewScreenstoryslider').find('.carousel-item.active .screenbox'))" class="carousel indicator-none carousel-slider wh100-im" id="MyStatusViewScreenstoryslider">
+                                        <div class="carousel-item wh100     visibility_v    transfrom-none">
+                                            @*contact*@
+                                            <div class="screenbox overflow_hidden overindicator directiontop indicators-block autoscreenslide modal-default-off screenboxActiveState" x-loop>
+                                                <div class="screen-items d-flex">
+                                                    <div class="screen-level wh100 relative" slide-time="10" y-loop ng-repeat="x in FeaturedImagesStoriesSlider">
+                                                        @*//contact Status*@
+                                                        <main class="wh100">
+
+                                                            <img class="wh100 vam absolute topleft0px actualsize ng-scope" ng-src="{{x.imagepath}}">
+
+                                                        </main>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="absolute topleft0px padding20px">
+                                                    <a href="#!" class="d-flex-inline alignv fc_inherit">
+                                                        <img ng-src="{{FeaturedImagesStoriesSlider[0].imagepath}}" class="box50px coversize mw50px mr10px circle">
+                                                        <div class="fg1">
+                                                            <div class="fg1">{{FeaturedImagesStoriesTitle}}</div>
+                                                            <div class="grey-text  text-lighten-1 f13px">Today at 2:50 AM</div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex alignv padding10px   absolute bottomleft0px w100 hide">
+                                <a title="Search" class="mr10px point-flex box35px mw35px circle white-text  waves-effect waves-hover material-icons">sentiment_satisfied</a>
+                                <a title="Search" class="mr10px point-flex box35px mw35px circle white-text  waves-effect waves-hover material-icons">attach_file</a>
+
+                                <div class="fg1">
+                                    <textarea placeholder="Type a message" class="mzero brds5px vam padding10px bg_tran_black border_none shadow_none   overflow_auto modernbar   materialize-textarea  " dompx_prop="max-height" dompx_value="4.466666666666667" style="max-height:95.14925373134328px;"></textarea>
+
+
+                                </div>
+
+
+                                <a class="ml10px point-flex box35px mw35px circle white-text waves-effect waves-hover material-icons">mic</a>
+                                <a class="ml10px point-flex box35px mw35px circle white-text waves-effect waves-hover material-icons">send</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute h100per topleft0px z4  padding20px point-flex hide">
+                        <a href="#!" slider_nextcontrol="MyStatusViewScreenstoryslider" class="box50px mw40px point-flex material-icons circle grey-text text-lighten-1 bg_tran_black link-hover-dark waves-effect">chevron_left</a>
+                    </div>
+                    <div class="absolute h100per topright0px z4  padding20px point-flex hide">
+                        <a href="#!" slider_prevcontrol="MyStatusViewScreenstoryslider" class="box50px mw40px point-flex material-icons circle grey-text text-lighten-1 bg_tran_black link-hover-dark waves-effect">chevron_right</a>
+                    </div>
+                </div>
+
+                <div class="d-block alignv" ng-if="BindFeaturedSetList.length==0 && (FromPage=='Edit_User_Profile')">
+                    <div class="text-center paddinglr25px">
+                        <img src="/workplace_resfile/images/Featured_no_date_img.png" class="paddinglr25px w100">
+                        <div class="grey-text">Feature your favourite photos and stories here for all of your friends to see.</div>
+                    </div>
+                    <a href="#AddtoFeatured_page" class="modal-trigger padding8px waves-effect bold6 grey lighten-3 brds5px d-flex alignv mauto black-text mtb10px" ng-click="BindAlbumListFeaturedPage('new')">
+                        <div class="d-flex alignv mauto">Try It</div>
+                    </a>
+                </div>
+                <div id="AddtoFeatured_page" class="modal right-sheet white">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Add Featured</div>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="row">
+                            <div class="col s12 bold mtb8px grid border1pxfff_a imgwidth100all coversize_all padding2px">
+                                <div class="col s12 d-flex">
+                                    <div class="fg1">
+                                        <div class="bold6 f18px mb5px">Camera Roll</div>
+                                    </div>
+                                    <a href="#!" class="blue-text bold6 whitespace_nowrap">See All</a>
+                                </div>
+                                <a class="col s4  center-align paddingno relative" href="#!" ng-repeat="x in User_feed_photoandAlbum">
+                                    <div class="padding5px absolute-im topleft0px z1 bg_trns_t_b_exlight w100 left-align">
+                                        <div class="white-text bold6 f13px"></div> @*1 Aug*@
+                                    </div>
+                                    <div class="cr_toggle wh100">
+                                        <input type="checkbox" class="cr_input chkfeaturedimages" ng-click="chkfeaturedimages();" objectid="{{x.ObjectID}}" imagesrc="{{x.PostPic}}">
+                                        <div class="cr_default wh100">
+                                            <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+
+                                            <img height="100" alticon="" ng-src="{{x.PostPic}}" class="coversize w100" dompx_prop="height" dompx_value="2" style="height:180px;">
+                                        </div>
+                                        <div class="cr_active wh100">
+                                            <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                                <span class="material-icons f23px">
+                                                    done
+                                                </span>
+                                            </i>
+
+                                            <img height="100" alticon="" ng-src="{{x.PostPic}}" class="coversize w100" dompx_prop="height" dompx_value="2" style="height:180px;">
+                                        </div>
+
+                                    </div>
+
+                                </a>
+
+
+
+                            </div>
+                            <div class="col s12 bold mtb8px grid border1pxfff_a imgwidth100all coversize_all padding2px">
+
+                                <div class="col s12 d-flex">
+                                    <div class="fg1">
+                                        <div class="bold6 f18px mb5px">Stories</div>
+                                        <div class="bold5 f14px mb5px">This includes any active stories and your story archive.</div>
+                                    </div>
+                                    <a href="#!" class="blue-text bold6 whitespace_nowrap">See All</a>
+                                </div>
+                                <a class="col s4  center-align paddingno relative" href="#!" ng-repeat="x in User_single_Stories" ng-if="x.feedobjectid_image!=='0'">
+                                    <div class="padding5px absolute-im topleft0px z1 bg_trns_t_b_exlight w100 left-align">
+                                        <div class="white-text bold6 f13px"></div> @*1 Aug*@
+                                    </div>
+                                    <div class="cr_toggle wh100">
+                                        <input type="checkbox" class="cr_input chkfeaturedimages" ng-click="chkfeaturedimages();" objectid="{{x.feedobjectid_image}}" imagesrc="{{x.feedimage}}">
+                                        <div class="cr_default wh100">
+                                            <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+
+                                            <img height="100" alticon="" ng-src="{{x.feedimage}}" class="coversize w100" dompx_prop="height" dompx_value="2" style="height:180px;">
+                                        </div>
+                                        <div class="cr_active wh100">
+                                            <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                                <span class="material-icons f23px">
+                                                    done
+                                                </span>
+                                            </i>
+
+                                            <img height="100" alticon="" ng-src="{{x.feedimage}}" class="coversize w100" dompx_prop="height" dompx_value="2" style="height:180px;">
+                                        </div>
+
+                                    </div>
+
+                                </a>
+
+
+
+                            </div>
+
+
+
+
+                        </div>
+                    </div>
+                    <div class="d-flex padding10px stickybottom white alignv">
+                        <a href="#EditFeaturedCollection_page" ng-click="AddFeaturedCollection_page()" class="padding8px bold4 modal-trigger center-align z-depth-1 blue white-text fg1 brds5px waves-effect d-block disablestylebtn  AddFeaturedCollection_pageNext">Next</a>
+                    </div>
+                </div>
+                <div id="EditFeaturedCollection_page" class="modal right-sheet white">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Edit Featured Collection</div>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="row mb0-im">
+                            <div class="col s12 c_light_black f13px lightgray paddingtb10px mb15px">
+                                <i class="fa fa-globe"></i> <span class="ml5px"> Featured is set to Only me</span>
+                            </div>
+                            <div class="col s12 d-flex alignv paddingno mb15px">
+                                <div class="mauto col s4 paddingno">
+                                    <div class="bold6 f16px mb5px center-align">Cover</div>
+                                    <div class="left-align brds5px">
+                                        <a class="modal-trigger text-center grey-text text-lighten-1 wh100-im d-flex alignv" href="#SelectCollectionCover_page">
+                                            <div class="wh100 relative">
+                                                
+                                                <img height="100" alticon="" ng-src="{{chkfeaturedcoverimage[0].ImageSrc}}" objectid="{{chkfeaturedcoverimage[0].ObjectId}}" class="coversize w100 brds5px finalchkfeaturedcoverimages" ng-click="finalchkfeaturedcoverimages();" dompx_prop="height" dompx_value="2">
+                                                <div class="absolute bottom0 bg_trns_b_t w100-im center-align paddinglr5px padding2pxtb border_none d-flex align_end top">
+                                                    <i class="w100 vam point-flex white-text f20px z1 circle d-flex alignv">
+                                                        <span class="material-icons mauto">photo_camera</span>
+                                                    </i>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s12 mb15px paddinglr20px">
+                                <div class="bold6 f16px mb5px center-align">Title</div>
+                                <div class="bottomborder_ccc d-flex alignv white relative alignv d-flex">
+                                    <input class="border_none mb0-im f15px center-align f15px" type="text" id="FeaturedSetTitle" value="" placeholder="Collection">
+                                    <span class="material-icons grey-text text-darken-5 f18px">
+                                        edit
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col s12 bold mtb8px row border1pxfff_a imgwidth100all padding5px">
+                                <div class="col s4 center-align paddingno brds5px" dompx_prop="height" dompx_value="2">
+                                    <a href="#AddtoFeatured_page" class="modal-trigger text-center grey-text text-lighten-1 border1pxinherit wh100-im d-flex alignv" ng-click="BindAlbumListFeaturedPage('addmore');">
+                                        <div class="text-center mauto grey-text text-darken-1">
+                                            <span class="material-icons-outlined f30px">
+                                                add_photo_alternate
+                                            </span>
+                                            <div class="bold6 f13px">Add more</div>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <div class="col s4 center-align paddingno brds5px" ng-repeat="x in chkfeaturedimageslist | unique:'objectid'" dompx_prop="height" dompx_value="2">
+                                    <div class="cr_toggle wh100 relative">
+                                        <input type="checkbox" class="cr_input finalchkfeaturedimages" ng-click="finalchkfeaturedimages();" checked objectid="{{x.objectid}}" imagesrc="{{x.imagepath}}">
+                                        <div class="cr_default wh100">
+                                            <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+                                            <img height="100" alticon="" ng-src="{{x.imagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="2">
+                                        </div>
+                                        <div class="cr_active wh100">
+                                            <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                                <span class="material-icons f23px">
+                                                    done
+                                                </span>
+                                            </i>
+                                            <img height="100" alticon="" ng-src="{{x.imagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="2">
+                                        </div>
+                                        <div class="absolute top bg_trns_t_b w100-im left-align padding5px border_none box50px d-flex">
+                                            <div class="white-text bold f13px">24 Aug</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="col s12 paddinglr10px mb10px d-block">
+                                <a href="#!" class="padding8px bold4 modal-trigger center-align grey lighten-2 black-text fg1 brds5px waves-effect d-flex">
+                                    <div class="d-flex alignv mauto">
+                                        <span class="fa fa-trash-o black-text f18px"></span>
+                                        <div class="bold6 f14px center-align ml8px">Delete Featured Collection</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex padding10px stickybottom white alignv">
+                        <a href="#!" class="padding8px bold4 modal-trigger center-align z-depth-1 blue white-text fg1 brds5px waves-effect d-block SaveFeaturedSetImages" mode="" ng-click="SaveFeaturedSetImages();">Save</a>
+                    </div>
+                </div>
+                <div id="SelectCollectionCover_page" class="modal right-sheet white">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Select Collection Cover</div>
+                    </header>
+                    <div class="forstickybottom">
+                        <div class="row mb0-im">
+                            <div class="col s12 d-flex alignv paddingno mtb5px">
+                                <div class="mauto col s6 paddingno">
+                                    @*<divfhvhj class="bold6 f16px mb5px center-align">Cover</divfhvhj>*@
+                                    <div class="left-align brds5px">
+                                        <a class="modal-trigger text-center grey-text text-lighten-1 wh100-im d-flex alignv" href="#SelectCollectionCover_page">
+                                            <div class="wh100 relative">
+                                                @*<i class="w100 vam point-flex white-text f20px absolute bottom z1 circle d-flex alignv">
+                                                    <span class="material-icons mauto">photo_camera</span>
+                                                </i>*@
+                                                <img height="100" alticon="" ng-src="{{chkfeaturedcoverimage[0].ImageSrc}}" objectid="{{chkfeaturedcoverimage[0].ObjectId}}" class="coversize w100 brds5px finalchkfeaturedcoverimages mh50vh ">
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slideritem scroll_start_div padding5px">
+                                <div class="left-align mw120px ml5px brds5px hide">
+                                    <a class="text-center grey-text text-lighten-1 border1pxinherit wh100-im d-flex alignv" href="#!">
+                                        <div class="text-center mauto grey-text text-darken-1">
+                                            <span class="material-icons-outlined f30px">
+                                                photo_camera
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="left-align mw120px ml5px brds5px" ng-repeat="x in chkfeaturedimageslist | unique:'objectid'">
+                                    <div class="cr_toggle wh100">
+                                        <input type="radio" class="cr_input setchkfeaturedcoverimages" name="looking" ng-click="setchkfeaturedcoverimages(x.objectid,x.imagepath,chkfeaturedcoverimage[0].Title);" objectid="{{x.objectid}}" imagesrc="{{x.imagepath}}">
+                                        <div class="cr_default wh100">
+                                            <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle">
+
+                                            </i>
+                                            <img height="100" alticon="" ng-src="{{x.imagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="2">
+                                        </div>
+                                        <div class="cr_active wh100">
+                                            <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                                <span class="material-icons f23px">
+                                                    done
+                                                </span>
+                                            </i>
+                                            <img height="100" alticon="" ng-src="{{x.imagepath}}" class="coversize w100 brds5px" dompx_prop="height" dompx_value="2">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex padding10px stickybottom white alignv">
+                        <a href="#!" class="padding8px bold4 modal-close center-align z-depth-1 blue white-text fg1 brds5px waves-effect d-block">Use</a>
+                    </div>
+                </div>
+
+                <div class="modal bottom-sheet mxhight90 white" id="Featured_delete_bottom_popup" ObjectID="" FeaturedSetTitle="" CoveredImagePath="">
+
+                    <div class="col s12  paddingtb10px">
+                        <div class="white padding10px active">
+
+                            <a href="#EditFeaturedCollection_page" class="modal-trigger d-flex fc_inherit alignv padding5px  waves-effect fg1 mb15px m0_lastele" ng-click="EditFeaturedSet();">
+                                <span class="fa fa-pencil mw25px f23px grey-text  text-darken-1 mr5px"></span>
+                                <div class="f15px">Edit Featured Collection</div>
+                            </a>
+                            <a href="#!" class="d-flex fc_inherit alignv padding5px  waves-effect fg1 mb10px m0_lastele" ng-click="DeleteFeaturedSet();">
+                                <span class="fa fa-trash-o mw25px f23px grey-text  text-darken-1 mr5px"></span>
+                                <div class="f15px">Delete Featured Collection</div>
+                            </a>
+
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+                <div id="Featured_edit_Listpage" class="modal right-sheet bgfff">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="flexgrow1">Edit Featured</div>
+                    </header>
+                    <div class="d-block">
+                        <a href="#Featured_delete_bottom_popup" class="modal-trigger d-flex alignv padding5px10px waves-effect borderbottom1pxed fc_inherit" ng-click="GetFeaturedSetTitle(x.objectid,x.featuredsettitle,x.coveredimagepath);" ng-repeat="x in BindFeaturedSetList">
+                            <img alt_firstleter="{{x.featuredsettitle.substring(0,1)}}" class="box60px mw60px coversize circle mr10px" ng-src="{{x.coveredimagepath}}">
+                            <div class="fg1">
+                                <div class="f14px bold6">{{x.featuredsettitle}}</div>
+                                <div class="f13px grey-text text-darken-3">Update {{ x.creationdate}}</div>
+                                <div class="f12px grey-text text-darken-1">{{x.imagecount}} Featured Item</div>
+                            </div>
+                            <span class="material-icons f25px grey-text text-darken-1">
+                                drag_indicator
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>

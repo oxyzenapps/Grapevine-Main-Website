@@ -1,0 +1,135 @@
+﻿
+@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+
+<div class="d-flex alignv">
+    <div class="white fg1 " dompx_prop="font-size,padding" dompx_value="30,40">
+        <div class="black-text fz_inherit bold">Total (<span> @Model.PackedQuantity </span> item): <span class="f1p2em red-text">@Model.Currency_Prefix  @Model.PackedAmount</span> </div>    
+     </div>
+    <a href="#!" class="d-flex bold4 waves-effect paddinglr5px brds5px alignv hide PrintPickList"  id="PrintPickList" ListingOrderID="@Model.ListingOrderID" OptionID="@Model.OptionID" DeliveryID="@Model.DeliveryID" ><i class="material-icons mr5px">print</i> Print Picking List</a>
+  </div>
+    @foreach (var Cart in Model.OderDetailsLines)
+    {
+        int count = 0;
+        <div class="borderbottom1pxed upwardeffect_viewport">
+            <div class="d-flex row mzero w100 white" dompx_prop="padding-top,padding-bottom,min-height" dompx_value="36,36,5">
+                @foreach (var imagesitem in Model.Images)
+                {
+                    if (@Cart.StockUnitID == @imagesitem.StockUnitID)
+                    {
+
+
+                        if (count == 0)
+                        {
+                            count = 1;
+                            <div class="col s5 relative ">
+                                @if (@Cart.DiscountText == null || @Cart.DiscountText == "" || @Cart.DiscountText == " ")
+                                {
+                                }
+                                else
+                                {
+                                    <div class="circle absolute   point-flex red   z1 white-text  center-align topleftbtn" dompx_prop="height,width,font-size,padding" dompx_value="10,10,35,40">@Cart.DiscountText</div>
+                                }
+                                @if (Cart.AvailableUnit == null || Cart.AvailableUnit == "0" || Cart.AvailableUnit == "")
+                                {
+                                    <div class="absolute   point-flex  bg_tran_white   z1 black-text   topright0px wh100" dompx_prop="font-size" dompx_value="30">
+                                        <div class="bold padding5px brds5px border1pxccc grey-text white">OUT OF STOCK</div>
+                                    </div>
+                                }
+                                <a href="#!" class="d-block relative wh100 GoForSinglePage" ListingID="@Cart.ListingID" ListingByFeedChannelID="@Cart.ListingByFeedChannelID" FeedID="@Cart.FeedID" ListingCategoryID="@Cart.ListingCategoryID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID"> <img src="@imagesitem.ImagePath" alt="" class="centerlize"></a>
+                            </div>
+                        }
+                    }
+                }
+                <div class="col s8 paddinglr10px">
+                    <div class="black-text text_ellipse3lines" dompx_prop="font-size" dompx_value="27">@Cart.StockUnitName, @Cart.VariantText</div>
+                    <div class="grey-text text-darken-1  d-inline bold  text_ellipse2lines" dompx_prop="font-size" dompx_value="40">
+                        <i> By: @Cart.stockSoldByName</i>
+                    </div>
+                    <div class="d-flex alignv" dompx_prop="font-size,margin-bottom" dompx_value="30,50">
+                        <div class="mr8px light-green-text green lighten-5 text-darken-1 whitespace_nowrap brds5px paddinglr5px">
+                            <span class="fz_inherit">@Cart.Rating</span> <small class="fa fa-star"></small>
+                        </div>
+                        <span class="c_light_black fg1">@Cart.Users Ratings</span>
+                        <div class="ml5px">
+                            <a href="#!" class="circle white shadow_card pull-right point-flex waves-effect waves-light-white cr_toggle wishlist" dompx_prop="height,width,font-size" dompx_value="15,15,30" ListingID="@Cart.ListingID" ListingByFeedChannelID="@Cart.ListingByFeedChannelID" FeedID="@Cart.FeedID" ListingCategoryID="@Cart.ListingCategoryID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID">
+                                <input type="checkbox" class="cr_input" id="WishList-@Cart.StockUnitID">
+                                <i class="fa vam fa-heart fz_inherit grey-text text-lighten-1 cr_default"></i>
+                                <i class="fa vam fa-heart fz_inherit c_green text-accent-2  cr_active scalezero_ani"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <select class="browser-default heightauto fg1    border1pxccc fz_inherit brds5px outline_none">
+                        <option>@Cart.StockUnitVariantModel </option>
+                    </select>
+                    <div class="d-flex wrap alignv black-text" dompx_prop="font-size,margin-top" dompx_value="30,50">
+                        <div class="fz_inherit  relative mr8px">
+                            @if (@Cart.Price == @Cart.NetPrice)
+                            {
+                            }
+                            else
+                            {
+                                @Cart.Currency_Prefix @Cart.Price
+                                <div class="strikethrough" dompx_prop="height" dompx_value="320"></div>
+                            }
+                        </div>
+                        <div class="black-text darken-5 d-flex alignv">
+                            <span dompx_prop="font-size" dompx_value="23" class="bold"> @Cart.Currency_Prefix <span> @Cart.NetPrice</span></span>
+                        </div>
+                        <div class="black-text fg1 ml5px center-align">  (@Cart.GrapeVinePonts GP) </div>
+                        @if (Cart.OrderLineStatusID == "1" && Cart.OrderLineDeliveryStatusID == "2")
+                        {
+                            <a href="#!" class="box35px mw35px point-flex circle waves-effect ml5px red-text UpdateCart hide" ListingOrderID="@Cart.ListingOrderID" OrderLineID="@Cart.OrderLineID" ListingID="@Cart.ListingID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID" Price="@Cart.Discount" Discount="@Cart.Discount" NetPrice="@Cart.NetPrice" Taxes="@Cart.Taxes" TotalPrice="@Cart.TotalPrice"><i class="fa fa-trash-o f20px"></i></a>
+                        }
+                    </div>
+                    <div class="fz_inherit d-flex alignv w100">
+                        @if (@Cart.AvailableUnit == "" || @Cart.AvailableUnit == "0" || @Cart.AvailableUnit == null)
+                        {
+                            <div class="fg1 green-text" dompx_prop="font-size" dompx_value="30"> OUT OF STOCKS</div>
+                            <a href="#!" class="border1pxinherit black-text fz_inherit bold padding5px whitespace_nowrap brds5px ml5px point-flex  linkactive Notifyme" ListingID="@Cart.ListingID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID" Price="@Cart.Price" Discount="@Cart.Discount" NetPrice="@Cart.NetPrice" Taxes="@Cart.Taxes" TotalPrice="@Cart.TotalPrice" id="NOTIFY-@Cart.ListingID"> Notify Me</a>
+                        }
+                        else
+                        {
+                            <div class="fz_inherit  relative mr8px">
+                                @if (@Cart.Amount == @Cart.Amount)
+                                {
+                                }
+                                else
+                                {
+                                    @Cart.Currency_Prefix @Cart.Amount
+                                    <div class="strikethrough" dompx_prop="height" dompx_value="320"></div>
+                                }
+                            </div>
+                            <div class="black-text darken-5 d-flex alignv">
+                                <span dompx_prop="font-size" dompx_value="23" class="bold"> @Cart.Currency_Prefix <span> @Cart.PackedAmount</span></span>
+                            </div>
+                                <div class="fg1 green-text" dompx_prop="font-size" dompx_value="30"> <a href="#!" class="waves-effect waves-light-white bold blue-text" dompx_prop="font-size,padding,min-width,margin-right" dompx_value="25,80,5,80"> </a></div>
+                                <div class="mlr8px right-align indecrement_box">
+                                    <a href="#!" class="brds5px indecrement_box_btn light-green accent-2 accent-2 white-text padding5px10px waves-effect waves-light d-none hide">ADD</a>
+                                    <div class="indecrement_control ">
+                                        <div class="d-flex  alignv">
+                                            @if (Cart.OrderLineStatusID == "1" && Cart.OrderLineDeliveryStatusID == "2")
+                                            {
+                                                <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px UpdateorderQuantity hide" ListingOrderID="@Cart.ListingOrderID" ListingID="@Cart.ListingID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID" Price="@Cart.Price" Discount="@Cart.Discount" NetPrice="@Cart.NetPrice" Taxes="@Cart.Taxes" TotalPrice="@Cart.TotalPrice" Quantity="@Cart.Quantity" id="MinusItem-@Cart.ListingID"><i class="fa fa-minus vam"></i></a>
+                                            }
+                                            <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex" id="ItemQuotityorder-@Cart.ListingID">@Cart.PackedQuantity Qty</div>
+                                            @if (Cart.OrderLineStatusID == "1" && Cart.OrderLineDeliveryStatusID == "2")
+                                            {
+                                                <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px UpdateorderQuantity hide" data-count="10" ListingOrderID="@Cart.ListingOrderID" ListingID="@Cart.ListingID" StockUnitVariantID="@Cart.StockUnitVariantID" StockUnitID="@Cart.StockUnitID" Price="@Cart.Price" Discount="@Cart.Discount" NetPrice="@Cart.NetPrice" Taxes="@Cart.Taxes" TotalPrice="@Cart.TotalPrice" Quantity="@Cart.Quantity" id="MinusItem-@Cart.ListingID"><i class="fa fa-plus vam"></i></a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+

@@ -1,0 +1,68 @@
+﻿<div class="row mb0-im wh100 d-flex flex_col">
+    <div class="col s12 l6 offset-l3 h100per d-flex flex_col" id="AccountLedgerPrintHtml">
+        <div class="d-flex mb20px alignv">
+            <img src="{{AccountLadgerInfo.logo}}" grpvimgpannel="{{AccountLadgerInfo.logo}}" alt_firstleter="{{AccountLadgerInfo.title}}" class="box50px mr10px circle coversize">
+            <div class="fg1 bold_ex">{{AccountLadgerInfo.title}} </div>
+
+            <button class="btn" ng-if="OnprintOff != true" ng-click="DownloadAccountLedger({filename:AccountLadgerInfo.title})"><i class="material-icons left">file_download</i>Download</button>
+
+        </div>
+        <div class="center-align padding10px bold_ex">Ledger </div>
+        <div class="{{OnprintOff != true ? 'overflow_auto':''}} fg1">
+
+            <table cellpadding="10" class="browser-default w100 center-align border-collapse" border="1" ng-if="AccountLadgerRecord.length>0">
+
+                <tr>
+                    <th colspan="5" class="right-align"> <span class="white-text green  padding5px brds10px ">Opening Balance : {{AccountLadgerInfo.openingbalance}} </span></th>
+                </tr>
+                <tr class="whitespace_nowrap blue lighten-5  stickytop">
+                    <th>Date</th>
+                    <th class=" left-align"> Description </th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                    <th class="right-align"> Balance</th>
+                </tr>
+                <tr ng-repeat="x in AccountLadgerRecord">
+                    <td>{{x.fldate}}</td>
+                    <td class=" left-align">
+                        <div>{{x.narrationstring}} </div>
+                        <a ng-click="PaymentDetailSlipInfoPopUp({content:'paymentDetail',PaymentLedgerID:x.documentid})"  ng-if="x.paymentjournal" class="italic waves-effect brown lighten-5" title="Check Payment Details">{{x.documentid}}</a>
+                        <a ng-click="PaymentDetailSlipInfoPopUp({content:'PaySlip',ExecutiveFeedChannelID:AccountLadgerInfo.feedchannelid, YearMonth :x.fldate})" ng-if="x.payyearmonth.length>0 && x.paymentjournal != true" class="italic waves-effect green lighten-5" title="Check Payment Details">{{x.documentid}}</a>
+                        <a ng-click="PaymentDetailSlipInfoPopUp({content:'ExeExp',ExecutiveFeedChannelID:AccountLadgerInfo.feedchannelid, YearMonth :x.fldate})" ng-if="x.expensedistributionrecid>0" class="italic waves-effect pink lighten-5" title="Check Team Expenses">{{x.documentid}}</a>
+
+                    </td>
+                    <td class="whitespace_nowrap">{{x.debit.length >0?x.debit:'-'}}</td>
+                    <td class="whitespace_nowrap">{{x.credit.length >0?x.credit:'-'}}  </td>
+                    <td class="right-align whitespace_nowrap">{{x.fbalance}}</td>
+                </tr>
+                <tr class=" blue lighten-5  {{OnprintOff != true ? 'stickybottom':''}}">
+                    <th class="left-align"> </th>
+                    <th class="left-align">Total </th>
+                    <th class="left-align whitespace_nowrap">{{AccountLadgerRecord[0].sumdebit}} </th>
+                    <th class="left-align whitespace_nowrap">{{AccountLadgerRecord[0].sumcredit}} </th>
+                    <th class="left-align whitespace_nowrap">{{AccountLadgerRecord[AccountLadgerRecord.length-1].fbalance}} </th>
+                </tr>
+            </table>
+        </div>
+        <div class="padding10px wh100 point-flex relative" ng-if="AccountLadgerRecord.length==0">
+            <img src="/workplace_resfile/images/icons/ledgerIcon.png" class="centerlize opacity_p1">
+
+            <div class="relative z1 padding10px f20px grey-text text-darken-3 shadow_text_black">No Ledger Found </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal bottom-sheet brds15pxlrt mxhight90" id="PaymentDetailSlipInfoPopUp">
+    <div class="stickytop white"  modal-header-b title="{{PaymentDetailSlipInfoPopUpObj.title}}"></div>
+
+    <div class="row">
+    <div class="col s12 ">
+    <div payment-details-list-directive  ng-if="PaymentDetailSlipInfoPopUpObj.content== 'paymentDetail'"></div>
+    <div pay-slip-directive  ng-if="PaymentDetailSlipInfoPopUpObj.content== 'PaySlip'"></div>
+    <div executive-exp-directive  ng-if="PaymentDetailSlipInfoPopUpObj.content == 'ExeExp'"></div>
+     </div>
+    </div>
+
+
+    </div>

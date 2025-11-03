@@ -1,0 +1,63 @@
+﻿
+    <div class="row">
+        <div class="col s12 paddingno">
+            <ul class="tabs     borderbottom1pxed mtb5px stickytop top50px ">
+                <li class="tab"><a class="active nobg bold TitlePhoto" href="#photo_of_you">PHOTO OF YOU </a></li>
+                <li class="tab" ng-if="AllPhotosAndUploads.length>0"><a class="nobg bold" href="#uploaduserphoto">UPLOAD</a></li>
+                <li class="tab"><a class="nobg bold" href="#uploaduseralbum">ALBUMS</a></li>
+            </ul>
+            <div id="photo_of_you">
+
+                <div class="twocol_gallery white">
+                    <a class="d-block borderbottom2px_inherit white-text  modal-trigger SinglePhoto" href="#!" ng-repeat="x in PhotosOfYou" feedid="{{x.FeedID}}">  <img ng-src="{{x.FeedObjectFilePath}}" class="vam coversize w100"> </a>
+                </div>
+
+            </div>
+            <div id="uploaduserphoto">
+                <div class="twocol_gallery white">
+                    <a href="#!" class="d-block borderbottom2px_inherit white-text   SinglePhoto" ng-repeat="x in AllPhotosAndUploads" FeedID="{{x.FeedID}}">  <img ng-src="{{x.FeedObjectFilePath}}" class="vam coversize w100"> </a>
+                </div>
+            </div>
+            <div id="uploaduseralbum" class="roboto">
+                <div class="col s12 paddingbottom8px white">
+                    <div class="d-flex   flexwrap" mxeqlimgbox="2" gutter="24" mxeql3_link_mr="7" includeheight="45">
+                        <a href="#postfeed_album_create_design" class="modal-trigger d-inline checkdiv c_blue getAllFriends PagecreateShowHide hide">
+                    <div class="wh_container">
+
+                        <div class="folder_thumbnail ">
+                            <i class="material-icons">add</i>
+
+                        </div>
+                    </div>
+                    <div class="d-block  padding5pxtb">
+                        <div class="f14px">Create Album</div>
+                    </div>
+                </a>
+                        <a class="c_ccc d-inline checkdiv w50per padding5px" ng-click="SelectAlbum()" ng-repeat="x in AlbumDetails" AlbumID="{{x.AlbumID}}" AlbumName="{{x.AlbumName}}" FeedID="{{x.FeedID}}">
+                            <div class="wh_container w100" style="height: 168px;">
+                                <div class="folder_thumbnail ">
+
+                                    @*<i class="material-icons c_ccc" ng-if="x._Feed_ObjectFilePath.length===0">photo_size_select_actual</i>*@
+                                    @*<img ng-if="x._Feed_ObjectFilePath.length>0" ng-repeat="y in x._Feed_ObjectFilePath | limitTo:1" FeedID="{{x.FeedID}}" ng-src="{{y.FeedObjectFilePath}}" alt_firstleter="H" class="coversize  vam">*@
+                                    <img FeedID="{{x.FeedID}}" ng-src="{{x.AlbumPic}}" alt_firstleter="{{x.AlbumName.trim().substring(0,1)}}" class="coversize  vam">
+                                </div>
+                            </div>
+                            <div class="d-block   padding5pxtb lineheight17px">
+                                <div class="f14px  c_black text_ellipse">{{x.AlbumName}}</div>
+                                <div class="f15px  c_light_black">{{x.pcount}} photo</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+
+
+
+
+
+

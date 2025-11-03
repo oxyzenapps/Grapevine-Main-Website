@@ -1,0 +1,971 @@
+﻿
+@using OxyzenHomes.Framework;
+@{
+    OxyzenHomes.Framework.ModuleFramework obj = new ModuleFramework();
+    var ssn = "";
+    var CustomerAppId = "";
+    cookies _cookies = new cookies();
+    try
+    {
+        ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Email"));
+        CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.CustomerAppId"));
+    }
+    catch
+    {
+        ssn = null;
+    }
+    oxyzenapp.Controllers.webController w = new oxyzenapp.Controllers.webController();
+    var login = obj.retrivelogininfo(CustomerAppId);
+    var loginname = login[0].name;
+    var loginmobile = login[0].mobile.Replace("+91", "");
+    var loginemail = login[0].email;
+    Layout = null;
+    //Layout = "~/Views/Shared/_LayoutBeta.cshtml";
+    string currencyis = "<i class='fa fa-inr' aria-hidden='true' style='font-size:14px;'></i>";
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Company</title>
+    <link href="https://fonts.googleapis.com/css?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    @*<script src="~/workplace_resfile/js/angular.min.js"></script>
+        <script src="~/workplace_resfile/js/angular-filter.js"></script>*@
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+    <script src="~/workplace_resfile/js/angular-filter.js"></script>
+    <script src="~/Scripts/angular-route.min.js"></script>
+
+    <script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+    <script src="~/workplace_resfile/js/ProfileCompanyMain.js"></script>
+    <script src="~/workplace_resfile/js/ProfileCompany.js"></script>
+
+    <!-- Compiled and minified CSS -->
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">*@
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/CompanyAdd.js"></script>
+    <script>
+        
+        function backtoIndex() {
+            $("#overlayer_Loder").show();
+            var PrevPage = urlParam("PrevPage");
+            if (PrevPage != undefined) {
+                window.location.href = PrevPage;
+            }
+            else {
+                window.location.href = "/workplace/index";
+            }
+        }
+    </script>
+    <style>
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #mapJobPageDisplay .centerMarker,
+        #LocationShowMap .centerMarker,
+        #mapPage .centerMarker, #mapJobPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #map_canvas .centerMarker,
+        #JobSettingMap .centerMarker,
+        #OfferSettingMap .centerMarker,
+        #SinglePageJobMap .centerMarker, #CompanyAddressMap .centerMarker,
+        #AboutMapDetail .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function initialize() {
+            //alert("alert");
+            var request = new XMLHttpRequest();
+            var method = 'GET';
+            //var type = ['establishment|geocode'];
+            //var digits = Math.floor(Math.random() * 9000000000) + 1000000000;
+            var url = "https://maps.googleapis.com/maps/api/js?key=@Model.loginInfo[0].GoogleApiKey&libraries=places&location=@Model.loginInfo[0].Latitude,@Model.loginInfo[0].Longitude&radius=1000";
+            //var url = "https://maps.googleapis.com/maps/api/place/details/json?place_id=" + place_id + "&key=@Model.loginInfo[0].GoogleApiKey&fields=address_component,adr_address,business_status,formatted_address,geometry,icon,name,permanently_closed,photo,place_id,plus_code,type,url,utc_offset,vicinity&sessiontoken=" + sessiontoken;
+            //var url = "https://maps.googleapis.com/maps/api/place/details/json?place_id=" + place_id + "&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&fields=address_component,adr_address,business_status,formatted_address,geometry,icon,name,permanently_closed,photo,place_id,plus_code,type,url,utc_offset,vicinity&sessiontoken=" + sessiontoken;
+            // var url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&libraries=places&radius=1500&keyword=' + value + '&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE'
+            //var url = 'https://maps.googleapis.com/maps/api/place/nearby/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&sensor=true';
+            //var url = 'https://maps.googleapis.com/maps/api/geocode/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=19.1179,72.8631&sensor=true';
+            var async = false;
+
+            var proxyurl = "https://cors-anywhere.herokuapp.com/";
+            request.open(method, proxyurl + url, async);
+
+            var lat = $("#Latitude").val();
+            var long = $("#Longitude").val();
+            //var latt = $("#latt").val();
+            //var longi = $("#longi").val();
+
+            //$("#Latitude").val(lat);
+            //$("#longitude").val(long);
+
+            var mapOptions = {
+                zoom: 14,
+                center: new google.maps.LatLng(lat, long),
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                radius: 1500,
+                draggable: true
+            };
+            var myMarker = new google.maps.Marker({
+                position: new google.maps.LatLng(lat, long),
+                draggable: true
+            });
+            setTimeout(function () {
+
+
+                map = new google.maps.Map(document.getElementById('mapPagePartialMap'),
+                    mapOptions);
+                //google.maps.event.addListener(map2, 'dragend', function () {
+                //    document.getElementById('lattitude').value = map2.getCenter().lat();
+                //    document.getElementById('longitude').value = map2.getCenter().lng();
+                //});
+
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                map = new google.maps.Map(document.getElementById('CompanyAddressMap'),
+                    mapOptions);
+                //google.maps.event.addListener(map2, 'dragend', function () {
+                //    document.getElementById('lattitude').value = map2.getCenter().lat();
+                //    document.getElementById('longitude').value = map2.getCenter().lng();
+                //});
+
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+                google.maps.event.trigger(map, "resize");
+                var placestype = ""
+                var request = {
+                    location: pyrmont,
+                    radius: '1500',
+                    //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+                };
+
+            }, 3000)
+
+        }
+
+    </script>
+    <style>
+        .navbackbtn {
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+        }
+
+        .customform {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .inpcts {
+            width: 100%;
+            position: relative;
+            font-family: roboto;
+            padding: 0 10px;
+            box-sizing: border-box
+        }
+
+            .inpcts > input {
+                width: 100%;
+                height: 30px;
+                background: none;
+                border-bottom: 1px solid #ccc !important;
+                border: none;
+                outline: none;
+                margin-top: 25px
+            }
+
+                .inpcts > input:focus {
+                    border-color: #0036b6;
+                }
+
+                    .inpcts > input:focus + span, .inpcts > input:valid + span {
+                        color: #0036b6;
+                        font-weight: 500;
+                        top: 10px;
+                        left: 10px;
+                        font-size: 12px
+                    }
+
+            .inpcts span {
+                position: absolute;
+                top: calc(25% + 15px);
+                left: 15px;
+                z-index: -1;
+                color: #666;
+                transition: all .1s linear;
+                font-size: 16px
+            }
+
+            .inpcts select {
+                width: 100%;
+                margin-top: 40px;
+                height: 30px;
+                border: none;
+                border-bottom: 1px solid #ccc;
+                font-size: 16px;
+                color: #666;
+                outline: none;
+                -webkit-appearance: none;
+                font-size: 16px;
+                padding: 0 5px;
+                background: none
+            }
+
+                .inpcts select:focus + span {
+                    color: #0036b6;
+                }
+
+                .inpcts select + span, .inpcts > input[type=date] + span {
+                    top: 20px;
+                    font-size: 12px;
+                    width: 90%;
+                    box-sizing: border-box;
+                    left: 10px
+                }
+
+                    .inpcts select + span:before {
+                        position: absolute;
+                        content: "\f078";
+                        font-family: fontawesome;
+                        right: 0px;
+                        top: 25px;
+                    }
+
+            .inpcts .radiocustom {
+                padding: 12px !important;
+                display: flex;
+                width: 100%;
+                margin: 10px 0;
+                border: 1px solid #ededed;
+                border-radius: 12px;
+                margin-top: 19px;
+                box-sizing: border-box;
+            }
+
+                .inpcts .radiocustom > li {
+                    list-style: none;
+                    width: 33.33%;
+                }
+
+                    .inpcts .radiocustom > li:not(first-child) {
+                        text-align: center
+                    }
+
+                .inpcts .radiocustom input {
+                    -webkit-appearance: none;
+                    height: 15px;
+                    width: 15px;
+                    border-radius: 50%;
+                    border: 1px solid #0036b6;
+                    box-shadow: 0 2px 2px rgba(0,0,0,0.16);
+                    outline: none;
+                }
+
+                    .inpcts .radiocustom input:checked {
+                        background: #0036b6;
+                        animation: lksd .2s linear
+                    }
+
+        @@keyframes lksd {
+            from {
+                transform: scale(-1)
+            }
+        }
+
+        .inpcts .radiocustom .trt {
+            font-weight: 500;
+            font-size: 16px;
+            color: #666;
+            text-align: left
+        }
+
+        .inpcts input[type="file"] {
+            z-index: 2;
+            position: absolute;
+            opacity: 0;
+            height: 100%;
+            width: 100%
+        }
+
+            .inpcts input[type="file"] + span {
+                height: 55px;
+                padding: 0 12px;
+                background: #f1f2f9;
+                top: 12px;
+                color: #666;
+                text-align: left;
+                line-height: 56px;
+                border-radius: 12px;
+                display: block;
+                width: 100%;
+                font-weight: 600;
+                z-index: 1;
+                position: relative;
+                margin: 25px 0;
+                box-sizing: border-box;
+                left: 0px;
+            }
+
+                .inpcts input[type="file"] + span > img {
+                    height: 50px;
+                    width: 50px;
+                    border-radius: 50%;
+                    position: absolute;
+                    right: 12px;
+                    top: 2px;
+                    box-shadow: 0 2px 2px rgba(0,0,0,0.16)
+                }
+
+        .inpcts textarea {
+            width: 100%;
+            margin: 25px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            overflow-x: hidden
+        }
+
+            .inpcts textarea + span {
+                position: absolute;
+                top: 5px;
+                font-size: 12px;
+                outline: none;
+            }
+
+            .inpcts textarea:focus {
+                border-color: #0036b6;
+            }
+
+        .submitbtn {
+            background: #0036b6;
+            color: #fff;
+            height: 30px;
+            display: inline-block;
+            text-align: center;
+            padding: 0 12px;
+            font-family: roboto;
+            text-decoration: none;
+            margin-bottom: 20px;
+            line-height: 30px;
+            border-radius: 4px
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+
+        .tabcustW {
+            padding: 10px;
+            width: 100%;
+            list-style: none;
+            font-family: roboto;
+            box-sizing: border-box
+        }
+
+            .tabcustW > li {
+                margin-bottom: 10px
+            }
+
+                .tabcustW > li .tabbtnW {
+                    display: inline-block;
+                    background: #f5f4f4;
+                    width: 100%;
+                    padding: 10px 7px;
+                    box-sizing: border-box;
+                    border-radius: 2px;
+                    box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+                    color: #444;
+                    text-decoration: none;
+                    font-weight: 500;
+                    user-select: none;
+                }
+
+        .collapsecusW {
+            display: none;
+        }
+
+        .tabcustW > li .tabbtnW:hover {
+            text-decoration: none !none;
+        }
+
+        .tabcustW > li .tabbtnW.activeW {
+            color: #0036b6;
+        }
+
+            .tabcustW > li .tabbtnW.activeW > i {
+                transition: all .3s linear
+            }
+
+                .tabcustW > li .tabbtnW.activeW > i.fa-plus:before {
+                    content: "\f068" !important
+                }
+
+            .tabcustW > li .tabbtnW.activeW > i {
+                transform: rotate(-180deg)
+            }
+
+        .activeW + .collapsecusW {
+            display: block;
+            animation: slihn .3s linear
+        }
+
+        @@keyframes slihn {
+            from {
+                height: 0px;
+                overflow: hidden
+            }
+
+            to {
+                height: 100vh;
+            }
+        }
+
+        .grideing {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+            .grideing th {
+                background: #0035b6;
+                color: #fff;
+                text-align: center;
+                height: 30px;
+            }
+
+            .grideing td {
+                text-align: center;
+                height: 30px
+            }
+
+                .grideing th:first-child, .grideing td:first-child {
+                    text-align: left;
+                    padding-left: 2px;
+                }
+
+                .grideing th:last-child, .grideing td:last-child {
+                    text-align: right;
+                    padding-right: 2px;
+                }
+
+        .actbtnQ {
+            color: #0036b6;
+            text-align: center;
+        }
+
+        .com_information {
+            font-family: roboto;
+            padding: 5px;
+            height: calc(100vh - 126px);
+            overflow: auto;
+            box-sizing: border-box;
+        }
+
+        .com_content {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.125);
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        .com_information .c_info_header {
+            background: #f7f7f7;
+            padding: 4px;
+            box-sizing: border-box;
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+        }
+
+            .com_information .c_info_header .logoimg_c_info {
+                width: 50px;
+                height: 50px;
+                border-radius: 80px;
+                border: 1px solid #ccc;
+                background: #fff;
+                padding: 2px;
+                box-sizing: border-box;
+            }
+
+        .com_information .c_info_title {
+            font-weight: 500;
+            color: #0036b6;
+            font-family: roboto;
+            font-size: 17px;
+            padding: 0 5px;
+            text-align: left;
+            min-width: calc(100% - 50px - 75px);
+        }
+    </style>
+
+    <style>
+        .activeshow {
+            right: 0 !important;
+        }
+
+        .customform {
+            position: fixed;
+            overflow-y: scroll;
+            width: 100%;
+            height: 100vh;
+            z-index: 9999;
+            right: -100%;
+            top: 0px;
+            background: #fff;
+            transition: all .3s linear;
+        }
+
+        .develp2 {
+            display: flex;
+            width: 100%;
+            background: #ededed;
+        }
+
+            .develp2 .imgsec {
+                min-width: 40%;
+                text-align: center;
+            }
+
+                .develp2 .imgsec img {
+                    width: 115px;
+                    height: 110px;
+                    border: 1px solid #ededed;
+                    padding: 2px;
+                    border-radius: 10px;
+                }
+
+        .contentsec {
+            min-width: 60%;
+        }
+
+        .fulwi {
+            width: 100%;
+            display: flex;
+            padding: 0 8px;
+            box-sizing: border-box;
+        }
+
+            .fulwi > div {
+                min-width: 50%;
+                border-radius: inherit;
+                background: #ededed;
+                margin: 2px 0;
+            }
+
+                .fulwi > div:nth-child(even) {
+                    text-align: right;
+                }
+
+        .smrtwidth {
+            width: 100%;
+            padding: 0 8px;
+            box-sizing: border-box;
+        }
+
+            .smrtwidth .myprite {
+                width: 100%;
+            }
+
+        .c_name {
+            font-weight: 500;
+            font-family: roboto;
+            padding: 4px 0;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .c_coma {
+            background: #f1f2f4;
+            padding-bottom: 5px;
+            margin: 9px 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+            padding: 2px 0;
+            border-radius: 5px;
+        }
+
+        .rateme {
+            display: flex;
+            margin: auto;
+            width: 115px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 3px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+        }
+
+            .rateme > i.fa-star-o {
+                margin: auto;
+                color: #bcb7b7;
+            }
+
+            .rateme > i.fa-star {
+                margin: auto;
+                color: #fcd024;
+            }
+
+        .saseprator {
+            border-bottom: 1px solid #ccc;
+        }
+
+        .lister {
+            list-style: none;
+            padding: 0px;
+            border-radius: 2px;
+        }
+
+            .lister li {
+                padding: 10px 0;
+                color: #888;
+                border: 1px solid #ccc;
+            }
+
+                .lister li + li:last-child {
+                    border-top: none;
+                }
+
+                .lister li > i {
+                    width: 25px;
+                    text-align: center;
+                }
+
+                .lister li > .drpic {
+                    float: right;
+                }
+
+            .lister .lister {
+                width: 97%;
+                margin: 6px auto;
+                background: #f8f8f9;
+                display: none;
+            }
+
+        .activer:not(ul) {
+            color: #0036b6;
+        }
+
+        .activer .drpic:before {
+            content: "\f068" !important;
+        }
+
+        .activer .lister > li {
+            border-color: #0036b6;
+        }
+
+        .activer .lister {
+            display: block;
+            animation: erer .3s linear;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @@keyframes erer {
+            from {
+                transform: scaleY(0.1);
+                transform-origin: top;
+                transform-style: flat;
+            }
+        }
+
+        .linkoxy {
+            color: #0036b6;
+        }
+
+        .Popupshow {
+            overflow-y: scroll !important;
+        }
+
+        .ug .formxhe {
+            position: fixed;
+            z-index: 1;
+            width: 100%;
+            top: 60px;
+            background: white;
+            box-shadow: 0 0 10px black;
+            padding-bottom: 3px;
+            padding-bottom: 3px;
+            padding-top: 4px;
+        }
+
+        .ug .search-box {
+            display: flex;
+            width: 100%;
+            margin-top: 3px;
+            margin-bottom: 3px;
+            justify-content: center;
+            align-content: center;
+        }
+
+            .ug .search-box .inp {
+                min-width: 64%;
+            }
+
+            .ug .search-box .sebtn {
+                min-width: 15%;
+                text-align: center;
+            }
+
+                .ug .search-box .sebtn .se {
+                    color: white;
+                    background: #fcd026;
+                    height: 33.9px;
+                    line-height: 33px;
+                    border-radius: 0 4px 4px 0;
+                }
+
+        .sebtn .se > i {
+            line-height: 33.9px;
+        }
+
+        .ug .search-box .flbtn {
+            min-width: 15%;
+            text-align: center;
+        }
+
+        .ug .search-box .inp input {
+            min-width: 100%;
+            height: 30px;
+            border: 2px solid #ededed;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .ug .search-box .flbtn i {
+            color: white;
+            background: #0036b6;
+            padding: 14px 16px;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            right: -6px;
+        }
+
+        .c_coma:first-child {
+            margin-top: 50px;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+
+
+            $(".tabbtnW").click(function () {
+
+                if ($(this).hasClass("activeW")) {
+                    $(this).removeClass("activeW");
+                }
+                else {
+                    $(".tabbtnW").removeClass("activeW");
+                    $(this).addClass("activeW");
+                }
+
+
+            });
+            //$("#AddCompany").click(function () {
+            //    var PrevPage = urlParam("PrevPage");
+            //    window.location.href = "ProfileCompanyAdd?Type=add&PrevPage=" + window.location.href.replace(/&/g, "!");
+            //});
+            $("#AddCompany").click(function () {
+
+            });
+            $("#searchfilterbutton").click(function () {
+                loadPartial();
+            });
+            //function loadPartial() {
+            //    $("#overlayer_Loder").show();
+            //    $("#lead_loader").show();
+            //    $.ajax({
+            //        type: "POST",
+            //        url: "/web/ProfileCompany",
+            //        data: {
+            //            CompanyFilterName: $('#txtsearchCompany').val(),
+            //            Partial: "true",
+            //        },
+            //        success: function (response) {
+            //            $("#partial_company_Profile_Payment_Section").html('');
+            //            $("#partial_company_Profile_Payment_Section").html(response);
+            //            $("#overlayer_Loder").hide();
+            //            $("#lead_loader").hide();
+            //        },
+            //        failure: function (response) {
+            //        },
+            //        error: function (response) {
+            //            alert("Something Went Wrong.");
+            //        }
+            //    });
+            //}
+            function loadPartial() {
+                $("#overlayer_Loder").show();
+                $("#lead_loader").show();
+                $.ajax({
+                    type: "POST",
+                    url: "/web/ProfileCompany",
+                    data: {
+                        CompanyFilterName: $('#txtsearchCompany').val(),
+                        Partial: "true"
+                    },
+                    success: function (response) {
+                        $("#partial_company_listing").html('');
+                        $("#partial_company_listing").html(response);
+                        $("#overlayer_Loder").hide();
+                        $("#lead_loader").hide();
+                    },
+                    failure: function (response) {
+                    },
+                    error: function (response) {
+                        alert("Something Went Wrong.");
+                    }
+                });
+            }
+        });
+        $(document).on("click", ".edit_buttoncode", function () {
+            window.location.href = "ProfileCompanyAdd?CompanyID=" + $(this).attr("value");
+        });
+    </script>
+</head>
+<body ng-app="Company" ng-controller="CompanyPage">
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+    }
+    <header class="toolbarin" style="position: fixed;top: 0;z-index:12;">
+        <a onclick="backtoIndex();" class="navbackbtn" id="BacktoPrevPage">
+            <div class="nav-back bck">
+                <i style="color: white;" class="material-icons">arrow_back</i>
+
+            </div>
+        </a>
+        <div class="page-title"><span class="pttl">Company</span></div>
+    </header>
+
+    <div class="ug">
+        <div class="formxhe">
+            <div class="search-box">
+                <div class="inp">
+                    <input class="searchpagetogg" type="text" id="txtsearchCompany">
+                </div>
+                <div class="sebtn" id="searchfilterbutton"><div class="se"><i class="fa fa-search" aria-hidden="true"></i></div></div>
+                <a href="#!" class="modal-trigger flbtn OpenAddConmpany"><i class="fa fa-plus" id="AddCompany" aria-hidden="true"></i></a>
+            </div>
+
+        </div>
+    </div>
+    @*<div id="partial_company_Profile_Payment_Section" style="margin-top: 125px;">
+            @Html.Partial("_PartialCompanyProfile_PaymentSection")
+        </div>*@
+
+    <div id="partial_company_listing" style="margin-top: 125px; z-index:9999;position:relative">
+        <div class="com_information" id="ScrollDetails">
+            <div id="DivHeight">
+                @if (Model.CompanyProfile.Count > 0)
+                {
+                    foreach (var item in Model.CompanyProfile)
+                    {
+                        <div class="com_content">
+                            <div class="c_info_header">
+                                <a href="#company_profiledetail" class="fg1 d-flex alignv modal-trigger Get_CompanyID linkloader_focus" Company_ID="@item.Company_ID" PageID="@item.PageID">
+                                    @if (item.CompanyLogo != "")
+                                    {
+                                        <img src="@item.CompanyLogo" class="logoimg_c_info vam">
+                                    }
+                                    else
+                                    {
+                                        <img src="https://www.oxyzenhomes.com/Images/office.jpg" class="logoimg_c_info">
+                                    }
+                                    <div class="c_info_title ml5px fg1">
+                                        <div>@item.name </div>
+                                        @if (item.PageFeedChannelID != "0")
+                                        {
+                                            <div class="f13px bold4  grey-text text-darken-1">#@item.PageFeedChannelID</div>
+                                        }
+                                    </div>
+                                </a>
+                                @if (Model.CompanyProfile[0].Extra == "RegisterCompany")
+                                {
+                                    <div class="rightbtnC">
+                                        @*<a href="#!" class="popbtnC edit_buttoncode" value="@item.Company_ID"><i class="fa fa-edit modal-trigger" data-target="yesnomodal" aria-hidden="true"></i></a>*@
+                                        <a href="#!" class="popbtnC d-none Link_buttoncode" Company_ID="@item.Company_ID" Company_Typeid="@item.Company_Typeid"><i class="fa fa-link"></i></a>
+                                        <a href="#!" class="popbtnC delete_buttoncode" value="@item.Company_ID"><i class="fa fa-trash"></i></a>
+                                    </div>
+                                }
+
+                            </div>
+
+
+                            @*so-----*@
+
+                        </div>
+
+                    }
+
+                }
+            </div>
+        </div>
+        @*@Html.Partial("_PartialRegisterCompanyListing")*@
+    </div>
+    <div id="partial_CompanyProfileCompany" style="margin-top: 125px; z-index:9999;position:relative">
+    </div>
+    <div id="ProfileCompany" style="margin-top: 125px; z-index:9999;position:relative">
+    </div>
+    @Html.Partial("~/Views/workplace/_NearByPlacePopup.cshtml");
+</body>
+</html>

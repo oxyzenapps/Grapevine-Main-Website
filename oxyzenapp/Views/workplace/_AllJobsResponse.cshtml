@@ -1,0 +1,69 @@
+﻿
+@using OxyzenHomes.Models;
+@model Applyjob
+<div class="mtb8px bgfff padding5px">
+    <div class="d-flex">
+        <img src="~/workplace_resfile/images/announcement2.png" class="mw50px circle  mr5px" height="50" width="50">
+        <div class="fg1">
+           
+            <div class="c_light_black">
+                Boost <span class="bold_ex c_black">@Model.ListingCategory </span> to get more unique views and application
+            </div>
+        </div>
+        <a href="#!" class="c_black ml5px"><i class="material-icons">close</i></a>
+    </div>
+    <a href="#!" class="blue d-block mtb8px btn_smt btn-small waves-effect waves-light">BOOST @Model.ListingCategory</a>
+</div>
+<div class="row bgfff mt10 mb0">
+    <div class="col s12 paddingno">
+        @*<div class="shadow_none_btn_all slideritem  mlr8px_a borderbottom1pxed scrollsnap_c_a padding5pxtb activelink_all paddingtb10px bgfff">
+            <a href="#short_manage_jobs_response" class="btn btn_smt waves-effect waves-light  f17px modal-trigger  whitespace_nowrap mwfc   bold_ex" zms=""><i class="material-icons fa-rotate-90 vab">sync_alt</i> Short : <span>Newest</span></a>
+            <a href="#status_manage_jobs_response" class="btn btn_smt waves-effect waves-light f17px modal-trigger     feel  bold_ex mwfc" zms=""> Status</a>
+            <a href="#job_opening_manage_jobs_response" class="btn btn_smt waves-effect waves-light f17px modal-trigger   feel  bold_ex mwfc" zms="">Job Opening </a>
+        </div>*@
+@foreach (var alljob in Model._WorkDetailForJobApply)
+
+{
+    foreach (var Profiledata in alljob._Profiledata)
+    {
+    <div class="d-flex alignb linkactive mtb10px paddding5px12px">
+       
+       
+
+        <a href="#!" class="fg1 ShowSingle"   ListingID="@alljob.ListingID">
+            @foreach (var alltopics in Model._TopicsList)
+            {
+                if (@alljob.ListingID == alltopics.ListingID)
+                {
+                    <div class="c_green bold f17px">@alltopics.FeedListTopic</div>
+                }
+
+            }
+
+
+            @foreach (var Educations in alljob._WorkData)
+            {
+                        <div class="c_light_black f17px">@Educations.workdetails</div>
+            }
+            <div class="c_black bold f15px">@alljob.RespponseName</div>
+            <div> <span class="c_light_black mr2px">@alljob.ResponseDateTime</span> | <span class="bold c_black">@Profiledata.Address</span> </div>
+
+            @foreach (var Educations in alljob._Education)
+            {
+            <div class="d-flex   c_light_black">
+                <i class="fa fa-graduation-cap vam mr5px mw25px mt5"></i> @Educations.Education
+            </div>
+            }
+            <span class="border1pxccc mtb5px brds2px paddinglr5px brds5px d-inline c_light_black OpenSingleResponse" ListingID="@alljob.ListingID" FeedChnnelID="@alljob.FeedChnnelID">@alljob.ResponseStatus</span>
+        </a>
+        <a href="#job_response_manage_jobs_response" class="modal-trigger c_light_black d-flex alignv  mw25px center-align" ListingID="@alljob.ListingID" FeedChnnelID="@alljob.FeedChnnelID" ResponseStatusID="@alljob.ResponseStatusID" ResponseText="@alljob.ResponseText" RespponseName="@alljob.RespponseName" ResponseEmail="@alljob.ResponseEmail" ResponseMobile="@alljob.ResponseMobile">
+            <i class="fa fa-circle-o f20px"></i> <i class="fa fa-caret-down ml2px"></i>
+        </a>
+
+    </div>
+        }
+    }
+    
+      
+    </div>
+</div>

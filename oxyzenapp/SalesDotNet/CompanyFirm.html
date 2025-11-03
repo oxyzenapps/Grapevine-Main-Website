@@ -1,0 +1,24 @@
+﻿<img src="https://img.freepik.com/premium-vector/seamless-border-with-urban-skyscrapers-houses-your-design_507036-377.jpg?w=2000" class="fixed w100 filter_grysc  bottomleft0px          upwardeffect opacity_p1" >
+<div class="d-flex flex_col wh100 bg_tran_white">
+<div class="row mb0-im relative z5 paddingtb10px fg1 w100 overflow_auto">
+    <div class="col s12 l6 offset-l3 ">
+        <div class="right-align mb10px">
+            <a href="#addCompanyFirm" class="btn green"><i class="material-icons left">domain_add</i> Firm/Company</a>
+        </div>
+        <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4 ng-scope"  >
+            <input type="text" placeholder="Search company by  name" ng-change="SearchAgency({SearchString:AgencySearchBar})" ng-model="AgencySearchBar" required="" class="ng-pristine ng-invalid ng-invalid-required ng-touched">
+             <button   class="box35px mw35px textclear circle waves-effect ml5px black-text bgnone point-flex border_none" ng-click="AgencySearchBar = ''"><i class="material-icons f17px box35px point-flex" >close</i></button>
+          
+        </div>
+        <div class="d-flex alignv mb10px white padding10px z-depth-1 animation_strips" style="--strips-order:{{$index}}" ng-repeat="x in AgencyList.Data">
+            <img src=" {{x.PageLogo}} " alt_firstleter="{{x.PageName.slice(0,1)}}" class="box35px mw35px circle mr10px">
+            <div class="fg1">{{x.PageName}}</div>
+            <i class="material-icons ml10px blue-text f20px">edit</i>
+        </div>
+        <div class="padding10px mb10px animation_shining overflow_hidden grey lighten-2" ng-if="AgencyList.Loading" style="height:60px" ng-repeat="x in  countLoop(6,0)"></div>
+
+    </div>
+</div>
+ 
+
+</div>

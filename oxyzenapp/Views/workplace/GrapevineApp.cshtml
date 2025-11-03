@@ -1,0 +1,107 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+<html >
+<head>
+    <title>Grapevine {{' | '+GrpvAppObj.AppName }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @Html.Raw(Model.MetaDetail)
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="preload" as="style" onload="this.rel='stylesheet'" />
+
+</head>
+<body>
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+    }
+    <input type="hidden" id="fromUuid" />
+    <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <input type="hidden" id="TabType" />
+    <main id="GrapevineMainID">
+        @*<div ng-if="GrpvAppObj.appname=='Bots'" ng-include="'/Bots/index.html'"></div>
+            <div ng-if="GrpvAppObj.appname=='SalesDotNet'" ng-include="'/SalesDotNet/index.html'"></div>*@
+        <div ng-include="GrpvAppObj.indexPage" id="GrapevineIndex"></div>
+        <div class="modal right-sheet white" id="RightSideActivity">
+            <div class="d-flex flex_col wh100 ">
+                <div class="z15 relative {{ActivityObj.headerBgColorClass == undefined?'blue':ActivityObj.headerBgColorClass}}">
+                    <div class="d-flex alignv mb5px white-text f15px padding10px relative ">
+                        <a title="Go Back" ng-click="GoBackActivity()" class="box30px bgnone border_none waves-hover circle f20px fc_inherit mw30px point-flex material-icons mr10px waves-effect">arrow_back</a>
+                        <div class="fc_inherit d-flex alignv fg1 bold f20px">{{ActivityObj.title}}  </div>
+                        <div class="select-in-box">
+                             <div class="d-flex alignv waves-effect  select-in-trigger  fc_inherit    brds10px" ng-if="loginUserCompanyDetails.name.length > 0" onclick="CompanySelectionListfn()" title="{{loginUserCompanyDetails.name}}" selectbox="#SelectCompany" selectbox_selected="">
+                                <img  class="box35px mw35px circle white  coversize" src="{{loginUserCompanyDetails.companylogo}}">
+                                <div class="whitespace_nowrap ml10px f13px ng-binding">{{loginUserCompanyDetails.name}}</div>
+                                <i class="material-icons">expand_more</i>
+                       
+                                 <select title="Choose Company" onchange="EntryUpdateCompanyToUser()" ng-model="EntryUpdateCompanyToUserVal" searchonkeyup="CompanySelectionListfn({SearchString:$('#SelectInBoxSearchInp').val(),selectboxupdateid:'#SelectCompany',async:true})" class="wrap-in-element " id="SelectCompany">
+                                    <option ng-if="x.EntityFeedChannelID != SelectCompanyObj.except" html-data='<div class="d-flex alignv"><img src="{{x.EntityLogo}}" alt_firstleter="{{x.EntityName.slice(0,1)}}" class="box40px mw40px circle coversize mr10px"><div class="fg1 ">{{x.EntityName}} </div></div>' ng-repeat="x in CompanySelectionList._List_EntityList" value="{{x.EntityFeedChannelID}}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <ng-view class="GrapevineView fg1   relative overflow_auto {{ActivityObj.bodyBgColorClass == undefined ? 'white':ActivityObj.bodyBgColorClass }}"></ng-view>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+<script src="~/Scripts/angular.js"></script>
+@*script src="~/workplace_resfile/js/angular.min.js"></script>*@
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.min.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/workplace_backendjs.js"></script> @*used here only for enrtityfeed chanel id*@
+ 
+<script src="~/workplace_resfile/js/GrapevineAppImportService.js"></script>
+
+<script src="~/workplace_resfile/js/GrapevineAngularApp.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+

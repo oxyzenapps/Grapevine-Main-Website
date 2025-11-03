@@ -1,0 +1,89 @@
+﻿<div class="" ng-controller="grapevineAnalyticsContentDiscriptionCtrl">
+ 
+    <div class="wh100 point-flex" ng-if="httpsreqloadSts != 0">
+
+        <div class="preloader-wrapper   active">
+            <div class="spinner-layer spinner-blue-only">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                    <div class="circle"></div>
+                </div><div class="circle-clipper right">
+                    <div class="circle"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div ng-if="httpsreqloadSts == 0">
+        <div class="relative black" style="height:200px">
+            <div class="padding10px z15 w100 topleft0px d-flex alignv  absolute-im  bg_trns_t_b_exlight">
+                <a href="#!" class="bg_tran_black box35px mw35px point-flex white-text circle material-icons">arrow_back</a>
+                <div class="fg1"></div>
+                <a href="#editcontent?tab=2&header=0&fid={{locationObj.search().fid}}" class="ml10px waves-effect hoverable bg_tran_black box35px mw35px point-flex white-text circle material-icons-outlined">edit</a>
+                <a clickon="GrpvShare({filename:'GrapevineVideo.png',files:'{{ContentDiscription[0].videoimagepath}}',title:'{{ContentDiscription[0].feeddetailtitle == ''? 'Unknown Title':ContentDiscription[0].feeddetailtitle }}',text:'{{ContentDiscription[0].feeddetailtitle == ''? 'Unknown Title':ContentDiscription[0].feeddetailtitle }}\n grapevine watch \n',url:'https://www.grapevine.work'})" class="ml10px waves-effect hoverable bg_tran_black box35px mw35px point-flex white-text circle material-icons-outlined">share</a>
+                <a class="ml10px waves-effect hoverable bg_tran_black box35px mw35px point-flex white-text circle material-icons-outlined">smart_display</a>
+            </div>
+
+
+            <img src="{{ContentDiscription[0].videoimagepath}}" class="wh100 actualsize vam relative z1">
+
+            <div class="padding10px right-align absolute-im bottomleft0px w100 z1">
+                <div class="d-inline paddinglr5px brds2px white-text bg_tran_black">{{ContentDiscription[0].pduration}}</div>
+
+            </div>
+
+        </div>
+        <div class="mb10px white padding10px">
+            <div class="">
+                <div class="bold f20px mb5px">{{ContentDiscription[0].feeddetailtitle == ''? 'Unknown Title':ContentDiscription[0].feeddetailtitle }}</div>
+                <div class="f13px grey-text text-darken-1 mb10px">{{ContentDiscription[0].timeofpost}} </div>
+            </div>
+            <div class="row mb10px-im">
+                <div class="col s6 paddingno">Visibility</div>
+                <div class="col s6 paddingno d-flex alignv"><img src="{{ContentDiscription[0].feedvisibilityicon}}" height="25" width="25" class="mr10px">  Public</div>
+
+            </div>
+            <div class="row mb10px-im">
+                <div class="col s6 paddingno">Restrictions</div>
+                <div class="col s6 paddingno d-flex alignv">Made for Kids</div>
+
+            </div>
+
+        </div>
+        <div class="padding10px   mb10px  white">
+            <div class="mb5px">
+                <div class="bold f15px mb5px">
+
+                    Analytics
+
+
+                </div>
+
+                <div class="grey-text text-darken-2 f13px">Last 28 days</div>
+            </div>
+            <div class="mb5px">
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1">
+                        Views
+
+                    </div>
+                    <span class="bold">{{ContentDiscription[0].viewcount}}</span>
+
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1">Watch time(hours)</div>
+                    <span class="bold">12</span>
+
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <div class="fg1">Follower</div>
+                    <span class="bold">{{ContentDiscription[0].isfollow}}</span>
+
+                </div>
+            </div>
+            <a href="#!" class="padding10px point-flex bold_ex waves-effect">View More</a>
+
+        </div>
+    </div>
+</div>

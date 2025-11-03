@@ -1,0 +1,338 @@
+﻿
+<div class="modal-content no-padding">
+
+    <div class="row mb0">
+        <div class="col s12 mh100vh-im">
+            <div class="" id="g_music_home">
+                <div class="row mb0 stickytop musictheemeback">
+                    <div class="col s12 padddingno">
+                        <header class="pageheader    bg_tran_white">
+                            <a href="#!" class="goback modal-close c_white-im gobackhomes"><i class="fa fa-arrow-left"></i></a>
+
+                            <div class="flexgrow1 bold_ex f20px c_green">
+                                <img src="~/workplace_resfile/images/logo.png" height="40" class="vam gocompressimage"> - MUSIC
+                            </div>
+                            <a href="#!" class="c_white mlr8px f25px"><i class="fa fa-cog"></i></a>
+
+                        </header>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Recently played</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            @foreach (var tracks in Model._PlayTrack)
+                            {
+                            <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="@tracks.TrackUrl">
+                                <img src="@tracks.TrackImage" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                <div class="text_ellipse1lines f15px mt5 song_name">@tracks.TrackName</div>
+                            </a>
+                            }
+                        </div>
+                    </div>
+
+
+                    @foreach (var Playlist in Model._UserPlayList)
+                    {
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">@Playlist.PlayListName</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            @foreach (var tracks in Playlist._UserTrackList)
+                            {
+                            <div class="d-inline mw100px mr12px">
+                                <a href="#!" class="c_white d-block w100" audio_reciever="@tracks.TrackUrl">
+                                    <img src="@tracks.TrackImage" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                    <div class="text_ellipse1lines f15px mt5 song_name">@tracks.TrackName</div>
+                                </a>
+                                <div class="d-flex alignv">
+                                    <a href="#!" class="c_white ml8px mw20px center-align point-flex waves-effect waves-light waves-circle box20px f17px" zms=""><i class="material-icons f17px vam">audiotrack</i></a>
+                                    <a href="#!" class="c_white ml8px mw20px center-align point-flex waves-effect waves-light waves-circle box20px f17px" zms=""><i class="material-icons f17px vam">share</i></a>
+                                    <a href="#!" class="c_white ml8px mw20px center-align point-flex waves-effect waves-light waves-circle box20px f17px" zms=""><i class="material-icons f17px vam">add_circle_outline</i></a>
+                                </div>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    }
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Recommended for you</div>
+                        <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                            <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                        </a>
+                    </div>
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Popular and trending</div>
+                        <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                            <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                        </a>
+                    </div>
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Sound of India</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Editor's picks</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Hindi New releases</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col s12 mb8px">
+                        <div class="musicplaylist_heading">Punjabi New releases</div>
+                        <div class="slideritem scrollsnap_c_a linkactive_a_op">
+                            <a href="#!" class="d-inline c_white mw100px mr12px" audio_reciever="#!">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02f05e5ac32fdd79d100315a208" alticonimg="audio" class="w100 coversize vam song_poster" width="100" height="100">
+                                <div class="text_ellipse1lines f15px mt5 song_name"></div>
+                            </a>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+            <div class="" id="g_music_search">
+                <div class="row">
+                    <div class="col s12 stickytop z1">
+                        <h3 class="center-align h130px-im  roboto bold c_white d-flex align_end justc">  Search  </h3>
+                    </div>
+                    <div class="col s12 padddingno musictheemeback z4 relative">
+                        <a href="#addsonginplaylist" class="modal-trigger d-block musictheemeback  center-align bold padding5px stickytop z4 ">
+                            <div class="bgfff padding12px brds5px f17px c_black"><i class="fa fa-search f17px c_light_black mr8px"></i> Artists, songs, or podcasts</div>
+                        </a>
+                        <div class="c_white f17px padding12px">Browse all</div>
+                        <div class="d-flex wrap linkactive_a_op">
+                            <a href="#!" class="mw50perwith11px mtb5px waves-effect waves-light sidecoverimg brds5px c_white padding5px purple darken-1  Customselect" type="artist" market="none">
+                                Artist
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" class="side_coverimg">
+                            </a>
+                            @*<a href="#!" class="modal-trigger mw50perwith11px mtb5px sidecoverimg waves-effect waves-light brds5px c_white padding5px red darken-1 Customselect" type="album" market="none">
+                                Album
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" class="side_coverimg">
+                            </a>*@
+                            <a href="#!" class="modal-trigger mw50perwith11px mtb5px sidecoverimg brds5px waves-effect waves-light c_white padding5px indigo  darken-1 Customselect " type="track" market="IN">
+                                Track
+                                <img src="https://cdn4.iconfinder.com/data/icons/media-buttons/512/next-song-512.png" class="side_coverimg">
+                            </a>
+                            @*<a href="#!" class="modal-trigger mw50perwith11px mtb5px sidecoverimg brds5px waves-effect waves-light c_white padding5px pink darken-1 Customselect" type="playlist" market="none">
+                                playlist
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" class="side_coverimg">
+                            </a>*@
+                            <a href="#!" class="modal-trigger mw50perwith11px mtb5px sidecoverimg brds5px waves-effect waves-light c_white padding5px orange darken-1  Customselect" type="track" market="IN">
+                                Hindi
+                                <img src="data:image/jpeg;base64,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" class="side_coverimg">
+                            </a>
+                            <a href="#!" class="modal-trigger mw50perwith11px mtb5px sidecoverimg waves-effect waves-light brds5px c_white padding5px yellow darken-1  Customselect" type="track" market="US">
+                                English
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" class="side_coverimg">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="musictheemeback row h100vh mb0" id="g_music_library">
+                <div class="col s12">
+                    <div class="row">
+                        <div class="col s12">
+                            <ul class="tabs musicheadtabs">
+                                <li class="tab"><a href="#library_music" class="active">Music</a> </li>
+                                <li class="tab"><a href="#library_podcast">Podcasts</a> </li>
+                            </ul>
+                            <div class="" id="library_music">
+                                <ul id="tabs-swipe-demo" class="tabs music_sub_tabs">
+                                    <li class="tab"><a href="#lib_music_playlist" class="active">Playlist</a></li>
+                                    <li class="tab"><a href="#lib_music_artists">Artists</a></li>
+                                    <li class="tab"><a href="#lib_music_albums">Albums</a></li>
+                                </ul>
+                                <div id="lib_music_playlist">
+                                    <div class="row">
+                                        <div class="col s12">
+                                            <div class="center-align mtb20px">
+                                                <div class="c_white f25px bold">Create your first playlist </div>
+                                                <div class="c_ccc f15px">Its's easy, we'll help you </div>
+                                                <a href="#create_music_playlist_name" class="modal-trigger btn white c_black brds20px waves-effect bold btn_smt mtb12px">CREATE PLAYLIST</a>
+                                            </div>
+                                            <div class="linkactive_a_op">
+                                                <a href="#create_music_playlist_name" class="mb8px modal-trigger d-flex alignv">
+                                                    <div class="box50px mr8px musictheemeback_layer c_white d-flex justc alignv">
+                                                        <i class="material-icons vam">add</i>
+                                                    </div>
+
+                                                    <div class="fg1">
+                                                        <div class="c_white f17px bold">Create playlist</div>
+
+                                                    </div>
+
+                                                </a>
+                                                <a href="#!" class="mb8px modal-trigger d-flex alignv">
+                                                    <div class="box50px mr8px grd3 c_white d-flex justc alignv">
+                                                        <i class="material-icons vam">favorite</i>
+                                                    </div>
+
+                                                    <div class="fg1">
+                                                        <div class="c_white f17px bold">Liked Songs</div>
+                                                        <div class="c_white f15px bold">3 songs</div>
+
+                                                    </div>
+
+                                                </a>
+                                                <a href="#myplaylist_collection" class="modal-trigger-inside d-flex alignv  mb8px">
+                                                    <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="mw50px vam coversize mr8px">
+                                                    <div class="fg1">
+                                                        <div class="c_white bold f15px text_ellipse1lines">My playlist</div>
+                                                        <div class="c_ccc f15px text_ellipse1lines">by user</div>
+                                                    </div>
+
+                                                </a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="myplaylist_collection" class="modal right-sheet musictheemeback z1">
+                                        <header class="pageheader bg_trns_t_b fixed">
+                                            <a href="#!" class="goback modal-close-inside c_white-im"><i class="fa fa-arrow-left"></i></a>
+                                            <div class="flexgrow1 c_white">
+                                                <div class="c_white bold f17px">Playlist name</div>
+                                                <div class="c_ccc bold f14px">by AK</div>
+                                            </div>
+                                            <a href="#playlist_moreoption" class="mlr8px c_white modal-trigger" zms><i class="material-icons">more_vert</i></a>
+                                        </header>
+
+                                        <div class="col s12 center-align padddingno mb15px z1 stickytop">
+                                            <img src="/workplace_resfile/images/audio_player_img.jpg" class="coversize w100" height="200" alticonimg="audio">
+                                        </div>
+                                        <div class="col s12 z4 musictheemeback relative">
+                                            <div class="center-align">
+                                                <a href="#!" class="btn bglightgreen wave-effect wave-light brds20px btn_smt mtb15px mw100px">Play</a>
+                                            </div>
+                                            <div class="d-flex alignv padding5pxtb linkactive_a_op">
+
+                                                <a href="#!" class="d-flex fg1 alignv" audio_reciever="~/workplace_resfile/ddlj.mp3">
+                                                    <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="song_poster mr8px mw50px vam coversize">
+                                                    <div class="fg1">
+                                                        <div class="c_white f15px text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                                                        <div class="c_ccc f15px text_ellipse1lines">in red</div>
+                                                    </div>
+                                                </a>
+                                                <a href="#!" class="c_ccc ml8px" zms="" tgclass="fav_active"><i class="material-icons favorite_border vam"></i></a>
+                                                <a href="#!" class="c_ccc ml8px" zms=""><i class="material-icons vam"> remove_circle_outline</i></a>
+                                                <a href="#playlist_songs_moreoption" class="c_ccc ml8px modal-trigger" zms=""><i class="material-icons vam">more_vert</i></a>
+
+                                            </div>
+                                            <div class="d-flex alignv padding5pxtb linkactive_a_op">
+                                                <a href="#!" class="d-flex fg1 alignv" audio_reciever="~/workplace_resfile/ddlj.mp3">
+                                                    <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="song_poster mr8px mw50px vam coversize">
+                                                    <div class="fg1">
+                                                        <div class="c_white f15px text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                                                        <div class="c_ccc f15px text_ellipse1lines">in red</div>
+                                                    </div>
+
+                                                </a>
+                                                <a href="#!" class="c_ccc ml8px" zms="" tgclass="fav_active"><i class="material-icons favorite_border vam"></i></a>
+                                                <a href="#!" class="c_ccc ml8px" zms=""><i class="material-icons vam"> remove_circle_outline</i></a>
+                                                <a href="#playlist_songs_moreoption" class="c_ccc ml8px modal-trigger" zms=""><i class="material-icons vam">more_vert</i></a>
+
+                                            </div>
+
+                                        </div>
+
+
+
+                                    </div>
+
+                                </div>
+                                <div id="lib_music_artists" class="col s12">
+                                    <div class="row">
+                                        <div class="col s12">
+                                            <div class="center-align mtb20px">
+
+                                                <div class="c_white f25px bold">Create your first playlist </div>
+                                                <div class="c_ccc f15px">Its's easy, we'll help you </div>
+
+                                                <a href="#!" class="btn white c_black brds20px waves-effect bold btn_smt mtb12px">Add Artist</a>
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div id="lib_music_albums">
+                                    <div class="row">
+                                        <div class="col s12">
+                                            <div class="center-align mtb20px">
+                                                <div class="c_white f25px bold">Your albums will appear here </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="" id="library_podcast">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*<div class="" id="g_music_premium">Premium</div>*@
+        </div>
+
+        <div class="col s12 stickybottom paddingno musictheemeback">
+            <div class="d-none borderbottom1pxed" audio_reciever_player>
+                <div class="d-flex relative alignv   mb1px">
+                    <div class="n_timeline_progress audio_liner"></div>
+                    <img src="" width="60" height="60" class="mw60px coversize vam reciever_song_poster" alticonimg="audio">
+                    <div class="fg1 mlr8px overflow-hidden">
+                        <div class="c_white f17px text_ellipse reciever_song_name">Grapevine Music</div>
+                    </div>
+                    <a href="#!" class="c_white center-align mw40px" zms="" tgclass="fav_active" style=""><i class="material-icons favorite_border vam"></i></a>
+                    <a href="#!" class="c_white center-align mw40px audio_pp_trigger" zms="" style=""><i class="material-icons play_arrow vam"></i></a>
+                    <audio src="" controls></audio>
+                </div>
+            </div>
+            <ul class="tabs  music_tabs">
+                <li class="tab">
+                    <a href="#g_music_home" class="active">
+                        <i class="material-icons f25px">home</i>
+                        <div class="m_sz">Home</div>
+                    </a>
+                </li>
+                <li class="tab">
+                    <a href="#g_music_search">
+                        <i class="material-icons f25px">search</i>
+                        <div class="m_sz">Search</div>
+                    </a>
+                </li>
+                <li class="tab">
+                    <a href="#g_music_library">
+                        <i class="material-icons f25px">library_music</i>
+                        <div class="m_sz">Your Library</div>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+

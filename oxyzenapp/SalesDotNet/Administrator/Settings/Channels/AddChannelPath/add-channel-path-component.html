@@ -1,0 +1,36 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addChannelPathCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="channelPathFormGroup" novalidate>
+              <div class="input-field disabled-content">
+                  <input type="text" class="relative z1     shadow_none" ng-model="channelPathForm.SCMSChannelName" name="ChannelName" readonly required>
+                  <label>Channel Name</label>
+              </div>
+              <div class="input-field mb0-im">
+                  <input type="text" class="relative z1     shadow_none" ng-model="channelPathForm.ChannelPathName" name="ChannelName" required>
+                  <label>Channel Path Name</label>
+              </div>
+              <div class="d-flex alignv padding10px border1pxccc brds5px mb20px">
+                  <div class="fg1">
+                      Last Level
+                  </div>
+                  <div class="switch">
+                      <label>
+
+                          <input ng-model="channelPathForm.IsLastLevel" ng-true-value="1" ng-false-value="0" type="checkbox">
+                          <span class="lever mzero"></span>
+
+                      </label>
+                  </div>
+              </div>
+              <div class="  right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveChannelPath()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

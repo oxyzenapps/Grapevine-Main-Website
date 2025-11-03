@@ -1,0 +1,202 @@
+﻿@foreach (var item in Model.CompanyProfile)
+        {
+<div class="modal-content   no-padding">
+    <header class="pageheader bgfff bottomborder_ccc">
+        <a href="#!" class="modal-close goback" id="CanEdit" CanEdit="@item.CanEdit"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1">Company Profile</div>
+    </header>
+
+    <div class="mb8px row mt10">
+
+        <section class="mb15px col s12">
+            <div class="f13px grey-text  text-darken-2 bold  mb10px  ">Company Name</div>
+            <div class="left-align padding10px brds5px white">
+                <div class="f15px  bold CompanyTypeCat" FeedChannelPageTypeID="@item.FeedChannelPageTypeID" FeedChannelPageCategoryID="@item.FeedChannelPageCategoryID">@item.name</div>
+                <div class="">@item.Localitys <span class="">@item.districts</span></div>
+            </div>
+        </section>
+
+        @if (Model.Loginapplicant_id.ToLower() == item.Applicant_ID.ToLower())
+        {
+            <section class="mb15px col s12">
+                <div class=" white  padding10px  brds5px">
+                    <div class=" d-flex alignv   fc_inherit">
+                        <div class="fg1 bold4"> Locked For Edit </div>
+                        <div class="switch">
+                            <label>
+                                @if (item.Edit_Locked == "1")
+                                {
+                                    <input type="checkbox" checked>
+                                }
+                                else
+                                {
+                                    <input type="checkbox">
+                                }
+                                <span class="lever mzero"></span>
+                                </label>
+                        </div>
+
+                    </div>
+                    <div class="f12px grey-text text-darken-2 ">if set other cannot edit</div>
+                </div>
+            </section>
+        }
+
+    <section class="col s12  mb15px">
+        <div class="f13px grey-text  text-darken-2 bold  mb10px  ">Link Page</div>
+        <div class="white brds5px">
+            @if (item.PageFeedChannelID != "0")
+            {
+
+                <div class="d-flex alignv padding5px10px borderbottom1pxed ">
+                    <img src="@item.PageLogo" class="box40px mw40px mr10px circle  vam">
+                    <div class="f15px fg1">@item.PageTitle</div>
+                    @*<a href="#Page_search" class="modal-trigger box30px mw30px point-flex waves-effect material-icons">edit</a>*@
+                    <a href="#Page_search" class="modal-trigger box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white  BindPage EditShowHide material-icons f15px" Company_ID="@item.Company_ID">edit</a>
+                </div>
+
+
+            }
+            else
+            {       <div class="d-flex alignv padding5px10px EditShowHide">
+                        <div class="f15px fg1">Add Page</div>
+                        <a href="#Page_search" class="modal-trigger box30px circle mw30px point-flex waves-effect BindPage" Company_ID="@item.Company_ID">chevron_right</a>
+                    </div>
+ 
+            }
+        </div>
+    </section>
+    <section class="col s12 mb15px">
+        <div class="d-flex alignv mb10px">
+        <div class="f13px grey-text fg1  text-darken-2 bold    ">Company Logo</div>
+         <a href="#!" class="waves-effect    fileuploadbtn EditShowHide">
+                @if (@item.CompanyLogo == "")
+                {
+                    <span class="btn-small brds20px mb2px"><i class="material-icons left">add</i> New Logo</span>
+                }
+                else
+                {
+                    <span class="material-icons f20px box25px mw25px circle point-flex circle"> edit</span>
+                }
+
+                <input type="file" id="UpdateUserProfile" accept="image/*" Company_ID="@item.Company_ID">
+            </a>
+
+        
+        </div>
+        <div class="center-align grey lighten-2 brds5px padding10px">
+            <div class="fileuploadbtn" style="">
+                <span class="circle d-inline mtb5px border4pxinherit z-depth-2 grey-text text-lighten-4">
+               <img id="ProfilePic" Company_ID="@item.Company_ID" src="@item.CompanyLogo" class="coversize materialboxed mauto circle white" width="200" height="200">
+                    </span>
+            </div>
+        </div>
+       
+    </section>
+    <section class="col s12 mb15px">
+        <div class="d-flex alignv mb10px">
+            <div class="f13px grey-text fg1  text-darken-2 bold    ">Company Banner</div>
+             <a href="#!" class="c_blue  waves-effect   padding5px fileuploadbtn EditShowHide">
+                    @if (@item.CompanyBanner == "")
+                    {
+
+                        <span class="btn-small brds20px mb2px"><i class="material-icons left">add</i> New Banner</span>
+                    }
+                    else
+                    {
+                        <span class="material-icons f20px box25px mw25px circle point-flex"> edit</span>
+                    }
+
+
+                    <input type="file" id="UpdateCoverImage" accept="image/*" Company_ID="@item.Company_ID">
+                </a>
+
+            </div>
+            <div class="center-align grey lighten-2 brds5px padding10px">
+                <span class="fileuploadbtn bgccc brds5px">
+                     <img  id="BannerPic" src="@item.CompanyBanner" alt_firstleter="@item.name" Company_ID="@item.Company_ID" class="coversize materialboxed mauto  vam w100 HeightAuto" height="165">
+                </span>
+            </div>
+           
+    </section>
+        <style>
+            .profile_det-sec { width: 100px; background: #ffffff; position: relative; height: 100px; margin: auto; box-shadow: 0px 2px 5px #ccc; margin-top: -50px; margin-bottom: 5px; }
+
+            .profile_det-sec img { width: 90px; position: relative; top: 30px; height: 30px; }
+        </style>
+        @*-------------------*@
+    <section class="col s12 mb10px">
+        <div class="d-flex alignv mb10px">
+            <div class="f13px grey-text fg1  text-darken-2 bold">Details</div>
+            @*<a href="#!" class="waves-effect fileuploadbtn material-icons f20px box25px mw25px circle point-flex EditBasicDetails EditShowHide">  edit    </a>*@
+
+
+        </div>
+        <div class="padding10px white brds5px f15px">
+
+            @*
+        <li><i class="fa fa-delicious"></i> @item.Subscription_Number</li>*@
+            <div class="mb10px">
+                <a href="#!" class="d-flex waves-effect waves-light-white mb5px fc_inherit alignv EditBasicDetails" Company_ID="@item.Company_ID" name="@item.name" BrandName="@item.BrandName" Company_Typeid="@item.Company_Typeid" TaxStatusID="@item.TaxStatusID" locality_id="@item.locality_id" CityID="@item.CityID" Locality="@item.Locality" City="@item.City" Established_Since="@item.Established_Since" Website_Url="@item.Website_Url" Active="@item.Active" CompanyLogo="@item.CompanyLogo" CompanyBanner="@item.CompanyBanner" FeedChannelPageType="@item.FeedChannelPageType" FeedChannelPageTypeID="@item.FeedChannelPageTypeID" FeedChannelPageCategory="@item.FeedChannelPageCategory" FeedChannelPageCategoryID="@item.FeedChannelPageCategoryID" ProjectsFinished="@item.ProjectsFinished" ProjectsOngoing="@item.ProjectsOngoing" Edit_Locked="@item.Edit_Locked" Profile="@item.Profile">
+                    <i class="grey-text text-darken-1 mw30px fa fa-info-circle "></i>
+                    <div class="fg1 bold4">Basic Details</div>
+                    <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide ">edit</span>
+                </a>
+                <div class="d-flex   alignv f13px"><span class="mw30px"></span><i class="grey-text text-darken-1 mw20px fa fa-calendar-check-o  "></i> Since @item.Established_Since</div>
+                <div class="d-flex   alignv f13px"><span class="mw30px"></span><i class="grey-text text-darken-1 mw20px fa fa-globe"></i> <a href="#!">@item.Website_Url</a></div>
+            </div>
+            <a href="#see_all_address_EditPage" class="modal-trigger d-flex waves-effect waves-light-white mb10px fc_inherit alignv AddPageLocation" FeedChannelID="@item.PageFeedChannelID">
+                @*<a href="#see_all_address_EditPage" class="d-flex waves-effect waves-light-white mb10px fc_inherit alignv companyAddressdetail" Company_ID="@item.Company_ID">*@
+                <i class="grey-text text-darken-1 mw30px fa fa-home "></i>
+                <div class="fg1 bold4">Address</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <a href="#!" class="d-flex mb10px waves-effect waves-light-white fc_inherit alignv companyRegistrationsdetail" Company_ID="@item.Company_ID">
+
+                <i class="grey-text text-darken-1 mw30px fa fa-file-o"></i>
+                <div class="fg1 bold4">Registrations</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <a href="#!" class="d-flex mb10px waves-effect waves-light-white fc_inherit alignv CompanyRoledetail" Company_ID="@item.Company_ID">
+                <i class="grey-text text-darken-1 mw30px fa fa-bullseye"></i>
+                <div class="fg1 bold4">Roles</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <a href="#!" class="d-flex mb10px waves-effect waves-light-white fc_inherit alignv CompanyDesignationdetail" Company_ID="@item.Company_ID">
+                <i class="grey-text text-darken-1 mw30px fa fa-bullseye"></i>
+                <div class="fg1 bold4">Designations</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <a href="#!" class="d-flex mb10px waves-effect waves-light-white  fc_inherit alignv CompanyExecutivedetail" Company_ID="@item.Company_ID">
+
+                <i class="grey-text text-darken-1 mw30px  fa fa-arrows-h"></i>
+                <div class="fg1 bold4">Executives</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <a href="#WorkSpace" class="modal-trigger d-flex mb10px waves-effect waves-light-white  fc_inherit alignv CompanyWorkSpacedetail" Company_ID="@item.Company_ID" PageFeedChannelID="@item.PageFeedChannelID">
+
+                <i class="grey-text text-darken-1 mw30px material-icons-outlined f18px">workspace_premium</i>
+                <div class="fg1 bold4">WorkSpace</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text  material-icons f15px  EditShowHide">edit</span>
+            </a>
+            <div class="d-flex fc_inherit alignv PaymentSectionCompanyID mb10px" CompanyID="@item.Company_ID" id="PaymentSectionDiv">
+                <i class="grey-text text-darken-1 mw30px  fa fa-credit-card-alt f15px"></i>
+                <div class="fg1 bold4">Payment Section</div>
+                <a href="#paymentaccounts" companyID="@item.Company_ID" class="modal-trigger box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white  blue-text  material-icons f15px EditShowHide">edit</a>
+
+            </div>
+            <a href="#Assign_Company_Page" class="modal-trigger d-flex mb10px waves-effect waves-light-white  fc_inherit alignv AssignDetails" Company_ID="@item.Company_ID" PageFeedChannelID="@item.PageFeedChannelID">
+
+                <i class="grey-text text-darken-1 mw30px material-icons-outlined f18px">assignment_ind</i>
+                <div class="fg1 bold4">Assign Company To</div>
+                <span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white grey-text text-darken-2 material-icons f15px  EditShowHide">chevron_right</span>
+            </a>
+        </div>
+
+    </section>
+    </div>
+</div>
+ }
+
+
+

@@ -1,0 +1,216 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Grapevine Analytics</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @Html.Raw(Model.MetaDetail)
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="preload" as="style" onload="this.rel='stylesheet'" />
+
+    <!-- Google Tag Manager -->
+    <script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PKG2VVDX');</script>
+    <!-- End Google Tag Manager -->
+
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKG2VVDX"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+    }
+    <input type="hidden" id="fromUuid" />
+    <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <input type="hidden" id="TabType" />
+
+    <main class="h100vh white" ng-app="grapevineAngularApp" ng-controller="grapevineAnalyticsCtrl" id="grapevineAnalytics">
+
+        <div class="d-flex flex_col wh100">
+            <header class="pageheader  borderbottom1pxed  white w100" ng-if="header != false">
+                <a ng-click="goback()" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 d-flex alignv text_ellipse1lines f20px">
+                    <div class="fg1">
+                        <div class="f20px">Analytics      </div>
+                    </div>
+                </div>
+                <img src="{{logindetails.src}}" onclick="GetFeedChannelDetail('GetFromChannelPopup','ForList')" class="box30px mw30px circle mlr10px">
+            </header>
+            <div class="fg1  overflow_auto grey lighten-4">
+                <ng-view></ng-view>
+            </div>
+            <div class="d-flex alignv grey-text text-darken-1 z-depth-2"  ng-if="footer != false">
+                <a href="#dashboard" class="center-align fg1 relative padding10px waves-effect fc_inherit link-hover">
+                    <div ng-class="{'blue-text  ':locationObj.path()=='/dashboard'||locationObj.path()== '' }">
+                        <i class=" vam" ng-class="{'material-icons':locationObj.path()=='/dashboard' || locationObj.path()== '','material-icons-outlined':locationObj.path()!='/dashboard' &&   locationObj.path()!= ''}">dashboard </i>
+                        <div class="f10px">
+                            Dashboard
+                        </div>
+                    </div>
+                </a>
+                <a href="#content?type=6&&tab=2" class="center-align fg1 relative padding10px waves-effect fc_inherit link-hover">
+                    <div ng-class="{'blue-text':locationObj.search().tab==2}">
+                        <i class=" vam" ng-class="{'material-icons':locationObj.search().tab==2,'material-icons-outlined':locationObj.search().tab!=2}">feed</i>
+                        <div class="f10px">
+                            Content
+                        </div>
+                    </div>
+                </a>
+                <a href="#analytics" class="center-align fg1 relative padding10px waves-effect fc_inherit link-hover">
+                    <div ng-class="{'blue-text  ':locationObj.path()=='/analytics'}">
+                        <i class=" vam" ng-class="{'material-icons':locationObj.path()=='/analytics','material-icons-outlined':locationObj.path()!='/analytics'}">analytics</i>
+                        <div class="f10px">
+                            Analytics
+                        </div>
+                    </div>
+                </a>
+                <a href="#comments" class="center-align fg1 relative padding10px waves-effect fc_inherit link-hover">
+                    <div ng-class="{'blue-text  ':locationObj.path()=='/comments'}">
+                        <i class=" vam material-icons">{{locationObj.path()=='/comments'?'chat_bubble':'chat_bubble_outline'}}</i>
+                        <div class="f10px">
+                            Comments
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#tools?tab=5" class="center-align fg1 relative padding10px waves-effect fc_inherit link-hover">
+                    <div ng-class="{'blue-text  ':locationObj.search().tab==5}">
+                        <i class=" vam" ng-class="{'material-icons':locationObj.search().tab==5,'material-icons-outlined':locationObj.search().tab!=5}">menu</i>
+                        <div class="f10px">
+                            Tools
+                        </div>
+                    </div>
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </main>
+    <div class="modal bottom-sheet mxhight100 center-align bgnone z-depth-2  wh100 shadow_none" id="loadingtoast">
+        <div class="d-flex-inline flex_col left-align wh100">
+            <div class="fg1"></div>
+            <div class="modal-content">
+                <div class="white brds10px z-depth-5  upwardeffect padding10px d-flex aligntop">
+                    <div class="loadingstatusicon mr20px point-flex"></div>
+                    <div>
+                        <div class="preloader-wrapper mr20px small active">
+                            <div class="spinner-layer spinner-blue">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div><div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div><div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+
+                            <div class="spinner-layer spinner-red">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div><div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div><div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+
+                            <div class="spinner-layer spinner-yellow">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div><div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div><div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+
+                            <div class="spinner-layer spinner-green">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div><div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div><div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1  loadingmsg bold4 alignv_s">Your Folder  is Creating...</div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    @Html.Partial("~/Views/workplace/_Channels.cshtml")
+</body>
+</html>
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.min.js"></script>
+
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/workplace_backendjs.js"></script>
+<script src="~/workplace_resfile/js/Channels.js" async></script>
+<script src="~/workplace_resfile/js/GrapevineAngularApp.js"></script>
+<script src="~/workplace_resfile/js/grapevineanalytics.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+

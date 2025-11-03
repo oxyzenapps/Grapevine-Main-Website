@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="workplace_resfile/js/jquery.min.js"></script>
+</head>
+<body>
+    <script type="text/javascript" src="//platform.linkedin.com/in.js">
+        
+    </script>
+
+    <button id="btnConnect">Connect</button>
+
+    <button id="btnPost">Post</button>
+
+
+    <script type="text/javascript">
+
+        $(document).on("click", "#btnPost", function () {
+            shareContent();
+            // Call the function with your access token and the text content
+           // shareOnLinkedIn('AQVDo2BI9tmvyPyKLXZBqMeZ0j3UAemJYvNaCRaqGspSZWo8fsaWfrsYT3xqlB4gVQZoMoumAOWnlqFEKfQ2Hl4ATbtOMbCR2fhQlMJ5vraznPjCh595MyOg01OCiG_L2F-Z1mazVhZb45kgmpMnFof7XCvR-k3rwgh8h5WpC1G56my0DpVAbgpHbhV77_cDXVRx6LxsZ2WMMrspUTwK_kUH6TM9ly1DPuzS0vXpw3wr85-vW9cI2J2icf8GjJOLOWmOugAnD_D_PM5aZF_8A2SiKkmh4MedbTTa1Mw0Sai6-XW2zQqKOYvgobCPkTeGilcUDopNXBzF3jZVkbcbVet6qEwu_A', 'Hello, LinkedIn! This is my first post via the API.');
+
+        });
+
+        function shareContent() {
+            const content = {
+                author: "urn:li:person:dEjpljcj8a", // Replace with the LinkedIn person URN
+                lifecycleState: "PUBLISHED",
+                specificContent: {
+                    "com.linkedin.ugc.ShareContent": {
+                        shareCommentary: {
+                            text: "Hello, LinkedIn! This is my first post via the API.",
+                        },
+                        shareMediaCategory: "NONE"
+                    }
+                },
+                visibility: {
+                    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+                }
+            };
+
+            IN.API.Raw("/ugcPosts")
+                .method("POST")
+                .body(JSON.stringify(content))
+                .result(response => {
+                    console.log("Post shared successfully!", response);
+                })
+                .error(error => {
+                    console.error("Error sharing post:", error);
+                });
+        }
+
+        async function shareOnLinkedIn(accessToken, textContent) {
+            const url = 'https://api.linkedin.com/v2/ugcPosts';
+
+            const payload = {
+                author: 'urn:li:person:dEjpljcj8a', // Replace with the person's LinkedIn URN
+                lifecycleState: 'PUBLISHED',
+                specificContent: {
+                    'com.linkedin.ugc.ShareContent': {
+                        shareCommentary: {
+                            text: textContent,
+                        },
+                        shareMediaCategory: 'NONE',
+                    },
+                },
+                visibility: {
+                    'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC',
+                },
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                        'Content-Type': 'application/json',
+                        'X-Restli-Protocol-Version': '2.0.0',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (!response.ok) {
+                    const errorDetails = await response.json();
+                    throw new Error(`Error: ${response.status} - ${errorDetails.message}`);
+                }
+
+                const data = await response.json();
+                console.log('Post successfully shared on LinkedIn:', data);
+            } catch (error) {
+                console.error('Error sharing post on LinkedIn:', error);
+            }
+        }
+
+        
+
+        $(document).on("click", "#btnConnect", function () {
+
+            const clientId = '77i1krixywydt5'; // Replace with your LinkedIn app Client ID
+            //const redirectUri = 'https://www.linkedin.com/developers/tools/oauth/redirect'; // Replace with your Redirect URI
+            const redirectUri = 'https://www.grapevine.work/Grapevine/Index.html?LoginFrom=LinkedIn';
+
+            //function loginWithLinkedIn() {
+            const linkedInAuthUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=profile%20email%20openid%20w_member_social`;
+            window.location.href = linkedInAuthUrl;
+            //}
+            //$.ajax({
+            //    type: "POST",
+            //    url: "https://www.linkedin.com/oauth/v2/authorization",
+            //    data: { client_id: "77i1krixywydt5", redirect_uri: "https://www.linkedin.com/developers/tools/oauth/redirect", scope:"r_emailaddress%20w_member_social" },
+            //    async: false,
+            //    success: function (response) {
+
+            //    }
+            //})
+        })
+
+    </script>
+</body>
+
+</html>

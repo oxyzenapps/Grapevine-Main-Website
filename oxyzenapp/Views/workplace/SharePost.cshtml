@@ -1,0 +1,752 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+
+    cookies _cookies = new cookies();
+    int k = 0;
+    var ssn = "";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    var UserTypeName = "";
+
+
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Share Post</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/SharePost.js"></script>
+</head>
+<body ng-app="Share" ng-controller="SharePost">
+    <input type="hidden" id="user_FeedChannelID" value="" />
+    <input type="hidden" id="customer_applicant" value="" />
+    
+    <div class="pageloader"></div>
+    <div class="brds15pxlrt mxhight90">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a id="backtohome" class="goback"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Share Post</div>
+
+                @*<a id="" class="refreshPage" style="margin-right: 30px;"><i class="fa fa-refresh"></i></a>*@
+
+
+            </header>
+            @*<div class="grow1 modal-header">
+                <a id="backtohome" class="goback"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Post to a Group</div>
+                <div class="flexgrow1 right-align"><a href="#!" class="c_light_black"><i class="fa fa-expand"></i></a></div>
+            </div>*@
+            <div class="grouplistitem aligntop">
+                @if (logininfo.Count > 0)
+                {
+                    if (logininfo[0].name != "")
+                    {
+                        <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)" class="coversize">
+
+                    }
+                    else
+                    {
+                        <img src="@logininfo[0].image" class="coversize">
+                    }
+                    <div class="fg1">
+                        <div class="mb3px">
+                            <span class="bold6">@logininfo[0].name      </span>
+                            <a href="#selectmember" class="modal-trigger longdash c_5f"> <span id="TaggedMembers"></span></a>
+                        </div>
+
+                        <div class="d-flex alignv relative">
+                            @*<a href="#Destination" class="dropdown-trigger brds5px rectbadge withdownarrow mr10px height30px grey lighten-2 border_none black-text padding5px10px"><span class="mr10px whitespace_nowrap bold6 f14px">Feed</span></a>*@
+                            <a href="#Destination_popup" class="modal-trigger brds5px rectbadge withdownarrow mr10px height30px grey lighten-2 border_none black-text padding5px10px"><span class="mr10px whitespace_nowrap bold6 f14px">Feed</span></a>
+                            <a href="#groupprivacy" onclick='$(".UpdateFeedPrivacy").addClass("hide");' class="brds5px modal-trigger rectbadge withdownarrow tooltipped d-inline vas_i PrivacyOption grey lighten-2 border_none black-text padding5px10px d-flex-im alignv">
+                                <i class="material-icons rectbadge-icon">group</i>
+                                <span class="mr10px whitespace_nowrap bold6 f14px">  Public  </span>
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+            </div>
+            @if (Model.FileLink.Count > 0)
+            {
+                if (Model.FileLink[0].FeedText != null)
+                {
+                    <textarea id="Share_Text" class="enable-valid border_none heightauto padding10px materialize-textarea" feedtext="@Model.FileLink[0].FeedText"
+                              placeholder="Say something about it" value="@Model.FileLink[0].FeedText">
+                        @Model.FileLink[0].FeedText
+                    </textarea>
+                    
+                }
+            }
+            else
+            {
+                <textarea id="Share_Text" class="enable-valid border_none heightauto padding10px materialize-textarea" placeholder="Say something about it"></textarea>
+            }
+            
+            @if (Model._ShareLinkRecord.website != null && Model._ShareLinkRecord.website != "")
+            {
+                <div class="row" id="ShareLinkDetail" Website="@Model._ShareLinkRecord.website" WebsiteName="@Model._ShareLinkRecord.WebsiteName" WebsiteTitle="@Model._ShareLinkRecord.Title" post_url="@Model._ShareLinkRecord.post_url" description="@Model._ShareLinkRecord.Description">
+                    <div class="col s12 m6">
+                        <div class="card bgfff">
+                            <div class="card-content white-text padddingno">
+                                @if (Model._ShareLinkRecord._ShareLinkImages != null)
+                                {
+                                    if (Model._ShareLinkRecord._ShareLinkImages.Count > 0)
+                                    {
+                                        <img src="@Model._ShareLinkRecord._ShareLinkImages[0].Images" height="140" class="w100 vam coversize" id="ImageLink">
+                                    }
+                                }
+
+
+                            </div>
+                            <div class="card-action bged padding10px">
+                                <div class="c_light_black f13px">@Model._ShareLinkRecord.WebsiteName</div>
+                                <div class="c_black bold_ex">@Model._ShareLinkRecord.Title</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="uploadimages imgwithremovebtn imgaspopseries" id="FilesBeforePost" insert-img="postimages">
+                @Html.Partial("_TempFilesToPost", Model)
+                </div>
+                
+                <div class="mt10px-only right-align padding8pxlr">
+                    <a href="#!" id="SharePost" class="blue white-text brds5px padding5pxtb padding12pxlr f15px waves-effect shadow_none" FeedChannelID="@logininfo[0].FeedChannelID">share Post</a>
+                    @*<a href="#!" id="SharePost" class="btn waves-effect blue shadow_none" FeedChannelID="@logininfo[0].FeedChannelID">share Post</a>*@
+                </div>
+                <div class="borderbottom1pxed mtb8px"></div>
+
+            <div class="row mb15px">
+                <div class="col s12 paddinglr10px-im">
+                    <div class="bold6 f16px black-text mb10px">Send in Message</div>
+                    <div class="slideritem lineheight15px">
+                        <a href="#!" ng-repeat="x in ShareToEntityPeople._Feed_Channel_List" PageNo="{{x.PageNo}}"
+                           FeedChannelID="{{x.FeedChannel_ID}}" WorkTeamID="{{x.WorkTeamID}}"
+                           class="mwfc d-block center-align padding5px10px brds5px fc_inherit waves-effect sharepost_popup" btnType="People">
+                            <div class="circle box50px mw50px mauto d-flex alignv">
+                                <img src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}" class="border1pxccc circle vam wh100 coversize">
+                            </div>
+                            <div class="f13px bold6 black-text mt2 box60px heightauto">{{x.FeedChannelTitle}}</div>
+                        </a>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <div class="row mzero">
+                <div class="col s12 paddinglr10px-im">
+                    <div class="bold6 f16px black-text mb10px">Share to</div>
+                    <div class="row tgneartargetbox whitespace_nowrap">
+                        <div class="col s3 m2 paddinglr5px-im mt15">
+                            <a class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect modal-trigger SelectSharePostToEntities " href="#sharepostwithother" from="Share" participanttypeid="0" participantname="Share On Messages"><div class="white circle box50px mauto d-flex alignv"><div class="mw30px mauto"><canvas class="vam grpv-icons grpv-msg black" height="30" width="25">chaticon</canvas></div></div><div class="f13px bold6 black-text mt2">Messages</div></a>
+                        </div>
+                        @*<div class="col s3 m2 paddinglr5px-im mt15">
+                            <a href="#!" from="Share" participanttypeid="0" participantname="WhatsApp" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect OpenWhatsapp">
+                                <div class="white circle box50px mauto d-flex alignv">
+                                    <i class="fa fa-whatsapp f25px mw30px black-text mauto"></i>
+                                </div><div class="f13px bold6 black-text mt2">WhatsApp</div>
+                            </a>
+                        </div>
+                        <div class="col s3 m2 paddinglr5px-im mt15">
+                            <a href="#!" from="Share" participanttypeid="0" participantname="WhatsApp" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect CopyFeedLink">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="fa fa-link f25px mw30px black-text mauto"></i>  </div>
+                                <div class="f13px bold6 black-text mt2">Copy link</div>
+                            </a>
+                        </div>*@
+                        <div  class="col s3 m2 paddinglr5px-im mt15 ">
+                            <a href="#!" from="Share" participanttypeid="0" participantname="Share to Your Story" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect SelectSharePostToEntities">
+                                <div class="white circle box50px mauto d-flex alignv">
+                                    <i class="material-icons-outlined f25px mw30px black-text mauto" aria-hidden="true">add_circle_outline</i>
+                                </div><div class="f13px bold6 black-text mt2">Your story</div>
+                            </a>
+                        </div>
+                        <div class="col s3 m2 paddinglr5px-im mt15">
+                            <a href="#sharepostwithother" from="Share" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect modal-trigger SelectSharePostToEntities" 
+                               participanttypeid="15" participantname="On your page">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="fa fa-flag-o mauto mw30px f20px black-text" aria-hidden="true"></i></div>
+                                <div class="f13px bold6 black-text mt2">Page </div>
+                            </a>
+                        </div>
+                        <div tgneartarget_item="hide" class="col s3 m2 paddinglr5px-im mt15 hide">
+                            <a href="#sharepostwithother" from="Share" participanttypeid="15" participantname="Share to a Page's Story" 
+                               class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect modal-trigger SelectSharePostToEntities">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="fa fa-link f25px mw30px black-text mauto"></i>  </div>
+                                <div class="f13px bold6 black-text mt2">Page story</div>
+                            </a>
+                        </div>
+                       
+
+                       
+                            @if (Model.FileLink.Count > 0)
+                            {
+                                if (Model.FileLink[0].FeedObjectType == "Video Clip" || Model.FileLink[0].FeedObjectType == "Short Videos")
+                                {
+                                    <div tgneartarget_item="hide" class="col s3 m2 paddinglr5px-im mt15 hide">
+                                        <a href="#!" From="Share" ParticipantTypeID="0" ParticipantName="Share To Reel"
+                                           class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect  modal-trigger SelectSharePostToEntities">
+                                            <div class="white circle box50px mauto d-flex alignv">
+                                                <i class="material-icons-outlined f25px mr10px mw30px  black-text text-darken-3" aria-hidden="true">add_circle_outline</i>
+                                            </div>
+                                            <div class="f13px bold6 black-text mt2">Share to Reel</div>
+
+                                        </a>
+                                    </div>
+                                }
+                            }
+                                    
+                        <div tgneartarget_item="hide" class="col s3 m2 paddinglr5px-im mt15 hide">
+                            <a href="#sharepostwithother" from="Share" participanttypeid="7" participantname="In a group" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect modal-trigger SelectSharePostToEntities">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="material-icons-outlined f25px mauto mw30px black-text" aria-hidden="true">groups</i></div>
+                                <div class="f13px bold6 black-text mt2">Groups  </div>
+                            </a>
+                        </div>
+                        <div tgneartarget_item="hide" class="col s3 m2 paddinglr5px-im mt15 hide">
+                            <a href="#sharepostwithother" from="Share" participanttypeid="9" participantname="In a Workteams" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect modal-trigger SelectSharePostToEntities">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="fa fa-handshake-o f20px mw30px mauto black-text" aria-hidden="true"></i></div>
+                                <div class="f13px bold6 black-text mt2">Workteams</div>
+                            </a>
+                        </div>
+                        <div tgneartarget_item="hide" class="col s3 m2 paddinglr5px-im mt15 hide">
+                            <a href="intent://ShareToAnother&amp;https://www.grapevine.work/workplace/SingleFeed?FeedID=3538905&amp;LoginContactID=APL-5#Intent;scheme=https;"
+                               class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect ShareFromOtherApp" target="noaction">
+                                <div class="white circle box50px mauto d-flex alignv"> <i class="fa fa-external-link f20px mauto mw30px black-text" aria-hidden="true"></i></div>
+                                <div class="f13px bold6 black-text mt2"> More Option   </div>
+                            </a>
+                        </div>
+                        <div class="col s3 m2 paddingno mt15">
+                            <a href="#!" class="mwfc d-block center-align padding5pxtb brds5px fc_inherit waves-effect ">
+                                <div class="d-block mauto center-align" tgclass="neartarget">
+                                    <div class="box50px black-text white circle mauto d-flex alignv">
+                                        <span class="material-icons-outlined f25px mauto">more_horiz</span>
+                                    </div>
+                                    <div tgneartarget_item="hide" class="">
+                                        <div class="d-flex alignv">
+                                            <div class="f13px bold6 black-text mt2">View more</div>
+                                            <span class="material-icons-outlined f16px">expand_more</span>
+                                        </div>
+                                    </div>
+                                    <div tgneartarget_item="hide" class="hide">
+                                        <div class="d-flex alignv">
+                                            <div class="f13px bold6 black-text mt2">View less</div>
+                                            <span class="material-icons-outlined f16px">expand_less</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+
+                    </div>
+                </div>
+
+
+            </div>
+
+                @*<div class="row mzero">
+
+
+                    <div class="col s12 paddingno">
+                        <div class="grouplist  padding12px_a">
+
+                            <a class="padding10px grouplistitem modal-trigger SelectSharePostToEntities" ParticipantTypeID="0" From="Share" ParticipantName="Message" href="#sharepostwithother">
+                                <canvas height="18" width="25" class="grouplist_imgiconvam grpv-icons grpv-msg mr10px mw30px black">chaticon</canvas>
+                                 Share on Messages
+                            </a>
+                            <a href="#sharepostwithother" From="Share" class="padding10px grouplistitem modal-trigger SelectSharePostToEntities" ParticipantTypeID="15" ParticipantName="On your page"><span class="material-icons-outlined f25px mr10px mw30px">assistant_photo</span>Share to Page  </a>
+                            <a href="#sharepostwithother" From="Share" ParticipantTypeID="7" ParticipantName="In a group" class="padding10px grouplistitem modal-trigger SelectSharePostToEntities"><span class="material-icons-outlined f25px mr10px mw30px">groups</span>Share to Groups   </a>
+                            <a href="#sharepostwithother" From="Share" ParticipantTypeID="9" ParticipantName="In a Workteams" class="padding10px grouplistitem modal-trigger SelectSharePostToEntities"><i class="fa fa-handshake-o f23px mr10px mw30px" aria-hidden="true"></i>Share to Workteams   </a>
+                            @if (Model.FileLink.Count > 0)
+                            {
+                                if (Model.FileLink[0].FeedObjectType == "Video Clip" || Model.FileLink[0].FeedObjectType == "Short Videos")
+                                {
+                                    <a href="#!" From="Share" ParticipantTypeID="0" ParticipantName="Share To Reel"
+                                       class="grouplistitem modal-trigger SelectSharePostToEntities">
+                                        <i class="material-icons-outlined f25px mr10px mw30px  black-text text-darken-3" aria-hidden="true">add_circle_outline</i>Share to Reel
+                                    </a>
+                                }
+                            }
+                            
+                            
+                            <a href="#!" From="Share" ParticipantTypeID="0" ParticipantName="Share to Your Story"
+                               class="grouplistitem SelectSharePostToEntities">
+                                <i class="material-icons-outlined f25px mr10px mw30px  black-text text-darken-3" aria-hidden="true">add_circle_outline</i>
+                                Share to Story
+                            </a>
+                        </div>
+                    </div>
+
+
+
+                </div>*@
+
+            </div>
+    </div>
+    <div id="Destination_popup" class="modal bottom-sheet brds15pxlrt mxhight90 white">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close d-flex alignv black-text"><i class="material-icons">close</i></a>
+            <div class="flexgrow1 center-align mr20px black-text">Select destination</div>
+        </header>
+        <div class="white padding12pxlr">
+            <ul id='Destination' class='c_light_black_a wauto leftauto mzero'>
+                <li>
+                    <a href="#!" class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" From="Privacy" ParticipantTypeID="0" ParticipantName="Share on Grapevine">
+                        @*<img loading="lazy" src="../workplace_resfile/images/icons/glogocircular.png" class="circle mr8px vam" height="40" width="40">*@
+                        <img loading="lazy" src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)" class="coversize circle mr8px vam" height="40" width="40">
+                        <span class="black-text">Feed</span>
+                    </a>
+                </li>
+                <li class="divider" tabindex="-1"></li>
+                <li>
+                    <a href="#onfriendstimeline" class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" From="Privacy" ParticipantTypeID="0" ParticipantName="On a Friend’s Timeline">
+                        <img loading="lazy" src="../workplace_resfile/images/icons/timeline.png" class="circle mr8px vam" height="40" width="40">
+                        <span class="black-text">Friend’s Timeline </span>
+                    </a>
+                </li>
+                <li class="divider" tabindex="-1"></li>
+                <li>
+                    <a href="#onfriendstimeline" class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" From="Privacy" ParticipantTypeID="9" ParticipantName="In a Workteam">
+                        <img loading="lazy" src="../workplace_resfile/images/icons/teamworkicon.png" class="circle mr8px vam" height="40" width="40">
+                        <span class="black-text">In a Workteam</span>
+                    </a>
+                </li>
+                <li class="divider" tabindex="-1"></li>
+                <li>
+                    <a href="#onfriendstimeline" class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" From="Privacy" ParticipantTypeID="7" ParticipantName="In a group">
+                        <img loading="lazy" src="../workplace_resfile/images/icons/groupicon.png" class="circle mr8px vam" height="40" width="40">
+                        <span class="black-text">In a group</span>
+                    </a>
+                </li>
+                <li class="divider" tabindex="-1"></li>
+                <li>
+                    <a href="#onfriendstimeline" class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" From="Privacy" ParticipantTypeID="15" ParticipantName="On your page">
+                        <img loading="lazy" src="../workplace_resfile/images/icons/flagicon.png" class="circle mr8px vam" height="40" width="40">
+                        <span class="black-text">On your page </span>
+                    </a>
+                </li>
+                <li class="divider" tabindex="-1"></li>
+                <li>
+                    <a @*href="#msgchat"*@ class="f15px d-flex alignv paddingtb10px modal-trigger SelectSharePostToEntities" ParticipantTypeID="0" From="Privacy" ParticipantName="Message" href="#onfriendstimeline">
+                        
+                        <div class="box40px mw40px mr8px teal accent-4 circle d-flex alignv"><canvas class="vam grpv-icons grpv-msg white mauto" height="30" width="25">chaticon</canvas></div>
+                        <span class="black-text">In a Message Chat </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div id="sharepostwithother" class="modal bottom-sheet brds15pxlrt mxhight90">
+        <div class="modal-content padddingno">
+            <div class="grow1 modal-header border_none">
+                <div class="fg1">
+                    <div> <a href="#!" class="modal-close"><i class="fa fa-times"></i></a></div>
+                    <div class="d-flex left-align alignv mt5">
+                        @if (logininfo.Count > 0)
+                        {
+                            if (logininfo[0].name != "")
+                            {
+                                <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)" class="circle mr8px" height="50" width="50">
+
+                            }
+                            else
+                            {
+                                <img src="@logininfo[0].image" class="circle mr8px" height="50" width="50">
+                            }
+
+                        }
+
+                        <input type="text" id="Share_Text_popup" class="simple_input widthauto border_none fg1 shadow_none_onfocus" placeholder="write a message...">
+                    </div>
+                    <div class="d-flex left-align alignv mt8px-only aligntop bottomborder_ccc paddingtb8pxlr0">
+                        <img @*src="http://www.banknetindia.com/images/news310.jpg"*@ id="SharePostImg" alt_firstleter="a" class="mr8px hide-im actualsize" height="70" width="70">
+                        <video @*src="http://www.banknetindia.com/images/news310.jpg"*@ id="SharePostvideo" class="mr8px hide-im" height="70" width="70"></video>
+                        <div class="fg1">
+                            <div class="bold f17px SharePostTitle">posttitle</div>
+                            @*<div class="f17px text_ellipse2lines">post discription</div>*@
+
+                        </div>
+                    </div>
+                    <div class="d-flex alignv padding12pxlr  bgfff">
+                        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                        <div class="filter_searchinputbar posaferpageheader fg1">
+                            <input type="text" placeholder="Search" class="filter_searchinput mzero txtSelectShareToEntitiesFilter" ng-model="SearchShareToEntity" id="filterchannel" required="">
+                            <a href="#!" class="fa fa-search clear_filter_searchinputbar SelectShareToEntitiesFilter" type="filter" @*onclick='$(this).prev().val("")'*@></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col s12" id="ShareToEntity">
+                    <div class="d-flex alignv borderbottom1pxed paddingtb8pxlr0" ng-repeat="x in ShareToEntity._Feed_Channel_List | filter: SearchShareToEntity">
+                        <img src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}" height="50" width="50" class="brds5px mr8px coversize">
+                        <div class="fg1 text_ellipse">
+                            <div class="bold f17px text_ellipse"> {{x.FeedChannelTitle}}</div>
+                          
+                        </div>
+                        <a href="#!" FeedChannelID="{{x.FeedChannel_ID}}" WorkTeamID="{{x.WorkTeamID}}" class="btn-small waves-effect waves-light mlr4px feel btn_smt mw65px sharepost_popup">Share</a>
+                    </div>
+                    @*<div class="d-flex alignv borderbottom1pxed paddingtb8pxlr0" ng-repeat="x in ShareToEntity._SuggestedFriends  | filter: SearchShareToEntity">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}" height="50" width="50" class="brds5px mr8px coversize">
+                        <div class="fg1 text_ellipse">
+                            <div class="bold f17px text_ellipse"> {{x.FeedChannelTitle.trim()}}</div>
+                            
+
+                        </div>
+                        <a href="#!" FeedChannelID="{{x.FeedChannel_ID}}" class="btn-small waves-effect waves-light mlr4px feel btn_smt mw65px sharepost_popup">Share</a>
+                    </div>*@
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="onfriendstimeline" class="modal bottom-sheet brds15pxlrt mxhight90">
+        <div class="modal-content padddingno">
+            <div class="grow1 modal-header">
+                <a href="#!" class="modal-close mr8px"><i class="fa fa-times"></i></a>
+                <div class="flexgrow1 left-align bold" id="ShareToPostHeader"> On a Friend’s Timeline  </div>
+                <div class="flexgrow1 right-align bold borderbtn modal-close">Done </div>
+            </div>
+            <div class="row">
+                <div class="col s12 padddingno" id="SharePostToEntities">
+                    <div class="d-flex alignv  padding12pxlr borderbottom1pxed stickytop bgfff paddding5px12px">
+                        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                        <div class="filter_searchinputbar posaferpageheader fg1">
+                            <input type="text" placeholder="Search" class="filter_searchinput mzero" @*ng-model="SearchShareToPost"*@ required="">
+                            <a href="#!" class="fa fa-search clear_filter_searchinputbar SelectSharePostToEntitiesFilter" type="filter" @*id="filterchannelclear"*@></a>
+                        </div>
+                    </div>
+                    <div class="slideritem col s12 stickytop bged" style="top:39px" id="TaggedShareToEntity">
+
+                    </div>
+                    <a href="#!" class="crbox" ng-if="SharePostToEntities._Feed_Channel_List.length>0"  ng-repeat="x in SharePostToEntities._Feed_Channel_List | filter:SearchShareToPost" >
+                        <input type="checkbox" class="ShareToEntity" WorkTeamID="{{x.WorkTeamID}}" Profile_Name="{{x.FeedChannelTitle}}" Profile_Pic="{{x.FeedChannelLogo}}" FeedChannelID="{{x.FeedChannel_ID}}" PageNo="{{x.PageNo}}">
+                        <div class="cr_content">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="vam mr8px circle border1pxf1 coversize"> <span class="flexgrow1">{{x.FeedChannelTitle}}</span>
+                        </div>
+                    </a>
+                    @*<a href="#!" class="crbox" ng-if="SharePostToEntities._SuggestedFriends.length>0" ng-repeat="x in SharePostToEntities._SuggestedFriends  | filter:SearchShareToPost" >
+                        <input type="checkbox" class="ShareToEntity" Profile_Name="{{x.FeedChannelTitle}}" Profile_Pic="{{x.FeedChannelLogo}}" FeedChannelID="{{x.FriendFeedChannelID}}" PageNo="{{x.PageNo}}">
+                        <div class="cr_content">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="50" width="50" class="vam mr8px circle border1pxf1 coversize">
+                            <span class="flexgrow1">{{x.FeedChannelTitle}}</span>
+                        </div>
+                    </a>*@
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div id="groupprivacy" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Select Privacy</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+
+            </div>
+            @if (Model._List_Crm_FeedVisiblity.Count > 0)
+            {
+                for (int i = 1; i < Model._List_Crm_FeedVisiblity.Count; i++)
+                {
+                    if (Model._List_Crm_FeedVisiblity[i].FeedVisibilityID != "0")
+                    {
+                        if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Public")
+                        {
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                <input type="radio" class="ShareGroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="fa fa-globe f30px  mlr8px-im grouplistitem-fonticons"></i>*@
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                        <div class="c_light_black f15px">Anyone on or off Facebook</div>
+
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends")
+                        {
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                <input type="radio" class="ShareGroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" checked>
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> people</i>*@
+
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                        <div class="c_light_black f15px">Your friends on facebook</div>
+
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends Except")
+                        {
+                            <a href="#friendsexcept" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck modal-trigger">
+                                <input type="radio" class="ShareGroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> people</i>*@
+
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility...</div>
+                                        <div class="c_light_black f15px">Don't show to some friends</div>
+
+                                    </div>
+                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right"></i></span>
+                                </div>
+                            </a>
+                        }
+                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Specific Friends")
+                        {
+                            <a href="#specificfriends" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck modal-trigger">
+                                <input type="radio" class="ShareGroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> person</i>*@
+
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                        <div class="c_light_black f15px">Only show to some friends</div>
+
+                                    </div>
+                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right"></i></span>
+                                </div>
+                            </a>
+                        }
+                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Custom List")
+                        {
+                            <a href="#customlist" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck modal-trigger">
+                                <input type="radio" class="ShareGroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> person</i>*@
+
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                        <div class="c_light_black f15px">Custom List</div>
+
+                                    </div>
+                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right"></i></span>
+                                </div>
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                <input type="radio" class="ShareGroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" class="vam mr8px" />
+                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> lock</i>*@
+
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                        <div class="c_light_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+
+                                    </div>
+                                </div>
+                            </a>
+                        }
+
+                    }
+                }
+            }
+
+        </div>
+
+    </div>
+    <div id="friendsexcept" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Friends Except...</div>
+
+            </header>
+            <div class="row stickytop bgfff" style="top:53px">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterFriendsExcept"*@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterFriendsExceptclear"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="FriendsExceptList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="FriendsExcept" name="a">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle.trim()}}</div>
+
+
+                        </div>
+                    </div>
+                </a>
+                @*@if (Model._SuggestedFriends.Count > 0)
+                    {
+                        for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+                        {
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror">
+                                @if (Model._SuggestedFriends[i].FeedChannelTitle != "")
+                                {
+                                    <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" Fname="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" class="FriendsExcept" name="a">
+                                    <div class="cr_content aligntop">
+                                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" Fname="G" class="FriendsExcept" name="a">
+                                    <div class="cr_content aligntop">
+                                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="G" height="30" width="30" class="mlr8px-im">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                        </div>
+                                    </div>
+                                }
+
+                            </a>
+
+                        }
+                    }*@
+            </div>
+
+
+        </div>
+
+    </div>
+    <div id="specificfriends" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Specific Friends</div>
+
+            </header>
+            <div class="row stickytop bgfff" style="top:53px">
+                <div class="col s12">
+                    <div class="f15px c_light_black">Who can see your post ?</div>
+                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                </div>
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterSpecificFriendsList"*@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterSpecificFriendsListclear"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="SpecificFriendsList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck" ng-repeat="x in GetAllSuggestedFriends._SuggestedFriends">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="SpecificFriends" name="a">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle.trim()}}</div>
+
+
+                        </div>
+                    </div>
+                </a>
+                @*@if (Model._SuggestedFriends.Count > 0)
+                    {
+                        for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+                        {
+
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                @if (Model._SuggestedFriends[i].FeedChannelTitle != "")
+                                {
+                                    <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" fname="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" class="SpecificFriends" name="a">
+                                    <div class="cr_content aligntop">
+                                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" fname="G" class="SpecificFriends" name="a">
+                                    <div class="cr_content aligntop">
+                                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="G" height="30" width="30" class="mlr8px-im">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                        </div>
+                                    </div>}
+
+                            </a>
+
+
+                        }
+                    }*@
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+</body>
+</html>

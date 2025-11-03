@@ -1,0 +1,192 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+</head>
+<header class="pageheader bgfff bottomborder_ccc print_off ">
+    <a href="/Home/MyPayments" class="goback"><i class="fa fa-arrow-left"></i></a>
+    <div class="flexgrow1 print_off">Payment Receipt</div>
+</header>
+<div class="row print_off" style="margin:0px;padding:0px;">
+    <div class="col s12">
+        <div class="btn-grp" style="text-align:right;position:relative;top:5px;">
+            <a href="#!" class="btn btn-small text-upper printpage print_off">Print</a>
+        </div>
+    </div>
+</div>
+@foreach (var payment in Model.PaymentsList)
+{
+    <div for="payment_reciept" style="font-family: sans-serif; width: 100%; padding:10px;box-sizing:border-box;font-size:14px;">
+        <table style="max-width: 600px;  margin: auto;  background: #fff; width: 100%; border-collapse: collapse;">
+            <caption style="font-weight:600;font-size:25px;margin-bottom:5px">Payment Receipt</caption>
+            <tr style="border:none;border-top: 1px solid rgba(0, 0, 0, 0.12);">
+                <td align="left" colspan="1" valign="top" style="padding:10px 0px;">
+                    <img src="http://grapevine.work/workplace_resfile/images/logo.png" style="width: 40%;" align="middle">
+                    <br>
+                    <a href="www.GrapeVine.Work" style="color:#008743;font-size:15px;"> www.GrapeVine.Work</a>
+                    <div> <b>Payment Date: </b> <span>@payment.PaymentDate</span></div>
+                    <div> <b>Payment No  : </b> <span>@payment.PaymentPrintNo</span></div>
+                </td>
+                <td colspan="3" style="padding-top:5px;padding-bottom:6px;text-align:right;line-height:10px;">
+                    <div>
+                        <div style="color:#008743;font-size:20px;font-weight:600">Grapevine</div>
+                        <p>
+                            <div style="font-size:14px;">Oxyzen Digital Estate Pvt. Ltd. </div>
+                            <div>
+                            </div>
+                        </p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ddd">              
+                    <div>
+                        <p>
+                            <div style="font-size:1.1em;font-weight:600" id="CompanyName"></div>
+                            <div id="CompanyAddress"></div>
+                            <div id="CompanyDocuments">
+
+                            </div>
+                        </p>
+                    </div>
+                </td>
+            </tr>       
+            <tr>
+                <td colspan="4" style="padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ddd">
+                    <div style="color:#008743;font-size:17px;font-weight:600"> <b>Paid By :</b></div>
+                    <div>
+                        <p>
+                            <div style="font-size:1.1em;font-weight:600">@payment.LoginName</div>
+                            <div></div>
+                            <div>
+                                <span style="display:inline-block">Mobile :</span> <b>@payment.OrderByMobile</b>
+                                <span style="margin-left:5px; display:inline-block">Email :</span>  <b>@payment.OrderByEmail</b>
+                            </div>
+                            <div>
+                                @foreach (var doc in Model._documents_List)
+                                {
+                                    if (@doc.type== "Income Tax PAN")
+                                    {
+                                        <span style="display:inline-block">@doc.type :</span>    <b>@doc.ID_Number</b>
+                                    }
+
+                                }
+                            </div>
+                        </p>
+                    </div>
+                </td>
+
+            </tr>
+
+            <tr>
+                <td colspan="4" style="padding-top:10px">
+                    <div style="color:#008743;font-size:17px;font-weight:600"> <b>Payments Details :</b></div>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="padding:5px 0px; text-align:left" align="left" colspan="3"><b>Payment Recived</b></td>
+                <td style="padding:5px 0px;border-bottom:1px solid #ccc;font-size:18px;text-align:right;" align="right"><b>@payment.Currency @payment.NetPayment</b></td>
+            </tr>
+            <tr>
+                <td style="padding:5px 0px;" align="left" colspan="3">Payment Insurence</td>
+                <td style="padding:5px 0px;border-bottom:1px solid #ccc;text-align:right;" align="right">@payment.gateway_txn_PAYMENTMODE</td>
+            </tr>
+            <tr>
+                <td style="padding:5px 0px;" align="left" colspan="3">Instrument  Issuer</td>
+                <td style="padding:5px 0px;border-bottom:1px solid #ccc;text-align:right;" align="right"> </td>
+            </tr>
+            <tr>
+                <td style="padding:5px 0px;" align="left" colspan="3">Instrument  NUmber</td>
+                <td style="padding:5px 0px;border-bottom:1px solid #ccc;text-align:right;" align="right"> </td>
+            </tr>
+            <tr>
+                <td style="padding:5px 0px;" align="left" colspan="3">Payment Status</td>
+                <td style="padding:5px 0px;border-bottom:1px solid #ccc;text-align:right;" align="right"> @payment.PaymentStatus</td>
+            </tr>
+
+            <tr>
+                <td style="padding:5px 0" align="left" colspan="4"><b>Amount in Words</b></td>
+            </tr>
+            <tr>
+                <td style="padding:5px 0;color:#008743;border-bottom:1px solid #ccc;text-align:right;" align="left" colspan="4"><i><b>Rupees @payment.AmountInWords Only </b></i></td>
+            </tr>
+
+
+            <tr>
+                <td style="padding:5px" colspan="4"> <b>Terms and Conditions :</b> </td>
+            </tr>
+            <tr>
+                <td style="padding:5px" colspan="4">
+                    <ol class="adjran">
+                        <li>
+                            This receipt is issued subject to final clearance and
+                            settlement of payment into our bank account.
+                        </li>
+                        <li>This receipt is merely an acknowledgement of the payment received and no-way passes any title to goods, property, rates, trades, items or other claims except to the extent of payment received.</li>
+
+
+
+
+                    </ol>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:left;font-weight:600;padding:0 20px;">E. &O.E</td>
+                <td colspan="2" style="text-align:right;font-weight:600;padding:0 20px;white-space:nowrap">Digitally  Signed Receipt</td>
+            </tr>
+
+            <tr>
+                <td colspan="4" style="padding-top:50px">
+                    <div style="padding:10px; background:#ffee58;text-align:center; color :#008743;  width:100%;align-items:center;justify-content: center;flex-wrap:wrap">
+                        <div style="align-items:center; width:100%">Customer Support Contact:  <b>4574575484 </b></div>
+                        <div style="align-items:center; width:100%">Email: <b> grapevine@oxyzen.in </b></div>
+                        <div style="width:100%;text-align:center"> <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="50" style="margin-top:20px; height:50px;width:140px;"> </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+}
+
+<script>      
+    $(document).ready(function ()
+    {
+        var WebsiteID = 9;
+        $.ajax({
+            type: "GET",
+            url: "/Home/GetCompany",
+            data: { WebsiteID: WebsiteID },
+            async: false,
+            success: function (response) {
+                $("#CompanyDocuments").html(" ");
+                $.each(response, function (i)
+                {
+                    $("#CompanyName").html(" ");
+                    $("#CompanyAddress").html(" ");
+                    $("#CompanyName").html(response[i].Companyname);
+                    $("#CompanyAddress").html(response[i].address1 + ", " + response[i].address2 + "," + response[i].PinCode);
+                    $("#CompanyDocuments").append('<span style="display:inline-block">' + response[i].RegistrationTypeShortName + ':</span>&nbsp<b>' + response[i].RegistrationNumber + '</b>&nbsp;');
+
+                });
+
+            }
+        });
+    });
+
+    $(document).on("click", ".printpage", function () {
+        window.print();
+    });
+</script>

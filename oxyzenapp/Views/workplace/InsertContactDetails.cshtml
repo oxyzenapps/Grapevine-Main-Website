@@ -1,0 +1,135 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.23.0.min.js"></script>
+    @*<script>
+        var pubnub_FeedChannelID = "";
+        var pubnub = "";
+        var input = "";
+        var box = "";
+        (function () {
+            pubnub = new PubNub({
+                publishKey: 'pub-c-08e3ac34-7c3e-46ea-be2e-ae7b94b2ac1d',
+                subscribeKey: 'sub-c-d582c810-2da1-11ea-9e12-76e5f2bf83fc'
+            }); // Your PubNub keys here. Get them from https://dashboard.pubnub.com.
+            box = document.getElementById("box"), input = document.getElementById("TextMessage"), channel = 'chat';
+            pubnub.subscribe({ channels: [channel], withPresence: true });
+
+
+            // Subscribe to a channel.
+            pubnub.addListener({
+                message: function (m) {
+                    pubnub_FeedChannelID = m.channel.split(".");
+                    var User_FeedChannelID = @Model.FeedChannel_ID;
+
+                    $.each(pubnub_FeedChannelID, function (i) {
+                        if (pubnub_FeedChannelID[i] != User_FeedChannelID) {
+                           // $("#typingstatus").addClass("d-none");
+                            //GetAllMessages(pubnub_FeedChannelID[i], "0", "1", "");
+                        }
+                    })
+
+                    //box.innerHTML = ('' + m.message).replace(/[<>]/g, '') + '<br>' + box.innerHTML; // Add message to page.
+                }, presence: function (p) {
+                    if (p.state != undefined) {
+                        if (p.state.isTyping != undefined) {
+                            if (pubnub.getUUID() != p.uuid) {
+                               // $("#typingstatus").removeClass("d-none");
+
+                            }
+
+
+                        }
+
+                    }
+
+                    //if (p.state === undefined && pubnub.getUUID != p.uuid && p.state.isTyping) {
+                    //    typingStatus.innerHTML = p.channel + " is Typing";
+                    //}
+                    var action = p.action; // Can be join, leave, state-change or timeout
+                    var channelName = p.channel; // The channel for which the message belongs
+                    var occupancy = p.occupancy; // No. of users connected with the channel
+                    var state = p.state; // User State
+                    var channelGroup = p.subscription; //  The channel group or wildcard subscription match (if exists)
+                    var publishTime = p.timestamp; // Publish timetoken
+                    var timetoken = p.timetoken;  // Current timetoken
+                    var uuid = p.uuid;
+                    var uid = pubnub.getUUID();
+                    //if (presenceEvent.state === "undefined") {
+                    //    if (pubnub.getUUID() != presenceEvent.uuid && presenceEvent.state.isTyping) {
+                    //        if (typingStatus.innerHTML == "") {
+                    //            typingStatus.innerHTML = presenceEvent.uuid + " is Typing";
+                    //        } else {
+                    //            typingStatus.innerHTML += ", " + presenceEvent.uuid + " is Typing";
+                    //        }
+                    //    }
+                    //    else if (pubnub.getUUID() != presenceEvent.uuid && !presenceEvent.state.isTyping) {
+                    //        var changeStatus = typingStatus.innerHTML;
+                    //        if (changeStatus === ", " + presenceEvent.uuid + " is Typing") {
+                    //            typingStatus.innerHTML = "";
+                    //        } else if (changeStatus.includes(presenceEvent.uuid + " is Typing, ")) {
+                    //            typingStatus.innerHTML = changeStatus.replace(presenceEvent.uuid + " is Typing, ", "");
+                    //        } else {
+                    //            typingStatus.innerHTML = changeStatus.replace(presenceEvent.uuid + " is Typing", "");
+                    //        }
+                    //    }
+                    //}
+                }
+            });
+
+            //input.addEventListener('keypress', function (e) {
+            //    SendMessage(e)
+            //});
+        })();
+        $(document).ready(function(){
+            SendMessage(@Model.PubnubChannel,"Contact");
+        })
+        function SendMessage(pubnubchannel, url) {
+            var value = "";
+            if (url.trim() != "") {
+                value = url;
+            }
+            else {
+                value = input.value;
+            }
+            pubnub.subscribe({ channels: [pubnubchannel], withpresence: true });
+            pubnub.publish({
+                message: value,
+                channel: pubnubchannel,
+                storeinhistory: true,
+                ttl: 24
+            });
+            //pubnub.publish({
+            //    // publish new message when enter is pressed. 
+            //    channel: channel, message: input.value, x: (input.value = '')
+            //});
+            //pubnub.setstate(
+            //     {
+            //         state: {
+            //             "istyping": false
+            //         },
+            //         channels: [pubnubchannel],
+            //     })
+
+        }
+    </script>*@
+</head>
+<body>
+    <div>
+    
+    </div>
+</body>
+</html>

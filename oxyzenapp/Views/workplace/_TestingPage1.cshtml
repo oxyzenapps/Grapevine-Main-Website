@@ -1,0 +1,1547 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@{
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+    var Location = "";
+}
+<script>
+
+
+
+    $(document).ready(function () {
+
+
+
+        $("[background-img]").each(function () {
+            var address_img = $(this).attr("background-img");
+            $(this).css("background", "url(" + address_img + ")")
+        })
+    });
+
+    $(function () {
+        $(".chatmessage .msg").bind("taphold", tapholdHandler);
+
+        function tapholdHandler(event) {
+            $(this).removeClass("msgtouch");
+            $(this).find(".msgtouchshadow").remove();
+
+            $(this).addClass("msgselected")
+            if ($(this).find(".msgselectshadow").length < 1) {
+                $(this).append("<div class='msgselectshadow'></div>")
+            }
+
+            var lengthselectedmsg = $(this).parent().find(".msgselected").length;
+            if (lengthselectedmsg > 0) {
+                $(".userchatheader").css("display", "none");
+                $(".msgeditheader").css("display", "flex");
+                $(".msgselectcount").text(lengthselectedmsg)
+            }
+            else if (lengthselectedmsg < 1) {
+
+
+                $(".userchatheader").css("display", "flex");
+                $(".msgeditheader").css("display", "none");
+            }
+
+            if (lengthselectedmsg > 1) {
+                $(".msgdotoptionbtn ,.msgreplybtn").hide()
+                $(".msgcopybtn").show();
+            }
+            else if (lengthselectedmsg < 2) {
+                $(".msgdotoptionbtn ,.msgreplybtn").show()
+                $(".msgcopybtn").hide();
+            }
+
+        }
+    });
+
+</script>
+
+<input type="hidden" class="msgSearchID" value="@Model.SearchID" />
+<input type="hidden" class="msgPageNo" value="@Model.PageNo" />
+
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = Model._AllFeeds.Count - 1; i >= 0; i--)
+    {
+
+        if (Model._AllFeeds[i].MyFeeds == "0")
+        {
+            <div class="comp_msg">
+                <div class="mymsg left-align">
+                    @if (Model._AllFeeds[i].Feed_Seen_Count > 0)
+                    {
+                        <div class="receiver msg " msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span class="forward_chat-sms-reciver" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @*@if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Picture")
+    {
+        if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+        {
+
+            <div class="docfilemsg">
+                @for (int j = 0; j < Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count; j++)
+                {
+                    <img src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                }
+
+            </div>
+
+
+        }
+    }
+    else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip")
+    {
+        if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+        {
+
+            <audio controls="controls">
+                <source src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+            </audio>
+            <span class="chat_mymsg w100m76px text_ellipse d-inline">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</span>
+
+        }
+
+
+    }
+    else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc")
+    {
+        if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+        {
+
+
+            <a href="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                <div class="bg_tran_black_light d-flex alignv padding12px">
+                    <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].Extension"></i>
+                    <div class="fg1 text_ellipse bold">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</div>
+                </div>
+
+                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileSize</span>
+            </a>
+
+        }
+
+
+    }
+    else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location")
+    {
+
+        <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+            <div class="paddding5px">
+                <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place </div>
+                <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName </div>
+
+            </div>
+
+        </a>
+
+    }
+    else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Video Clip")
+    {
+        if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+        {
+            <div class="videoplayer myvideo">
+                <video src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                <a href="#!" download="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+            </div>
+        }
+
+    }
+    else*@
+                                         @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact")
+                                        {
+
+                                            <a href="intent://opencontact&@Model._AllFeeds[i].SharedFeed._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                    <span class="imgellupse  ex-imgellupse">
+                                                        <img src="" alt_firstleter="@Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                    </span>
+                                                    <span class="ml10px bold">
+                                                        @*Mukesh  and 5 other*@
+                                                        @Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName
+                                                    </span>
+
+                                                </div>
+                                                <div class="mt5 center-align">
+                                                </div>
+                                            </a>
+
+                                        }
+
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+
+                                            <div class="s_r_msgbox">
+                                                @*@if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <audio controls="controls">
+                                                            <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                        </audio>
+                                                        <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                            <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                                <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                                <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                            </div>
+
+                                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                        </a>
+
+
+
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+
+                                                    <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                        <div class="paddding5px">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer myvideo">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+                                                else*@
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                                {
+
+                                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                            <span class="imgellupse  ex-imgellupse">
+                                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                            </span>
+                                                            <span class="ml10px bold">
+                                                                @*Mukesh  and 5 other*@
+                                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                            </span>
+
+                                                        </div>
+                                                        <div class="mt5 center-align">
+                                                        </div>
+                                                    </a>
+
+                                                }
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                @*if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+
+
+                                            <div class="docfilemsg">
+                                                @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                {
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                }
+
+                                            </div>
+                                        }
+
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+                                            <audio controls="controls">
+                                                <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                            </audio>
+                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+
+                                        }
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                    <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                    <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                </div>
+
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                            </a>
+
+
+
+                                        }
+                                    }
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+
+                                        <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                            </div>
+
+                                        </a>
+                                    }
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="videoplayer myvideo">
+                                                <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                            </div>
+                                        }
+                                    }
+
+                                }
+                                else*@
+                                if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                {
+
+                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                            <span class="imgellupse  ex-imgellupse">
+                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                            </span>
+                                            <span class="ml10px bold">
+                                                @*Mukesh  and 5 other*@
+                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                            </span>
+
+                                        </div>
+                                        <div class="mt5 center-align">
+                                        </div>
+                                    </a>
+
+                                }
+                                
+
+                                if (Model._AllFeeds[i].isDelete == 0)
+                                {
+
+                                    <span class="chat_mymsg">
+                                        @Model._AllFeeds[i].FeedText
+                                    </span>
+                                }
+                            }
+
+
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="receiver msg " msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="delivered">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span class="forward_chat-sms-reciver" FeedID="@Model._AllFeeds[i].FeedID">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @*@if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="docfilemsg">
+                                                    @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                    {
+                                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                    }
+
+                                                </div>
+                                            }
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+
+                                                <audio controls="controls">
+                                                    <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                </audio>
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                    <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                        <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                        <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                    </div>
+
+                                                    <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                </a>
+
+
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                        {
+
+
+                                            <a class="w_sharelocation  msgLocation" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                <div class="paddding5px">
+                                                    <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place </div>
+                                                    <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName </div>
+
+                                                </div>
+
+                                            </a>
+
+                                        }
+                                        else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                        {
+                                            if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="videoplayer myvideo">
+                                                    <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                    <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                </div>
+                                            }
+
+                                        }
+                                        else*@
+                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact")
+                                        {
+
+                                            <a href="intent://opencontact&@Model._AllFeeds[i].SharedFeed._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                    <span class="imgellupse  ex-imgellupse">
+                                                        <img src="" alt_firstleter="@Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                    </span>
+                                                    <span class="ml10px bold">
+                                                        @*Mukesh  and 5 other*@
+                                                        @Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName
+                                                    </span>
+
+                                                </div>
+                                                <div class="mt5 center-align">
+                                                </div>
+                                            </a>
+
+                                        }
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+
+                                            <div class="s_r_msgbox">
+                                                @*@if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <audio controls="controls">
+                                                            <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                        </audio>
+                                                        <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i].._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                            <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                                <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                                <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                            </div>
+
+                                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                        </a>
+
+
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+                                                    <a class="w_sharelocation  msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                        <div class="paddding5px">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer myvideo">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+                                                else*@ 
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                                {
+
+                                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                            <span class="imgellupse  ex-imgellupse">
+                                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                            </span>
+                                                            <span class="ml10px bold">
+                                                                @*Mukesh  and 5 other*@
+                                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                            </span>
+
+                                                        </div>
+                                                        <div class="mt5 center-align">
+                                                        </div>
+                                                    </a>
+
+                                                }
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                @*if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="docfilemsg">
+                                                @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                {
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                }
+
+                                            </div>
+                                        }
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {  <audio controls="controls">
+                                <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                            </audio>
+                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                        }
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                    <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                    <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                </div>
+
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                            </a>
+                                        }
+                                    }
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                            </div>
+
+                                        </a>
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="videoplayer myvideo">
+                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                        </div>
+                                    }
+
+                                }
+                                else*@
+                                if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                {
+
+                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                            <span class="imgellupse  ex-imgellupse">
+                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                            </span>
+                                            <span class="ml10px bold">
+                                                @*Mukesh  and 5 other*@
+                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                            </span>
+
+                                        </div>
+                                        <div class="mt5 center-align">
+                                        </div>
+                                    </a>
+
+                                }
+                                if (Model._AllFeeds[i].isDelete == 0)
+                                {
+
+                                    <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @Model._AllFeeds[i].FeedText
+                                    </span>
+                                }
+                            }
+                            }
+
+
+
+                        </div>
+                    }
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="comp_msg">
+                <div class="mymsg right-align">
+                    @if (Model._AllFeeds[i].Feed_Seen_Count > 0)
+                    {
+                        <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span FeedID="@Model._AllFeeds[i].FeedID" class="forward_chat-sms">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @*@if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Picture")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="docfilemsg">
+                                                    @for (int j = 0; j < Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count; j++)
+                                                    {
+                                                        <img src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                    }
+
+                                                </div>
+                                            }
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <audio controls="controls">
+                                                    <source src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                </audio>
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</span>
+
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <a href="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                    <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                        <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].Extension"></i>
+                                                        <div class="fg1 text_ellipse bold">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</div>
+                                                    </div>
+
+                                                    <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileSize</span>
+                                                </a>
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location")
+                                        {
+
+
+                                            
+                                            <a class="w_sharelocation  msgLocation" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                <div class="paddding5px msgLocation" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                    <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place </div>
+                                                    <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName </div>
+
+                                                </div>
+
+                                            </a>
+
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Video Clip")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="videoplayer myvideo">
+                                                    <video src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                    <a href="#!" download="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                </div>
+                                            }
+
+                                        }
+                                        else*@ 
+                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact")
+                                        {
+
+                                            <a href="intent://opencontact&@Model._AllFeeds[i].SharedFeed._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                    <span class="imgellupse  ex-imgellupse">
+                                                        <img src="" alt_firstleter="@Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                    </span>
+                                                    <span class="ml10px bold">
+                                                        @*Mukesh  and 5 other*@
+                                                        @Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName
+                                                    </span>
+
+                                                </div>
+                                                <div class="mt5 center-align">
+                                                </div>
+                                            </a>
+
+                                        }
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+                                            <div class="s_r_msgbox">
+                                                @*@if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <audio controls="controls">
+                                                            <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                        </audio>
+                                                        <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                            <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                                <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                                <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                            </div>
+
+                                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                        </a>
+
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+
+
+                                                    <a class="w_sharelocation  msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                        <div class="paddding5px msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer myvideo">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+                                                else*@
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                                {
+
+                                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                            <span class="imgellupse  ex-imgellupse">
+                                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                            </span>
+                                                            <span class="ml10px bold">
+                                                                @*Mukesh  and 5 other*@
+                                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                            </span>
+
+                                                        </div>
+                                                        <div class="mt5 center-align">
+                                                        </div>
+                                                    </a>
+
+                                                }
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+
+
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                @*if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+                                            <div class="docfilemsg">
+                                                
+                                                @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                {
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                }
+
+
+                                            </div>
+                                        }
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+                                            <audio controls="controls">
+                                                <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                            </audio>
+                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                        }
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                    <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                    <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                </div>
+
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                            </a>
+
+
+                                        }
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                            </div>
+
+                                        </a>
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="videoplayer myvideo">
+                                                <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                            </div>
+                                        }
+                                    }
+
+                                }
+                                else*@ 
+                                if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                            <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                <span class="imgellupse  ex-imgellupse">
+                                                    <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                </span>
+                                                <span class="ml10px bold">
+                                                    @*Mukesh  and 5 other*@
+                                                    @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                </span>
+
+                                            </div>
+                                            <div class="mt5 center-align">
+                                            </div>
+                                        </a>
+                                    }
+                                }
+                                if (Model._AllFeeds[i].isDelete > 0)
+                                {
+                                    <span class="chat_mymsg deletemsg">
+                                        <i class="fa fa-ban mr5px"></i> You deleted this messages
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @Model._AllFeeds[i].FeedText
+                                    </span>
+                                }
+                            }
+
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="delivered">
+                            @if (Model._AllFeeds[i].SharedFeedID != "0")
+                            {
+
+                                if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].SharedFeed.FeedChannelID && Model._AllFeeds[i].FeedChannelID != logininfo[0].FeedChannelID)
+                                {
+                                    <span FeedID="@Model._AllFeeds[i].FeedID" class="forward_chat-sms">
+                                        <i class="material-icons rot_nY180">reply</i>Forwarded
+                                    </span>
+                                    <div class="s_r_msgbox">
+                                        @*@if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Picture")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="docfilemsg">
+                                                    @for (int j = 0; j < Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count; j++)
+                                                    {
+                                                        <img src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                    }
+
+                                                </div>
+                                            }
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Audio Clip")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <audio controls="controls">
+                                                    <source src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                </audio>
+                                                <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</span>
+
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Doc")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <a href="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                    <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                        <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].Extension"></i>
+                                                        <div class="fg1 text_ellipse bold">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileName</div>
+                                                    </div>
+
+                                                    <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].SharedFeed.FeedID">@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FileSize</span>
+                                                </a>
+
+
+                                            }
+
+
+                                        }
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location")
+                                        {
+
+                                            <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].SharedFeed.FeedID">
+                                                <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                <div class="paddding5px msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place </div>
+                                                    <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName </div>
+
+                                                </div>
+
+                                            </a>
+
+                                        }
+
+                                        else if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Video Clip")
+                                        {
+                                            if (Model._AllFeeds[i].SharedFeed._FeedObjectFilePath.Count > 0)
+                                            {
+                                                <div class="videoplayer myvideo">
+                                                    <video src="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                    <a href="#!" download="@Model._AllFeeds[i].SharedFeed._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                </div>
+                                            }
+
+                                        }
+                                        else*@ 
+                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Contact")
+                                        {
+
+                                            <a href="intent://opencontact&@Model._AllFeeds[i].SharedFeed._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                    <span class="imgellupse  ex-imgellupse">
+                                                        <img src="" alt_firstleter="@Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                    </span>
+                                                    <span class="ml10px bold">
+                                                        @*Mukesh  and 5 other*@
+                                                        @Model._AllFeeds[i].SharedFeed._FeedContacts.ContactName
+                                                    </span>
+
+                                                </div>
+                                                <div class="mt5 center-align">
+                                                </div>
+                                            </a>
+
+                                        }
+                                        <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                            @Model._AllFeeds[i].SharedFeed.FeedText
+                                        </span>
+
+                                        <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="s_r_replybox">
+                                        <div class="s_r_boxinfo">
+                                            @if (Model._AllFeeds[i].FeedChannelID == logininfo[0].FeedChannelID)
+                                            {
+                                                <div class="s_r_name">You</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="s_r_name">@Model._AllFeeds[i].FeedChannelTitle</div>
+                                            }
+                                            <div class="s_r_msgbox">
+                                                @*@if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="docfilemsg">
+                                                            @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                            }
+
+                                                        </div>
+                                                    }
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <audio controls="controls">
+                                                            <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                                        </audio>
+                                                        <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="comp_msg">
+                                                            <div class="mymsg right-align">
+                                                                <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                                                                    <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                                        <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                                            <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                                            <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                                        </div>
+
+                                                                        <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                                    </a>
+
+
+                                                                </div>
+
+
+                                                            </div>
+                                                        </div>
+
+                                                    }
+
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                                {
+                                                    <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                                        <div class="paddding5px">
+                                                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                                        </div>
+
+                                                    </a>
+
+                                                }
+                                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                                {
+                                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                                    {
+                                                        <div class="videoplayer myvideo">
+                                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    }
+
+                                                }
+                                                else*@ 
+                                                @if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                                                {
+
+                                                    <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                                        <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                            <span class="imgellupse  ex-imgellupse">
+                                                                <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                            </span>
+                                                            <span class="ml10px bold">
+                                                                @*Mukesh  and 5 other*@
+                                                                @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                            </span>
+
+                                                        </div>
+                                                        <div class="mt5 center-align">
+                                                        </div>
+                                                    </a>
+
+                                                }
+                                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                                    @Model._AllFeeds[i].SharedFeed.FeedText
+                                                </span>
+
+                                                <div class="msgtouchshadow" FeedID="@Model._AllFeeds[i].FeedID"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+
+
+                                <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @Model._AllFeeds[i].FeedText
+                                </span>
+                            }
+                            else
+                            {
+                                @*if (Model._AllFeeds[i].FeedObjectType == "Picture")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+                                            <div class="docfilemsg">
+                                                @for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                                                {
+                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" tgclass="imgaspop">
+                                                }
+
+                                            </div>
+                                        }
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Audio Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        if (Model._AllFeeds[i].isDelete == 0)
+                                        {
+                                            <audio controls="controls">
+                                                <source src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" type="audio/mpeg" />
+                                            </audio>
+                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</span>
+
+                                        }
+                                    }
+
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Doc")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                        {
+                                            <div class="comp_msg">
+                                                <div class="mymsg right-align">
+                                                    <div class="sender msg" msgtime="@Model._AllFeeds[i].TimeOfPost" msgstatus="seen">
+                                                        <a href="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="c_black">
+                                                            <div class="bg_tran_black_light d-flex alignv padding12px">
+                                                                <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._AllFeeds[i]._FeedObjectFilePath[0].Extension"></i>
+                                                                <div class="fg1 text_ellipse bold">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileName</div>
+                                                            </div>
+
+                                                            <span class="chat_mymsg w100m76px text_ellipse d-inline" feedid="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].FileSize</span>
+                                                        </a>
+
+
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+
+                                        }
+                                    }
+
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Location")
+                                {
+                                    if (Model._AllFeeds[i].isDelete == 0)
+                                    {
+
+                                        <a class="w_sharelocation msgLocation" FeedID="@Model._AllFeeds[i].FeedID">
+                                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                                            <div class="paddding5px">
+                                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                                            </div>
+
+                                        </a>
+                                    }
+                                }
+                                else if (Model._AllFeeds[i].FeedObjectType == "Video Clip")
+                                {
+                                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                                    {
+                                        <div class="videoplayer myvideo">
+                                            <video src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" controls preload="none"></video>
+
+                                            <a href="#!" download="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="videoplayerlink downloadvideo"><i class="fa fa-download" aria-hidden="true"></i></a>
+                                        </div>
+                                    }
+
+                                }
+                                else*@
+                            if (Model._AllFeeds[i].FeedObjectType == "Contact")
+                            {
+                                if (Model._AllFeeds[i].isDelete == 0)
+                                {
+                                        <a href="intent://opencontact&@Model._AllFeeds[i]._FeedContacts.VcardString#Intent;" class="c_blue">
+                                            <div class="padding12pxtb borderbottom1pxed d-flex alignv">
+
+                                                <span class="imgellupse  ex-imgellupse">
+                                                    <img src="" alt_firstleter="@Model._AllFeeds[i]._FeedContacts.ContactName.Substring(0, 1)">
+
+                                                </span>
+                                                <span class="ml10px bold">
+                                                    @*Mukesh  and 5 other*@
+                                                    @Model._AllFeeds[i]._FeedContacts.ContactName
+                                                </span>
+
+                                            </div>
+                                            <div class="mt5 center-align">
+                                            </div>
+                                        </a>
+                                    }
+                                }
+                                if (Model._AllFeeds[i].isDelete > 0)
+                                {
+                                    <span class="chat_mymsg deletemsg">
+                                        <i class="fa fa-ban mr5px"></i> You deleted this messages
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="chat_mymsg" FeedID="@Model._AllFeeds[i].FeedID">
+                                        @Model._AllFeeds[i].FeedText
+                                    </span>
+                                }
+                            }
+
+
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+
+        }
+    }
+}

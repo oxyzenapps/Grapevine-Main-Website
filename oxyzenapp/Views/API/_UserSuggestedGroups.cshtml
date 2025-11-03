@@ -1,0 +1,36 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+<div class="col s12 fz19px "> Groups</div>
+<div class="col s12 c_5f"><span>@Model._Feed_Channel_List_Created.Count</span> Groups</div>
+<div class="slideritem  mlr12px_div user_select_none_div swipe-me right_pagination" id="AllSuggestedGroups">
+    @if (Model._Feed_Channel_List_Created.Count > 0)
+    {
+        foreach (var item in Model._Feed_Channel_List_Created)
+        {
+            <div class="mw110px">
+                <div class="card overflow_hidden">
+                    <a class="c_black block" zm="card">
+                        <div class="card-image">
+                            @if (item.FeedChannelTitle != "")
+                            {
+                                <img src="@item.FeedChannelLogo" alt_firstleter="@item.FeedChannelTitle.Trim().Substring(0,1)" height="110px">
+
+                            }
+                            else
+                            {
+                                <img src="@item.FeedChannelLogo" alt_firstleter="G" height="110px">
+                            }
+                        </div>
+                        <div class="card-content padding5px-im">
+                            <p class="text_ellipse">@item.FeedChannelTitle</p>
+
+                        </div>
+                    </a>
+                    <div class="center-align"> <a class="waves-effect waves-light btn-small oxyprimarybtn borderbtn mtb8px JoinGroup" from="Suggested" FeedChannelID="@item.FeedChannel_ID" btntype="Join" page="profile" tgclass="borderbtn">Join</a></div>
+                </div>
+            </div>
+        }
+    }
+</div>
+

@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Template</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/workplace_css_pirkhar.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/newsheet.css" rel="stylesheet" />    
+    <link href="../workplace_resfile/css/dev-new.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    
+    <style>
+        [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x- ng-cloak {
+            display: none !important;
+        }
+    </style>
+</head>
+<body ng-app="LeadIndex" ng-controller="CreateTemplateChannel">
+    <div id="Campaign_AddMessages_Popup" class="lightgray ">
+        <header class="pageheader white w100 mb3px borderbottom1pxed">
+            <a class="goback OuterIframeModelClose" id="backtohomefromiframe"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 text_ellipse1lines">Add Message</div>
+        </header>
+        <div class="forstickybottom">
+              <div class="row d-flex">
+                  <div class="col m8 s12 mauto">
+            <div class="d-block padding8px">
+                <div class="d-block border1pxccc padding10px brds5px mb10px white" ng-if="isCampaignForm">
+                    <div class="d-flex alignv paddingtb10px">
+                        <div class="cr_toggle d-flex  aligntop  brds5px grey-text  text-darken-2 wves-effect waves-light fg1">
+                            <input type="radio" class="cr_input MessageFormType" chkType="Project" checked name="looking">
+                            <div class="cr_default"><i class="fa fa-circle-o vam grey-text lighten-4 f20px"></i></div>
+                            <div class="cr_active"><i class="fa fa-dot-circle-o vam point-flex blue-text f20px"></i></div>
+                            <div class="fg1 ml10px f14px  alignv_s black-text bold">Projects</div>
+                        </div>
+                        <div class="cr_toggle d-flex  aligntop  brds5px grey-text  text-darken-2 wves-effect waves-light fg1">
+                            <input type="radio" class="cr_input MessageFormType" chkType="Application" name="looking">
+                            <div class="cr_default"><i class="fa fa-circle-o vam grey-text lighten-4 f20px"></i></div>
+                            <div class="cr_active"><i class="fa fa-dot-circle-o vam point-flex blue-text f20px"></i></div>
+                            <div class="fg1 ml10px f14px  alignv_s black-text bold">Applications</div>
+                        </div>
+                        <div class="cr_toggle d-flex  aligntop  brds5px grey-text  text-darken-2 wves-effect waves-light fg1">
+                            <input type="radio" class="cr_input MessageFormType" chkType="BOT" name="looking">
+                            <div class="cr_default"><i class="fa fa-circle-o vam grey-text lighten-4 f20px"></i></div>
+                            <div class="cr_active"><i class="fa fa-dot-circle-o vam point-flex blue-text f20px"></i></div>
+                            <div class="fg1 ml10px f14px  alignv_s black-text bold">BOTs</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="tab_div hide" divType="Application">
+                    <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                        <div class="fg1 f13px bold6">Select Application</div>
+                        <div class="bottomborder_ccc paddingtb10px">
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger  waves-effect waves-light black-text point-flex f15px center-align">
+                                    <div class="select-in-data fg1 left-align"> Select </div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element" ng-model="main_model.ApplicationID">
+                                    <option ng-repeat="x in ApplicationList" value="{{x.applicationid}}">{{x.applicationdescription}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-block border1pxccc padding10px brds5px mb10px white divFormName hide">
+                    <div class="fg1 f13px bold6">Form Name</div>
+                    <div class="bottomborder_ccc">
+                        <input type="text" ng-model="main_model.MessageFormName" class="border_none mb0-im" />
+                    </div>
+                </div>
+                <div class="tab_div hide" divType="BOT">
+                    
+                    <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                        <div class="fg1 f13px bold6">Select BOT</div>
+                        <div class="bottomborder_ccc paddingtb10px campaign_bot_div">
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger  waves-effect waves-light black-text point-flex f15px center-align">
+                                    <div class="select-in-data fg1 left-align campaign_bot"> Select </div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element " ng-model="main_model.MessageBOT_ID">
+                                    <option value="Select">Select</option>
+                                    <option value="{{x.bot_id}}"  ng-repeat="x in BOT_Lists">{{x.description}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-block border1pxccc padding10px brds5px mb10px white tab_div" divType="Project" ng-if="isCampaignForm">
+                    <div class="fg1 f13px bold6">Project</div>
+                    <div class="bottomborder_ccc paddingtb10px d-flex alignv fc_inherit relative">
+                       
+                        <a href="#CP_ProjectItem" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white" ng-click="BindProjectList('20')"></a>
+                        <img class="circle coversize mw35px box35px" ng-src="{{main_model.CP_Project_Logo}}">
+                        <div class="fg1 f15px ml10px">{{main_model.CP_Project_Title}}</div>
+                        <i class="material-icons">chevron_right</i>
+                    </div>
+                </div>
+              
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <div class="fg1 f13px bold6">Message Purpose</div>
+                    <div class="bottomborder_ccc paddingtb10px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger  waves-effect waves-light black-text point-flex f15px center-align">
+                                <div class="select-in-data fg1 left-align Campaign_Message_Purpose"> Select </div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="CampaignMessagePurpose" ng-model="main_model.MessagePurposeID">
+                                <option ng-repeat="x in MessagePurposeList" value="{{x.messagepurposeid}}">{{x.messagepurpose}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <div class="fg1 f13px bold6">Language</div>
+                    <div class="bottomborder_ccc paddingtb10px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger  waves-effect waves-light black-text point-flex f15px center-align">
+                                <div class="select-in-data fg1 left-align campaign_lang"> Select Language </div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="CampaignListLanguage" ng-model="main_model.CampaignMessageLanguageID">
+                                <option ng-repeat="x in LanguageList" value="{{x.languageid}}" ng-if="x.languageid!='0'">{{x.description.trim()}}</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <div class="fg1 f15px bold6">Header</div>
+                    <div class="d-block mb15px">
+                        <div class="fg1 f13px bold6 italic">Text</div>
+                        <div class="bottomborder_ccc">
+                            <input type="text" class="border_none mb0-im" ng-model="main_model.HeaderText">
+                        </div>
+                    </div>
+                    <div class="d-block">
+                        <div class="fg1 f13px bold6 italic">Feed ID</div>
+                        <div class="bottomborder_ccc">
+                            <input type="text" class="border_none mb0-im" ng-model="main_model.CampaignMessagesFeedID">
+                            
+
+                        </div>
+                    </div>
+                </div>
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <span class="fg1 grey-text text-darken-2 ">Note:- variable fields are compulsory.<br> for ex:- ##Title##</span>
+                    <div class="fg1 f15px bold6">Body</div>
+
+                    <div class="bottomborder_ccc mt5">
+                        <textarea type="text" class="validate border_none heightauto padding5pxtb" ng-model="main_model.CampaignMessage" rows="8"></textarea>
+                    </div>
+                </div>
+                
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <div class="fg1 f15px bold6">Footer</div>
+                    <div class="d-block">
+                        <div class="fg1 f13px bold6 italic">Text</div>
+                        <div class="bottomborder_ccc mt5">
+                            <input type="text" class="border_none mb0-im" ng-model="main_model.FooterText">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                    <div class="d-flex alignv mb15px slideritem">
+                        <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                            <input type="radio" class="cr_input" name="Campaign_AddMessages_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_Interactive" checked="checked">
+                            <div class="cr_default">
+                                <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                    <div class="fg1 whitespace_nowrap bold4 black-text">Interactive Input</div>
+                                </div>
+                            </div>
+                            <div class="cr_active">
+                                <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                    <div class="fg1 whitespace_nowrap bold4">Interactive Input</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                            <input type="radio" class="cr_input Campaign_AddMessages_btn" chktype="CallToAction" name="Campaign_AddMessages_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_CallToAction">
+                            <div class="cr_default">
+                                <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                    <div class="fg1 whitespace_nowrap bold4 black-text">Call To Action</div>
+                                </div>
+                            </div>
+                            <div class="cr_active">
+                                <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                    <div class="fg1 whitespace_nowrap bold4">Call To Action</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="fg1 d-none border1pxccc padding5px brds5px" id="GrapevineCrmtabs_presale_CallToAction">
+                        <div class="fg1 f16px bold6">Call To Action</div>
+                        <div class="d-flex alignv mb15px slideritem">
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input" name="CallToAction_Campaign_AddMessages_btn" chktype="Phone" cr_input_addresspoint="#GrapevineCrmtabs_presale_CallPhoneNumber" checked="checked">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Call Phone Number</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Call Phone Number</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input" name="CallToAction_Campaign_AddMessages_btn" chktype="URL" cr_input_addresspoint="#GrapevineCrmtabs_presale_URLLink">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">URL Link</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">URL Link</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input" name="CallToAction_Campaign_AddMessages_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_ViewALoction">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">View a loction</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">View a loction</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input" name="CallToAction_Campaign_AddMessages_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_ShareALocation">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Share A Location</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Share A Location</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input" name="CallToAction_Campaign_AddMessages_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_CreateaCalendarEven">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Create a Calendar Event</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Create a Calendar Event</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-block border1pxccc padding10px brds5px mb10px white">
+
+                            <div class="fg1 d-none" id="GrapevineCrmtabs_presale_CallPhoneNumber" style="display: block;">
+                                <div class="d-block">
+                                    <div class="fg1 f13px bold6 italic underline mb3px">Call Phone Number</div>
+                                    <div class="d-block">
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Call Back Number Text</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.CampaignCallBackNumberText">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Call Phone Number</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.CampaignCallBackNumber">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="fg1 d-none" id="GrapevineCrmtabs_presale_URLLink">
+                                <div class="d-block">
+                                    <div class="fg1 f13px bold6 italic underline mb3px">URL Link</div>
+                                    <div class="d-block">
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">URL Text</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.CampaignURLMessage">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">URL</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="URL" class="border_none mb0-im" ng-model="main_model.CampaignURLToOpen">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="fg1 d-none" id="GrapevineCrmtabs_presale_ViewALoction">
+                                <div class="d-block">
+                                    <div class="fg1 f13px bold6 italic underline mb3px">View A Loction</div>
+                                    <div class="d-block">
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Location Text</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.vLocation">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Latitude</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Latitude" ng-model="main_model.vlLat" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Longitute</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Longitute" ng-model="main_model.vlLng" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fg1 d-none" id="GrapevineCrmtabs_presale_ShareALocation">
+                                <div class="d-block">
+                                    <div class="fg1 f13px bold6 italic underline mb3px">Share A Location</div>
+                                    <div class="d-block">
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Location Text</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.sLocation">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Latitude</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Latitude" class="border_none mb0-im" ng-model="main_model.slLat">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Longitute</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Longitute" class="border_none mb0-im" ng-model="main_model.slLng">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fg1 d-none" id="GrapevineCrmtabs_presale_CreateaCalendarEven">
+                                <div class="d-block">
+                                    <div class="fg1 f13px bold6 italic underline mb3px">Create a Calendar Event</div>
+                                    <div class="d-block">
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Activity ID</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" class="border_none mb0-im" ng-model="main_model.MessageActivityID">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Event Text</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Event Text" ng-model="main_model.MessageEventText" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Event Title</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Event Title" ng-model="main_model.MessageEventTitle" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Event Descrition</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Event Descrition" ng-model="main_model.MessageEventDescription" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Event Start Time</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Event Start Time" ng-model="main_model.MessageEventStartTime" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                        <div class="d-block mb15px">
+                                            <div class="fg1 f13px bold6">Event End Time</div>
+                                            <div class="bottomborder_ccc mt5">
+                                                <input type="text" placeholder="Event End Time" ng-model="main_model.MessageEventEndTime" class="border_none mb0-im">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="fg1 d-none border1pxccc padding5px brds5px" id="GrapevineCrmtabs_presale_Interactive" style="display: block;">
+                        <div class="d-flex alignv mb15px slideritem">
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input Campaign_AddMessages_btn" chktype="Buttons" name="Campaign_AddMessagesInteractive_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_Buttons" checked="checked">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Buttons</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Buttons</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input Campaign_AddMessages_btn" chktype="OptionList" name="Campaign_AddMessagesInteractive_btn"
+                                       cr_input_addresspoint="#GrapevineCrmtabs_presale_OptionList">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Option List</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Option List</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input Campaign_AddMessages_btn" chktype="Location" name="Campaign_AddMessagesInteractive_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_AskLocation">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Ask Location</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Ask Location</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cr_toggle brds30px overflow_hidden fg1 center-align mr10px m0_lastele mwfc">
+                                <input type="radio" class="cr_input Campaign_AddMessages_btn" chktype="Location" name="Campaign_AddMessagesInteractive_btn" cr_input_addresspoint="#GrapevineCrmtabs_presale_requestLocation">
+                                <div class="cr_default">
+                                    <div class="fg1 whitespace_nowrap  border1pxinherit padding5px10px brds30px grey-text text-lighten-2">
+                                        <div class="fg1 whitespace_nowrap bold4 black-text">Ask Address</div>
+                                    </div>
+                                </div>
+                                <div class="cr_active">
+                                    <div class="d-flex alignv upwardeffect upwardeffect border1pxinherit padding5px10px blue lighten-5 blue-text brds30px">
+                                        <div class="fg1 whitespace_nowrap bold4">Ask Address</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fg1 d-none" id="GrapevineCrmtabs_presale_Buttons" style="display: block;">
+                            <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                                <div class="fg1 f15px bold6">Buttons</div>
+                                <div class="fg1 f14px bold6 italic mb5px">Quick Reply</div>
+                                <div class="row mb0-im mlr0px">
+
+                                    <div class="d-block" ng-repeat="y in QuickReplies">
+                                        <div class="d-flex alignv">
+                                            <div class="fg1 f14px bold6 fg1">Sort Order</div>
+                                            <a href="#AddReplyActionButton_bottom_popup" ng-click="CreateActionButton(true)"
+                                               class="alignv d-flex green-text brds5px padding5px modal-trigger">
+                                                <span class="material-icons f18px">
+                                                    edit
+                                                </span>
+                                            </a><a href="#!" ng-click="RemoveQuickReplies()" class="alignv d-flex red-text brds5px padding5px">
+                                                <span class="material-icons f18px">
+                                                    delete
+                                                </span>
+                                            </a>
+                                        </div>
+                                        <div class="ml20px bottomborder_ccc mb10px pb10px">
+                                            <div class="fg1 f14px bold6 mb5px">{{y.reply.id}}</div>
+                                            <div class="fg1 f14px bold6 mb5px">{{y.reply.title}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col s12 row d-flex mlr0px paddingno mb10px">
+                                       
+                                        <div class="d-flex alignv mb10px">
+                                            <div class="fg1"></div>
+                                            <a href="#AddReplyActionButton_bottom_popup" ng-click="CreateActionButton(false)" class="modal-trigger alignv d-flex border1pxinherit brds5px padding5px">
+                                                <span class="d-flex alignv mauto blue-text"><span class="material-icons f18px">add</span></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fg1 d-none" id="GrapevineCrmtabs_presale_OptionList">
+                            <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                                <div class="d-block mb15px">
+                                    <div class="fg1 f13px bold6">Menu Button Name</div>
+                                    <div class="bottomborder_ccc">
+                                        <input type="text" class="validate border_none heightauto padding5pxtb" ng-model="main_model.OptionListButtonName" />
+                                    </div>
+                                </div>
+
+                                <div class="fg1 f15px bold6">Option List</div>
+                                <div class="d-flex alignv mb10px">
+                                    <div class="fg1"></div>
+                                    <a href="#AddOptionListName_bottom_popup" ng-click="CreateOptionList('ListName',false)" class="alignv d-flex blue lighten-5 brds5px padding5px modal-trigger">
+                                        <span class="d-flex alignv mauto blue-text"><span class="material-icons f18px mr5px">add</span><span class="f15px mr5px">List</span></span>
+                                    </a>
+                                </div>
+                                <div class="border1pxccc brds5px mb8px" singleonoff="" ng-repeat="x in OptionLists">
+                                    <div class="overflow_hidden relative" tg_on_off="">
+                                        <div class="relative modal-trigger d-flex fc_inherit alignv padding10px waves-effect waves-light-white">
+                                            
+                                            <div class="fg1">
+                                                <div class="d-flex fg1 f13px">
+                                                    <div class="d-flex alignv fg1">
+                                                        <div class="fg1 f15px bold6 fg1 d-flex alignv">
+                                                            <span class="mr5px">{{x.title}}</span>
+                                                            <a href="#AddOptionListName_bottom_popup" ng-click="CreateOptionList('ListName',true)"
+                                                               class="alignv d-flex green-text brds5px padding5px modal-trigger">
+                                                                <span class="material-icons f18px">
+                                                                    edit
+                                                                </span>
+                                                            </a>
+                                                        </div>
+                                                        <a href="#!" ng-click="RemoveOptionList('ListName')" class="alignv d-flex red-text brds5px padding5px">
+                                                            <span class="material-icons f18px">
+                                                                delete
+                                                            </span>
+                                                        </a>
+                                                    </div>
+                                                    <a href="#!" class="d-flex alignv bold6 ml5px tg_on_off singleonoff waves-effect waves-light-white point-flex">
+                                                        <i class="f23px material-icons on_drp_switch black-text">expand_more</i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch grey lighten-5 padding5px10px">
+                                            <div class="d-flex alignv mb10px">
+                                                <div class="fg1"></div>
+                                                <a href="#AddOptionList_bottom_popup" ng-click="CreateOptionList('OptionList',false)" class="modal-trigger alignv d-flex border1pxinherit brds5px padding5px">
+                                                    <span class="d-flex alignv mauto blue-text"><span class="material-icons f18px">add</span></span>
+                                                </a>
+                                            </div>
+                                            <div class="d-block" ng-repeat="y in x.rows">
+                                                <div class="d-flex alignv">
+                                                    <div class="fg1 f14px bold6 fg1">Sort Order</div>
+                                                    <a href="#AddOptionList_bottom_popup" ng-click="CreateOptionList('OptionList',true)"
+                                                       class="alignv d-flex green-text brds5px padding5px modal-trigger">
+                                                        <span class="material-icons f18px">
+                                                            edit
+                                                        </span>
+                                                    </a><a href="#!" ng-click="RemoveOptionList('OptionListName')" class="alignv d-flex red-text brds5px padding5px">
+                                                        <span class="material-icons f18px">
+                                                            delete
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                                <div class="ml20px bottomborder_ccc mb10px pb10px">
+                                                    <div class="fg1 f14px bold6 mb5px">{{y.id}}</div>
+                                                    <div class="fg1 f14px bold6 mb5px">{{y.title}}</div>
+                                                    <div class="fg1 f14px bold6 mb5px">{{y.description}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="fg1 d-none" id="GrapevineCrmtabs_presale_AskLocation">
+                            <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                                <div class="d-block mb15px">
+                                    <div class="fg1 f13px bold6">Location Button Name</div>
+                                    <div class="bottomborder_ccc">
+                                        <input type="text" class="validate border_none heightauto padding5pxtb" ng-model="main_model.LocationButtonName" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fg1 d-none" id="GrapevineCrmtabs_presale_requestLocation">
+                            <div class="d-block border1pxccc padding10px brds5px mb10px white">
+                                <div class="d-block mb15px">
+                                    <div class="fg1 f13px bold6">Request Address Text</div>
+                                    <div class="bottomborder_ccc">
+                                        <input type="text" class="validate border_none heightauto padding5pxtb" ng-model="main_model.RequestAddressText" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           </div>
+             </div>
+        </div>
+
+        <div class="d-flex padding10px stickybottom white alignv">
+            <div class="fg1">
+            </div><a href="#!" ng-click="SaveCampaignMessages()" id="SaveCampaign" class="padding7px10px bold4 modal-trigger center-align z-depth-1 blue white-text brds5px waves-effect bold4 f15px">Save</a>
+        </div>
+
+    </div>
+
+    <div class="modal right-sheet white" id="CP_ProjectItem">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Search</div>
+        </header>
+        <div class="modal-content no-padding">
+            <div class="row">
+                <div class="col s12">
+                    <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                        <input type="text" class="ProjectSearchText" ng-model="txtSearch_Project" placeholder="Search.." required="">
+                        <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                        <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px "><i class="material-icons">search</i></a>
+                    </div>
+                    <div class="row mb0-im">
+                        <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                        <div class="col s12">
+                            <a href="#!" ng-repeat="x in ProjectsList | filter:txtSearch_Project" ng-click="Select_CP_Project()"
+                               class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit">{{x.project_name}}</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script src="../Scripts/angular.js"></script>
+<script src="../workplace_resfile/js/angular.min.js"></script>
+<script src="../workplace_resfile/js/angular-filter.js"></script>
+<script src="../Scripts/angular-route.min.js"></script>
+<script src="../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/dash.all.min.js"></script>
+<script src="../workplace_resfile/js/hls.js"></script>
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="../workplace_resfile/js/workplace_js.js"></script>
+<script src="../workplace_resfile/js/workplace_js _pirkhar.js"></script>
+<script src="../workplace_resfile/js/LeadIndexAppModule.js"></script>
+<script src="../workplace_resfile/js/CreateTemplate.js"></script>

@@ -1,0 +1,349 @@
+﻿
+
+<div class="grey lighten-4">
+    <div class="stickytop grey lighten-4 padding10px">
+        <div class="d-flex alignv">
+            <div class="fg1 bold_ex f25px mb10px">Menu </div>
+            <a href="#usersetting" class="modal-trigger  sidenav-close GetPrivacySettings mw35px box35px point-flex circle fc_inherit material-icons waves-effect">settings</a>
+        </div>
+        <div class="bottomborder_ccc     paddingtb10px mb10px">
+
+
+            @if (Model.loginInfo.Count > 0)
+            {
+                <a class="d-flex alignv  gotologinprofile waves-effect fc_inherit">
+                    @if (Model.loginInfo[0].name.Trim() != "")
+                    {
+                        <img src="@Model.loginInfo[0].image" alt_firstleter="@Model.loginInfo[0].name.Trim().Substring(0,1)" class="coversize circle box40px mw40px mr10px">
+                    }
+                    else
+                    {
+                        <img src="@Model.loginInfo[0].image" alt_firstleter="G" class="coversize box40px mw40px circle mr10px">
+                    }
+
+                    <div class="fg1">
+                        <div class="bold f15px"> @Model.loginInfo[0].name</div>
+                        <div class="f13px grey-text text-darken-1"> View your profile</div>
+                    </div>
+                </a>
+            }
+            else
+            {
+                <a href="viewprofile.html" class="d-flex alignv waves-effect fc_inherit">
+                    <img src="~/workplace_resfile/images/Avatar-Group-Home-Page_v2_1x.png" class="coversize circle box40px mw40px mr10px" />
+
+                    <div>
+                        <div class="bold f15px">User</div>
+                        <div class="f13px grey-text text-darken-1"> View your profile</div>
+
+                    </div>
+                </a>
+            }
+
+
+
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col s12">
+          
+            <div class="bottomborder_ccc mb10px">
+                <div class="grey-text text-darken-1 f13px bold4">Feed</div>
+                <a href="#feed" class="modal-trigger d-flex alignv fz_inherit waves-effect  fc_inherit bold paddingtb10px">
+
+                    <div class=" fg1">
+                        <span id="feedby" ng-if="UserSavedPreferences.FeedByID=='0'">All</span>
+                        <span id="feedby" ng-if="UserSavedPreferences.FeedByID!='0'">{{UserSavedPreferences.FeedByDescription}}</span>
+                    </div>
+                    <i class="material-icons">expand_more</i>
+
+
+                </a>
+            </div>
+            <div class="bottomborder_ccc mb10px">
+                <div class=" grey-text text-darken-1 f13px bold4">Business</div>
+                <div class="relative d-flex alignv paddingtb10px">
+                    <a href="#selectentity" class="modal-trigger absolute-im wh100 topleft0px waves-effect"></a>
+
+                    @*<div ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID!='0'" class="fg1">
+            <img ng-repeat="x in EntityList._List_EntityList" ng-if="x.EntityName!='' && x.EntityFeedChannelID==UserSavedPreferences.LastUsedEntityFeedChannelID" EntityFeedChannelID="{{x.EntityFeedChannelID}}" ng-src="{{x.EntityLogo}}" alt_firstleter="{{x.EntityName.trim().substring(0,1)}}" class="grouplistitem-fonticons entitylogo">
+            <span class="flexgrow1 entityname" ng-repeat="x in EntityList" ng-if="x.EntityName!='' && x.EntityFeedChannelID==UserSavedPreferences.LastUsedEntityFeedChannelID" >{{x.EntityName}}</span>
+        </div>
+        <a href="#!" ng-repeat="x in EntityList._List_EntityList" ng-if="x.EntityName!='' && x.EntityFeedChannelID==UserSavedPreferences.LastUsedEntityFeedChannelID && UserSavedPreferences.LastUsedEntityFeedChannelID!='' && x.CanEdit=='1'" class="material-icons c_lightgreen waves-effect z1  waves-light SelfSetEntity Get_CompanyID" ContactID="@Model.loginInfo[0].ContactID" EntityFeedChannelID="{{UserSavedPreferences.LastUsedEntityFeedChannelID}}">edit</a>*@
+                    @*<div ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID!='' && UserSavedPreferences.LastUsedEntityFeedChannelID!='0'" class="fg1 d-flex alignv">
+            <img src="/workplace_resfile/images/transparent_img.png" class="materialboxed mr10px mw40px box40px actualsize entitylogo">
+            <span class="fg1 entityname"></span>
+        </div>
+        <a href="#!" ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID!='' && UserSavedPreferences.LastUsedEntityFeedChannelID!='0'" class="material-icons blue-text waves-effect z1  waves-light SelfSetEntity Get_CompanyID" ContactID="@Model.loginInfo[0].ContactID" EntityFeedChannelID="{{UserSavedPreferences.LastUsedEntityFeedChannelID}}">edit</a>
+
+        <div class="fg1 d-flex alignv" ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID=='' || UserSavedPreferences.LastUsedEntityFeedChannelID=='0'">
+            <img src="~/workplace_resfile/images/entity-icon-png.png" class="mw40px mr10px box40px actualsize entitylogo">
+            <span class="fg1 entityname">Select Business</span>
+        </div>*@
+
+                    <div ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID!='' && UserSavedPreferences.LastUsedEntityFeedChannelID!='0'" class="fg1 d-flex alignv">
+                        <img ng-src="{{EntitySelected[0].EntityLogo}}" class="materialboxed mr10px mw40px box40px actualsize entitylogo">
+                        <span CanEdit="{{EntitySelected[0].CanEdit}}" class="fg1 bold entityname">{{EntitySelected[0].EntityName}}</span>
+                    </div>
+                    <a href="#!" ng-if="EntitySelected[0].CanEdit=='1'" class="material-icons blue-text waves-effect z1  waves-light SelfSetEntity Get_CompanyID" ContactID="" EntityFeedChannelID="{{EntitySelected[0].EntityFeedChannelID}}">edit</a>
+
+                    <div class="fg1 d-flex alignv" ng-if="UserSavedPreferences.LastUsedEntityFeedChannelID=='' || UserSavedPreferences.LastUsedEntityFeedChannelID=='0'">
+                        <img src="~/workplace_resfile/images/entity-icon-png.png" class="mw40px mr10px box40px actualsize entitylogo">
+                        <span class="fg1 entityname">Select Business</span>
+                    </div>
+                </div>
+                <div singleonoff="" class="paddingtb10px mb10px">
+                    <div class="overflow_hidden relative" tg_on_off="">
+                        <div class="relative modal-trigger d-flex fc_inherit alignv waves-effect waves-light-white">
+                            <a href="#!" class="absolute modal-trigger topleft0px wh100 waves-effect waves-light-white"></a>
+                            <div class="fg1">
+                                <div class="d-flex fg1 f13px">
+                                    <div class="d-flex alignv fg1"><div class="fg1 fg1 f14px bold5 d-flex alignv"><span class="mr5px">BOTs</span></div></div>
+                                    <a href="#!" class="d-flex alignv bold6 ml5px tg_on_off singleonoff waves-effect waves-light-white point-flex"><i class="f20px material-icons on_drp_switch black-text">add</i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upwardeffect mx50vh overflow_auto off_switch grey lighten-5 paddinglr10px mt5">
+                            <div class="d-block mb10px m0_lastele paddingtb10px bottomborder_ccc bordernone_lastele">
+                                <a href="#MyBOTs_Company_Page" ng-click="GetBOTLists()" class="modal-trigger d-flex mb10px waves-effect waves-light-white fc_inherit alignv m0_lastele"><div class="fg1 bold4">My BOTs</div><span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect grey-text text-darken-2 material-icons f15px">chevron_right</span></a>
+                                <a href="#MySubscribedBOT_Company_Page" class="modal-trigger d-flex mb10px waves-effect waves-light-white fc_inherit alignv m0_lastele"><div class="fg1 bold4">My Subscribed BOT</div><span class="box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect grey-text text-darken-2 material-icons f15px">chevron_right</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bottomborder_ccc mb10px">
+                <div class="grey-text text-darken-1 f13px bold4  ">All Shortcut</div>
+
+                <div class="paddingtb10px d-flex wrap row mb0-im paddinglr5px">
+                    <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+                        <a href="#MyLifeModal" class="GetMyLifeTransactions modal-trigger  waves-effect  d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                            <canvas class="grpv-icons brown vam grpv-mylife-o" height="25" width="25"></canvas>
+                            <div class="bold f15px">My Life </div>
+                            <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+                        </a>
+                    </div>
+                    <div class="mlr0px  col s6 paddinglr5px-im mb10px" ng-repeat="x in PreferenceButtons">
+                        <a href="#AllChannels_Popup" buttonname="{{x.FeedChannelParticipantTypeDescription}}"
+                           feedtypeid="{{x.FeedTypeID}}" objecttypeid="{{x.ObjectTypeID}}"
+                           participanttypeid="{{x.FeedChannelParticipantTypeID}}" ButtonID="{{x.ButtonID}}"
+                           class="GetAllGroups waves-effect modal-trigger d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                            <i class="fa fa-handshake-o f20px green-text" ng-if="x.FeedChannelParticipantTypeDescription=='Work Teams'" aria-hidden="true"></i>
+                            <i class="fa fa-users f20px orange-text" ng-if="x.FeedChannelParticipantTypeDescription=='Groups'" aria-hidden="true"></i>
+                            <i class="fa fa-flag f20px blue-text" ng-if="x.FeedChannelParticipantTypeDescription=='Pages '" aria-hidden="true"></i>
+                            @*<i class="fa fa-handshake-o f20px pink-text" ng-if="x.FeedChannelParticipantTypeDescription=='Messages'" aria-hidden="true"></i>*@
+                            <canvas height="25" width="25" ng-if="x.FeedChannelParticipantTypeDescription=='Messages'" class="vam grpv-icons grpv-msg red">svg</canvas>
+                            <i class="material-icons f20px green-text" ng-if="x.FeedChannelParticipantTypeDescription=='Lists'" aria-hidden="true">format_list_bulleted</i>
+                            <i class="fa fa-handshake-o f20px pink-text" ng-if="x.FeedChannelParticipantTypeDescription=='Activities'" aria-hidden="true"></i>
+                            <i class="f20px material-icons purple-text" ng-if="x.FeedChannelParticipantTypeDescription=='Media'" aria-hidden="true">perm_media</i>
+                            <i class="material-icons f20px pink-text" ng-if="x.FeedChannelParticipantTypeDescription=='Movies, Shows, Albums'" aria-hidden="true">play_circle_outline</i>
+                            <div class="bold f15px">{{x.FeedChannelParticipantTypeDescription}}</div>
+                            <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px  MediaChild" value="{{UserSavedPreferences.LastUsedMediaButtonID}}">circle</i> {{x.FeedCount}} </div>
+
+                        </a>
+                    </div>
+                    @*<div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!home_workteam" buttonname="Work Teams" feedtypeid="0" objecttypeid="0" participanttypeid="9" class="GetAllGroups waves-effect  d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="fa fa-handshake-o f20px green-text" aria-hidden="true"></i>
+                <div class="bold f15px">Work Team </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!home_workteam" buttonname="Groups" feedtypeid="0" objecttypeid="0" participanttypeid="7" class="GetAllGroups waves-effect  d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="fa fa-users f20px orange-text" aria-hidden="true"></i>
+                <div class="bold f15px">Groups </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!" class="waves-effect  d-block fc_inherit  brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="fa fa-flag f20px blue-text" aria-hidden="true"></i>
+                <div class="bold f15px">Pages </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!" class="waves-effect  d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="fa fa-handshake-o f20px pink-text" aria-hidden="true"></i>
+                <div class="bold f15px"> Activities </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!" class="waves-effect  d-block fc_inherit brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="f20px material-icons purple-text" aria-hidden="true">perm_media</i>
+                <div class="bold f15px">Media </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!" class="waves-effect fc_inherit  d-block  brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="material-icons f20px green-text" aria-hidden="true">format_list_bulleted</i>
+                <div class="bold f15px">List </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>
+        <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+            <a href="#!" class="waves-effect fc_inherit d-block  brds5px z-depth-1 white padding10px grdbottomshadelightgray">
+                <i class="material-icons f20px pink-text" aria-hidden="true">play_circle_outline</i>
+                <div class="bold f15px">
+                    Movies, Shows, Albums
+                </div>
+                <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+            </a>
+        </div>*@
+                    <div class="mlr0px  col s6 paddinglr5px-im mb10px">
+                        <a href="#Nearbyfriends_page" class="modal-trigger waves-effect fc_inherit d-block  brds5px z-depth-1 white padding10px h100per w100">
+                            <i class="material-icons-outlined f20px blue-text">account_circle</i>
+                            <div class="bold f15px">
+                                Nearby friends
+                            </div>
+                            <div class="d-flex alignv"><i class="material-icons f10px red-text mr5px">circle</i> 1453 </div>
+
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="mb10px" singleonoff>
+                <div tg_on_off class="overflow_hidden">
+                    <a href="#!" class="tg_on_off singleonoff bottomborder_ccc paddingtb10px bold fc_inherit d-flex alignv">
+                        <i class="material-icons box40px mw40px grey circle lighten-2 mr10px point-flex ">help</i>
+                        <div class="fg1"> Help and Settings </div>
+                        <i class="material-icons on_drp_switch">expand_more</i>
+                    </a>
+                    <div class="off_switch upwardeffect">
+                        @*<a href="#bookmarks" class="modal-trigger d-flex alignv fz_inherit waves-effect  borderbottom1pxed fc_inherit paddingtb10px GetBookmarks">
+                        <i class="fa fa-bookmark-o mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2  circle point-flex" aria-hidden="true"></i>
+                        <span class="flexgrow1">Bookmarks</span>
+
+                    </a>*@
+                        <div class="">
+
+
+                            <a href="/workplace/Payment" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit paddingtb10px">
+                                <i class="fa fa-credit-card mw40px box40px mr10px grey lighten-4 f20px  grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    <div> Payment</div>
+                                    <div class="paddinglr5px d-inline bold4 brds30px f13px grey lighten-3  ">Balance    <span class="ml5px" id="BalanceAmount"><i class="fa fa-inr"></i>  0.00</span></div>
+                                </div>
+                            </a>
+                            <a href="#Create-New-API-Keys" class="modal-trigger GetApiKeys  d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="fa fa-key mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    API
+
+                                </div>
+
+                            </a>
+                            <a href="/workplace/AboutUs" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="fa fa-info mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    About Us
+                                </div>
+
+                            </a>
+                            @*<a href="/workplace/PrivacyPolicy" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">*@
+                            <a href="#!" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px OpenPrivacy" url="https://app.getterms.io/view/kCeIG/privacy/en-us">
+                                <i class="material-icons mw40px box40px mr10px grey lighten-4 f20px  grey-text text-darken-2 circle point-flex " aria-hidden="true">privacy_tip</i>
+                                <div class="fg1">
+                                    Privacy Policy
+                                </div>
+
+                            </a>
+                            <a href="#!" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px OpenPrivacy" url="https://app.getterms.io/view/kCeIG/tos/en-us">
+                                <i class="material-icons mw40px box40px mr10px grey lighten-4 f20px  grey-text text-darken-2  circle point-flex" aria-hidden="true">gavel</i>
+                                <div class="fg1">
+                                    Terms and Conditions
+                                </div>
+                            </a>
+                            <a href="#!" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px OpenPrivacy" url="https://app.getterms.io/view/kCeIG/aup/en-us">
+                                <i class="material-icons mw40px box40px mr10px grey lighten-4 f20px  circle point-flex grey-text text-darken-2" aria-hidden="true">privacy_tip</i>
+                                <div class="fg1">
+                                    Acceptable Use Policy
+                                </div>
+                            </a>
+                            <a href="#!" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px OpenPrivacy" url="https://app.getterms.io/view/kCeIG/return/en-us">
+                                <i class="material-icons mw40px box40px mr10px grey lighten-4 f20px  circle point-flex grey-text text-darken-2" aria-hidden="true">privacy_tip</i>
+                                <div class="fg1">
+                                    Refund and Cancellation policy
+                                </div>
+                            </a>
+                            <a href="/workplace/ContactUs" class="d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="fa fa-phone mw40px box40px mr10px grey lighten-4 f20px  grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    Contact Us
+                                </div>
+                            </a>
+                            <a href="#HelpandSettings_Notification_setting" class="modal-trigger d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="fa fa-key mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    Notification Setting
+
+                                </div>
+
+                            </a>
+                            @*<a href="#soundnotification_setting" class="modal-trigger d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="fa fa-bell-o mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2  circle point-flex" aria-hidden="true"></i>
+                                <div class="fg1">
+                                    Notification Setting
+                                </div>
+                            </a>*@
+                            @*<a href="#usersetting" class="modal-trigger GetPrivacySettings d-flex alignv fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                                <i class="material-icons mw40px box40px mr10px grey lighten-4 f20px  circle point-flex grey-text text-darken-2" aria-hidden="true">manage_accounts</i>
+                                <div class="fg1">
+                                    Settings
+                                </div>
+                            </a>*@
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+            <a href="#!" id="DeleteAccount" class="mb10px point-flex alignv grey lighten-2 brds10px fz_inherit waves-effect borderbottom1pxed black-text bold padding10px">
+
+                <div class=" ">
+                    Delete Account
+                </div>
+
+            </a>
+            <a href="#!" id="LogOut" class="point-flex alignv grey lighten-2 brds10px fz_inherit waves-effect borderbottom1pxed black-text bold padding10px">
+
+                <div class=" ">
+                    Log Out
+                </div>
+
+            </a>
+            @*<a href="~/login/logindesign.html" id="LogOut" class="d-flex alignv  fz_inherit waves-effect borderbottom1pxed fc_inherit padding10px">
+                <i class="fa  fa-sign-in  mw40px box40px mr10px grey lighten-4 f20px grey-text text-darken-2 circle point-flex" aria-hidden="true"></i>
+                <div class="fg1">
+                    Login
+                </div>
+            </a>*@
+        </div>
+        </div>
+    
+
+    
+    
+ 
+ 
+</div>
+
+
+
+  

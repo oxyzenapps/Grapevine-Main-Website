@@ -1,0 +1,413 @@
+﻿<div id="latest_spin_trendingmedia" class="modal darktheme bottom-sheet mxhight100">
+    <div class="modal-content padddingno upwardeffect">
+        <div class="d-flex alignv padding10px stickytop">
+            <a href="#!" class="box30px mw30px bg_tran_black modal-close circle white-text point-flex material-icons">close</a>
+
+
+        </div>
+        <div class="row">
+            <div class="col s12 f15px">
+                <div class="mb10px">
+                    <div class="f13px grey-text mb10px">Auto Scroll</div>
+                    <div class="d-flex alignv darkth_ele  brds5px padding10px ">
+                        <div class="fg1">Auto scroll </div>
+                        <div class="switch mzero d-flex alignv">
+                            <label>
+                                <input type="checkbox" class="onid_target" id="shortvideosscroll" tgcr_input>  @*dynamic krne s phlele call kr lena*@
+                                <span class="lever  mzero"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mb10px">
+                    <div class="f13px grey-text mb10px">Select Video Category</div>
+                    <div class="d-flex alignv darkth_ele mb10px brds5px padding10px overflow_auto">
+
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btnText="Suggested SPINs" LatestFlag="0" PopularFlag="0" SuggestedFlag="1" Following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Suggested</div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btnText="Following SPINs" LatestFlag="0" PopularFlag="0" SuggestedFlag="0" Following="1" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Following  </div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btnText="Latest SPINs" checked="checked" LatestFlag="1" PopularFlag="0" SuggestedFlag="0" Following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Latest  </div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btnText="Popular SPINs" LatestFlag="0" PopularFlag="1" SuggestedFlag="0" Following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Popular     </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px d-flex alignv"><div class="fg1">Trending</div><a href="#!" class="paddinglr5px brds5px grey f14px darken-3 waves-effect bold d-flex alignv"><i class="material-icons f17px mr5px">place</i>Select Location</a>  </div>
+                    <div class="d-flex alignv darkth_ele mb10px brds5px padding10px overflow_auto">
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px  cb_Tending_Spin_Videos" text="Global" value="0" btntype="Global">
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                Global Trending
+
+                            </div>
+                            <img src="/workplace_resfile/images/globaltrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="{{UsersLocations.country}} Trending" value="{{UsersLocations.country_id}}" btntype="Country">
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                {{UsersLocations.country}}
+
+                            </div>
+                            <img src="/workplace_resfile/images/indiatrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="{{UsersLocations.state}} Trending" value="{{UsersLocations.state_id}}" btntype="State">
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                {{UsersLocations.state}}
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="{{UsersLocations.district_name}} Trending" value="{{UsersLocations.cityid}}" btntype="City">
+
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                {{UsersLocations.district_name}}
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="{{UsersLocations.locality}} Trending" value="{{UsersLocations.localityid}}" btntype="Locality">
+
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                {{UsersLocations.locality}}
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f13px grey-text mb10px">Language</div>
+                    <a href="#select_languages_mini" onclick='$(".SaveNewsSettings").attr("SaveFor", "Spin");' class="d-flex waves-effect modal-trigger alignv darkth_ele  brds5px padding10px ">
+                        <div class="fg1">Language </div>
+                        <i class="material-icons">chevron_right</i>
+
+                    </a>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px d-flex alignv">
+                        <div class="fg1">Featured</div>
+                        <a href="#seeallfeatured" ng-click="Get_See_More_FeaturedHashTag()" class="paddinglr5px modal-trigger brds5px grey f14px darken-3 waves-effect bold d-flex alignv">See All</a>
+                    </div>
+                    <div class="darkth_ele mb10px brds5px padding10px" dompx_value="2" dompx_prop="height">
+                        <div class="carousel carousel-slider wh100-im" id="spinFeatureddetail" ng-if="All_Featured_HashTagsPage.length>0">
+                            <a href="#!" class="carousel-item      minhightunset" ng-repeat="x in All_Featured_HashTagsPage" ng-click="OpenHashTagProfile()">
+                                <img ng-src="{{x.FeaturedHashTagImage}}" class="coversize wh100">
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Creators </div>
+                    <a href="#shortprofilevideo" ng-repeat="x in Spin_Creators" class="darkth_ele waves-effect modal-trigger mb10px white-text d-flex alignv brds5px padding5px10px GetAllSpinVideosJson" FeedChannelParticiapntTypeID="{{x.feedchannelparticiapnttypeid}}" FeedChannelTitle="{{x.title}}" feedobjecttypeid="50" gettype="FeedBy" feedchannelid="{{x.feedbyfeedchannelid}}" contactid="{{x.feedbycontactid}}">
+                        <img ng-src="{{x.profilepic}}" alt_firstleter="{{x.title.substring(0,1)}}" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1  text_ellipse1lines">{{x.title}}</div>
+
+                        <div class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px ng-binding">{{x.ccount}}</span></div>
+                    </a>
+
+                    <a href="#Spin_AllCreators" class="modal-trigger darkth_ele waves-effect mb10px   border1pxinherit blue-text point-flex brds5px padding5px10px" ng-click="GetCreators(1,20)">  See more  </a>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Categories </div>
+                    <a href="#!" class="darkth_ele waves-effect mb10px modal-close white-text d-flex alignv brds5px padding5px10px cb_Tending_Spin_Videos" TrendTypeID="1" TrendingParameterID="{{x.HashTagID}}" btntype="HashTagCategory" text="{{x.HashTag.replace('#','')}}" value="0" ng-repeat="x in AllHashTagsPageCategory">
+                        <img ng-src="{{x.HashTag.replace('#','').substring(0,1)}}" alt_firstleter="{{x.HashTag.replace('#','').substring(0,1)}}" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1  text_ellipse1lines">{{x.HashTag.replace('#','')}}</div>
+
+                    </a>
+
+                    <a href="#Spin_AllHashTagCategories" class="darkth_ele waves-effect mb10px  modal-trigger border1pxinherit blue-text point-flex brds5px padding5px10px" ng-click="Get_SpinHashTagCategories(1,20)">  See more  </a>
+                </div>
+
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Hashtags </div>
+                    <div class="darkth_ele d-flex alignv wrap   mb10px white-text   brds5px padding5px10px">
+                        <div class="chip mt5" ng-repeat="x in AllHashTagsPage" ng-click="OpenHashTagProfile()">{{x.HashTag}}({{x.Count}})</div>
+
+
+                    </div>
+
+                    <a href="#!" class="darkth_ele waves-effect mb10px border1pxinherit blue-text point-flex brds5px padding5px10px" ng-if="AllHashTagsPage.length<AllHashTagsPage.TotalHashTag" ng-click="GETALL_SPINHASHTAGS()">  See more  </a>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+</div>
+<div id="seeallfeatured" class="modal darktheme right-sheet">
+    <div class="modal-content padddingno upwardeffect">
+        <div class="d-flex alignv padding10px stickytop darktheme ">
+            <a href="#!" class="box30px mw30px mr10px waves-effect waves-light  modal-close circle white-text point-flex material-icons">chevron_left</a>
+            <div class="fg1 f17px">Featured</div>
+
+
+        </div>
+        <div class="row">
+            <div class="col s12" ng-repeat="x in All_Featured_HashTagsPage_SeeMore" ng-click="OpenHashTagProfile()">
+                <a href="#!" class="waves-effect waves-light mb10px mb10px brds10px  overflow_hidden">
+                    <img ng-src="{{x.FeaturedHashTagImage}}" class="coversize  vam  w100" dompx_prop="height" dompx_value="2">
+                    <div class="absolute  bottomleft0px padding10px  bg_trns_b_t_exlight f20px bold w100 text_ellipse1lines white-text" ng-bind-html="x.FeedText | trust" compile-html></div>
+                </a>
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+</div>
+<div id="Spin_AllHashTagCategories" class="modal darktheme bottom-sheet mxhight100">
+    <div class="modal-content padddingno upwardeffect">
+        <div class="d-flex alignv padding10px stickytop">
+            <a href="#!" class="box30px mw30px bg_tran_black modal-close circle white-text point-flex material-icons">close</a>
+
+
+        </div>
+        <div class="row">
+            <div class="col s12 f15px">
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Categories </div>
+                    <a href="#!" class="darkth_ele waves-effect mb10px  modal-close white-text d-flex alignv brds5px padding5px10px" ng-repeat="x in AllHashTagsPageCategoryMore">
+                        <img ng-src="{{x.HashTag.replace('#','').substring(0,1)}}" alt_firstleter="{{x.HashTag.replace('#','').substring(0,1)}}" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1  text_ellipse1lines">{{x.HashTag.replace('#','')}}</div>
+
+                    </a>
+
+
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<div id="Spin_AllCreators" class="modal darktheme bottom-sheet mxhight100">
+    <div class="modal-content padddingno upwardeffect">
+        <div class="d-flex alignv padding10px stickytop">
+            <a href="#!" class="box30px mw30px bg_tran_black modal-close circle white-text point-flex material-icons">close</a>
+
+
+        </div>
+        <div class="row">
+            <div class="col s12 f15px">
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Creators </div>
+                    <a href="#shortprofilevideo" ng-repeat="x in Spin_Creators_More" class="darkth_ele waves-effect modal-trigger mb10px white-text d-flex alignv brds5px padding5px10px GetAllSpinVideosJson" FeedChannelParticiapntTypeID="{{x.feedchannelparticiapnttypeid}}" FeedChannelTitle="{{x.title}}" feedobjecttypeid="50" gettype="FeedBy" feedchannelid="{{x.feedbyfeedchannelid}}" contactid="{{x.feedbycontactid}}">
+                        <img ng-src="{{x.profilepic}}" alt_firstleter="{{x.title.substring(0,1)}}" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1  text_ellipse1lines">{{x.title}}</div>
+                        <div class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px ng-binding">{{x.ccount}}</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="select_workteam_group" class="modal bottom-sheet brds15pxlrt bgfff mxhight90 height90">
+    <div class="modal-content no-padding">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1 pageheadertitle">Select Friends, Workteam, Group or Page</div>
+
+        </header>
+        <div class="d-flex alignv padding12pxlr bottomborder_ccc stickytop bgfff" style="top:51px">
+
+            <div class="filter_searchinputbar posaferpageheader fg1">
+                <input type="text" placeholder="Search" class="filter_searchinput mzero filterActivityParticipant" ng-model="SearchActivityParticipants" id="filterChat" required="">
+
+            </div>
+            <a href="#!" class="circular_linkactive c_black" id="filterActivityclear"><i class="fa fa-search f25px vam mr8px "></i></a>
+
+        </div>
+        <div class="row ">
+            <div class="col s12 no-padding padding12px_a linkactive_all SearchActivityParticipants">
+                <a ng-repeat="x in SearchGrapevine._Feed_Channel_List | filter:SearchActivityParticipants" feedchannellogo="{{x.FeedChannelLogo}}" imageforjob="{{x.FeedChannelLogo}}" PageNo="{{x.PageNo}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" feedchannelid="{{x.FeedChannel_ID}}" feedchanneltitle="{{x.FeedChannelTitle}}" class="c_black d-flex alignv modal-trigger SelectFeedChannelForActivity  ">
+                    <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle actualsize border1pxf1">
+                    <div class="fg1 ml10px">
+                        <div class="f15px  c_black bold"> {{x.FeedChannelTitle}}</div>
+
+                    </div>
+                    <div class="mlr4px">{{x.FeedChannelParticipantTypeDescription}} </div>
+
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div class="modal center-sheet brds10px" id="select_languages_mini">
+    <div class="d-flex alignv mb10px w100 padding10px grey lighten-5 stickytop">
+        <a href="#!" class="box30px shadow_softele wh100 brds5px waves-effect white point-flex modal-close SaveNewsSettings" SettingType="Language" zms="" style=""><i class="material-icons">close</i></a>
+        <div class="fg1 ml15px f20px text_ellipse1lines bold_ex ">Languages</div>
+    </div>
+    <div class="row">
+        <div class="col s12">
+            <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                <input type="text" placeholder="Search.." required="">
+                <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+            </div>
+            <div class="bold f13px mb5px"> Select Language</div>
+            <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in SelectedLanguage">
+                <input type="checkbox" class="cr_input News_Languages" checked="checked" ng-if="x.languagestatus==1" language="{{x.description}}" languageid="{{x.languageid}}">
+                <input type="checkbox" class="cr_input News_Languages" ng-if="x.languagestatus==0" languageid="{{x.languageid}}" language="{{x.description}}">
+                <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                    <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                </div>
+                <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+
+                    {{x.description}}
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal right-sheet" id="shortprofilevideo">
+    <div class="modal-content no-padding">
+        <header class="pageheader  fixed w100  bg_trns_t_b_exlight" tenscrollclass="onwhite_wrap_">
+            <a href="#!" class="modal-close goback white-text onwhite_color" id="gobackPageIframe"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 black-text darken-1 mr8px"></div>
+            <a href="#shortprofilevideo_moreoption" class="white-text"><i class="material-icons vam box40px mw40px circle point-flex waves-effect rot_nY180 mr8px waves-light-white onwhite_colo modal-trigger">more_vert</i></a>
+        </header>
+        <div class="relative mb10px" FeedID="{{ProfileDetail.FeedID}}">
+            <img src="~/workplace_resfile/images/thumpreess.png" ng-if="ProfileDetail.HashTags=='' || ProfileDetail.HashTags==null" alt_firstleter="{{ProfileDetail.full_name.substring(0,1)}}" class="coversize w100 vam" ng-src="{{ProfileDetail.Cover_Photo}}" dompx_prop="height" dompx_value="2">
+            <img src="~/workplace_resfile/images/thumpreess.png" ng-if="ProfileDetail.FeedID!=0 && ProfileDetail.FeedID!=null && ProfileDetail.FeedID!=''" alt_firstleter="{{ProfileDetail.full_name.substring(0,1)}}" class="coversize w100 vam" ng-src="{{ProfileDetail.Cover_Photo}}" dompx_prop="height" dompx_value="2">
+            <div ng-if="ProfileDetail.FeedID==0" alt_firstleter="{{ProfileDetail.full_name.substring(0,1)}}" class="coversize w100 vam lightyellow" dompx_prop="height" dompx_value="2"></div>
+            <div class="absolute d-flex alignv w100 bg_trns_b_t_exlight padding10px bottomleft0px white-text">
+                <img src="~/workplace_resfile/images/userphotoicon.jpg" alt_firstleter="{{ProfileDetail.full_name.substring(0,1)}}" class="bged mr10px circle coversize box60px mw60px SpinProfilePic" ng-src="{{ProfileDetail.Profile_Pic}}">
+                <div class="fg1">
+                    <div class="f17px bold4 text_ellipse1lines" ng-if="ProfileDetail.ProfileType=='HashTag'" ng-bind-html="ProfileDetail.HashTags | trust" compile-html><span ng-if="ProfileDetail.HashTags!='' && ProfileDetail.HashTags!=null">({{ProfileDetail.hcount}})</span></div>
+                    <div class="f17px bold4 text_ellipse1lines" ng-if="ProfileDetail.ProfileType!='HashTag'">{{ProfileDetail.full_name}}</div>
+                    <div class="left-align d-flex alignv wrap">
+                        <a href="#!" class="paddinglr5px mr5px mb5px f12px border1pxccc white-text text-darken-1  d-inline brds20px bold black-text"> <canvas class="grpv-icons grpv-like-o white" height="10" width="10"></canvas> <span class="withdot_before ml2px"> {{FeedObjectCount.likecount}}</span></a>
+
+                        <a href="#!" class="paddinglr5px mr5px f12px border1pxccc white-text text-darken-1  d-inline brds20px bold black-text"> <i class="fa fa-eye"></i> <span class="withdot_before ml2px"> {{FeedObjectCount.viewcount}}</span></a>
+                        <a href="#!" class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px">{{FeedObjectCount.objectcount}}</span></a>
+                        <div ng-if="isFollowing==1" class="border1pxccc mr5px f12px brds20px paddinglr5px bold white-text cr_toggle waves-effect d-flex-inline">
+                            <input type="checkbox" page="Spin" isFollow="{{isFollowing}}" FeedByFeedChannelID="{{ProfileDetail.FeedChannelID}}" checked class="cr_input FollowFriend">
+                            <div class="cr_default">  Follow me</div>
+                            <div class="cr_active">  Unfollow me</div>
+                        </div>
+                        <div ng-if="isFollowing==0" class="border1pxccc mr5px f12px brds20px paddinglr5px bold white-text cr_toggle waves-effect d-flex-inline">
+                            <input type="checkbox" page="Spin" isFollow="{{isFollowing}}" FeedByFeedChannelID="{{ProfileDetail.FeedChannelID}}" class="cr_input FollowFriend">
+                            <div class="">Follow me</div>
+                            <div class="cr_active cr_default">Unfollow me</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col s12 mb10px">
+                <div class="col s6">
+                    <a href="#!" class="btn waves-effect waves-light btn_smt brds5px d-block  bold gotoprofile" contactid="{{ProfileDetail.ContactID}}" feedchanneltitle="{{ProfileDetail.full_name}}" feedchannelparticiapnttypeid="{{ProfileDetail.ParticipantTypeID}}" channelid="{{ProfileDetail.FeedChannelID}}">View Full Profile</a>
+                </div>
+                <div class="col s6">
+                    <a href="#teammessages" class="btn waves-effect waves-light btn_smt brds5px d-block  bold gotofeedsgroup spin_profile_message"
+                        feedchannelid="{{ProfileDetail.FeedChannelID}}" feedchannellogo="{{ProfileDetail.Profile_Pic}}" 
+                       feedchanneltitle="{{ProfileDetail.full_name}}" feedchannelgroupid="{{ProfileDetail.ContactID}}" 
+                       participantid="{{ProfileDetail.ParticipantTypeID}}" type="Feed">
+                        <canvas height="20" width="20" class="vam grpv-icons vam grpv-msg white mr5px">svg</canvas> Message
+                    </a>
+                </div>
+
+            </div>
+            <div class="col s12 mb10px" ng-bind-html="ProfileDetail.FeedText | trust" compile-html>
+                {{ProfileDetail.FeedText}}
+            </div>
+            <div class="col s12">
+                <div class="row mb0-im borderedgrid" id="SpinProfileFeeds">
+                    <div class="relative d-block black borderbottom2px_inherit white-text col s6" ng-repeat="x in AllSpinVideos._AllFeeds">
+                        <a href="#!" class="d-block Spin_Videos_Feed" PageNo="{{AllSpinVideos.PageNo}}" SearchID="{{AllSpinVideos.SearchID}}" ng-click="get_single_video()">
+
+                            <img height="350" ng-src="{{x._FeedObjectFilePath[0].VideoImagePath}}#t=0.2" class="coversize vam w100 black" />
+                        </a>
+                        <div class="absolute z1  w100 bottomright0px bg_trns_b_t_exlight_more padding5px">
+                            <div class="d-flex alignv">
+                                <a href="#peoplereacted" class="modal-trigger fg1 d-flex bold4 white-text alignv postpopuphome" FeedID="{{x.FeedID}}" ObjectID="{{x._FeedObjectFilePath[0].ObjectID}}" CommentID="0">
+                                    <canvas class="grpv-icons grpv-like mr5px blue " ng-if="x._FeedObjectFilePath[0].MyLikeTypeID!='0'" height="20" width="20"></canvas>
+                                    <canvas class="grpv-icons grpv-like mr5px white " ng-if="x._FeedObjectFilePath[0].MyLikeTypeID=='0'" height="20" width="20"></canvas> {{x._FeedObjectFilePath[0].vLikeCount}}
+                                </a>
+                                <div class="white-text bold4">
+                                    #{{x.FeedID}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#!" camera_access="shortvideocamera" UploadTo="Spin" class="musicVideoReacording sv_pausebtn fixed-im topauto-im centerlize bottom f20px  white-text waves-effect blue box50px circle point-flex CreateHashTagPost"><i class="fa  fa-video-camera"></i></a>
+        </div>
+    </div>
+</div>
+
+<div id="shortprofilevideo_moreoption" class="modal white brds15pxlrt bottom-sheet mxhight90">
+
+    <div class="d-flex alignv padding5px">
+        <a href="#!" class="modal-close box35px wh100 circle waves-effect mlr5px grey-text point-flex"><i class="material-icons">close</i></a>
+        <div class="fg1 bold black-text f17px center-align"></div><span class="wh100"></span>
+    </div>
+    <a href="#!" class="padding5px10px f15px d-flex alignv waves-effect black-text bold4"><i class="fa fa-exclamation-triangle f20px box40px mw40px point-flex circle grey-text text-darken-3 bged mr10px"></i>Report</a>
+
+    <a href="#!" class="padding5px10px f15px d-flex alignv waves-effect black-text bold4">
+        <div class="box40px mw40px point-flex circle  bged mr10px">
+            <canvas class="grpv-icons grpv-msg grey darken-3" height="25" width="25"></canvas>
+        </div>Message
+    </a>
+
+</div>
+<div id="changeshortvideoMusic" class="modal f16px brds15pxlrt bottom-sheet mxhight90">
+    <div class="d-flex alignv padding5px10px  ">
+        <a href="#!" class="box35px wh100 grey lighten-5 circle waves-effect material-icons modal-close point-flex c_light_black">close</a>
+    </div>
+    <a href="#addMusic" class="padding5px10px modal-trigger GetAllAudioFeeds organicmodal d-flex-im black-text waves-effect alignv alignv   modal-close" durationcutterreturnfunction="goingtopreviewscreen">
+        <i class="material-icons box35px wh100 point-flex mr8px bged circle">music_note</i><div class="fg1 bold4">Add Music</div>
+    </a>
+    <a href="#!" class="padding5px10px d-flex-im black-text waves-effect alignv alignv modal-close">
+        <i class="material-icons box35px wh100 point-flex mr8px bged circle f20px">content_cut</i><div class="fg1 bold4">Trim</div>
+    </a>
+    <a href="#!" class="padding5px10px d-flex-im black-text waves-effect alignv alignv modal-close">
+        <i class="material-icons box35px wh100 point-flex mr8px bged circle">delete</i><div class="fg1 bold4">Delete</div>
+    </a>
+</div>

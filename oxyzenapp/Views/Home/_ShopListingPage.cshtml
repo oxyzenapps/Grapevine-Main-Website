@@ -1,0 +1,181 @@
+﻿@Html.Partial("_GrapeVineShopHeader")
+<ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+<div class="row">
+    <div class="col s12 paddingno">
+        <div class="overflow_hidden" tg_on_off>
+            <div class="d-flex alignv white padding10px borderbottom1pxed" dompx_value="25" dompx_prop="font-size">
+                <div class="fg1 bold fz_inherit">
+                    <span>@Model.TotalItemcount</span> results
+                </div>
+                <a href="#!" class="padding5px10px border1pxccc waves-effect on_switch  fz_inherit   mlr12px brds5px c_light_black tg_on_off GetAllTagValues">
+                    <div class="d-flex alignv">Refine  <i class="fa fa-caret-down fz_inherit ml5px"></i></div>
+                </a>
+                <a href="#!" class="padding5px10px border1pxccc waves-effect  off_switch  fz_inherit   mlr12px brds5px orange white-text tg_on_off ApplyTagValues">
+                    <div class="d-flex alignv"> Apply  <i class="fa fa-caret-up fz_inherit ml5px"></i> </div>
+                </a>
+            </div>
+            <div class="grey lighten-4 padding5px off_switch upwardeffect">
+         @foreach (var tagtypes in Model.TagTypes)
+         {
+            <div class="mb5px border1pxccc brds5px tgcr_box">
+                <div class="d-flex alignv padding5px">
+                    <div class="bold f14px fg1 black-text">@tagtypes.FeedListTagTypeName </div>
+                    <a href="#!" class="bold cr_toggle f15px box20px mw20px circle point-flex waves-effect">
+                        <input type="checkbox" class="cr_input" tgcr_input="slideritem mx50vh overflow_auto">
+                        <div class="cr_active"><i class="material-icons vam  fz_inherit">view_carousel</i></div>
+                        <div class="cr_default"><i class="material-icons vam fz_inherit">view_agenda</i></div>
+                    </a>
+                </div>
+                <div class="slideritem scroll_start_div tgcr_target">
+                    @foreach (var tags in Model.SubTagTypes)
+                    {
+                        if (@tags.FeedListTagTypeName == @tagtypes.FeedListTagTypeName)
+
+                        {
+
+                            <div class="cr_toggle d-inline m4px whitespace_nowrap ">
+                                <input type="checkbox" class="cr_input GetAllcheckedtagvalues" FeedListTagValueID="@tags.FeedListTagValueID">
+                                <div class="cr_default d-flex grey-text text-darken-3 f15px alignv brds5px padding2px ">
+                                    <i class="material-icons mr5px"> check_box_outline_blank</i>
+                                    <div class="mr5px">@tags.FeedListTagValue</div>
+                                </div>
+                                <div class="cr_active d-flex blue-text text-darken-1 brds5px padding2px blue lighten-5 f15px alignv">
+                                    <i class="material-icons mr5px"> check_box</i>
+                                    <div class="mr5px">@tags.FeedListTagValue</div>
+                                </div>
+                            </div>
+                        }
+
+                    }
+                </div>
+            </div>
+         }
+                
+            
+            </div>
+        </div>
+        <div id="Search_Products">
+            @foreach (var AllItems in Model.stockunits)
+            {
+                int count = 0;
+                <div class="borderbottom1pxed upwardeffect_viewport">
+                    <div class="d-flex row mzero w100 white" dompx_prop="padding-top,padding-bottom,min-height" dompx_value="36,36,5">
+                        @foreach (var imagesitem in Model.Images)
+                        {
+                            if (@AllItems.StockUnitID == @imagesitem.StockUnitID)
+                            {
+                                if (count == 0)
+                                {
+                                    count = 1;
+                                    <div class="col s5 relative ">
+                                        @if (@AllItems.DiscountText == null || @AllItems.DiscountText == "" || @AllItems.DiscountText == " ")
+                                        {
+                                        }
+                                        else
+                                        {
+                                            <div class="circle absolute   point-flex red   z1 white-text  center-align topleftbtn" dompx_prop="height,width,font-size,padding" dompx_value="10,10,35,40">@AllItems.DiscountText</div>
+                                        }
+                                        @if (AllItems.AvailableUnit == null || AllItems.AvailableUnit == "0" || AllItems.AvailableUnit == "")
+                                        {
+                                            <div class="absolute   point-flex  bg_tran_white   z1 black-text   topright0px wh100" dompx_prop="font-size" dompx_value="30">
+                                                <div class="bold padding5px brds5px border1pxccc grey-text white">OUT OF STOCK</div>
+                                            </div>
+                                        }
+                                        <a href="#!" class="d-block relative wh100 GoForSinglePage" ListingID="@AllItems.ListingID" ListingByFeedChannelID="@AllItems.ListingByFeedChannelID" FeedID="@AllItems.FeedID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID"> <img src="@imagesitem.ImagePath" alt="" class="centerlize" id="ImagePath-@AllItems.ListingID"></a>
+                                    </div>
+                                }
+                            }
+                        }
+                        <div class="col s8 paddinglr10px">
+                            <div class="black-text text_ellipse1lines GetAllTagValuesforVarriant" dompx_prop="font-size" dompx_value="27"      id="StockUnitName-@AllItems.ListingID" ListingID="@AllItems.ListingID">@AllItems.StockUnitName,@AllItems.VariantText  </div>
+                            <div class="grey-text text-darken-1  d-inline bold  text_ellipse1lines" dompx_prop="font-size" dompx_value="40">
+                                <i> By: @AllItems.BrandBy</i>
+                            </div>
+                            <div class="d-flex alignv" dompx_prop="font-size,margin-bottom" dompx_value="30,50">
+                                <div class="mr8px light-green-text green lighten-5 text-darken-1 whitespace_nowrap brds5px paddinglr5px GoForReviewPage" StockUnitID="@AllItems.StockUnitID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitTopicID="@AllItems.StockUnitTopicID">
+                                    <span class="fz_inherit">@AllItems.Rating</span> <small class="fa fa-star"></small>
+                                </div>
+                                <span class="c_light_black fg1">(@AllItems.Users) Ratings</span>
+                                @if (@AllItems.IsWishListed == "0" || @AllItems.IsWishListed == null || @AllItems.IsWishListed == "")
+                                {
+                                    <div class="ml5px">
+                                        <a href="#!" class="circle white shadow_card pull-right point-flex waves-effect waves-light-white cr_toggle wishlist" dompx_prop="height,width,font-size" dompx_value="15,15,30" ListingID="@AllItems.ListingID" ListingByFeedChannelID="@AllItems.ListingByFeedChannelID" FeedID="@AllItems.FeedID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID">
+                                            <input type="checkbox" class="cr_input" id="WishList-@AllItems.StockUnitID">
+                                            <i class="fa vam fa-heart fz_inherit grey-text text-lighten-1 cr_default"></i>
+                                            <i class="fa vam fa-heart fz_inherit c_green text-accent-2  cr_active scalezero_ani"></i>
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="ml5px">
+                                        <a href="#!" class="circle white shadow_card pull-right point-flex waves-effect waves-light-white cr_toggle wishlist" dompx_prop="height,width,font-size" dompx_value="15,15,30" ListingID="@AllItems.ListingID" ListingByFeedChannelID="@AllItems.ListingByFeedChannelID" FeedID="@AllItems.FeedID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID">
+                                            <input type="checkbox" class="cr_input" id="WishList-@AllItems.StockUnitID" checked>
+                                            <i class="fa vam fa-heart fz_inherit grey-text text-lighten-1 cr_default"></i>
+                                            <i class="fa vam fa-heart fz_inherit c_green text-accent-2  cr_active scalezero_ani"></i>
+                                        </a>
+                                    </div>
+                                }
+
+                            </div>
+                            <a href="#selectproduct_qty" class="modal-trigger d-flex alignv userselect_none padding5px f15px black-text border1pxccc brds5px SelectVarriantPop" Currency="@AllItems.Currency_Prefix" StockUnitVariantModel="@AllItems.StockUnitVariantModel" StockUnitName="@AllItems.StockUnitName" VariantText="@AllItems.VariantText" DiscountText="@AllItems.DiscountText" VWeight="@AllItems.VWeight" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.TotalPriceWithoutOffer" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice"> <div class="fg1 ml5px" id="DropDownText-@AllItems.ListingID">@AllItems.StockUnitVariantModel</div><i class="material-icons">expand_more</i></a>
+                            <div class="d-flex wrap alignv black-text" dompx_prop="font-size,margin-top" dompx_value="30,50">
+                                <div class="fz_inherit  relative mr8px">
+                                    @if (@AllItems.NetPrice == @AllItems.Price)
+                                    {
+                                        <span id="TotalPrice-@AllItems.ListingID"></span>
+                                        <div id="cutprice-@AllItems.ListingID"></div>
+                                    }
+                                    else
+                                    {
+                                        <span id="TotalPrice-@AllItems.ListingID">@AllItems.Currency_Prefix  @AllItems.TotalPrice</span>
+                                        <div class="strikethrough" dompx_prop="height" dompx_value="320"></div>
+                                    }
+                                </div>
+                                <div class="black-text darken-5 d-flex alignv">
+                                    <!-- <i class="fa fa-inr fz_inherit mr5px"></i> -->
+                                    <span dompx_prop="font-size" dompx_value="23" class="bold" id="OfferPrice-@AllItems.ListingID">@AllItems.Currency_Prefix  @AllItems.TotalPrice</span>
+                                </div>
+                            </div>
+                            <div class="fz_inherit d-flex alignv w100">
+                                @if (AllItems.AvailableUnit == null || AllItems.AvailableUnit == "0" || AllItems.AvailableUnit == "")
+                                {
+                                    <div class="fg1 green-text" dompx_prop="font-size" dompx_value="30"> OUT OF STOCK</div>
+                                }
+                                else
+                                {
+                                    <div class="fg1 green-text" dompx_prop="font-size" dompx_value="30"> FREE Delivery by Grapevine</div>
+
+                                }
+
+                                @if (AllItems.AvailableUnit == null || AllItems.AvailableUnit == "0" || AllItems.AvailableUnit == "")
+                                {
+                                    <div class="mlr8px right-align indecrement_box">
+                                        <a href="#!" class="border1pxinherit black-text fz_inherit bold padding5px whitespace_nowrap brds5px ml5px point-flex  linkactive Notifyme" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" id="NOTIFY-@AllItems.ListingID"> Notify Me</a>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="mlr8px right-align indecrement_box">
+                                        <a href="#!" class="brds5px indecrement_box_btn light-green accent-2 accent-2 white-text padding5px10px waves-effect waves-light SaveCartItems" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" WareHouseStreetAddressID="@AllItems.WareHouseStreetAddressID" id="AddItem-@AllItems.ListingID">ADD</a>
+                                        <div class="indecrement_control d-none">
+                                            <div class="d-flex  alignv d-none">
+                                                <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px UpdateQuantity" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" WareHouseStreetAddressID="@AllItems.WareHouseStreetAddressID" id="MinusItem-@AllItems.ListingID"><i class="fa fa-minus vam"></i></a>
+                                                <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex" id="ItemQuotity-@AllItems.ListingID">1</div>
+                                                <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px UpdateQuantity" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" id="PlusItem-@AllItems.ListingID"  WareHouseStreetAddressID="@AllItems.WareHouseStreetAddressID" data-count="10"><i class="fa fa-plus vam"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                count = 0;
+            }
+        </div>
+    </div>
+</div>

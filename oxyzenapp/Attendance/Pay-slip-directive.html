@@ -1,0 +1,179 @@
+﻿<div class="point-flex red-text  wh100 fg1 overflow_auto relative" ng-if="!(ExecutivePayRollInfo.feedchannelid > 0)">
+<img src="../workplace_resfile/images/human_tree.png" class="centerlize opacity_p1 zindex_minus filter_grysc">
+    No Data
+
+ </div>
+<div class="d-flex flex_col h100per" ng-if="ExecutivePayRollInfo.feedchannelid > 0">
+
+    <div class="d-flex  fg1 overflow_auto" ng-class="{flex_col:mob==true}">
+
+        <div class="mb10px" ng-class="{'col s6':dsk==true}">
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Scale Name</div>
+                <div class="col s2 paddinglr5px-im right-align">
+
+
+                </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.payscale}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Pay Scale Name  : {{ExecutivePayRollInfo.payscale}}">info</a>
+
+
+            </div>
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Designation</div>
+                <div class="col s2 paddinglr5px-im right-align">
+
+
+                </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.designations}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Designations  : {{ExecutivePayRollInfo.designations}}">info</a>
+
+
+            </div>
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Date of joining</div>
+                <div class="col s2 paddinglr5px-im right-align">
+
+
+                </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.joiningdate}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Date of Joining  : {{ExecutivePayRollInfo.joiningdate}}">info</a>
+
+
+            </div>
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Absence</div>
+                <div class="col s2 paddinglr5px-im right-align"> </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.absences}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Total Absences  : {{ExecutivePayRollInfo.absences}}">info</a>
+
+
+            </div>
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Comp. off</div>
+                <div class="col s2 paddinglr5px-im right-align">   </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.compoffs}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Total Absences  : {{ExecutivePayRollInfo.absences}}">info</a>
+
+
+            </div>
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s8 paddinglr5px-im">Leaves</div>
+                <div class="col s2 paddinglr5px-im right-align">  </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{ExecutivePayRollInfo.leaves}}   </div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Total Absences  : {{ExecutivePayRollInfo.absences}}">info</a>
+
+
+            </div>
+
+
+            <div class="d-flex alignv row mzero padding5pxtb">
+                <div class="fg1 col s6 paddinglr5px-im">Basic Salary</div>
+
+                <div class="col s4 paddinglr5px-im   whitespace_nowrap right-align d-flex  just_fend alignv">
+                    <span ng-bind-html="(ExecutivePayRollComponentstotal | filter:{direction:0})[0].currency_prefix | trustAsHtml"> </span>
+                </div>
+                <div class=" borderbottom1pxed padding2px col s4 right-align">  {{(ExecutivePayRollComponentstotal | filter:{direction:0})[0].fpay}}</div>
+                <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="Basic amount : {{ExecutivePayRollInfo.fbasicpay}}">info</a>
+
+            </div>
+
+
+
+        </div>
+
+        <div class="fg1   ng-scope" ng-class="{'col s6 overflow_auto':dsk==true}">
+            <div class="mb10px fg1 d-flex flex_col relative z101">
+                <div class="d-flex alignv bold  stickytop white ">
+                    <div class="fg1 italic">Additions</div>
+                </div>
+                <div class="fg1 overflow_auto">
+                    <div ng-repeat="x in ExecutivePayRollComponents" ng-if="x.direction == 1">
+                        <div class="d-flex alignv row mzero padding5pxtb">
+                            <div class="fg1 col s6 paddinglr5px-im text_ellipse1lines ng-binding">{{x.paycomponent}}</div>
+                            <div class="col s2 relative paddingno  point-flex  center-align whitespace_nowrap">
+
+                            </div>
+                            <span class="col s2 paddinglr5px-im center-align text_ellipse1lines"> <span ng-bind-html="x.currency_prefix | trustAsHtml"></span> </span>
+                            <div class=" borderbottom1pxed padding2px col s4 right-align whitespace_nowrap overflow_auto">{{x.famount}} </div>
+                            <a class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="{{x.paycomponent}}: {{x.famount}}">info</a>
+
+                        </div>
+
+
+                    </div>
+                    <div class="  white ">
+                        <div class="d-flex alignv row bold mzero padding5pxtb">
+                            <div class="fg1 col s6 paddinglr5px-im"> </div>
+                            <div class="col s2 paddinglr5px-im center-align whitespace_nowrap"> Total </div>
+                            <span class="col s2 paddinglr5px-im center-align whitespace_nowrap" ng-repeat="y in ExecutivePayRollComponentstotal" ng-if=" y.direction ==1" ng-bind-html="y.currency_prefix | trustAsHtml">  </span>
+                            <div class="borderbottom1pxed padding2px col s4 right-align whitespace_nowrap overflow_auto ng-binding" ng-repeat="y in ExecutivePayRollComponentstotal" ng-if=" y.direction ==1">
+                                {{y.fpay}}
+                            </div>
+                            <span class="mw35px"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="mb10px fg1 d-flex flex_col">
+                <div class="d-flex alignv bold  white  stickytop">
+                    <div class="fg1 italic">Deductions  <!--@*{{(ExecutivePayRollComponents | filter:{direction:1}).length}}*@--></div>
+
+
+                </div>
+                <div class="fg1 overflow_auto">
+                    <div ng-if="(ExecutivePayRollComponents | filter:{direction:-1}).length > 0">
+                        <div ng-repeat="x in ExecutivePayRollComponents" ng-if="x.direction == -1">
+                            <div class="d-flex alignv row mzero padding5pxtb">
+                                <div class="fg1 col s6 paddinglr5px-im text_ellipse1lines ng-binding">{{x.paycomponent}}</div>
+                                <div class="col s2 relative paddingno  point-flex  center-align whitespace_nowrap">
+
+                                </div>
+                                <span class="col s2 paddinglr5px-im center-align text_ellipse1lines"> <span ng-bind-html="x.currency_prefix | trustAsHtml"></span> </span>
+                                <div class=" borderbottom1pxed padding2px col s4 right-align whitespace_nowrap overflow_auto">{{x.famount}} </div>
+                                <a class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped ng-scope" data-position="left" data-tooltip="{{x.paycomponent}}: {{x.famount}}">info</a>
+
+                            </div>
+
+
+                        </div>
+                        <div class="white">
+                            <div class="d-flex alignv row bold mzero padding5pxtb">
+                                <div class="fg1 col s6 paddinglr5px-im"> </div>
+                                <div class="col s2 paddinglr5px-im center-align whitespace_nowrap"> Total </div>
+                                <span class="col s2 paddinglr5px-im center-align whitespace_nowrap" ng-bind-html="(ExecutivePayRollComponentstotal | filter:{direction:-1})[0].currency_prefix | trustAsHtml">  </span>
+                                <div class="borderbottom1pxed padding2px col s4 right-align whitespace_nowrap overflow_auto ng-binding">
+                                    {{(ExecutivePayRollComponentstotal | filter:{direction:-1})[0].fpay}}
+                                </div>
+                                <span class="mw35px"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-if="(ExecutivePayRollComponents | filter:{direction:-1}).length == 0">
+                        <div class="padding10px grey-text text-darken-1 grey lighten-3 brds5px mtb10px bold center-align">No deduction</div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="padding5px10px white overflow_hidden">
+        <div class="  d-flex f20px bold       alignv row     grey lighten-4 mb10px-im">
+            <div class="fg1 col s6 paddinglr5px-im">Final in hand</div>
+            <div class="col s2 paddinglr5px-im center-align whitespace_nowrap">  </div>
+            <span class="col s2 paddinglr5px-im center-align text_ellipse1lines ng-binding" ng-bind-html="ExecutivePayRollInfo.currency_prefix | trustAsHtml">₹</span>
+            <div class="borderbottom1pxed padding2px col s4 right-align whitespace_nowrap overflow_auto ng-binding">
+                {{ExecutivePayRollInfo.fpayinhand}}
+            </div>
+            <a href="#!" class="box30px mw30px point-flex material-icons-outlined ml5px green-text waves-effect circle tooltipped" data-position="left" data-tooltip="Final in hand : {{ExecutivePayRollInfo.fpayinhand}}">info</a>
+        </div>
+
+
+    </div>
+</div>

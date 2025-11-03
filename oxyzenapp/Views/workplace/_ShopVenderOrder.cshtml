@@ -1,0 +1,72 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+    @{
+
+        int count = 0;
+
+    }
+@foreach (var vorder in Model.OrderHeader)
+{
+    count = 0;
+    <section class="white shadow_card mb5px overflow_hidden">
+        <div class="d-flex alignv borderbottom1pxed   padding5px">
+            <img src="@vorder.ProfilePic" class="circle coversize mw30 materialboxed" height="30" width="30">
+            <div class="fg1 bold f15px mlr8px text_ellipse1lines">@vorder.Name</div>
+            <a href="#contactuser-@vorder.ListingOrderVID" class="dropdown-trigger grey-text text-darken-1 box35px point-flex mw35px waves-effect  waves-circle"><i class="material-icons">more_vert</i></a>
+            <ul class="dropdown-content wfc" id="contactuser-@vorder.ListingOrderVID">
+                <li><a href="#!" class="black-text text-darken-1  f16px"><i class="material-icons">phone</i> @vorder.mobile</a></li>
+                <li><a href="#!" class="black-text text-darken-1  f16px"><i class="material-icons">email</i> @vorder.email</a></li>
+                <li><a href="#!" class="black-text text-darken-1  f16px"><i class=""><canvas class="grpv-icons grpv-msg grey darken-1 vam" height="25" width="25"></canvas></i> Message</a></li>
+                <li><a href="#!" class="black-text text-darken-1  f16px"><i class="material-icons">videocam</i> Video Call</a></li>
+                <li><a href="#cancelconfirm" class="black-text text-darken-1  f16px Cancel_V_Orders modal-trigger"  ListingOrderID="@vorder.ListingOrderID"><i class="material-icons">cancel</i> Cancel Order</a></li>
+            </ul>
+        </div>
+        <div class="padding5px f15px">
+            <div class="d-flex alignv f15px mb5px">
+                @if (@vorder.OrderStatus == "Cancelled")
+                {
+                    <a href="#!" class="fg1 blue-text bold_4_5 CheckOrderStatus" ListingOrderID="@vorder.ListingOrderID" ListingOrderVID="@vorder.ListingOrderVID"> <span class="waves-effect">@vorder.ListingOrderVID</span></a>
+                }
+                else
+                {
+                    <a href="#usercontact_id" class="modal-trigger fg1 blue-text bold_4_5 GetVendorDetails" ListingOrderID="@vorder.ListingOrderID" ListingOrderVID="@vorder.ListingOrderVID"> <span class="waves-effect">@vorder.ListingOrderVID<i class="material-icons vam mb4px f18px">open_in_new</i></span></a>
+                }
+                <span class="d-none badge green lighten-5 fz_inherit green-text bold">Success </span>
+                <span class="badge orange lighten-5 fz_inherit orange-text bold"> @vorder.OrderStatus </span>
+                <span class="d-none badge red lighten-5 fz_inherit red-text bold">failed </span>
+            </div>
+            <div class="d-flex alignv   mb5px">
+                <div class="fg1 black-text">@vorder.formatOrderDatetime</div>
+                <span class="bold  black-text "> @vorder.PaymentInstrument_Description  </span>
+            </div>
+            <div class="d-flex alignv  mb5px">
+                <div class="fg1 black-text">Item : <span class="grey lighten-5 grey-text text-darken-1 ml2px border1pxccc brds5px paddinglr5px">@vorder.ItemCount </span></div>
+                <span class="black-text  bold">@vorder.Currency_Prefix  @vorder.Total </span>
+            </div> 
+            @foreach (var details in Model._ShipDetails)
+            {
+
+                if (@vorder.ListingOrderID == @details.ListingOrderID)
+                {
+                    count = count + 1;
+                    if (count==1)
+                    {
+                        <div class="d-flex alignv   mb5px">
+                            <div class="fg1 black-text">Shipments<span class="bold ml5px  black-text "></span></div>
+                            <span class="bold  black-text "></span>
+                            <div class="black-text">Delivery Charges<span class="bold ml5px  black-text "> @details.Currency_Prefix @details.DeliveryCharges</span></div>
+                        </div>
+                    }
+                    <div class="d-flex grey lighten-4 row mb0-im  alignv paddinglr10px mb5px">
+                        <div class="black-text col s4 paddingno"> <small>Shipment - @count	</small> <div class="bold black-text ">@details.DeliveryTYpe</div></div>
+                        <div class="black-text col s4 center-align paddingno"><div class="bold black-text ">@details.DeliveryDate</div><div class="bold black-text ">@details.FromTime - @details.ToTime</div></div><div class="black-text col s4 paddingno right-align"><div class="bold black-text"><a href="#!" class="paddinglr5px brds5px waves-effect bold4 paddingtb2px border1pxinherit grey-text text-darken-1 GetVendorItems" ListingOrderID="@details.ListingOrderID" OptionID="@details.OptionID"  DeliveryID="@details.DeliveryID" count="@count">
+    View @details.PackedQuantity items
+</a></div></div>
+                        <span class="bold  black-text "> </span>
+                    </div>
+                }
+            }       
+        </div>    
+    </section>
+}

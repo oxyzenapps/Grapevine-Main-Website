@@ -1,0 +1,475 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+    <title>Payment</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css_pirkhar.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <style>
+        [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x- ng-cloak {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="PaymentLedger" ng-controller="PaymentLedgerChannel" id="PaymentMainCtrl">
+        <div class="grey lighten-5" id="Payments_page">
+            <header class="pageheader white w100 borderbottom1pxed mb10px">
+                <a class="goback modal-close  OuterIframeModelClose" id="backtohomefromiframe"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Payments</div>
+            </header>
+            <div class="forstickybottom">
+                <div class="d-block white brds5px padding8px">
+                    <div class="d-flex alignv row mb0-im">
+                        <div class="col s6 paddingno mr10px m0_lastele">
+                            <div class="d-block alignv mb15px PayDirDisab">
+                                <div class="">
+                                    <div class="f15px left-align bold6 black-text text-oxy">Payment Direction</div>
+                                </div>
+                                <div class="select-in-box mt10px">
+                                    <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                        <input type="hidden" id="PayDirec" value="{{Pay.commissiontypeid}}" />
+                                        <div class="select-in-data fg1">{{Pay.fbilldirection}}</div>
+                                        <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                    </a>
+                                    <select class="wrap-in-element" id="DD_PayDirec" ng-model="Pay.commissiontypeid" onchange="$('#PayDirec').val($(this).val())">
+                                        <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                        <option value="1">Inward</option>
+                                        <option value="-1">Outward</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s6 paddingno mr10px m0_lastele">
+                            <div class="d-block alignv mb15px PayDocDisab">
+                                <div class="">
+                                    <div class="f15px left-align bold6 black-text text-oxy">Document Type</div>
+                                </div>
+                                <div class="select-in-box mt10px">
+                                    <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                        <div class="select-in-data fg1 PayDocTypeName">Select</div>
+                                        <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                    </a>
+                                    <select class="wrap-in-element" title="" id="DD_PayDocType" ng-model="Pay.PayDocTypeID">
+                                        <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                        <option ng-repeat="x in PayDocumentType" value="{{x.documenttypeid}}">{{x.documenttype}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-block bottomborder_ccc bordernone_lastele mb10px m0_lastele PayByDisab">
+                        <div class="d-block bold6 f14px mb10px">
+                            Payment By
+                        </div>
+                        <a href="#!" class="black-text row d-flex alignv mb10px" ng-click="contactCompany('');Open_Add_Contact_Form('PayBy')">
+                            <div class="fg1">
+                                <div class="d-flex alignv">
+                                    <img class="coversize bged box40px mw40px z-depth-1 circle mr8px" ng-src="{{Pay.entitylogo}}">
+                                    <div class="text_ellipse1lines fg1 bold">
+                                        {{Pay.entitytitle}}
+                                    </div>
+                                </div>
+                            </div><span class="material-icons f20px">chevron_right</span>
+                        </a>
+                    </div>
+                    <div class="d-block alignv fg1 mb10px">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold6 black-text">By Bank Account</div>
+                        </div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f15px left-align">
+                                <div class="select-in-data fg1 ByBankName">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" ng-model="Pay.ByBankID">
+                                <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                <option ng-repeat="x in BankPayBy" value="{{x.bankfeedchannelid}}">{{x.title}} - {{x.account_no}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block alignv fg1 mb10px PayTeamDisab">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold6 black-text"> Payroll Team</div>
+                        </div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f15px left-align">
+                                <input type="hidden" id="PayrollTeamID" />
+                                <div class="select-in-data fg1 PayrollTeamName">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" title="" onchange="$('#PayrollTeamID').val($(this).val())" ng-model="Pay.PayrollTeamID">
+                                <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                <option value="">None</option>
+                                <option ng-repeat="x in PayrollTeams" value="{{x.payrollteamid}}">{{x.payrollteamdescription}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block bottomborder_ccc bordernone_lastele mb10px m0_lastele PayToDisab">
+                        <div class="d-block bold6 f14px mb10px">
+                            Payment To
+                        </div>
+                        <a href="#!" class="black-text row d-flex alignv mb10px" ng-click="contactCompany('');Open_Add_Contact_Form('PayTo')">
+                            <div class="fg1">
+                                <div class="d-flex alignv">
+                                    <img class="coversize bged box40px mw40px z-depth-1 circle mr8px" ng-src="{{Pay.commissionlogo}}">
+                                    <div class="text_ellipse1lines fg1 bold">
+                                        {{Pay.commissiontitle}}
+                                    </div>
+                                </div>
+                            </div><span class="material-icons f20px">chevron_right</span>
+                        </a>
+                    </div>
+                    <div class="d-block alignv fg1 mb10px">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold6 black-text">To Bank Account</div>
+                        </div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f15px left-align">
+                                <div class="select-in-data fg1 ToBankName">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" ng-model="Pay.ToBankID">
+                                <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                <option ng-repeat="x in BankPayTo" value="{{x.bankfeedchannelid}}">{{x.title}} - {{x.account_no}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block bottomborder_ccc bordernone_lastele mb10px m0_lastele" ng-if="ForAgency==1">
+                        <div class="d-block bold6 f14px mb10px">
+                            Payment To Contact
+                        </div>
+                        <a href="#CopanyExcutives" class="black-text row d-flex alignv mb10px modal-trigger" ng-click="GetExecutives('BookPayment',Pay.commissionfeedchannelid)">
+                            <div class="fg1">
+                                <div class="d-flex alignv">
+                                    <img class="coversize bged box40px mw40px z-depth-1 circle mr8px" ng-src="{{Pay.PaymentToContactLogo}}">
+                                    <div class="text_ellipse1lines fg1 bold"> {{Pay.PaymentToContactTitle}}</div>
+                                </div>
+                            </div><span class="material-icons f20px">chevron_right</span>
+                        </a>
+                    </div>
+
+                    <div class="row d-flex alignv mb10px m0_lastele">
+                        <div class="col s6 fg1 paddingno mr10px m0_lastele">
+                            <div class="d-block alignv col s11 paddingno">
+                                <div class="bottomborder_ccc">
+                                    <input class="border_none mb0-im f15px datepicker" ng-model="Pay.PaymentDate" placeholder="Date" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right-align col s6 fg1 paddingno mr10px m0_lastele d-flex">
+                            <div class="d-flex alignv col s12 paddingno">
+                                <a href="#BalancetoAdjust_page" class="modal-trigger border1pxinherit grey-text text-darken-1 d-flex alignv box30px mw30px mr10px brds2px" @*ng-click="GetBalance()" *@>
+                                    <span class="material-icons mauto">
+                                        add
+                                    </span>
+                                </a>
+                                <div class="bottomborder_ccc d-flex alignv">
+                                    <span class="whitespace_nowrap mr8px">Amount</span><input class="border_none mb0-im f15px" ng-model="Pay.Amount" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex alignv mb10px m0_lastele">
+                        <div class="col s4 fg1 paddingno mr10px m0_lastele">
+                            <div class="d-block alignv col s12 paddingno">
+                                <div class="">
+                                    <div class="f15px left-align bold black-text text-oxy">TDS</div>
+                                </div>
+                                <div class="bottomborder_ccc">
+                                    <input class="border_none mb0-im f15px" ng-change="TDSChange()" ng-model="Pay.TDS" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col s4 fg1 paddingno mr10px m0_lastele">
+                            <div class="d-block alignv col s12 paddingno">
+                                <div class="">
+                                    <div class="f15px left-align bold black-text text-oxy">Shortage</div>
+                                </div>
+                                <div class="bottomborder_ccc">
+                                    <input class="border_none mb0-im f15px" ng-change="TDSChange()" ng-model="Pay.Shortage" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right-align col s4 fg1 paddingno mr10px m0_lastele d-flex disabled-content">
+                            <div class="d-block alignv col s12 paddingno">
+                                <div class="">
+                                    <div class="f15px left-align bold black-text text-oxy">Net Amount</div>
+                                </div>
+                                <div class="bottomborder_ccc">
+                                    <input class="border_none mb0-im f15px datepicker" ng-model="Pay.NetAmount" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex alignv mb10px m0_lastele">
+                        <div class="col s6 fg1 paddingno">
+                            <div class="d-block alignv col s12 paddingno">
+                                <div class="">
+                                    <div class="f15px left-align bold black-text text-oxy">Bank Charges</div>
+                                </div>
+                                <div class="bottomborder_ccc">
+                                    <input class="border_none mb0-im f15px"  ng-model="Pay.BankCharges" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex alignv mb15px m0_lastele">
+                        <div class="d-block alignv fg1 mr10px m0_lastele PayChannelDisab">
+                            <div class="padding5pxtb">
+                                <div class="f15px left-align bold6 black-text">Payment Channel</div>
+                            </div>
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f15px left-align">
+                                    <input type="hidden" id="PaymentChannel" />
+                                    <div class="select-in-data fg1 PChannelName">Select</div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element" title="" onchange="angular.element(document.getElementById('PaymentMainCtrl')).scope().bind_Payment_instrumentType($(this).val())" ng-model="Pay.PaymentChannelID">
+                                    <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                    <option ng-repeat="x in PayChannel" ng-if="x.paymentchannel_id!='0'" value="{{x.paymentchannel_id}}">{{x.paymentchannel}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-block alignv fg1 mr10px m0_lastele PayInsDisab">
+                            <div class="padding5pxtb">
+                                <div class="f15px left-align bold6 black-text">Payment Instrument</div>
+                            </div>
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f15px left-align">
+                                    <input type="hidden" id="PaymentInstrument" />
+                                    <div class="select-in-data fg1 PInstruName">Select</div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element" title="" onchange="$('#PaymentInstrument').val($(this).val())" ng-model="Pay.PaymentInstrumentID">
+                                    <option value="0" class="SelectInOptiontitle" disabled selected="selected"></option>
+                                    <option ng-repeat="x in Instrument_Type" value="{{x.paymentinstrument_typeid}}">{{x.paymentinstrument_description}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-block alignv mb10px PayBankDisab">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold black-text text-oxy">Instrument Bank</div>
+                        </div>
+                        <div class="select-in-box mt10px">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex f16px left-align f15px mr5px">
+                                <input type="hidden" id="PayBank_FeedChannelID" />
+                                <div class="select-in-data fg1 PayBankName">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element CollWrapBank" id="DD_PayBank" ng-model="Pay.BankFeedChannelID" onchange="$('#PayBank_FeedChannelID').val(($(this).val()))" title="Select Bank" searchonkeyup="angular.element(document.getElementById('PaymentMainCtrl')).scope().FI_search_page($('#SelectInBoxSearchInp').val())">
+                                <option value="0" class="SelectInOptiontitle" selected="selected">Choose Option</option>
+                                <option ng-repeat="x in FI_Details" value="{{x.FeedChannelID}}">{{x.PageName}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block mb10px m0_lastele">
+                        <div class="d-block bold6 f14px">Instrument No </div>
+                        <div class="bottomborder_ccc">
+                            <input class="border_none mb0-im f15px" ng-model="Pay.InstrumentID" type="text">
+                        </div>
+                    </div>
+
+                    <div class="d-block mb10px m0_lastele">
+                        <span class="bold6 f14px">Description</span>
+                        <div class="border1pxccc brds5px paddinglr10px mt5">
+                            <textarea class="validate border_none heightauto padding5pxtb" id="PaymentDescription" placeholder="Expense Details" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="relative white border1pxccc brds5px" tg_on_off="">
+                        <a href="#!" class="absolute-im  waves-effect topleft0px wh100-im tg_on_off"></a>
+                        <div class="d-flex align_end fg1 padding10px mb0-im">
+                            <div class="fg1 d-flex alignv">
+                                <div class="text_ellipse1lines mauto d-flex alignv">
+                                    Settled Bills<i class="material-icons-outlined f20px ml5px on_drp_switch">expand_more</i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="off_switch white">
+
+                            <div class="d-block">
+                                <div class="d-flex alignv fg1 padding5px10px">
+                                    <span class="fg1">Sales Bill ID: {{Pay.salesbillid}}</span>
+                                    <div class="bold ml5px">Now: Rs 0</div>
+                                </div>
+                                <div class="d-flex alignv fg1 padding5px10px">
+                                    <span class="fg1">Bill Amount: {{Pay.fbillamount}}</span>
+                                    <div class="bold ml5px">Pending: Rs 0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="d-flex padding10px stickybottom white alignv DisSave">
+                <a href="#!" class="padding10px bold4 center-align z-depth-1 blue white-text fg1 brds5px waves-effect bold4 d-block" ng-click="SavePayment()">Save</a>
+            </div>
+        </div>
+        <div class="modal bottom-sheet brds15pxlrt white mxhight90" id="BalancetoAdjust_page">
+            <div class="d-flex alignv padding5px stickytop borderbottom1pxed white">
+                <a href="#!" class="point-flex box30px mw30px mr10px grey-text text-darken-1 waves-effect circle material-icons modal-close">close</a>
+                <div class="fg1 bold6 text_ellipse1lines f15px">Balance to Adjust</div>
+            </div>
+            <div class="d-block padding12px">
+                <div class="grey lighten-5">
+                    <div class="d-flex mb0-im f15px padding5px borderbottom1pxed w100">
+                        <div class="ml10px padddingno lcr-align w33per">
+                        </div>
+                        <div class="ml10px padddingno lcr-align ">
+                            <div class="f14px bold black-text">Bill Amount</div>
+                        </div>
+                        @*<div class="ml10px padddingno lcr-align w33per">
+                            <div class="f14px bold black-text">TDS</div>
+                        </div>*@
+                    </div>
+
+                    <div class="white d-flex mb0-im f15px padding5px bordernone_lastele borderbottom1pxed" ng-repeat="x in CommBalances">
+                        <div class="d-flex alignvml10px padddingno lcr-align whitespace_nowrap">
+                            <div class="cr_toggle d-flex alignv grey-text text-darken-2 mr5px">
+                                <input type="checkbox" class="cr_input CommPayBalance" value="{{x.amount}}" TDS="{{x.tds}}" billNumber="{{x.documentid}}" CommissionLedgerID="{{x.commissionledgerid}}" ng-click="CalBalance()">
+                                <div class="cr_default"><i class="mw20px d-flex alignv fa fa-square-o vam grey-text lighten-4 f20px"></i></div>
+                                <div class="cr_active"><i class="mw20px d-flex alignv fa fa-check-square vam blue-text f18px"></i></div>
+                                <div class="fg1 ml10px f14px black-text bold">
+                                </div>
+                            </div>
+                            <div class="f14px black-text">{{x.narrationstring}}</div>
+                        </div>
+                        <div class="ml10px padddingno lcr-align">
+                            <div class="f14px black-text">{{x.fsamount}}</div>
+                        </div>
+                        @*<div class="ml10px padddingno lcr-align w33per">
+                            <div class="f14px black-text">{{x.ftds}}</div>
+                        </div>*@
+                    </div>
+
+
+                </div>
+            </div>
+            <div class="padding12px stickybottom white d-flex mb0-im f15px padding5px bordernone_lastele borderbottom1pxed ng-scope">
+                <div class="ml10px padddingno lcr-align ">
+                    <div class="f14px black-text bold6">Total</div>
+                </div>
+                <div class="ml10px padddingno lcr-align ">
+                    <div class="f14px black-text bold6">{{Pay.TotalPayBalance}}</div>
+                </div>
+                @*<div class="ml10px padddingno lcr-align w33per">
+                    <div class="f14px black-text">{{Pay.TotalPayTDS}}</div>
+                </div>*@
+            </div>
+        </div>
+        <div class="modal right-sheet white" id="CopanyExcutives">
+            <header class="pageheader    mb10px white bottomborder_ccc">
+                <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Executive</div>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                        <input type="text" placeholder="Search.." ng-model="CompExecFil" required="" class="GetCopanyExcutivesNames">
+                        <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                        <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                    </div>
+                    <div class="row mb0-im">
+                        <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                        <div class="col s12" ng-repeat="x in Executives | filter:CompExecFil">
+                            <a href="#!" class="modal-close d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit SelectExecutive" FeedChannelID="{{x.FeedChannelID}}" FeedChannelTitle="{{x.FeedChannelTitle}}" FeedChannelLogo="{{x.FeedChannelLogo}}"><img ng-src="{{x.FeedChannelLogo}}" class="hk-all-ent-2oth-img h-k-all-entries-rec-sale-img circle actualsize border1pxf1" height="45" width="45" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}">{{x.FeedChannelTitle}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="Model_Welcome" class="modal bgnone bottom-sheet mxhight90" backdrop-overlay="false">
+            <div class="padding10px">
+                <div class="padding10px white z-depth-1 brds10px">
+                    <img src="../workplace_resfile/images/logo.png" width="200">
+                    <div class="relative z1">
+                        <div class="f25px bold blue-text text-oxy">Welcome  to Grapevine </div>
+                        <p class="right-align mb-0 mt-10">
+                            <a href="#!" class="btn modal-close blue oxy ContinueByTrueCaller ">
+                                <i class="material-icons  ">east</i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal grdbottomshadelightgray bottom-sheet brds15pxlrt  mxhight90" backdrop-overlay="false" id="UserLoginPopup">
+            <div class="d-flex alignv  borderbottom1pxed bgnone  mb10px mw30px padding10px grey lighten-5  stickytop">
+                <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Login</div>
+                <a class="modal-close right-align f25px LoginClose"><i class="fa fa-times"></i></a>
+            </div>
+            <div class="row f15px">
+                <div class="col s12">
+                    <div class="mb15px LoginShowHide">
+                        <div class="mb10px f13px bold4">User Name</div>
+                        <div class="d-flex alignv  shadow_softele padding10px brds5px">
+                            <i class="material-icons">
+                            </i>
+                            <input type="text" class="mb0-im  border_none shadow_none grey lighten-5 paddinglr5px-im brds5px" id="LoginUserName" placeholder="Enter your  name">
+                        </div>
+                    </div>
+                    <div class="mb15px LoginShowHide">
+
+                        <div class="mb10px f13px bold4">Mobile No.</div>
+                        <div class="d-flex alignv  shadow_softele padding10px brds5px">
+                            <a href="#!" class="waves-effect mw45px h100per mr10px  d-flex-inline alignv fc_inherit">
+                                +<span>91</span>
+                                <i class="material-icons">arrow_drop_down</i>
+                            </a><i class="material-icons">
+                            </i>
+                            <input type="tel" class="mb0-im  border_none shadow_none grey lighten-5 paddinglr5px-im brds5px" id="UserLoginNumber" placeholder="Enter Your 10 Digit Mobile No.">
+                        </div>
+                    </div>
+                    <div class="mb15px OTPShowHide hide">
+
+                        <div class="mb10px f13px bold4">OTP</div>
+                        <div class="d-flex alignv  shadow_softele padding10px brds5px">
+                            <i class="material-icons">
+                            </i>
+                            <input type="number" class="mb0-im  border_none shadow_none grey lighten-5 paddinglr5px-im brds5px" id="LoginOTP" placeholder="Enter 6 digit OTP ">
+                        </div>
+                    </div>
+                    <a href="#!" class="btn  point-flex waves-effect grdth  mt grey-text text-darken-3 LoginShowHide SendOtp">Next <i class="material-icons ml10px">chevron_right</i></a>
+                    <a href="#!" class="btn  point-flex waves-effect grdth  mt grey-text text-darken-3 OTPShowHide hide" id="VerifyGrapeVineOTP">Done  </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="ProfileCompany">
+    </div>
+</body>
+</html>
+<script src="../Scripts/angular.js"></script>
+<script src="../workplace_resfile/js/angular.min.js"></script>
+<script src="../workplace_resfile/js/angular-filter.js"></script>
+<script src="../Scripts/angular-route.min.js"></script>
+<script src="../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/PaymentLedger.js"></script>
+<script src="../workplace_resfile/js/ProfileCompany.js"></script>
+
+<script src="../workplace_resfile/js/ProfileDetailedAddress.js"></script>
+<script src="../workplace_resfile/js/AddGovernmentIssuedID.js"></script>

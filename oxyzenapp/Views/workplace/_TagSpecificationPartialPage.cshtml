@@ -1,0 +1,58 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+
+    <div class="row mb0-im">
+        <div class="col s12 paddingno">
+            <div class="d-flex w100 overflow_auto" dompx_calc_prop="min-height,height" dompx_calc_value="3,3">
+                <div dompx_value="3,3" dompx_prop="min-width,width">
+                    <ul class="tabs tabs-ver     grey lighten-5">
+                        @foreach (var tag in Model.TagTypes)
+                        {
+                            <li class="tab"><a class="border_none d-flex alignv left-align" href="#new-@tag.FeedListTagTypeID" FeedListTagTypeName="@tag.FeedListTagTypeName" FeedListCategoryID="@tag.FeedListCategoryID" FeedListTopicID="@tag.FeedListTopicID" FeedListTagTypeID="@tag.FeedListTagTypeID"><div class="w100 bold fg1 text_ellipse1lines word_break ">@tag.FeedListTagTypeName</div><span class="bold blue-text text-darken-5 ml5px empty_hide"></span></a></li>
+                        }
+
+                    </ul>
+                </div>
+                <div class="fg1 w100 white overflow_auto stickytop">
+                    @foreach (var tag1 in Model.TagTypes)
+                    {
+
+                        <div id="new-@tag1.FeedListTagTypeID">
+                            <div class="filterbox">
+                                <div class="d-flex alignv fg1 brds20px border1pxccc paddinglr5px overflow_hidden grey lighten-5">
+                                    <i class="fa fa-search grey-text mr5px"></i>
+                                    <input type="text" class="browser-default filter_input fg1 border_none padding10px outline_none bgnone f15px" required="" placeholder="Enter Location...">
+                                    <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                                </div>
+
+                                @foreach (var tag2 in Model.SubTagTypes)
+                                {
+                                    if (tag1.FeedListTagTypeID == tag2.FeedListTagTypeID)
+                                    {
+                                        <a href="#!" class="crbox cr_iconleft filter_element paddding5px12px linkactive" dompx_prop="font-size" dompx_value="22">
+                                            <input type="checkbox" class="crm_activitytype checkedbox" FeedListCategoryID="@tag2.FeedListCategoryID" FeedListTopicID="@tag2.FeedListTopicID" FeedListTagTypeID="@tag2.FeedListTagTypeID" FeedListTagValueID="@tag2.FeedListTagValueID" FeedListTagValue="@tag2.FeedListTagValue">
+                                            <div class="cr_content">
+                                                <div class="c_black ml5px ">@tag2.FeedListTagValue</div>
+                                            </div>
+                                        </a>
+
+                                    }
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col s12 d-flex alignv stickybottom white shadow_25black" dompx_prop="font-size,height" dompx_value="23,6">
+                <div class="fg1">
+                    <div class="black-text bold_ex" id="allcheckedtopics"> <span class="ml2px"></span></div>
+                    <div class="grey-text text-accent-5">Product found</div>
+                </div>
+                <a href="#!" class="btn_smt orange  brds2px point-flex bold_ex white-text darken-5 waves-effect mw120px fz_inherit modal-close ApplForFilter" dompx_prop="font-size,padding" dompx_value="23,50">Apply</a>
+            </div>
+
+        </div>
+    </div>
+

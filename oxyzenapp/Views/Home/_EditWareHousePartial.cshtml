@@ -1,0 +1,201 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+@if (Model.WareHouseList.Count > 0)
+{
+    foreach (var warehouse in Model.WareHouseList)
+    {
+        <div class="col s12 forstickybottom">
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px">Warehouse name</div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Warehouse Name" id="VendorWareHouseName" value="@warehouse.WarehouseName">
+            </div>
+            <div class="">
+                <a href="#WareHouseVendorAddresss" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetAllVendorWareHouseAddress">
+                    <div class="fg1  f15px">Warehouse Address</div>
+                    <div class="bold f14px " id="VendorWareHoyseAddressType">@warehouse.AddressName</div>
+                    <span id="VendorWareHouseAddress" addressid="@warehouse.WarehouseStreetAddressID"></span>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+            </div>
+            <a href="#WareHouseDeliveryLimits" class="d-flex alignv mb8px white brds5px linkactive black-text text-darken-1  borderbottom1pxed f16px paddingtb10px modal-trigger GetDeliveryLimits"  feedlistdeliverylimitid="@warehouse.FeedListDeliveryLimitID">
+                <div class="fg1">Delivery Limits</div>
+                <div class="d-flex alignv "><span class="bold black-text" id="VendorWarehouseDeliveryLimits" feedlistdeliverylimitid="@warehouse.FeedListDeliveryLimitID">@warehouse.FeedListDeliveryLimit</span> <i class="material-icons">chevron_right</i></div>
+            </a>
+            <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+                <div class="fg1  f15px">Delivery Range </div>
+                <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Delivery Range" id="VendorWareHouseDeliveryRange" value="@warehouse.DeliveryRangeinKM">&nbsp; KM
+            </div>
+            <a href="#VendorWareHouseDeliveryType" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GEtPrimaryDeliveryType" feedlistdeliverytypeid="@warehouse.PrimaryDeliveryTypeID">
+                <div class="fg1  f15px">Primary Delivery  Type</div>
+                <span class="ml5px bold" id="VendorWareHouseDeliveyType" feedlistdeliverytypeid="@warehouse.PrimaryDeliveryTypeID">@warehouse.DeliveryTYpe</span>
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+            <a href="#VendorWareHouseCurrencyPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetCurrencyPop"   Currency="@warehouse.Currency">
+                <div class="fg1  f15px">Preferred Currency 	</div>
+                <span class="ml5px bold" id="VendorWareHouseCurrency" Currency="@warehouse.Currency">@warehouse.Currency_Prefix</span>
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+            <a href="#!" class="d-flex alignv mb8px white brds5px   grey-text text-darken-1  borderbottom1pxed f16px paddingtb10px">
+                <div class="fg1">Scheduler Based Delivery</div>
+                <div class="switch" id="WareHouseSchedulerBasedDelivery">
+                    <label>
+@if (@Model.SchedulerBasedDelivery=="True")
+{
+    <input type="checkbox" id="WareHouseSchedulerBasedDelivery">
+}
+else
+{
+    <input type="checkbox" id="WareHouseSchedulerBasedDelivery">
+}
+                        
+                        
+                        <span class="lever mzero">
+                        </span>
+                    </label>
+                </div>
+            </a>
+            <a href="#AverageDeliveryWeightPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetAverageDeliveryWeight" averagedeliveryweight="@warehouse.AverageDeliveryWeight"  averagedeliveryweightid="@warehouse.WeightUnitID">
+                <div class="fg1  f15px">Average Delivery  Weight 	</div>
+                @if (@warehouse.AverageDeliveryWeight == null || @warehouse.AverageDeliveryWeight == "" || @warehouse.AverageDeliveryWeight == "0")
+                {
+                    <span class="ml5px bold" id="VendorWareHouseDeliveryWeight" averagedeliveryweight="@warehouse.AverageDeliveryWeight" averagedeliveryweightid="@warehouse.WeightUnitID"></span>
+                }
+                else
+                {
+                    <span class="ml5px bold" id="VendorWareHouseDeliveryWeight" averagedeliveryweight="@warehouse.AverageDeliveryWeight" averagedeliveryweightid="@warehouse.WeightUnitID">@warehouse.AverageDeliveryWeight @warehouse.Unit_id1 </span>
+                }
+               
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+            <a href="#MaximumWeightPerroutePop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetMaximumWeightPerroute" maximumweightperroute="@warehouse.MaximumWeightPerRoute" maximumweightperrouteunitid="@warehouse.WeightUnitID">
+                <div class="fg1  f15px">Maximum Weight Per route</div>
+                @if (@warehouse.MaximumWeightPerRoute == null || @warehouse.MaximumWeightPerRoute == "" || @warehouse.MaximumWeightPerRoute == "0")
+                {
+                    <span class="ml5px bold" id="VendorWarehouseDeliveryWeightPerRoute" maximumweightperroute="@warehouse.MaximumWeightPerRoute" maximumweightperrouteunitid="@warehouse.WeightUnitID"></span>
+                }
+                else
+                {
+                    <span class="ml5px bold" id="VendorWarehouseDeliveryWeightPerRoute" maximumweightperroute="@warehouse.MaximumWeightPerRoute" maximumweightperrouteunitid="@warehouse.WeightUnitID">@warehouse.MaximumWeightPerRoute @warehouse.Unit_id1</span>
+                }
+
+               
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+            <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="warehouseShippingPartner">
+                <div class="fg1">Shipping Partner</div>
+                <div class="d-flex alignv "><span class="bold black-text warehouseShippingPartnerFeedChannelID"></span> <i class="material-icons">chevron_right</i></div>
+            </a>
+            <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="warehouseCourierPartner">
+                <div class="fg1">Courier Partner</div>
+                <div class="d-flex alignv "><span class="bold black-text warehouseCourierPartnerFeedChannelID"></span><i class="material-icons">chevron_right</i></div>
+            </a> 
+            <div class="">
+                <a href="#deliverychareges_wharehouse" class="modal-trigger d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px GetDeliveryChargesForWarehouse">
+                    <div class="fg1  f15px">Delivery Charges</div>
+                    <i class="material-icons ml5px">chevron_right</i>
+                </a>
+                <div class="borderbottom1pxed hide padding5pxtb">
+                    <div class="d-flex alignv ">
+                        <div class="fg1  f15px">Delivery Charges</div>
+                        <a href="#deliverychareges_wharehouse" class="modal-trigger material-icons circle ml5px f15px box20px mw20px point-flex waves-effect">edit</a>
+                    </div>
+                    <div class="bold f14px ">Delivery Charges</div>
+
+                </div>
+            </div>
+
+            <a href="#managegrapevineRoutes" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetWareHouseroutesname">
+                <div class="fg1">Routes</div>
+                <div class="d-flex alignv "><span class="bold black-text GetAllRoutes"></span><i class="material-icons">chevron_right</i></div>
+            </a> 
+        </div>
+    }
+}
+else
+{
+
+    <div class="col s12 forstickybottom">
+        <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+            <div class="fg1  f15px">Warehouse name</div>
+            <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Warehouse Name" id="VendorWareHouseName">
+        </div>
+        <div class="">
+            <a href="#WareHouseVendorAddresss" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger GetAllVendorWareHouseAddress">
+                <div class="fg1  f15px">Warehouse Address</div>
+                <div class="bold f14px " id="VendorWareHoyseAddressType"></div>
+                <span id="VendorWareHouseAddress"></span>
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+        </div>
+        <a href="#WareHouseDeliveryLimits" class="d-flex alignv mb8px white brds5px linkactive black-text text-darken-1  borderbottom1pxed f16px paddingtb10px modal-trigger">
+            <div class="fg1">Delivery Limits</div>
+            <div class="d-flex alignv "><span class="bold black-text" id="VendorWarehouseDeliveryLimits" FeedListDeliveryLimitID=""></span> <i class="material-icons">chevron_right</i></div>
+        </a>
+        <div class="d-flex alignv borderbottom1pxed paddingtb10px">
+            <div class="fg1  f15px">Delivery Range </div>
+            <input type="text" class="browser-default right-align padding10px border1pxccc brds5px" placeholder="Enter Delivery Range" id="VendorWareHouseDeliveryRange">&nbsp; KM
+        </div>
+        <a href="#VendorWareHouseDeliveryType" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+            <div class="fg1  f15px">Primary Delivery  Type</div>
+            <span class="ml5px bold" id="VendorWareHouseDeliveyType"></span>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <a href="#VendorWareHouseCurrencyPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+            <div class="fg1  f15px">Preferred Currency 	</div>
+            <span class="ml5px bold" id="VendorWareHouseCurrency"></span>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <a href="#!" class="d-flex alignv mb8px white brds5px   grey-text text-darken-1  borderbottom1pxed f16px paddingtb10px">
+            <div class="fg1">Scheduler Based Delivery</div>
+            <div class="switch" id="WareHouseSchedulerBasedDelivery">
+                <label>
+                    <input type="checkbox" id="WareHouseSchedulerBasedDelivery">
+                    <span class="lever mzero">
+                    </span>
+                </label>
+            </div>
+        </a>
+        <a href="#AverageDeliveryWeightPop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+            <div class="fg1  f15px">Average Delivery  Weight 	</div>
+            <span class="ml5px bold" id="VendorWareHouseDeliveryWeight"></span>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <a href="#MaximumWeightPerroutePop" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px modal-trigger">
+            <div class="fg1  f15px">Maximum Weight Per route</div>
+            <span class="ml5px bold" id="VendorWarehouseDeliveryWeightPerRoute"></span>
+            <i class="material-icons ml5px">chevron_right</i>
+        </a>
+        <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="warehouseShippingPartner">
+            <div class="fg1">Shipping Partner</div>
+            <div class="d-flex alignv "><span class="bold black-text warehouseShippingPartnerFeedChannelID"></span> <i class="material-icons">chevron_right</i></div>
+        </a>
+        <a href="#GetVendorPages" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetShippingPartner" grouptab="Your Pages" feedchannelparticipanttypeid="15" from="warehouseCourierPartner">
+            <div class="fg1">Courier Partner</div>
+            <div class="d-flex alignv "><span class="bold black-text warehouseCourierPartnerFeedChannelID"></span><i class="material-icons">chevron_right</i></div>
+        </a> 
+        <div class="">
+            <a href="#deliverychareges_wharehouse" class="modal-trigger d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px GetDeliveryChargesForWarehouse">
+                <div class="fg1  f15px">Delivery Charges</div>
+                <i class="material-icons ml5px">chevron_right</i>
+            </a>
+            <div class="borderbottom1pxed hide padding5pxtb">
+                <div class="d-flex alignv ">
+                    <div class="fg1  f15px">Delivery Charges</div>
+                    <a href="#deliverychareges_wharehouse" class="modal-trigger material-icons circle ml5px f15px box20px mw20px point-flex waves-effect">edit</a>
+                </div>
+                <div class="bold f14px ">Delivery Charges</div>
+
+            </div>
+        </div>
+        <a href="#managegrapevineRoutes" class="d-flex-im waves-effect black-text alignv borderbottom1pxed paddingtb10px  modal-trigger GetWareHouseroutesname">
+            <div class="fg1">Routes</div>
+            <div class="d-flex alignv "><span class="bold black-text GetAllRoutes"></span><i class="material-icons">chevron_right</i></div>
+        </a> 
+    </div>
+
+}
+

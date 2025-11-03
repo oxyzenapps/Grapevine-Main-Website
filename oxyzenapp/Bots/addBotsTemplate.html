@@ -1,0 +1,145 @@
+﻿ <div class="wh100 d-flex flex_col">
+    <div class="fg1 overflow_auto">
+        <div class="row mb0-im">
+            <div class="col s12 l6 offset-l3">
+                <form name="BotsTemplateForm">
+                    <div class="mb20px">
+                        <div class="input-field ">
+                            <input type="text" class="relative z1 {{BotsTemplateForm.BotTemplateName.$invalid && BotsTemplateForm.BotTemplateName.$touched ?'invalid':BotsTemplateForm.BotTemplateName.$valid && BotsTemplateForm.BotTemplateName.$touched ?'valid':''}}" name="BotTemplateName" ng-model="BotsTemplateFormObj.templatedescription" required>
+                            <label class="">Template Name</label>
+                            <span class="helper-text red-text" ng-if="BotsTemplateForm.BotTemplateName.$touched && BotsTemplateForm.BotTemplateName.$invalid">Bot template  Name is required.  </span>
+                        </div>
+
+                        <div class="clear"></div>
+
+                        <div class="mtb10px d-flex alignv">
+                            <label>
+                                <input type="checkbox" class="filled-in" ng-model="BotsTemplateFormObj.interactivetemplate" />
+                                <span class="black-text">Interactive Template</span>
+                            </label>
+                            <button class="box20px mw20px material-icons   bgnone grey-text text-darken-3 ml10px point-flex f20px border_none circle waves-effect tooltipped" data-tooltip="User has to input value in response">help</button>
+
+                        </div>
+                        <div class="mtb10px d-flex alignv">
+                            <label>
+                                <input type="checkbox" class="filled-in" ng-model="BotsTemplateFormObj.botstarttemplate" />
+                                <span class="black-text">Start Template </span>
+                            </label>
+                            <button class="box20px mw20px material-icons   bgnone grey-text text-darken-3 ml10px point-flex f20px border_none circle waves-effect tooltipped" data-tooltip="Use Channel's Approved Template to start the BOT">help</button>
+
+                        </div>
+                        <div class="mb20px upwardeffect {{BotsTemplateFormObj.templatedescription.trim().length>0 ?'':'disabled'}}" ng-if="BotsTemplateFormObj.botstarttemplate == true">
+                            <div class="f12px">Message Template </div>
+                            <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+                                <button class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger"></button>
+                                <input type="text" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" name="MsgTempID" ng-model="BotsTemplateFormObj.messagetemplateid" required>
+                                <div class="fg1       select-in-data">  Choose Message Template</div>
+                                <div class="point-flex ml10px">
+                                    <i class="material-icons blue-text"> expand_more </i>
+                                </div>
+                                <select class="browser-default d-none" bound-option-data-id="#MessageTemplateHeaderContent" ></select>
+                                <div id="MessageTemplateHeaderContent" class="d-none">
+                                    <input type="text" class="hide" ng-click="CreateNewMsgTemp()" id="CreateNEwMsgTemp">
+                                    <div class="right-align mb10px">
+                                        <button class="modal-trigger btn blue waves-effect" onclick="$('#CreateNEwMsgTemp')[0].dispatchEvent(new Event('click'))"><i class="material-icons left">add</i> New</button>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <span class="helper-text red-text" ng-if="BotsTemplateForm.MsgTempID.$touched && BotsTemplateForm.MsgTempID.$invalid">Message Template is required.  </span>
+                        </div>
+                        <div>
+                            <div class="mtb10px d-flex alignv">
+                                <label>
+                                    <input type="checkbox" class="filled-in" ng-model="BotsTemplateFormObj.staticcontent" />
+                                    <span class="black-text">Static Content  </span>
+                                </label>
+                                <button class="box20px mw20px material-icons   bgnone grey-text text-darken-3 ml10px point-flex f20px border_none circle waves-effect tooltipped" data-tooltip="Content is not generated out of Procedure or URL">help</button>
+                            </div>
+                            <div class="border1pxccc mb10px padding10px upwardeffect" ng-if="BotsTemplateFormObj.staticcontent">
+                                <div class="input-field">
+                                    <textarea name="TempMsg" class="materialize-textarea mb0-im relative z1 {{BotsTemplateForm.TempMsg.$invalid && BotsTemplateForm.TempMsg.$touched ?'invalid':BotsTemplateForm.TempMsg.$valid && BotsTemplateForm.TempMsg.$touched ?'valid':''}}" ng-model="BotsTemplateFormObj.messagetext" required></textarea>
+                                    <label ng-class="{'active':BotsTemplateFormObj.messagetext.length>0}">Message Text</label>
+                                    <span class="helper-text red-text" ng-if="BotsTemplateForm.TempMsg.$touched && BotsTemplateForm.TempMsg.$invalid">Message Text is required.  </span>
+                                </div>
+                                <div class="mb20px">
+                                    <div class="bold f13px mb10px">Message Reply Button </div>
+                                    <div class="border1pxccc padding5px brds5px">
+                                        <div ng-repeat="x in BotsTemplateFormObj.msgReplybtn track by $index">
+                                            <div class="f10px grey-text text-darken-1">Button {{$index+1}}</div>
+                                            <div class="d-flex alignv mb10px">
+                                                <button class="btn blue waves-effect fg1">{{x}}</button>
+                                                <button class="box35px point-flex bgnone mw35px material-icons waves-effect circle ml10px red-text  border_none" ng-click="BotsTemplateFormObj.msgReplybtn.splice($index, 1)">delete</button>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex  alignv paddingtb10px">
+                                            <div class="d-flex alignv fg1 grey lighten-4 ">
+                                                <input type="text" placeholder="Enter Button name" class="browser-default border_none w100 padding10px bgnone outline_none " ng-model="ButtonNameValue">
+                                                <button class="grey lighten-2 box25px mw25px waves-effect circle border_none point-flex  text-darken-1 circle f13px material-icons mlr5px scalezero_ani" ng-if="ButtonNameValue.length>0" ng-click="$parent.ButtonNameValue=null">close</button>
+                                            </div>
+                                            <button title="Add Button" class="box35px  point-flex mw35px material-icons waves-effect circle ml10px blue  white-text  border_none  {{ButtonNameValue.length>0?'':'disabled'}}" ng-click="BotsTemplateFormObj.msgReplybtn.push(ButtonNameValue);ButtonNameValue=null">add</button>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="divider  white"></div>
+                                <div class="input-field">
+                                    <textarea name="TempFooterMsg" class="materialize-textarea mb0-im relative z1 {{BotsTemplateForm.TempFooterMsg.$invalid && BotsTemplateForm.TempFooterMsg.$touched ?'invalid':BotsTemplateForm.TempFooterMsg.$valid && BotsTemplateForm.TempFooterMsg.$touched ?'valid':''}}" ng-model="BotsTemplateFormObj.footertext" required></textarea>
+                                    <label ng-class="{'active':BotsTemplateFormObj.footertext.length>0}">Footer Text</label>
+                                    <span class="helper-text red-text" ng-if="BotsTemplateForm.TempFooterMsg.$touched && BotsTemplateForm.TempFooterMsg.$invalid">Footer Message is required.  </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="row mb0-im">
+                            <div class="input-field col s12 l6 mb0-im">
+                                <input type="text" class="relative z1 {{BotsTemplateForm.ResponseProcedure.$invalid && BotsTemplateForm.ResponseProcedure.$touched ?'invalid':BotsTemplateForm.ResponseProcedure.$valid && BotsTemplateForm.ResponseProcedure.$touched ?'valid':''}}" name="ResponseProcedure" ng-model="BotsTemplateFormObj.getreponseobjectsproc" required>
+                                <label class="">Response Procedure  </label>
+                                <span class="helper-text red-text" ng-if="BotsTemplateForm.ResponseProcedure.$touched && BotsTemplateForm.ResponseProcedure.$invalid">Response Procedure   is required.  </span>
+                            </div>
+                            <div class="input-field col s12 l6 mb0-im">
+                                <input type="text" class="relative z1 {{BotsTemplateForm.ResponseUrl.$invalid && BotsTemplateForm.ResponseUrl.$touched ?'invalid':BotsTemplateForm.ResponseUrl.$valid && BotsTemplateForm.ResponseUrl.$touched ?'valid':''}}" name="ResponseUrl " ng-model="BotsTemplateFormObj.getreponseobjectsurl" required>
+                                <label class="">Response Url  </label>
+                                <span class="helper-text red-text" ng-if="BotsTemplateForm.ResponseUrl.$touched && BotsTemplateForm.ResponseUrl.$invalid">BOts Name is required.  </span>
+                            </div>
+                        </div>
+                        <div class="mb20px">
+                            <div class="f12px">Bot Variable Type</div>
+                            <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                                <div class="fg1       select-in-data"> {{BotsTemplateFormObj.botvariabletypeid > 0 ? (BotVarTypeList | filter:{botvariabletypeid:BotsTemplateFormObj.botvariabletypeid})[0].botvariabletypename:' Choose Bot variable type '}}</div>
+                                <div class="point-flex ml10px">
+                                    <i class="material-icons blue-text"> expand_more </i>
+                                </div>
+                                <input selectbox_selected="{{BotsTemplateFormObj.botvariabletypeid}}" type="text" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" id="BotVaribaleInp" name="BotVariableType" ng-model="BotsTemplateFormObj.botvariabletypeid">
+                                <div bot-var-type-list-directive inpid="#BotVaribaleInp"></div>
+                            </div>
+                            <span class="helper-text red-text" ng-if="BotsTemplateForm.BotVariableType.$touched && BotsTemplateForm.BotVariableType.$invalid">BOTs variable type is required.  </span>
+                        </div>
+
+                        <div class="input-field ">
+                            <input type="text" class="relative z1 {{BotsTemplateForm.BOTVariableName.$invalid && BotsTemplateForm.BOTVariableName.$touched ?'invalid':BotsTemplateForm.BOTVariableName.$valid && BotsTemplateForm.BOTVariableName.$touched ?'valid':''}}" name="BOTVariableName" ng-model="BotsTemplateFormObj.botvariablename" required>
+                            <label class="">BOTs Variable Name</label>
+                            <span class="helper-text red-text" ng-if="BotsTemplateForm.BOTVariableName.$touched && BotsTemplateForm.BOTVariableName.$invalid">Bots variable name is required.  </span>
+                        </div>
+                       
+                    </div>
+
+                </form>
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="row mb0-im  z-depth-1 white w100">
+        <div class="col s12 l6 offset-l3 padding10px">
+            
+            <button class="btn-large point-flex w100   {{BotsTemplateForm.$invalid?'disabled':BotsTemplateFormObj.bottemplateid>0?'orange':'blue'}}" ng-click="SubmitBotsTemplate(BotsTemplateFormObj)" title="Create New BOTs Template"> {{BotsTemplateFormObj.bottemplateid>0?'Update':'Create'}}   </button>
+             
+        </div>
+    </div>
+        </div>

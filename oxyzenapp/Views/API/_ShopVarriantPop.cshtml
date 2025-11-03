@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+@{
+
+    int count = 0;
+}
+<div class="bottomborder_ccc padding5px">
+    <div class="f13px grey-text darken-1 mb5px">Available quantities for</div>
+@foreach (var header in Model.stockunits)
+{
+    if (count == 0)
+    {
+        <div class="f14px black-text bold">@header.StockUnitName - @header.StockUnitModel</div>
+        count = 1;
+    }
+}
+</div>
+<section class="paddinglr10px">
+    @foreach (var varrient in Model.stockunits)
+    {
+        <div class="cr_toggle f15px padding5pxtb bottomborder_ccc modal-close">
+            @if (@Model.StockUnitVariantID == @varrient.StockUnitVariantID)
+            {
+                <input type="radio" class="cr_input SelectVarriantpop" name="selectproduct_qty" Currency="@varrient.Currency_Prefix" StockUnitVariantModel="@varrient.StockUnitVariantModel" StockUnitName="@varrient.StockUnitName" VariantText="@varrient.VariantText" DiscountText="@varrient.DiscountText" VWeight="@varrient.VWeight" ListingID="@varrient.ListingID" StockUnitVariantID="@varrient.StockUnitVariantID" StockUnitID="@varrient.StockUnitID" Price="@varrient.Price" Discount="@varrient.Discount" NetPrice="@varrient.NetPrice" Taxes="@varrient.Taxes" TotalPrice="@varrient.TotalPrice" id="drop-@varrient.ListingID" checked>
+            }
+            else
+            {
+                <input type="radio" class="cr_input SelectVarriantpop" name="selectproduct_qty" Currency="@varrient.Currency_Prefix" StockUnitVariantModel="@varrient.StockUnitVariantModel" StockUnitName="@varrient.StockUnitName" VariantText="@varrient.VariantText" DiscountText="@varrient.DiscountText" VWeight="@varrient.VWeight" ListingID="@varrient.ListingID" StockUnitVariantID="@varrient.StockUnitVariantID" StockUnitID="@varrient.StockUnitID" Price="@varrient.Price" Discount="@varrient.Discount" NetPrice="@varrient.NetPrice" Taxes="@varrient.Taxes" TotalPrice="@varrient.TotalPrice" id="drop-@varrient.ListingID">
+            }
+           @if (@varrient.Price == @varrient.NetPrice)
+           {
+            <div class="cr_default"> <div class="d-block  padding5px   grey-text text-darken-1">@varrient.StockUnitVariantModel -   <span class="bold black-text">@varrient.Currency_Prefix @varrient.NetPrice </span></div></div>
+            <div class="cr_active "><div class="d-block darken-3 padding5px  grey  white-text">@varrient.StockUnitVariantModel -       <span class="bold">@varrient.Currency_Prefix @varrient.NetPrice </span></div> </div>
+           }
+           else
+           {
+            <div class="cr_default"> <div class="d-block  padding5px   grey-text text-darken-1">@varrient.StockUnitVariantModel - <s class="mr5px">@varrient.Currency_Prefix @varrient.Price </s>  <span class="bold black-text">@varrient.Currency_Prefix @varrient.NetPrice </span></div></div>
+             <div class="cr_active "><div class="d-block darken-3 padding5px  grey  white-text">@varrient.StockUnitVariantModel - <s class="mr5px">@varrient.Currency_Prefix @varrient.Price </s>  <span class="bold">@varrient.Currency_Prefix @varrient.NetPrice </span></div> </div>
+           }        
+        </div>
+    }   
+</section>

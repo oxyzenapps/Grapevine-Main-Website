@@ -1,0 +1,260 @@
+﻿<div class="grey lighten-4" ng-controller="salesNetManagerCtrl">
+
+    <div class="col s12 mt10   mlr_auto padding5px black-text bold4 f15px mb5px white">
+        <div class="d-flex alignv paddinglr5px">
+            <div class="fg1">
+                <a href="#Reminders_leadindex_watch_popup" ng-click="GetReminders('Today','',1,20)" class="modal-trigger d-flex-inline alignv waves-effect brds5px"><img src="/workplace_resfile/images/leadindex_watch_icon.png" class="box25px mw25px"></a>
+            </div>
+
+            <a href="#searchfilter" ng-click="Set_Filter_Type('Dashboard')" class="box35px modal-trigger hideonvalid mw35px circle waves-effect  blue-text ml5px"><i class="material-icons point-flex wh100">filter_alt</i></a>
+            <a href="#!" class="d-flex-inline waves-effect brds20px alignv modal-trigger mr4px" ng-click="RefreshPage()"><i class="material-icons blue-text box30px mw30px white-bg circle f25px point-flex">refresh</i></a>
+        </div>
+        <div class="d-block">
+            <div class="slideritem whitespace_nowrap DashChip">
+
+            </div>
+        </div>
+
+        <div class="d-flex alignv padding5px">
+            <div class="fg1">
+                <a href="#dashboardfilter" class="f13px whitespace_nowrap d-flex-inline waves-effect paddinglr10px brds20px alignv border1pxinherit modal-trigger"><span class="bold4 ng-binding">Today</span></a>
+            </div>
+
+            <div class="d-flex-inline alignv">
+                <a href="#!" class="material-icons heightauto box20px waves-effect circle mw20px" ng-click="add_sub_dates(-1)">chevron_left</a>
+                <span class="grey-text bold text-darken-2 mlr5px f13px ng-binding">22-Jan-2025 - 22-Jan-2025</span>
+                <a href="#!" class="material-icons heightauto box20px waves-effect circle mw20px" ng-click="add_sub_dates(1)">chevron_right</a>
+            </div>
+
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv bold4 padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/support.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">My team's workout</div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect grey lighten-4 bordertop1pxed ml5px grey-text text-darken-3 hide" tgneartarget_item="hide">
+                <!-- ngRepeat: (key, value) in crm_DashBoard_Teams_Workout | groupBy: '[projectname,projectpic]' -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/leads.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Leads
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+                <!-- ngRepeat: x in crm_DashBoard_Leads -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/activitycolor.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Activities
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                <!-- ngRepeat: x in crm_DashBoard_Activities -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/quotation.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Quotations
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                <!-- ngRepeat: x in crm_DashBoard_Quotations -->
+            </div>
+        </div>
+
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/pointme.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Bookings
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                <!-- ngRepeat: x in crm_DashBoard_Bookings -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/visitpoint.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Site Visits Expected
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                <!-- ngRepeat: x in crm_DashBoard_SiteVisitExpected -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/visitpoint.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Site Visits Completed
+                </div>
+                <span class="ml5px ng-binding"></span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                <!-- ngRepeat: x in crm_DashBoard_SiteVisit -->
+            </div>
+        </div>
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/pipelinefunnel.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Pipeline
+                </div>
+                <span class="ml5px ng-binding">12</span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+                <!-- ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="x in crm_DashBoard_PipeLine" ng-if="x.associatefeedchannelid=='0' &amp;&amp; x.associatepic=='' &amp;&amp; x.associatename=='' &amp;&amp; x.leadtagvalue!='0' &amp;&amp; x.leadtagvalue!=null">
+                    <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                        <!-- ngIf: x.projectpic!='' --><img ng-src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/577/597/Project Logo 1.jpg" ng-if="x.projectpic!=''" alt_firstleter="S" class="box40px mw40px mr10px circle ng-scope" src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/577/597/Project Logo 1.jpg"><!-- end ngIf: x.projectpic!='' -->
+                        <!-- ngIf: x.projectpic=='' -->
+                        <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Project')">
+                            Sai Krupa Valley
+                        </div>
+                        <span class="ml5px ng-binding">10</span>
+                        <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                        <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+                    </a>
+                    <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                        <!-- ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="y in crm_DashBoard_PipeLine" ng-if="y.leadtagvalue==x.leadtagvalue &amp;&amp;  y.associatename!='' &amp;&amp; y.associatename!=null">
+                            <a href="#!" class="d-flex fc_inherit   alignv padding10px">
+
+                                <!-- ngIf: y.associatepic!='' --><img ng-src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_10_14_49_623473.png" ng-if="y.associatepic!=''" alt_firstleter="D" class="box40px mw40px mr10px circle ng-scope" src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_10_14_49_623473.png"><!-- end ngIf: y.associatepic!='' -->
+                                <!-- ngIf: y.associatepic=='' -->
+                                <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Associates')">
+                                    Deepak Zalke
+                                </div>
+                                <span class="ml5px ng-binding">7</span>
+                            </a>
+                        </div><!-- end ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="y in crm_DashBoard_PipeLine" ng-if="y.leadtagvalue==x.leadtagvalue &amp;&amp;  y.associatename!='' &amp;&amp; y.associatename!=null">
+                            <a href="#!" class="d-flex fc_inherit   alignv padding10px">
+
+                                <!-- ngIf: y.associatepic!='' --><img ng-src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_21_39_30_816062.png" ng-if="y.associatepic!=''" alt_firstleter="K" class="box40px mw40px mr10px circle ng-scope" src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_21_39_30_816062.png"><!-- end ngIf: y.associatepic!='' -->
+                                <!-- ngIf: y.associatepic=='' -->
+                                <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Associates')">
+                                    Kalpesh
+                                </div>
+                                <span class="ml5px ng-binding">2</span>
+                            </a>
+                        </div><!-- end ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="y in crm_DashBoard_PipeLine" ng-if="y.leadtagvalue==x.leadtagvalue &amp;&amp;  y.associatename!='' &amp;&amp; y.associatename!=null">
+                            <a href="#!" class="d-flex fc_inherit   alignv padding10px">
+
+                                <!-- ngIf: y.associatepic!='' --><img ng-src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_18_14_50_735660.png" ng-if="y.associatepic!=''" alt_firstleter=" " class="box40px mw40px mr10px circle ng-scope" src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-21012025_18_14_50_735660.png"><!-- end ngIf: y.associatepic!='' -->
+                                <!-- ngIf: y.associatepic=='' -->
+                                <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Associates')">
+                                    Kajal Dahivalikar
+                                </div>
+                                <span class="ml5px ng-binding">1</span>
+                            </a>
+                        </div><!-- end ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine -->
+                    </div>
+                </div><!-- end ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="x in crm_DashBoard_PipeLine" ng-if="x.associatefeedchannelid=='0' &amp;&amp; x.associatepic=='' &amp;&amp; x.associatename=='' &amp;&amp; x.leadtagvalue!='0' &amp;&amp; x.leadtagvalue!=null">
+                    <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                        <!-- ngIf: x.projectpic!='' --><img ng-src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/14299/29081/WhatsApp Image 2023-04-18 at 12.06.38 PM.jpeg" ng-if="x.projectpic!=''" alt_firstleter="B" class="box40px mw40px mr10px circle ng-scope" src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/14299/29081/WhatsApp Image 2023-04-18 at 12.06.38 PM.jpeg"><!-- end ngIf: x.projectpic!='' -->
+                        <!-- ngIf: x.projectpic=='' -->
+                        <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Project')">
+                            Blue Peaks
+                        </div>
+                        <span class="ml5px ng-binding">2</span>
+                        <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                        <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+                    </a>
+                    <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                        <!-- ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="y in crm_DashBoard_PipeLine" ng-if="y.leadtagvalue==x.leadtagvalue &amp;&amp;  y.associatename!='' &amp;&amp; y.associatename!=null">
+                            <a href="#!" class="d-flex fc_inherit   alignv padding10px">
+
+                                <!-- ngIf: y.associatepic!='' --><img ng-src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-20012025_18_49_58_410331.png" ng-if="y.associatepic!=''" alt_firstleter=" " class="box40px mw40px mr10px circle ng-scope" src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-20012025_18_49_58_410331.png"><!-- end ngIf: y.associatepic!='' -->
+                                <!-- ngIf: y.associatepic=='' -->
+                                <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Pipeline','Associates')">
+                                    Vaishali Sharma
+                                </div>
+                                <span class="ml5px ng-binding">2</span>
+                            </a>
+                        </div><!-- end ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_PipeLine -->
+                    </div>
+                </div><!-- end ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_PipeLine -->
+            </div>
+        </div>
+
+        <div class="tgneartargetbox overflow_hidden borderbottom1pxed ">
+            <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                <img src="/workplace_resfile/images/icons/ruppeconversion.png" class="box30px mw30px mr20px  ">
+                <div class="fg1 text_ellipse1lines">
+                    Final Negotiation
+                </div>
+                <span class="ml5px ng-binding">1</span>
+                <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+            </a>
+            <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+                <!-- ngRepeat: x in crm_DashBoard_FinalNegotiation --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_FinalNegotiation --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="x in crm_DashBoard_FinalNegotiation" ng-if="x.associatefeedchannelid=='0' &amp;&amp; x.associatepic=='' &amp;&amp; x.associatename=='' &amp;&amp; x.leadtagvalue!='0' &amp;&amp; x.leadtagvalue!=null">
+                    <a href="#!" class="d-flex fc_inherit waves-effect alignv padding10px" tgclass="neartarget">
+                        <!-- ngIf: x.projectpic!='' --><img ng-src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/14299/29081/WhatsApp Image 2023-04-18 at 12.06.38 PM.jpeg" ng-if="x.projectpic!=''" alt_firstleter="B" class="box40px mw40px mr10px circle ng-scope" src="https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/14299/29081/WhatsApp Image 2023-04-18 at 12.06.38 PM.jpeg"><!-- end ngIf: x.projectpic!='' -->
+                        <!-- ngIf: x.projectpic=='' -->
+                        <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Final Negotiation','Project')">
+                            Blue Peaks
+                        </div>
+                        <span class="ml5px ng-binding">1</span>
+                        <span class="ml5px material-icons blue-text" tgneartarget_item="hide">expand_more</span>
+                        <span class="ml5px material-icons blue-text hide" tgneartarget_item="hide">expand_less</span>
+                    </a>
+                    <div class="upwardeffect bordertop1pxed ml5px hide" tgneartarget_item="hide">
+
+                        <!-- ngRepeat: y in crm_DashBoard_FinalNegotiation --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_FinalNegotiation --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_FinalNegotiation --><!-- ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><div class="tgneartargetbox overflow_hidden ng-scope" ng-repeat="y in crm_DashBoard_FinalNegotiation" ng-if="y.leadtagvalue==x.leadtagvalue &amp;&amp;  y.associatename!='' &amp;&amp; y.associatename!=null">
+                            <a href="#!" class="d-flex fc_inherit   alignv padding10px">
+
+                                <!-- ngIf: y.associatepic!='' --><img ng-src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-20012025_18_49_58_410331.png" ng-if="y.associatepic!=''" alt_firstleter=" " class="box40px mw40px mr10px circle ng-scope" src="https://cdn.grapevine.work/grapevine.work/Attendence/IMG-20012025_18_49_58_410331.png"><!-- end ngIf: y.associatepic!='' -->
+                                <!-- ngIf: y.associatepic=='' -->
+                                <div class="fg1 bold4 paddinglr5px text_ellipse1lines ng-binding" ng-click="GetProject_WithRecord('Final Negotiation','Associates')">
+                                    Vaishali Sharma
+                                </div>
+                                <span class="ml5px ng-binding">1</span>
+                            </a>
+                        </div><!-- end ngIf: y.leadtagvalue==x.leadtagvalue &&  y.associatename!='' && y.associatename!=null --><!-- end ngRepeat: y in crm_DashBoard_FinalNegotiation -->
+                    </div>
+                </div><!-- end ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_FinalNegotiation --><!-- ngIf: x.associatefeedchannelid=='0' && x.associatepic=='' && x.associatename=='' && x.leadtagvalue!='0' && x.leadtagvalue!=null --><!-- end ngRepeat: x in crm_DashBoard_FinalNegotiation -->
+            </div>
+        </div>
+
+    </div>
+
+
+</div>

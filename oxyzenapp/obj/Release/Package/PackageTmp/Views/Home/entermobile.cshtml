@@ -1,0 +1,125 @@
+﻿@model oxyzenapp.Models.PropertyModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="~/css/materialize.css" type="text/css" rel="stylesheet" media="screen,projection" />
+    <link href="~/css/style.css" type="text/css" rel="stylesheet" media="screen,projection" />
+    <link href="~/css/font-awesome.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <style type="text/css">
+        html
+         {
+            background: rgba(42,54,71,1);
+            background: -moz-linear-gradient(top, rgba(42,54,71,1) 0%, rgba(31,59,101,1) 77%, rgba(122,60,33,1) 100%);
+            background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(42,54,71,1)), color-stop(77%, rgba(31,59,101,1)), color-stop(100%, rgba(122,60,33,1)));
+            background: -webkit-linear-gradient(top, rgba(42,54,71,1) 0%, rgba(31,59,101,1) 77%, rgba(122,60,33,1) 100%);
+            background: -o-linear-gradient(top, rgba(42,54,71,1) 0%, rgba(31,59,101,1) 77%, rgba(122,60,33,1) 100%);
+            background: -ms-linear-gradient(top, rgba(42,54,71,1) 0%, rgba(31,59,101,1) 77%, rgba(122,60,33,1) 100%);
+            background: linear-gradient(to bottom, rgba(42,54,71,1) 0%, rgba(31,59,101,1) 77%, rgba(122,60,33,1) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#2a3647', endColorstr='#7a3c21', GradientType=0 );
+            height:100%;
+        }
+
+        .newsecondback {
+         /*background:url(../images/secondpage.png) no-repeat center center fixed;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+        top: 0;
+        left: 0;
+        bottom:0;
+        right:0;
+        margin:0 auto;
+        width: 100%;
+        z-index:9999999;*/
+        }
+
+            .newsecondback img {
+                width: 80%;
+            }
+        .headerimagehome
+         {
+            height: 160px;
+            background-image: url(../../images/header2.png);
+            background-size: 100% auto;
+            background-repeat: no-repeat;
+         }
+        .welcomemessage
+            {
+                float: right; padding: 40px 20px 0px 0px; text-align: center;
+                font-size:16px;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="width: 100%; text-align: center; position: relative;">
+            <div style="display: inline-block;">
+                <img src="~/images/oxyzenlogo.png" width="40%" height="auto" />
+            </div>
+            <div style="position: absolute; right: 15px; top: 15px">
+                <span style="color:#fff;">Login &nbsp;<i style="color:#ffd800;" class="fa fa-arrow-circle-o-right"></i></span>
+            </div>
+        </div>
+        <div class="col s12 headerimagehome">
+            <span class="welcomemessage" style="float:left; padding-left:10px;">Welcome to the World's <br />No.1 House Selling</span>
+        </div>
+    </header>
+    <div class="newsecondback">
+        <div class="row" style="margin-right: 20px; margin-left: 20px; margin-bottom: 0px;">
+            <form action="http://www.apnaweekend.com/Web/SendSMSAPI" data-ajax="true" data-ajax-method="POST" data-ajax-mode="replace" data-ajax-success="getresult" data-ajax-update="#errorsignup" id="form0" method="post">
+                <div class="row" style="margin-bottom:25px !important; margin-top:25px !important">
+                    <div class="col s12 center-align" style="color:#FFC107; font-size:18px;">
+                        Verify Your Mobile Number
+                    </div>
+                </div>
+                <div class="row" style=" margin-bottom: 0px;">
+                 
+                    <div class="col s12 center-align" style="color:#d4d3d3; font-size:16px;">
+                        Enter Your Mobile Number
+                    </div>
+                </div>
+
+                <div class="row" style=" margin-bottom: 20px;">
+                
+                    <input type="hidden" id="ApplicantID" name="ApplicantID" value="@Model.ApplicantId">
+                    <input type="hidden" id="country" name="country" value="91">
+                    <div class="col s12 singlerow rowfont" style="padding: 0px !important; margin-top:10px;">
+                        <input class="textboxnew" value="" name="mobile" required id="mobile" style="margin: 0 0 0px 0;" type="number" />
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom:20px;">
+                    <div class=" col s12">
+
+                        <input type="submit" class="waves-effect waves-light btn" value="Verify Mobile Number">
+                    </div>
+                </div>
+            
+
+
+            </form>
+        </div>
+    </div>
+
+ 
+    <script src="~/js/materialize.js"></script>
+    <script src="~/js/init.js"></script>
+    <script>
+        var getresult=function(data)
+        {
+            window.location.href = "../Home/otp?applicantid=" + $("#ApplicantID").val() + "";
+        }
+    </script>
+
+</body>
+</html>

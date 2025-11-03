@@ -1,0 +1,2981 @@
+﻿
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title></title>
+    <link href="https://fonts.googleapis.com/css?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500" rel="stylesheet">
+    <!-- <script src="https://code.jquery.com/jquery-1.12.4.js"></script>-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://gold.novabills.com/Areas/style.css" />
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js">
+    </script>
+    <script src="https://gold.novabills.com/Areas/customjs.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.4/js/select2.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.4/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="ti_header">
+        <div class="t_icon"><a href="\workplace\Index"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+        <div class="t_text">Payments/Withdrawal   <!--<span class="t_badge pull-right">#1234</span>--> </div>
+    </div>
+    <div class="placeorder">
+        <div class="container-fluid custom1">
+
+            @*<div class="flexwrap mtb8 nopaddinglrdiv padding4pxtbdiv">
+                <div class="col-xs-12 text-left fsize minorseprator "><span class="bold nowrap">Current Balence</span><div class="pull-right"><span class="bold fsize currencysymbol"></span><span class="bold fsize number" id="balance"></span></div></div>
+                @foreach (var customerPreference in Model._GetAllCustomerPreference)
+                {
+                    if (customerPreference.CreditAccepted == true)
+                    {
+                        <div class="col-xs-12 text-left fsize nextdrpbtn   minorseprator nopaddingdiv">
+                            <div class="bold nowrap col-xs-4">Credit Limit </div>
+                            <div class="col-xs-4 text-center"> <span class="badge_cus col_th bgy">   <i class="fa fa-at" aria-hidden="true"></i> @Model.FixedRatePA% per annum</span></div>
+                            <div class="col-xs-4 text-right"><span class="bold fsize currencysymbol"></span><span class="bold fsize number" id="creditlimit"></span><i class="fa fa-chevron-down colth"></i></div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-xs-12 text-left fsize    minorseprator" id="startcreditlimit"><span class="bold nowrap"> Accept Credit   </span> <div class="pull-right"><a href="#ConfirmTermsAndConditions" class="btn-sm badge_cus col_th bgy" data-toggle="modal"> Start Credit <i class="fa fa-chevron-right"></i></a></div></div>
+                    }
+                }
+                <div class="col-xs-12 customhide notpadding nopadding" style="">
+                    <div class="col-xs-12 text-left  nextdrpbtn nopaddinglr padding4pxtb lightedbg minorseprator"><span class="bold nowrap"> Credit On Vault Balances   </span> <div class="pull-right"><span class="bold  currencysymbol"></span><span class="bold " id="vaultTotal"></span><i class="fa fa-chevron-down colth"></i></div></div>
+                    <div class="col-xs-12 nopadding customhide minorseprator nopaddinglrdiv padding4pxtbdiv" id="vaultdatils">
+                        <div class="col-xs-12 text-left"><span class="nowrap">  </span> <div class="pull-right"><span class="currencysymbol"></span><span></span></div></div>
+                    </div>
+                    <div class="col-xs-12 text-left  nextdrpbtn nopaddinglr padding4pxtb lightedbg minorseprator"><span class="bold nowrap">  Credit On SIP Balances    </span> <div class="pull-right"><span class="bold  currencysymbol"></span><span class="bold " id="siptotal"></span><i class="fa fa-chevron-down colth"></i></div></div>
+                    <div class="col-xs-12 nopadding customhide minorseprator nopaddinglrdiv padding4pxtbdiv" id="sipdetails">
+                        <div class="col-xs-12 text-left"><span class="nowrap">  </span> <div class="pull-right"><span class="currencysymbol"></span><span></span></div></div>
+                    </div>
+                    <div class="col-xs-12 text-left   nopaddinglr padding4pxtb lightedbg minorseprator"><span class="bold nowrap">Net Loans    </span> <div class="pull-right">  <span class="bold  currencysymbol"></span><span class="bold " id="Netloans"></span></div></div>
+                </div>
+                <div class="col-xs-12 text-left fsize minorseprator"><span class="bold nowrap">Available Funds</span><div class="pull-right"><span class="bold fsize currencysymbol"></span><span class="bold fsize number" id="totalfunds"></span></div></div>
+            </div>*@
+
+            <div class="fullwidth tcenter mt10">
+                <ul class="boxradio">
+                    <li class="brleft">
+                        <input type="radio" class="GetButtonSelected" name="a" id="addfund" checked>
+                        <span>Add</span>
+                    </li>
+                    <li>
+                        <input type="radio" class="GetButtonSelected" id="refund" name="a" disabled>
+                        <span>Withdraw</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="flexwrap mtb8 nopaddingdiv">
+                <div class="col-xs-6 boldme" id="You_Pay_Now">  You Pay Now</div>
+                <div class="col-xs-6 text-right mtb8">
+                    <div class="input-group">
+                        <span class="input-group-addon"> <i class="fa fa-inr"></i> </span>
+                        <input type="text" class="form-control bold custominput" id="you_Pay_amount">
+                    </div>
+                </div>
+            </div>
+            @*<div class="row cutom_section sepratorfordrp " id="payment_section">
+                <div class="row valign nextdrpbtn   nopaddingdiv rowinput drponlyone checked">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck" name="as" id="cards" SelectionType="Card"></div>
+                    <div class="col-xs-5 text-left">Cards</div>
+                    <div class="col-xs-6 text-right"> <a href="#mysavedcards" data-toggle="modal" class="navalink"> Saved Cards <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg" id="cardsdiv">
+                    @foreach (var DefaultCard in Model._DefaultBankCard)
+                    {
+                        <div class="row">
+                            <dib class="col-xs-12 mtb12">
+                                <div class="mybankcard visacard card_saved_state cardselected" contactcardsid="@DefaultCard.ContactCardsID">
+                                    <div class="valign nopaddingdiv flexwrap">
+                                        <div class="col-xs-12">
+                                            <div class="inputbox">
+                                                <input type="text" class="form-control NameOfCardHolder" value="@DefaultCard.NameonCard" id="nickname1" required="">
+                                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="inputbox cardnumberinput">
+                                                <input type="text" class="form-control CardNumber" value="@DefaultCard.CardNumber" required="">
+                                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 mtb6"></div>
+                                        <div class="col-xs-6">Card Expiry</div>
+                                        <div class="col-xs-6 text-right ">
+                                            <span class="bankselect">
+                                                <select id="card_month1" class="ExpiryMonth">
+                                                    <option value="0">MM</option>
+                                                    @for (int i = 1; i <= 12; i++)
+                                                    {
+
+                                                        if (DefaultCard.CardMonth == i)
+                                                        {
+                                                            <option value="@DefaultCard.CardMonth" selected="selected">@DefaultCard.CardMonth</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@i">@i</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </span>
+                                            <span class="bankselect">
+                                                <select id="select_year1" class="ExpiryYear">
+                                                    <option value="0">Year</option>
+                                                    @for (int i = 2014; i <= 2028; i++)
+                                                    {
+
+                                                        if (DefaultCard.CardYear == i)
+                                                        {
+                                                            <option value="@DefaultCard.CardYear" selected="selected">@DefaultCard.CardYear</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@i">@i</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 mtb12 text-right">
+                                            <input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">
+                                            <img class="bankcardlogo" src="">
+                                        </div>
+                                        <div class="col-xs-12 minorseprator"></div>
+                                        <div class="col-xs-12 mtb12 text-center hidenon_edit">
+                                            <a href="#!" class="navalink4 mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                                            <a href="#!" class="navalink2 edit_mode_toggle"> Discard</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </dib>
+                        </div>
+                    }
+                </div>
+                <div class="row nextdrpbtn drponlyone valign nopaddingdiv rowinput drponlyone">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck" name="as" id="banks" SelectionType="Banks"></div>
+                    <div class="col-xs-5 text-left">Net Banking</div>
+                    <div class="col-xs-6 text-right"> <a href="#mybankdetail" data-toggle="modal" class="navalink"> Select Bank <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg" id="Banksdiv">
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">
+                        </div>
+                        @foreach (var DefaultBankID in Model._DefaultPaymentBanks)
+                        {
+                            <div class="bankinformtion bankselected">
+                                <img src="@DefaultBankID.BankLogo" class="bankimage">
+                                <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i> @DefaultBankID.BankLongName</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row valign nextdrpbtn nopaddingdiv rowinput drponlyone ">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck PaymentUPI" name="as" id="PaymentUPI" SelectionType="upi" Transactiontype="UPI"></div>
+                    <div class="col-xs-5 text-left">BHIM UPI</div>
+                    <div class="col-xs-6 text-right"> <a href="#upilist" data-toggle="modal" class="navalink">Select UPI <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg Paymentupidiv" style="display:none;" id="Paymentupidiv">
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">             
+                        </div>
+                        <div class="seprator"></div>
+                        <div class="AllUPIAccountsdefault" id="AllUPIAccountsdefault">
+                            <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                <div class="col-xs-12 bold col_th nopadding  text-left">UPI No. <span class="pull-right">127</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row valign nextdrpbtn nopaddingdiv rowinput drponlyone">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck PaymentWallet" name="as" id="PaymentWallet" Transactiontype="Wallet"></div>
+                    <div class="col-xs-5 text-left">Wallet </div>
+                    <div class="col-xs-6 text-right"> <a href="#walletlist" data-toggle="modal" class="navalink">Select Wallet <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg  PaymentWalletdiv" style="display: none;" id="PaymentWalletdiv">
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">
+             
+                        </div>
+                        <div class="seprator"></div>
+                        <div class="ALLWalletAccountsDefault" id="ALLWalletAccounts">
+                            <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                <div class="col-xs-12 bold col_th nopadding  text-left">Wallet No.<span class="pull-right">127</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row  drponlyone valign nopaddingdiv rowinput drponlyone hidden">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck" name="as" id="Bhugol"></div>
+                    <div class="col-xs-5 text-left" id="CreditCompanyname"></div>
+                    <div class="col-xs-6 text-right membership hidden"> <a href="\Dashboard\Open_Bhugol_Credit\" class="navalink"> Open Account <i class="fa fa-chevron-down"></i></a></div>
+                    <div class="col-xs-6 text-right openacount"> <a href="#!" class="navalink" id="Bhugold_Membership"> </a></div>
+                </div>
+                <div class="row nextdrpbtn valign nopaddingdiv rowinput drponlyone">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck" name="as" id="rtgs" SelectionType="rtgs"></div>
+                    <div class="col-xs-5 text-left">RTGS/NEFT UTR Number</div>
+                    <div class="col-xs-6 text-right"><a href="#RTGSBANKS" data-toggle="modal" class="navalink"> Select Bank <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg" id="rtgsdiv">
+                    <div class="container-fluid custom1 mtb8">
+                        @foreach (var Defailtrtgsbank in Model._DefaultRtgsPaymentBanks)
+                        {
+                            <div class="bankinformtion bankselected">
+                                <img src="@Defailtrtgsbank.BankLogo" class="bankimage">
+                                <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i> @Defailtrtgsbank.BankLongName</div>
+                            </div>
+                        }
+                        <div class="row valign mtb8">
+                            <div class="col-xs-12">
+                                <input type="text" class="form-control custominput" placeholder="UTR No." style="text-align:right" id="Ur_Number">
+                            </div>
+                        </div>
+                        <div class="row valign mtb8">
+                        </div>
+
+                        <div class="seprator"></div>
+                    </div>
+                </div>
+
+            </div>*@
+            @*<div class="row cutom_section hidden sepratorfordrp" id="withdrawsection">
+                <div class="row valign nextdrpbtn nopaddingdiv rowinput drponlyone ">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck PaymentUPI" name="as" id="cards" SelectionType="upi" Transactiontype="UPI"></div>
+                    <div class="col-xs-5 text-left">BHIM UPI</div>
+                    <div class="col-xs-6 text-right"> <a href="#upilist" data-toggle="modal" class="navalink">Select UPI <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg Paymentupidiv" style="display: none;">
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">
+             
+                        </div>
+                        <div class="seprator"></div>
+                        <div class="AllUPIAccountsdefault" id="AllUPIAccounts">
+                            <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                <div class="col-xs-12 bold col_th nopadding  text-left">UPI No. <span class="pull-right">127</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row nextdrpbtn valign nopaddingdiv rowinput drponlyone">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck" name="as" id="TranferBank" Transactiontype="Bank"></div>
+                    <div class="col-xs-5 text-left">Bank Transfer</div>
+                    <div class="col-xs-6 text-right"> <a href="#BankList" data-toggle="modal" class="navalink"> Select Account <i class="fa fa-chevron-down"></i></a></div>
+                </div>
+                <div class="customhide whitebg" style="display: none;" id="TranferBankdiv">
+
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">
+                            <div class="col-xs-6 bold"><span class="col_th"><i class="fa fa-university" aria-hidden="true"></i> Bank Account</span></div>
+         
+                        </div>
+                        <div class="seprator"></div>
+                        <div class="bank_info_Default">
+                            <div class="bankinformtion bankselected">
+                                <img src="https://s3.ap-south-1.amazonaws.com/ode.oxyzen/Bank/IMG_BankLogo/ANDHRA BANK.jpg" class="bankimage">
+                                <div class="col-xs-4">
+                                    <small>Account Type</small>
+                                    <div class="boldme">general</div>
+                                </div>
+                                <div class="col-xs-8 text-right">
+                                    <small>  Bank Account No</small>
+                                    <div class="boldme">1212121212212122121</div>
+                                </div>
+                                <div class="col-xs-12 " style="border-top 1px solid #ccc;margin-top 8px;">
+                                    <small class="underline"> Bank Branch Address </small>
+                                    <div class=""> Ahjgkj sdfhkjsdh sjdfjk hdskjds gkhjdksf gkdhsgkh dkfgkdsghkljdsfhdslfh gdlksjg dsgjhkljdsf hgksdjgh dskjf gdks gkdgjlds fgkd fkjshdlkjh gkds jgdsflg dsk jhgklds g</div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row valign nextdrpbtn nopaddingdiv rowinput drponlyone">
+                    <div class="col-xs-1"><input type="radio" class="radiocustom rowinputck PaymentWallet" name="as" id="cards" Transactiontype="Wallet"></div>
+                    <div class="col-xs-5 text-left">Wallet </div>
+                    <div class="col-xs-6 text-right"> <a href="#walletlist" data-toggle="modal" class="navalink">Select Wallet <i class="fa fa-chevron-right"></i></a></div>
+                </div>
+                <div class="customhide whitebg PaymentWalletdiv" style="display: none;">
+                    <div class="container-fluid custom1 mtb8">
+                        <div class="row valign mtb8">                   
+                        </div>
+                        <div class="seprator"></div>
+                        <div class="ALLWalletAccountsDefault" id="ALLWalletAccounts">
+                            <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                <div class="col-xs-12 bold col_th nopadding  text-left">Wallet No.<span class="pull-right">127</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>*@
+            <div class="row mtb8">
+                <div class="col-xs-12 mtb8 text-center">
+                    <a href="#!" class="fillbtn" id="Process_Payment">PROCEED WITH PAYMENT</a>
+                    <a href="#!" class="fillbtn hidden" id="Process_Refunds">PROCEED WITH WIHDRAWAL </a><br>
+                    <a href="/main/homepage" class="navalink4 mtb12 "> Cancel </a>
+                </div>
+                <br>  <br>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <h5 class="col_th underline bold">  Account Details for RTGS/NEFT:</h5>
+                </div>
+            </div>
+            <div class="row cutom_section nopaddingdiv">
+                <div class="col-xs-12 text-justify" id="companyName">
+                </div>
+                <div class="col-xs-6 text-left">Bank Name</div>
+                <div class="col-xs-6 text-right"> <span class="bold" id="bank_name"></span></div>
+                <div class="col-xs-6 text-left">IFS Code</div>
+                <div class="col-xs-6 text-right"><span class="bold" id="ifsccode"></span></div>
+                <div class="col-xs-6 text-left">Account Number</div>
+                <div class="col-xs-6 text-right"> <span class="bold" id="bankaccount"></span></div>
+                <div class="col-xs-6 text-left">Branch</div>
+                <div class="col-xs-6 text-right"> <span class="bold" id="branch"></span></div>
+            </div>
+        </div>
+    </div>
+    @*<div class="modal fade in" id="ConfirmTermsAndConditions" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent slideeup  maxheight99 relative">
+                <div class="col-xs-12 btn edededbg positionstickytop0">
+                    <div class="row valign">
+                        <div class="col-xs-9 boldme text-left"><i class="fa fa-list-ol" aria-hidden="true"></i> <span id="policyHeader">Credit Terms &amp; Conditions </span>  </div>
+                        <div class="col-xs-3 text-right"><a href="#!" class="btn btn-danger btn-sm" data-dismiss="modal"><i class="fa fa-times"></i></a> </div>
+                    </div>
+                </div>
+                <div class="mtb12">
+                    <div class="col-xs-12">
+                        <div class="minorseprator mtb8"></div>
+                        <ul class="listdrp block-im" id="Policydetails"><li>I, @Model.Customername, hereby agree to <u> avail credit</u>, currently charges an interest of <u> @Model.FixedRatePA % p.a.</u>, by pledging/hypothecating my assets such as bullion (Gold, Silver, Platinum), Diamonds and Colour stones, <u>lying in vault with you and also in SIP schemes</u> with respective banks, NBFCs and Credit Societies. I understand that amount of credit varies based on asset type. </li><li>I, have clearly understood that credit to me is in the form of <u>overdraft account</u> and <u>Zero Processing Fee</u> has been charged to me. Applicable interest will be calculated and added to my account at the end of every month and Interest is applicable <u>only on the amount used.</u></li><li>In case, market rates<u> move downs <u /> standard credit margin for an asset type is <u>reduced by over 5%</u>, I will either <u>bring in money</u> to <u>reduce credit margin gap</u> or <u>sale part/full assets</u> to bring the margin requirements in line. In case, I fail to take either of these actions despite alerts, calls or any other communications from you, <u> authorize you to sale in parts or full</u> my <u>assets pledged</u> with you to recover the risk margin and reduce the gap.</li></ul>
+                    </div>
+                    <div class="col-xs-12 text-center positionstickybottom0">
+                        <label class="checkbox_custom">
+                            <input type="checkbox" id="conditionchecked">
+                            <span class="fa fa-check">
+                            </span>   I, once again confirm the above and authorize you to start credit to my account.
+                        </label>
+                        <a href="#!" data-dismiss="modal" class="fillbtn  mtb12 clickforcreditterms"> Start Credit</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>*@
+    <div class="modal fade" id="addbankinformation_add_new_bank" role="dialog" data-keyboard="false" data-backdrop="false" style="display: none;">
+        @*<button type="button" class="clbtn" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span></button>*@
+
+        <div class="modalbody">
+            <div class="modalcontent slideeup maxheight99">
+
+                <div class="col-xs-12 btn edededbg positionstickytop0">
+                    <div class="row valign">
+                        <div class="col-xs-9 boldme text-left"><i class="fa fa-university" aria-hidden="true"></i> Add New Bank Account </div>
+                        <div class="col-xs-3 text-right"><a href="#!" class="btn btn-danger btn-sm" data-dismiss="modal"><i class="fa fa-times"></i></a> </div>
+                    </div>
+
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+
+
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+
+                                <div class="row mtb8 nopaddingdiv flexwrap">
+
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"> <i class="fa fa-user" aria-hidden="true"></i></span><span class="select_cus cusselect2"><select class="select4" id="bank_name_for_account"><option></option></select></span><div class="mak_title">Bank Name</div></div></div>
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"><i class="fa fa-key" aria-hidden="true"></i></span><span class="select_cus cusselect2"><select class="select4" id="bank_Ifsc_code"><option></option></select></span> <div class="mak_title">IFSC code</div></div></div>
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"><i class="fa fa-key" aria-hidden="true"></i></span><input type="text" class="form-control" id="Branch_Code"><div class="mak_title">Branch </div></div></div>
+
+
+                                    <div class="col-xs-12 ">
+                                        <div class="input-group matlikeinput">
+                                            <span class="input-group-addon"><i class="fa fa-gg" aria-hidden="true"></i></span><span class="select_cus">
+                                                <select id="Account_Type">
+                                                    <option value="0">Select Type of Accoount</option>
+                                                    <option value="5" selected>Saving</option>
+                                                    <option value="4">Fixed Deposit</option>
+                                                    <option value="2">Overdraft</option>
+                                                    <option value="3">Term Loan</option>
+                                                    <option value="1">Current</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"> <i class="fa fa-ticket" aria-hidden="true"></i> </span><input type="number" class="form-control" id="Account_Number"><div class="mak_title">Account Number</div></div></div>
+
+                                    <div class="col-xs-12 text-center minorseprator mtb8"></div>
+                                    <div class="col-xs-12 text-center mtb8 ">
+
+                                        <a href="#!" class="fillbtn mtb8 Save_Bank" data-dismiss="modal">Add Account</a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+                <!--   ..................................................-->
+                <!--   ..................................................-->
+                <!--   ..................................................-->
+
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal fade" id="editbank" role="dialog" data-keyboard="false" data-backdrop="false" style="display: none;">
+
+        <div class="modalbody">
+            <div class="modalcontent slideeup maxheight99">
+
+                <div class="col-xs-12 btn edededbg positionstickytop0">
+                    <div class="row valign">
+                        <div class="col-xs-9 boldme text-left"><i class="fa fa-university" aria-hidden="true"></i> EditBank  </div>
+                        <div class="col-xs-3 text-right"><a href="#!" class="btn btn-danger btn-sm" data-dismiss="modal"><i class="fa fa-times"></i></a> </div>
+                    </div>
+
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+
+
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="row mtb8 nopaddingdiv flexwrap">
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"> <i class="fa fa-user" aria-hidden="true"></i></span><span class="select_cus cusselect2"><select class="select4" id="bank_name_for_account1"><option></option></select></span><div class="mak_title">Bank Name</div></div></div>
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"><i class="fa fa-key" aria-hidden="true"></i></span><span class="select_cus cusselect2"><select class="select4" id="bank_Ifsc_code1"><option></option></select></span> <div class="mak_title">IFSC code</div></div></div>
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"><i class="fa fa-key" aria-hidden="true"></i></span><input type="text" class="form-control" id="Branch_Code1"><div class="mak_title">Branch </div></div></div>
+
+                                    <div class="col-xs-12 ">
+                                        <div class="input-group matlikeinput">
+                                            <span class="input-group-addon"><i class="fa fa-gg" aria-hidden="true"></i></span><span class="select_cus">
+                                                <select id="Account_Type1">
+                                                    <option value="0">Select Type of Accoount</option>
+                                                    <option value="5">Saving</option>
+                                                    <option value="4">Fixed Deposit</option>
+                                                    <option value="2">Overdraft</option>
+                                                    <option value="3">Term Loan</option>
+                                                    <option value="1">Current</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput"><span class="input-group-addon"> <i class="fa fa-ticket" aria-hidden="true"></i> </span><input type="number" class="form-control" id="Account_Number1"><div class="mak_title">Account Number</div></div></div>
+
+                                    <div class="col-xs-12 text-center minorseprator mtb8"></div>
+                                    <div class="col-xs-12 text-center mtb8 ">
+
+                                        <a href="#!" class="fillbtn mtb8 editbanks" data-dismiss="modal">Update Bank Account</a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+                <!--   ..................................................-->
+                <!--   ..................................................-->
+                <!--   ..................................................-->
+
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal fade in" id="Message_Model" role="dialog" data-keyboard="false" data-backdrop="false" style="padding-left: 0px;">
+
+        <div class="modalbody">
+            <div class="modalcontent slideeup">
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="row mtb8 nopaddingdiv">
+                                    <div class="col-xs-12">
+                                        <div class="alert alert-info message ">
+
+                                            fghfhgjhgfj fghfgjh ffgjhgf j fghidfhgiod i hfgkdgkdhgi ghk dsghkdf hikjh gkdsjg h
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 text-center">
+                                        <a class="fillbtn btn messagedone" href="#!" data-dismiss="modal">OK</a>
+
+                                        </a>
+                                    </div>
+
+
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <!--   ..................................................-->
+                        <!--   ..................................................-->
+                        <!--   ..................................................-->
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade in" id="Payment_Selection" role="dialog" data-keyboard="false" data-backdrop="false" style="padding-left: 0px;">
+        <div class="modalbody">
+            <div class="modalcontent slideeup">
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="row mtb8 nopaddingdiv">
+                                    <div class="col-xs-12">
+                                        <div class="alert alert-info message w100 alert-dismissible">
+
+                                            Please Select Payment Mode
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 text-center">
+                                        <a class="fillbtn btn messagedone" href="#!" data-dismiss="modal">OK</a>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade in Thank_For_Refunds" id="Thank_For_Refunds" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent scaleup bg_4ec545im max-height100 overflow-hidden">
+                <div class="custom_card">
+                    <div class="iconsection">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJIDuBmWW9xmPWrXcLDP6XMqNg7Wk_SRQ7W4WKBcW_NLaN39jg" />
+                    </div>
+                    <div class="cardbody text-center">
+                        <i class="fa fa-thumbs-up likede" aria-hidden="true"></i><br>
+                        <h5><u> Thanks You</u></h5>
+                        <div class="">
+                            We have received your withdrawal
+                        </div>
+
+                        <br>
+                        <div class="well">  <b>Your withdrawal No.</b> <div id="Payments_no"></div><b> is being Under processed  </b></div>
+
+                    </div>
+                    <div class="cardfooter text-center">
+                        <a href="#!" data-dismiss="modal" class="stylistbtn lightgreenstyle" id="Payment_Refund_Model">  <i class="fa fa-smile-o styicon" aria-hidden="true"></i> Continue</a>
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade sliderdiv in" id="upilist" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+
+                    <div class="t_text text-capitilize text-center-im"> UPI </div>
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="col-xs-6 text-right mtb8"></div>
+                        <div class="col-xs-6 text-right mtb8"><a href="#bhimupiadd" data-toggle="modal" class="navalink4 "><i class="fa fa-plus" aria-hidden="true"></i> Add</a></div>
+                        <div class="col-xs-12">
+                            <div class="row whitebg">
+                                <div class="col-xs-12 ">
+                                    <div class="AllUPIAccounts" id="AllUPIAccounts">
+                                        <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                            <div class="col-xs-12 bold col_th nopadding  text-left">UPI No. <span class="pull-right">127</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade sliderdiv  in" id="bhimupiadd" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent ">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im"> BHIM UPI</div>
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="row mtb8 nopaddingdiv flexwrap">
+                                    @*<div class="col-xs-12 "><div class="input-group matlikeinput active"><span class="input-group-addon"> <i class="fa fa-user" aria-hidden="true"></i></span><input type="text" class="form-control" id="UPIIDNumber"><div class="mak_title">UPI ID</div></div></div>*@
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput active"><span class="input-group-addon"> <i class="fa fa-map-signs" aria-hidden="true"></i> </span><input type="text" class="form-control" id="UPIVirtualAddress"><div class="mak_title">UPI Virtual  Address</div></div></div>
+                                    <div class="col-xs-12 text-center minorseprator mtb8"></div>
+                                    <div class="col-xs-12 text-center mtb8 ">
+                                        <a href="#!" class="fillbtn mtb8 SaveUPIValues" data-dismiss="modal">Add UPI</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade sliderdiv in" id="walletlist" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im">Wallet </div>
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="col-xs-6 text-right mtb8"></div>
+                                <div class="col-xs-6 text-right mtb8"><a href="#walletadd" data-toggle="modal" class="navalink4 "><i class="fa fa-plus" aria-hidden="true"></i> Add</a></div>
+                                <div class="col-xs-12 ">
+                                    <div class="ALLWalletAccounts" id="ALLWalletAccounts">
+                                        <div class="valign edededbg padding4px mtb8 lightboxclick clickforcard" contactcardsid="1059">
+                                            <div class="col-xs-12 bold col_th nopadding  text-left">UPI No. <span class="pull-right">127</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade  sliderdiv in" id="walletadd" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="col-xs-12 btn edededbg positionstickytop0">
+                    <div class="ti_header">
+                        <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                        <div class="t_text text-capitilize text-center-im"> Wallet</div>
+                    </div>
+
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="row mtb8 nopaddingdiv flexwrap">
+                                    <div class="col-xs-12 mtb8">Wallet Networks</div>
+                                    <div class="col-xs-12">
+                                        <div class="row mtb8">
+                                            <div class="col-xs-3">
+                                                <div class="sharemedia">
+                                                    <input type="radio" name="social" class="networktype" id="2type" value="2">
+                                                    <span class="checkmark"></span>
+                                                    <img src="https://image.flaticon.com/icons/svg/825/825454.svg">
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-3">
+                                                <div class="sharemedia">
+                                                    <input type="radio" name="social" class="networktype" id="3type" value="3">
+                                                    <span class="checkmark"></span>
+                                                    <img src="https://promocodeclub.com/wp-content/uploads/2017/04/PhonePe-Wallet-Offers-PCC.jpg">
+                                                </div>
+                                            </div>
+                                            <div class="col-xs-3">
+                                                <div class="sharemedia">
+                                                    <input type="radio" name="social" class="networktype" id="1type" value="1">
+                                                    <span class="checkmark"></span>
+                                                    <img src="https://s3-us-west-2.amazonaws.com/medici-prod/companies/images/000/011/153/thumb/wepoSf9Y_400x400.jpg?1562064189">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 "><div class="input-group matlikeinput active"><span class="input-group-addon"> <i class="fa fa-link" aria-hidden="true"></i> </span><input type="number" class="form-control" id="WalletMobileNumber"><div class="mak_title">Linked MObile No. </div></div></div>
+                                    <div class="col-xs-12 text-center minorseprator mtb8"></div>
+                                    <div class="col-xs-12 text-center mtb8 ">
+                                        <a href="#!" class="fillbtn mtb8 AddWallet" data-dismiss="modal">Add Wallet</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade sliderdiv in" id="BankList" role="dialog" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im">Banks </div>
+                </div>
+                <div class="mtb5div flexwrap">
+                    <div class="col-xs-12">
+                        <div class="row whitebg">
+                            <div class="col-xs-12 ">
+                                <div class="col-xs-6 text-right mtb8"></div>
+                                <div class="col-xs-6 text-right mtb8"><a href="#bankdetail_pay" class="navalink4" data-toggle="modal"><i class="fa fa-plus" aria-hidden="true"></i> Add</a></div>
+                                <div class="col-xs-12 nopadding">
+                                    <div class="bank_info"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*<div class="modal fade sliderdiv in" id="mysavedcards" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im">My Cards </div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12 text-right mtb8">
+                            <a href="#addnewcard" data-toggle="modal" class="navalink4"> + Add Card </a>
+                        </div>
+                        <div class="col-xs-12 valign flexwrap">
+                            @foreach (var CustomerCards in Model._Applicant_Cards)
+                            {
+                                <div class="mybankcard visacard card_saved_state SaveforCustomerPreference" ContactCardsID="@CustomerCards.ContactCardsID">
+                                    <div class="valign nopaddingdiv flexwrap">
+                                        <div class="col-xs-12 text-right show_saved_state">
+                                            <div class="iconlinkgroup">
+                                                <a href="#!" class="edit_mode_toggle UpdateCustomerCard" ContactCardsID="@CustomerCards.ContactCardsID"><i class="fa fa-edit"></i></a>
+                                                <a href="#!" class="delete_card" ContactCardsID="@CustomerCards.ContactCardsID"><i class="fa fa-trash-o"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="inputbox">
+                                                <input type="text" class="form-control NameOfCardHolder" value="@CustomerCards.NameonCard" id="nickname1" required>
+                                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="inputbox cardnumberinput">
+                                                <input type="text" class="form-control CardNumber" value="@CustomerCards.CardNumber" required>
+                                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 mtb6"></div>
+                                        <div class="col-xs-6">Card Expiry</div>
+                                        <div class="col-xs-6 text-right ">
+                                            <span class="bankselect">
+                                                <select id="card_month1" class="ExpiryMonth">
+                                                    <option value="0">MM</option>
+                                                    @for (int i = 1; i <= 12; i++)
+                                                    {
+
+                                                        if (CustomerCards.CardMonth == i)
+                                                        {
+                                                            <option value="@CustomerCards.CardMonth" selected="selected">@CustomerCards.CardMonth</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@i">@i</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </span>
+                                            <span class="bankselect">
+                                                <select id="select_year1" class="ExpiryYear">
+                                                    <option value="0">Year</option>
+                                                    @for (int i = 2014; i <= 2028; i++)
+                                                    {
+
+                                                        if (CustomerCards.CardYear == i)
+                                                        {
+                                                            <option value="@CustomerCards.CardYear" selected="selected">@CustomerCards.CardYear</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@i">@i</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 mtb12 text-right">
+
+                                            <img class="bankcardlogo" src="@CustomerCards.CardNetworkLogo">
+                                        </div>
+                                        <div class="col-xs-12 minorseprator"></div>
+                                        <div class="col-xs-12 mtb12 text-center hidenon_edit">
+                                            <a href="#!" class="navalink4 mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                                            <a href="#!" class="navalink2 edit_mode_toggle"> Discard</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+    <div class="modal fade sliderdiv in" id="addnewcard" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im"> Add New Card </div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12 text-right mtb8">
+                        </div>
+                        <div class="col-xs-12 valign flexwrap">
+                            <div class="mybankcard visacard card_edit_state simplecard  max-width-auto notselected">
+                                <div class="valign nopaddingdiv flexwrap">
+                                    <div class="row mtb8 nopaddingdiv flexwrap">
+                                        <div class="col-xs-12">We Accept</div>
+                                        <div class="col-xs-2" id="visacard"><img src="/workplace_resfile/images/transparent_img.png" @*src="/Areas/images/visalogo.gif"*@ class="img35icon vam"></div>
+                                        <div class="col-xs-2" id="mastercard"><img src="https://cdn.mos.cms.futurecdn.net/H3evjLMg9aGDBbaEw9EF2m-320-80.jpg" class="img35icon vam"></div>
+                                        <div class="col-xs-2" id="rupaycard"><img src="http://www.medianama.com/wp-content/uploads/rupay.jpg" class="img35icon vam"></div>
+                                        <div class="col-xs-12 mb8"></div>
+                                        <div class="col-xs-12 text-right show_saved_state">
+                                            <div class="iconlinkgroup">
+                                                <a href="#!" class="edit_mode_toggle"><i class="fa fa-edit"></i></a>
+                                                <a href="#!"><i class="fa fa-trash-o"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 hidenon_edit">
+                                            <div class="inputbox">
+                                                <input type="text" class="form-control validatefield" required id="CardHolderName">
+                                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="inputbox cardnumberinput ">
+                                                <input type="number" class="form-control CardValidation validatefield" required id="CustomerCardNumber">
+                                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                                <lable class="validmsg"> </lable>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6">Card Expiry</div>
+                                        <div class="col-xs-6 text-right ">
+                                            <span class="bankselect ">
+                                                <select clas="validatefield" id="CardSelectedMonth">
+                                                    <option value="0">MM</option>
+                                                    <option value="1">01</option>
+                                                    <option value="2">02</option>
+                                                    <option value="3">03</option>
+                                                    <option value="4">04</option>
+                                                    <option value="5">05</option>
+                                                    <option value="6">06</option>
+                                                    <option value="7">07</option>
+                                                    <option value="8">08</option>
+                                                    <option value="9">09</option>
+                                                    <option value="10">10</option>
+                                                    <option value="11">11</option>
+                                                    <option value="11">12</option>
+                                                </select>
+                                            </span>
+                                            <span class="bankselect">
+                                                <select class="validatefield" id="CardSelectedYear">
+                                                    <option value="0">YY</option>
+                                                    <option value="2019">2019</option>
+                                                    <option value="2020">2020</option>
+                                                    <option value="2021">2021</option>
+                                                    <option value="2022">2022</option>
+                                                    <option value="2023">2023</option>
+                                                    <option value="2024">2024</option>
+                                                    <option value="2025">2025c</option>
+                                                    <option value="2026">2026</option>
+                                                    <option value="2027">2027</option>
+                                                    <option value="2028">2028</option>
+                                                    <option value="2029">2029</option>
+                                                    <option value="2030">2030</option>
+                                                    <option value="2031">2031</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 mtb12 text-right">    </div>
+                                        <div class="col-xs-12 minorseprator"></div>
+                                        <div class="col-xs-12 mtb12 text-center hidenon_edit">
+                                            <a href="#!" class="navalink4 mtb8 hidden Save_Card"> Add Card </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*<div class="modal fade sliderdiv in" id="RTGSBANKS" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im">My Bank</div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12 text-right mtb8">
+                        </div>
+                        <div class="col-xs-12 valign flexwrap">
+                            @foreach (var RTGSBanks in Model._Get_RTGSbanks)
+                            {
+                                <div class="bankinformtion select-dropdown defaultbankforrtgs " BankID="@RTGSBanks.BankID">
+                                    <img src="@RTGSBanks.BankLogo" class="bankimage">
+                                    <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i> @RTGSBanks.BankLongName</div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+    <div class="modal fade sliderdiv in" id="addnewbank" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im"> Add New Bank </div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12 text-right mtb8">
+                        </div>
+                        <div class="col-xs-12 valign flexwrap">
+                            <div class="mybankcard visacard card_edit_state simplecard  max-width-auto notselected">
+                                <div class="valign nopaddingdiv flexwrap">
+                                    <div class="row mtb8 nopaddingdiv flexwrap">
+                                        <div class="col-xs-12">We Accept</div>
+                                        <div class="col-xs-2" id="visacard"><img src="/workplace_resfile/images/transparent_img.png" @*src="/Areas/images/visalogo.gif"*@ class="img35icon vam"></div>
+                                        <div class="col-xs-2" id="mastercard"><img src="https://cdn.mos.cms.futurecdn.net/H3evjLMg9aGDBbaEw9EF2m-320-80.jpg" class="img35icon vam"></div>
+                                        <div class="col-xs-2" id="rupaycard"><img src="http://www.medianama.com/wp-content/uploads/rupay.jpg" class="img35icon vam"></div>
+                                        <div class="col-xs-12 mb8"></div>
+                                        <div class="col-xs-12 text-right show_saved_state">
+                                            <div class="iconlinkgroup">
+                                                <a href="#!" class="edit_mode_toggle"><i class="fa fa-edit"></i></a>
+                                                <a href="#!"><i class="fa fa-trash-o"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 hidenon_edit">
+                                            <div class="inputbox">
+                                                <input type="text" class="form-control validatefield" required id="CardHolderName">
+                                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="inputbox cardnumberinput ">
+                                                <input type="number" class="form-control CardValidation validatefield" required id="CustomerCardNumber">
+                                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                                <lable class="validmsg"> </lable>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-6">Card Expiry</div>
+                                        <div class="col-xs-6 text-right ">
+                                            <span class="bankselect ">
+                                                <select clas="validatefield" id="CardSelectedMonth">
+                                                    <option value="0">MM</option>
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+                                                    <option value="4">4</option>
+                                                    <option value="5">5</option>
+                                                    <option value="6">6</option>
+                                                    <option value="7">7</option>
+                                                    <option value="8">8</option>
+                                                    <option value="9">9</option>
+                                                    <option value="10">10</option>
+                                                    <option value="11">11</option>
+                                                    <option value="11">12</option>
+                                                </select>
+                                            </span>
+                                            <span class="bankselect">
+                                                <select class="validatefield" id="CardSelectedYear">
+                                                    <option value="0">YY</option>
+                                                    <option value="2019">2019</option>
+                                                    <option value="2020">2020</option>
+                                                    <option value="2021">2021</option>
+                                                    <option value="2022">2022</option>
+                                                    <option value="2023">2023</option>
+                                                    <option value="2024">2024</option>
+                                                    <option value="2025">20251</option>
+                                                    <option value="2026">2026</option>
+                                                    <option value="2027">2027</option>
+                                                    <option value="2028">2028</option>
+                                                    <option value="2029">2029</option>
+                                                    <option value="2030">2030</option>
+                                                    <option value="2031">2031</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                        <div class="col-xs-12 mtb12 text-right">    </div>
+                                        <div class="col-xs-12 minorseprator"></div>
+                                        <div class="col-xs-12 mtb12 text-center hidenon_edit">
+                                            <a href="#!" class="navalink4 mtb8 hidden Save_Card"> Add Card </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade sliderdiv in bgfff" id="bankdetail_pay">
+        <div class="ti_header">
+            <div class="t_icon"><a class="" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+            <div class="t_text">  Enter Bank Detail  </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 ">
+                    <div class="input-group matlikeinput active">
+                        <input type="text" class="form-control ApplicantName validateBlank">
+                        <div class="mak_title">Recipient name</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ">
+                    <div class="input-group matlikeinput samevalueinput active">
+                        <input type="number" class="form-control AccountNumber validateBlank">
+                        <div class="mak_title">Account number</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ">
+                    <div class="input-group matlikeinput samevalueinput active">
+                        <input type="number" class="form-control ReAccountNumber validateBlank">
+                        <div class="mak_title">Re-enter account number</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ">
+                    <div class="input-group matlikeinput active">
+                        <input type="text" class="form-control Ifsccode validateifsc validateBlank">
+                        <div class="mak_title">IFSC Code</div>
+                        @*<a class="navalink2 righttop findifsc">Search for IFSC</a>*@
+                    </div>
+                </div>
+                <div class="col-xs-12 hidden" id="banknameshow">
+                    <div class="input-group matlikeinput active">
+                        <input type="text" class="form-control BankName ">
+                        <div class="mak_title">Bank name</div>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 hidden" id="BranchNameshow">
+                    <div class="input-group matlikeinput active">
+                        <input type="text" class="form-control BranchName ">
+                        <div class="mak_title">Branch name</div>
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <div class="mak_title">Account Type</div>
+                    <span class="select_cus">
+                        <select class="validateBlank BankAccountTypeID">
+                            <option value="1">Current</option>
+                            <option value="2">Overdraft</option>
+                            <option value="3">Term Loan</option>
+                            <option value="4">Fixed Deposit</option>
+                            <option value="5" selected>Savings</option>
+                        </select>
+                    </span>
+
+                </div>
+                <div class="col-xs-12 mtb8">
+                    <div class="col-xs-12 mtb8">
+                        <div class="col-xs-12 text-center mtb8 herocolor">This information will be securely svaed as per the Nova Pay Terms of Service and Privacy Policy</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 mtb8">
+                    <a class="cylenderbtn disablestylebtn morebtn finalSave">continue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="morecontent" id="search_ifsc">
+        <div class="ti_header">
+            <div class="t_icon"><a class="morebtn" more="search_ifsc"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+            <div class="t_text"> Search For IFSC  </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 mt10">
+                    <div class="input-group matlikeinput spl active">
+                        <span class="input-group-addon"><i class="fa fa-university" aria-hidden="true"></i></span>
+                        <input type="text" class="form-control BanksName" required>
+                        <div class="mak_title">Bank Name</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 mt10">
+                    <div class="input-group matlikeinput active">
+
+                        <input type="text" class="form-control BranchName" required>
+                        <div class="mak_title">Bank Branch</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 ">
+                    <div class="input-group matlikeinput textdiv">
+                        <div class="mak_title">IFSC Code</div>
+                        <div class="ch1 validateifsccode">DDANM1237</div>
+                    </div>
+                </div>
+                <div class="col-xs-12 mtb8">
+                    <div class="col-xs-12 mtb8">
+                    </div>
+                </div>
+                <div class="col-xs-12">
+                    <a href="#!" class="morebtn cylenderbtn" more="search_ifsc">continue</a>
+
+                </div>
+                <div class="col-xs-12 mt8">
+
+                    <a href="#!" class="morebtn cylenderbtnblank" more="search_ifsc">Cancel</a>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+    @*<div class="modal fade sliderdiv in" id="mybankdetail" data-keyboard="false" data-backdrop="false">
+        <div class="modalbody">
+            <div class="modalcontent">
+                <div class="ti_header">
+                    <div class="t_icon"><a href="#!" data-dismiss="modal"><i class="fa fa-arrow-left" aria-hidden="true"></i></a></div>
+                    <div class="t_text text-capitilize text-center-im">My Bank</div>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-12 text-right mtb8">
+                        </div>
+                        <div class="col-xs-12 valign flexwrap">
+                            @foreach (var PaymentsBanks in Model._PaymentGatewaybankList)
+                            {
+                                <div class="bankinformtion select-dropdown DefualtBanks" BankID="@PaymentsBanks.BankID">
+                                    <img src="@PaymentsBanks.BankLogo" class="bankimage">
+                                    <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i> @PaymentsBanks.BankLongName</div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+    <script>
+        $(document).ready(function () {
+            $(".ReAccountNumber").change(function () {
+                var ReAccountNumber = $(".ReAccountNumber").val();
+                var AccountNumber = $(".AccountNumber").val();
+                if (AccountNumber == "" || AccountNumber == undefined || AccountNumber == null)
+                {
+                    alert("Enter Account Number");
+                    return false;
+                }
+                else if (ReAccountNumber == "" || ReAccountNumber == undefined || ReAccountNumber == null)
+                {
+                    alert("Enter ReAccount Number ");
+                    return false;
+                }
+                else if (AccountNumber != ReAccountNumber) {
+                    $(".ReAccountNumber").closest(".matlikeinput").addClass("error");
+                    $(".AccountNumber").closest(".matlikeinput").addClass("error");
+                }
+                else
+                {
+                    $(".ReAccountNumber").closest(".matlikeinput").removeClass("error");
+                    $(".AccountNumber").closest(".matlikeinput").removeClass("error");
+
+                }
+
+            });
+
+            $(".validateBlank").change(function () {
+                var ReAccountNumber = $(".ReAccountNumber").val();
+                var AccountNumber = $(".AccountNumber").val();
+                var Ifsccode = $(".Ifsccode").val();
+                var BankName = $(".BankName").val();
+                var BranchName = $(".BranchName").val();
+                var ApplicantName = $(".ApplicantName").val();
+                var BankAccountTypeID =$(".BankAccountTypeID option:selected").val();
+                if (AccountNumber == "" || AccountNumber == undefined || AccountNumber == null) {
+                    $(".finalSave").addClass("disablestylebtn");
+                }
+                else if (ReAccountNumber == "" || ReAccountNumber == undefined || ReAccountNumber == null) {
+                    $(".finalSave").addClass("disablestylebtn");
+                }
+                else if (Ifsccode==""||Ifsccode==undefined||ReAccountNumber==null) {
+
+                    $(".finalSave").addClass("disablestylebtn");
+
+                }
+
+                else if (ApplicantName == "" || ApplicantName == undefined || ApplicantName == null) {
+
+                    $(".finalSave").addClass("disablestylebtn");
+
+                }
+                else if (BankAccountTypeID == "" || BankAccountTypeID == undefined || BankAccountTypeID == null) {
+
+                    $(".finalSave").addClass("disablestylebtn");
+
+                }
+                else {
+
+                    $(".finalSave").removeClass("disablestylebtn");
+                }
+
+            });
+
+
+
+        });
+
+        $(document).on("keyup", ".Ifsccode", function () {
+            var count = 0;
+            var Ifsccode = $(".Ifsccode").val();
+            if (Ifsccode == "" || Ifsccode == undefined || Ifsccode == null) {
+                alert("Enter IFSC Code")
+                $(".Ifsccode").addClass("error");
+                return false;
+            }
+            else if ($(".Ifsccode").val().length > 11)
+            {
+                $(".Ifsccode").closest(".matlikeinput").addClass("error");
+                $(".BankName").val(" ");
+                $(".BranchName ").val(" ");
+            }
+            else if ($(".Ifsccode").val().length == 11) {
+                $.ajax({
+                    url: "/Dashboard/GetBankDetailsForIfsc",
+                    type: 'Get',
+                    data: { IFSC: Ifsccode },
+                    async: false,
+                    success: function (response) {
+                        if (response.length > 0) {
+                            count = 1;
+                            $(".BankName").val("");
+                            $(".BranchName").val("");
+                            $(".BankName").val(response[0].BankLongName);
+                            $(".BankName").attr("BankID", response[0].BankID)
+                            $(".BranchName").val(response[0].BRANCH);
+                            $(".validateifsccode").html(response[0].IFSC);
+                            $("#BranchNameshow").removeClass("hidden");
+                            $("#banknameshow").removeClass("hidden");
+
+
+                        }
+                        else {
+                            count = 0;
+
+                        }
+
+
+                    }
+
+                });
+                if (count == 0) {
+
+                    $(".Ifsccode").closest(".matlikeinput").addClass("error");
+                }
+                else {
+                    $(".Ifsccode").closest(".matlikeinput").removeClass("error");
+
+                }
+
+            }
+        });
+
+        $(document).on("click", ".clickforcreditterms", function () {
+            if ($('#conditionchecked').prop('checked')) {
+                $.ajax({
+                    url: "/Dashboard/UpdateCustomerSettings",
+                    type: 'POST',
+                    data: {},
+                    async: false,
+                    success: function (response) {
+                        window.location.href = "/Main/AddFundFromHome";
+                    }
+                });
+            }
+            else {
+                alert("Please Checked Terms and Conditions");
+            }
+        });
+        $(document).on("click", ".DefualtBanks", function () {
+            var DefaultPaymentBankID = $(this).attr("BankID");
+
+                $.ajax({
+                    url:"/Dashboard/UpdateCustomerPreferenceDefaultBank",
+                    type: 'POST',
+                    data: { DefaultPaymentBankID:DefaultPaymentBankID},
+                    async: false,
+                    success: function (response) {
+
+
+                    }
+                });
+
+                var ButtonType = "";
+                if ($('#addfund').prop('checked')) {
+                    ButtonType = "addfund";
+                }
+                else if ($('#refund').prop('checked')) {
+
+                    ButtonType = "refund";
+                }
+                window.location.href = "/Main/AddFundFromHome?SelectionType=BankforNetBanking&ButtonType=" + ButtonType + "";
+
+        });
+        $(document).ready(function () {
+            $('.select4').select2();
+        });
+        var Card_id = 0;
+        var Payment_Type = "Card";
+        var Card_HolderName = "";
+        var Card_Number = "";
+        var Card_ExpiredMonth = "";
+        var Card_ExpiredYear = "";
+        var REfundID=0;
+             $(document).on("click", ".clickforcard", function () {
+                 REfundID = $(this).attr("autoid");
+             });
+        $(document).on("click", ".clickforcard", function () {
+            var ContactCardsID = $(this).attr("ContactCardsID");
+            rowid = ContactCardsID;
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Card_Details_By_Card_ID",
+                type: 'get',
+                data: { ContactCardsID: ContactCardsID },
+                async: false,
+                success: function (response) {
+                    Payment_Type = "Save_Card";
+                    Card_HolderName = response[0].NameonCard;
+                    Card_Number = response[0].CardNumber;
+                    Card_ExpiredMonth = response[0].ExpireMonth;
+                    Card_ExpiredYear = response[0].ExpireYear;
+                }
+            });
+        });
+        $(document).on("click", ".clickforbanks", function () {
+            rowid = $(this).attr("rowid");
+            var month = "";
+            var year = "";
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Card_Details_By_Bank_ID",
+                type: 'get',
+                data: { rowid: rowid },
+                async: false,
+                success: function (response) {
+                    var ButtonType = "";
+                    if ($('#addfund').prop('checked')) {
+                        ButtonType = "addfund";
+                    }
+                    else if ($('#refund').prop('checked')) {
+
+                        ButtonType = "refund";
+                    }
+                    //window.location.href = "/Main/AddFundFromHome?SelectionType=BankforNetBanking&ButtonType='" + ButtonType + "'";
+                    window.location.href = "/Main/AddFundFromHome?SelectionType=TranferBank&ButtonType="+ButtonType+"";
+
+
+               }
+            });
+      });
+        $(document).ready(function () {
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Banks_Details",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+
+                    $(".bank_info").html("");
+                    $.each(response, function (i) {
+                        $(".bank_info").append('<div class="bankinformtion">' +
+               ' <span class="adjbtntopright"><div class="valign valignjusflexend"><div><div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editbank" rowid="' + response[i].rowid + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon Deletebank" rowid="' + response[i].rowid + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div></div></div></span>'
+                 + '<div class="hereclick clickforbanks"   rowid="' + response[i].rowid + '"><img src="' + response[i].BankSmallDisplayLogo + '" class="bankimage">' +
+                  '<div class="col-xs-4"><small>Account Type</small><div class="boldme">' + response[i].BankAccountTypeDescription + '</div></div>' +
+                  '<div class="col-xs-8 text-right"><small>  Bank Account No</small>' +
+                  '<div class="boldme">' + response[i].Account_No + '</div></div>' +
+                  '<div class="col-xs-12 " style="border-top:1px solid ;margin-top:8px;">' +
+                      '<small class="underline"> Bank Branch Address </small>' +
+                      '<div class="fsize14px">' + response[i].BrnachADDRESS + ' ' + response[i].BrnachCITY + ' ' + response[i].BrnachDISTRICT + ' ' + response[i].BrnachSTATE + '</div></div>  </div></div>');
+                    });
+
+                }
+            });
+            var Creditlimit = 0;
+            var BalanceAmount = 0;
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        $("#balance").html("<i class='fa fa-inr'></i>" + response[i].Amount);
+
+                        BalanceAmount = response[i].Amount;
+
+                    });
+
+                }
+            });
+            $.ajax({
+                url: "/Main/GETCREDITLIMIT",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+
+                    $.each(response, function (i) {
+                        $("#creditlimit").html("<i class='fa fa-inr'></i>" + response[i].OverdraftLimit);
+
+                        BalanceAmount = parseFloat(BalanceAmount) + parseFloat(response[i].OverdraftLimit);
+                        BalanceAmount = (BalanceAmount).toFixed(2);
+                       // BalanceAmount = addCommas(BalanceAmount);
+
+                     //   $(".currencysymbol").html(response[i].Currency);
+                        $("#Netloans").html("<i class='fa fa-inr'></i>" + response[i].OverdraftUsed);
+
+                    });
+
+                    $("#totalfunds").html("<i class='fa fa-inr'></i>"+ BalanceAmount);
+
+
+                }
+            });
+
+            var VaultTotal = 0;
+            var SipTotal = 0;
+
+            $.ajax({
+                url: "/Main/GetCreditLimitDetails",
+                type: 'get',
+                data: {CreditLimitAssetCategoryID:3},
+                async: false,
+                success: function (response) {
+                    $("#vaultdatils").html("");
+                    $.each(response, function (i) {
+                        VaultTotal = parseFloat(VaultTotal) + parseFloat(response[i].CreditAmount);
+                        VaultTotal = (parseFloat(VaultTotal)).toFixed(2);
+                        $("#vaultdatils").append('<div class="col-xs-12 text-left"><span class="nowrap">' + response[i].ItemShortDescription + response[i].ItemVariantDescription + '</span> <div class="pull-right"><span class="currencysymbol"></span><span>' + response[i].Currency + response[i].CreditAmount + '</span></div></div>');
+                        $("#vaultTotal").html("<i class='fa fa-inr'></i>"+VaultTotal);
+
+                    });
+
+
+
+
+                }
+            });
+
+            $.ajax({
+                url: "/Main/GetCreditLimitDetails",
+                type: 'get',
+                data: { CreditLimitAssetCategoryID:4},
+                async: false,
+                success: function (response) {
+                    $("#sipdetails").html("");
+                    $.each(response, function (i) {
+                        SipTotal = parseFloat(SipTotal) + parseFloat(response[i].CreditAmount);
+                        SipTotal = (SipTotal).toFixed(2);
+                        $("#sipdetails").append('<div class="col-xs-12 text-left"><span class="nowrap">' + response[i].SIPAccountNo + '</span> <div class="pull-right"><span class="currencysymbol"></span><span>' + response[i].Currency + response[i].CreditAmount + '</span></div></div>');
+                        $("#siptotal").html("<i class='fa fa-inr'></i>"+SipTotal);
+
+                    });
+
+
+
+                }
+            });
+
+            $('.number').text(function () {
+                var str = $(this).html() + '';
+                x = str.split('.');
+                x1 = x[0]; x2 = x.length > 1 ? '.' + x[1] : '';
+                var rgx = /(\d+)(\d{3})/;
+                while (rgx.test(x1)) {
+                    x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                }
+                $(this).html(x1 + x2);
+            });
+            $.ajax({
+                url: "/Main/Get_Company_Bank_Details",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        $("#ifsccode").html(response[i].Bankbranchcode);
+                        $("#bankaccount").html(response[i].BankAccountnumber);
+                        $("#bank_name").html(response[i].BANK);
+                        $("#branch").html(response[i].BRANCH);
+                        $("#companyName").html('<h4>' + response[i].name + '</h4>' + '<address class="mtb2">' + response[i].address1 + ' ' + response[i].address2 + '</address>');
+                    });
+
+                }
+            });
+            var DefaultUPIID = "";
+            var DefaultWalletID = "";
+            var ContactBankID = "";
+            $.ajax({
+                url: "/Dashboard/GetCartRefreshtime",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    DefaultUPIID = response[0].DefaultUPIID;
+                    DefaultWalletID = response[0].DefaultWalletID;
+                    ContactBankID = response[0].DefaultBankID;
+
+
+                }
+            });
+            if (DefaultUPIID == "" || DefaultUPIID == undefined || DefaultUPIID == null) {
+                DefaultUPIID = 0;
+            }
+            if (DefaultWalletID == "" || DefaultWalletID == undefined || DefaultWalletID == null) {
+                DefaultWalletID = 0;
+            }
+            if (ContactBankID == "" || ContactBankID == undefined || ContactBankID == null) {
+                ContactBankID = 0;
+            }
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Banks_Details",
+                type: 'get',
+                data: { ContactBankID:ContactBankID},
+                async: false,
+                success: function (response) {
+
+                    $(".bank_info_Default").html("");
+                    $.each(response, function (i) {
+                        $(".bank_info_Default").append('<div class="bankinformtion bankselected">'+
+                                        '<img src="' + response[i].BankSmallDisplayLogo + '" class="bankimage">' +
+                                        '<div class="col-xs-4"><small>Account Type</small><div class="boldme">'+response[i].BankAccountTypeDescription+'</div></div>' +
+                                        '<div class="col-xs-8 text-right"><small>  Bank Account No</small>'+
+                                        '<div class="boldme">'+response[i].Account_No+'</div></div>' +
+                                        '<div class="col-xs-12 " style="border-top 1px solid ;margin-top 8px;">'+
+                                            '<small class="underline"> Bank Branch Address </small>'+
+                                            '<div class="">' + response[i].BrnachADDRESS +' '+ response[i].BrnachCITY +' '+ response[i].BrnachDISTRICT +' '+ response[i].BrnachSTATE + '</div></div>  </div>');
+                    });
+                }
+            });
+
+            $.ajax({
+                url: "/Dashboard/GetApplicantWallitACcount",
+                type: 'get',
+                data: { WalletID:DefaultWalletID },
+                async: false,
+                success: function (response) {
+                    $(".ALLWalletAccountsDefault").html("");
+                    $.each(response, function (i) {
+                        $(".ALLWalletAccountsDefault").append('<div class="valign edededbg padding4px mtb8 lightboxclick yellowlightbox " WalletID="' + response[i].WalletID + '">' +
+                       '<div class=" bold col_th nopadding  text-left"><img src="' + response[i].ImagePath + '"class="imgrect45px"></div> <div class="valign col-xs-12 valignjusflexend">'
+                       + "<div>" + response[i].WalletAccountNo + "</div>"
+                       + '<div></div>'
+                       + '</div></div>');
+                    });
+                }
+            });
+            $.ajax({
+                url: "/Dashboard/GETBHIMUPIAccounts",
+                type: 'get',
+                data: {UPIID:DefaultUPIID},
+                async: false,
+                success: function (response) {
+                    $(".AllUPIAccountsdefault").html("");
+                    $.each(response, function (i) {
+                        $(".AllUPIAccountsdefault").append('<div class="valign edededbg padding4px mtb8 lightboxclick  clickforupi " UPIID="' + response[i].UPIID + '">' +
+                        '<div class="col_th nopadding  text-left"><img src="https://bsmedia.business-standard.com/_media/bs/img/article/2017-01/19/full/1484834719-7367.jpg"class="img75icon vam"> </div><div class="col-xs-12 text-right">'+ response[i].UPIVirtualAddress + '</div> <span class="p"><div class="valign valignjusflexend">'
+                         + "<div></div>"
+                         + '<div><div>'
+                         + '</div></span></div></div>');
+                    });
+                }
+            });
+
+            $.ajax({
+                url: "/Dashboard/GetApplicantWallitACcount",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $(".ALLWalletAccounts").html("");
+                    $.each(response, function (i) {
+                        $(".ALLWalletAccounts").append('<div class="valign edededbg padding4px mtb8 lightboxclick  relative" WalletID="' + response[i].WalletID + '">'
+                       + '<span class="adjbtntopright"><div class="valign valignjusflexend">'
+                       + "<div>"
+                       +'<div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editwallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon DeleteWallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div>'
+
+                       +"</div>"
+
+                       + '</div></span>'
+                       + '<div class="col-xs-12 clickforwalit bold col_th nopadding  text-left" WalletID="' + response[i].WalletID + '"><img src="' + response[i].ImagePath + '"class="img75icon vam">' + response[i].WalletAccountNo + '</div></div>');
+                    });
+                }
+            });
+            $.ajax({
+                url:"/Dashboard/GETBHIMUPIAccounts",
+                type:'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $(".AllUPIAccounts").html("");
+                    $.each(response, function (i) {
+                        $(".AllUPIAccounts").append('<div class="valign relative edededbg padding4px mtb8 lightboxclick " UPIID="' + response[i].UPIVirtualAddress + '" UPIID2="' + response[i].UPIID + '" UPIRefNo="' + response[i].UPIRefNo + '">' +
+                        '<span class="adjbtntopright"><div class="valign valignjusflexend">'
+                         + "<div>"
+                         + '<div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  EditUPDid" UPIID="' + response[i].UPIVirtualAddress + '">  <i class="fa fa-pencil-square-o styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon DeleteUPIAccounts" UPIVirtualAddress="' + response[i].UPIVirtualAddress + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div>'
+                         + "</div>" + '</div></span><div class="col-xs-12 clickforupi bold col_th nopadding  text-left" UPIID="' + response[i].UPIRefNo + '"><img src="https://bsmedia.business-standard.com/_media/bs/img/article/2017-01/19/full/1484834719-7367.jpg"class="img75icon vam">' + response[i].UPIVirtualAddress + '</div></div>');
+                    });
+                }
+            });
+            var MemberShip_Number=0;
+            $.ajax({
+                url: "/Dashboard/Get_Bhugol_Card",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    if (response.MembershipNumber != null)
+                    {
+                        MemberShip_Number = response.MembershipNumber;
+                        $("#Bhugold_Membership").html(response.MembershipNumber);
+                        $("#CreditCompanyname").html(response.ShortDisplayName);
+                    }
+
+
+
+                }
+
+
+
+            });
+            if (MemberShip_Number == 0) {
+
+                $(".openacount").removeClass("hidden");
+            }
+        });
+        var ContactCardsID = 0;
+        $(document).on("click", ".UpdateCustomerCard", function () {
+            ContactCardsID = $(this).attr("ContactCardsID");
+        });
+        var CVVlen = 0;
+        var Card_Networks = 0;
+        var Card_Type = 0;
+        var CardNumerMax = 0;
+        var CardNumberMin = 0;
+        $(document).on("keyup", ".CardValidation", function () {
+            var cardnumber = $("#CustomerCardNumber").val();
+            if (cardnumber.length==6)
+            {
+                $.ajax({
+                    url: "/Dashboard/ValidateCustomerCard",
+                    type: 'GET',
+                    data: { SixDigitCard:cardnumber },
+                    async: false,
+                    success: function (response) {
+                        if (response.ResultStatus == "S") {
+                            CVVlen = response.cvvL;
+                            Card_Networks = response.paymentMode;
+                            Card_Type = response.channelCode;
+                            CardNumerMax = response.cnMax
+                            CardNumberMin = response.cnMin
+                            CardNumerMax = parseInt(CardNumerMax);
+                            CardNumberMin = parseInt(CardNumberMin);
+                            if (response.CardNumerMax > 0 || CardNumberMin > 0) {
+                                if (CVVlen > 0) {
+                                    $(".cardnumberinput ").removeClass("validate");
+                                    $(".validmsg ").html(" ");
+                                    $(".validmsg ").hide();
+
+
+                                    if (Card_Type == "VISA") {
+                                        $("#visacard").removeClass("hidden");
+                                        $("#mastercard").addClass("hidden");
+                                        $("#rupaycard").addClass("hidden");
+
+
+                                    }
+                                    else if (Card_Type == "RUPAY") {
+                                        $("#rupaycard").removeClass("hidden");
+                                        $("#visacard").addClass("hidden");
+                                        $("#mastercard").addClass("hidden");
+
+                                    } else if (Card_Type == "MASTER") {
+                                        $("#mastercard").removeClass("hidden");
+                                        $("#visacard").addClass("hidden");
+                                        $("#rupaycard").addClass("hidden");
+
+                                    }
+
+                                }
+
+                                else {
+                                    $("#CustomerCardNumber").val("");
+                                    $(".cardnumberinput ").addClass("validate");
+                                    $(".validmsg ").html("Enter Valid Card Number");
+                                    $(".validmsg ").show();
+
+
+                                }
+
+
+
+                            }
+                        }
+                        else {
+
+                            $("#CustomerCardNumber").val("");
+                            $(".cardnumberinput ").addClass("validate");
+                            $(".validmsg ").html("Enter Valid Card Number");
+                            $(".validmsg ").show();
+
+                        }
+                    }
+                })
+
+
+            }
+            if (cardnumber==""||cardnumber==undefined||cardnumber==null)
+            {
+                $("#mastercard").removeClass("hidden");
+                $("#visacard").removeClass("hidden");
+                $("#rupaycard").removeClass("hidden");
+
+            }
+
+        });
+        $(document).ready(function () {
+            $(".CardValidation").change(function () {
+                var cardnumber = $("#CustomerCardNumber").val().length;
+
+                if (cardnumber == "" || cardnumber == undefined || cardnumber == null) {
+                    $(".cardnumberinput ").addClass("validate");
+                    $("#CustomerCardNumber").val("");
+
+                }
+                else if (cardnumber <= CardNumerMax && cardnumber < CardNumberMin) {
+                    $("#CustomerCardNumber").val("");
+                    $(".cardnumberinput ").addClass("validate");
+                }
+                else {
+                    $(".cardnumberinput ").removeClass("validate");
+                }
+            });
+        });
+        $(document).on("click", ".Save_Card", function () {
+            var card_type = "1";
+            var cardnumber = $("#CustomerCardNumber").val();
+            var nickname = $("#CardHolderName").val();
+            var select_year = $("#CardSelectedYear option:selected").val();
+            var card_month = $("#CardSelectedMonth option:selected").val();
+            if (nickname == "" || nickname == undefined || nickname == null) {
+                alert("Please Enter Your Name");
+                return false;
+            }
+            else if (cardnumber == "" || cardnumber == undefined || cardnumber == null || cardnumber.length != 16) {
+                alert("Please Enter Valid  Card Number");
+                $("#CustomerCardNumber").val("");
+                return false;
+            }
+            else if (select_year == "" || select_year == undefined || select_year == null || select_year == 0) {
+                alert("Please Enter Expiry Year ");
+                return false;
+            }
+            else if (card_month == "" || card_month == undefined || card_month == null || card_month == 0) {
+                alert("Please Enter Expiry Month ");
+                return false;
+            }
+            $.ajax({
+                url: "/Dashboard/ValidateCustomerCard",
+                type: 'GET',
+                data: { SixDigitCard: cardnumber },
+                async: false,
+                success: function (response) {
+
+                }
+            });
+            $.ajax({
+                url: "/Dashboard/Save_Applicant_Cards",
+                type: 'POST',
+                data: { cardnumber: cardnumber, nickname: nickname, select_year: select_year, card_month: card_month, card_type: card_type },
+                async: false,
+                success: function (response) {
+                    alert("Card Add");
+                    window.location.href = "/Main/AddFundFromHome";
+                }
+            });
+        });
+        $(document).on("click", ".SaveCustomerCard", function () {
+            var card_type="1";
+            var nickname = $(".cardselected .NameOfCardHolder").val();
+            var cardnumber = $(".cardselected .CardNumber").val();
+            var select_year = $(".cardselected .ExpiryYear option:selected").val();
+            var card_month = $(".cardselected .ExpiryMonth option:selected").val();
+            if (nickname == "" || nickname == undefined || nickname == null) {
+                alert("Please Enter Your Name");
+                return false;
+            }
+            else if (cardnumber == "" || cardnumber == undefined || cardnumber == null || cardnumber.length != 16) {
+                alert("Please Enter Valid  Card Number");
+                $("#CustomerCardNumber").val("");
+                return false;
+            }
+            else if (select_year == "" || select_year == undefined || select_year == null || select_year == 0) {
+                alert("Please Enter Expiry Year ");
+                return false;
+            }
+            else if (card_month == "" || card_month == undefined || card_month == null || card_month == 0) {
+                alert("Please Enter Expiry Month ");
+                return false;
+            }
+            $.ajax({
+                url: "/Dashboard/Update_Applicat_Card",
+                type: 'POST',
+                data: { ContactCardsID: ContactCardsID, cardnumber: cardnumber, nickname: nickname, select_year: select_year, card_month: card_month, card_type: card_type },
+                async: false,
+                success: function (response) {
+                    alert("Card Updated");
+                    window.location.href = "/Main/AddFundFromHome";
+                }
+            });
+        });
+        $(".validatefield").change(function ()
+        {
+            ValidateAllInputCardFields();
+        });
+        $(document).on("change", ".validatefield", function ()
+        {
+            ValidateAllInputCardFields();
+        });
+        function ValidateAllInputCardFields() {
+            var cardnumber = $("#CustomerCardNumber").val();
+            var nickname = $("#CardHolderName").val();
+            var select_year = $("#CardSelectedYear option:selected").val();
+            var card_month = $("#CardSelectedMonth option:selected").val();
+            if (nickname == "" || nickname == undefined || nickname == null) {
+                $(".Save_Card").addClass("hidden");
+                return false;
+
+            }
+            else if (cardnumber == "" || cardnumber == undefined || cardnumber == null || cardnumber.length != 16)
+            {
+                $(".Save_Card").addClass("hidden");
+                return false;
+            }
+            else if (select_year == "" || select_year == undefined || select_year == null || select_year == 0) {
+                $(".Save_Card").addClass("hidden");
+                return false;
+            }
+            else if (card_month == "" || card_month == undefined || card_month == null || card_month == 0) {
+                $(".Save_Card").addClass("hidden");
+                return false;
+            }
+            else
+            {
+
+                $(".Save_Card").removeClass("hidden");
+            }
+
+        }
+        $(document).on("click", ".SaveforCustomerPreference", function () {
+           var ContactCardsID = $(this).attr("contactcardsid");
+
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Card_Details_By_Card_ID",
+                type: 'get',
+                data: { ContactCardsID:ContactCardsID },
+                async: false,
+                success: function (response)
+                {
+                    window.location.href = "/Main/AddFundFromHome?SelectionType=BankCard";
+
+                }
+            });
+        });
+        $(document).ready(function () {
+            $(".delete_card").click(function () {
+                var r = confirm("Do you want to delete the card? ");
+                if (r == true) {
+
+                } else {
+                    return false;
+                }
+                var ContactCardsID = $(this).attr("ContactCardsID");
+                var month = "";
+                var year = "";
+                $.ajax({
+                    url: "/Dashboard/Delete_Card",
+                    type: 'get',
+                    data: { ContactCardsID: ContactCardsID },
+                    async: false,
+                    success: function (response) {
+                        alert("Card Deleted");
+                        $(this).off('click');
+                        window.location.href = "/Main/AddFundFromHome/";
+                    }
+                });
+
+
+            });
+        });
+        $(document).ready(function () {
+            $(".Deletebank").click(function () {
+                var r = confirm("Do you want to remove this bank account?");
+                if (r == true) {
+
+
+                } else {
+                    return false;
+                }
+
+                var rowid = $(this).attr("rowid");
+                var month = "";
+                var year = "";
+                $.ajax({
+                    url: "/Dashboard/Delete_Banks",
+                    type: 'get',
+                    data: { rowid: rowid },
+                    async: false,
+                    success: function (response) {
+
+
+                    }
+
+                });
+
+                $.ajax({
+                    url: "/Dashboard/Get_Applicant_Banks_Details",
+                    type: 'get',
+                    data: {},
+                    async: false,
+                    success: function (response) {
+
+                        $(".bank_info").html("");
+                        $.each(response, function (i) {
+                            $(".bank_info").append('<div class="bankinformtion">' +
+                   ' <span class="adjbtntopright"><div class="valign valignjusflexend"><div><div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editbank" rowid="' + response[i].rowid + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon Deletebank" rowid="' + response[i].rowid + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div></div></div></span>'
+                     + '<div class="hereclick clickforbanks" rowid="' + response[i].rowid + '"><img src="' + response[i].BankSmallDisplayLogo + '" class="bankimage">' +
+                      '<div class="col-xs-4"><small>Account Type</small><div class="boldme">' + response[i].BankAccountTypeDescription + '</div></div>' +
+                      '<div class="col-xs-8 text-right"><small>  Bank Account No</small>' +
+                      '<div class="boldme">' + response[i].Account_No + '</div></div>' +
+                      '<div class="col-xs-12 " style="border-top:1px solid ;margin-top:8px;">' +
+                          '<small class="underline"> Bank Branch Address </small>' +
+                          '<div class="fsize14px">' + response[i].BrnachADDRESS + ' ' + response[i].BrnachCITY + ' ' + response[i].BrnachDISTRICT + ' ' + response[i].BrnachSTATE + '</div></div>  </div></div>');
+                        });
+
+                    }
+                });
+
+            });
+        });
+        $(document).on("click", "#addbankinformation", function ()
+        {
+            var data = "";
+            $.ajax({
+                url: "/Main/Get_All_Banks",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response)
+                {
+                    $("#bank_name_for_account").html("");
+                    $.each(response, function (i) {
+                        data = data + '<option value="' + response[i].BankLongName + '" BankID="' + response[i].BankID + '">' + response[i].BankLongName + '</option>';
+
+                    });
+                    $("#bank_name_for_account").html(data);
+
+                }
+
+
+            });
+
+            $("#addbankinformation_add_new_bank").modal("show");
+
+        });
+
+        var ContactBankID = "";
+        var type = 'insert';
+        $(document).on("click", ".editbank", function () {
+            ContactBankID = $(this).attr("rowid");
+            var AccountNumber = "";
+            var ReAccountNumber = "";
+            var Ifsccode = "";
+            var BankAccountTypeID = "";
+            var BranchName = "";
+            $.ajax({
+                url: "/Dashboard/Get_Applicant_Banks_Details",
+                type: 'GET',
+                data: { ContactBankID:ContactBankID},
+                async: false,
+                success: function (response)
+                {
+                    AccountNumber = response[0].Account_No;
+                    ReAccountNumber = response[0].Account_No;
+                    Ifsccode = response[0].Ifsc_code;
+                    BankAccountTypeID = response[0].account_type;
+                    BranchName = response[0].Branch;
+                    $(".BankName").attr("bankid",response[0].Bank_id);
+                }
+            });
+            $('.BranchName').val(BranchName);
+            type="update";
+            $('.AccountNumber').val(AccountNumber);
+            $('.ReAccountNumber').val(ReAccountNumber);
+            $('.Ifsccode').val(Ifsccode);
+            $('.finalSave').removeClass("disablestylebtn");
+            $(".BankAccountTypeID").find("option[value='"+BankAccountTypeID+"']").attr("selected", "selected");
+
+            $("#bankdetail_pay").modal("show");
+        });
+        $(document).on("click", ".finalSave", function () {
+            var BankID = $(".BankName").attr("bankid");
+            var bank_Ifsc_code = $(".Ifsccode").val();
+            var BranchName = $(".BranchName").val();
+            var Account_Type = $(".BankAccountTypeID option:selected").val();
+            var Account_Number = $(".ReAccountNumber").val();
+            var ApplicantName = $(".ApplicantName").val();
+            if (ApplicantName == "" || ApplicantName == undefined || ApplicantName == null) {
+                alert("enter Recipient name");
+                return false;
+
+            }
+            else if (BankID == "" || BankID == undefined || BankID == null) {
+                alert("some thing wrong");
+                return false;
+            }
+            else if (bank_Ifsc_code == "" || bank_Ifsc_code == undefined || bank_Ifsc_code == null) {
+                alert("enter IFSC Code");
+                return false;
+            }
+            else if (BranchName == "" || BranchName == undefined || BranchName == null) {
+                alert("enter Branch name");
+                return false;
+            }
+            else if (Account_Type == "" || Account_Type == undefined || Account_Type == null) {
+                alert("Please Select Account Type");
+                return false;
+            }
+            else if (Account_Number == "" || Account_Number == undefined || Account_Number == null) {
+                alert("enter Account Number");
+                return false;
+            }
+            else {
+
+                $.ajax({
+                    url: "/Dashboard/Save_Applicant_Bank",
+                    type: 'POST',
+                    data: { bank_name: BranchName, bank_Ifsc_code: bank_Ifsc_code, Account_Type: Account_Type, Account_Number: Account_Number, BankID: BankID,rowid:ContactBankID,type:type },
+                    async: false,
+                    success: function (response) {
+                    }
+                });
+
+                $.ajax({
+                    url: "/Dashboard/Get_Applicant_Banks_Details",
+                    type: 'get',
+                    data: {},
+                    async: false,
+                    success: function (response) {
+
+                        $(".bank_info").html("");
+                        $.each(response, function (i) {
+                            $(".bank_info").append('<div class="bankinformtion">' +
+                   ' <span class="adjbtntopright"><div class="valign valignjusflexend"><div><div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editbank" rowid="' + response[i].rowid + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon Deletebank" rowid="' + response[i].rowid + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div></div></div></span>'
+                     + '<div class="hereclick clickforbanks" rowid="' + response[i].rowid + '"><img src="' + response[i].BankSmallDisplayLogo + '" class="bankimage">' +
+                      '<div class="col-xs-4"><small>Account Type</small><div class="boldme">' + response[i].BankAccountTypeDescription + '</div></div>' +
+                      '<div class="col-xs-8 text-right"><small>  Bank Account No</small>' +
+                      '<div class="boldme">' + response[i].Account_No + '</div></div>' +
+                      '<div class="col-xs-12 " style="border-top:1px solid ;margin-top:8px;">' +
+                          '<small class="underline"> Bank Branch Address </small>' +
+                          '<div class="fsize14px">' + response[i].BrnachADDRESS + ' ' + response[i].BrnachCITY + ' ' + response[i].BrnachDISTRICT + ' ' + response[i].BrnachSTATE + '</div></div>  </div></div>');
+                        });
+
+                    }
+                });
+                $("#bankdetail_pay").modal("hide");
+            }
+        });
+        $(document).on("change", "#bank_name_for_account", function () {
+            var data = "";
+            var BankId = $("#bank_name_for_account :selected").attr("BankID");
+            var type = "AllBanks";
+            $.ajax({
+                url: "/Main/Get_All_Banks_IFSC_Code",
+                type: 'POST',
+                data: { BankId: parseInt(BankId), type: type },
+                async: false,
+                success: function (response) {
+                    $("#bank_Ifsc_code").html("");
+                    $.each(response, function (i) {
+                        data = data + '<option value="' + response[i].IFSC + '" IFSC="' + response[i].IFSC + '">' + response[i].IFSC + '</option>';
+                        $("#Branch_Code").val(response[0].BRANCH);
+                    });
+                    $("#bank_Ifsc_code").html(data);
+                }
+            });
+        });
+
+
+        $('#Process_Refunds').on('click', function () {
+            $(".waitloader").show();
+            var type = $('.radiocustom[checked="checked"]').attr("transactiontype");
+            var Refund_Amount = $("#you_Pay_amount").val();
+            if (Refund_Amount == null || Refund_Amount == "" || Refund_Amount==undefined)
+            {
+                alert("Enter Amount");
+                return false;
+            }
+            var GetAmount = 0;
+
+            $.ajax({
+                url: "/Dashboard/GetMinimumBalance",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    GetAmount = response;
+
+                }
+            });
+            if (Refund_Amount > GetAmount)
+            {
+                alert("Insufficient Balance in Your Account For withdraw");
+                return false;
+            }
+
+            var ID = 0;
+            var UPIID = 0;
+            var BankID = 0;
+            var NonBankAccountID = 0;
+            var WalletID = 0;
+            var InstrumentTypeID = 0;
+            var Primarytype = "";
+            $.ajax({
+                url: "/Dashboard/GetCartRefreshtime",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    UPIID = response[0].DefaultUPIID;
+                    BankID = response[0].DefaultBankID;
+                    WalletID = response[0].DefaultWalletID;
+
+                }
+            });
+            if ($('.radiocustom[checked="checked"]').length > 0)
+            {
+                if (type == "UPI")
+                {
+                    InstrumentTypeID = 10;
+
+                    ID = UPIID;
+                    Primarytype = "UPI";
+                    if (UPIID=="0"||UPIID==""||UPIID==undefined)
+                    {
+                        alert("Please Select UPI ID ");
+                        return false;
+                    }
+                }
+                else if (type == "Bank")
+                {
+                    InstrumentTypeID = 13;
+
+                    Primarytype = "Banks";
+                    ID=BankID;
+                    if (BankID=="0"||BankID==""||BankID==undefined) {
+                        alert("Please Select Bank ");
+                        return false;
+                    }
+                }
+                else if (type == "Wallet")
+                {
+                    InstrumentTypeID = 21;
+
+                    Primarytype = "Wallet";
+                    ID=WalletID;
+                    if (WalletID == "0" || WalletID == "" || WalletID == undefined)
+                    {
+                        alert("Please Select Wallet ");
+                        return false;
+                    }
+                }
+            }
+            else {
+                alert("Please select Atleast One Option");
+                return false;
+
+            }
+
+            new Date($.now());
+
+            var currentdate = new Date($.now())
+            $.ajax({
+                url: "/Dashboard/MakePrimaryAccount_BankCard",
+                type: 'GET',
+                data: {ID:ID,Type:Primarytype},
+                async: false,
+                success: function (response) {
+                }
+            });
+
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        Refund_Amount = parseFloat(Refund_Amount);
+                        Refund_Amount = (Refund_Amount);
+                    });
+
+                }
+            });
+
+            if (type == "UPI")
+            {
+                if (UPIID == "" || UPIID == undefined || UPIID == null)
+                {
+                    alert("Please Select UPI ID");
+                    return false;
+                }
+                else
+                {
+                    BankID = 0;
+                    WalletID = 0;
+
+                }
+            }
+            else if (type == "Wallet")
+            {
+                if (WalletID == "" || WalletID == undefined || WalletID == null) {
+                    alert("Please Select  Wallet ");
+                    return false;
+                }
+                else {
+                    BankID = 0;
+                    UPIID = 0;
+
+                }
+
+
+
+            }
+            else if (type == "Bank")
+            {
+                if (BankID == "" || BankID == undefined || BankID == null ) {
+                    alert("Please Select Transfer ");
+                    return false;
+                }
+                else {
+                    WalletID = 0;
+                    UPIID = 0;
+
+                }
+
+
+            }
+
+            $.ajax({
+                url: "/Main/Refund_Amount",
+                type: 'GET',
+                data: { Refund_Amount:Refund_Amount,currentdate:currentdate,InstrumentTypeID:InstrumentTypeID,UPIID:UPIID,BankID:BankID,WalletID:WalletID},
+                async: false,
+                success: function (response) {
+                    window.location.href = "/Main/Thank_For_Refunds/";
+                }
+            });
+        });
+
+        $(document).on("click", "#refund", function () {
+            var OverDraftLimit = 0;
+            var AvailabeFunds=0;
+            $.ajax({
+                url: "/Main/GETCREDITLIMIT",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $.each(response, function (i) {
+                        OverDraftLimit = response[i].OverdraftLimit;
+                    });
+                }
+            });
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'POST',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        AvailabeFunds = parseFloat(response[i].Amount) + parseFloat(OverDraftLimit);
+                        AvailabeFunds = parseFloat(AvailabeFunds);
+                        AvailabeFunds = AvailabeFunds.toFixed(2);
+                        $("#You_Pay_Now").html("Your Withdrawal");
+                        $("#you_Pay_amount").val(AvailabeFunds);
+                        $("#Process_Payment").addClass("hidden");
+                        $("#payment_section").addClass("hidden");
+                        $("#Process_Refunds").removeClass("hidden");
+                        $("#withdrawsection").removeClass("hidden");
+                    });
+
+                }
+            });
+            AvailabeFunds = parseInt(AvailabeFunds);
+            if (AvailabeFunds > 0) { } else { alert("Sorry Fund Not Available for Withdraw")}
+
+        });
+        $(document).on("click", "#addfund", function () {
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'POST',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        $("#You_Pay_Now").html("Your Pay Now");
+                        $("#payment_section").removeClass("hidden");
+                        $("#Process_Payment").removeClass("hidden");
+                        $("#you_Pay_amount").val("");
+                        $("#Process_Refunds").addClass("hidden");
+                        $("#withdrawsection").addClass("hidden");
+                    });
+                }
+            });
+        });
+
+        function AddButtonFunction()
+        {
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'POST',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        $("#You_Pay_Now").html("Your Pay Now");
+                        $("#payment_section").removeClass("hidden");
+                        $("#Process_Payment").removeClass("hidden");
+                        $("#you_Pay_amount").val("");
+                        $("#Process_Refunds").addClass("hidden");
+                        $("#withdrawsection").addClass("hidden");
+                    });
+                }
+            });
+        }
+        function RefundButtonFunction()
+        {
+            var OverDraftLimit = 0;
+            var AvailabeFunds = 0;
+            $.ajax({
+                url: "/Main/GETCREDITLIMIT",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $.each(response, function (i) {
+                        OverDraftLimit = response[i].OverdraftLimit;
+                    });
+                }
+            });
+            $.ajax({
+                url: "/Main/Get_Balance",
+                type: 'POST',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var data = "";
+                    $.each(response, function (i) {
+                        AvailabeFunds = parseFloat(response[i].Amount) + parseFloat(OverDraftLimit);
+                        AvailabeFunds = parseFloat(AvailabeFunds);
+                        AvailabeFunds = AvailabeFunds.toFixed(2);
+                        $("#You_Pay_Now").html("Your Withdrawal");
+                        $("#you_Pay_amount").val(AvailabeFunds);
+                        $("#Process_Payment").addClass("hidden");
+                        $("#payment_section").addClass("hidden");
+                        $("#Process_Refunds").removeClass("hidden");
+                        $("#withdrawsection").removeClass("hidden");
+                    });
+                }
+            });
+            AvailabeFunds = parseInt(AvailabeFunds);
+            if (AvailabeFunds > 0) { } else { alert("Sorry Fund Not Available for Withdraw") }
+        }
+      //  $(document).on("click", "#Process_Payment", function () {
+
+      //      var rowid = "0";
+      //if ($("#you_Pay_amount").val().length <= 0)
+      //      {
+      //          alert("Enter Amount");
+      //          return false;
+      //      }
+      //      if ($("#cards").prop("checked") == true)
+      //      {
+      //          var CurrentCustomerCVV = $(".CurrentCustomerCVV ").val();
+      //          if ($(".CurrentCustomerCVV ").val().length >= 3)
+      //          {
+      //              window.location.href = "/Main/PaymentTransactionPaytm?CardCvvNumber="+CurrentCustomerCVV+"";
+      //          }
+      //          else
+      //          {
+      //              alert("Enter CVV Number");
+      //              return false;
+      //          }
+      //     }
+      //      else if ($("#Bhugol").prop("checked") == true)
+      //      {
+      //          var MemberShip_Number = "0";
+      //          $.ajax({
+      //              url: "/Main/Get_Bhugol_Card",
+      //              type: 'get',
+      //              data: {},
+      //              async: false,
+      //              success: function (response) {
+      //                  MemberShip_Number = response.MembershipNumber;
+      //              }
+
+      //          });
+
+      //          if (MemberShip_Number == "0")
+      //          {
+      //              //window.location.href = "/Dashboard/Open_Bhugol_Credit/";
+      //              return false;
+
+
+      //          }
+      //          else
+      //          {
+
+
+      //          }
+
+      //      }
+      //      else if ($("#banks").prop("checked") == true)
+      //      {
+      //          window.location.href = "/Main/PaymentByNetBanking";
+
+      //      }
+      //      else if ($("#banks").prop("checked") == true)
+      //      {
+      //          window.location.href = "/Main/PaymentByNetBanking";
+
+      //      }
+      //      else if ($("#rtgs").prop("checked") == true)
+      //      {
+
+      //          if ($("#Ur_Number").val().length <= 0)
+      //          {
+      //              alert("Please Enter UTR Number");
+      //              return false;
+      //          }
+
+      //          else if ($("#you_Pay_amount").val().length <= 0)
+      //          {
+
+      //              alert("Enter Amount");
+      //              return false;
+      //          }
+      //          else
+      //          {
+      //              var UTR_Number = $("#Ur_Number").val();
+      //              var you_Pay_amount = $("#you_Pay_amount").val();
+
+      //              $.ajax({
+      //                  url: "/Main/Payment_Received",
+      //                  type: 'GET',
+      //                  data: { UTR_Number:UTR_Number,Amount:you_Pay_amount },
+      //                  async: false,
+      //                  success: function (response) {
+      //                      window.location.href = "/Main/Thank_For_PaymentReceived/";
+
+      //                  }
+      //              });
+
+      //          }
+
+      //      }
+      //      else
+      //      {
+      //          alert("Please Select Payment Mode");
+      //           return false;
+      //      }
+
+        //  });
+        $(document).on("click", "#Process_Payment", function ()
+        {
+
+           
+            var PaymentAmount = $("#you_Pay_amount").val();
+            if ($("#you_Pay_amount").val().length <= 0)
+            {
+                alert("Enter Payment  Amount ");
+                return false;
+            }
+
+            else
+            {
+                window.location.href = "/workplace/CheckOutInit?PayAmount=" + PaymentAmount;
+            }
+
+
+        });
+        function SetPaymentVariable(PaymentAmount, PaymentBy)
+        {
+            var PaymentType = "PaymentAdd";
+            $.ajax({
+                url: "/Main/PaymentAmountAndInstrumentData",
+                type: 'GET',
+                data: { PaymentAmount:PaymentAmount,PaymentBy:PaymentBy,PaymentType:PaymentType },
+                async: false,
+                success: function (response)
+                {
+                }
+            });
+        }
+        $(document).on("click", ".CVV", function () {
+            alert("Call For Payment Gateway");
+            window.location.href = "/Main/AddFundFromHome/";
+
+        });
+        $(document).on("click", ".messagedone", function () {
+
+            if ($("#cardnumber").attr("InsertType")=="Payment_card")
+            {
+                rowid = $(this).attr("rowid");
+                var cvv_Number = $("#cvv_Number").val();
+                $("#cvv").modal("show");
+            }
+            else if ($("#bank_name_for_account").attr("InsertType") == "Payment_Banks") {
+                alert("Call For Payment Gateway");
+            }
+            else
+            {
+                window.location.href = "/Main/AddFundFromHome/";
+            }
+
+        });
+        $(document).on("keyup", "#cvv_Number", function () {
+
+            if ($("#cvv_Number").val().length >4) {
+
+                $("#cvv_Number").val("");
+            }
+
+
+        });
+       var WalletID = 0;
+        $(document).on("click", ".editwallitAccount", function () {
+            WalletID = $(this).attr("WalletID");
+            var WalletNetWorkID = 0;
+            var WalletACNumber = 0;
+            var WalletMobileNumber = 0;
+            var status = 0;
+            $.ajax({
+                url: "/Dashboard/GetApplicantWallitACcount",
+                type:'GET',
+                data:{WalletID:WalletID},
+                async:false,
+                success: function (response) {
+                    WalletNetWorkID = response[0].WalletNetworkID;
+                    WalletACNumber = response[0].WalletAccountNo;
+                    WalletMobileNumber = response[0].LinkedMobileNo;
+                    status = response[0].Status;;
+                }
+            });
+            $("#"+WalletNetWorkID+"type").prop('checked','checked');
+            $("#WalletACNumber").val(WalletACNumber);
+            $("#WalletMobileNumber").val(WalletMobileNumber);
+            $("#WalletNetWorkID").find("option[value='" + status + "']").attr("selected", "selected");
+            $("#walletadd").modal("show");
+        });
+        $(document).on("click", ".AddWallet", function () {
+            var WalletNetWorkID = $('.networktype:checked').val();
+            var WalletACNumber = $("#WalletMobileNumber").val();
+            var WalletMobileNumber = $("#WalletMobileNumber").val();
+            if (WalletNetWorkID ==""||WalletNetWorkID==undefined||WalletNetWorkID==null)
+            {
+                alert("please select wallet type");
+                return false;
+            }
+            if (WalletMobileNumber==""||WalletMobileNumber==undefined||WalletMobileNumber==null) {
+                alert("Please Enter Wallet Mobile Number ");
+                return false;
+            }
+            var status = $("#status option:selected").val();
+            $.ajax({
+                url: "/Dashboard/InsertContactWalletAC",
+                type: 'GET',
+                data: { WalletID: WalletID, WalletNetworkID: WalletNetWorkID, WalletAccountNo: WalletACNumber, LinkedMobileNo: WalletMobileNumber, Status: status, Primary: 0, type:'update' },
+                async: false,
+                success: function () {
+
+
+
+                }
+            });
+            $.ajax({
+                url: "/Dashboard/GetApplicantWallitACcount",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $(".ALLWalletAccounts").html("");
+                    $.each(response, function (i) {
+                        $(".ALLWalletAccounts").append('<div class="valign edededbg padding4px mtb8 lightboxclick  relative" WalletID="' + response[i].WalletID + '">'
+                       + '<span class="adjbtntopright"><div class="valign valignjusflexend">'
+                       + "<div>"
+                       + '<div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editwallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon DeleteWallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div>'
+
+                       + "</div>"
+
+                       + '</div></span>'
+                       + '<div class="col-xs-12 clickforwalit bold col_th nopadding  text-left"><img src="' + response[i].ImagePath + '"class="img75icon vam">' + response[i].WalletAccountNo + '</div></div>');
+                    });
+                }
+            });
+
+        });
+        $(document).on("click", ".DeleteWallitAccount", function () {
+            WalletID = $(this).attr("WalletID");
+            $.ajax({
+                url: "/Dashboard/DeleteWalletAccount",
+                type: 'GET',
+                data: { WalletID:WalletID,WalletNetworkID:0,WalletAccountNo:0,LinkedMobileNo:0,Status:0,Primary:0,type:'Delete' },
+                async: false,
+                success: function () {
+
+                }
+            });
+            $.ajax({
+                url: "/Dashboard/GetApplicantWallitACcount",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $(".ALLWalletAccounts").html("");
+                    $.each(response, function (i) {
+                        $(".ALLWalletAccounts").append('<div class="valign edededbg padding4px mtb8 lightboxclick  relative" WalletID="' + response[i].WalletID + '">'
+                       + '<span class="adjbtntopright"><div class="valign valignjusflexend">'
+                       + "<div>"
+                       + '<div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editwallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-edit styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon DeleteWallitAccount" WalletID="' + response[i].WalletID + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div>'
+
+                       + "</div>"
+
+                       + '</div></span>'
+                       + '<div class="col-xs-12 clickforwalit bold col_th nopadding  text-left"><img src="' + response[i].ImagePath + '"class="img75icon vam">' + response[i].WalletAccountNo + '</div></div>');
+                    });
+                }
+            });
+
+
+        });
+        var UPIID = 0;
+        var flag = "INSERT";
+        var AutoID = 0;
+        $(document).on("click", ".EditUPDid", function () {
+            AutoID = $(this).attr("upiid");
+
+            var UPIVirtualAddress = 0;
+            var Status = 0;
+            $.ajax({
+                url: "/Dashboard/GETBHIMUPIAccounts",
+                type: 'GET',
+                data: {UPIID:AutoID },
+                async: false,
+                success: function (response) {
+                    UPIID = response[0].UPIID;
+                    UPIVirtualAddress = response[0].UPIVirtualAddress;
+                    Status = response[0].Status;
+                    AutoID = response[0].AutoID;
+                }
+            });
+            $("#UPIIDNumber").val(UPIID);
+            $("#UPIVirtualAddress").val(UPIVirtualAddress);
+            $("#status").find("option[value='" + Status + "']").attr("selected", "selected");
+            flag = 'UPDATE';
+
+            UPIVirtualAddress
+            $("#bhimupiadd").modal("show");
+        });
+
+        $(document).on("click", ".DeleteUPIAccounts", function () {
+            var UPIVirtualAddress = $(this).attr("UPIVirtualAddress");
+            $.ajax({
+                url: "/Dashboard/DeleteUPIAccount",
+                type: 'GET',
+                data: {UPIVirtualAddress:UPIVirtualAddress},
+                async: false,
+                success: function () {
+
+                }
+            });
+            $.ajax({
+                url: "/Dashboard/GETBHIMUPIAccounts",
+                type: 'get',
+                data: {},
+                async: false,
+                success: function (response) {
+                    $(".AllUPIAccounts").html("");
+                    $.each(response, function (i) {
+                        $(".AllUPIAccounts").append('<div class="valign relative edededbg padding4px mtb8 lightboxclick " UPIID="' + response[i].UPIVirtualAddress + '" UPIID2="' + response[i].UPIID + '" UPIRefNo="' + response[i].UPIRefNo + '">' +
+                        '<span class="adjbtntopright"><div class="valign valignjusflexend">'
+                         + "<div>"
+                         + '<div class="text-right"><a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  EditUPDid" UPIID="' + response[i].UPIVirtualAddress + '">  <i class="fa fa-pencil-square-o styicon" aria-hidden="true"></i></a><a class="stylistbtn dangerstyle stylebtn onlyicon DeleteUPIAccounts" UPIVirtualAddress="' + response[i].UPIVirtualAddress + '"><i class="fa fa-trash-o styicon" aria-hidden="true"></i></a></div>'
+                         + "</div>" + '</div></span><div class="col-xs-12 clickforupi bold col_th nopadding  text-left" UPIID="' + response[i].UPIRefNo + '"><img src="https://bsmedia.business-standard.com/_media/bs/img/article/2017-01/19/full/1484834719-7367.jpg"class="img75icon vam">' + response[i].UPIVirtualAddress + '</div></div>');
+                    });
+                }
+            });
+
+        });
+        $(document).on("click", ".clickforwalit", function () {
+            var WalletID = $(this).attr("WalletID");
+            $.ajax({
+                url: "/Dashboard/UpdateDefaultWalletID",
+                type: 'GET',
+                data: { WalletID:WalletID},
+                async: false,
+                success: function () {
+
+                }
+            });
+
+
+            var ButtonType = "";
+            if ($('#addfund').prop('checked')) {
+                ButtonType = "addfund";
+            }
+            else if ($('#refund').prop('checked')) {
+
+                ButtonType = "refund";
+            }
+            window.location.href = "/Main/AddFundFromHome?SelectionType=Wallet&ButtonType="+ButtonType+"";
+
+        });
+        $(document).on("click", ".clickforupi",function () {
+            var UPIID = $(this).attr("UPIID");
+            $.ajax({
+                url: "/Dashboard/UpdateDefaultUpiID",
+                type: 'GET',
+                data: {UPIID:UPIID},
+                async: false,
+                success: function () {
+
+                }
+            });
+            window.location.href = "/Main/AddFundFromHome?SelectionType=upi";
+            var ButtonType = "";
+            if ($('#addfund').prop('checked')) {
+                ButtonType = "addfund";
+            }
+            else if ($('#refund').prop('checked')) {
+
+                ButtonType = "refund";
+            }
+            window.location.href = "/Main/AddFundFromHome?SelectionType=upi&ButtonType="+ButtonType+"";
+        });
+        $(document).on("click", ".defaultbankforrtgs", function () {
+            var bankid = $(this).attr("bankid");
+            $.ajax({
+                url: "/Dashboard/UpdateDefaultRtgsBank",
+               type: 'GET',
+               data: { bankid:bankid},
+                async: false,
+                success: function () {
+
+                }
+            });
+            var ButtonType = "";
+            if ($('#addfund').prop('checked')) {
+                ButtonType = "addfund";
+            }
+            else if ($('#refund').prop('checked')) {
+
+                ButtonType = "refund";
+            }
+
+            window.location.href = "/Main/AddFundFromHome?SelectionType=rtgsbanks&ButtonType="+ButtonType+"";
+        });
+        $(document).on("click", ".TranferBank", function () {
+            var bankid = $(this).attr("bankid");
+            $.ajax({
+                url: "/Dashboard/UpdateDefaultRtgsBank",
+                type: 'GET',
+                data: { bankid: bankid },
+                async: false,
+                success: function () {
+
+                }
+            });
+            var ButtonType = "";
+            if ($('#addfund').prop('checked')) {
+                ButtonType = "addfund";
+            }
+            else if ($('#refund').prop('checked')) {
+
+                ButtonType = "refund";
+            }
+
+            window.location.href = "/Main/AddFundFromHome?SelectionType=rtgsbanks&ButtonType=" + ButtonType + "";
+        });
+
+        $(document).ready(function () {
+            var SelectionType = urlParam('SelectionType');
+            var ButtonType = urlParam('ButtonType');
+            if(SelectionType=="BankCard")
+            {
+                $("#cards").attr("checked", "checked")
+                $("#cardsdiv").show();
+
+            }
+            else if (SelectionType=="BankforNetBanking")
+            {
+                $("#banks").attr("checked", "checked")
+                $("#Banksdiv").show();
+            }
+            else if (SelectionType == "Wallet")
+            {
+                $(".PaymentWallet").attr("checked", "checked")
+                $(".PaymentWalletdiv").show();
+                if (ButtonType=="addfund")
+                {
+                    $("#addfund").attr("checked", "checked")
+                    AddButtonFunction();
+                }
+                else if (ButtonType=="refund")
+                {
+                    $("#refund").attr("checked", "checked")
+                    RefundButtonFunction();
+
+                }
+            }
+            else if (SelectionType == "upi")
+            {
+                $(".PaymentUPI").attr("checked", "checked")
+                $(".Paymentupidiv").show();
+                if (ButtonType == "addfund") {
+                    $("#addfund").attr("checked", "checked")
+                    AddButtonFunction();
+                }
+                else if (ButtonType == "refund") {
+                    $("#refund").attr("checked", "checked")
+                    RefundButtonFunction();
+
+                }
+
+            }
+            else if (SelectionType=="rtgsbanks")
+            {
+                $("#rtgs").attr("checked", "checked")
+                $("#rtgsdiv").show();
+            }
+            else if (SelectionType == "TranferBank") {
+                $("#TranferBank").attr("checked", "checked")
+                $("#TranferBankdiv").show();
+                if (ButtonType == "addfund") {
+                    $("#addfund").attr("checked", "checked")
+                    AddButtonFunction();
+                }
+                else if (ButtonType == "refund") {
+                    $("#refund").attr("checked", "checked")
+                    RefundButtonFunction();
+
+                }
+            }
+            else if (SelectionType=="homepage")
+            {
+                if (ButtonType == "refund")
+                {
+
+                    $("#refund").attr("checked", "checked")
+                    RefundButtonFunction();
+                } else
+                {
+                    $("#addfund").attr("checked", "checked")
+                    AddButtonFunction();
+                }
+
+
+            }
+
+        });
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || "";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
+
+
+
+
+
+

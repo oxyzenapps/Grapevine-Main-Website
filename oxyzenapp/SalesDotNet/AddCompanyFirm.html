@@ -1,0 +1,320 @@
+﻿<img src="https://img.freepik.com/premium-vector/seamless-border-with-urban-skyscrapers-houses-your-design_507036-377.jpg?w=2000" class="fixed w100 filter_grysc  bottomleft0px          upwardeffect opacity_p1" >
+<div class="d-flex flex_col wh100 bg_tran_white">
+<div class="row mb0-im relative z5 paddingtb10px fg1 w100 overflow_auto">
+    <div class="col s12 l6 offset-l3 ">
+
+        <form name="CompanyFirmForm" class="rightsideeffect" ng-show="CompanyFormSlide ==1">
+
+            <div class="input-field ">
+                <input type="text" class="relative z1 {{CompanyFirmForm.CompanyName.$invalid && CompanyFirmForm.CompanyName.$touched ?'invalid':CompanyFirmForm.CompanyName.$valid &&  CompanyFirmForm.CompanyName.$touched ?'valid':''}}" name="CompanyName" ng-model="CompanyFirmFormObj.name" required>
+                <label class="">Company Name</label>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyName.$touched && CompanyFirmForm.CompanyName.$invalid">Company  Name is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1 {{CompanyFirmForm.CompanyName.$invalid && CompanyFirmForm.CompanyName.$touched ?'invalid':CompanyFirmForm.CompanyName.$valid &&  CompanyFirmForm.CompanyName.$touched ?'valid':''}}" name="BrandName" ng-model="CompanyFirmFormObj.BrandName" required>
+                <label class="">Brand Name</label>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyName.$touched && CompanyFirmForm.CompanyName.$invalid">Brand  Name is required.  </span>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Entity Type </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Entity Type </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="CompanyFirmFormEntityType" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " selectbox_selected="{{CompanyFirmFormObj.EntityType}}" id="CompanyFirmFormEntityType" ng-model="CompanyFirmFormObj.EntityType">
+                    <div select-company-entity-type-directive inpid="#CompanyFirmFormEntityType"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmFormEntityType.$touched && CompanyFirmForm.CompanyFirmFormEntityType.$invalid">Entity Type is required.  </span>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Tax Status </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Tax Status  </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="CompanyFirmFormTaxStatus" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " selectBox_selected="{{CompanyFirmFormObj.TaxStatusID}}" id="CompanyFirmFormTaxStatus" ng-model="CompanyFirmFormObj.TaxStatusID">
+                    <div select-tax-status-directive inpid="#CompanyFirmFormTaxStatus"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmFormTaxStatus.$touched && CompanyFirmForm.CompanyFirmFormTaxStatus.$invalid"> Tax Status is required.  </span>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Locality/City   </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Locality    </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="CompanyFirmFormLocality" class="absolute-im topleft0px waves-effect wh100-im opacity_0 select-in-trigger " ng-change="CompanyFirmFormObj.LocalityID = StringToObject(CompanyFirmFormObj.CityLocalityObj).LocalityID;CompanyFirmFormObj.CityID = StringToObject(CompanyFirmFormObj.CityLocalityObj).CityID" id="CompanyFirmFormLocality" ng-model="CompanyFirmFormObj.CityLocalityObj">
+                    <div select-locality-city-location-directive inpid="#CompanyFirmFormLocality"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmFormLocality.$touched && CompanyFirmForm.CompanyFirmFormLocality.$invalid">Locality/City    is required.  </span>
+            </div>
+
+            <div class="input-field ">
+                <input type="text" class="relative z1 datepicker {{CompanyFirmForm.EstablishedSince.$invalid && CompanyFirmForm.EstablishedSince.$touched ?'invalid':CompanyFirmForm.EstablishedSince.$valid &&  CompanyFirmForm.EstablishedSince.$touched ?'valid':''}}" name="EstablishedSince" ng-model="CompanyFirmFormObj.Established_Since" required>
+                <label class="">Established Since</label>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.EstablishedSince.$touched && CompanyFirmForm.EstablishedSince.$invalid">Established Since is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="url" placeholder="Company Website URL" class="relative z1 {{CompanyFirmForm.websiteUrl.$invalid && CompanyFirmForm.websiteUrl.$touched ?'invalid':CompanyFirmForm.websiteUrl.$valid &&  CompanyFirmForm.websiteUrl.$touched ?'valid':''}}" name="websiteUrl" ng-model="CompanyFirmFormObj.Website_Url">
+                <label>Website Url </label>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.websiteUrl.$touched && CompanyFirmForm.websiteUrl.$invalid">    Url is Invalid   </span>
+            </div>
+            <div class="mtb10px d-flex alignv">
+                <label>
+                    <input type="checkbox" class="filled-in" ng-model="CompanyFirmFormObj.Active" ng-true-value="1" ng-false-value="0">
+                    <span class="black-text">Active</span>
+                </label>
+                <button class="box20px mw20px material-icons   bgnone grey-text text-darken-3 ml10px point-flex f20px border_none circle waves-effect tooltipped" data-tooltip="Company is active or not">help</button>
+            </div>
+            <div class="mb20px">
+                <div class="f20px mb10px">Company Logo  </div>
+                <div class="center-align">
+                    <div class=" circle overflow_hidden z-depth-1 mauto fileuploadbtn" style="height:200px;width:200px;">
+                        <img src="../../workplace_resfile/images/icons/addimage.png" class="wh100 vam actualsize fileuploadimg" name="CompanyFirmLogo" ng-model="CompanyFirmFormObj.CompanyLogo">
+                        <input type="file" accept="image/*" title="Choose Logo">
+                    </div>
+                </div>
+
+                <div class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmLogo.$touched && CompanyFirmForm.CompanyFirmLogo.$invalid">Company Logo  is required.  </div>
+            </div>
+            <div class="mb20px">
+                <div class="f20px mb10px">Company Banner  </div>
+                <div class="center-align">
+                    <div class="overflow_hidden z-depth-1 mauto fileuploadbtn w100 grey lighten-5" style="height:200px">
+                        <img src="../../workplace_resfile/images/icons/addimage.png" class="wh100 vam actualsize fileuploadimg" ame="CompanyFirmbanner" ng-model="CompanyFirmFormObj.CompanyBanner">
+                        <input type="file" accept="image/*" title="Choose Banner">
+                    </div>
+                </div>
+
+                <div class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmbanner.$touched && CompanyFirmForm.CompanyFirmbanner.$invalid">  Company Bannner  is required.  </div>
+            </div>
+            <div class="mb10px divider"></div>
+            <div class="input-field">
+                <textarea class="materialize-textarea relative z1" name="Discription" ng-model="CompanyFirmFormObj.Profile" required></textarea>
+                <label class="">Discription</label>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.Discription.$touched && CompanyFirmForm.Discription.$invalid">Discription is required.  </span>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Page Type  </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Page Type </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="pageType" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" ng-change="GetPageCategory({FeedChannelPageTypeID:CompanyFirmFormObj.PageTypeID})" selectbox_selected="{{CompanyFirmFormObj.PageTypeID}}" id="FirmpageType" ng-model="CompanyFirmFormObj.PageTypeID">
+                    <div select-page-type-directive inpid="#FirmpageType"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.pageType.$touched && CompanyFirmForm.pageType.$invalid">Page Type  is required.  </span>
+            </div>
+            <div class="mb20px {{CompanyFirmFormObj.PageTypeID>0?'':'disabled-content'}}">
+                <div class="f12px">Page Category  </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Page Category </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="pageCategory" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " selectbox_selected="{{CompanyFirmFormObj.PageCategoryID}}" id="pageCategory" ng-model="CompanyFirmFormObj.PageCategoryID" required>
+                    <div select-page-category-directive inpid="#pageCategory"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyFirmForm.pageCategory.$touched && CompanyFirmForm.pageCategory.$invalid">Page Category  is required.  </span>
+            </div>
+            <div class="row mb0-im">
+
+                <div class="input-field col s6">
+                    <input type="number" class="relative z1 {{CompanyFirmForm.ProjectOngoing.$invalid && CompanyFirmForm.ProjectOngoing.$touched ?'invalid':CompanyFirmForm.ProjectOngoing.$valid &&  CompanyFirmForm.ProjectOngoing.$touched ?'valid':''}}" name="ProjectOngoing" ng-model="CompanyFirmFormObj.ProjectsOngoing" required>
+                    <label class="">Project Ongoing</label>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm.ProjectOngoing.$touched && CompanyFirmForm.ProjectOngoing.$invalid">Project Ongoing  is required.  </span>
+                </div>
+                <div class="input-field col s6">
+                    <input type="number" class="relative z1 {{CompanyFirmForm.ProjectFinished.$invalid && CompanyFirmForm.ProjectFinished.$touched ?'invalid':CompanyFirmForm.ProjectFinished.$valid &&  CompanyFirmForm.ProjectFinished.$touched ?'valid':''}}" name="ProjectFinished" ng-model="CompanyFirmFormObj.ProjectsFinished" required>
+                    <label class="">Projects Finished</label>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm.ProjectFinished.$touched && CompanyFirmForm.ProjectFinished.$invalid">Project Finished is required.  </span>
+                </div>
+            </div>
+            <div class="mb20px">
+                <div class="padding10px5px mb5px  brds5px d-flex alignv    border1pxccc fc_inherit">
+                    <div class="fg1"> Locked For Edit </div>
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="CompanyEditLocked" ng-true-value="1" ng-false-value="0" ng-model="CompanyFirmFormObj.EditLocked">
+                            <span class="lever green mzero"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="f13px grey-text text-darken-2">if set other can't edit</div>
+            </div>
+            <div>
+                <div class="f20px mb10px">Reffered By </div>
+                <div class="mb10px">
+                    <div class="f12px">Agency</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose Agency </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmFormAgency" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" selectbox_selected="{{CompanyFirmFormObj.ReferbyEntityFeedChannelID}}" ng-change="CompanyFirmFormObj.ReferbyEntityFeedChannelID = StringToObject(CompanyFirmFormObj.ReferByStringObj).FeedChannelID;GetCompanyReferByAssociate({companyId: StringToObject(CompanyFirmFormObj.ReferByStringObj).LegalEntityID})" id="CompanyFirmFormAgency" ng-model="CompanyFirmFormObj.ReferByStringObj" required>
+                        <div select-agency-directive objstring="true" inpid="#CompanyFirmFormAgency"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmFormAgency.$touched && CompanyFirmForm.CompanyFirmFormAgency.$invalid">Refered By is required.  </span>
+                </div>
+                <div class="mb10px {{CompanyFirmFormObj.ReferbyEntityFeedChannelID>0?'':'disabled-contents'}}">
+                    <div class="f12px">Associate</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose Associate </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmAssociate" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="CompanyFirmAssociate" selectbox_selected="{{CompanyFirmFormObj.ReferByContactFeedChannelID}}" ng-model="CompanyFirmFormObj.ReferByContactFeedChannelID" required>
+                        <div select-company-exe-profile-directive title="Choose Associate" inpid="#CompanyFirmAssociate"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm.CompanyFirmAssociate.$touched && CompanyFirmForm.CompanyFirmAssociate.$invalid">Associate is required.  </span>
+                </div>
+            </div>
+
+
+        </form>
+        <form name="CompanyFirmForm2" class="leftsideeffect" role="SaleInPriceRange"  ng-show="CompanyFormSlide ==2">
+
+            <!--<div>
+                <button ng-click="$parent.CompanyFormSlide=1" title="Edit Company Details" href="#!" class="w100 left-align-im white waves-effect d-flex alignv fc_inherit padding10px border1pxed z-depth-1 f15px mb10px brds10px">
+                    <img src="/workplace_resfile/images/CompanyStory.png" class="box40px mw40px mr10px circle">
+                    <div class="fg1 text_ellipse1lines">Company Name </div>
+                    <i class="material-icons blue-text ml10px">edit</i>
+                </button>
+            </div>-->
+            <div>
+                <div class="f20px mb10px">Sales in Price Range </div>
+                <div class="row mb0-im">
+
+                    <div class="input-field col s6">
+                        <input type="number" class="relative z1 {{CompanyFirmForm2.SalesInPricRangeFrom.$invalid && CompanyFirmForm2.SalesInPricRangeFrom.$touched ?'invalid':CompanyFirmForm2.SalesInPricRangeFrom.$valid &&  CompanyFirmForm2.SalesInPricRangeFrom.$touched ?'valid':''}}" name="SalesInPricRangeFrom" ng-model="CompanyFirmFormObj.SalesPriceRangeFrom" required>
+                        <label class="">From</label>
+                        <span class="helper-text red-text" ng-if="CompanyFirmForm2.SalesInPricRangeFrom.$touched && CompanyFirmForm2.SalesInPricRangeFrom.$invalid">From Price Range  is required.  </span>
+                    </div>
+                    <div class="input-field col s6">
+                        <input type="number" class="relative z1 {{CompanyFirmForm2.SalesInPricRangeTo.$invalid && CompanyFirmForm2.SalesInPricRangeTo.$touched ?'invalid':CompanyFirmForm2.SalesInPricRangeTo.$valid &&  CompanyFirmForm2.SalesInPricRangeTo.$touched ?'valid':''}}" name="SalesInPricRangeTo" ng-model="CompanyFirmFormObj.SalesPriceRangeTo" required>
+                        <label class="">To</label>
+                        <span class="helper-text red-text" ng-if="CompanyFirmForm2.SalesInPricRangeTo.$touched && CompanyFirmForm2.SalesInPricRangeTo.$invalid">To Price Range is required.  </span>
+                    </div>
+                </div>
+
+            </div>
+            
+
+        </form>
+        <form name="CompanyFirmForm3" class="leftsideeffect" role="DealsIn"  ng-show="CompanyFormSlide == 3">
+
+          
+
+            <div>
+                <div class="f20px mb10px">Deal In </div>
+                <div class="mb10px">
+                    <div class="f12px">Deal  </div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose Deal  </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmFormDeal" selectbox_seleted="{{CompanyFirmFormObj.ProjectSubtypeID}}" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="CompanyFirmFormDeal" ng-model="CompanyFirmFormObj.ProjectSubtypeID" required>
+                        <div   select-agency-sub-type-directive inpid="#CompanyFirmFormDeal"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm3.CompanyFirmFormDeal.$touched && CompanyFirmForm3.CompanyFirmFormDeal.$invalid">Deal is required.  </span>
+                </div>
+            </div>
+
+
+
+        </form>
+        <form name="CompanyFirmForm4" role="BusinessSegment" class="leftsideeffect"  ng-show="CompanyFormSlide == 4">
+
+          
+            <div>
+                <div class="f20px mb10px">Business Segment</div>
+                <div class="mb10px">
+                    <div class="f12px">WorkSpace / Space</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose WorkSpace / Space </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmFormWorkSpace" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " selectbox_selected="{{CompanyFirmFormObj.WorkSpaceID}}" id="CompanyFirmFormWorkSpace" ng-model="CompanyFirmFormObj.WorkSpaceID" required>
+                        <div select-work-space-directive inpid="#CompanyFirmFormWorkSpace"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm4.CompanyFirmFormWorkSpace.$touched && CompanyFirmForm4.CompanyFirmFormWorkSpace.$invalid">WorkSpace / Space  is required.  </span>
+                </div>
+            </div>
+
+
+        </form>
+        <form name="CompanyFirmForm5" class="rightsideeffect" role="RegionalLocality" ng-show="CompanyFormSlide == 5">
+             <div>
+                <div class="f20px mb10px">Region/Locality-Badges</div>
+                <div class="mb10px">
+                    <div class="f12px">Region/Locality</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose Region/Locality  </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmFormWorkSpace" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="CompanyFirmFormRegionLocality" ng-change="MergeObject([CompanyFirmFormObj,StringToObject(CompanyFirmFormObj.CompanyFirmFormRegionLocalityObj)])" ng-model="CompanyFirmFormObj.CompanyFirmFormRegionLocalityObj" required>
+                        <div select-locality-city-location-directive inpid="#CompanyFirmFormRegionLocality"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm5.CompanyFirmFormWorkSpace.$touched && CompanyFirmForm5.CompanyFirmFormWorkSpace.$invalid">Region/Locality is required.  </span>
+                </div>
+                <div class="mb10px">
+                    <div class="f12px">Badges</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data">  Choose Badges  </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons green-text"> expand_more </i>
+                        </div>
+                        <input type="text" name="CompanyFirmFormBadges" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" selectbox_selected="{{CompanyFirmFormObj.AgencyBadgeTypeID}}" id="CompanyFirmFormBadges" ng-model="CompanyFirmFormObj.AgencyBadgeTypeID" required>
+                        <div select-agency-badge-type-directive inpid="#CompanyFirmFormBadges"></div>
+                    </div>
+                    <span class="helper-text red-text" ng-if="CompanyFirmForm5.CompanyFirmFormBadges.$touched && CompanyFirmForm5.CompanyFirmFormBadges.$invalid">badges is required.  </span>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+<div class="row mb0-im relative z5 paddingtb10px white z-depth-1 w100">
+    <div class="col s12 l6 offset-l3 ">
+     
+        <div class="row mb0-im paddinglr5px bold_ex  ">
+            <div class="col s6 paddinglr5px-im" ng-if="CompanyFormSlide != 1">
+                <button class="green-text bgnone  btn-large w100 waves-effect" ng-click="$parent.CompanyFormSlide = $parent.CompanyFormSlide-1">Prev</button>
+            </div>
+            <div class="col {{CompanyFormSlide == 1 ?'s12':'s6'}} paddinglr5px-im">
+              
+                <button class="green btn-large w100 waves-effect {{CompanyFirmForm.$invalid && CompanyFormSlide==1  ? 'disabled':''}}  {{CompanyFirmForm2.$invalid && CompanyFormSlide ==2  ? 'disabled':''}} {{CompanyFirmForm3.$invalid && CompanyFormSlide == 3  ? 'disabled':''}} {{CompanyFirmForm4.$invalid && CompanyFormSlide == 4  ? 'disabled':''}} {{CompanyFirmForm5.$invalid && CompanyFormSlide == 5  ? 'disabled':''}}" ng-class="{'disabled':}" ng-click="SubmitCompanyDetails(CompanyFirmFormObj)">Submit & {{CompanyFormSlide==5?'Finished':'Next'}}</button>
+            </div>
+
+        </div>
+        <div class="d-flex alignv padding5px mt10" >
+            <div class="fg1 point-flex mlr5px  relative rightwardeffect" ng-repeat="x in countLoop(4,0)">
+                <div class="divider   w100  {{$index+1<=CompanyFormSlide ?'green':'grey'}} green brds10px"   style="height:5px"></div>
+
+            </div>
+             
+
+        </div>
+    </div>
+     
+</div>
+
+</div>

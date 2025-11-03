@@ -1,0 +1,31 @@
+﻿@using OxyzenHomes.Models
+@model List<ProjectSubtypes>
+@{
+    ViewBag.Title = "Projectsubtype";
+    Layout = null;
+}
+
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px;">Project Types</h5>
+        <section class="center1 slider" style="height:auto;">
+
+            @foreach (var item in Model)
+            {
+
+            <div class="col-md-12">
+                <div class="projecttype">
+                    <div>
+                        <a href="listingpage?Project_Type=@item.Project_Typeid&Project_Subtype=@item.Project_subtypeid">
+                            <img src=@item.Sub_Type_Image class="shadownew">
+                            <span class="pro_name" style="padding-left:5px;" id="@item.Project_subtypeid">@item.Sub_Type_Name</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            }
+
+        </section>
+    </div>
+</div>

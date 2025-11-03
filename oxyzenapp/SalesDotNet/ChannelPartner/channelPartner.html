@@ -1,0 +1,32 @@
+﻿<div class="d-flex flex_col h100vh grey lighten-4" ng-controller="SaleDotNetMainCtrl">
+    
+<header class="d-flex alignv green padding10px white-text stickytop mb10px">
+    <button class="point-flex material-icons box35px waves-effect waves-hover bgnone mr10px white-text  border_none circle mw35px">arrow_back</button>
+  
+    <div class="fg1 f20px"> {{SalesNetTab.title}}</div>
+    <div class="d-flex alignv waves-effect brds30px">
+        <img src="{{LoginUserDetails.src}}" class="box35px mw35px circle mr10px">
+        <div class="fg1 text_ellipse1lines">{{LoginUserDetails.name}}</div>
+        <!--<i class="material-icons">expand_more</i>-->
+    </div>
+</header>
+<div class="fg1  overflow_auto relative">
+    <div class="rightsideeffect" ng-if="SalesNetTab.tabid==1" home-tab-template></div>
+    <div class="rightsideeffect" ng-if="SalesNetTab.tabid==2" business-tab-template></div>
+    <div class="rightsideeffect" ng-if="SalesNetTab.tabid==3" listing-tab-template></div>
+    <div class="rightsideeffect" ng-if="SalesNetTab.tabid==4" discussion-tab-template></div>
+
+</div>
+<div class="row w100  mb0-im   white z-depth-1 ">
+    <div class="col s12 l6 offset-l3 ">
+        <div class="d-flex  alignv padding10px5px f15px scroll_start_div overflow_auto w100">
+            <a ng-click="SalesNetTabs({tabid:1,title:'Sales.Net'})"  class="{{SalesNetTab.tabid==1?'green-text green lighten-5':'grey-text text-darken-2 '}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><i class="material-icons{{SalesNetTab.tabid==1?'':'-outlined'}} mr10px vam">home</i><div>Home </div></a>
+            <a ng-click="SalesNetTabs({tabid:2,title:'Business'})"  class="{{SalesNetTab.tabid==2?'green-text green lighten-5':'grey-text text-darken-2 '}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><i class="material-icons mr10px vam">{{SalesNetTab.tabid==2?'work':'work_outline'}}</i> Business</a>
+            <a ng-click="SalesNetTabs({tabid:3,title:'Listing'})"  class="{{SalesNetTab.tabid==3?'green-text green lighten-5':'grey-text text-darken-2 '}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><i class="material-icons{{SalesNetTab.tabid==3?'':'-outlined'}} mr10px vam">fact_check</i>Listings</a>
+            <a ng-click="SalesNetTabs({tabid:4,title:'Discussion'})"  class="{{SalesNetTab.tabid==4?'green-text green lighten-5':'grey-text text-darken-2 '}} point-flex mwfc fg1 hoverable alignv waves-effect padding5px10px  brds5px mlr5px"><i class="material-icons{{SalesNetTab.tabid==4?'':'-outlined'}} mr10px vam">question_answer</i>Discussions</a>
+
+        </div>
+        </div>
+    </div>
+ </div>
+

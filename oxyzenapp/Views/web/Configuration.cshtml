@@ -1,0 +1,189 @@
+﻿@using oxyzenapp.Models
+@model AddConfi
+@{
+    ViewBag.Title = "indexhome";
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+    var count = 0;
+    //var count1 = 0;
+    var total_count = 0;
+    Layout = null;
+
+}
+
+
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px; color:#08419a; line-height:35px; m">Configuration</h5>
+        <div class="row" style="margin-bottom:0px; margin-left:0px; margin-right:0px;">
+            <div class="col s12" style="margin-bottom:15px;">
+                <ul class="tabs">
+                    @foreach (var item in Model._configuration_bind1)
+                    {
+                        count++;
+                        if (count == 1)
+                        {
+                            <li class="tab col s2"><a class="active" href="#test-@count">@item.Basic_Config_Name</a></li>
+                        }
+                        else
+                        {
+                            <li class="tab col s2"><a href="#test-@count">@item.Basic_Config_Name</a></li>
+                        }
+                        @*<li class="tab col s2"><a href="#test2">2 BHK</a></li>
+                            <li class="tab col s2"><a href="#test3">3 BHK</a></li>
+                            <li class="tab col s3"><a href="#test4">4 BHK</a></li>
+                            <li class="tab col s3"><a href="#test5">STUDIO</a></li>*@
+                    }
+
+                </ul>
+            </div>
+             @foreach (var item in Model._configuration_bind1)
+            {
+
+                if (Model._configuration_bind2.Where(a => a.Basic_Config_Name == item.Basic_Config_Name).ToList().Count > 0)
+                {
+                    total_count++;
+                    if (total_count == 1)
+                    {
+                        @Html.Raw("<div id='test-" + @total_count + "' class='col s12'>")
+                    }
+                    else
+                    {
+                        @Html.Raw("<div id='test-" + @total_count + "' class='col s12' style='display:none;'>")
+
+                    }
+                    foreach (var item1 in Model._configuration_bind2.Where(a => a.Basic_Config_Name == item.Basic_Config_Name).ToList())
+                    {
+
+
+                        <div class="col s12 maindiv" style="height: 285px; margin-bottom: 10px !important;">
+                            <div class="col s12 basecss">
+                                Base Price: @Html.Raw(@item1.Currency) @item1.basic_value
+                            </div>
+
+                            <div class="ds-gallery-nav-box secondary-nav to-inherit center-align" style="margin-left: 10px;">
+                                @*<div class="nav-iteViewlayoutm to-inherit div1 active" style="font-size:small" onclick="$('.image1').show(); $('.image2').hide(); $('.image3').hide();$('.image4').hide();$('.image5').hide(); $(this).addClass('active'); $('.div2').removeClass('active'); $('.div3').removeClass('active');$('.div4').removeClass('active');$('.div5').removeClass('active');" type="secondary">3D</div>*@
+                                <div class="nav-item to-inherit div1 active" style="font-size:small" onclick="$('.imageview2').hide(); $('.imageview1').show(); $(this).addClass('active'); $('.div2').removeClass('active');" type="secondary">3D</div>
+                                <div class="nav-item to-inherit div2" style="font-size:small" onclick="$('.imageview1').hide(); $('.imageview2').show();$(this).addClass('active'); $('.div1').removeClass('active');" type="secondary">2D</div>
+                            </div>
+
+                             <div class="image-section secondary-section imageview1"  style="display:block; margin: 15px auto auto;" data-id="0" data-view="3D" >
+                                 <div align="center">
+                                    <img class="materialboxed" width="200" src="@item1.Image_3d">
+                                 </div>
+                             </div>
+                              <div class="image-section secondary-section imageview2"  style="display:none;" data-id="1" data-view="2D">
+                                  <div align="center">
+                                      <img class="materialboxed" width="200" src="@item1.Image_2d">
+                                  </div>
+                              </div>                                                                                                
+                                        
+
+                            @*<div class="col s12" style="text-align: -webkit-center;">
+                                <div class="material-placeholder"><img class="materialboxed initialized" width="150" src="@item1.Image_3d"></div>
+                            </div>*@
+                            <div class="col s12" style="font-size:11px; padding:5px">
+                                <span style="color:#08419a">Carpet Area</span> : @item1.carpet_area @item1.Unit_id1
+                            </div>
+                            <div class="col s12" style="font-size:11px; padding:5px">
+                                <span style="color:#08419a">Salable Area</span> : @item1.salable_area @item1.Unit_id1
+                            </div>                           
+                            <div class="col s12" style="font-size:11px; padding:5px">
+                                <span style="color:#08419a">Base Price:</span> : @Html.Raw(@Model._Banks[2].Currency) @item1.basic_value
+                            </div>
+                            <div class="col s12" style="font-size:11px; padding:5px">
+                                <span style="color:#08419a">All Inclusive Price:</span> : @Html.Raw(@Model._Banks[2].Currency) @item1.AllInclusivePrice
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col s12" style="margin:0 auto;margin-top: 6px;">
+                        <h5 style="font-size:16px; padding-left:2px; color:#08419a; margin:10px 0px;">Bank Offers(@Model._configuration_bind2[0].bankcount)</h5>
+                        <section class="center2 slider" style="height:auto">
+
+                            @foreach (var itembank in Model._Banks.Where(a => a.Basic_Config_Name == item.Basic_Config_Name).ToList())
+                            {
+
+                                <div class="col-md-12">
+                                    <div class="projecttype1" style="border:solid 1px #d9d9d9; height:120px !important;">
+                                        <div class="col s12 bankimage">
+                                            <img src="@itembank.logo" />
+                                        </div>
+                                        <div class="col s12 center-align" style="padding: 2px; font-size:13px;">
+                                            @itembank.Scheme_Name
+                                        </div>                                     
+
+                                        <div class="col s12 center-align" style="padding:0px; font-size:10px">
+                                            <span style="color:#e80909">EMI:</span> @Html.Raw(@itembank.Currency) @itembank.EMI <span style="color:#e80909">/</span> @itembank.Noofyears Years
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+                        </section>
+                    </div>
+
+                    <div class="col s12 center-align" style="margin: 5px; padding:5px 0px 5px 0px;">
+                        <a href="#modal2" style="color:#000;">                           
+                            <span style="display:block;">View All Configuration</span>
+                        </a>
+                    </div>
+                    @*<div class="col s12 layoutcss"><i style="color:#08419a;" class="fa fa-long-arrow-right"></i><a href="view_layout?Project_id=@item.project_id&Basic_Config_Name=@item.Basic_Config_Name" style="color:#08419a;"> View all layouts</a></div>*@
+                        @Html.Raw("</div>")                  
+                }
+            }
+        </div>
+
+    </div>
+</div>
+
+
+<div id="modal2" class="modal">
+    <div class="row">
+       
+            <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+                <div class="col-md-12" style="padding-left:5px;">
+
+                    @Html.Action("view_layout")
+                </div>
+               
+            </div>
+       
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('#txtName').autocomplete({
+            source: function (request, response) {
+                var autocompleteUrl = '/api/StudentAPI' + '?searchText=' + request.term;
+                $.ajax({
+                    url: autocompleteUrl,
+                    type: 'GET',
+                    cache: false,
+                    dataType: 'json',
+                    success: function (json) {
+                        response($.map(json, function (data, id) {
+                            return {
+                                label: data.Name,
+                                value: data.Name
+                            };
+                        }));
+                    },
+                    error: function (xmlHttpRequest, textStatus, errorThrown) {
+                        console.log('some error occured', textStatus, errorThrown);
+                    }
+                });
+            },
+            minLength: 1,
+            select: function (event, ui) {
+                lblMessage.innerText = "Your Selected Name :";
+                lblSelectedVal.innerText = ui.item.label;
+                $('#txtName').val(ui.item.label);
+                return false;
+            }
+        });
+    });
+</script>  
+

@@ -1,0 +1,1912 @@
+﻿
+@*<div class="modal center-sheet white brds5px" id="ratepage">
+    <div class="d-flex alignv padding5px stickytop white borderbottom1pxed">
+        <a href="#!" class="point-flex box30px mw30px mr10px grey-text text-darken-1 waves-effect circle material-icons modal-close">close</a>
+
+        <div class="fg1 bold text_ellipse1lines f15px ">Rating</div>
+
+    </div>
+    <div class=" paddinglr5px f20px bold center-align mb10px">
+        {{SinglePageData.pagename}}
+
+    </div>
+    <div class="row mb0-im ">
+        <div class="col s12">
+            <div class="d-flex alignv padding5pxtb mb20px">
+                <div class="fg1">Overall Rating</div>
+                <div class="point-flex f20px yellow-text">
+                    <div class="cr_toggle mr10px point-flex">
+                        <input type="checkbox" class="cr_input OverallStar" value="1">
+                        <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                    </div>
+                    <div class="cr_toggle mr10px point-flex">
+                        <input type="checkbox" class="cr_input OverallStar" value="2">
+                        <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                    </div>
+                    <div class="cr_toggle mr10px point-flex">
+                        <input type="checkbox" class="cr_input OverallStar" value="3">
+                        <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                    </div>
+                    <div class="cr_toggle mr10px point-flex">
+                        <input type="checkbox" class="cr_input OverallStar" value="4">
+                        <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                    </div>
+                    <div class="cr_toggle mr10px point-flex">
+                        <input type="checkbox" class="cr_input OverallStar" value="5">
+                        <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                    </div>
+                </div>
+                <div class="bold4 ml10px ">(<span class="RatingValuedis"></span>)</div>
+            </div>
+            <div class="mb20px">
+
+                <div class="right-align mb10px" ng-if="SinglePageData.isadmin==1">
+                    <a href="#!" class="d-flex-inline btn alignv waves-effect padding5px10px brds5px openAddRating"><i class="material-icons mr10px vam f20px">add</i> Rating Criterion</a>
+                </div>
+                <div class=" d-flex brds10px grey lighten-5   mtb10px overflow_hidden RatingCriterionShowHide hide">
+                    <input type="text" class="browser-default nobg border_none outline_none padding10px5px fg1" id="RatingCriterion" placeholder="Enter Rating Criterion" required>
+                    <a href="#!" class="textclear alignv_s grey-text  text-darken-1   showonvalid"><i class="material-icons  f15px mr5px box20px mw20px  point-flex circle waves-effect">close</i></a>
+                    <a href="#!" class="padding5px10px d-flex-inline waves-light alignv  white-text  waves-effect waves-light blue  whitespace_nowrap SaveRatingCriterion"><i class="material-icons  f15px mr10px">add</i><div class="mr10px">Add</div> </a>
+                </div>
+
+                <div class="d-flex alignv padding5pxtb CriteriaDiv" ng-repeat="x in CriterionList" RatingCriterionID="{{x.ratingcriterionid}}">
+                    <div class="fg1" contenteditable="false">{{x.ratingcriterion}}</div>
+                    <div class="point-flex f20px yellow-text">
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="1">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="2">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="3">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="4">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="5">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                    </div>
+                    <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect red-text material-icons" ng-if="SinglePageData.isadmin==1">delete</a>
+                    <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect blue-text material-icons" ng-if="SinglePageData.isadmin==1">edit</a>
+                    <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect green-text material-icons hide" ng-if="SinglePageData.isadmin==1">save</a>
+                </div>
+            </div>
+            <div class="padding10px white center-align bordertop1pxed">
+                <a href="#recommendedpageAlert" class="modal-close modal-trigger SharePostRecommended btn  waves-effect blue">Done</a>
+            </div>
+        </div>
+
+    </div>
+</div>*@
+<div class="modal right-sheet bgfff open" id="media_curated">
+    <header class="pageheader  bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 ">Track </div>
+    </header>
+    <div class="row">
+        <div class="col s12 paddingtb10px">
+            <div class="mb10px right-align">
+                <a href="#media_addplaylist" class="paddinglr10px modal-trigger border1pxinherit bold waves-effect brds5px  d-flex-inline alignv AddTracksPlaylist"><i class="material-icons  f17px">add</i> Add New Track</a>
+            </div>
+            <div class="d-flex alignv mb10px padding10px5px white z-depth-1" ng-repeat="x in TrackSingleMedia._MediaTrack">
+                <img src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.TrackPic}}" class="box40px mw40px bged circle mr10px">
+                <div class="fg1">{{x.TrackTitle}}</div>
+                <a href="#alert" TrackFeedID="{{x.TrackFeedID}}" ObjectID="{{x.ObjectID}}" class="box30px modal-trigger mw30px waves-effect circle ml5px material-icons  red-text text-lighten-1 point-flex GoForDelete">delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff open" id="media_curatedSpotlight">
+    <header class="pageheader  bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 ">Track </div>
+    </header>
+    <div class="row">
+        <div class="col s12 paddingtb10px">
+            <div class="mb10px right-align">
+                <a href="#media_curated_addSpotlight" class="paddinglr10px modal-trigger border1pxinherit bold waves-effect brds5px  d-flex-inline alignv AddSpotlightDetails"><i class="material-icons  f17px">add</i> Add New Track</a>
+            </div>
+            <div class=" d-flex alignv mb10px padding10px5px white z-depth-1" ng-repeat="x in SpotLightSingleMedia._SpotLightMedia">
+                <img ng-if="x.SectionResultTypeID=='2'" src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.TrackPic}}" alt_firstleter="{{x.TrackTitle.trim().substring(0,1)}}" class="box40px mw40px bged circle mr10px">
+                <div ng-if="x.SectionResultTypeID=='2'" class="fg1">{{x.TrackTitle}}</div>
+                <img ng-if="x.SectionResultTypeID!='2'" src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.AlbumImage}}" alt_firstleter="{{x.AlbumName.trim().substring(0,1)}}" class="box40px mw40px bged circle mr10px">
+                <div ng-if="x.SectionResultTypeID!='2'" class="fg1">{{x.AlbumName}}</div>
+                <a href="#alertSpotlight" AlbumID="{{x.AlbumID}}" SeasonID="{{x.SeasonID}}" TrackID="{{x.TrackID}}" SectionID="{{x.SectionID}}" class="box30px modal-trigger mw30px waves-effect circle ml5px material-icons  red-text text-lighten-1 point-flex GoForDeleteSpotlightContent">delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_curated_addSpotlight">
+    <header class="pageheader mb5px bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 Spotlightheadertitle">- Select</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-right"></i></a>
+            <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                <input type="text" placeholder="Search here..." required="" id="SearchTrackTextSpotlightMedia">
+                <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchTrackBtnSpotlightMedia"><i class="material-icons centerlize">search</i></a>
+
+            </div>
+        </div>
+        <a href="#!" class="paddinglr5px brds5px waves-effect mlr5px f15px" id="SaveTrackSpotlightMedia"> Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12">
+            <div class="bold f13px mb5px">Click on Song for Select</div>
+            <div class="TrackSpotlight hide">
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv TrackSpotlightPage" ng-repeat="x in TrackMedia._MediaTrack" PageNo="{{x.PageNo}}">
+                    <input type="checkbox" class="cr_input TrackAddforSpotlightMedia" TrackID="{{x.TrackID}}" FeedID="{{x.TrackFeedID}}" AlbumID="{{x.AlbumID}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 z-depth-1 borderbottom1pxed alignv padding5px bg_tran_white">
+                        <img src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.TrackPic}}" class="box50px mw50px vam circle coversize mr10px">
+                        <div class="bold4 text_ellipse1lines ng-binding">
+                            {{x.TrackTitle}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="AlbumSpotlight hide">
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px d-flex alignv AlbumSpotlightPage" ng-repeat="x in AlbumMedia._AlbumMedia" PageNo="{{x.PageNo}}">
+                    <input type="checkbox" class="cr_input TrackAddforSpotlightMedia" AlbumID="{{x.AlbumID}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 z-depth-1 borderbottom1pxed alignv padding5px bg_tran_white">
+                        <img src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.AlbumImagePath}}" alt_firstleter="{{x.AlbumName.trim().substring(0,1)}}" class="box50px mw50px vam circle coversize mr10px">
+                        <div class="bold4 text_ellipse1lines ng-binding">
+                            {{x.AlbumName}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="PlayListSpotlight hide">
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv PlayListSpotlightPage" ng-repeat="x in PlayListMedia._PlayListMedia" PageNo="{{x.PageNo}}">
+                    <input type="checkbox" class="cr_input TrackAddforSpotlightMedia" AlbumID="{{x.AlbumID}}">
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 z-depth-1 borderbottom1pxed alignv padding5px bg_tran_white">
+                        <img src="/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.AlbumImagePath}}" alt_firstleter="{{x.AlbumName.trim().substring(0,1)}}" class="box50px mw50px vam circle coversize mr10px">
+                        <div class="bold4 text_ellipse1lines ng-binding">
+                            {{x.AlbumName}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div id="alert" class="modal brds5px grdrightcornershadegrey center-sheet">
+    <div class="modal-content">
+        <p class="bold f15px ">Do you want to delete ?</p>
+    </div>
+    <div class="modal-footer nobg">
+
+        <a href="#!" class="modal-close waves-effect waves-red btn-flat bold">Decline</a>
+        <a href="#!" class="modal-close waves-effect btn blue btn_smt bold" id="DeleteTrackPlaylistMedia">Yes </a>
+    </div>
+</div>
+<div id="AlertPlaylistAndAlbum" class="modal brds5px grdrightcornershadegrey center-sheet">
+    <div class="modal-content">
+        <p class="bold f15px ">Do you want to delete ?</p>
+    </div>
+    <div class="modal-footer nobg">
+
+        <a href="#!" class="modal-close waves-effect waves-red btn-flat bold">Decline</a>
+        <a href="#!" class="modal-close waves-effect btn blue btn_smt bold" id="DeletePlaylistMediaAndAlbum">Yes </a>
+    </div>
+</div>
+<div id="alertAlbumTrack" class="modal brds5px grdrightcornershadegrey center-sheet">
+    <div class="modal-content">
+        <p class="bold f15px ">Do you want to delete ?</p>
+    </div>
+    <div class="modal-footer nobg">
+
+        <a href="#!" class="modal-close waves-effect waves-red btn-flat bold">Decline</a>
+        <a href="#!" class="modal-close waves-effect btn blue btn_smt bold" id="DeleteTrackAlbumMedia">Yes </a>
+    </div>
+</div>
+<div id="alertArtist" class="modal brds5px grdrightcornershadegrey center-sheet">
+    <div class="modal-content">
+        <p class="bold f15px ">Do you want to delete ?</p>
+    </div>
+    <div class="modal-footer nobg">
+
+        <a href="#!" class="modal-close waves-effect waves-red btn-flat bold">Decline</a>
+        <a href="#!" class="modal-close waves-effect btn blue btn_smt bold" id="DeleteArtistMedia">Yes </a>
+    </div>
+</div>
+<div id="alertSpotlight" class="modal brds5px grdrightcornershadegrey center-sheet">
+    <div class="modal-content">
+        <p class="bold f15px ">Do you want to delete ?</p>
+    </div>
+    <div class="modal-footer nobg">
+
+        <a href="#!" class="modal-close waves-effect waves-red btn-flat bold">Decline</a>
+        <a href="#!" class="modal-close waves-effect btn blue btn_smt bold" id="DeleteSpotlightContent">Yes </a>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_add_editspotlight">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Spotlight</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SaveSpotlightMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Spotlight Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{SpotlightDetails.SectionImage}}" id="SpotlightImage1src" class="wh100 bged coversize vam">
+                    <input type="file" id="SpotlightImage1" accept="image/*" Path="{{SpotlightDetails.SectionImage}}">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Spotlight Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="SpotlightTitleMedia" value="{{SpotlightDetails.SectionName}}" placeholder="Enter Your Spotlight  Title" required="">
+            </div>
+            <a href="#SpotLightTypeMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Spotlight type</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <div class="row d-flex wrap mb0-im">
+                <div class="col s6">
+                    <div class="mb15px border1pxccc d-flex alignv brds5px padding10px">
+                        <div class="border_none fg1  f15px bold alignv mb0 heightauto  c_black text_ellipse1lines">Active</div>
+                        <div class="switch mb5px">
+                            <label>
+                                <input type="checkbox" id="ActiveSpotlight">
+                                <span class="lever mzero"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Sort Order</div>
+
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="{{SpotlightDetails.SortOrder}}" id="SortOrderSpotlight" placeholder="Enter Sort Order">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_add_edittrack">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Track</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SaveTrackMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Track Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{AlbumTrackDetails.TrackPic}}" id="TrackImage1src" class="wh100 bged coversize vam">
+                    <input type="file" id="TrackImage1" accept="image/*" Path="{{AlbumTrackDetails.TrackPic}}">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Track ID</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="TrackIDMedia" value="{{AlbumTrackDetails.TrackID}}" placeholder="Enter Your Track ID " required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Track Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="TrackTitleMedia" value="{{AlbumTrackDetails.TrackTitle}}" placeholder="Enter Your Track  Title" required="">
+            </div>
+
+            <div class="row mb0-im">
+                <div class="col s6">
+                    <div class="mb15px border1pxccc d-flex alignv brds5px padding10px">
+                        <div class="border_none fg1  f15px bold alignv mb0 heightauto  c_black text_ellipse1lines">Explicit Content</div>
+                        <div class="switch mb5px">
+                            <label>
+                                <input type="checkbox" id="explicit_contentTrackMedia">
+                                <span class="lever mzero"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc d-flex alignv brds5px padding10px">
+                        <div class="border_none fg1 bold  f15px bold alignv mb0 heightauto  c_black text_ellipse1lines">Duration</div>
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" id="DurationTrackMedia" value="{{AlbumTrackDetails.PlayDuration}}" placeholder="hh:mm:ss">
+
+                    </div>
+                </div>
+                <div class="col s12">
+                    <a href="#MusicDirectorMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Music/Director type</div> <span class="text_ellipse1lines"> </span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#ArtistsMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Primary Artist</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#ArtistsMediaFeatured" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Featured Artist</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#MusicSingerMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Singers</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#MusicActorMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Actors</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#MusicGenresMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Genres</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#MainLanguagesMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                            <div class="fg1 text_ellipse1lines">Main Language</div> <div class="bold4 text_ellipse1lines"> </div>
+                            <i class="material-icons">chevron_right</i>
+                        </div>
+                    </a>
+                </div>
+                <div class="col s12">
+                    <a href="#AudioBitRateMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Audio Bitrate</div> <span class="text_ellipse1lines"> </span><i class="material-icons">chevron_right</i>   </div>
+
+                    </a>
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4">Label</div>
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" id="LabelTrackMedia" value="{{AlbumTrackDetails.Label}}" placeholder="Enter Label">
+                    </div>
+
+                </div><div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Release Date</div>
+                        <input type="text" class="datepicker heightauto mzero border_none shadow_none right-align f15px" id="ReleaseDateTrackMedia" placeholder="Select Date">
+                    </div>
+                </div>
+                <div class="col s12">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Copyright</div>
+                        <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="CopyrightTrackMedia" value="{{AlbumTrackDetails.CopyrightText}}" placeholder="Enter Your Copyright" required="">
+                    </div>
+                </div>
+                <div class="col s12">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Year</div>
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="" id="YearTrackMedia" placeholder="Select Year">
+                    </div>
+                </div>
+            </div>
+            <a href="#medialyricsupload" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Lyrics/Script/Dialogs</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <a href="#mediatrackupload" class="waves-effect  modal-trigger mb15px border1pxccc fileuploadbtn brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">  <span class="text_ellipse1lines left-align fg1">Track Upload</span><i class="material-icons">chevron_right</i>   </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="medialyricsupload">
+    <header class="pageheader mb5px bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Lyrics/Script/Dialogs</div>
+
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="waves-effect mb15px border1pxccc fileuploadbtn brds5px paddding5px12px d-block">
+                <input type="file">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">  <span class="text_ellipse1lines left-align fg1"> Lyrics/Script/Dialogs from your local storage</span><i class="material-icons">chevron_right</i>   </div>
+
+            </div>
+            @*<div class="mb15px border1pxccc hide  brds5px paddding5px12px d-block">
+                    <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                        <span class="text_ellipse1lines left-align fg1">Lyrics/Script/Dialogs name</span> <span class="fileuploadbtn waves-effect  box35px point-flex mw35px circle blue-text"><i class="material-icons">edit</i> <input type="file"></span>
+                    </div>
+                    <a href="#!" class="bold bordertop1pxed d-block padding10px brds5px waves-effect center-align btn_smt">Upload </a>
+                </div>
+                <div class="center-align  grey-text f20px bold mtb10px"> Or</div>*@
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Lyrics/Script/Dialogs</div>
+                <textarea type="text" class="border_none materialize-textarea shadow_none f17px bold alignv mzero  c_black" id="AlbumTrackLyrics" placeholder="Enter Lyrics/Script/Dialogs name" style="height: 45px;">{{AlbumTrackDetails.Lyrics}}</textarea>
+                <a href="#!" class="bold bordertop1pxed d-block padding10px brds5px waves-effect center-align btn_smt"> Upload </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="mediatrackupload">
+    <header class="pageheader mb5px bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Track</div>
+
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Track URL</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="TrackUrl" value="{{AlbumTrackDetails.MediaURL}}" placeholder="Enter Your Track URL" required="">
+                <a href="#!" class="bold bordertop1pxed d-block padding10px brds5px waves-effect center-align btn_smt">Track Upload </a>
+            </div>
+            <div class="center-align  grey-text f20px bold mtb10px"> Or</div>
+
+            <div class="waves-effect mb15px border1pxccc fileuploadbtn brds5px paddding5px12px d-block">
+                <input type="file" id="TrackUpload" accept="audio/*,video/*">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">  <span class="text_ellipse1lines left-align fg1"> Track Upload from your local storage</span><i class="material-icons">chevron_right</i>   </div>
+
+            </div>
+            <div class="uploadimages imgwithremovebtn imgaspopseries" id="FilesBeforePost" insert-img="postimages"></div>
+
+            <div class="center-align  grey-text f20px bold mtb10px"> Or</div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Track download from Url and Upload</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" placeholder="Enter Your Track URL" required="">
+                <a href="#!" class="bold bordertop1pxed d-block padding10px brds5px waves-effect center-align btn_smt">Track Download And Upload </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="media_addplaylist">
+
+    <header class="pageheader mb5px bgfff bottomborder_ccc overflow-hidden">
+        <div class="relative fg1 overflow_hidden d-flex alignv">
+            <a href="#!" class="padding10px mr10px grey-text text-darken-1 modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 Playlistheadertitle">Playlist Name - Select Track</div>
+            <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+
+            <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-right"></i></a>
+                <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                    <input type="text" placeholder="Search here..." required="" id="SearchTrackTextPlaylistMedia">
+                    <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                    <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex SearchTrackBtnPlaylistMedia"><i class="material-icons centerlize">search</i></a>
+
+                </div>
+            </div>
+        </div>
+        <a href="#!" class="paddinglr5px brds5px waves-effect mlr5px f15px" id="SaveTrackPlaylistMedia"> Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12" id="AddTracksDiv">
+            <div class="bold f13px mb5px">Click on Song for Select</div>
+            <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px d-flex alignv AddTracksDiv" ng-repeat="x in TrackMedia._MediaTrack" PageNo="{{x.PageNo}}">
+                <input type="checkbox" class="cr_input TrackAddforPlaylistMedia" TrackFeedID="{{x.TrackFeedID}}">
+                <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                    <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                </div>
+                <div class="d-flex z-depth-1 w100   alignv padding5px bg_tran_white">
+                    <img src="~/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.TrackPic}}" class="box50px mw50px vam circle coversize mr10px">
+                    <div class="bold4 text_ellipse1lines">
+                        {{x.TrackTitle}}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal right-sheet bgfff" id="media_add_editarstis">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Artist</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SaveArtistMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Artist Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{SingleArtistDetail.Image}}" class="wh100 bged coversize vam" id="ArtistFile1Image">
+                    <input type="file" id="ArtistFile1">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Artist ID</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="ArtistID" value="{{SingleArtistDetail.ArtistID}}" placeholder="Enter Your Artist ID" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Artist Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="ArtistTitle" value="{{SingleArtistDetail.Title}}" placeholder="Enter Your Artist Title" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Url</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="ArtistUrl" value="{{SingleArtistDetail.URL}}" placeholder="Enter Url" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Album Description</div>
+                <textarea type="text" class="border_none materialize-textarea shadow_none f17px bold alignv mzero  c_black" id="ArtistDescription" placeholder="Enter Your Artist Description" style="height: 45px;">{{SingleArtistDetail.Description}}</textarea>
+            </div>
+            <a href="#ArtistType" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block ">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Artist  type</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+        </div>
+
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_newalbum">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Album</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SaveAlbumMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Album Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{AlbumDetails.AlbumImagePath}}" id="AlbumImage1src" class="wh100 bged coversize vam">
+                    <input type="file" id="AlbumImage1" accept="image/*" Path="{{AlbumDetails.AlbumImagePath}}">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Album ID</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="AlbumIDMediaAlbum" value="{{AlbumDetails.AlbumID}}" placeholder="Enter Your Album ID" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Album Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="AlbumTitleMediaAlbum" value="{{AlbumDetails.AlbumName}}" placeholder="Enter Your Album Title" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Album Description</div>
+                <textarea type="text" class="border_none materialize-textarea shadow_none f17px bold alignv mzero  c_black" id="AlbumDescriptionMediaAlbum" placeholder="Enter Your Album Description" style="height: 45px;">{{AlbumDetails.AlbumDescription}}</textarea>
+            </div>
+            <a href="#MusicAlbumType" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Album Type</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <a href="#PageCategoryMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black"> <div class="fg1 text_ellipse1lines">Page Category</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <a href="#MainLanguagesMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Main Language</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a><a href="#CategoryMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Category</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a><a href="#OtherLanguagesMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Other Languages</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+
+            <a href="#MusicDirectorMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">By Music / Director</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#ArtistsMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Artist</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#MusicGenresMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Genres</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <div class="row d-flex wrap mb0-im">
+
+                <div class="col s6">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4">Label</div>
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="{{AlbumDetails.Label}}" id="LabelMediaAlbum" placeholder="Enter Label">
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Release Date</div>
+
+                        <input type="text" class="datepicker heightauto mzero border_none shadow_none right-align f15px" value="{{AlbumDetails.AlbumReleaseDate}}" id="ReleaseDateMediaAlbum" placeholder="Select Date">
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc d-flex alignv brds5px padding10px   ">
+
+                        <div class="border_none fg1  f15px bold alignv mb0 heightauto  c_black text_ellipse1lines">Is Movie</div>
+                        <div class="switch mb5px">
+                            <label>
+                                <input type="checkbox" id="IsMovieMediaAlbum">
+                                <span class="lever mzero"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Year</div>
+
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="{{AlbumDetails.AlbumReleaseYear}}" id="YearMediaAlbum" placeholder="Enter Year">
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Copyright</div>
+                        <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" value="{{AlbumDetails.CopyrightText}}" id="CopyrightMediaAlbum" placeholder="Enter Your Copyright" required="">
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_newPlaylist">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Playlist</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SavePlaylistMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Playlist Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{EditPlayList.AlbumImagePath}}" id="PlaylistImage1src" class="wh100 bged coversize vam">
+                    <input type="file" id="PlaylistImage1" accept="image/*" Path="{{EditPlayList.AlbumImagePath}}">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Playlist ID</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="PlaylistIDMediaAlbum" value="{{EditPlayList.AlbumID}}" placeholder="Enter Your Playlist ID" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Playlist Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" id="PlaylistTitleMediaAlbum" value="{{EditPlayList.AlbumName}}" placeholder="Enter Your Playlist Title" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Playlist Description</div>
+                <textarea type="text" class="border_none materialize-textarea shadow_none f17px bold alignv mzero  c_black" id="PlaylistDescriptionMediaAlbum" placeholder="Enter Your Playlist Description" style="height: 45px;">{{EditPlayList.AlbumDescription}}</textarea>
+            </div>
+            <a href="#MusicAlbumType" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Album Type</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <a href="#PageCategoryMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px c_black"> <div class="fg1 text_ellipse1lines">Page Category</div> <span class="text_ellipse1lines"></span><i class="material-icons">chevron_right</i>   </div>
+
+            </a>
+            <a href="#MainLanguagesMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px c_black">
+                    <div class="fg1 text_ellipse1lines">Main Language</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a><a href="#CategoryMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Category</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a><a href="#OtherLanguagesMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Other Languages</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+
+            <a href="#MusicDirectorMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">By Music / Director</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#ArtistsMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Artist</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#MusicGenresMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Genres</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <div class="row d-flex wrap mb0-im">
+
+                <div class="col s6">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4">Label</div>
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="{{EditPlayList.Label}}" id="LabelMediaPlaylist" placeholder="Enter Label">
+                    </div>
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Release Date</div>
+
+                        <input type="text" class="datepicker heightauto mzero border_none shadow_none right-align f15px" value="{{EditPlayList.AlbumReleaseDate}}" id="ReleaseDateMediaPlaylist" placeholder="Select Date">
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc d-flex alignv brds5px padding10px   ">
+
+                        <div class="border_none fg1  f15px bold alignv mb0 heightauto  c_black text_ellipse1lines">Is Movie</div>
+                        <div class="switch mb5px">
+                            <label>
+                                <input type="checkbox" id="IsMovieMediaPlaylist">
+                                <span class="lever mzero"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s6">
+                    <div class="mb15px border1pxccc right-align brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px  c_black bold4">Year</div>
+
+                        <input type="text" class="heightauto mzero border_none shadow_none right-align f15px" value="{{EditPlayList.AlbumReleaseYear}}" id="YearMediaPlaylist" placeholder="Enter Year">
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                        <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Copyright</div>
+                        <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" value="{{EditPlayList.CopyrightText}}" id="CopyrightMediaPlaylist" placeholder="Enter Your Copyright" required="">
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal right-sheet bgfff" id="media_newseason">
+    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">Add Season</div>
+        <a href="#!" class="mr8px c_blue f15px brds5px bold paddinglr10px waves-effect" id="SaveAlbumSeasonMedia">Save</a>
+    </header>
+    <div class="row">
+        <div class="col s12 mt10px">
+            <div class="bold mb5px f15px">Add Season Picture</div>
+            <div class="slideritem scrolldiv bged padding5px brds5px mb15px">
+                <div class="relative  waves-effect fileuploadbtn brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" ng-src="{{SeasonDetails.AlbumImagePath}}" id="AlbumSeasonImage1src" class="wh100 bged coversize vam">
+                    <input type="file" accept="image/*" id="AlbumSeasonImage1" Path="{{SeasonDetails.AlbumImagePath}}">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn  waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+                <div class="relative fileuploadbtn waves-effect brds5px mlr10px overflow_hidden mw60px box60px">
+                    <img src="/workplace_resfile/images/transparent_img.png" class="wh100 bged coversize vam">
+                    <input type="file">
+                    <div class="absolute  white-text bg_tran_black point-flex topleft0px f17px bold z1 wh100">
+                        <i class="fa fa-plus f15px"></i>
+                    </div>
+                    <div class="topright0px absolute hide padding5px">
+                        <i class="material-icons box25px circle   f15px  point-flex blue-text">edit</i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Season Title</div>
+                <input type="text" class="border_none shadow_none f17px bold alignv mzero  c_black" placeholder="Enter Your Season Title" value="{{SeasonDetails.AlbumName}}" id="SeasonTitleMediaAlbum" required="">
+            </div>
+            <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="fg1 f13px d-flex alignv c_black bold4 mb5px">Season Description</div>
+                <textarea type="text" class="border_none materialize-textarea shadow_none f17px bold alignv mzero  c_black" placeholder="Enter Your Season Description" id="SeasonDescriptionMediaAlbum" style="height: 45px;">{{SeasonDetails.AlbumDescription}}</textarea>
+            </div>
+
+            <a href="#MusicDirectorMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">By Music / Director</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#ArtistsMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Artist</div> <div class="bold4 text_ellipse1lines"> </div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+
+            </a>
+            <a href="#MusicGenresMedia" class="modal-trigger waves-effect mb15px border1pxccc brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Genres</div> <div class="bold4 text_ellipse1lines"></div>
+                    <i class="material-icons">chevron_right</i>
+                </div>
+            </a>
+            <div class="mb15px border1pxccc   brds5px paddding5px12px d-block">
+                <div class="d-flex f17px bold4 alignv paddingtb10px   c_black">
+                    <div class="fg1 text_ellipse1lines">Release Date</div>
+                    <input type="text" class="datepicker heightauto mzero border_none shadow_none right-align f15px" id="SeasonReleaseDateMediaAlbum" placeholder="Select Date">
+
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal right-sheet white" id="ArtistType">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Artist Type</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistTypeMedia._ArtistTypes">
+                <input type="radio" name="ArtistType" class="ArtistType" MediaTagTypeID="{{x.MediaTagTypeID}}" MediaTagType="{{x.MediaTagType}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.MediaTagType}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="PageCategoryMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Page Category</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in SinglePageData._FeedChannelPageCategory">
+                <input type="radio" name="PageCategoryMedia" class="PageCategoryMedia" FeedChannelPageCategoryID="{{x.feedchannelpagecategoryid}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.feedchannelpagecategory}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MainLanguagesMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Languages</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in ContactLanguages">
+                <input type="radio" name="MainLanguagesMedia" class="MainLanguagesMedia" Description="{{x.Description}}" Languageid="{{x.Languageid}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Description}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="OtherLanguagesMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Languages</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="OtherLanguageDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in ContactLanguages">
+                <input type="checkbox" class="OtherLanguagesMedia" Languageid="{{x.Languageid}}" Description="{{x.Description}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Description}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="CategoryMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Category</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="crbox cr_iconleft">
+                <input type="radio" name="CategoryMedia" class="CategoryMedia" CategoryMedia="Album">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">Album</div>
+                </div>
+            </div>
+            <div class="crbox cr_iconleft">
+                <input type="radio" name="CategoryMedia" class="CategoryMedia" CategoryMedia="PlayList">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">PlayList</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MusicDirectorMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Music / Director</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click " type="Director"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextMusicDirector" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaArtists" typeSearch="Music"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="This" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">This Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="Any">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Any Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="MusicDirectorMediaDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistMedia._ArtistMedia" ng-if="x.ArtistType=='Music' || x.ArtistType=='Director'">
+                <input type="checkbox" class="MusicDirectorMedia" ArtistID="{{x.ArtistID}}" Title="{{x.Title}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MusicSingerMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Singers</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click " type="Director"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextSinger" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaArtists" typeSearch="Singer"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="This" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">This Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="Any">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Any Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="MusicSingerMediaDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistMedia._ArtistMedia" ng-if="x.ArtistType=='Singer'">
+                <input type="checkbox" class="MusicSingerMedia" ArtistID="{{x.ArtistID}}" Title="{{x.Title}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MusicActorMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Actors</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click "><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextActor" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaArtists" typeSearch="Actor"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="This" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">This Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="Any">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Any Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="MusicActorMediaDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistMedia._ArtistMedia" ng-if="x.ArtistType=='Actor'">
+                <input type="checkbox" class="MusicActorMedia" ArtistID="{{x.ArtistID}}" Title="{{x.Title}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MusicGenresMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Genres</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click " type="Director"><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextGenres" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaGenres" typeSearch="Singer"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="MusicGenresMediaDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+
+            <div class="crbox cr_iconleft" ng-repeat="x in GenresMedia">
+                <input type="checkbox" class="MusicGenresMedia" MediaTagValueID="{{x.MediaTagValueID}}" MediaTagValue="{{x.MediaTagValue}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.MediaTagValue}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="ArtistsMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Artists</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click "><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextArtist" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaArtists" typeSearch="Artist"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="This" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">This Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="Any">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Any Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="ArtistMediaDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistMedia._ArtistMedia">
+                <input type="checkbox" class="ArtistsMedia" ArtistID="{{x.ArtistID}}" Title="{{x.Title}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="ArtistsMediaFeatured">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Artists</div>
+        <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click "><i class="material-icons  mlr8px-im vam">search</i></a>
+        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+            <input type="text" placeholder="Search here..." required="" id="SearchTextArtistFeature" class="border_none mzero shadow_none">
+            <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+            <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text mlr5px BindMediaArtists" typeSearch="ArtistFeature"><i class="material-icons">search</i></a>
+        </div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="This" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">This Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="artistpage_type" class="artistpage_type cr_input" Page="Any">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Any Page</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+        <div class="col s12">
+            <div class="d-flex alignv  wrap" id="ArtistMediaFeaturedDiv">
+
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in ArtistMedia._ArtistMedia">
+                <input type="checkbox" class="ArtistsMediaFeatured" ArtistID="{{x.ArtistID}}" Title="{{x.Title}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.Title}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="SpotLightTypeMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Spotlight Type</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="crbox cr_iconleft">
+                <input type="radio" name="SpotLightTypeMedia" class="SpotLightTypeMedia" Value="1">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">Album</div>
+                </div>
+            </div>
+            <div class="crbox cr_iconleft">
+                <input type="radio" name="SpotLightTypeMedia" class="SpotLightTypeMedia" Value="2">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">Track</div>
+                </div>
+            </div>
+            <div class="crbox cr_iconleft">
+                <input type="radio" name="SpotLightTypeMedia" class="SpotLightTypeMedia" Value="3">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">Playlist</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="AudioBitRateMedia">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Kbps</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s12">
+            <div class="crbox cr_iconleft" ng-repeat="x in AudioBitRateMedia._AudioBitRate">
+                <input type="radio" name="KbpsMedia" class="KbpsMedia" BitrateID="{{x.BitrateID}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.BitrateDescription}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="MusicAlbumType">
+    <header class="pageheader white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 padding10px">Album Type</div>
+    </header>
+    <div class="row mt10">
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px cr_iconleft">
+                <input type="radio" name="MediaObjectType" class="MediaObjectType cr_input" Mode="Audio" value="13" checked="checked">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Audio</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s6">
+            <div class="crbox border1pxccc brds5px  cr_iconleft">
+                <input type="radio" name="MediaObjectType" class="MediaObjectType cr_input" value="6" Mode="Video">
+                <div class="cr_content">
+                    <div class="fg1 ml10px ng-binding">Video</div>
+                </div>
+            </div>
+        </div>
+        <div class="col s12">
+            <div class="divider mtb10px"></div>
+        </div>
+
+        <div class="col s12">
+
+            <div class="crbox cr_iconleft" ng-repeat="x in AlbumTypeList">
+                <input type="radio" name="MediaAlbumType" class="MediaAlbumType" AlbumTypes="{{x.AlbumTypes}}" AlbumTypeID="{{x.AlbumTypeID}}">
+                <div class="cr_content">
+                    <div class="fg1 ml10px">{{x.AlbumTypes}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="workteam_invitepage" class="modal right-sheet lightgray">
+    <div class="modal-content padddingno">
+        <header class="pageheader  bottomborder_ccc bgfff">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">
+                Add Members
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 forstickybottom">
+                <div class="row">
+                    <div class="col s12 bgfff">
+                        <div class="searchbar flex_dir_unset brds5px mb10px mt10px padding5pxtb  border_none grey lighten-4">
+                            <a href="#!" class="box30px invalid_disable mw30px circle waves-effect point-flex grey-text mr5px"><i class="material-icons">search</i></a>
+                            <input type="text" class="inputbox border_none shadow_none" placeholder="Type name" ng-model="SearchFriendInvites">
+                        </div>
+                     
+                    </div>
+                    <div class="col s12 bgfff padddingno mt8px">
+                        <a href="#workteam_invitepage_pending_invition" class="padding8px d-flex alignv modal-trigger bgfff mt8px linkactive">
+                            <img src="~/workplace_resfile/images/icons/invitationicon.png" height="35" width="35" class="mw35px mr8px" />
+                            <span class="c_black bold">Pending Invites</span>
+                        </a>
+                        <div class="c_light_black  f20px padding8px mzero d-flex alignv">
+                            <div class="bold fg1 f17px bold6 black-text">Suggested </div>  
+                              <a href="#!" class="f16px bold4 c_blue SelectAllMembers" btnMember="AllFriends">Select All ({{usersallfriendsPage.length}})</a>
+                        </div>
+                        <a href="#!" class="crbox paddding5px12px linkactive" ng-repeat="x in usersallfriendsPage | filter:SearchFriendInvites" ChannelID="{{x.FeedChannel_ID}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+                            <input type="checkbox" class="MemberForPage" ChannelID="{{x.FriendFeedChannelID}}" contactid="{{x.FeedChannelParticipantGroupID}}" btnMember="AllFriends" name="a">
+                            <div class="cr_content padding5pxtb">
+                                <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="mw35px mr8px circle coversize">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="mw35px mr8px circle coversize">
+                                <div class="flexgrow1">
+                                    <div class="c_black f16px bold6">{{x.FeedChannelTitle.trim()}}</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s12 bgfff padddingno mt8px">
+                        <div class="c_light_black  f20px padding8px mzero d-flex alignv">
+                            <div class="bold fg1 f17px bold6 black-text">Coworkers </div> 
+                            <a href="#!" class="f16px bold4 c_blue SelectAllMembers" btnMember="AllCoworkers">Select All ({{GetAllCoworkers.length}})</a>
+                        </div>
+                        <a href="#!" class="crbox paddding5px12px linkactive" ng-repeat="x in GetAllCoworkers | filter:SearchFriendInvites">
+                            <input type="checkbox" class="MemberForPage" ChannelID="{{x.FriendFeedChannelID}}" contactid="{{x.FeedChannelParticipantGroupID}}" btnMember="AllCoworkers" name="a">
+                            <div class="cr_content padding5pxtb">
+                                <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" height="35" width="35" class="mw35px mr8px circle coversize" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" height="35" width="35" class="mw35px mr8px circle coversize" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}">
+                                <div class="flexgrow1">
+                                    <div class="c_black f16px bold6">{{x.FeedChannelTitle}}</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="stickybottom col s12 z-depth-1 bgfff waves-effect shadow_25black">
+                <a href="#!" class="d-block btn_smt btn blue mtb10px   SendPageInvitation" ChannelID="{{x.FriendFeedChannelID}}" contactid="{{x.FeedChannelParticipantGroupID}}"> <i class="fa fa-user-plus vam"></i> Invite Friends</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="workteam_invitepage_pending_invition" class="modal right-sheet lightgray">
+    <div class="modal-content padddingno">
+        <header class="pageheader bottomborder_ccc bgfff">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">
+                Pending Invitations
+            </div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <a href="#!" ng-repeat="x in pendinginvitations" class="padding8px d-flex alignv bgfff  linkactive">
+                    <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="mw35px mr8px circle coversize">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="mw35px mr8px circle coversize">
+                    <div class="c_black fg1">
+                        <div class="c_black f14px bold6">{{x.FeedChannelTitle}}</div>
+                        <div class="f13px c_light_black">Invited by you</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal white right-sheet" id="about_suggestedit">
+    <header class="pageheader white  bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Suggest Edits</div>
+        <a href="#!" class="mr5px  c_black waves-effect circle box40px mw40px point-flex"><i class="fa fa-search"></i></a>
+    </header>
+    <div class="row">
+        <div class="col s12 paddingno">
+            <div class="grey padding10px lighten-4">
+                <div class="black-text f15px">Tell People About Temporary Changes</div>
+                <div class="grey-text text-darken-1 mtb8px f14px">Is this place now offering different services or temporarily closed due to coronavirus (COVID-19) ?</div>
+                <a href="#suggestedit_approve" class="btn btn_smt mtb5px d-block modal-trigger">Suggest Edits</a>
+            </div>
+            <div class="padding10px">
+
+                <section>
+                    <div class="f17px bold_ex"> Categories</div>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add Categories</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Category </div>
+                            <div class="grey-text text-darken-1 f17px">
+                                <span class="bged paddinglr10px black-text padding5pxtb bold_ex brds20px f13px">Local Business / Place of Interest</span>
+                            </div>
+                        </div>
+                    </a>
+
+
+                </section>
+                <section>
+                    <div class="f17px bold_ex"> Contact</div>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class=" f17px">Add Phone Number</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Phone Number </div>
+                            <div class="grey-text text-darken-1 f14px"> No phone number applicable </div>
+
+                        </div>
+                    </a>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add Email</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Email </div>
+                            <div class="grey-text text-darken-1 f14px"> No email applicable   </div>
+                        </div>
+                    </a>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add website</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> website </div>
+                            <div class="grey-text text-darken-1 f14px"> hhtp://www.newpage.com</div>
+
+                        </div>
+                    </a>
+
+
+                </section>
+                <section>
+                    <div class="f17px bold_ex"> Location </div>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class=" f17px">Add Street</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Satreet </div>
+                            <div class="grey-text text-darken-1 f14px">Budaun </div>
+
+                        </div>
+                    </a>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">City</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> City </div>
+                            <div class="grey-text text-darken-1 f14px">
+                                Budaun, India
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add zip</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Zip </div>
+                            <div class="grey-text text-darken-1 f14px">2134135</div>
+
+                        </div>
+                    </a>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add Map</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Map Location </div>
+                            <div class="mt5 bged" dompx_value="4" dompx_prop="height"></div>
+
+                        </div>
+                    </a>
+
+
+                </section>
+                <section>
+                    <div class="f17px bold_ex"> Hours</div>
+                    <a href="#updatefield_suggestedit_about" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px">Add Hours</div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px"> Hours </div>
+                            <div class="grey-text text-darken-1 f14px"><span class="bold">Mon -fri :</span>  <span>9:00 AM - 10:00 PM</span> </div>
+
+                        </div>
+                    </a>
+
+                    <a href="#suggestedit_approve" class="mt8px mb15px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                        <div class="grey-text text-darken-1 d-flex">
+                            <i class="material-icons mr8px">add</i>
+                            <div class="f17px"> Add  temporary service changes </div>
+                        </div>
+                        <div class="hide">
+                            <div class="c_light_black f13px">Temporary Service Changes</div>
+                            <div class="grey-text text-darken-1 f14px"><span class="bold">Operating as usual</span>   </div>
+
+                        </div>
+
+                    </a>
+                    <div class="paddinglr10px f12px grey-text text-darken-1">
+                        Lets people known how service have changed due to coronavirus  (COVID-19)
+                    </div>
+                    <a href="#!" class="mt8px mb15px center-align brds5px waves-effect d-block grey lighten-3 f15px bold_ex c_black  padding8px modal-trigger">
+
+
+                        Report as Permanently Closed
+
+
+                    </a>
+                </section>
+            </div>
+
+        </div>
+
+        <a href="#pendingedits_sugabt" class="btn btn_smt brds_none  col s12 modal-trigger">You have pending edits</a>
+    </div>
+
+</div>
+<div class="modal right-sheet white" id="updatefield_suggestedit_about">
+
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Update Field</div>
+    </header>
+    <div class="row mzero">
+        <div class="col s12 padddingno forstickybottom">
+            <div class="col s12 ">
+                <h5 class="bold_ex f20px">Update <span>Website</span></h5>
+
+            </div>
+            <div class="col s12">
+
+                <div class="padding10px border1pxccc mtb10px brds5px mtb10px">
+                    <div class="d-flex alignv">
+                        <input type="text" class="fg1 shadow_none" placeholder="Enter Website">
+
+                    </div>
+                </div>
+                <div class="c_black mt5">
+                    Adding a phone number makes it easier for potential customers to contact you.
+                </div>
+                <div class="row">
+                    <a href="#!" class="crbox  iconfillcheck cr_iconleft paddding5px12px linkactive">
+                        <input type="checkbox" name="a">
+                        <div class="cr_content">
+                            <div class="flexgrow1">
+                                <div class="c_black ng-binding">This doesn't have a website</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+
+
+            </div>
+
+        </div>
+        <div class="paddding5px12px col s12 bgfff stickybottom">
+            <a href="#!" class="btn btn_smt blue d-block waves-effect waves-light"> Save</a>
+        </div>
+
+    </div>
+
+</div>
+<div class="modal right-sheet white" id="suggestedit_approve">
+
+    <header class="pageheader  bottomborder_ccc bgfff">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Temporary Service Changes</div>
+    </header>
+    <div class="row mzero">
+        <div class="col s12  forstickybottom">
+            <div class="col s12 bold f15px mt15px">Does this place have temporary service changes ?  </div>
+            <div class="col s12 padding0px">
+                <div class="crbox   borderbottom1pxed paddding5px12px linkactive">
+                    <input type="radio" name="lkh">
+                    <div class="cr_content ">
+                        <div class="fg1">
+                            <div class="c_black bold  f15px">Open With Service Changes</div>
+                            <div class="grey-text text-darken-1 f14px">This business has new ir changes service (e.g. pickup, delivery, online service,etc)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="crbox   borderbottom1pxed paddding5px12px linkactive">
+                    <input type="radio" name="lkh">
+                    <div class="cr_content ">
+                        <div class="fg1">
+                            <div class="c_black bold  f15px">TemporarilyClosed</div>
+                            <div class="grey-text text-darken-1 f14px">This business isn't currently open but will open again in the future.</div>
+                        </div>
+                    </div>
+                </div><div class="crbox   borderbottom1pxed paddding5px12px linkactive">
+                    <input type="radio" name="lkh">
+                    <div class="cr_content ">
+                        <div class="fg1">
+                            <div class="c_black bold  f15px">Operating as Usual</div>
+                            <div class="grey-text text-darken-1 f14px">This business doesn't have any temporary service changes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="paddding5px12px col s12 bgfff stickybottom">
+            <a href="#!" class="btn btn_smt blue d-block waves-effect waves-light"> Save</a>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal darkgray right-sheet" id="pendingedits_sugabt">
+    <header class="pageheader white  bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Pending Edits</div>
+    </header>
+    <div class="row white">
+        <div class="d-flex alignv paddingtb10px col s12 borderbottom1pxed">
+            <img src="~/workplace_resfile/images/userphotoicon.jpg" height="50" width="50" class="mw50px circle mr8px">
+            <div class="fg1">
+                <div class="f15px bold black-text">New Page</div>
+                <div class="f15px bold black-text"><span>1</span> edit made on this page </div>
+            </div>
+        </div>
+        <div class="paddingtb10px bold_ex col s12 borderbottom1pxed f16px"> Pending </div>
+        <div class=" col s12  borderbottom1pxed d-flex f13px paddingno">
+            <canvas class="yellow lighten-3" width="4" height="75"></canvas>
+            <div class="fg1 ml5px padding5px10px">
+                <div class="grey-text">Suggestion - <span>18-Aug-2020</span> 3:43</div>
+                <div class="black-text f14px">This place is - <span class="bold">Operating as Usual</span></div>
+                <div class="grey-text">Pending</div>
+            </div>
+        </div>
+    </div>
+</div>

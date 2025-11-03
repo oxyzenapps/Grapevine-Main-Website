@@ -1,0 +1,125 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="botDailogFlowCtrl">
+    <div class="d-flex alignv wh100 padding20px">
+
+        <main class="d-flex alignv">
+            <div class="padding10px brds30px green lighten-5 d-flex alignv">
+                <!--<i class="material-icons mr10px">home</i>-->
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam">
+                {{details.description}}
+                <a class="waves-effect  ml10px mw25px box25px circle waves-hover point-flex  green-text material-icons  vam f20px" ng-click="addResponse()"> add </a>
+
+            </div>
+            <section class="relative d-flex alignv">
+                <div class="divider mw60px"></div>
+                <div>
+                    <div class="d-flex alignv treeBorderLines-ele relative" ng-repeat="(key,x) in botDailogList |  groupBy:'bottemplateid'">
+                        <div class="treeBorderLines-vertically   topleft0px    grey lighten-3" ng-if="ObjetKeys((BotDailogList.Data | groupBy:'bottemplateid')).length >1"></div>
+                        <div class="d-flex alignv relative">
+
+
+
+                            <div class="divider mw60px"></div>
+                            <div class="">
+                               
+                                <div class="padding10px mtb10px brds30px blue lighten-5 d-flex-inline alignv tooltipped" data-position="left" data-tooltip="{{x[0].bot1templatedescription}}" style="width:200px;">
+                                    <div class="ml5px  fg1">
+                                        <div class="f10px grey-text text-darken-1"> Template </div>
+                                        {{x[0].bot1templatedescription}}
+                                    </div>
+                                    <a class="waves-effect  ml10px mw25px box25px circle waves-hover point-flex  blue-text material-icons  vam f20px"> add </a>
+                                    <button ng-click="delete(x[0])" class="waves-effect    mw25px box25px circle waves-hover point-flex  red-text material-icons-outlined  vam f20px bgnone border_none"> delete </button>
+
+                                </div>
+
+
+                            </div>
+                            <div class="d-flex alignv">
+
+                                <div class="center-align  relative  paddinglr10px" style="width:150px;">
+                                    <div class="white padding5px relative z1 mlr10px border1pxccc  brds10px ">
+                                        <div class="f10px grey-text text-darken-1"> Variable </div>
+                                        <div class="text_ellipse1lines"> {{x[0].botvariablename}} </div>
+                                    </div>
+                                    <div class="divider centerlize absolute w100"></div>
+                                </div>
+                                <div>
+                                    <div class="d-flex alignv relative treeBorderLines-ele" ng-repeat="y in   BotDailogList.Data| filter:{bottemplateid:x[0].bottemplateid}">
+                                        <div class="treeBorderLines-vertically   topleft0px    grey lighten-3" ng-if="(BotDailogList.Data| filter:{bottemplateid:x[0].bottemplateid}).length >1"></div>
+                                        <div class="treeBorderLines-vertically   topright0px    grey lighten-3" ng-if="(BotDailogList.Data| filter:{bottemplateid:x[0].bottemplateid}).length >1"></div>
+
+                                        <div class="divider mw60px"></div>
+                                        <div class="">
+
+                                            <div class="padding10px mtb10px  grey-text text-darken-3 grey lighten-2 brds10px text_ellipse1lines  d-inline alignv center-align" style="width:100px">
+                                                {{y.condition}} {{y.conditionvalue}} 2s
+                                            </div>
+                                        </div>
+                                        <div>
+
+                                            <div class="d-flex alignv ng-scope relative">
+                                                <div class="divider mw60px"></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="d-flex alignv ng-scope">
+                                    <div class="divider mw60px"></div>
+                                    <div class="">
+
+                                        <div class="padding10px mtb10px brds30px pink lighten-5 d-flex-inline alignv">
+                                            <div class="ml5px">Select Size</div>
+                                            <a class="waves-effect  ml10px mw25px box25px circle waves-hover point-flex  pink-text material-icons  vam f20px"> add </a>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div class="box50px relative"> <div class="h100per absolute topleft0px grey lighten-3" style="width:1px"></div></div>
+                    <div class="d-flex alignv">
+                        <div class="d-flex alignv relative">
+                            <div class="h100per absolute topleft0px grey lighten-3" style="width:1px"></div>
+                            <div class="divider mw60px"></div>
+                            <div class="padding10px mtb10px brds30px grey lighten-3   d-flex-inline alignv">
+                                <div class="ml5px">Default Callback</div>
+                                <a class="waves-effect  ml10px mw25px box25px circle waves-hover point-flex  grey-text text-darken-3 material-icons  vam f20px"> add </a>
+                            </div>
+
+                        </div>
+                        <div class="d-flex alignv">
+                            <div class="divider mw60px"></div>
+                            <div class="">
+                                <div class="padding10px mtb10px brds30px  grey lighten-3  d-flex-inline alignv">
+                                    <div class="ml5px">template</div>
+                                    <a class="waves-effect  ml10px mw25px box25px circle waves-hover point-flex   grey-text text-darken-3  material-icons  vam f20px"> add </a>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>-->
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+    <div class="modal center-sheet mxhight90 sm" id="AddBotsFlowResponse" backdrop-overlay="false">
+        <app-add-bot-response ng-if="addBotsFlowResponse" details="details" close="refreshBotResponses(data)"></app-add-bot-response>
+
+    </div>
+</div>
+ 
+

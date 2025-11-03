@@ -1,0 +1,93 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <title>Music</title>
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+</head>
+<body>
+    <div ng-app="Music" ng-controller="MusicPage">
+        @if (@Model.loginInfo.Count > 0)
+        {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+        }
+        <input type="hidden" id="fromUuid" />
+        <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+        <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+        <input type="hidden" id="EntityID" value="@UserType" />
+        <input type="hidden" id="TabType" />
+        <div id="MusicPartialDiv">
+
+        </div>
+        @Html.Partial("_FeedPopUps")
+        @Html.Partial("_SavedItems")
+    </div>
+    <div id="Chat_Message_Partial">
+
+    </div>
+</body>
+</html>
+
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+
+@*
+<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>*@
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/dash.all.min.js"></script>@*//vedio*@
+<script src="~/workplace_resfile/js/hls.js"></script>@*//vedio*@
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/MusicPage.js"></script>
+<script src="~/workplace_resfile/js/MusicPartial.js"></script>
+<script src="~/workplace_resfile/js/ChatMessage.js"></script>
+<script src="~/workplace_resfile/js/AllFeeds.js"></script>

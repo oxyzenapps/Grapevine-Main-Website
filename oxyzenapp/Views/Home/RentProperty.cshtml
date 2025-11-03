@@ -1,0 +1,831 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var SalesPrice_currency = "<i class='fa fa-inr' aria-hidden='true' style='font-size:12px;'></i>";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    @Html.Raw(Model.MetaDetail)
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <style>
+        #mapPagePartialMap .centerMarker,
+        #DefaultMapShow .centerMarker,
+        #RentSingleMap .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+    <style>
+        [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x- ng-cloak {
+            display: none !important;
+        }
+    </style>
+</head>
+<body onload="pageLoaded()">
+    <div ng-app="RentProperty" ng-controller="RentPropertyPage">
+        @if (@Model.loginInfo.Count > 0)
+        {
+            <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+            <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+            <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+            <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+            <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+            <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+            <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+            <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+            <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+            <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+            <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+            if (@Model.loginInfo.Count > 1)
+            {
+                <input type="hidden" id="User_CityID" value="@Model.loginInfo[1].CityID" />
+            }
+        }
+        <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+
+        <div id="RentSinglePage" ng-cloak class="f16px brds10px">
+            <header class="pageheader white w100 borderbottom1pxed">
+                <a class="goback modal-close SingleRentPageBack"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">
+                    {{SingleRentProp.PropertyTitle}}
+                </div>
+            </header>
+            <div class="mb10px">
+                <div dompx_prop="height" dompx_value="1.2">
+                    <div class="carousel-slider cr_toggle carousel_fullwidth carousel wh100-im RentPhotoslide" onscreenboxslidefinish="matcarousel($('#ImagesRentSingle'))" carouselcycletofn='screenlavel($("#ImagesRentSingle").find(".carousel-item.active .screenbox"))' id="ImagesRentSingle">
+                        <div class="d-flex alignv padding10px absolute z14 topleft0px hide" ng-class="{on:fullscreentracker==true}">
+                            <div class="box35px mw35px white-text circle material-icons bg_tran_black_light point-flex waves-effect cr_toggle">
+                                chevron_left
+                                <input type="checkbox" class="cr_input " tgfullscreenclass="RentPhotoslide" ng-model="fullscreentracker">
+                            </div>
+                        </div>
+                        <input type="checkbox" class="cr_input " tgfullscreenclass="RentPhotoslide" ng-model="fullscreentracker" ng-class="{hide:fullscreentracker==true}">
+                        <div class="carousel-item minhightunset" ng-repeat="y in SingleRentProp._ShowImageTabGrid">
+                            <div class="screenbox   overflow_hidden  overindicator directiontop indicators-block autoscreenslide">
+                                <div class="screen-items d-flex">
+                                    <div class="screen-level screenbox-active wh100 relative white StoryActiveByFeed overflow_hidden" slide-time="5">
+                                        <div class="wh100 relative Grpvpinchbox " ng-class="{piActive:fullscreentracker==true}">
+                                            <img ng-src="{{y.DocumentFile}}" class="wh100 " ng-class="{coversize:fullscreentracker !=true,actualsize:fullscreentracker == true}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottomleft0px padding10px w100 center-align">
+                            <div class="ci-container count white z-depth-1 d-flex-inline brds20px  paddinglr10px  f13px grey-text grey-text bold text-darken-1">
+                                <div class="activeCount"><i class="fa fa-spinner  fa-spin f13px"></i></div>
+                                <span class="mlr5px">/</span>
+                                <div class="TotalCount"><i class="fa fa-spinner  fa-spin f13px"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex alignv bordertop1pxed paddinglr5px white">
+                    <div class="fg1 d-flex alignv">
+
+                        <a href="#!" class="point-flex mr5px  like_post emojibox" ng-if="SingleRentProp._Feed_Like_Reactions.MyLikeTypeID!='0'" LikeTypeID="{{SingleRentProp._Feed_Like_Reactions.MyLikeTypeID}}" liketype="Post_Like" reaction="{{SingleRentProp._Feed_Like_Reactions.MyLiketypeDescription}}" FeedID="{{SingleRentProp.FeedID}}" ObjectID="0">
+                            <div class="cr_toggle d-inline">
+                                <input type="checkbox" class="cr_input reactioninput" checked>
+                                <div class="cr_default"><canvas class="black vam mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                            </div>
+                        </a>
+                        <a href="#!" class="point-flex mr5px  like_post emojibox" ng-if="SingleRentProp._Feed_Like_Reactions.MyLikeTypeID==='0'" LikeTypeID="1" liketype="Post_Like" reaction="no_reaction" FeedID="{{x.FeedID}}" ObjectID="0">
+                            <div class="cr_toggle d-inline">
+                                <input type="checkbox" class="cr_input reactioninput ">
+                                <div class="cr_default"><canvas class="black vam mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> </div>
+                                <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                            </div>
+                        </a>
+                        <a href="#commentwithpost" class="modal-trigger padding10px f20px   brds30px  relative z12 waves-effect bgnone center-align black-text GetCommentByFeedID" FeedID="{{SingleRentProp.FeedID}}"><i class="fa fa-comment-o" aria-hidden="true"></i></a>
+                        <a href="#ShareListing_Option" class="modal-trigger padding10px f20px   brds30px  relative z12 waves-effect bgnone center-align black-text ShareListing" ListingID="{{SingleRentProp.ListingID}}" FeedID="{{SingleRentProp.FeedID}}" ListingCategoryID="6"><canvas class="grpv-icons grpv-share coversize vam" height="25" width="25"></canvas></a>
+
+                    </div>
+                    <a href="#OpenRentCallPopup" class="modal-trigger box30px mw30px  point-flex circle waves-effect blue-text text-oxy material-icons ml10px SetRentCallDetail" FeedChannelID="{{SingleRentProp.FeedChannelID}}" Mobile="{{SingleRentProp.Mobile}}" PropertyTitle="{{SingleRentProp.PropertyTitle}}" ResponseStatusID="24" ListingID="{{SingleRentProp.ListingID}}">call</a>
+                    <a href="#OpenRentMessagePopup" class="modal-trigger box25px mw25px f20px point-flex circle waves-effect blue-text text-oxy material-icons ml10px SetRentMessageDetail" Mobile="{{SingleRentProp.Mobile}}" FeedChannelID="{{SingleRentProp.FeedChannelID}}" PropertyTitle="{{SingleRentProp.PropertyTitle}}" ListingID="{{SingleRentProp.ListingID}}"><canvas class="grpv-icons grpv-msg  blue     oxy" height="20" width="25"></canvas></a>
+
+                    <a href="#!" class="box30px mw30px  point-flex circle waves-effect blue-text text-oxy material-icons ml10px RentSiteVisit" ListingID="{{SingleRentProp.ListingID}}" PropertyTitle="{{SingleRentProp.PropertyTitle}}" FeedChannelID="{{SingleRentProp.FeedChannelID}}">directions_car</a>
+                    <a href="#AskRentQuestion" class="modal-trigger box30px mw30px  point-flex circle waves-effect blue-text text-oxy material-icons ml10px setRentValuesQuestion" ListingID="{{SingleRentProp.ListingID}}" PropertyTitle="{{SingleRentProp.PropertyTitle}}" FeedChannelID="{{SingleRentProp.FeedChannelID}}">help_outline</a>
+                    <a href="#Rentmakeoffer" class="modal-trigger box25px mw25px f20px    point-flex circle waves-effect blue-text text-oxy  ml10px" ng-click="MakeOfferRent()"><canvas class="grpv-icons grpv-bid blue oxy coversize vam" height="25" width="25"></canvas></a>
+                    <div class="cr_toggle box30px mw30px  point-flex circle waves-effect blue-text text-oxy   ml10px ">
+                        <input type="checkbox" class="cr_input" @*AddtoRealStateCollection*@ ng-click="AddToCollection(SingleRentProp.FeedID,'',$root.AlbumTypeID,'MyRent')" />
+                        <div class="cr_default material-icons">bookmark_outline</div>
+                        <div class="cr_active  material-icons orange-text">bookmark</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s12">
+                    <div class="mb5px ForMyRentShowHide hide">
+                        <a href="#Listing_Addmedia" class="modal-trigger d-flex fc_inherit waves-effect alignv mb5px white  padding10px brds5px SetValueMedia" FeedID="{{SingleRentProp.FeedID}}" ListingId="{{SingleRentProp.ListingID}}">
+                            <i class="material-icons mr10px grey-text text-darken-1">perm_media</i> <div class="fg1 bold4">Add Media</div>
+                            <i class="material-icons blue-text text-oxy">chevron_right</i>
+                        </a>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Info</div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <i class="material-icons mr10px f15px  grey-text text-darken-1 vam">place</i>
+                                <div class="fg1">
+                                    {{SingleRentProp.AddressLine1}} {{SingleRentProp.AddressLine2}}
+                                </div>
+                            </div>
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <i class="material-icons mr10px f15px  grey-text text-darken-1 vam">map</i>
+                                <div class="fg1">{{SingleRentProp.locality_name}}, {{SingleRentProp.Region}},{{SingleRentProp.Cityname}}</div>
+                                <span class="bold4">{{SingleRentProp.FurnishedStatus}}</span>
+                            </div>
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <i class="material-icons mr10px f15px  grey-text text-darken-1 vam">apartment</i>
+                                <div class="fg1">{{SingleRentProp.Basic_Config_Name}} - {{SingleRentProp.Config_Name_Extension}}</div>
+                            </div>
+                            <div class="row  paddinglr5px mzero">
+                                <div class="col s4 padding5px-im d-flex alignv"> <div class="fg1">PetsAllowed</div> <i ng-if="SingleRentProp.PetsAllowed=='True'" class="material-icons green-text f20px">check</i> <i ng-if="SingleRentProp.PetsAllowed=='False'" class="material-icons red-text f20px">close</i></div>
+                                <div class="col s4 padding5px-im d-flex alignv"> <div class="fg1">Vastu Compliant</div> <i ng-if="SingleRentProp.VastuCompliant=='True'" class="material-icons green-text f20px">check</i> <i ng-if="SingleRentProp.VastuCompliant=='False'" class="material-icons red-text f20px">close</i></div>
+                                <div class="col s4 padding5px-im d-flex alignv"> <div class="fg1">Age Restrictions</div> <i ng-if="SingleRentProp.AgeRestrictions=='True'" class="material-icons green-text f20px">check</i> <i ng-if="SingleRentProp.AgeRestrictions=='False'" class="material-icons red-text f20px">close</i></div>
+                                <div class="col s4 padding5px-im d-flex alignv"> <div class="fg1">ComplexPowerBackup</div> <i ng-if="SingleRentProp.ComplexPowerBackup=='True'" class="material-icons green-text f20px">check</i> <i ng-if="SingleRentProp.ComplexPowerBackup=='False'" class="material-icons red-text f20px">close</i></div>
+                                <div class="col s4 padding5px-im d-flex alignv"> <div class="fg1">Inverter</div> <i ng-if="SingleRentProp.Inverter=='True'" class="material-icons green-text f20px">check</i> <i ng-if="SingleRentProp.Inverter=='False'" class="material-icons red-text f20px">close</i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+                            <div class="padding5px">
+                                <div class="">Rent Part</div>
+                                <div class="d-flex aligntop borderbottom1pxed" ng-repeat="x in SingleRentProp._Roompart" ng-if="x.RentPartID=='1'">
+                                    <div class="mt5">
+                                        <i class="material-icons d-block mr10px  grey-text text-darken-1">account_balance</i>
+
+                                        <i class="material-icons box35px wauto point-flex  grey-text text-lighten-1">subdirectory_arrow_right</i>
+                                    </div>
+
+                                    <div class="fg1">
+                                        <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="SingleRentProp.RentablePartsID=='1'">
+                                            <input type="checkbox" class="cr_input EntireRent" ng-if="x.Booked=='0'" RentLayoutID="{{x.RentLayoutID}}" ng-click="TotalRent()">
+                                            <input type="checkbox" class="cr_input" disabled ng-if="x.Booked>0" ng-checked="x.Booked>0">
+                                            <div class="fg1  f15px alignv_s black-text ">
+                                                <div>{{x.RentPartName}}</div>
+                                            </div>
+                                            <div class="cr_default padding5pxtb"><i class="material-icons vam ">check_box_outline_blank</i></div>
+                                            <div class="cr_active padding5pxtb"><i class="material-icons vam blue-text">check_box</i></div>
+
+                                        </div>
+                                        <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="x.RentPartID=='1' && SingleRentProp.RentablePartsID!='1'">
+                                            <div class="fg1  f15px alignv_s black-text">
+                                                <div class="disabled">{{x.RentPartName}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex aligntop" ng-repeat="y in SingleRentProp._Roompart" ng-if="y.RentPartID=='4'">
+                                            <div class="mt5">
+                                                <i class="material-icons d-block mr10px  grey-text text-darken-1">home</i>
+
+                                                <i class="material-icons box35px wauto point-flex  grey-text text-lighten-1">subdirectory_arrow_right</i>
+                                            </div>
+                                            <div class="fg1">
+                                                <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="SingleRentProp.RentablePartsID=='3' || SingleRentProp.RentablePartsID=='4'">
+                                                    <input type="checkbox" class="cr_input RoomRent" ng-if="y.Booked=='0'" RentLayoutID="{{y.RentLayoutID}}" ng-click="TotalRentRoom()">
+                                                    <input type="checkbox" class="cr_input" disabled ng-if="y.Booked>0" ng-checked="y.Booked>0">
+                                                    <div class="fg1  f15px alignv_s black-text ">
+                                                        <div>{{y.RentPartName}}</div>
+                                                    </div>
+                                                    <div class="cr_default padding5pxtb"><i class="material-icons vam ">check_box_outline_blank</i></div>
+                                                    <div class="cr_active padding5pxtb"><i class="material-icons vam blue-text">check_box</i></div>
+
+                                                </div>
+                                                <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="y.RentPartID=='4' && SingleRentProp.RentablePartsID!='4'">
+                                                    <div class="fg1  f15px alignv_s black-text">
+                                                        <div class="disabled">{{y.RentPartName}}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="d-flex aligntop" ng-repeat="z in SingleRentProp._RoomBed" ng-if="z.RoomLayoutID==y.RentLayoutID">
+                                                    <i class="material-icons  mr10px mt5 grey-text text-darken-1">bed</i>
+                                                    <div class="fg1">
+                                                        <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="SingleRentProp.RentablePartsID=='5'">
+                                                            <input type="checkbox" class="cr_input BedRent" ng-if="z.Booked=='0'" RentLayoutID="{{z.RentLayoutID}}" ng-click="TotalRentBed()">
+                                                            <input type="checkbox" class="cr_input" disabled ng-if="z.Booked>0" ng-checked="z.Booked>0">
+                                                            <div class="fg1  f15px alignv_s black-text ">
+                                                                <div>{{z.BedName}}</div>
+                                                            </div>
+                                                            <div class="cr_default padding5pxtb"><i class="material-icons vam ">check_box_outline_blank</i></div>
+                                                            <div class="cr_active padding5pxtb"><i class="material-icons vam blue-text">check_box</i></div>
+                                                        </div>
+                                                        <div class="cr_toggle  wh100   fg1 d-flex aligntop   brds5px grey-text  text-darken-2   waves-effect waves-light" ng-if="SingleRentProp.RentablePartsID!='5'">
+                                                            <div class="fg1  f15px alignv_s black-text ">
+                                                                <div class="disabled">{{z.BedName}}</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="border1pxed">
+                                    <div class="row grey padding5px lighten-3 mzero bold4 right-align">
+                                        <div class="col s6">Deposit</div>
+                                        <div class="col s6">Rent</div>
+                                    </div>
+                                    <div class="mx50vh overflow_auto">
+                                        <div class="row grey padding5px lighten-5 mzero bold4  left-align" ng-repeat="x in AllAmount._RentChargeUtility" ng-if="x.Level=='1'">
+                                            <div class="col s6">
+                                                <div class="d-flex alignv">
+                                                    <div class="fg1">{{x.RentPartName}}</div>
+                                                    <div class="bold4">{{x.fSecurityDepositAmount}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="col s6">
+                                                <div class="right-align">
+                                                    <div class="bold4"> {{x.fExpectedRentPerUnit}}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row grey padding5px lighten-4 mzero bold" ng-repeat="x in AllAmount._RentChargeUtility" ng-if="x.RentLayoutID=='1'">
+                                        <div class="col s6">
+                                            <div class="d-flex alignv">
+                                                <div class="fg1">Total</div>
+                                                <div id="totaldiposit">{{x.fSecurityDepositAmount}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col s6">
+                                            <div class="d-flex alignv">
+                                                <div class="fg1"></div>
+                                                <div id="totalamount">{{x.fExpectedRentPerUnit}}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Rent Details</div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Rent Payable at</div>
+                                <span class="bold4">{{SingleRentProp.RentPayableat}}</span>
+                            </div><div class="d-flex alignv borderbottom1pxed padding5px">
+
+                                <div class="fg1">Grace Days</div>
+                                <span class="bold4">{{SingleRentProp.GraceDays}} </span>
+                            </div><div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Minimum Rent Periods({{SingleRentProp.RentPeriodicityDescription}})</div>
+                                <span class="bold4">{{SingleRentProp.MinimumRentPeriods}}</span>
+                            </div>
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Maximum Rent Periods({{SingleRentProp.RentPeriodicityDescription}})</div>
+                                <span class="bold4">{{SingleRentProp.MaximumRentPeriods}}</span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="d-flex alignv mb5px bold  f15px">
+                            <div class="grey-text text-darken-1 fg1">Onboarding Charges </div>
+                            <div class="border1pxinherit d-flex paddinglr5px brds5px  bold4" ng-repeat="x in AllAmount._RentChargeUtility" ng-if="x.RentLayoutID=='1'">{{x.fOnboardingChargesEstimate}}</div>
+                        </div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+
+                            <div class="padding5px">
+                                {{SingleRentProp.OnboardingChargesText}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">UTILITIES ({{SingleRentProp.RentPeriodicityDescription}} EXPENSES)</div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+
+                                <div class="fg1">Included</div>
+                                <span class="bold4"><a href="#UtilityView" class="modal-trigger border1pxinherit d-flex paddinglr5px brds5px blue-text text-oxy">View</a></span>
+
+                            </div><div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">To Pay ({{SingleRentProp.RentPeriodicityDescription}})</div>
+                                <span class="bold4"><a href="#UtilityChargesView" class="modal-trigger border1pxinherit d-flex paddinglr5px brds5px blue-text text-oxy">{{AllAmount.fTotal}}</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Other Detail</div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Land Area</div>
+                                <span class="bold4">{{SingleRentProp.LandArea}} {{SingleRentProp.LandAreaUnit}}</span>
+                            </div>
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Bunglow/Apartment Area</div>
+                                <span class="bold4">{{SingleRentProp.SaleableArea}} {{SingleRentProp.ConstructionAreaUnit}}</span>
+                            </div>
+                            <div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">Termination Period ({{SingleRentProp.RentPeriodicityDescription}})</div>
+                                <span class="bold4">{{SingleRentProp.TerminationNoticePeriods}} </span>
+                            </div><div class="d-flex alignv borderbottom1pxed padding5px">
+                                <div class="fg1">House Rules</div>
+                                <span class="bold4"><a href="#RulesView" class="modal-trigger border1pxinherit d-flex paddinglr5px brds5px blue-text text-oxy">View</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Preferences</div>
+                        <div class="border1pxed f13px brds5px  white mb10px z-depth-1">
+                            <div class="" singleonoff="">
+                                <div class="overflow_hidden" tg_on_off="" ng-if="SingleRentProp._RentOccupant.length>0">
+                                    <a href="#!" class="padding10px fc_inherit f15px d-flex alignv singleonoff tg_on_off borderbottom1pxed"><div class="fg1 ">Not Allowed Occupants</div><i class="material-icons ml10px on_drp_switch">expand_more</i></a>
+                                    <div class="mxh50vh overflow_auto upwardeffect grey lighten-5 padding5px10px off_switch" ng-repeat="x in SingleRentProp._RentOccupant">
+                                        <span>{{x.RentalOccupants}}</span>
+                                    </div>
+                                </div>
+                                <div class="overflow_hidden" tg_on_off="" ng-if="SingleRentProp._RentFoodType.length>0">
+                                    <a href="#!" class="padding10px fc_inherit f15px d-flex alignv singleonoff tg_on_off borderbottom1pxed"><div class="fg1"> Negative Food Types</div><i class="material-icons ml10px on_drp_switch">expand_more</i></a>
+                                    <div class="mxh50vh overflow_auto upwardeffect grey lighten-5 padding5px10px off_switch" ng-repeat="x in SingleRentProp._RentFoodType">
+                                        <span>{{x.FoodTypes}}</span>
+                                    </div>
+                                </div>
+                                <div class="overflow_hidden" tg_on_off="" ng-if="SingleRentProp._RentProfessionList.length>0">
+                                    <a href="#!" class="padding10px fc_inherit f15px d-flex alignv singleonoff tg_on_off borderbottom1pxed"><div class="fg1"> Negative Professions</div><i class="material-icons ml10px on_drp_switch">expand_more</i></a>
+                                    <div class="mxh50vh overflow_auto upwardeffect grey lighten-5 padding5px10px off_switch" ng-repeat="x in SingleRentProp._RentProfessionList">
+                                        <span>{{x.Profession}}</span>
+                                    </div>
+                                </div>
+                                <div class="overflow_hidden" tg_on_off="" ng-if="SingleRentProp._RentReligionList.length>0">
+                                    <a href="#!" class="padding10px fc_inherit f15px d-flex alignv singleonoff tg_on_off borderbottom1pxed"><div class="fg1"> Negative Religious</div><i class="material-icons ml10px on_drp_switch">expand_more</i></a>
+                                    <div class="mxh50vh overflow_auto upwardeffect grey lighten-5 padding5px10px off_switch" ng-repeat="x in SingleRentProp._RentReligionList">
+                                        <span>{{x.ReligionDescription}}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="mb5px" ng-if="SingleRentProp.Amenities.length>0">
+                        <div class="bold padding5px f17px d-flex alignv">
+                            <div class="fg1"> Amenities</div>
+                        </div>
+                        <div class="white paddinglr5px">
+                            <a href="#ProjectAmenities" class="modal-trigger  waves-effect d-flex borderbottom1pxed padding5pxtb" ng-click="AmenitiesPopupRent()" ng-if="SingleRentProp.ProjectAmenities.length>0">
+                                <i class="material-icons mr10px mt5 f15px grey-text text-darken-1">recent_actors</i>
+                                <div class="fg1  black-text">Project Amenities</div>
+                                <div class="ml5px bold4 blue-text  text-oxy material-icons">chevron_right</div>
+
+                            </a>
+                            <a href="#BuildingAmenities" class="modal-trigger  waves-effect d-flex borderbottom1pxed padding5pxtb" ng-click="InternalAmenitiesPopupRent()" ng-if="SingleRentProp.ProjectAmenities.length>0">
+                                <i class="material-icons mr10px mt5 f15px grey-text text-darken-1">auto_awesome</i>
+                                <div class="fg1  black-text">Building Specifications</div>
+                                <div class="ml5px bold4 blue-text  text-oxy material-icons">chevron_right</div>
+
+                            </a>
+                            <a href="#InternalAmenities" class="modal-trigger waves-effect d-flex borderbottom1pxed padding5pxtb" ng-click="BuildingAmenitiesPopupRent()" ng-if="SingleRentProp.ProjectAmenities.length>0">
+                                <i class="material-icons mr10px mt5 f15px grey-text text-darken-1">auto_awesome</i>
+                                <div class="fg1  black-text">  Internal Specifications</div>
+                                <div class="ml5px bold4 blue-text  text-oxy material-icons">chevron_right</div>
+
+                            </a>
+
+                        </div>
+                    </div>
+                    <div class="mb15px" ng-if="SingleRentProp._ShowParkingAmenities.length>0">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">PARKING</div>
+                        <div class="border1pxed f13px brds5px  white mb10px z-depth-1">
+                            <div class="grey-text text-darken-1 padding5px d-flex wrap mt10" ng-repeat="x in SingleRentProp._ShowParkingAmenities">
+                                <img ng-src="{{x.ParkingIcon}}" class="box30px mw30px mr10px mb10px">{{x.Parking_Description}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px" ng-if="SingleRentProp._AmenitiesMaster.length>0">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Assets</div>
+                        <div class="border1pxed f13px brds5px  white mb10px z-depth-1">
+                            <div class="grey-text text-darken-1 padding5px d-flex wrap mt10" ng-repeat="x in SingleRentProp._AmenitiesMaster">
+                                {{x.AssetSpecs}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px" ng-if="SingleRentProp._RentAmenities.length>0">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Rent Amenities</div>
+                        <div class="border1pxed f13px brds5px  white mb10px z-depth-1">
+                            <div class="grey-text text-darken-1 padding5px d-flex wrap mt10" ng-repeat="x in SingleRentProp._RentAmenities">
+                                <img ng-src="{{x.RentAmenitiesIcon}}" class="box30px mw30px mr10px mb10px">{{x.RentAmenitiesTypeDescription}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Termination Conditions </div>
+                        <div class="border1pxed f13px brds5px  white z-depth-1">
+                            <div class="padding5px">{{SingleRentProp.TerminationText}}</div>
+
+                        </div>
+                    </div>
+                    <div class="mb15px">
+                        <div class="mb5px bold  f15px grey-text text-darken-1">Map </div>
+
+                        <div class="border1pxed f13px brds5px  white z-depth-1 overflow_hidden relative grey lighten-2" dompx_value="2" dompx_prop="height" style="height:180px;">
+                            <a href="#!" class="absolute-im topleft0px wh100 waves-effect z15"></a>
+                            <div class="wh100 relative" id="RentSingleMap">
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb5px">
+                        <div class="padding5px10px white mb10px">
+                            <div class="blue-text text-oxy  f20px bold4 borderbottom1pxed padding5pxtb">Nearby Properties</div>
+
+                            <div class="slideritem scrolldiv mb10px">
+                                <div class="w90 mr5px border1pxed relative mw95per brds5px overflow_hidden ViewModify" ng-repeat="x in PropRentSearch._Propertysearch_page" FeedID="{{x.FeedID}}">
+                                    <a href="#!" class="absolute-im waves-effect topleft0px wh100-im get_UserSingleStories" ListingID="{{x.ListingID}}" FeedChannelID="0" ng-click="NextProperty()"></a>
+                                    <img ng-src="{{x.PropertyPic}}" class="coversize vam w100" dompx_prop="height" dompx_value="2">
+                                    <div class="paddinglr5px">
+                                        <div class="bold_ex f16px text_ellipse1lines">{{x.PropertyTitle}}</div>
+                                        <div class="bold_ex f14px text_ellipse1lines">{{x.Configuration}}</div>
+                                        <div class="bold black-text text-darken-1 f13px text_ellipse1lines">{{x.SaleableArea}} {{x.LandAreaUnit}}</div>
+                                        <div class="bold black-text f13px text_ellipse1lines">{{x.Amount}}</div>
+                                        <div class="f12px text_ellipse1lines">{{x.totalbed}}</div>
+                                    </div>
+                                    <div class="d-flex alignv padding5px bordertop1pxed">
+                                        <div class="fg1">
+                                            <div class="bold_ex f13px text_ellipse1lines">{{x.DeveloperAgencyName}}</div>
+                                            <div class="grey-text text-darken-1 f13px text_ellipse1lines">{{x.BadgeType}}</div>
+                                        </div>
+                                        <a href="#OpenRentCallPopup" class="modal-trigger btn-small yellow black-text waves-effect ml10px  SetRentCallDetail" FeedChannelID="{{x.FeedChannelID}}" Mobile="{{x.Mobile}}" PropertyTitle="{{x.PropertyTitle}}" ResponseStatusID="24" ListingID="{{x.ListingID}}">Contact</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="modal-trigger bold d-flex alignv waves-effect padding5px10px grey lighten-3 brds30px" Mode="Rent" href="#!" ng-if="PropRentSearch.property_count>0">
+                                <div class="fg1">
+                                    <div class="  grey-text text-darken-1 f15px  ">{{PropRentSearch.property_count}} Properties</div>
+                                </div>
+                                <div class="waves-effect blue-text text-oxy bold">See All</div>
+                                <i class="material-icons blue-text text-oxy">chevron_right</i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb0-im stickybottom white-text d-flex alignv padding10px5px ForAllRentShowHide">
+                <div class="col lcr-align s6 paddinglr5px-im"><a href="#!" class="modal-trigger waves-effect waves-light-white  white z-depth-1 border1pxinherit blue-text text-oxy bold padding5px10px brds10px whitespace_nowrap   point-flex "><i class="material-icons f20px mr5px">schedule</i>Schedule A Visit</a></div>
+                <div class="col lcr-align s6 paddinglr5px-im"><a href="#OpenRentMessagePopup" class="modal-trigger waves-effect waves-light-white  white z-depth-1 border1pxinherit blue-text text-oxy bold padding5px10px brds10px whitespace_nowrap mlauto point-flex SetRentMessageDetail" Mobile="{{SingleRentProp.Mobile}}" FeedChannelID="{{SingleRentProp.FeedChannelID}}" PropertyTitle="{{SingleRentProp.PropertyTitle}}" ListingID="{{SingleRentProp.ListingID}}"><canvas height="20" width="25" class="vam grpv-icons grpv-msg blue oxy mr10px">svg</canvas>Chat</a></div>
+
+            </div>
+            <div class="row mb0-im stickybottom white-text d-flex alignv padding10px5px ForMyRentShowHide hide">
+                <div class="col lcr-align s6 paddinglr5px-im"><a href="#RentListresponse" ListingStatusID="{{SingleRentProp.ListingStatusID}}" class="modal-trigger waves-effect waves-light-white  white z-depth-1 border1pxinherit blue-text text-oxy bold padding5px10px brds10px whitespace_nowrap   point-flex GetResponseRent">Responses</a></div>
+                <div class="col lcr-align s6 paddinglr5px-im">
+                    <div class="padding5px10px border1pxinherit  brds10px bold whitespace_nowrap modal-trigger brds5px center-align blue-text text-oxy z-depth-1 white   fg1 waves-effect waves-light   d-block cr_toggle" ng-if="SingleRentProp.ListingStatusID=='4'">
+                        <input type="checkbox" class="cr_input MarkComplete" ListingID="{{SingleRentProp.ListingID}}">
+                        <div class="absolute topleft0px green cr_active wh100"></div>
+                        <div class="relative cr_default z1 whitespace_nowrap">Mark Complete ?</div>
+                        <div class="relative cr_active z1 whitespace_nowrap white-text">Mark Completed</div>
+
+                    </div>
+                    <a href="#RenewListing" class="btn modal-trigger btn_smt orange ml10px darken-1 waves-effect brds5px SetRenew" ListingStatusID="{{SingleRentProp.ListingStatusID}}" ng-if="SingleRentProp.ListingStatusID=='8'" ListingID="{{SingleRentProp.RentListingID}}">Renew</a>
+
+                    <div class="padding5px10px border1pxinherit  brds10px bold whitespace_nowrap   modal-trigger brds5px center-align blue-text text-oxy z-depth-1 white   fg1 waves-effect waves-light   d-block cr_toggle" ng-if="SingleRentProp.ListingStatusID=='8' || SingleRentProp.ListingStatusID=='7'">
+                        <input type="checkbox" class="cr_input MarkComplete" checked ListingID="{{SingleRentProp.ListingID}}">
+                        <div class="absolute topleft0px green cr_active wh100"></div>
+                        <div class="relative cr_default z1 whitespace_nowrap">Mark Complete ?</div>
+                        <div class="relative cr_active z1 whitespace_nowrap white-text">Mark Completed</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal bottom-sheet brds15pxlrt mxhight90" id="OpenRentCallPopup">
+            <div class="d-flex alignv padding5px10px borderbottom1pxed stickytop">
+                <a href="#!" class="modal-close box35px point-flex grey-text text-darken-1 waves-effect mw35px circle material-icons">close</a>
+                <div class="fg1 bold  paddinglr5px d-flex alignv"> <div class="blue-text text-oxy f17px"></div></div>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 paddinglr5px-im">
+                    <div class="mb5px">
+                        <div class="padding5px d-flex alignv borderbottom1pxed  white">
+                            <img class="box30px mw30px circle  coversize mr10px AgentImage">
+                            <div class="fg1 AgentName"></div>
+                            <span class="paddinglr5px f13px bold grey  lighten-3 AgentMobile"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bold4 grey-text text-darken-2 f15px">
+
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit RentValuesCall SaveUserRentCall" ResponseStatusID="32">
+                    <i class="material-icons box35px mw35px point-flex mr10px grey lighten-3 circle">call</i>
+                    <div class="fz_inherit ml10px">Phone Call</div>
+                </a>
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit StartAudioCall SaveUserRentCall" Upto="10" ResponseStatusID="32">
+                    <i class="material-icons box35px mw35px point-flex mr10px grey lighten-3 circle">call</i>
+                    <div class="fz_inherit ml10px"> Grapevine Call</div>
+                </a>
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit StartVideoCall SaveUserRentCall" Upto="5" ResponseStatusID="32">
+                    <i class="material-icons box35px mw35px point-flex mr10px grey lighten-3 circle">video_call</i>
+                    <div class="fz_inherit ml10px">Grapevine Video Call</div>
+                </a>
+            </div>
+        </div>
+        <div class="modal bottom-sheet brds15pxlrt mxhight90" id="OpenRentMessagePopup">
+            <div class="d-flex alignv padding5px10px borderbottom1pxed stickytop">
+                <a href="#!" class="modal-close box35px point-flex grey-text text-darken-1 waves-effect mw35px circle material-icons">close</a>
+                <div class="fg1 bold  paddinglr5px d-flex alignv"> <div class="f17px">Message</div></div>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 paddinglr5px-im">
+                    <div class="mb5px">
+                        <div class="padding5px d-flex alignv borderbottom1pxed  white">
+                            <img class="box30px mw30px circle  coversize mr10px AgentImage">
+                            <div class="fg1 AgentName"></div>
+                            <span class="paddinglr5px f13px bold grey  lighten-3 AgentMobile"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bold4 grey-text text-darken-2 f15px">
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit RentValueswhatsapp SaveUserRentMessage" ResponseStatusID="33">
+                    <i class="fa fa-whatsapp box35px f25px mw35px point-flex mr10px green lighten-1 white-text circle"></i>
+                    <div class="fz_inherit"> Whats App</div>
+                </a>
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit gotofeedsgroup SaveUserRentMessage" ResponseStatusID="33" MessageType="Messages">
+                    <i class="material-icons box35px mw35px point-flex mr10px grey lighten-3 circle"><canvas class="grpv-icons grey darken-2 grpv-msg" height="20" width="25"></canvas></i>
+                    <div class="fz_inherit"> Message on Grapevine</div>
+                </a>
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit" ResponseStatusID="33" MessageType="Messages">
+                    <i class="fa fa-facebook f25px box35px mw35px point-flex mr10px grey lighten-3 circle"></i>
+                    <div class="fz_inherit"> Facebook Messenger</div>
+                </a>
+            </div>
+        </div>
+        <div class="modal bottom-sheet brds15pxlrt" id="ShareListing_Option">
+            <div class="d-flex alignv padding5px10px">
+                <a href="#!" class="modal-close box35px point-flex grey-text text-darken-1 waves-effect mw35px circle material-icons">close</a>
+            </div>
+            <div class="bold4 grey-text text-darken-2 f15px">
+                <a href="#sharepost" class="modal-trigger d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit ShareFeed"><i class="box35px mw35px mr10px point-flex grey lighten-3  circle"><canvas class="grpv-icons grpv-share coversize vam grey darken-2" height="25" width="25"></canvas></i><div class="fz_inherit">Share Feed</div></a>
+                <a href="#onfriendstimeline" class="modal-trigger d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit SelectSharePostToEntities" From="RealState" ParticipantTypeID="1" ParticipantName="On a Friend’s Timeline"><i class="box35px mw35px mr10px point-flex grey lighten-3  circle"><canvas class="grpv-icons grpv-msg coversize vam grey darken-2" height="25" width="25"></canvas></i><div class="fz_inherit">Message Grapevine Friends</div></a>
+                <a href="#!" class="d-flex alignv modal-close waves-effect waves-light-white padding10px fc_inherit ShareOfferMoreOption"><i class="box35px mw35px mr10px point-flex grey lighten-3 material-icons circle">more_horiz</i><div class="fz_inherit">More Option</div></a>
+
+            </div>
+        </div>
+        <div id="Rentmakeoffer" class="modal f16px right-sheet white">
+            <header class="pageheader white w100      borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">  Bid For Property</div>
+            </header>
+            <div class="row forstickybottom mb0-im">
+                <div class="col s12 mt10">
+                    <div class="row mb0-im borderbottom1pxed paddingtb10px">
+                        <div class="col s4 bold4 ">Rent Amount</div>
+                        <div class="col s4 center-align"></div>
+                        <div class="col s4 right-align ">₹ <span class="GetRentLandAmount"></span></div>
+                    </div>
+                    <div class="row mb0-im borderbottom1pxed paddingtb10px">
+                        <div class="col s6 bold4 ">Bid Amount </div>
+
+                        <div class="col s6 center-align">
+                            <div class="d-flex alignv">
+                                ₹ <input type="number" id="GettotalBidAmount" class="browser-default  ml5px w100" placeholder="Enter Amount">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex paddinglr10px alignv">
+                <a href="#!" class="modal-close padding10px bold4 modal-trigger center-align z-depth-1 blue  white-text  fg1  brds5px  waves-effect  bold4 d-block" id="SendOfferRent">Submit</a>
+
+            </div>
+        </div>
+        <div class="modal right-sheet white" id="UtilityView">
+            <header class="pageheader    mb10px white bottomborder_ccc">
+                <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Utilities</div>
+            </header>
+
+            <div class="row">
+                <div class="col s12">
+                    <div class="row mb0-im">
+                        <div class="col s12">
+                            <div class="d-flex alignv borderbottom1pxed padding10px" ng-repeat="x in SingleRentProp._UtilityListRent">
+                                <img ng-src="{{x.utilityicon}}" class="box30px white mw30px mr10px circle">
+                                <div class="f15px">
+                                    {{x.Utility}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal right-sheet white" id="RulesView">
+            <div class="stickytop white z-depth-1">
+                <header class="pageheader white w100 borderbottom1pxed">
+                    <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="fg1 text_ellipse1lines"> House Rules</div>
+                </header>
+                <ul class="tabs RentTabsRules white" ng-if="SingleRentProp._RentRules.length>0">
+                    <li class="tab" ng-repeat="x in SingleRentProp._RentRules | unique: '[RentalOccupantsTypeID]'"><a href="#test{{x.RentalOccupantsTypeID}}">{{x.RentalOccupants}}</a></li>
+                </ul>
+            </div>
+
+            <div class="row">
+                <div class="col s12">
+
+                    <div class="" ng-if="SingleRentProp._RentRules.length>0">
+                        <ul class="collection" id="test1">
+                            <li class="collection-item" ng-repeat="n in SingleRentProp._RentRules" ng-if="n.RentalOccupantsTypeID=='1'"> {{n.RuleText}}</li>
+                        </ul>
+                        <ul class="collection" id="test2">
+                            <li class="collection-item" ng-repeat="n in SingleRentProp._RentRules" ng-if="n.RentalOccupantsTypeID=='2'">
+                                {{n.RuleText}}
+                            </li>
+                        </ul>
+                        <ul class="collection" id="test3">
+                            <li class="collection-item" ng-repeat="n in SingleRentProp._RentRules" ng-if="n.RentalOccupantsTypeID=='3'">
+                                <div> {{n.RuleText}}</div>
+                            </li>
+                        </ul>
+                        <ul class="collection" id="test4">
+                            <li class="collection-item" ng-repeat="n in SingleRentProp._RentRules" ng-if="n.RentalOccupantsTypeID=='4'">   {{n.RuleText}}  </li>
+                        </ul>
+                    </div>
+                    <div class="centerlize point-flex f25px grey-text bold4" ng-if="SingleRentProp._RentRules.length==0">
+                        No Rules
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal right-sheet white" id="UtilityChargesView">
+            <div class="stickytop white z-depth-1">
+                <header class="pageheader white w100       borderbottom1pxed">
+                    <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="fg1 text_ellipse1lines"> Utility Charges</div>
+                </header>
+                <ul class="tabs UtilityTabsRules white">
+                    <li class="tab"><a href="#Utility1">Fixed</a></li>
+                    <li class="tab"><a href="#Utility2">Estimates</a></li>
+                </ul>
+            </div>
+
+            <div class="row">
+                <div class="col s12">
+
+                    <div class="">
+                        <ul class="collection" id="Utility1">
+                            <li class="collection-item" ng-repeat="x in AllAmount._RentFixedCharge" ng-if="x.UtilityTypeID!='100'">
+                                <div class="d-flex alignv">
+                                    <img ng-src="{{x.UtilityIcon}}" loading="lazy" class="mr10px circle box35px mw35px  materialboxed">
+                                    <div class="fg1">{{x.utility}}</div>
+                                    <div class="bold4">{{x.FixedAmount}} </div>
+                                </div>
+
+
+                            </li>
+                            <li class="collection-item" ng-repeat="x in AllAmount._RentFixedCharge" ng-if="x.UtilityTypeID=='100'">
+                                <div class="d-flex alignv">
+                                    <div class="fg1">{{x.utility}}</div>
+                                    <div class="bold4">{{x.FixedAmount}} </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul class="collection" id="Utility2">
+                            <li class="collection-item" ng-repeat="x in AllAmount._RentEstimatesCharge" ng-if="x.UtilityTypeID!='100'">
+                                <div class="d-flex alignv">
+                                    <img ng-src="{{x.UtilityIcon}}" loading="lazy" class="mr10px circle box35px mw35px  materialboxed">
+                                    <div class="fg1">{{x.utility}}</div>
+                                    <div class="bold4">{{x.ActualEstimates}} </div>
+                                </div>
+
+
+                            </li>
+                            <li class="collection-item" ng-repeat="x in AllAmount._RentEstimatesCharge" ng-if="x.UtilityTypeID=='100'">
+                                <div class="d-flex alignv">
+                                    <div class="fg1">{{x.utility}}</div>
+                                    <div class="bold4">{{x.ActualEstimates}}</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="ProjectAmenities" class="modal f16px right-sheet white">
+            <header class="pageheader white w100      borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">
+                    Project Amenities
+                </div>
+            </header>
+            <section ng-repeat="(key, value) in SingleAmenities | groupBy: '[FeatureCategoryID,TypeName]'" ng-if="key.split(',')[0]=='1'">
+                <div class="f15px bold padding10px grey lighten-4">{{key.split(',')[1]}}</div>
+                <div class="row paddingtb10px">
+                    <div class="col s6 d-flex alignv mh50px" ng-repeat="x in value">
+                        <img class="box30px mw30px mr10px vam" ng-src="{{x.icon_path_new}}"><div class="fg1 f13px">{{x.SubTypeName}}</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div id="BuildingAmenities" class="modal f16px right-sheet white">
+            <header class="pageheader white w100      borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">
+                    Building Amenities
+                </div>
+            </header>
+            <section ng-repeat="(key, value) in SingleAmenities | groupBy: '[FeatureCategoryID,TypeName]'" ng-if="key.split(',')[0]=='3'">
+                <div class="f15px bold padding10px grey lighten-4">{{key.split(',')[1]}}</div>
+                <div class="row paddingtb10px mb0-im">
+                    <div class="col s6 d-flex alignv" ng-repeat="x in value">
+                        <img class="box30px mw30px mr10px vam" ng-src="{{x.icon_path_new}}"><div class="fg1 ml10px f14px">{{x.SubTypeName}}</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div id="InternalAmenities" class="modal f16px right-sheet white">
+            <header class="pageheader white w100      borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">
+                    Internal Amenities
+                </div>
+            </header>
+            <section ng-repeat="(key, value) in SingleAmenities | groupBy: '[FeatureCategoryID,TypeName]'" ng-if="key.split(',')[0]=='2'">
+                <div class="f15px bold padding10px grey lighten-4">{{key.split(',')[1]}}</div>
+                <div class="row paddingtb10px">
+                    <div class="col s6 d-flex" ng-repeat="x in value">
+                        <img class="box30px mw30px mr10px vam" ng-src="{{x.icon_path_new}}"><div class="fg1 ml10px f13px">{{x.SubTypeName}}</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div class="AppendPartial" PageName="_Collection"></div>
+
+        <div id="feedrefresh"></div>
+    </div>
+    <div id="Single_User_Story_Partial"></div>
+
+</body>
+</html>
+
+<script src="~/workplace_resfile/js/Chart.min.js"></script>
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+
+<script src="~/workplace_resfile/js/dash.all.min.js"></script>
+<script src="~/workplace_resfile/js/hls.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/AllFeeds.js"></script>
+<script src="~/workplace_resfile/js/RentPropertyPageJs.js"></script>
+<script src="~/workplace_resfile/js/SingleUserStories.js"></script>
+<script src="~/workplace_resfile/js/Collection.js"></script>

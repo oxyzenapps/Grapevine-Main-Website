@@ -1,0 +1,550 @@
+﻿@using oxyzenapp.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model  Musiclibrary
+
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+<link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+<link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+<link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+<link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<div class="pageloader higher_zindex">
+</div>
+<input type="hidden" id="user_FeedChannelID" value="@logininfo[0].FeedChannelID" />
+<div id="grapevinemusic" class="modal right-sheet musictheemeback">
+
+
+</div>
+<div class="modal musictheemeback" id="create_music_playlist_name">
+    <div class="modal-content">
+        <div class="center-align">
+            <p class="c_white f20px">Give your playlist a name</p>
+            <input type="text" class="border1pxed shadow_none mb15px c_white center-align mb20px" placeholder="type playlist name">
+
+            <a href="#!" class="btn-flat modal-close waves-effect c_white">CANCEL</a>
+            <a href="#addsonginplaylist" class="modal-trigger btn-flat modal-close waves-effect c_white c_green">CREATE</a>
+        </div>
+    </div>
+</div>
+<div id="myplaylist_collection" class="modal right-sheet musictheemeback z1">
+    <header class="pageheader bg_trns_t_b fixed">
+        <a href="#!" class="goback modal-close-inside c_white-im"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 c_white">
+            <div class="c_white bold f17px">Playlist name</div>
+            <div class="c_ccc bold f14px">by AK</div>
+        </div>
+        <a href="#playlist_moreoption" class="mw35px box35px waves-circle waves-effect waves-light point-flex c_white modal-trigger" zms><i class="material-icons">more_vert</i></a>
+    </header>
+
+    <div class="col s12 center-align padddingno mb15px z1 stickytop">
+        <img src="/workplace_resfile/images/audio_player_img.jpg" class="coversize w100" height="200" alticonimg="audio">
+
+
+    </div>
+    <div class="col s12 z4 black relative">
+        <div class="center-align">
+            <a href="#!" class="btn bglightgreen waves-effect waves-light brds20px btn_smt mtb15px mw100px">Play</a>
+        </div>
+        <div class="d-flex alignv padding5pxtb linkactive_a_op">
+
+            <a href="#!" class="d-flex fg1 alignv" audio_reciever="~/workplace_resfile/ddlj.mp3">
+                <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="song_poster mr8px mw50px vam coversize">
+                <div class="fg1">
+                    <div class="c_white f15px text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                    <div class="c_ccc f15px text_ellipse1lines">in red</div>
+                </div>
+
+            </a>
+            <a href="#!" class="c_ccc mw35px box35px point-flex center-align waves-circle waves-effect waves-light" zms="" tgclass="fav_active"><i class="material-icons favorite_border vam"></i></a>
+            <a href="#!" class="c_ccc mw35px box35px point-flex center-align waves-circle waves-effect waves-light" zms=""><i class="material-icons vam"> remove_circle_outline</i></a>
+            <a href="#playlist_songs_moreoption" class="c_ccc mw35px box35px point-flex center-align waves-circle waves-effect waves-light modal-trigger" zms=""><i class="material-icons vam">more_vert</i></a>
+
+        </div>
+        <div class="d-flex alignv padding5pxtb linkactive_a_op">
+            <a href="#!" class="d-flex fg1 alignv" audio_reciever="~/workplace_resfile/ddlj.mp3">
+                <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="song_poster mr8px mw50px vam coversize">
+                <div class="fg1">
+                    <div class="c_white f15px text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                    <div class="c_ccc f15px text_ellipse1lines">in red</div>
+                </div>
+
+            </a>
+            <a href="#!" class="c_ccc ml8px" zms="" tgclass="fav_active"><i class="material-icons favorite_border vam"></i></a>
+            <a href="#!" class="c_ccc ml8px" zms=""><i class="material-icons vam"> remove_circle_outline</i></a>
+            <a href="#playlist_songs_moreoption" class="c_ccc ml8px modal-trigger" zms=""><i class="material-icons vam">more_vert</i></a>
+
+        </div>
+
+    </div>
+</div>
+<div id="addsonginplaylist" class="modal right-sheet musictheemeback">
+    <div class="musictheemeback stickytop">
+        <header class="pageheader relative bgnone wrap musictheemeback borderbottom1pxed">
+            <a href="#!" class="goback modal-close c_white-im box50px wave-effect waves-circle d-flex point-center"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 c_white">Search  Track</div>
+        </header>
+        <div class="d-flex    linkactive_a_op  center-align bold padding17px">
+            <input type="text" placeholder="Search Tracks" class="musictheemeback_layer paddinglr10px-im mzero brds5px f17px mb0 shadow_none border_none c_white" id="UserTrackString">
+            <a href="#!" class="ml5px d-flex point-center brds5px c_white waves-light  musictheemeback_layer waves-effect  mw50px SerachTrack" zms=""><i class="fa fa-search"></i></a>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col s12">
+
+
+            <div class="padding5px">
+                <div class="musictheemeback_layer mtb10px brds5px padding12px">
+                    <div class="c_white bold f15px mb8px">Suggested</div>
+                    <div class="SearchedTracks">
+                        <div class="d-flex alignv padding5pxtb waves-effect waves-light">
+                            <a href="#!" class="d-flex alignv fg1" audio_reciever="https://p.scdn.co/mp3-preview/fd9234743780e326727c0d692f1b56e5f3206468?cid=456db45781e14390847f9fc4dae378d7">
+                                <div class="relative mr8px">
+                                    <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="mw50px vam coversize song_poster">
+                                    <div class="blackscreen_overlay c_white d-flex justc alignv">
+                                        <i class="fa fa-play vam">    </i>
+                                    </div>
+                                </div>
+                                <div class="fg1">
+                                    <div class="text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                                    <div class="text_ellipse1lines song_ex_text">in red</div>
+                                </div>
+                            </a>
+                            <a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px" zms=""><i class="material-icons vam">audiotrack</i></a>
+                            <a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px" zms=""><i class="material-icons vam">share</i></a>
+                            <a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px" zms=""><i class="material-icons vam">add_circle_outline</i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="specific_search" class="modal right-sheet musictheemeback">
+    <div class="musictheemeback stickytop">
+        <header class="pageheader relative bgnone wrap musictheemeback borderbottom1pxed">
+            <a href="#!" class="goback modal-close c_white-im box50px wave-effect waves-circle d-flex point-center"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 c_white" id="SearchBy">Search Track By Artist Name</div>
+        </header>
+        <div class="d-flex    linkactive_a_op  center-align bold padding17px">
+            <input type="text" placeholder="Search" class="musictheemeback_layer paddinglr10px-im mzero brds5px f17px mb0 shadow_none border_none c_white" id="GetArtistStringName">
+            <a href="#!" class="ml5px d-flex point-center brds5px c_white waves-light  musictheemeback_layer waves-effect  mw50px SearchArtistbyName" zms=""><i class="fa fa-search"></i></a>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col s12">
+            <div class="padding5px">
+                <div class="musictheemeback_layer mtb10px brds5px padding12px">
+                    <div class="c_white bold f15px mb8px">Suggested</div>
+                    <div class="SearchArtist">
+                        <a href="#!" class="modal-trigger d-flex alignv fg1 padding5pxtb waves-light waves-effect">
+                            <div class="relative mr8px">
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" height="50" width="50" class="mw50px vam coversize">
+                            </div>
+                            <div class="fg1">
+                                <div class="text_ellipse1lines song_name">Pull song play  on this disco dewane</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal bottom-sheet grey darken-4 mxhight90 brds15pxlrt" id="playlist_moreoption">
+    <div class="modal-content padddingno linkactive_a_op">
+        <a href="#!" class="c_white paddding5px12px mt10 modal-close"><i class="material-icons">close</i></a>
+        <a href="#addsonginplaylist" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">add_circle_outline</i>
+            <div class="c_white f17px">Add Song</div>
+        </a>
+        <a href="#create_music_playlist_name" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">edit</i>
+            <div class="c_white f17px">Rename playlist</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">close</i>
+            <div class="c_white f17px">Delete playlist</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">share</i>
+            <div class="c_white f17px">Share</div>
+        </a>
+    </div>
+</div>
+<div class="modal bottom-sheet musictheemeback mxhight90 brds15pxlrt" id="playlist_songs_moreoption">
+    <div class="modal-content padddingno linkactive_a_op">
+        <a href="#!" class="c_white paddding5px12px mt10 modal-close"><i class="material-icons">close</i></a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close" tgclass="fav_active">
+            <i class="material-icons mw35px mr2px c_ccc favorite_border f25px"></i>
+            <div class="c_white f17px">Liked</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">remove_circle_outline</i>
+            <div class="c_white f17px">Remove From playlist</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">playlist_add</i>
+            <div class="c_white f17px">Add other playlist</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">queue_music</i>
+            <div class="c_white f17px">Add to Queue</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">recent_actors</i>
+            <div class="c_white f17px">View Artists</div>
+        </a>
+
+
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">share</i>
+            <div class="c_white f17px">Share</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">flag</i>
+            <div class="c_white f17px">Report Explicit Content</div>
+        </a>
+        <a href="#!" class="d-flex alignv paddding5px12px mb12 modal-trigger modal-close">
+            <i class="material-icons mw35px mr2px c_ccc f25px">people_outline</i>
+            <div class="c_white f17px">Show Credits</div>
+        </a>
+    </div>
+
+</div>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+
+
+<div class="modal right-sheet" id="gravine_browser">
+    <div class="gravine_browser_header relative musictheemeback">
+        <a href="#!" class="browserlink closebrowser point-flex "><i class="material-icons vam c_white">arrow_back</i></a>
+        <div class="fg1 c_white f20px"> Music </div>
+    </div>
+
+    @*<iframe src="https://open.spotify.com/embed/track/1q8gelFgFYUwoWpQV7WNCe"  class="gravine_browser_frame" name="gravine_browser"  width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>*@
+</div>
+@*<iframe src="https://open.spotify.com/embed/track/1q8gelFgFYUwoWpQV7WNCe" width="300" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media" id="showspotifylink"></iframe>*@
+
+<div id="showfullsong" class="modal right-sheet musictheemeback">
+
+    <header class="pageheader relative bgnone wrap musictheemeback borderbottom1pxed">
+        <a href="#!" class="goback modal-close c_white-im box50px wave-effect waves-circle d-flex point-center"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 c_white">Search  Track</div>
+    </header>
+    @*<iframe src="https://open.spotify.com/embed/track/7lGhrfren1Zpwh0ds0zuUg" class="h100vh w100 brds_none border_none mysongplayfull" allowtransparency="true" allow="encrypted-media"></iframe>*@
+
+
+
+</div>
+
+
+<script>
+    $(document).ready(function ()
+    {
+        var access_token = "";
+        var UserSpotifyId = "";
+        var res = 0;
+
+        $.ajax({
+            url: "/workplace/GetUserAccessToekn",
+            type: 'GET',
+            data: {},
+            async: false,
+            success: function (response) {
+                if (response.length > 0) {
+                    access_token = response;
+
+                }
+            }
+        });
+        $.ajax({
+            url: "/workplace/GetSpotifyIdfromDatabase",
+            type: 'GET',
+            data: {},
+            async: false,
+            success: function (response)
+            {
+                if (response.length > 0)
+                {
+                    UserSpotifyId = response;
+                    res = 1;
+                }
+            }
+        });
+        if (res == 0)
+        {
+            $.ajax({
+                url: "/workplace/SaveUserData",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response)
+                {
+
+                    UserSpotifyId = response;
+                }
+            });
+
+        }
+        $.ajax({
+            url: "/workplace/UserPlayList",
+            type: 'GET',
+            data: { UserSpotifyId: UserSpotifyId,RecentToken:access_token},
+            async: false,
+            success: function (response)
+            {
+                $("#grapevinemusic").html(" ");
+                $("#grapevinemusic").append(response);
+                $("#grapevinemusic").attr("From", urlParam("From"));
+                $(".tabs").tabs();
+            }
+           });
+        $("#grapevinemusic").modal("open");
+    });
+    $(document).on("click", ".SerachTrack", function ()
+    {
+        var type = "track";
+        var TrackString = $("#UserTrackString").val();
+        $(".pageloader").addClass("showloader");
+        findTrack(TrackString, type);
+    });
+
+
+
+    var type = "";
+    var market = "";
+    $(document).on("click", ".Customselect", function ()
+    {
+         type = $(this).attr("type");
+         market = $(this).attr("market");
+
+        if (type == "artist")
+        {
+            $("#specific_search").modal("open");
+        }
+        else if (type == "playlist")
+        {
+
+
+        }
+        else if (type == "album")
+        {
+
+        }
+        else if (type == "track")
+        {
+            if (market == "US")
+            {
+                market = "US";
+
+                $("#addsonginplaylist").modal("open");
+
+            }
+            else
+            {
+                $("#addsonginplaylist").modal("open");
+
+                market = "IN";
+
+            }
+        }
+
+
+    });
+
+
+
+    function findTrack(TrackString, type) {
+        $.ajax({
+            url: "/workplace/UserTrackSearchByString",
+            type: 'GET',
+            data: { TrackString: TrackString, type: type, market: market},
+            async: false,
+            success: function (response) {
+                $(".SearchedTracks").html(" ");
+                if (response.length > 0) {
+                    $.each(response, function (i) {
+
+                        $(".SearchedTracks").append('<div class="d-flex alignv padding5pxtb waves-effect waves-light">' +
+                        '<a href="#!" class="d-flex alignv fg1" audio_reciever="' + response[i].TrackUrl + '">' +
+                            '<div class="relative mr8px">' +
+                                '<img src="' + response[i].TrackImage + '" height="50" width="50" class="mw50px vam coversize song_poster">' +
+                                '<div class="blackscreen_overlay c_white d-flex justc alignv">' +
+                                    '<i class="fa fa-play vam"> </i>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="fg1">' +
+                                '<div class="text_ellipse1lines song_name">' + response[i].TrackName + '</div>' +
+                            '</div>' +
+                        '</a>' +
+                        '<a href="#showfullsong" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px modal-trigger playFullSong" zms=""  OpenUrl="' + response[i].FullPageUrl + '"><i class="material-icons vam">audiotrack</i></a>' +
+                        '<a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px ShareSong" zms="" OpenUrl="' + response[i].OpenUrl + '"><i class="material-icons vam">share</i></a>' +
+                        '<a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px" zms=""><i class="material-icons vam">add_circle_outline</i></a>' +
+                    '</div>');
+                    });
+
+                }
+                else {
+                    alert("Sorry No Track");
+                }
+            }
+        });
+        $(".pageloader").removeClass("showloader");
+    }
+    $(document).on("click", ".SearchArtistbyName", function ()
+    {
+        var TrackString = $("#GetArtistStringName").val();
+        GetArtist(TrackString);
+    });
+
+    function GetArtist(TrackString)
+    {
+        $.ajax({
+            url: "/workplace/GetAllArtist",
+            type: 'GET',
+            data: { TrackString: TrackString, type: "artist" },
+            async: false,
+            success: function (response)
+            {
+                $(".SearchArtist").html(" ");
+                $.each(response, function (i)
+                {
+                    $(".SearchArtist").append('<a href="#!" class="d-flex alignv fg1 padding5pxtb waves-light waves-effect GetArtitsTracks"  OpenUrl="' + response[i].OpenUrl + '" ArtistId="' + response[i].ArtistId + '">' +
+                            '<div class="relative mr8px">' +
+                                '<img src="/Images/singer.png" height="50" width="50" class="mw50px vam coversize">' +
+                            '</div>' +
+                            '<div class="fg1">' +
+                                '<div class="text_ellipse1lines song_name">' + response[i].ArtistName + '</div>' +
+                            '</div>' +
+                        '</a>');
+                 });
+            }
+        });
+    }
+
+    $(document).on("click", ".GetArtitsTracks", function ()
+    {
+    var ArtistId = $(this).attr("artistid");
+    $.ajax({
+        url: "/workplace/GetArtistSong",
+        type: 'GET',
+        data: { ArtistId:ArtistId},
+        async: false,
+        success: function (response) {
+            $(".SearchedTracks").html(" ");
+            if (response.length > 0) {
+                $.each(response, function (i) {
+
+                    $(".SearchedTracks").append('<div class="d-flex alignv padding5pxtb waves-effect waves-light">' +
+                    '<a href="#!" class="d-flex alignv fg1" audio_reciever="' + response[i].TrackUrl + '">' +
+                        '<div class="relative mr8px">' +
+                            '<img src="' + response[i].TrackImage + '" height="50" width="50" class="mw50px vam coversize song_poster">' +
+                            '<div class="blackscreen_overlay c_white d-flex justc alignv">' +
+                                '<i class="fa fa-play vam"> </i>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="fg1">' +
+                            '<div class="text_ellipse1lines song_name">' + response[i].TrackName + '</div>' +
+                        '</div>' +
+                    '</a>' +
+                       '<a href="#showfullsong" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px modal-trigger playFullSong" zms=""  OpenUrl="' + response[i].FullPageUrl + '"><i class="material-icons vam">audiotrack</i></a>' +
+                        '<a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px ShareSong" zms="" OpenUrl="' + response[i].OpenUrl + '"><i class="material-icons vam">share</i></a>' +
+                        '<a href="#!" class="c_white ml8px mw35px center-align point-flex waves-effect waves-light waves-circle box35px" zms=""><i class="material-icons vam">add_circle_outline</i></a>'+
+                '</div>');
+                });
+
+            }
+            else {
+                alert("Sorry No Track");
+            }
+        }
+    });
+
+    $("#addsonginplaylist").modal("open");
+    });
+    $(document).on("click", ".gobackhomes", function ()
+    {
+        var From = $("#grapevinemusic").attr("From");
+        if (From == "MyLife") {
+            
+        }
+        else {
+            var Contact_ID = urlParam('Contact_ID');
+            var FeedChannelID = urlParam('FeedChannelID');
+            var backpage = urlParam('backpage');
+            $.ajax({
+                url: "/Home/CheckLoginUser",
+                type: 'GET',
+                data: {},
+                async: false,
+                success: function (response) {
+                    var SplitRes = [];
+                    SplitRes = response.split(',');
+                    FeedChannelID = SplitRes[0];
+                    Contact_ID = SplitRes[1];
+                    window.location.href = "/workplace/User_Profile?Contact_ID=" + Contact_ID + "&FeedChannelID=" + FeedChannelID + "&backpage=" + backpage + "";
+
+                }
+            });
+        }
+        
+    });
+    $(document).on("click", ".playFullSong", function ()
+    {
+        var OpenUrl = $(this).attr("OpenUrl");
+        window.location.href = OpenUrl;
+        //$(".mysongplayfull").attr("src", OpenUrl);
+
+
+
+    });
+
+    $(document).on("click", ".ShareSong", function () {
+        var OpenUrl = $(this).attr("OpenUrl");
+        // $(".musicplayer_setplay").show();
+
+        var FeedChannelID = $("#user_FeedChannelID").val();
+
+
+        window.location.href = "/workplace/SharePost?FeedChannelID=" + FeedChannelID + "&Link=" + OpenUrl;
+
+        //  $(".musicplayer_setplay").attr("src", "http://localhost:58980/workplace/SharePost?FeedChannelID=2812&Link="+OpenUrl);
+    });
+
+
+    function urlParam(name) {
+        var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+        if (results == null) {
+            return null;
+        }
+        else {
+            return decodeURI(results[1]) || "";
+        }
+    }
+    function urlParam2(name) {
+        var results = new RegExp('[\?&#]' + name + '=([^&#]*)').exec(window.location.href);
+        if (results == null) {
+            return null;
+        }
+        else {
+            return decodeURI(results[1]) || "";
+        }
+    }
+</script>

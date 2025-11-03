@@ -1,0 +1,329 @@
+﻿
+@if (Model.FeedObjectType == "Media" || Model.FeedObjectType == "Audio Clip" || Model.FeedObjectType == "Doc")
+{
+
+    if (Model._FeedObjectFilePath.Count > 0)
+    {
+        for (int j = 0; j < Model._FeedObjectFilePath.Count; j++)
+        {
+                <div class="edage_margin colm2 d-flex wrap relative colmgap0px " FeedID="@Model.FeedID">
+                    @if (Model._FeedObjectFilePath[j].FeedObjectType == "Photo")
+                    {
+                        <a grpvimgpannel="@Model._FeedObjectFilePath[j].FeedObjectFilePath" lhref="#msgcomposition" class="d-block   GetAllChatMedia" FeedID="@Model.FeedID">
+                            <img src="@Model._FeedObjectFilePath[j].FeedObjectFilePath"  class="mymsgmedia grdrainbow vam coversize">
+                        </a>
+
+                    }
+
+                    else if (Model._FeedObjectFilePath[j].FeedObjectType == "Audio Clip")
+                    {
+
+                        <div class="d-flex alignv padding10px black-text  audioSelf_Valuebox AudioChatMsg onselfDiscoaudio">
+                            <div class="mw50px box50px grey bg_tran_black_light circle relative    point-flex flex_col">
+                                <i class="material-icons-outlined vam">headphones</i>
+                                 <div class="discolight opacity_1 nobg z1 circle">
+                                     <img src="~/workplace_resfile/images/mp3waves.gif" class="wh100   coversize filter_invert" />
+                                </div>
+                            </div>
+                            <div class="mlr10px">
+                                <div class="d-flex alignv">
+                                    <a href="#!" class="getaudioselfvalue waves-effect circle box25px   mw25px point-flex set_audio_file"
+                                       FeedByContact_Name="@Model.FeedByContact_Name" 
+                                              FeedbyFeedChannelID="@Model.FeedbyFeedChannelID"
+                                       FeedByContact_Img="@Model.FeedByContact_Img" 
+                                        FeedID="@Model.FeedID"
+                                        audio_reciever_self="@Model._FeedObjectFilePath[j].FeedObjectFilePath">
+                                        <i class="fa fa-play  songmode_icon"></i>
+                                    </a>
+                                    <div class="rangeslider black mb5px ml10px  onvalue_range  "><div class="range_timeline blue brds30px"></div><input type="range" class="range_striker msgslideoff audioself-range browser-default" min="0" max="100" value="0"></div>
+                                </div>
+                                <div class="text_ellipse1lines" feedid="@Model.FeedID">@Model._FeedObjectFilePath[j].FileName</div>
+                                <div class="whitespace_nowrap f10px d-flex alignv"><i class="material-icons mr5px fz_inherit">query_builder</i>@Model._FeedObjectFilePath[j].PDuration</div>
+
+                            </div>
+
+                        </div>
+
+
+
+                    }
+                    else if (Model._FeedObjectFilePath[j].FeedObjectType == "Video Clip" || Model._FeedObjectFilePath[j].FeedObjectType == "Short Videos")
+                    {
+                        @*<a href="#msgcomposition" class="absolute modal-trigger topleft0px wh100 z4 GetAllChatMedia" FeedID="@Model.FeedID"></a>*@
+
+                        <div class="border2px_fff  bordercol_trans fg1 padding2px" dompx_prop="height,width" dompx_value="1.37,1.37">
+
+                            <div class="wh100 relative" video_reciever_self="@Model._FeedObjectFilePath[j].FeedObjectFilePath">
+                                @*<img src="" class="coversize absolute topleft0px wh100 videoposter">*@
+                                @*<video src="@Model._FeedObjectFilePath[j].FeedObjectFilePath" class="wh100 actualsize"></video>*@
+                               
+                                <div class="wh100 point-flex absolute-im topleft0px videoself_controlsbox">
+                                    <div class="box80px mlr10px  waves-effect f25px white-text  bg_tran_black   mw80px circle point-flex    cr_toggle">
+                                    <input type="checkbox" class="cr_input videpself_playcontrol">
+                                    <div class="cr_default"><i class="fa fa-play fz_inherit box80px point-flex vam"> </i></div>
+                                    <div class="cr_active"><i class="fa fa-pause fz_inherit box80px point-flex vam"> </i></div>
+
+                                   </div>
+                                </div>
+
+                                <div class="videoduation_display white-text bg_tran_black_light"><i class="fa fa-video-camera mr8px" aria-hidden="true"></i> <span class="gpchat_videoduration">00:00</span></div>
+                            </div>
+
+                        </div>
+
+                    }
+                    else if (Model._FeedObjectFilePath[j].FeedObjectType == "Doc")
+                    {
+                        <div class="docfilemsg" FeedID="@Model.FeedID">
+                            <div infoframeaddress="@Model._FeedObjectFilePath[0].FeedObjectFilePath" class="d-block c_black infoframebtn">
+                                <div class="bg_tran_black_light d-flex alignv padding10px">
+                                    <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._FeedObjectFilePath[0].Extension"></i>
+                                    <div class="fg1 text_ellipse mt5">
+                                        <div class="text_ellipse1lines bold">@Model._FeedObjectFilePath[0].FileName</div>
+                                        <div class="text_ellipse  f12px d-inline" FeedByFeedChannelID="@Model.FeedbyFeedChannelID" feedid="@Model.FeedID">@Model._FeedObjectFilePath[0].FileSize</div>
+                                    </div>
+                                    <a href="@Model._FeedObjectFilePath[0].FeedObjectFilePath" download class="box35px ml20px mw35px point-flex bg_tran_black_light circle material-icons">download</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+        }
+    }
+}
+    @*else if (Model.FeedObjectType == "Doc")
+    {
+        if (Model._FeedObjectFilePath.Count > 0)
+        {
+            <div class="docfilemsg" FeedID="@Model.FeedID">
+                <div infoframeaddress="@Model._FeedObjectFilePath[0].FeedObjectFilePath" class="d-block c_black infoframebtn">
+                    <div class="bg_tran_black_light d-flex alignv padding10px">
+                        <i class="fa fa-file f40px c_white mw35px mr5px" overfa_icon_text="@Model._FeedObjectFilePath[0].Extension"></i>
+                        <div class="fg1 text_ellipse mt5">
+                            <div class="text_ellipse1lines bold">@Model._FeedObjectFilePath[0].FileName</div>
+                            <div class="text_ellipse  f12px d-inline" FeedByFeedChannelID="@Model.FeedbyFeedChannelID" feedid="@Model.FeedID">@Model._FeedObjectFilePath[0].FileSize</div>
+                        </div>
+                        <a href="@Model._FeedObjectFilePath[0].FeedObjectFilePath" download class="box35px ml20px mw35px point-flex bg_tran_black_light circle material-icons">download</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }*@
+else if (Model.FeedObjectType == "Location" || Model.FeedObjectType == "Live Location")
+{
+        <a class="w100_parent d-block white-text" href="geo:@Model._crm_FeedLocation.Latitude, @Model._crm_FeedLocation.Longitude?q=@Model._crm_FeedLocation.Latitude, @Model._crm_FeedLocation.Longitude" target="noaction" FeedID="@Model.FeedID" @*background-img="https://openmaptiles.org/img/home-banner-map.png"*@>
+            <div class="MessageFeedLocation" style="height:150px;" Latitude="@Model._crm_FeedLocation.Latitude" Longitude="@Model._crm_FeedLocation.Longitude" address="@Model._crm_FeedLocation.Place"></div>
+            @if (Model.FeedObjectType == "Live Location")
+            {
+                <div class="borderbottom1pxed d-flex alignv paddinglr5px fc_inherit padding5pxtb">
+                    <div class="bold4 fg1">
+                        @Html.Raw(@Model.FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))
+
+                    </div>
+
+                </div>
+                <div class="center-align padding10px  bold ShowSharedLocation" FeedID="@Model.FeedID" MyFeeds="@Model.MyFeeds" FeedByContact_Img="@Model.FeedByContact_Img">
+                    View live location
+
+                </div>
+            }
+        </a>
+}
+
+else if (Model.FeedObjectType == "Contact")
+{
+        @*<div class="sharecontact">*@
+
+            @*<a href="intent://opencontact&@Model._FeedContacts.VcardString#Intent;" target="noaction" class="d-flex alignv c_black mtb8px">
+                <img src="" alt_firstleter="@Model._FeedContacts.ContactName.Substring(0, 1)" class="vam circle mr5px w50px" height="50" width="50">
+                <span class="c_black bold fg1">@Model._FeedContacts.ContactName </span>
+                <i class="material-icons vam">chevron_right</i>
+            </a>
+
+            <div class="d-flex center-align alignv  bordertope1 whitespace_nowrap">
+                <a href="#!" class="c_blue col s6 border1pxe1_right padding5pxtb">Message</a>
+                <a href="intent://opencontact&@Model._FeedContacts.VcardString#Intent;" class="c_blue col s6">Save Contact</a>
+            </div>*@
+if (Model._FeedContacts.Count > 0)
+{
+
+
+    if (@Model._FeedContacts[0].ContactCount > 1)
+    {
+                @Html.Raw("<div FeedID='" + @Model.FeedID + "'>")
+                <a href="#ShareContact" class="modal-trigger d-block GetAllMessageContacts" FeedID="@Model.FeedID">
+                    <div class="padding5px borderbottom1pxed">
+                        <div class="d-flex">
+                            <span class="imgellupse ">
+                                @foreach (var item in Model._FeedContacts[0].ContactImages)
+                                {
+                                    <img src="@item" class="vam ">
+                                }
+                                
+                            </span>
+                            <div class="fc_inherit alignv_s paddinglr5px">@Model._FeedContacts[0].ContactName </div>
+                        </div>
+                    </div>
+                    <div class="waves-effect d-block padding5px10px center-align" FeedID="@Model.FeedID">View All </div>
+                </a>
+    }
+    else
+    {
+                @Html.Raw("<div class='sharecontact' FeedID='" + @Model.FeedID + "'>")
+                <a href="intent://opencontact&FeedID=@Model.FeedID&ContactNo=@Model._FeedContacts[0].ContactNo&BtnType=Create#Intent;" target="noaction" class="d-flex alignv c_black mtb8px">
+                    <img src="" alt_firstleter="@Model._FeedContacts[0].ContactName.Substring(0, 1)" class="vam circle mr5px w50px" height="50" width="50">
+                    <span class="c_black bold fg1">@Model._FeedContacts[0].ContactName </span>
+                    <i class="material-icons vam">chevron_right</i>
+                </a>
+
+                <div class="d-flex center-align alignv  bordertope1 whitespace_nowrap">
+                    <a href="#!"
+                       class="c_blue col s6 border1pxe1_right padding5pxtb AddPhoneContact" btnType="AddNewContact" FeedID="@Model.FeedID" ContactNo="@Model._FeedContacts[0].ContactNo">Message</a>
+                    <a href="intent://opencontact&FeedID=@Model.FeedID&ContactNo=@Model._FeedContacts[0].ContactNo&BtnType=Create#Intent;" class="c_blue col s6">Save Contact</a>
+                </div>
+    }
+            @Html.Raw("</div>")
+        @*</div>*@
+
+    }
+}
+else if (Model.FeedObjectType == "URL")
+{
+        <a href="intent://downloadfile&@Model.FeedText#Intent;scheme=http;" FeedByContact_Name="@Model.FeedByContact_Name" FeedbyFeedChannelID="@Model.FeedbyFeedChannelID" FeedID="@Model.FeedID" target="noaction" class="c_blue d-block padding5px10px">
+
+            <span class="chat_mymsg" FeedByContact_Name="@Model.FeedByContact_Name" FeedbyFeedChannelID="@Model.FeedbyFeedChannelID" FeedID="@Model.FeedID">
+                @Html.Raw(@Model.FeedText.Replace("!", "<br />").Replace("^", "&ensp;").Replace("~", "%"))
+            </span>
+            @if (@Model.FileName != null && @Model.FileName != "")
+            {
+                <span class="bold c_black f17px bordertop1pxed mt5 d-block">@Model.FileName</span>
+            }
+            
+        </a>
+
+            @*<span class="chat_mymsg shared" FeedByContact_Name="@Model.FeedByContact_Name" FeedbyFeedChannelID="@Model.FeedbyFeedChannelID" FeedID="@Model.FeedID">
+
+                <a href="@Model._SharedLinkRecord.LinkURL" class="">@Model._SharedLinkRecord.LinkURL </a>
+            </span>*@        
+}
+else if (Model.FeedObjectType == "Webshare")
+{
+        <a href="#!" @*href="intent://@Model._SharedLinkRecord.LinkURL#Intent;scheme=https;open=sharedlink;end"*@ FeedID="@Model.FeedID" Link="@Model._SharedLinkRecord.LinkURL" target="noaction" class="link_share OpenWebshareLink">
+            <div class="d-flex  w100 c_light_black brds5px overflow-hidden">
+                <div class="linkshare_img   w100 brds_none">
+                    <img src="@Model._SharedLinkRecord.LinkImagePath" class="mw100px coversize brds wh100">
+                </div>
+                <div class="fg1  bgyelish">
+                    <div class="padding5px">
+                        <div class="c_black   text_ellipse2lines">@Html.Raw(@Model._SharedLinkRecord.LinkTitle) </div>
+                        <div class="c_light_balck  f12px text_ellipse2lines">@Html.Raw(@Model._SharedLinkRecord.LinkDescription) </div>
+                        <div class="c_light_balck bold_ex  f12px text_ellipse2lines">@Html.Raw(@Model._SharedLinkRecord.WebsiteURL) </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+}
+else if (Model.FeedObjectType == "Event" || Model.FeedObjectType == "Appointments" || Model.FeedObjectType == "Get Together"
+    || Model.FeedObjectType == "Party" || Model.FeedObjectType == "Watch Party")
+{
+    <div class="row mzero" FeedID="@Model.FeedID" >
+        @*<div class="col s12 paddingno">
+            <div class="card bgfff mzero shadow_none SelectEventFeed" ActivityID="@Model._ActivityPollDetails.ActivityID" ActivityTypeID="2" FeedChannelID="@Model._ActivityPollDetails.FeedChannelID" FeedID="@Model._ActivityPollDetails.FeedID">
+                <div class="card-content white-text padddingno">
+                    <img src="@Model._ActivityPollDetails.ActivityImagePath" height="200" class="w100 vam coversize" id="ImageLink">
+                </div>
+                <div class="d-flex aligntop grey lighten-5 padding5px10px">
+                    <div class="fg1">
+                        <div class="f15px c_red bold ">@Model._ActivityPollDetails.EventDateTime</div>
+
+                        <div class="c_black f14px bold">@Model._ActivityPollDetails.ActivityDetails</div>
+
+                        <div class="my_text-ellips f15px c_light_black">@Model._ActivityPollDetails.ActivityDescription</div>
+                        <div class="c_light_black  my_text-ellips f13px">@Model._ActivityPollDetails.Went</div>
+                    </div>
+                    <span class="f14px mt5 black-text bold border1pxinherit padding5px brds5px mw80px center-align">@Model.FeedObjectType</span>
+                </div>
+            </div>
+            <div class="col s12 padding5pxtb">
+                @if (Model._ActivityPollDetails.IsPastEvent == "0")
+                {
+                    <div class="c_black bold   f14px">@Model._ActivityPollDetails.ActivityQuestion</div>
+                }
+            </div>
+        </div>*@
+        <div class="col s12 paddingno">
+            <div >
+                <div class="brds5px overflow_hidden z-depth-1 zoomer">
+                    <div class="waves-effect waves-light modal-trigger w100 SelectEventFeed" zm="zoomer" Feedid="@Model._ActivityPollDetails.FeedID"
+                         Activityid="@Model._ActivityPollDetails.ActivityID" feedchannelid="@Model._ActivityPollDetails.FeedChannelID"
+                         Activitytypeid="@Model._ActivityPollDetails.ActivityTypeID">
+                        <img src="@Model._ActivityPollDetails.ActivityImagePath" class="w100 vam coversize" dompx_value="2" dompx_prop="height" style="max-height: 300px;min-height:300px;">
+                        <div class="padding10px">
+                            <div class="grey-text f14px bold">@Model._ActivityPollDetails.EventDateTime</div>
+                            <div class="red-text f14px bold box20px w100-im">@Model._ActivityPollDetails.ActivityDetails</div>
+                            <div class="black-text f17px bold_ex">@Model._ActivityPollDetails.ActivityDescription</div>
+                            <div class="grey-text text-darken-1 f14px">@Model._ActivityPollDetails.ActivityQuestion</div>
+                            <div class="grey-text f14px bold">
+                                @if (Model._ActivityPollDetails.Option1Text == "")
+                                {
+                                    <span>0 Interested</span>
+                                }
+                                else
+                                {
+                                    <span>@Model._ActivityPollDetails.Option1Text</span>
+                                }
+                                @if (Model._ActivityPollDetails.Option2Text == "")
+                                {
+                                    <span>0 Going</span>
+                                }
+                                else
+                                {
+                                    <span>@Model._ActivityPollDetails.Option2Text</span>
+                                }
+
+                            </div>
+                        </div>
+                        <div class="d-flex padding10px">
+
+                            <a class="modal-trigger fg1" href="#!">
+                                @foreach (var item in Model._ActivityPollDetails._PollOptions)
+                                {
+                                    if (Model._ActivityPollDetails.IsPastEvent == "0" && item.OptionText == "Interested")
+                                    {
+                                        <div class="cr_toggle fg1 modal-trigger"
+                                             data-target="yourresponse_discoverevent" zms="">
+                                            @if (item.MyResponse == "1")
+                                            {
+                                                <input type="checkbox" checked="checked" class="cr_input PollOptionCheckGroup interestedbtn1" ng-click="getData()"
+                                                       activityid="@item.ActivityID"
+                                                       feedchannelid="@item.FeedChannelID" feedid="@Model._ActivityPollDetails.FeedID" OptionText="Interested"
+                                                       addedbyfeedchannelid="@item.AddedbyFeedChannelID" optionid="@item.OptionID" activitytypeid="@item.ActivityTypeID">
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" class="cr_input PollOptionCheckGroup interestedbtn1"
+                                                       activityid="@item.ActivityID" OptionText="Interested"
+                                                       feedchannelid="@item.FeedChannelID" feedid="@Model._ActivityPollDetails.FeedID"
+                                                       addedbyfeedchannelid="@item.AddedbyFeedChannelID" optionid="@item.OptionID"
+                                                       activitytypeid="@Model._ActivityPollDetails.ActivityTypeID">
+                                            }
+
+                                            <div class="cr_default padding8px  grey  lighten-2  f17px center-align bold brds5px black-text"> <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                                            <div class="cr_active padding8px f17px center-align bold brds5px feel blue-text selected_response"> <i class="fa fa-star mr8px"></i><span> Interested </span><i class="fa fa-caret-down mr8px blue-text"></i></div>
+                                        </div>
+
+                                    }
+                                }
+
+                            </a>
+
+                            <a href="#!" class="padding8px mw45px grey d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text ml5px ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID=@Model._ActivityPollDetails.FeedChannelID&FeedID=@Model._ActivityPollDetails.FeedID&ActivityTypeID=@Model._ActivityPollDetails.ActivityTypeID&ActivityID=@Model._ActivityPollDetails.ActivityID&PageFrom="> <i class="fa fa-share mauto"></i></a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+}

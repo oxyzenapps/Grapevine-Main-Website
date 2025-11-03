@@ -1,0 +1,137 @@
+﻿<img src="https://i.pinimg.com/736x/3b/2e/57/3b2e576a0aee3ae36b9ea745ad53ac72.jpg" class="fixed w100  bottomleft0px     upwardeffect opacity_p1">
+<div class="row w100 mb0-im relative z5">
+
+    <div class="col s12 l6 paddingno offset-l3 h100per">
+      <div class="padding10px">
+        <div class="d-flex alignv mb10px-im">
+            <div class="fg1">
+                <div class="d-inline">
+                    <div class="f13px grey-text text-darken-2">Network </div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                        <div class="fg1       select-in-data ng-binding"> Choose Network </div>
+                        <div class="point-flex ml10px">
+                            <i class="material-icons blue-text"> expand_more </i>
+                        </div>
+                        <input type="text" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" id="UserCompanyInp" ng-model="UserCompanyEntityFeedChannelID">
+                        <div company-select-directive inpid="#UserCompanyInp"></div>
+                    </div>
+
+                </div>
+
+
+            </div>
+        
+            <div class="d-inline ml10px">
+                <div class="f13px grey-text text-darken-2">Company </div>
+                 <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative ">
+
+                     <div class="fg1        ">
+                         <div class="d-flex alignv">
+                         <img src="{{LoginUserDetails.CompanyDetails.companylogo}}" alt_firstleter="3" class="box40px mw40px circle coversize mr10px">
+                         <div class="fg1 text_ellipse1lines" ng-if="dsk"> {{LoginUserDetails.CompanyDetails.full_name}}</div></div>
+                    </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons blue-text"> expand_more </i>
+                    </div>
+                    
+                    <input type="text" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger UserCompanyInp" selectbox_selected="{{CompanyEntityFeedChannelID}}"  ng-change="SetCompany(CompanyEntityFeedChannelID)" id="UserCompanyInp" ng-model="CompanyEntityFeedChannelID">
+                    <div companies-directive   inpid=".UserCompanyInp"></div>
+                </div>
+               
+            </div>
+           
+         
+                
+
+        </div>
+        <div class="d-flex alignv ">
+            <div class="fg1">
+                <a href="#CompanyFirm" class="btn green"><i class="material-icons left">business</i> Firm/Company</a>
+            </div>
+            <a href="#addCompanyContact" class="btn green"><i class="material-icons left">person_add_alt</i> Contact</a>
+        </div>
+       </div>
+          <div class="row  mzero padding5px d-flex wrap w100">
+            <div class="col s12 l6 padding5px">
+                <div class="z-depth-1 h100per  white animation_strips hoverable" style="--strips-order:1">
+                    <div ng-if="EventList.UpComingEventList.Data.length>0">
+                    <div class="f13px bold_ex padding10px">Upcoming Events</div>
+                    <div class="d-flex alignv paddding5px12px" ng-repeat="x in EventList.UpComingEventList.Data | limitTo:3">
+                        <a href="#event_create_tab_event_singlepage" FeedID="{{x.FeedID}}" ActivityID="{{x.ActivityID}}" ActivityTypeID="{{x.ActivityTypeID}}" class="d-flex alignv linkactive fg1 modal-trigger SelectEvent">
+                            <img src="{{x.ActivityImagePath}}" class="box40px mw40px coversize vam mr10px">
+                            <div class="fg1">
+                                <div class="red-text">{{x.EventDateTime}}</div>
+                                <div class="black-text bold">{{x.ActivityDetails}}<span class="withdot_before grey-text">{{x.ActivityTypeName}}</span></div>
+                                <div class="black-text">{{x.ActivityDisplayLine}}</div>
+                            </div>
+                        </a>
+
+                    </div>
+
+                    <div class="center-align bordertop1pxed padding5px10px" ng-if="EventList.UpComingEventList.Data.length>3">
+                        <a class="padding5px waves-effect w100 brds5px waves-hover green-text">See More</a>
+
+                    </div>
+                    </div>
+                    <div class="point-flex padding20px grey-text  text-darken-2 h100per" ng-if="EventList.UpComingEventList.Data.length==0">
+                       <div class="center-align">
+                        <div class="material-icons f25px">event</div>
+                        <div class=" "> No Upcoming Event </div>
+                       </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 l6 padding5px">
+                <div class="z-depth-1  white  white animation_strips hoverable " style="--strips-order:2">
+                     
+                        <div class="f13px bold_ex padding10px" ng-if="OffersList.myOffers.Data._BindJobListingValueUnit.length>0">Offers</div>
+                        <div offer-list-directive></div>
+                      
+                        <div class="center-align bordertop1pxed padding5px10px" ng-if="OffersList.myOffers.Data._BindJobListingValueUnit.length>0">
+                            <a href="#offer" class="padding5px waves-effect w100 brds5px waves-hover green-text">See More</a>
+
+                        </div>
+                    
+                   
+                </div>
+            </div>
+            <div class="col s12 l6 padding5px">
+                <div class="z-depth-1  wh100 d-flex flex_col   white  animation_strips hoverable" style="--strips-order:3">
+                    <div class="f13px bold_ex padding10px"  ng-if=" LeadActivityList.Data.length >0">Upcoming Client Visits</div>
+                    <div class="padding10px fg1 w100">
+                        <div client-visit-directive class="h100per"></div>
+
+                    </div>
+                    <div class="center-align bordertop1pxed padding5px10px" ng-if=" LeadActivityList.Data.length >0">
+                        <a href="#clientVisit" class="padding5px waves-effect w100 brds5px waves-hover green-text">See More</a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 l6 padding5px">
+                <div class="z-depth-1 wh100 d-flex flex_col    white animation_strips hoverable" style="--strips-order:4">
+                    <div class="f13px bold_ex padding10px"  ng-if=" LeadList.Data.length >0">Upcoming Bookings</div>
+                    <div class="padding10px fg1 w100">
+                        <div lead-list-directive></div>
+
+                    </div>
+                    <div class="center-align bordertop1pxed padding5px10px" ng-if=" LeadList.Data.length >0">
+                        <a href="#booking" class="padding5px waves-effect w100 brds5px waves-hover green-text">See More</a>
+
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+        
+        
+        
+
+
+
+    </div>
+
+
+</div>

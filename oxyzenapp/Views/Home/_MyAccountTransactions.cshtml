@@ -1,0 +1,49 @@
+﻿ <style>
+    row .minorseprator {
+        display: flex;
+        align-content: center;
+    }
+
+    .minorseprator {
+        border-bottom: 1px solid #ccc;
+    }
+</style>
+
+
+<div class="row">
+    <div class="col s12">
+        <div class="row minorseprator">
+            <div class="col s3 "> </div>
+            <div class="col s3"> </div>
+            <div class="col s3 text-center">Amount </div>
+            <div class="col s3 text-center">Balance</div>
+        </div>
+    </div>
+    @foreach (var payments in Model.PaymentsList)
+    {
+        <div class="col s12">
+            <div class="row minorseprator">
+                <div class="col s2 text-left">@payments.FormatTransactionDateTime <div class="year"> </div></div>
+                <div class="col s4 text-center">
+                    <p style="margin:0px;" class="VaultCaption">@payments.TransactionType</p>
+                    @if (payments.TransactionTypeID == "10" || payments.TransactionTypeID == "9")
+                {
+                        <a href="/workplace/CustomerBillPrint?BillID=@payments.ID&ShippingID=@payments.ShippingID" class="navalink printvaultbill">@payments.TransactionDocumentVID</a>
+                    }
+                    else if (payments.TransactionTypeID == "1")
+                    {
+                        <a href="/Home/PaymentPrint?PaymentID=@payments.ID" class="navalink printvaultbill">@payments.TransactionDocumentVID</a>
+                    }
+                    else if (payments.TransactionTypeID == "8")
+                    {
+                        <a href="/workplace/CustomerOrderPrint?ListingOrderID=@payments.ID" class="navalink printvaultbill">@payments.TransactionDocumentVID</a>
+                    }
+
+
+                </div>
+                <div class="col s3 text-right">@payments.Currency @payments.amount</div>
+                <div class="col s3 text-right">@payments.Currency @payments.Balance</div>
+            </div>
+        </div>
+    }
+</div>

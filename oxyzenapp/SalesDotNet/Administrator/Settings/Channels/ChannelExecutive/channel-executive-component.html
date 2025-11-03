@@ -1,0 +1,85 @@
+﻿<div class="h100per paddingtb10px grey lighten-4" ng-controller="channelExecutivesCtrl">
+ 
+  
+        <div class="row">
+            <div class="col s12 offset-l3 col l6">
+                <div class="right-align mb20px"> <a href="#addChExe" ng-click="assignExe()" class="btn blue waves-effect"><i class="material-icons left">add </i> Add</a> </div>
+                <div  no-data class="h50vh" ng-if="channelExecutiveList.length == 0"></div>
+                <div class="z-depth-1 white upwardeffect" ng-repeat="x in channelExecutiveList">
+                    <div class=" mb10px   white upwardeffect">
+                        <div class="d-flex borderbottom1pxed padding10px alignv  ">
+                            <img src="{{x.logo}}" grpvimgpannel="{{x.logo}}" class="coversize box35px coversize mw35px circle mr10px">
+                            <div class="fg1">{{x.name}}</div>
+
+                            <a class="material-icons   box35px mw35px waves-effect circle red-text point-flex  " title="remove" ng-click="deleteChannelExecutive(x)">delete</a>
+                        </div>
+                        <div class="padding10px">
+                            <div class="d-flex">
+
+                                <div class="fg1 ng-binding">
+                                    <div class="grey-text text-darken f10px">Designation </div>
+                                    <div class="">{{x.designations}}</div>
+                                </div>
+                                <div class="fg1 ng-binding">
+                                    <div class="grey-text text-darken f10px">Role</div>
+                                    <div class="">{{x.roledescription}}</div>
+                                </div>
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="padding10px grey lighten-3 border1pxccc">
+                            <div class="d-flex mb10px  grey-text text-darken-1">
+
+                                <div class="fg1 ng-binding">
+
+                                    <i class="">Reporting To</i>
+                                </div>
+                            </div>
+                            <div class="d-flex borderbottom1pxed  mb10px alignv  ">
+                                <img src="{{x.reprortingtologo}}" grpvimgpannel="{{x.reprortingtologo}}" class="coversize box25px coversize mw25px circle mr10px">
+                                <div class="fg1">{{x.reprortingtoname}}</div>
+
+
+                            </div>
+
+
+
+
+                            <div class="d-flex mb5px">
+
+                                <div class="fg1 ng-binding">
+                                    <div class="grey-text text-darken f10px">Designation </div>
+                                    <div class="">N/A</div>
+                                </div>
+                                <div class="fg1 ng-binding">
+                                    <div class="grey-text text-darken f10px">Role</div>
+                                    <div class="">N/A</div>
+                                </div>
+                            </div><div class="d-flex row">
+
+                                <div class="fg1 ng-binding col s6">
+                                    <div class="grey-text text-darken f10px">
+                                        Since
+
+                                    </div>
+                                    <div class="">
+                                        {{x.adate}}
+
+                                    </div>
+                                </div>
+                                <div class="fg1 ng-binding col s6">
+                                    <div class="grey-text text-darken f10px">Status</div>
+                                    <div class="{{x.statusid==0 ? 'green':'red'}}-text bold_ex">{{x.statusid==0 ? 'Active':'Inactive'}}</div>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+</div>
+</div>
+    </div>

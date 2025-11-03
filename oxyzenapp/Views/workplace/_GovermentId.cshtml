@@ -1,0 +1,54 @@
+﻿
+
+
+<div class="modal-content no-padding">
+    <header class="pageheader bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1">      Government Issued IDs</div>
+    </header>
+    <div class="row">
+
+        <div class="col s12  right-align mtb10px">
+            <a href="#addgovermentid" class="btn-small blue wave-effect btn_smt modal-trigger"><i class="fa fa-plus"></i> Add</a>
+        </div>
+
+
+        <div class="col s12">
+            @if (Model._GovermentDocument.Count > 0)
+            {
+                foreach (var GovDcoument in Model._GovermentDocument)
+                {
+                    <div class="bgfff mt5 z-depth-1 padding8pxlr paddingbottom12">
+                        <div class="d-flex alignv borderbottom1pxed">
+                            <div class="c_black f17px fg1 padding12pxtb">
+                                @GovDcoument.description
+                            </div>
+                            <a href="#!" class="c_light_black linkactive EditGovermentId" Government_ID="@GovDcoument.Government_ID"><i class="material-icons">edit</i></a>
+                            <a href="#!" class="c_light_black linkactive DeleteGovermentId" Government_ID="@GovDcoument.Government_ID"><i class="material-icons">delete</i></a>
+                        </div>
+                        <div class="d-flex alignv bold f18px mt5">
+                            <div class="fg1">  ID Number</div>
+                            <div>@GovDcoument.ID_Number</div>
+                        </div>
+                        <div class="d-flex alignv f15px mt5">
+                            <div class="fg1"> Issued on </div>
+                            <div>@GovDcoument.ID_Issue_Date</div>
+                        </div>
+                        <div class="d-flex alignv f15px mt5">
+                            <div class="fg1"> Expiry On </div>
+                            <div>@GovDcoument.ID_Validity_Date</div>
+                        </div>
+                        <div class="d-flex alignv mt5">
+                            <img src="@GovDcoument.doc_image" height="100" class="vam brds5px w100 padding2px border1pxccc   materialboxed actualsize">
+                            @*<img src="https://media.webdunia.com/_media/hi/img/article/2019-06/27/full/1561627940-4938.jpg" height="50" width="50" class="vam brds5px padding2px border1pxccc   materialboxed">*@
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+</div>
+
+
+

@@ -1,0 +1,239 @@
+﻿
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@{
+    int count = 0;
+    //var CustomerAppId = "";
+    //cookies _cookies = new cookies();
+    //CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    //CustomerEntity obj = new CustomerEntity();
+    //var loginInfo = obj.retrivelogininfo();
+}
+    @if (Model._AllFeeds.Count > 0)
+    {
+        for (int i = 0; i < Model._AllFeeds.Count; i++)
+        {
+            if (Model._AllFeeds[i].AdFeedID == 0)
+            {
+                if (Model._AllFeeds[i].MediaShow)
+                {
+                    if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                    {
+                        for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                        {
+
+                           
+                                <div class="postwithgroup  relative point-flex wh100 mw100per relative" FeedID="@Model._AllFeeds[i].FeedID">
+                                    @if (Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Photo")
+                                    {
+                                        <div class="relative wh100 Grpvpinchbox d-flex" tgneartarget_item="piActive">
+                                            <a href="#feedphototag" class="modal-trigger absolute topleft0px modal-trigger wh100 GetCordsToTag"></a>
+                                            <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" FeedID="@Model._AllFeeds[i].FeedID" class="centerlize vam GrpvpinchEle mauto">
+                                            <div class="tagpeopleSelection hide TaggedPeopleInPic" tgcr_target="hide">
+                                                <div class="box30px mw30px absolute border2pxinherit white-text brds5px" style="top:100px;left:50px;"></div>
+                                                @*<div class="bg_tran_black brds5px padding5px d-flex alignv absolute-im white-text" style="top:140px;left:50px;">
+                                                        <div>Mani</div>
+                                                        <a href="#!" class="box30px mw30px waves-effect material-icons point-flex fc_inherit  cicrle ml10px">close</a>
+                                                    </div>*@
+
+                                            </div>
+                                            <div class="absolute padding5px10px topleft0px off_piZoomed  hide" tgneartarget_item="hide">
+                                                <a href="#!" class="box40px mw40px circle  waves-effect point-flex bg_tran_black white-text material-icons " tgclass="neartarget">chevron_left</a>
+                                            </div>
+                                        </div>
+                                        <a href="#!" class="wh100   absolute topleft0px tagpeopleSelection" tgneartarget_item="hide" tgcr_target="hide" tgclass="neartarget"></a>
+
+                                    }
+                                    <div class="absolute bg_tran_black paddinglr10px w100 bottomright0px z1 tagpeopleSelection" tgcr_target="hide" tgneartarget_item="hide">
+
+                                        <div class="bold padding5pxtb lineheight17px white-text text-lighten-1 f13px">
+                                            <div class="bold gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" ChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                                @Model._AllFeeds[i].FeedByContact_Name
+                                            </div>
+                                            <div class="bold padding5pxtb grey-text text-lighten-1 f13px">
+                                                @Model._AllFeeds[i].TimeOfPost
+                                            </div>
+                                            <div class="">
+                                                @if (Model._AllFeeds[i].FeedText.Trim() != "")
+                                                {
+                                                    <div class="white-text seemore_container singlePhotoSeeText  d-flex  alignv" tgclass="d-flex">
+
+                                                        <div class="post-text seemore_text GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" seemore_dotpoint="1" seemore_maxheight="50">  @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                                                        <a href="#!" class="seemore_btn mwfc  waves-effect waves-light c_blue bold waves-effect brds5px ml5pxminus  paddinglr5px whitespace_nowrap" toggle-text="See less">See More</a>
+
+                                                    </div>
+                                                }
+
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.CommentsCount > 0)
+                                            {
+                                                <a href="#commentwithpost" class="feedback-response modal-trigger GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                                    <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                        {
+                                                            <span>
+                                                                <span class="imgellupse sm">
+                                                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                                    {
+                                                                        if (k <= 2)
+                                                                        {
+                                                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                                                        }
+
+                                                                    }
+                                                                </span>
+                                                                <span class="likecounts c_13px white-text">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                            </span>
+                                                        }
+
+                                                    </div>
+
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                                    }
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                                    }
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                                    }
+
+                                                </a>
+                                            }
+                                            else if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                            {
+                                                <a href="#peoplereacted" class="feedback-response modal-trigger postpopuphome" CommentID="0" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                                    <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                        {
+                                                            <span>
+                                                                <span class="imgellupse sm">
+                                                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                                    {
+                                                                        if (k <= 2)
+                                                                        {
+                                                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+                                                                        }
+
+                                                                    }
+                                                                </span>
+                                                                <span class="likecounts c_13px white-text">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                            </span>
+                                                        }
+
+                                                    </div>
+
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                                    }
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                                    }
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                                    {
+                                                        <span class="comment_count white-text" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                                    }
+
+                                                </a>
+                                            }
+                                        </div>
+
+                                        @*@Html.Partial("_LikeCountOfFeed")*@
+                                        @*<div class="fg1">
+                                                <span class="d-flex alignv">
+                                                    <span class="imgellupse sm  ">
+                                                        <img src="https://www.grapevine.work/workplace_resfile/images/icons/emoji/like.png" class="">
+                                                    </span>
+                                                    <span class="ml5px">You and 6 others</span>
+
+                                                </span>
+                                            </div>
+                                            <div class="ml5px "># comments</div>*@
+
+                                        <div class="bordertop1pxinherit white-text">
+                                            <div class="point-flex row mb0-im paddingtb10px">
+                                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != "0")
+                                                {
+                                                    <div class="col s4 center-align">
+                                                        <a href="#!" class="bold_ex like_post emojibox d-flex alignv" reaction="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID" liketype="Post_Like" ObjectID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                                                            <div class="cr_toggle d-inline">
+                                                                <input type="checkbox" checked class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                                                <div class="cr_default">
+                                                                    <div class="d-flex alignv">
+
+                                                                        <canvas class="white mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> <div class="f15px white-text">@Model._AllFeeds[i]._Feed_Like_Reactions.MyLiketypeDescription</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="cr_active">
+                                                                    <div class="d-flex alignv"> <canvas class="reaction_picture vam" height="20" width="20"></canvas>  <div class="reaction_text f15px"></div> </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </a>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="col s4 center-align">
+                                                        <a href="#!" class="bold_ex d-flex alignv like_post emojibox d-flex alignv" reaction="no_reaction" LikeTypeID="1" liketype="Post_Like" ObjectID="0" FeedID="@Model._AllFeeds[i].FeedID">
+                                                            <div class="cr_toggle d-inline">
+                                                                <input type="checkbox" class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                                                <div class="cr_default">
+                                                                    <div class="d-flex alignv">
+                                                                        <canvas class="white mr5px grpv-icons grpv-like-o" height="20" width="20"></canvas> <div class="f15px white-text">Like</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="cr_active">
+                                                                    <div class="d-flex alignv">
+                                                                        <canvas class="reaction_picture vam" height="20" width="20"></canvas>
+                                                                        <div class="reaction_text f15px"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </a>
+                                                    </div>
+                                                }
+                                                <div class="col s4 center-align">
+                                                    <a href="#commentwithpost_onmultipleimages" class="d-flex alignv white-text modal-trigger f15px GetSingleCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID"> <i class="fa fa-comment-o mr5px"></i> Comments</a>
+                                                </div>
+                                                <div class="col s4 center-align">
+                                                    <a href="#sharepost" class="bold d-flex alignv justc modal-trigger ShareFeed" ApplicationLogo="@Model._AllFeeds[i].ApplicationLogo" FeedText="@Model._AllFeeds[i].FeedText" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <canvas class="white mr5px grpv-icons grpv-share" height="20" width="20"></canvas> <div class="f15px white-text">Share</div>
+                                                    </a>
+
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="absolute w100 center-align bottomright0px white-text padding10px tagpeopleSelection hide" tgcr_target="hide">Tap to tag</div>
+                                </div>
+                         
+
+                        }
+                    }
+
+                }
+            }
+
+
+        }
+    }

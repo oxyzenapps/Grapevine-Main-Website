@@ -1,0 +1,173 @@
+﻿<div ng-controller="ReviewPagePartial">
+    <div class="modal center-sheet  brds10px shadow_none bgnone  mxhight90" id="recommendedInfo">
+
+        <div class="relative">
+            <div class="absolute bottomleft0px w100">
+                <div class="box60px mw50px blue border4pxinherit blue-text text-lighten-4 f25px circle bold mauto point-flex ng-binding">5</div>
+            </div>
+            <div class="box35px"></div>
+            <div class="box30px brds10px brdsbl_none brdsbr_none w100-im white vam"></div>
+        </div>
+        <div class="white">
+            <div class=" padding10px center-align borderbottom1pxed">
+                <div class="bold4 ng-binding">
+                    {{RatingReview.averagerating}} out of 5
+                </div>
+                <div class="point-flex">
+                    <span class="bold4 ng-binding">Based on the opinion of {{RatingReview.people}} person.</span>
+
+                </div>
+            </div>
+            <div class="padding10px">
+                <div class="bold mb10px">What goes  into this ratings ?</div>
+                <div>This rating is based on how many  people  recommend or don't  recommend the  Page, as well as any past rating  and reviews. it may have.</div>
+                <div>You can influence rating  by  leaving  a recommendation on its page or recommending  it to your friends on Grapevine.</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal center-sheet open brds10px center-align mxhight90" id="recommendedService">
+
+        <div class="bold  mb10px padding10px"><span class="RecommendTextHeader"></span><span class="bold">{{Review.pagename}}</span> ?</div>
+        <a href="#!" class="d-flex-inline fc_inherit paddinglr5px waves-effect mb10px alignv border1pxccc brds5px">
+            <i class="fa fa-globe mr10px"></i>
+            <div class="fg1">Public</div>
+            <i class="fa fa-caret-down ml10px"></i>
+        </a>
+        <div class="d-flex  aligntop padding10px">
+            <img ng-src="{{Review.logo}}" class="box40px mw40px circle coversize mr10px">
+            <textarea class="outline_none border1pxccc brds5px overflow_auto padding10px" id="RecommendText" dompx_prop="height" dompx_value="1.2" placeholder="What were some of the highlights at {{Review.pagename}}?"></textarea>
+
+        </div>
+        <div class="row mb0-im padding5px bordertop1pxed">
+            <div class="col s6  border1pxright_ccc"> <a href="#!" class="padding5px fc_inherit waves-effect d-block bold modal-close">Cancel</a></div>
+            @*<div class="col s6"> <a href="#recommendedPhoto" class="padding5px fc_inherit waves-effect d-block bold modal-close modal-trigger SharePostRecommended">Share</a></div>*@
+            <div class="col s6"> <a href="#recommendedPhoto" class="padding5px fc_inherit waves-effect d-block bold modal-close modal-trigger">Share</a></div>
+
+        </div>
+
+    </div>
+
+    <div class="modal center-sheet open brds10px center-align mxhight90" id="recommendedPhoto">
+        <div class="bold  mb10px padding10px">
+            <div class="mb10px"> Add Photos </div>
+            <div class=" bold4"> Add  a photo  at Programming Days</div>
+        </div>
+        <a href="#!" class="d-flex-inline fc_inherit paddinglr5px waves-effect mb10px alignv border1pxccc brds5px">
+            <i class="fa fa-globe mr10px"></i>
+            <div class="fg1">Public</div>
+            <i class="fa fa-caret-down ml10px"></i>
+        </a>
+        <div class="row paddinglr5px  mb0-im ImagesReviewsDiv">
+            <div class="col s4 paddinglr5px-im mb10px">
+                <div class="fileuploadbtn material-icons point-flex grey lighten-3" dompx_prop="height" dompx_value="5">
+                    camera_alt
+                    <input type="file" id="ReviewsImage" accept="image/*" multiple>
+                </div>
+            </div>
+            <div class="col s4 paddinglr5px-im mb10px PrevDiv" copy="4">
+                <img src="~/workplace_resfile/images/userphotoicon.jpg" class="coversize grey lighten-3 w100 vam" dompx_prop="height" dompx_value="5">
+            </div>
+        </div>
+        <div class="mb10px hide">
+            <div class="f15px bold mb10px">Rating</div>
+
+        </div>
+        <div class="row mb0-im padding5px bordertop1pxed">
+            <div class="col s6  border1pxright_ccc"> <a href="#recommendedService" class="modal-trigger padding5px fc_inherit waves-effect d-block bold">Back</a></div>
+            <div class="col s6"> <a href="#ratepage" class="modal-trigger padding5px fc_inherit waves-effect d-block bold modal-close BindRating">next</a></div>
+        </div>
+    </div>
+    <div class="modal center-sheet open brds10px center-align" id="recommendedpageAlert">
+        <img ng-src="{{Review.logo}}" height="100" class="coversize mb10px w100">
+        <div class="bold RecommendAlert">Thanks For Recommending {{Review.pagename}}</div>
+        <p class="RecommendAlertline2">Your recommendation help friends discover places you love</p>
+        <a href="#!" class="padding10px waves-effect d-block bold  bordertop1pxed modal-close">OK</a>
+    </div>
+    <div class="modal center-sheet white brds5px" id="ratepage">
+        <div class="d-flex alignv padding5px stickytop white borderbottom1pxed">
+            <a href="#!" class="point-flex box30px mw30px mr10px grey-text text-darken-1 waves-effect circle material-icons modal-close">close</a>
+
+            <div class="fg1 bold text_ellipse1lines f15px ">Rating</div>
+
+        </div>
+        <div class=" paddinglr5px f20px bold center-align mb10px">
+            {{Review.pagename}}
+
+        </div>
+        <div class="row mb0-im ">
+            <div class="col s12">
+                <div class="d-flex alignv padding5pxtb mb20px">
+                    <div class="fg1">Overall Rating</div>
+                    <div class="point-flex f20px yellow-text">
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input OverallStar" value="1">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input OverallStar" value="2">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input OverallStar" value="3">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input OverallStar" value="4">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                        <div class="cr_toggle mr10px point-flex">
+                            <input type="checkbox" class="cr_input OverallStar" value="5">
+                            <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                        </div>
+                    </div>
+                    <div class="bold4 ml10px ">(<span class="RatingValuedis"></span>)</div>
+                </div>
+                <div class="mb20px">
+
+                    <div class="right-align mb10px" ng-if="Review.isadmin=='1'">
+                        <a href="#!" class="d-flex-inline btn alignv waves-effect padding5px10px brds5px openAddRating"><i class="material-icons mr10px vam f20px">add</i> Rating Criterion</a>
+                    </div>
+                    <div class=" d-flex brds10px grey lighten-5   mtb10px overflow_hidden RatingCriterionShowHide hide">
+                        <input type="text" class="browser-default nobg border_none outline_none padding10px5px fg1" id="RatingCriterion" placeholder="Enter Rating Criterion" required>
+                        <a href="#!" class="textclear alignv_s grey-text  text-darken-1   showonvalid"><i class="material-icons  f15px mr5px box20px mw20px  point-flex circle waves-effect">close</i></a>
+                        <a href="#!" class="padding5px10px d-flex-inline waves-light alignv  white-text  waves-effect waves-light blue  whitespace_nowrap SaveRatingCriterion"><i class="material-icons  f15px mr10px">add</i><div class="mr10px">Add</div> </a>
+                    </div>
+
+                    <div class="d-flex alignv padding5pxtb CriteriaDiv" ng-repeat="x in CriterionList" RatingCriterionID="{{x.ratingcriterionid}}">
+                        <div class="fg1" contenteditable="false">{{x.ratingcriterion}}</div>
+                        <div class="point-flex f20px yellow-text">
+                            <div class="cr_toggle mr10px point-flex">
+                                <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="1">
+                                <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                            </div>
+                            <div class="cr_toggle mr10px point-flex">
+                                <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="2">
+                                <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                            </div>
+                            <div class="cr_toggle mr10px point-flex">
+                                <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="3">
+                                <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                            </div>
+                            <div class="cr_toggle mr10px point-flex">
+                                <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="4">
+                                <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                            </div>
+                            <div class="cr_toggle mr10px point-flex">
+                                <input type="checkbox" class="cr_input CriterionStar" RatingCriterionID="{{x.ratingcriterionid}}" value="5">
+                                <i class="fa fa-star-o cr_default vam"></i><i class="fa fa-star cr_active vam"></i>
+                            </div>
+                        </div>
+                        <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect red-text material-icons" ng-if="Review.isadmin=='1'">delete</a>
+                        <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect blue-text material-icons hide" ng-if="Review.isadmin=='1'">edit</a>
+                        <a href="#!" class=" box30px ml10px  mw30px point-flex circle waves-effect green-text material-icons hide" ng-if="Review.isadmin=='1'">save</a>
+                    </div>
+                </div>
+                <div class="padding10px white center-align bordertop1pxed">
+                    <a href="#recommendedpageAlert" class="modal-close modal-trigger SharePostRecommended btn  waves-effect blue">Done</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>

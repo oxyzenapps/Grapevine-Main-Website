@@ -1,0 +1,151 @@
+﻿@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = 0; i < Model._AllFeeds.Count; i++)
+    { 
+<div class="shortvideo_videotimeline SpinVideoHTMl" feedid="@Model._AllFeeds[i].FeedID" PageNo="@Model.PageNo" SearchID="@Model.SearchID">
+    <div class="shortvideomodestatus"></div>
+    @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+    {
+        @*<video preload="auto" class="wh100 outline_none darktheme" src="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath#t=0.5"  poster="../workplace_resfile/images/blackimg.png" loop></video>*@
+   
+<div class="Shortvideoplayer w100" video_reciever_self="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath">
+    @if (Model._AllFeeds[i]._FeedObjectFilePath[0].VideoImagePath != "" && Model._AllFeeds[i]._FeedObjectFilePath[0].VideoImagePath != "https://cdn.grapevine.work/grapevine.work")
+    {
+        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[0].VideoImagePath" class="centerlize w100 videoposter">
+    }
+<div class="absolute topleft0px w100 higher_zindex">
+    <div class="rangeslider  onvalue_range thumb_off "><div class="range_timeline white z-depth-1" ></div><input type="range" class="range_striker norunner videoself-range" value="0" min="0" max="100"></div>
+    
+    
+    
+</div>
+
+    @*<div class=" z1 d-none centerlize videoselfloader"> <div class="rippleloader"><div></div><div></div></div> </div>*@
+</div>
+    
+
+
+
+    <div class="absolute onspinclearview_hide z1 d-flex flex_col topleft0px wh100">
+        <a href="#!" class="fg1 sv_playpausebtn"> </a>
+        <div class="d-flex align_end white-text padding10px bg_trns_b_t_exlight_more relative">
+            <a href="#!" class="sv_playpausebtn absolute  topleft0px wh100"></a>
+            <div class="fg1 relative z1">
+                <div class="d-flex-inline alignv  mb5px white-text">
+                    <img src="@Model._AllFeeds[i].FeedByContact_Img" height="35" width="35" class="circle sv_pausebtn mw35px  mr8px waves-effect GetAllSpinVideosJson" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ContactID="@Model._AllFeeds[i].FeedByContactid" FeedObjectTypeID="50" GetType="FeedBy" data-target="shortprofilevideo" zms>
+                    <div class="fg1">
+                        <div class="d-flex alignv">
+                          <a href="#shortprofilevideo" class="f15px sv_pausebtn   paddinglr5px fc_inherit text_ellipse1lines waves-effect brds20px modal-trigger GetAllSpinVideosJson" FeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ContactID="@Model._AllFeeds[i].FeedByContactid" GetType="FeedBy" FeedObjectTypeID="50">@Model._AllFeeds[i].FeedByContact_Name</a>
+                          <div class="cr_toggle white-text ml5px">
+                              @if (@Model._AllFeeds[i].IsFollow == "1")
+                              {
+                                <input type="checkbox" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" isFollow="@Model._AllFeeds[i].IsFollow" class="cr_input FollowFriend" checked="checked">
+                              }
+                              else
+                              {
+                                <input type="checkbox" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" isFollow="@Model._AllFeeds[i].IsFollow" class="cr_input FollowFriend" >
+                              }
+                              <div class="cr_default"><div class="box20px point-flex relative"><i class="fa fa-rss f20px"></i></div></div>
+                              <div class="cr_active"><div class="box20px point-flex overflow_hidden relative"><i class="fa fa-rss f20px cross_icon"></i></div></div>
+
+                          </div>
+                        </div>
+                            @if (Model._AllFeeds[i].FeedChannelID != Model._AllFeeds[i].FeedbyFeedChannelID)
+                        {
+                            <a href="#shortprofilevideo" FeedChannelID="@Model._AllFeeds[i].FeedChannelID" class="d-flex-inline alignv modal-trigger bg_tran_black_light fc_inherit border1pxinherit   waves-effect brds20px GetAllSpinVideosJson" GetType="FeedChannel" ContactID="" FeedObjectTypeID="50">
+                                <img src="@Model._AllFeeds[i].FeedChannel_Img" class="bged coversize mw20px box20px mr5px circle">
+                                <div class="f13px  mr5px text_ellipse1lines">@Model._AllFeeds[i].FeedChannelTitle</div>
+                            </a>
+                        }
+
+                    </div>
+                </div>
+                <div class="mb5px seemore_container">
+                    <div class="f15px seemore_text"  seemore_dotpoint="3" seemore_maxheight="72">@Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                    <div class="seemore_btn c_blue bold   brds5px ml5pxminus  paddinglr5px" toggle-text='<div class="d-flex alignv"> See less <i class="material-icons">expand_less</i></div>'> <div class="d-flex alignv"> See More <i class="material-icons">expand_more</i></div></div>
+                    @*<div class="f15px">
+        <a href="#!" class="white-text mr2px waves-effect bold brd5px">#bollywood</a>
+        <a href="#!" class="white-text bold mr2px waves-effect brds5px">#nepotism</a> </div>*@
+
+                </div>
+                <div class="d-flex alignv mb5px">
+                    <i class="material-icons">music_note</i>
+              @if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0 && Model._AllFeeds[i]._FeedObjectFilePath[0].AudioReference != "")
+              {
+                <div class="f15px   padding5px text_ellipse1lines">@Model._AllFeeds[i]._FeedObjectFilePath[0].AudioReference</div>
+              }
+              else
+              {
+                <div class="f15px   padding5px text_ellipse1lines">@Model._AllFeeds[i].FeedByContact_Name <span class="withdot_before">Original Audio</span></div>
+              }
+
+                </div>
+            </div>
+            <div class="ml10px  relative z1">
+
+
+                <div class="center-align mb10px d-block cr_toggle white-text" feedid="@Model._AllFeeds[i].FeedID" commentid="0" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[0].ObjectID" liketypeid="1" reaction_name="Like">
+                    @if (Model._AllFeeds[i]._FeedObjectFilePath[0].MyLikeTypeID != "0")
+                    {
+                        <input type="checkbox" class="cr_input like_post_img" feedid="@Model._AllFeeds[i].FeedID" spin="spin" checked="checked">
+                    }
+                    else
+                    {
+                        <input type="checkbox" class="cr_input like_post_img" feedid="@Model._AllFeeds[i].FeedID" spin="spin" onclick="flyingimg('.flowing','../workplace_resfile/images/icons/emoji/like.png');">
+                    }
+
+                    <div class="cr_default">
+                        <div class="box35px bg_tran_black_light mw35px circle point-flex">
+                            <canvas class="grpv-icons white vam grpv-like" height="20" width="20"></canvas>
+                        </div>
+                    </div>
+                    <div class="cr_active">
+                        <div class="box35px blue mw35px circle point-flex">
+                            <canvas class="grpv-icons scalezero_ani  white vam grpv-like" height="20" width="20"></canvas>
+                        </div>
+                    </div>
+                    @*@if (Model._AllFeeds[i]._Feed_Like_Reactions.ShortLikeCount !="0" && Model._AllFeeds[i]._Feed_Like_Reactions.ShortLikeCount != "")
+            {*@
+                    <div class="spin_like_count" type="like" FeedID="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].ShortLikeCount</div>
+                    @*}*@
+
+                </div>
+                <a href="#commentwithpost" class="center-align ComebackplayTrigger  mb10px d-block white-text  modal-trigger GetCommentByFeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[0].ObjectID" spin="spin" FeedID="@Model._AllFeeds[i].FeedID">
+                    <div class="box35px bg_tran_black_light mw35px circle point-flex">
+                        <i class="fa f20px fa-comment-o" aria-hidden="true"></i>
+                    </div>
+                    @*@if (Model._AllFeeds[i]._Feed_Like_Reactions.ShortCommentsCount != "0" && Model._AllFeeds[i]._Feed_Like_Reactions.ShortCommentsCount != "")
+            {*@
+                    <div class="spin_like_count" type="comment" FeedID="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].ShortCommentsCount</div>
+                    @*}*@
+
+                </a>
+                
+                    <a href="#sharepost" ObjectTypeSrc="@Model._AllFeeds[i]._FeedObjectFilePath[0].FeedObjectFilePath" class="center-align mb10px sv_pausebtn  d-block white-text  modal-trigger ShareFeed" spin="spin" FeedText="@Model._AllFeeds[i].FeedText" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID">
+                        <div class="box35px bg_tran_black_light mw35px circle point-flex">
+                            <canvas class="grpv-icons white vam grpv-share" height="25" width="30"></canvas>
+                        </div>
+                        <div class="spin_like_count" type="share" FeedID="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i]._FeedObjectFilePath[0].ShortShareCount</div>
+                    </a>
+                
+                
+                <a href="#!" class="center-align mb10px d-block white-text   spinseen" FeedID="@Model._AllFeeds[i].FeedID">
+                    <div class="box35px bg_tran_black_light mw35px circle point-flex">
+
+                       <canvas class="grpv-icons grpv-eye-o white" height="25" width="25"></canvas>
+                    </div>
+                    @*@if (Model._AllFeeds[i]._Feed_Like_Reactions.ShortSeenCount != "0" && Model._AllFeeds[i]._Feed_Like_Reactions.ShortSeenCount != "")
+            {*@
+                    <div class="spin_like_count" type="seen" FeedID="@Model._AllFeeds[i].FeedID">@Model._AllFeeds[i].ViewCount</div>
+                    @*}*@
+                </a>
+                <a href="#more_spinvideo" class="center-align modal-trigger mb10px box35px bg_tran_black_light mw35px circle waves-effect waves-light point-flex white-text SpinMoreOptions" FeedID="@Model._AllFeeds[i].FeedID">
+                    <i class="material-icons">  more_horiz  </i>
+                </a>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+    }
+}

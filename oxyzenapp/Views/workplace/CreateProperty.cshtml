@@ -1,0 +1,823 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title></title>
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="~/css/oxyzenloader.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.1/jquery-ui.min.js"></script>
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.11.1/themes/smoothness/jquery-ui.css" />
+
+    <style>
+        #mapPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #PropertyDisplay .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function initialize() {
+            var request = new XMLHttpRequest();
+            var method = 'GET';
+            var Latitude = $("#Latitude").val();
+            var Longitude = $("#Longitude").val();
+            var GoogleApiKey = $("#GoogleApiKey").val();
+            var url = "https://maps.googleapis.com/maps/api/js?key=" + GoogleApiKey + "&libraries=places&location=" + Latitude + "," + Longitude + "&radius=1000";
+            var async = false;
+
+            var proxyurl = "https://cors-anywhere.herokuapp.com/";
+            request.open(method, proxyurl + url, async);
+
+            var lat = $("#Latitude").val();
+            var long = $("#Longitude").val();
+            var mapOptions = {
+                zoom: 14,
+                center: new google.maps.LatLng(lat, long),
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                radius: 1500,
+                draggable: true
+            };
+            var myMarker = new google.maps.Marker({
+                position: new google.maps.LatLng(lat, long),
+                draggable: true
+            });
+            setTimeout(function () {
+                map = new google.maps.Map(document.getElementById('mapPagePartialMap'),
+                    mapOptions);
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                map2 = new google.maps.Map(document.getElementById('PropertyDisplay'),
+                    mapOptions);
+                $('<div/>').addClass('centerMarker').appendTo(map2.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map2, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+                map2 = new google.maps.Map(document.getElementById('mapPage'),
+                    mapOptions);
+                $('<div/>').addClass('centerMarker').appendTo(map2.getDiv())
+                    //do something onclick
+                    .click(function () {
+                        var that = $(this);
+                        if (!that.data('win')) {
+                            that.data('win', new google.maps.InfoWindow({
+                                content: 'this is the center'
+                            }));
+                            that.data('win').bindTo('position', map2, 'center');
+                        }
+                        that.data('win').open(map);
+                    });
+
+            }, 3000)
+        }
+    </script>
+</head>
+<body ng-app="Property" ng-controller="PropertyPage">
+    <input type="hidden" value="@CustomerAppId" id="texthiddencontactid" />
+
+    <input placeholder="Address 1" id="getAdreesline1" style="display: none;" name="AddressLine1" type="text">
+    <input placeholder="Address 2" id="getAdreesline2" style="display: none;" name="AddressLine1" type="text">
+    <input placeholder="Pincode" id="PropertyPincode" style="display: none;" name="AddressLine1" type="text">
+
+
+    <input type="hidden" value="" id="texthiddenusertype" />
+    <input type="hidden" value="" id="texthiddenusertypeid" />
+    <input type="hidden" value="0" id="texthiddencityid" />
+    <input type="hidden" value="0" id="texthiddenlocalityid" />
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+        if (@Model.loginInfo.Count > 1)
+        {
+            <input type="hidden" id="User_CityID" value="@Model.loginInfo[1].CityID" />
+            <input type="hidden" id="texthiddencityid" value="@Model.loginInfo[1].CityID" />
+        }
+        <input type="hidden" id="Landlat" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Landlong" value="@Model.loginInfo[0].Longitude" />
+    }
+    <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="ListingStatusID" value="0" />
+    <div id="overlayer_Loder" class="oxyhomeloader loaderactive"></div>
+    <input type="hidden" id="PropertyID" />
+    <div id="map" style="display:none;"></div>
+
+
+    <div class="white h100vh">
+        <div class="screenbox indi-oxy own off_splash_screen">
+            <div class="screen-items">
+                <div class="screen-level screenbox-active">
+                    <div class="row mb0   h100per">
+                        <div class="d-flex flex_col h100per">
+                            <div class="fg1">
+                                <header class="pageheader stickytop  bottomborder_ccc bgfff">
+                                    <a href="#!" class="goback GotoBackUrl"><i class="fa fa-arrow-left"></i></a>
+                                    <div class="fg1">Create Property Listing</div>
+                                </header>
+                                <div class="row">
+                                    <div class="col s12">
+                                        <a href="#LocationSearch" class="modal-trigger relative d-flex  mtb20px bottomborder_ccc">
+                                            <div class="input-field mzero fg1">
+                                                <input class="relative mzero fc_inherit border_none z1 shadow_none" id="CityLocality" required>
+                                                <label class="fc_inherit">Locality , City</label>
+                                            </div>
+                                            <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">chevron_right</i>
+                                            @*<a href="#LocationSearch" class="modal-trigger material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy waves-effect circle">search</a>*@
+                                            @*<a href="#CHSModal" class="modal-trigger absolute-im topleft0px wh100 waves-effect"></a>*@
+                                        </a>
+                                        <div class="relative d-flex  mb10px bottomborder_ccc">
+                                            <div class="input-field mzero fg1">
+                                                <a href="#Search_CHSRWA" class="modal-trigger d-block" ng-click="show_SocietyRWA()">
+                                                    <input class="relative mzero fc_inherit z1 border_none shadow_none" id="getCHSRWA" txtvalue="0" required="">
+                                                </a>
+                                                <label class="fc_inherit">CHS/RWA</label>
+                                                <div class="absolute padding5pxtb w100 mx50vh overflow_auto CHSListShowHide hide">
+                                                    <div class="mzero z12 w100 collection z-depth-1 border_none upwardeffect">
+                                                        <a href="#!" class="collection-item borderbottom1pxed padding5px brds0px black-text waves-effect d-flex-im aligntop  " ng-repeat="x in CHSRWAList" ng-click="SetCHSRWA()">
+                                                            <div class="fg1">
+                                                                <div class="f15px black-text bold4">{{x.SocietyRWADescription}}</div>
+                                                            </div>
+                                                        </a>
+                                                        <a href="#!" ng-repeat="x in CHSRWAList" ng-click="SetCHSRWA()" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit">{{x.SocietyRWADescription}}</a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="relative d-flex  mb10px bottomborder_ccc">
+                                            <div class="input-field mzero fg1">
+                                                <input class="relative mzero fc_inherit z1 border_none shadow_none" id="getPropertyProjectname" txtvalue="0" required="">
+                                                <label class="fc_inherit">Project</label>
+                                                <div class="absolute padding5pxtb w100 mx50vh overflow_auto ProjectListShowHide hide">
+                                                    <div class="mzero z12 w100 collection z-depth-1 border_none upwardeffect">
+                                                        <a href="#!" class="collection-item borderbottom1pxed padding5px brds0px black-text waves-effect d-flex-im aligntop" ng-repeat="x in ProjectsList" ng-click="SetProject()">
+                                                            <div class="fg1">
+                                                                <div class="f15px black-text bold4">{{x.Name}}</div>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @*<div class="relative d-flex  mtb20px bottomborder_ccc">
+                                                <div class="input-field mzero fg1">
+                                                    <input class="relative mzero fc_inherit border_none z1 shadow_none" id="getCHSRWA" txtvalue="0" required="">
+                                                    <label class="fc_inherit">CHS/RWA</label>
+                                                </div>
+                                                <a href="#CHSModal" class="modal-trigger material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy waves-effect circle">search</a>
+                                            </div>
+                                            <div class="relative d-flex  mb10px bottomborder_ccc">
+                                                <div class="input-field mzero fg1">
+                                                    <input class="relative mzero fc_inherit z1 border_none shadow_none" id="getPropertyProjectname" txtvalue="0" required="">
+                                                    <label class="fc_inherit">Project</label>
+                                                </div>
+                                                <a href="#ProjectsModal" class="modal-trigger material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy waves-effect circle">search</a>
+                                            </div>*@
+                                        <div class="row mb10px d-flex blue-text text-oxy alignv">
+                                            <div class="col s6">
+                                                <div class="cr_toggle  fg1 d-flex  brds5px     aligntop waves-effect waves-light">
+                                                    <input type="radio" name="LocationType" class="cr_input LocationType" value="currentlocation">
+
+                                                    <div class="cr_default padding5pxtb  "><i class="material-icons vam">radio_button_unchecked</i></div>
+                                                    <div class="cr_active padding5pxtb  "><i class="material-icons vam">radio_button_checked</i></div>
+                                                    <div class="fg1 f15px alignv_s ml10px">Use current location</div>
+
+
+                                                </div>
+                                            </div>
+                                            <div class="col s6 ">
+                                                <div class="cr_toggle  fg1 d-flex  brds5px     aligntop waves-effect waves-light">
+                                                    <input type="radio" name="LocationType" class="cr_input LocationType" value="LocationOnMap" checked>
+
+                                                    <div class="cr_default padding5pxtb  "><i class="material-icons vam">radio_button_unchecked</i></div>
+                                                    <div class="cr_active padding5pxtb  "><i class="material-icons vam">radio_button_checked</i></div>
+                                                    <div class="fg1 f15px alignv_s ml10px"> Location on map</div>
+
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        @*<a href="#!" class="d-flex-im mb15px black-text  bottomborder_ccc  alignv paddingtb10px">
+                                                <div id="Uncheckedslider" class="fg1  black-text f15px bold4">Select Property Location on map</div>
+                                                <div id="Checkedslider" class="fg1  black-text f15px bold4 hide">Use current location to create property</div>
+                                                <div class="switch">
+                                                    <label>
+                                                        <input type="checkbox" id="LocationTextSlider">
+                                                        <span class="lever mzero blue oxy"></span>
+
+                                                    </label>
+                                                </div>
+                                            </a>*@
+
+                                        <a href="#!" class="padding5px mb10px  brds5px d-flex alignv waves-effect border1pxccc fc_inherit waves-effect OpenMap CurrentLocationDiv" City="">
+                                            <i class="material-icons box35px mr10px mw35px grey-text text-darken-2 point-flex grey circle  lighten-4">place</i>
+                                            <div class="fg1 bold4">Select Property on map</div>
+                                            <i class="material-icons blue-text text-oxy">chevron_right</i>
+                                        </a>
+
+
+                                        <div class="mb15px">
+                                            <div class="f12px  mb10px">Location</div>
+                                            <div class="brds10px overflow_hidden grey lighten-4" dompx_value="1.5" dompx_prop="height">
+                                                <div class="wh100 point-flex   d-flex relative hide">
+
+
+                                                    <i class="material-icons  point-flex opacity_3 absolute topleft0px  wh100 padding10px blue-text text-darken-6 fc_inherit" dompx_value="4" dompx_prop="font-size" style="font-size:90px;">location_off</i>
+                                                    <div class="relative z1 bold">  Job Location is not uploaded </div>
+                                                </div>
+                                                <div class="d-flex wh100 flex_col">
+
+                                                    <div class="fg1" id="PropertyDisplay"></div>
+                                                    <div class="padding5px10px blue-text text-darken-6 white-text right-align bold4 PropertyLocalityCity"></div>
+                                                    <div class="padding5px10px blue-text text-darken-6 white-text bold4 PropertyAddress"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row mzero stickybottom">
+                                <div class="col s12">
+                                    <a href="#!" class="btn shadow_none brds5px d-block blue oxy bold waves-effect waves-light gonext_screen">Next</a>
+                                    @*<a href="#!" class="btn shadow_none brds5px d-block blue oxy bold waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="screen-level">
+                    <div class="row mb0   h100per">
+                        <div class="d-flex flex_col h100per">
+                            <div class="fg1">
+                                <header class="pageheader stickytop  bottomborder_ccc bgfff">
+                                    <a href="#!" class="goback goback_screen "><i class="fa fa-arrow-left"></i></a>
+                                    <div class="fg1">Create Property Listing</div>
+                                </header>
+                                <div class="row">
+                                    <div class="col s12  mt10">
+                                        <div class="row mb0-im">
+                                            <div class="col s6">
+                                                <div class="relative d-flex  mtb10px bottomborder_ccc">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="ShowType" value="{{ProType}}" required="">
+                                                        <label class="fc_inherit text_ellipse1lines">Property Type</label>
+                                                    </div>
+                                                    <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">expand_more</i>
+                                                    <a href="#PropertyType" class="absolute-im modal-trigger topleft0px wh100 waves-effect"></a>
+                                                </div>
+
+                                            </div>
+                                            <div class="col s6 ProjectConfigShowHide hide">
+                                                <div class="relative d-flex  mtb10px bottomborder_ccc">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="ShowProjectConfigType" value="{{ProConfig}}" required="">
+                                                        <label class="fc_inherit text_ellipse1lines">Project Configuration</label>
+                                                    </div>
+                                                    <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">expand_more</i>
+                                                    <a href="#ProjectConfigurationType" class="modal-trigger absolute-im topleft0px wh100 waves-effect"></a>
+                                                </div>
+
+                                            </div>
+                                            <div class="col s6  ConfigShowHide">
+                                                <div class="relative d-flex  mtb10px bottomborder_ccc">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="ShowConfigType" value="{{Config}}" required="">
+                                                        <label class="fc_inherit text_ellipse1lines">Configuration</label>
+                                                    </div>
+                                                    <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">expand_more</i>
+                                                    <a href="#ConfigurationType" class="modal-trigger absolute-im topleft0px wh100 waves-effect"></a>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row mb0-im landproperty">
+                                            <div class="col s6 ">
+                                                <div class="relative d-flex  mtb10px  bottomborder_ccc ProjectDisEna">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="getpropertylandarea" required="">
+                                                        <label class="fc_inherit text_ellipse1lines">Plot Area</label>
+                                                    </div>
+
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col s6">
+                                                <div class="relative d-flex  mtb10px  bottomborder_ccc ProjectDisEna">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="ShowAreaValue" value="{{PlotArea}}" required="">
+                                                        @*<label class="fc_inherit text_ellipse1lines">Plot Area Unit</label>*@
+                                                    </div>
+                                                    <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">expand_more</i>
+                                                    <a href="#PropertyPlotArea" class="modal-trigger absolute-im topleft0px wh100 waves-effect"></a>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row mb10px">
+
+                                            <div class="col s6">
+                                                <div class="relative d-flex  mtb10px  bottomborder_ccc ProjectDisEna">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="getsaleablearea" required="">
+                                                        <label class="fc_inherit text_ellipse1lines">Constrution Area</label>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col s6">
+                                                <div class="relative d-flex  mtb10px  bottomborder_ccc ProjectDisEna">
+                                                    <div class="input-field mzero fg1">
+                                                        <input class="relative mzero fc_inherit border_none z1 shadow_none" id="ShowConsAreaValue" value="{{ConstrutionArea}}" required="">
+                                                        @*<label class="fc_inherit text_ellipse1lines">Constrution Area Unit</label>*@
+                                                    </div>
+                                                    <i class="material-icons  ml5px point-flex mt10 mw30px box30px blue-text text-oxy">expand_more</i>
+                                                    <a href="#PropertyConstArea" class="modal-trigger absolute-im topleft0px wh100 waves-effect"></a>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="relative d-flex   mb20px bottomborder_ccc landproperty withleftareainput">
+
+                                            <div class="input-field mzero fg1">
+                                                <input type="text" class="relative mzero fc_inherit border_none z1 shadow_none" id="GettotalLandamount1" required="">
+                                                <label class="fc_inherit d-flex alignv text_ellipse1lines">
+                                                    <i class="fa fa-inr mr5px point-flex mt5 blue-text text-oxy"></i>
+                                                    Expected Plot Amount
+                                                </label>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="relative d-flex  mb20px bottomborder_ccc withleftareainput">
+
+                                            <div class="input-field mzero fg1">
+                                                <input type="text" class="relative mzero fc_inherit border_none z1 shadow_none" id="Gettotalconstamount" required="">
+                                                <label class="fc_inherit d-flex alignv text_ellipse1lines">
+                                                    <i class="fa fa-inr mr5px point-flex mt5 blue-text text-oxy"></i>
+                                                    <span class="AmountText">Expected Bungalow Amount</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="relative d-flex  mb20px bottomborder_ccc landproperty withleftareainput">
+
+                                            <div class="input-field mzero fg1">
+                                                <input type="text" class="relative mzero fc_inherit border_none z1 shadow_none" disabled id="GetSaleListingFinalAmount" required="">
+                                                <label class="fc_inherit d-flex alignv text_ellipse1lines">
+                                                    <i class="fa fa-inr mr5px point-flex mt5 blue-text text-oxy"></i>
+                                                    Total Amount
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row mzero stickybottom">
+                                <div class="col s12">
+                                    <a href="#!" class="btn shadow_none brds5px d-block blue oxy bold waves-effect waves-light gonext_screen">Next</a>
+                                    @*<a href="#!" class="btn shadow_none brds5px d-block blue oxy bold waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>*@
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="screen-level">
+                    <div class="row mb0   h100per">
+                        <div class="d-flex flex_col h100per">
+                            <div class="fg1">
+                                <header class="pageheader stickytop  bottomborder_ccc bgfff">
+                                    <a href="#!" class="goback goback_screen "><i class="fa fa-arrow-left"></i></a>
+                                    <div class="fg1">Create Property Listing</div>
+                                </header>
+                                <div class="row">
+                                    <div class="col s12  mt10">
+                                        @*<div class="d-flex mb25px">
+                                                <div class="box50px mw50px mr10px fileuploadbtn brds10px grey  lighten-3 point-flex">
+                                                    <input type="file" id="getPicTabImagefile" accept="image/*" multiple>
+                                                    <i class="material-icons blue-text text-oxy">add_photo_alternate</i>
+
+                                                </div>
+                                                <div class="slideritem" id="GridPicstab" style="">
+                                                    <div class="relative padding10px">
+                                                        <img src="https://www.w3schools.com/w3images/avatar2.png" class="box50px mw50px brds5px mr10px materialboxed" copy="10">
+                                                        <a href="#!" class="material-icons  box20px topright0px">delete</a>
+                                                    </div>
+                                                </div>
+                                            </div>*@
+                                        <div class="d-flex alignv padding5px">
+                                            <div class="box50px mw50px mr10px fileuploadbtn brds5px grey  lighten-3 point-flex">
+                                                <input type="file" id="getPicTabImagefile" accept="image/*" multiple>
+                                                <i class="material-icons blue-text text-oxy">add_photo_alternate</i>
+
+                                            </div>
+                                            <div class="fg1 d-flex alignv slideritem scrollsnap_s_a" id="GridPicstab">
+                                                @*<div class="mr10px mwfc relative brds5px" copy="2">
+                                                        <div class="box60px mw60px relative padding10px">
+                                                             <a zms="" href="#!" class="absolute-im  topright0px  border3pxinherit  red white-text waves-effect z1 f17px  material-icons box25px mw25px point-flex circle">delete</a>
+                                                            <img src="/workplace_resfile/images/userphotoicon.jpg" class=" wh100 vam  brds5px  materialboxed coverszie">
+                                                        </div>
+                                                    </div>*@
+                                            </div>
+                                        </div>
+
+                                        <div class="input-field  mb20px fg1">
+
+                                            <input type="text" class="relative mzero fc_inherit  z1 shadow_none" placeholder="Property Title" id="GetPropertyTitle" required="">
+                                            <label class="fc_inherit d-flex alignv text_ellipse1lines">  Property Title </label>
+                                        </div>
+                                        <div class="input-field  fg1">
+                                            <textarea id="PropertyShortDescription" class="relative mzero fc_inherit  z1 shadow_none materialize-textarea" required="" style="height: 44px;"></textarea>
+                                            <label class="fc_inherit d-flex alignv text_ellipse1lines">  Property Short Description </label>
+                                        </div>
+                                        <div class="input-field  fg1">
+                                            <textarea id="getPropertyOverview" class="relative mzero fc_inherit  z1 shadow_none materialize-textarea" required="" style="height: 44px;"></textarea>
+                                            <label class="fc_inherit d-flex alignv text_ellipse1lines">  Property Description </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row mzero stickybottom">
+                                <div class="col s12">
+                                    <a href="#!" class="btn shadow_none brds5px d-block blue oxy bold waves-effect waves-light   gonext_screenChange" id="CreateProperty">Create</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="PropertyType">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Property type</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in ProjectTypeList">
+                    <input type="radio" name="SelectPropertyType" class="modal-close cr_input SelectPropertyType" value="{{x.sub_type_name}}" ng-model="$parent.ProType" Project_Typeid="{{x.project_typeid}}" Project_subtypeid="{{x.project_subtypeid}}" Sub_Type_Name="{{x.sub_type_name}}">
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white">
+                        {{x.sub_type_name}}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="ProjectConfigurationType">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Project Configuration type</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in ProjectsConfigList">
+                    <input type="radio" name="SelectProjectConfig" class="modal-close cr_input SelectProjectConfig " ng-click="SetProjectValues()" value="{{x.projectconfig}}" ng-model="$parent.ProConfig" Project_Config_Id="{{x.project_config_id}}">
+                    @*<input type="radio" name="SelectProjectConfig" class="modal-close cr_input SelectProjectConfig " ng-click="SetProjectValues()" checked ng-if="$index=='0'" value="{{x.ProjectConfig}}" ng-model="$parent.ProConfig" ProjectConfig="{{x.ProjectConfig}}" Project_Config_Id="{{x.Project_Config_Id}}" HousingUnitConfigID="{{x.HousingUnitConfigID}}" Config="{{x.Config}}">*@
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white cr_text">
+                        {{x.projectconfig}}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="ConfigurationType">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Configuration type</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in ConfigList">
+                    <input type="radio" name="SelectConfig" class="modal-close cr_input SelectConfig " value="{{x.basic_config_name}}" ng-model="$parent.Config" Basic_Config_Name="{{x.basic_config_name}}" Housing_ConfigID="{{x.housing_configid}}">
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white cr_text">
+                        {{x.basic_config_name}}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="PropertyConstArea">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Construction Area Unit</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in AreaUnitsList">
+                    <input type="radio" name="SelectPropertyConstArea" class="modal-close cr_input SelectPropertyConstArea" value="{{x.Unit_name}}" ng-model="$parent.ConstrutionArea" shortform="{{x.Unit_id1}}" Unit_name="{{x.Unit_name}}" rowid="{{x.rowid}}">
+                    <!--<input type="radio" name="SelectPropertyConstArea" class="modal-close cr_input SelectPropertyConstArea" checked ng-if="x.rowid=='4'" value="{{x.Unit_name}}"--> @*ng-model="$parent.ConstrutionArea"*@ <!--shortform="{{x.Unit_id1}}" Unit_name="{{x.Unit_name}}" rowid="{{x.rowid}}">-->
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white cr_text">
+                        {{x.Unit_name}}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds15pxlrt mxhight90" id="PropertyPlotArea">
+        <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <a href="#!" class="box30px shadow_softele  mw35px brds5px waves-effect white point-flex modal-close mr5px" zms><i class="material-icons">close</i></a>
+            <div class="fg1 ml10px f20px text_ellipse1lines bold_ex ">Plot Area type</div>
+        </div>
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none white  ">
+                    <input type="text" placeholder="Search.." required="">
+                    <a href="#!" class="box35px wh100 textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="bold f13px mb5px"> Select </div>
+                <div class="cr_toggle relative mb5px padding5px overflow_hidden brds5px  d-flex alignv" ng-repeat="x in AreaUnitsList">
+                    <input type="radio" name="SelectPropertyPlotArea" class="modal-close cr_input SelectPropertyPlotArea" value="{{x.Unit_name}}" ng-model="$parent.PlotArea" shortform="{{x.Unit_id1}}" Unit_name="{{x.Unit_name}}" rowid="{{x.rowid}}">
+                    @*<input type="radio" name="SelectPropertyPlotArea" class="modal-close cr_input SelectPropertyPlotArea" checked ng-if="x.rowid=='4'" value="{{x.Unit_name}}" ng-model="$parent.PlotArea" shortform="{{x.Unit_id1}}" Unit_name="{{x.Unit_name}}" rowid="{{x.rowid}}">*@
+
+                    <div class="cr_active wh100 absolute blue topleft0px lighten-3 zindex_minus">
+                        <i class="fa fa-check  right-align just_fend blue-text flex_end absolute topright0px d-flex alignv   fa-5x wh100 right-align" aria-hidden="true"></i>
+                    </div>
+                    <div class="d-flex w100 text_ellipse1lines z-depth-1 bold4  borderbottom1pxed alignv padding10px5px bg_tran_white cr_text">
+                        {{x.Unit_name}}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="CHSModal">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Search Chs</div>
+            <a href="#createpage_withmap" class="modal-trigger black-text waves-effect mr5px point-flex">Add CHS</a>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." required="" id="SearchCHSRWA">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12">
+                        <a href="#!" ng-repeat="x in CHSRWAList" ng-click="SetCHSRWA()" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit">{{x.SocietyRWADescription}}</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="ProjectsModal">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Search Projects</div>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." required="" id="SearchProjects">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px BindVehicleModel"><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12">
+                        <a href="#!" ng-repeat="x in ProjectsList" ng-click="SetProject()" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit">{{x.Name}}</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal center-sheet white" id="EditInfo" backdrop-overlay="false">
+        <header class="pageheader  padding10px   mb10px white bottomborder_ccc">
+
+            <div class="fg1">More Information</div>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <p class="f15px ">
+                    You have created <span id="msgproperty"></span> Property with
+
+                    very basic information. To get better response
+
+                    from the Buyers, you may specify detailed
+
+                    information and various response options to the
+
+                    Buyer.
+                </p>
+
+
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col s12">
+                <a href="#!" class="btn waves-effect blue waves-light d-block mb5px submit_property" perform="GotoEditMode">I want to Enter detailed information now</a>
+                <a href="#!" class="btn-flat  waves-effect  d-block center-align blue-text bold submit_property GotoBackUrl" perform="GotoHome">I will do it later</a>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet brds0px bgfff mxhight100 h100vh" id="LocationSearch">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-close"></i></a>
+                <div class="fg1">Search for Location</div>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <input type="text" placeholder="Search for a neighborhood , city , region" class="borderbottom1pxed mtb8px SearchLocation_search">
+
+                    <div class="collection border_none c_light_black_a">
+                        <a class="collection-item SetLocationSearch modal-close" ng-repeat="x in location_search" ng-if="x.PlaceType=='LocalityID' || x.PlaceType=='CityID'" PlaceType="{{x.PlaceType}}" PlaceName="{{x.PlaceName}}" CountryID="{{x.CountryID}}" StateID="{{x.StateID}}" CityID="{{x.CityID}}" RegionID="{{x.RegionID}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}} <span class="withdot_before">{{x.PlaceType}}</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal hoveronoff right-sheet gravine_browser" modal-overlay="false" id="gravine_browser">
+
+        <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+            <div class="hovershow d-none">
+                <div class="d-flex alignv ">
+                    <div class="fg1 d-flex alignv just_fend">
+                        <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                        <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <header class="pageheader white bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+            <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex gravineBrowserOption">more_vert</a>  @*show this as usability  'gravineBrowserOption'*@
+            <ul class="dropdown-content wfc" id="gravine_browser_option">
+                <li>
+                    <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                    </div>
+                </li>
+                <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                <li class="divider"></li>
+                <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+            </ul>
+        </header>
+        <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+        <div class="point-flex absolute wh100 topleft0px zindex_minus"><i class="fa fa-spinner fa-spin fa-2x black-text"></i></div>
+    </div>
+    @Html.Partial("_NearByPlacePopup")
+    <div id="CreateGrapevinePage">
+
+    </div>
+</body>
+</html>
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/MapPlace.js"></script>
+<script src="~/workplace_resfile/js/CreateProperty.js"></script>
+<script src="~/workplace_resfile/js/CreateGrapevinePage.js"></script>

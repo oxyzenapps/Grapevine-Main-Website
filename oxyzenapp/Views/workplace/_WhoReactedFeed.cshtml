@@ -1,0 +1,178 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+
+@{ 
+    int j = 0;
+}
+<div class="col s12">
+    <ul class="tabs">
+        @if (Model._Feed_Reactions.Count > 0)
+        {
+            <li class="tab col s3">
+                <a class="active" href="#All_emoji">
+                    All <span>
+                    @for(int i = 0; i < Model._Feed_Reactions.Count; i++)
+                    {
+                        j = j + int.Parse(Model._Feed_Reactions[i].likecount);
+                    }
+                        @j
+                    </span>
+                </a>
+            </li>
+            for (int i = 0; i < Model._Feed_Reactions.Count; i++)
+            {
+                <li class="tab col s3">
+                    <a href="#@Model._Feed_Reactions[i].FeedLikeDescription">
+                        <img src="@Model._Feed_Reactions[i].FeedLikeIcon" height="20" width="20" class="vas" />
+                        <span>@Model._Feed_Reactions[i].likecount</span>
+                    </a>
+                </li>
+            }
+
+        }
+        
+      
+    </ul>
+</div>
+<div id="All_emoji" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        @if (Model._Feed_Likes._Like.Count > 0)
+        {
+            for (int i = 0; i < Model._Feed_Likes._Like.Count; i++)
+            {
+                <a href="#!" class="grouplistitem">
+                    <span class="subimgbox">
+                        <img src="@Model._Feed_Likes._Like[i].Contact_ProfilePic" alt_firstleter="@Model._Feed_Likes._Like[i].Contact_Name.Trim().Substring(0,1)" height="60" width="60" class="circle border1pxf1 coversize">
+                        <img src="@Model._Feed_Likes._Like[i].FeedLikeIcon" height="30" width="30" class="vas subimg border2px_fff circle" />
+                    </span>
+                    <span class="c_black f17px ml10px">@Model._Feed_Likes._Like[i].Contact_Name</span>
+                </a>
+            }
+
+        }
+        
+      
+
+
+    </div>
+
+</div>
+
+
+@if (Model._Feed_Reactions.Count > 0)
+{
+    if (Model._Feed_Likes._Like.Count > 0)
+    {
+        for (int i = 0; i < Model._Feed_Reactions.Count; i++)
+        {
+            <div id="@Model._Feed_Reactions[i].FeedLikeDescription" class="col s12 paddingno">
+                <div class="grouplist mrzero-im mtb8px_a">
+                    @for (int k = 0; k < Model._Feed_Likes._Like.Count; k++)
+                    {
+                        if (Model._Feed_Reactions[i].FeedLikeTypeID == Model._Feed_Likes._Like[k].FeedLikeTypeID)
+                        {
+                            <a href="#!" class="grouplistitem">
+                                <span class="subimgbox">
+                                    <img src="@Model._Feed_Likes._Like[k].Contact_ProfilePic" alt_firstleter="@Model._Feed_Likes._Like[k].Contact_Name.Trim().Substring(0,1)" height="60" width="60" class="circle border1pxf1 coversize">
+                                    <img src="@Model._Feed_Likes._Like[k].FeedLikeIcon" height="30" width="30" class="vas subimg border2px_fff circle" />
+                                </span>
+                                <span class="c_black f17px ml10px">@Model._Feed_Likes._Like[k].Contact_Name</span>
+                            </a>
+                        }
+                    }
+                    
+                  
+                </div>
+
+            </div>
+        }
+    }
+}
+@*<div id="like" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/like.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/like.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+
+</div>
+<div id="Love" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/love.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/love.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+
+</div>
+<div id="haha" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/haha.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+
+</div>
+<div id="wow" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/wow.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+</div>
+<div id="sad" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/sad.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+
+</div>
+<div id="angry" class="col s12 paddingno">
+    <div class="grouplist mrzero-im mtb8px_a">
+        <a href="#!" class="grouplistitem">
+            <span class="subimgbox">
+                <img src="https://www.atlassian.com/dam/jcr:ba03a215-2f45-40f5-8540-b2015223c918/Max-R_Headshot%20(1).jpg" height="60" width="60" class="circle border1pxf1 actualsize">
+                <img src="~/workplace_resfile/images/icons/emoji/angry.png" height="30" width="30" class="vas subimg border2px_fff circle" />
+            </span>
+            <span class="c_black f17px ml10px">Harsit Rastogi</span>
+        </a>
+    </div>
+
+</div>*@

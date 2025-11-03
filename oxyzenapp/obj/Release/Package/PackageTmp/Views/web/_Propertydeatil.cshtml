@@ -1,0 +1,111 @@
+﻿
+@model oxyzenapp.Models.SingleProperty
+@{
+//string currencyis = Model.currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:14px;'></i>");
+
+}
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+
+        <div class="col-md-12" style="padding: 5px;">
+            <h1 class="project-title">@Model.Name</h1>
+
+            <h2 class="builder-text">
+                by
+                <span itemprop="brand">@Model.devloper_name </span>
+            </h2>
+            <h2 class="project-baseprice">
+                <span>
+                    Base Price:
+                    <span style="font-size:14px; font-weight:600">
+                        @Html.Raw(@Model.currency) @Model.Price_Caption
+                    </span><span style="font-size: 13px;">
+                        @Model.basepriceper%  &nbsp; <i class="fa fa-chevron-down" aria-hidden="true" style="font-size:13px; color:#d90404"></i>
+                    </span>
+                </span>
+            </h2>
+            <div class="row" style="margin-bottom: 9px;">
+                <div class="col-md-6" style="padding: 0px 10px;">
+                    <div class="location-view1">
+                        <span style="color: #08419a; text-transform: none; font-weight: 600; text-align: left; font-size: 11px;"> Possession: @Model.Possession_Date </span>
+                    </div>
+                </div>
+                <div class="col-md-6" style="padding: 0px 10px;">
+                    <div class="location-view1">
+                        <span style="color: #08419a; text-transform: none; font-weight: 600; text-align: left; font-size: 11px;"> Launch: @Model.Launch_Date </span>
+
+                    </div>
+                </div>
+            </div>
+
+            <div><hr /></div>
+
+            <div class="row" style="padding:5px 10px; margin-bottom:9px;">
+                <div class="col-md-12">
+                    <div class="location-info">
+                        <h2 class="project-shortlist1">ADDRESS : </h2> @Model.Site_Address
+                    </div>
+
+                    <div style="display:block">
+                        <h2 class="project-shortlist1">RERA : </h2>
+                        <a href="@Model.Rera_URL" target="_blank">
+                            <span style="font-size:13px; color:#313131; font-weight:500">
+                                <span>@Model.Rera_State_Name</span><span> | </span>
+                                <span class="Reraregnooverview" reraid="506">@Model.Rera_Registration_Number</span>
+                                <span> | </span>
+                                <span>@Model.ProjectPhaseDescription</span>
+                            </span>
+                        </a>
+                        <h2 class="project-baseprice">
+                            <span style="z-index:9999">                                
+                                <a href="@Model.Website" target="_blank" class="bluecolor">
+                                    <span style="font-size: 13px; color:#08419a; font-weight:500">
+                                       @Model.Website
+                                    </span>
+                                </a>
+                            </span>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+
+
+                    @*<div class="location-view1">
+                        <span style="color: #08419a; text-transform: none; font-weight: 600; text-align: left; font-size: 11px;"> Possession: @Model.Possession_Date </span>
+                        <span style="color: #08419a; text-transform: none; font-weight: 600; float: right; font-size: 11px; padding-right: 10px;"> Launch: @Model.Launch_Date </span>
+                    </div>*@
+                </div>
+            </div>
+</div>
+<!--Second Div Start-->
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px; color:#08419a; margin:10px 0px;">Overview</h5>
+        <div class="col-md-12" style="padding: 0px 10px 10px 10px;">
+            <section id="demo">
+                <article style="text-align: left; color: rgb(82, 80, 80); font-size:14px;">
+                    @Html.Raw(Model.Short_Desc.ToString() + "<br />" + Model.description.ToString())
+                </article>
+            </section>
+
+        </div>
+
+    </div>
+</div>
+<!--Second Div End-->
+
+<script>
+    $(document).ready(function () {
+        var s = $("#demo").find("img");
+        s.each(function(index) {
+            if (index !== 0) {
+                $(this).attr("width", "100%");
+                $(this).attr("height", "auto");
+            }
+
+        });
+    });
+</script>
+
+

@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/js/video-js.css" rel="stylesheet" />
+    <style>
+        #toast-container > .toast {
+            color: yellow;
+        }
+
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #LocationShowMap .centerMarker,
+        #mapPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #map_canvas .centerMarker,
+        #PageInfoMapDiv .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+
+        #my-input-searchbox {
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+            font-size: 15px;
+            border-radius: 3px;
+            border: 0;
+            margin-top: 10px;
+            width: 270px;
+            height: 40px;
+            text-overflow: ellipsis;
+            padding: 0 1em;
+        }
+    </style>
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../../workplace_resfile/js/videojs-ie8.min.js"></script>
+    
+
+</head>
+<body>
+    <input type="hidden" id="user_FeedChannelID" ng-model="LoginInfo.loginInfo[0].FeedChannelID" />
+    <div id="notification" class="modal right-sheet  white">
+        <header class="pageheader  bottomborder_ccc mb10px bgfff">
+            <a href="#!" class="goback gobackHome"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1"> Notifications </div>
+            <a href="#!" class="box30px mw30px circle mr10px waves-effect point-flex"><i class="material-icons">search</i></a>
+        </header>
+        <div class="row AllNotifications"></div>
+    </div>
+
+    <div id="AllFriendRequestsNotification" class="modal bottom-sheet brds15pxlrt mxhight90">
+        <div class="modal-content no-padding">
+            <header class="pageheader  bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="location_search-txt d-flex" style="width: 100%;">
+                    <input type="search" placeholder="search">
+
+                </div>
+            </header>
+
+            <div class="row" id="AllRequestNotification">
+
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet mxhight90 bgfff" id="notification_dot_option">
+        <div class="modal-content padddingno">
+            <a href="#!" class="d-inline paddding5px12px c_black modal-close mtb10px"><i class="material-icons">close</i></a>
+            <div class="center-align">
+                <img loading="lazy" id="NotificationImage" alticonimg="user" height="60" width="60" class="coversize vam circle">
+                <div class="mtb8px f17px c_light_black f15px NotificationString paddinglr10px">
+                    Rahul  sent you a friend request
+                </div>
+            </div>
+            <a href="#!" class="d-flex f17px alignv c_black mtb12px linkactive paddding5px12px RemoveNotification">
+                <i class="fa fa-window-close-o f25px w45px c_light_black mr8px"></i>
+                <span class="fg1">Remove this notification</span>
+            </a>
+            <a href="#!" class="d-flex f17px alignv c_black mtb12px linkactive paddding5px12px">
+                <i class="fa fa-bookmark-o f25px w45px c_light_black mr8px"></i>
+                <span class="fg1">Save Latest Past</span>
+            </a>
+            <a href="#!" class="d-flex f17px alignv c_black mtb12px linkactive paddding5px12px">
+                <i class="fa fa-warning f25px w45px c_light_black mr8px"></i>
+                <span class="fg1">Report <span class="FeedChannelTitle"></span></span>
+            </a>
+            <a href="#!" class="d-flex f17px  alignv c_black mtb12px linkactive paddding5px12px">
+                <i class="fa fa-bell-slash-o w45px relative f25px c_light_black mr8px"></i>
+                <span class="fg1">Turn off notification about friends' birthday</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="modal hoveronoff right-sheet gravine_browser topleft0px" backdrop-overlay="false" modal-overlay="false" id="gravine_browser" eclose_callback="gravine_browserClose" ops_callback="gravine_browserOpen">
+        <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+            <div class="hovershow">
+                <div class="d-flex alignv">
+                    <div class="fg1 d-flex alignv just_fend">
+                        <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                        <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <header class="pageheader white bottomborder_ccc hide">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+            <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex">more_vert</a>
+            <ul class="dropdown-content wfc" id="gravine_browser_option">
+                <li>
+                    <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                    </div>
+                </li>
+                <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                <li class="divider"></li>
+                <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+            </ul>
+        </header>
+        <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+    </div>
+</body>
+</html>
+<script src="../../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../../workplace_resfile/js/materialize.js"></script>
+<script src="../../workplace_resfile/js/workplace_js.js"></script>
+<script src="../../workplace_resfile/js/Notifications.js"></script>

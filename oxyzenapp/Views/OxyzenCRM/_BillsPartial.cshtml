@@ -1,0 +1,51 @@
+﻿<div class="relative mb10px border1pxccc brds5px white" tg_on_off="" ng-repeat="x in Comm_Bill_OnProj">
+    <div class="padding10px relative yellow lighten-5">
+        <a href="#!" class="absolute-im  waves-effect topleft0px wh100-im singleonoff tg_on_off" ng-click="MoreBillData()"> </a>
+        <div class="d-flex alignv mb10px">
+            <div class="fg1"><a class="bold black-text waves-effect" href="#!">{{x.itemdescription}}</a></div>
+            <div class="bold black-text">{{x.fsalesbilldatetime}}</div>
+        </div>
+        <div class="d-flex alignv">
+            <div class="fg1 d-flex alignv">
+                <img class="coversize circle box35px" ng-src="{{x.customerlogo}}">
+                <div class="f16px left-align bold fg1 ml8px">{{x.customertitle}}</div>
+            </div>
+            <i class="material-icons-outlined f20px ml5px on_drp_switch">expand_more</i>
+        </div>
+
+    </div>
+    <div class="off_switch">
+        @Html.Partial("_BillsPartialChild1")
+        <div class="white d-block padding8pxlr paddingbottom8px" ng-if="Bill_Ob2.length>0">
+            <div class="bold6 black-text mb10px f16px italic">Unbilled:</div>
+            <div class="orange lighten-5 padding5px">
+                <div class="d-block row mb0-im">
+                    <div class="d-block">
+                        <div class="row d-flex aligntop mb8px mlr0px m0_lastele" ng-repeat="x in Bill_Ob2">
+                            <div class="paddingno col s4 d-block lcr-align mr5px m0_lastele"><div class="bold f13px">{{x.commissionledgertitle}}</div></div>
+                            <div class="paddingno col s8 d-block lcr-align ml5px m0_lastele">
+                                <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{x.fprofit}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align ml5px m0_lastele"><div class="bold f13px">{{x.funbilled}}</div></div>
+                                    <div class="paddingno col s4 d-block center-align m5px m0_lastele">
+                                        <a href="#!" ng-if="Partial.Bills=='Edit'" ng-click="OpenBill('Edit',x.commissiontypeid,x.salesbillid,x.commissionledgerid,x.commissionfeedchannelid,x.commissionledgertitle,x.commissionledgerlogo,x.unbilled,'',x.salesbilldatetime)" class="waves-effect padding5px10px deep-orange-text text-darken-5 deep-orange lighten-5 border1pxinherit brds5px ml8px f13px bold6">+ Bill</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-flex aligntop mb8px mlr0px m0_lastele">
+                            <div class="paddingno col s4 d-block lcr-align mr5px m0_lastele"></div>
+                            <div class="paddingno col s8 d-block lcr-align ml5px m0_lastele">
+                                <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px">Total</div></div>
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px">Unbilled</div></div>
+                                    <div class="paddingno col s4 d-block center-align"><div class="bold f12px"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

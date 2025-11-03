@@ -1,0 +1,60 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+@{
+    Layout = null;
+}
+@if (@Model._NerByStore.Count > 0)
+{
+    foreach (var Item in Model._NerByStore)
+    {
+    <div class="row">
+        @if (Item.BannerView == "1")
+        {
+            <div class="col s12 paddingno">
+                <div class="banner-d b-h-w">
+
+                    <img src="@Item.Banner" class="w-h100perr">
+
+                </div>
+
+            </div>
+        }
+        <div class="col s12 paddingno">
+            <div class="this-is white mt5-t">
+                <div class="row">
+                    <div class="col s2">
+                        <div class="ml10px mt5px h-w-logoout SinglePage" ListingByFeedChannelID="@Item.ListingByFeedChannelID">
+                            <img src="@Item.Logo" style="width: 67px;height: 66px;">
+                        </div>
+                    </div>
+                    <div class="col s10 col-thre">
+                        <div class="seceend d-fflex f17px black-text fbold ml7per">
+                            <div class="d-flex alignv"><div>@Item.PageName</div> <a href="/workplace/ShopProducts?FeedListCategoryID=3&ListingByFeedChannelID=@Item.ListingByFeedChannelID" class="c_green ml2px">&nbsp;<i class="vam material-icons fz_inherit" notification_count=""> shopping_cart</i></a></div>
+                            <div>1.0<span class="ml5px">km</span></div>
+                        </div>
+                    </div>
+                    <div class="col s10 col-pad">
+                        <div class="seceend d-fflex col-sec ml5per fbold">
+                            <div class="black-text">
+                                <a href="#" class="">@Item.CategoryList </a>
+                            </div>
+                            <a href="tel:@Item.Mobile" class="icone-backg"><i class="fa fa-phone" aria-hidden="true"></i></a>
+                            <a href="#!" class="icone-backg gotofeedsgroup" participanttypeid="15" feedchannelbanner="@Item.Banner" feedchannelid="@Item.ListingByFeedChannelID" feedchannellogo="@Item.Logo" feedchanneltitle="@Item.PageName" type="Feed"><canvas height="25" width="25" class="vam grpv-icons grpv-msg white">svg</canvas></a>
+                            <a href="#joblocation_grapevine" class="icone-backg modal-trigger JobLocation"><i class="fa fa-map-marker" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+}
+else
+{ 
+    <div class="row">
+    <span>No  Near By Store Available in Stocks</span>
+    </div>
+    }
+
+

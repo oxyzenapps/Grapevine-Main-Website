@@ -1,0 +1,1828 @@
+﻿<style>
+    #AddressMap .centerMarker {
+        position: absolute; /*url of the marker*/
+        background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+        top: 50%;
+        left: 50%;
+        z-index: 1; /*fix offset when needed*/
+        margin-left: -10px;
+        margin-top: -34px; /*size of the image*/
+        height: 34px;
+        width: 35px;
+        background-size: contain;
+        cursor: pointer;
+    }
+</style>
+<div ng-controller="AddressPage">
+
+    <input id="GetMapLocationFrom" type="hidden" />
+    <div class="modal right-sheet grey lighten-4" id="see_all_address_EditPage">
+        <header class="pageheader bgfff bottomborder_ccc overflow_hidden">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle search_friends_header">All Address</div>
+
+        </header>
+        <div class="row mb0-im d-flex padding10px">
+        <div class="row col s12 m8 mauto z-depth-2 padding10px white brds5px">
+            <div class="col s12 grey lighten-3 right-align">
+                <a href="#createnewaddressname" ng-if="AddressEdit=='1'" class="modal-trigger border1pxinherit brds5px waves-effect mtb5px  waves-effect padding10px center-align blue white-text SetParentAddressID" TypeAddress="Add" AddressID="0"><div class="d-flex alignv"><span class="material-icons-outlined mauto f20px">add</span></div></a>
+            </div>
+            <div class="col s12 paddinglr0px   white">
+                <div class="ul c_black borderbottom1pxed padding5pxtb tree_ul" ng-repeat="x in Page_Addresses._PlaceNametable" ng-if="x.ParentAddressID=='0'">
+                    <div class="li">
+                        <div class="d-flex aligntop">
+                            <a href="#!" class="box35px mw35px c_light_black circle  drp_toggle_parentnext   waves-effect point-flex wrap lineheight10px"><i class="fa  fa-caret-right f25px "></i></a>
+                            <a href="#AddressEdit_location" ng-click="LocationInfo('x')" class="black-text d-flex  padding5px fg1 modal-trigger SetLocationEditPage" Latitude="{{x.Latitude}}" Longitude="{{x.Longitude}}" Place="{{x.Place}}" AddressID="{{x.AddressID}}" ParentAddressID="{{x.ParentAddressID}}" AddressTypeID="{{x.AddressTypeID}}" AddressName="{{x.AddressName}}" Address1="{{x.Address1}}" Address2="{{x.Address2}}" Locality="{{x.Locality}}" LocalityID="{{x.LocalityID}}" City="{{x.City}}" CityID="{{x.CityID}}" PinCode="{{x.PinCode}}">
+                                <div class="f16px fg1">{{x.AddressName}}<span class="withdot_before grey-text">{{x.ContactAddressType}}</span></div>
+                                <div class="f15px mt2 whitespace_nowrap c_light_black bold paddinglr5px">{{x.City}}</div>
+                            </a>
+                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Add" AddressID="{{x.AddressID}}"><i class="material-icons f25px ">add</i></a>
+                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Edit" AddressID="{{x.AddressID}}" AddressName="{{x.AddressName}}" AddressTypeID="{{x.AddressTypeID}}"><i class="material-icons">edit</i></a>
+                            <a href="#removealert" class="box35px mw35px c_red  modal-trigger waves-effect point-flex wrap d-none lineheight10px showhidedelete DeleteAddress" ng-if="AddressEdit=='1'" AddressName="{{x.AddressName}}" AddressID="{{x.AddressID}}"><i class="material-icons">delete</i> </a>
+                            @*<a href="#!" class="box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px showhidedelete d-none"><i class="fa  fa-trash-o f25px "></i></a>*@
+
+                        </div>
+
+                        <div class="ul brds5px c_black" ng-repeat="y in Page_Addresses._PlaceNametable" ng-if="y.ParentAddressID===x.AddressID">
+                            <div class="li">
+                                <div class="d-flex aligntop">
+                                    <a href="#!" class="box35px mw35px c_light_black  circle drp_toggle_parentnext   waves-effect point-flex wrap lineheight10px"><i class="fa  fa-caret-right f25px"></i></a>
+                                    <a href="#AddressEdit_location" ng-click="LocationInfo('y')" class="black-text d-flex  padding5px fg1 modal-trigger SetLocationEditPage" Place="{{y.Place}}" AddressID="{{y.AddressID}}" ParentAddressID="{{y.ParentAddressID}}" AddressTypeID="{{y.AddressTypeID}}" AddressName="{{y.AddressName}}" Address1="{{y.Address1}}" Address2="{{y.Address2}}" Locality="{{y.Locality}}" LocalityID="{{y.LocalityID}}" City="{{y.City}}" CityID="{{y.CityID}}" PinCode="{{y.PinCode}}">
+                                        <div class="f16px fg1">{{y.AddressName}}<span class="withdot_before grey-text">{{y.ContactAddressType}}</span></div>
+                                        <div class="f15px mt2 whitespace_nowrap c_light_black bold paddinglr5px">{{y.City}}</div>
+                                    </a>
+                                    <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Add" AddressID="{{y.AddressID}}"><i class="material-icons f25px ">add</i></a>
+                                    <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Edit" AddressID="{{y.AddressID}}" AddressName="{{y.AddressName}}" AddressTypeID="{{y.AddressTypeID}}"><i class="material-icons">edit</i></a>
+                                    <a href="#removealert" class="box35px mw35px c_red  modal-trigger waves-effect point-flex wrap d-none lineheight10px showhidedelete DeleteAddress" ng-if="AddressEdit=='1'" AddressName="{{y.AddressName}}" AddressID="{{y.AddressID}}"><i class="material-icons">delete</i></a>
+                                    @*<a href="#!" class="box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px showhidedelete d-none"><i class="fa  fa-trash-o f25px "></i></a>*@
+                                </div>
+                                <div class="ul  c_black" ng-repeat="z in Page_Addresses._PlaceNametable" ng-if="z.ParentAddressID===y.AddressID">
+                                    <div class="li">
+                                        <div class="d-flex aligntop">
+                                            <a href="#!" class="box35px mw35px c_light_black circle  drp_toggle_parentnext   waves-effect point-flex wrap lineheight10px"><i class="fa  fa-caret-right f25px"></i></a>
+                                            <a href="#AddressEdit_location" ng-click="LocationInfo('z')" class="black-text d-flex  padding5px fg1 modal-trigger SetLocationEditPage" Place="{{z.Place}}" AddressID="{{z.AddressID}}" ParentAddressID="{{z.ParentAddressID}}" AddressTypeID="{{z.AddressTypeID}}" AddressName="{{z.AddressName}}" Address1="{{z.Address1}}" Address2="{{z.Address2}}" Locality="{{z.Locality}}" LocalityID="{{z.LocalityID}}" City="{{z.City}}" CityID="{{z.CityID}}" PinCode="{{z.PinCode}}">
+                                                <div class="f16px fg1">{{z.AddressName}}<span class="withdot_before grey-text">{{z.ContactAddressType}}</span></div>
+                                                <div class="f15px mt2 whitespace_nowrap c_light_black bold paddinglr5px">{{z.PlaceName}}</div>
+                                            </a>
+                                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Add" AddressID="{{z.AddressID}}"><i class="material-icons f25px ">add</i></a>
+                                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Edit" AddressID="{{z.AddressID}}" AddressName="{{z.AddressName}}" AddressTypeID="{{z.AddressTypeID}}"><i class="material-icons">edit</i></a>
+                                            <a href="#removealert" class="box35px mw35px c_red  modal-trigger waves-effect point-flex wrap d-none lineheight10px showhidedelete DeleteAddress" ng-if="AddressEdit=='1'" AddressName="{{z.AddressName}}" AddressID="{{z.AddressID}}"><i class="material-icons">delete</i></a>
+                                            @*<a href="#!" class="box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px showhidedelete d-none"><i class="fa  fa-trash-o f25px "></i></a>*@
+                                        </div>
+                                        <div class="ul brds5px c_black" ng-repeat="a in Page_Addresses._PlaceNametable" ng-if="a.ParentAddressID===z.AddressID">
+                                            <div class="li">
+                                                <div class="d-flex aligntop">
+                                                    <a href="#!" class="box35px mw35px circle c_light_black  drp_toggle_parentnext   waves-effect point-flex wrap lineheight10px"><i class="fa  fa-caret-right f25px"></i></a>
+                                                    <a href="#AddressEdit_location" ng-click="LocationInfo('a')" class="black-text d-flex  padding5px fg1 modal-trigger SetLocationEditPage" Place="{{a.Place}}" AddressID="{{a.AddressID}}" ParentAddressID="{{a.ParentAddressID}}" AddressTypeID="{{a.AddressTypeID}}" AddressName="{{a.AddressName}}" Address1="{{a.Address1}}" Address2="{{a.Address2}}" Locality="{{a.Locality}}" LocalityID="{{a.LocalityID}}" City="{{a.City}}" CityID="{{a.CityID}}" PinCode="{{a.PinCode}}">
+                                                        <div class="f16px fg1">{{a.AddressName}}<span class="withdot_before grey-text">{{a.ContactAddressType}}</span></div>
+                                                        <div class="f15px mt2 whitespace_nowrap c_light_black bold paddinglr5px">{{a.PlaceName}}</div>
+                                                    </a>
+                                                    <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Add" AddressID="{{a.AddressID}}"><i class="material-icons f25px ">add</i></a>
+                                                    <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Edit" AddressID="{{a.AddressID}}" AddressName="{{a.AddressName}}" AddressTypeID="{{a.AddressTypeID}}"><i class="material-icons">edit</i></a>
+                                                    <a href="#removealert" class="box35px mw35px c_red  modal-trigger waves-effect point-flex wrap d-none lineheight10px showhidedelete DeleteAddress" ng-if="AddressEdit=='1'" AddressName="{{a.AddressName}}" AddressID="{{a.AddressID}}"><i class="material-icons">delete</i></a>
+                                                    @*<a href="#!" class="box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px showhidedelete d-none"><i class="fa  fa-trash-o f25px "></i></a>*@
+                                                </div>
+                                                <div class="ul brds5px c_black" ng-repeat="b in Page_Addresses._PlaceNametable" ng-if="b.ParentAddressID===a.AddressID">
+                                                    <div class="li">
+                                                        <div class="d-flex aligntop">
+                                                            <a href="#!" class="box35px mw35px circle c_light_black  drp_toggle_parentnext   waves-effect point-flex wrap lineheight10px"><i class="fa  fa-caret-right f25px"></i></a>
+                                                            <a href="#AddressEdit_location" ng-click="LocationInfo('b')" class="black-text d-flex  padding5px fg1 modal-trigger SetLocationEditPage" Place="{{b.Place}}" AddressID="{{b.AddressID}}" ParentAddressID="{{b.ParentAddressID}}" AddressTypeID="{{b.bAddressTypeID}}" AddressName="{{b.AddressName}}" Address1="{{b.Address1}}" Address2="{{b.Address2}}" Locality="{{b.Locality}}" LocalityID="{{b.LocalityID}}" City="{{b.City}}" CityID="{{b.CityID}}" PinCode="{{b.PinCode}}">
+                                                                <div class="f16px fg1">{{b.AddressName}}<span class="withdot_before grey-text">{{b.ContactAddressType}}</span></div>
+                                                                <div class="f15px mt2 whitespace_nowrap c_light_black bold paddinglr5px">{{b.PlaceName}}</div>
+                                                            </a>
+                                                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Add" AddressID="{{b.AddressID}}"><i class="material-icons f25px ">add</i></a>
+                                                            <a href="#createnewaddressname" class="modal-trigger box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px SetParentAddressID" ng-if="AddressEdit=='1'" TypeAddress="Edit" AddressID="{{b.AddressID}}" AddressName="{{b.AddressName}}" AddressTypeID="{{b.AddressTypeID}}"><i class="material-icons">edit</i></a>
+                                                            <a href="#removealert" class="box35px mw35px c_red  modal-trigger waves-effect point-flex wrap d-none lineheight10px showhidedelete DeleteAddress" ng-if="AddressEdit=='1'" AddressName="{{b.AddressName}}" AddressID="{{b.AddressID}}"><i class="material-icons">delete</i></a>
+                                                            @*<a href="#!" class="box35px mw35px c_light_black circle waves-effect point-flex wrap lineheight10px showhidedelete d-none"><i class="fa  fa-trash-o f25px "></i></a>*@
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal bottom-sheet brds15pxlrt mxhight90 bgfff" id="createnewaddressname">
+        <div class="modal-content paddingno">
+            <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+            <div class="addeditLocationHeaderTitle f20px">Create New Address Name</div>
+            </div>
+            <div class="padding10px">
+                <div class="d-block mb15px">
+                    <div class="f15px bold_ex">Address Type</div>
+                    @*<div class="bottomborder_ccc">
+                <select class="browser-default mt5 brds5px" id="AddressType">
+                    <option class="SelectAddressType" ng-repeat="x in ContactAddressType" ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}">{{x.ContactAddressType}}</option>
+                </select>
+            </div>*@
+                    <div class="bottomborder_ccc">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger waves-effect waves-light black-text point-flex paddingtb10px f15px left-align f15px mr5px">
+                                <div class="select-in-data fg1 AddressTypeHtml">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" title="" id="AddressType">
+                                <option value="0" selected>Select</option>
+                                <option class="SelectAddressType" ng-repeat="x in ContactAddressType" ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}">{{x.ContactAddressType}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            <div class="d-block mb15px">
+            <div class="f15px bold_ex">Edit Address Name</div>
+            <div class="bottomborder_ccc">
+            <textarea class="materialize-textarea validate border_none heightauto padding5pxtb" id="AddressName" placeholder="type here"></textarea>
+            </div>
+                </div>
+            
+            <div class="d-block mb15px">
+                <div class="f15px bold_ex">Address Status </div>
+                <div class="bottomborder_ccc">
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger waves-effect waves-light black-text point-flex paddingtb10px f15px left-align f15px mr5px">
+                            <div class="select-in-data fg1 AddressStatusHtml">Operational</div>
+                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                        </a>
+                        <select class="wrap-in-element" title="" id="AddressStatus">
+                            <option value="1" selected>Operational</option>
+                            @*<option value="4">Closed</option>*@
+                            <option value="3">Temporarily Closed</option>
+                            <option value="2">Permanently closed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="d-block mb15px">
+                <div class="f15px bold_ex">Open Status</div>
+                <div class="bottomborder_ccc">
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger waves-effect waves-light black-text point-flex paddingtb10px f15px left-align f15px mr5px">
+                            <div class="select-in-data fg1 AddressOpenStatusIDHtml">No Hours Available</div>
+                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                        </a>
+                        <select class="wrap-in-element" title="" id="AddressOpenStatusID">
+                            <option value="1" selected>No Hours Available</option>
+                            <option value="2">Always Open</option>
+                            <option value="3">Standard Hours</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-block mb15px">
+                <div class="f15px bold_ex mb10px">Default Address </div>
+                <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                    <input type="checkbox" class="cr_input" id="DefaultAddressStatus" name="DefaultAddress" ng-click="SetDefaultAddressStatus()">
+                    <div class="cr_default">
+                        <i class="fa fa-square-o vam grey-text lighten-4 f20px box20px"></i>
+                    </div>
+                    <div class="cr_active">
+                        <i class="fa fa-check-square-o vam point-flex blue-text text-oxy f20px box20px"></i>
+                    </div>
+                    <div class="d-block fg1 ml8px">
+                        <div class="f14px grey-text text-darken-3">Default Address</div>
+                    </div>
+                </div>
+            </div>
+                <div class="d-block mb15px">
+                    <div class="f15px bold_ex">Address Code </div>
+                    <div class="bottomborder_ccc">
+                        <input placeholder="" id="AddressCode" type="text" class="border_none validate mb0-im">
+                    </div>
+                </div>
+            <div class="d-block mb15px">
+                <div class="mt15px d-flex alignv mb10px">
+                    <div class="f15px bold_ex">Temporary service changes</div>
+                </div>
+                <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                    <input type="radio" class="cr_input" name="Temporary_service_changes" value="1" cr_input_addresspoint="#Onlineservices_section_active">
+                    <div class="cr_default">
+                        <i class="fa fa-circle-o vam grey-text lighten-4 f20px padding5pxtb"></i>
+                    </div>
+                    <div class="cr_active">
+                        <i class="fa fa-dot-circle-o vam point-flex blue-text text-oxy f20px padding5pxtb"></i>
+                    </div>
+                    <div class="d-block fg1 ml8px">
+                        <div class="f14px bold6 grey-text text-darken-3">Open with service changes</div>
+                        <div class="f12px grey-text text-darken-1">This business has new or changed service (e.g. pick-up, delivery, online service etc.)</div>
+                    </div>
+                </div>
+
+                <div class=" paddingl25px mb15px" id="Onlineservices_section_active"> @*d-none*@
+                    <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                        <input type="checkbox" class="cr_input" value="Online services" name="Temporary_service_changes_Options">
+                        <div class="cr_default">
+                            <i class="fa fa-square-o vam grey-text lighten-4 f20px box20px"></i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="fa fa-check-square-o vam point-flex blue-text text-oxy f20px box20px"></i>
+                        </div>
+                        <div class="d-block fg1 ml8px">
+                            <div class="f14px grey-text text-darken-3">Online services</div>
+                        </div>
+                    </div>
+                    <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                        <input type="checkbox" class="cr_input" value="Delivery" name="Temporary_service_changes_Options">
+                        <div class="cr_default">
+                            <i class="fa fa-square-o vam grey-text lighten-4 f20px box20px"></i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="fa fa-check-square-o vam point-flex blue-text text-oxy f20px box20px"></i>
+                        </div>
+                        <div class="d-block fg1 ml8px">
+                            <div class="f14px grey-text text-darken-3">Delivery</div>
+                        </div>
+                    </div>
+                    <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                        <input type="checkbox" class="cr_input" value="Pick-up" name="Temporary_service_changes_Options">
+                        <div class="cr_default">
+                            <i class="fa fa-square-o vam grey-text lighten-4 f20px box20px"></i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="fa fa-check-square-o vam point-flex blue-text text-oxy f20px box20px"></i>
+                        </div>
+                        <div class="d-block fg1 ml8px">
+                            <div class="f14px grey-text text-darken-3">Pick-up</div>
+                        </div>
+                    </div>
+                    <div class="cr_toggle d-flex alignv brds5px grey-text text-darken-2 waves-effect waves-light mb5px ml5px mb15px">
+                        <input type="checkbox" class="cr_input" value="Other changes" name="Temporary_service_changes_Options">
+                        <div class="cr_default">
+                            <i class="fa fa-square-o vam grey-text lighten-4 f20px box20px"></i>
+                        </div>
+                        <div class="cr_active">
+                            <i class="fa fa-check-square-o vam point-flex blue-text text-oxy f20px box20px"></i>
+                        </div>
+                        <div class="d-block fg1 ml8px">
+                            <div class="f14px grey-text text-darken-3">Other changes</div>
+                        </div>
+                    </div>
+                    <div class="row mb0-im">
+                        <div class="col s12 row mb0-im d-flex mlr0px paddingno">
+                            <div class="col s9 paddinglr5px-im">
+                                <a href="#!" class="brds5px d-block c_black border1pxccc padding5px modal-trigger fg1">
+                                    <div>
+                                        <div class="c_light_black f12px whitespace_nowrap"> Enter pick-up or delivery service URL </div>
+                                        <div class="c_light_black padding5pxtb">
+                                            <input type="text" value="" id="txtPickupDeliveryServiceURL" class="border_none mb0-im heightauto">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col s3 paddinglr5px-im">
+                                <a href="#!" class="mw40px justc alignv d-flex blue lighten-5 brds5px ml8px wh100 wauto">
+                                    <span class="material-icons f20px  blue-text text-darken-3">add</span>
+
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="cr_toggle d-flex  alignv  brds5px grey-text  text-darken-2   waves-effect waves-light mb5px ml5px mb15px">
+                    <input type="radio" class="cr_input" name="Temporary_service_changes" value="2">
+                    <div class="cr_default">
+                        <i class="fa fa-circle-o vam grey-text lighten-4 f20px padding5pxtb"></i>
+                    </div>
+                    <div class="cr_active">
+                        <i class="fa fa-dot-circle-o vam point-flex blue-text text-oxy f20px padding5pxtb"></i>
+                    </div>
+                    <div class="d-block fg1 ml8px">
+                        <div class="f14px bold6 grey-text text-darken-3">Temporarily closed</div>
+                        <div class="f12px grey-text text-darken-1">This business isn't currently open but will open again in the future.</div>
+                    </div>
+                </div>
+                <div class="cr_toggle d-flex  alignv  brds5px grey-text  text-darken-2   waves-effect waves-light mb5px ml5px mb15px">
+                    <input type="radio" class="cr_input" name="Temporary_service_changes" value="3">
+                    <div class="cr_default">
+                        <i class="fa fa-circle-o vam grey-text lighten-4 f20px padding5pxtb"></i>
+                    </div>
+                    <div class="cr_active">
+                        <i class="fa fa-dot-circle-o vam point-flex blue-text text-oxy f20px padding5pxtb"></i>
+                    </div>
+                    <div class="d-block fg1 ml8px">
+                        <div class="f14px bold6 grey-text text-darken-3">Operating as usual</div>
+                        <div class="f12px grey-text text-darken-1">This business doesn't have any temporary service changes.</div>
+                    </div>
+                </div>
+                <div class="grey-text f13px mt8px">Choose an option to indicate how your services have changed due to coronavirus (COVID-19).</div>
+            </div>
+           </div>
+        </div>
+        <div class="bordertop1pxed d-flex stickybottom white alignv">
+            <a href="#!" class="mw50per bold f17px point-flex waves-effect c_light_black modal-close">Cancel</a>
+            <a href="#!" FeedChannelID="{{SinglePageData.feedchannelid}}" ParentAddressID="0" class="mw50per bold f17px point-flex waves-effect padding10px borderleft1pxed   c_blue CreateAddressName">Create</a>
+
+        </div>
+
+    </div>
+
+    <div class="modal right-sheet brds0px grey lighten-4" id="AddressEdit_location">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff mb10px">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 EditLocationHeaderTitle">
+                    {{AddressName}}
+
+                </div>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <div class="white padding10px mb10px">
+                        <div class="d-flex alignv ">
+                            <div class="box35px justc circle alignv d-flex red lighten-2 mr8px">
+                                <i class="fa fa-map-marker c_white f20px"></i>
+                            </div>
+                            <div class="f17px bold_ex">Update Location</div>
+
+                        </div>
+
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_address_type" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"> </a>
+                            <div class="c_light_black f13px"> Address Type  </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px PageAddressType">{{SingleAddr.ContactAddressType}} </div>
+                            </div>
+                        </div>
+
+
+
+                        @*Setmaplocation*@
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px modal-trigger PageLocationAddress" Latitude="{{SingleAddr.Latitude}}" Longitude="{{SingleAddr.Longitude}}">
+                            <a href="#choosemaplocation" class="modal-trigger absolute padding8px topleft0px waves-effect wh100 PageLocationAddress" ng-click="GetMapForAddressPage()"> </a>
+                            <div class="c_light_black f13px"> Map Location </div>
+                            <div class="height120px W100 mt5" id="AddressMap" @*background-img="https://previews.123rf.com/images/dikobrazik/dikobrazik1703/dikobrazik170300011/73653424-vector-illustration-of-abstract-seamless-city-map-background.jpg"*@>
+                            </div>
+
+                        </div>
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_location_street" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"> </a>
+
+                            <div class="c_light_black f13px"> Address 1  </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px PageAddress1" ng-bind-html="SingleAddr.Address1 | trust" compile-html></div>@*LocationShowAdd1*@
+                            </div>
+                        </div>
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_location_address2" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"> </a>
+
+                            <div class="c_light_black f13px"> Address 2  </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px PageAddress2" ng-bind-html="SingleAddr.Address2 | trust" compile-html></div>@*LocationShowAdd2*@
+                            </div>
+                        </div>
+
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_location_updatecity" class="modal-trigger absolute padding8px topleft0px waves-effect wh100 GetAllCities"> </a>
+
+                            <div class="c_light_black f13px"> City </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px CityName" ng-bind-html="SingleAddr.City | trust" compile-html></div>
+                            </div>
+                        </div>
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_location_updatelocality" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"></a>
+
+                            <div class="c_light_black f13px"> Locality </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px LocalityName" ng-bind-html="SingleAddr.Locality | trust" compile-html></div>
+                            </div>
+                        </div>
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px">
+                            <a href="#single_grapevinepage_more_editpage_page_info_edit_location_zip" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"> </a>
+
+                            <div class="c_light_black f13px"> Zip </div>
+                            <div class="c_light_black f17px">
+                                <div class="c_light_black f17px PageZipCodeHtml" ng-bind-html="SingleAddr.PinCode | trust" compile-html></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="white padding10px mb10px">
+                            <div class="d-flex alignv relative mb10px">
+                                <a href="#Digital_Address_P" class="modal-trigger absolute padding8px topleft0px waves-effect wh100" ng-click="OpenDigitalAddress('Add')"></a>
+                                <div class="box35px justc circle alignv d-flex red lighten-2 mr8px">
+                                    <i class="fa fa-compass c_white f20px"></i>
+                                </div>
+                                <div class="f17px bold_ex black-text fg1">Digital Addresses</div>
+                                <i class="material-icons-outlined f20px ml5px grey lighten-4 circle padding5px border1pxccc ">add</i>
+                            </div>
+
+                        <div class="relative mt8px brds5px d-block c_black border1pxccc">
+                            <div class="padding8px d-block">
+                                <div class="d-flex alignv mb10px m0_lastele" ng-repeat="x in Page_Addresses._DigitalAddressTypeDescriptiontable" ng-if="x.AddressID==SingleAddr.AddressID">
+                                    <div class="c_light_black f17px fg1 d-flex alignv">
+                                        <i class="material-icons blue-text f18px mr5px" ng-if="x.DigitalAddressTypeID=='3'">call</i>
+                                        <i class="material-icons blue-text f18px mr5px" ng-if="x.DigitalAddressTypeID=='1'">mail</i>
+                                        {{x.DigitalAddress}}
+                                    </div>
+                                    <a href="#Digital_Address_P" class="modal-trigger box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white blue-text material-icons f15px" ng-click="OpenDigitalAddress('Edit')">edit</a>
+                                    <a href="#Confirm_Delete" class="modal-trigger box30px f20px point-flex oth-ico-bck-btn mw30px brds5px waves-effect white red-text material-icons f15px" ng-click="DeleteDigitalAddress()">delete_outline</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="white padding10px mb10px relative">
+                        @*<a href="#single_grapevinepage_more_editpage_page_info_service_area" class="mt8px brds5px d-block border1pxccc padding5px modal-trigger mb8px">
+                            <div class="d-flex alignv mb10px">
+                                <div class="box35px justc circle alignv d-flex red lighten-2 mr8px">
+                                    <i class="fa fa-cogs c_white f20px"></i>
+                                </div>
+                                <div class="f17px bold_ex black-text">Service Area</div>
+
+                            </div>
+                            <div class="relative mt8px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                                <div class="c_light_black f17px ">
+                                    <span ng-repeat="x in Page_Addresses._ServiceArea" ng-if="x.AddressID==SingleAddr.AddressID" class='d-flex mb5px mr5px'><span class="d-flex alignv bged padding5px10px bold_ex brds20px f13px">{{x.name}}{{x.State_Name}}{{x.district_name}}{{x.region_name}}{{x.locality_name}}<i class="f14px material-icons RemoveDivServiceArea" AddressID="{{x.AddressID}}" CityID="{{x.CityID}}" LocalityID="{{x.LocalityID}}">close</i></span></span>
+                                </div>
+                            </div>
+                        </a>*@
+                        <a href="#single_grapevinepage_more_editpage_page_info_service_area" class="mt8px brds5px d-block border1pxccc padding5px modal-trigger mb8px">
+                            <div class="c_light_black f13px">Service area </div>
+                            <div class="c_light_black f15px">
+                                @*ng-if="x.AddressID==SingleAddr.AddressID"*@
+                                <span ng-repeat="x in Page_Addresses._ServiceArea" ng-if="x.AddressID==SingleAddr.AddressID" class='chip f12px paddinglr10px black-text'>{{x.name}},{{x.State_Name}}, {{x.district_name}}, {{x.region_name}}, {{x.locality_name}} <i class="close material-icons RemoveDivServiceArea" AddressID="{{x.AddressID}}" CityID="{{x.CityID}}" LocalityID="{{x.LocalityID}}">close</i></span>
+                            </div>
+                        </a>
+                    </div>
+                        <div class="white padding10px mb10px relative">
+                            <a href="#Edit_Location_Hour" class="modal-trigger absolute padding8px topleft0px waves-effect wh100"> </a>
+                            <div class="d-flex alignv mb10px">
+                                <div class="box35px justc circle alignv d-flex red lighten-2 mr8px">
+                                    <i class="fa fa-clock-o c_white f20px"></i>
+                                </div>
+                                <div class="f17px bold_ex black-text">Hours</div>
+                            </div>
+                            <div class="mt8px brds5px d-block c_black border1pxccc padding8px modal-trigger">
+                               
+                                <div class="black-text f17px DayOpenStatusHtml fg1">
+                                    {{Page_Addresses._OpenStatusShortDescriptiontable[0].OpenStatus}}
+                                </div>
+                                <div class="d-flex alignv mb5px hide">
+                                    <div class="c_light_black  f17px fg1">
+                                        Sunday
+                                    </div>
+                                    <div class="d-flex alignv"><i class="fa fa-clock-o blue-text f15px mr5px"></i><div class="black-text f13px bold6">1:34 PM - 2:34 PM</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="Confirm_Delete" class="modal   bottom-sheet mxhight90 brds15pxlrt">
+        <div class="row padding10px mb0-im">
+            <div class="f17px col center align mb15px s12 bold4 blue-text text-accent-5 ">
+                Do you want to Delete ?
+            </div>
+            <div class="col s12  padding10px">
+                <div class="col s6">
+                    <a href="#!" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close" ng-click="DeleteDataAddress()">Yes</a>
+                </div>
+                <div class="col s6">
+                    <a href="#!" class="btn-flat   grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect modal-close">NO</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px grey lighten-4" id="Digital_Address_P">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Digital Address</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padding10px forstickybottom">
+                    <div class="padding10px white z-depth-1">
+                        <div class="d-block alignv mb15px">
+                            <div class="d-block">
+                                <div class="f13px left-align bold black-text">Type</div>
+                            </div>
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light paddingtb10px black-text point-flex  f15px left-align f15px">
+                                    <div class="select-in-data fg1 DigitalAddTypeName"> Select</div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element" title="" id="DigitalAddTypeID">
+                                    <option value="0" class="SelectInOptiontitle" selected="selected">Choose Option</option>
+                                    <option ng-repeat="x in DigitalAddressType" value="{{x.digitaladdresstypeid}}">{{x.digitaladdresstypedescription}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-block alignv mb15px">
+                            <div class="d-block">
+                                <div class="f13px left-align bold black-text">Country Code</div>
+                            </div>
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light paddingtb10px black-text point-flex  f15px left-align f15px">
+                                    <div class="select-in-data fg1 DigitalCountryName"> Select</div>
+                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                </a>
+                                <select class="wrap-in-element" title="" id="DigitalCountryID">
+                                    <option value="0" class="SelectInOptiontitle" selected="selected">Choose Option</option>
+                                    <option ng-repeat="x in CountryCode" value="{{x.CountryID}}">{{x.idd_prefix}} {{x.CountryName}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-block alignv mb15px">
+                            <div class="d-block">
+                                <div class="f13px left-align bold black-text">Phone/Email/Mobile/Other</div>
+                            </div>
+                            <div class="bottomborder_ccc black-text point-flex  f15px left-align f15px modal-trigger">
+                                <input placeholder="Enter" type="text" id="DigitalAddress" class="border_none validate mb0-im">
+                            </div>
+                        </div>
+                        <div class="d-block alignv mb15px">
+                            <div class="d-block">
+                                <div class="f13px left-align bold black-text">Extension</div>
+                            </div>
+                            <div class="bottomborder_ccc black-text point-flex  f15px left-align f15px modal-trigger">
+                                <input placeholder="Enter" type="text" id="DigitalAddressExtension" class="border_none validate mb0-im">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block modal-close" ng-click="SaveDigitalAddress()"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px grey lighten-4 " id="single_grapevinepage_more_editpage_page_info_service_area">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 EditLocationServiceAreaHeaderTitle">{{AddressName}} - Service Area</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padding5pxtb d-flex forstickybottom">
+                    <div class="col s12 m10 mlr_auto z-depth-2 white brds5px mhfcc paddingno">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Does {{AddressName}} have a service area ?</h5>
+
+                    </div>
+                    <div class="col s12">
+                        <div class="border1pxccc brds5px padding5px" id="AppendService">
+
+                            <a href="#single_grapevinepage_search_service_area" class="modal-trigger chip c_black bold" id="ServiceAreaPopup">
+                                Add Service area
+                                <i class="material-icons f13px vam">add</i>
+                            </a>
+                        </div>
+                        <p class="c_black">
+                            if you travel to provide goods or services to your customers, select up to ten neighborhoods, cities or regions to define your service area.
+                        </p>
+
+                    </div>
+                    </div>
+                </div>
+
+                <div class="padding5pxtb paddinglr10px-im col s12 d-flex stickybottom">
+                    <a href="#!" class="mauto col s12 m10 btn btn_smt blue d-block SaveServiceAreaPage"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet" id="choosemaplocation">
+        @*<header class="pageheader  bottomborder_ccc bgfff">
+            <a href="#!" class="goback box50px modal-close"><i href="#!" class="fa fa-arrow-left"> </i> </a>
+            <div class="">Location</div>
+
+                <a href="#checkin" class="c_light_black box35px point-flex mr8px waves-circle waves-effect modal-trigger"><i class="fa fa-search"></i></a>
+
+        </header>*@
+        <header class="pageheader white borderbottom1pxed  overflow-hidden">
+            <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 black-text mr10px  text_ellipse1lines">
+                <div class="searchbar paddingno search_friends_bar grey lighten-4 flex_dir_unset d-flex alignv  border_none brds30px">
+                    <input type="text" id="LocationAutoComplete" placeholder="Search Location..." required="">
+
+                    <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                    <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex"><i class="material-icons centerlize">search</i></a>
+
+                </div>
+            </div>
+
+        </header>
+        <div class="forstickybottom wh100 white overflow_auto scrollbaroff absolute mzero z12 collection z-depth-1 border_none upwardeffect MapListShowHide" id="NearByPlacesAddressMapPartial">
+
+        </div>
+        <div class="row mb0">
+            <div class="col s12 forstickybottom bged" id="PageLocation">
+
+            </div>
+            <div class="col s12 bgfff d-flex align-center stickybottom paddingtb10px">
+                <a href="#!" class="btn btn_smt mr5px fg1 waves-effect waves-light UpdatePageAddress">Save</a>
+                <a href="#!" class="btn silver btn_smt mr5px fg1 modal-close waves-effect">Cancel</a>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal center-sheet bgfff brds5px" id="removealert">
+        <div class="modal-content padding10px">
+            <h5 class="center-align"><i class="box50px circle mauto point-flex red c_white fa fa-trash-o"></i></h5>
+            <div class="mtb12px center-align f17px bold">Do you want to remove <span id="PageAddressname">Bareily</span> ?</div>
+        </div>
+        <div class="bordertop1pxed d-flex  ">
+            <a href="#!" class="mw50per bold f17px modal-close point-flex waves-effect c_light_black">Cancel</a>
+            <a href="#!" class="mw50per bold f17px modal-close point-flex waves-effect padding15px borderleft1pxed  c_light_black DeletePageAddress">Yes</a>
+
+        </div>
+
+    </div>
+    <div class="modal right-sheet brds0px bgfff" id="single_grapevinepage_more_editpage_page_info_edit_address_type">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Address type </div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <a href="#!" class="crbox paddding5px12px linkactive" ng-repeat="x in ContactAddressType">
+                        @*<input type="radio" class="ContactAddresstype" disabled ng-if="x.Selected==1" checked ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}" name="a">
+        <input type="radio" class="ContactAddresstype" disabled ng-if="x.Selected==0" ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}" name="a">*@
+
+                        <input type="radio" class="ContactAddresstype" ng-if="x.Selected==1" checked ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}" name="a">
+                        <input type="radio" class="ContactAddresstype" ng-if="x.Selected==0" ContactAddressType="{{x.ContactAddressType}}" value="{{x.ContactAddressTypeID}}" name="a">
+                        <div class="cr_content">
+                            <div class="flexgrow1">
+                                <div class="c_black ng-binding">{{x.ContactAddressType}} </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px bgfff" id="single_grapevinepage_more_editpage_page_info_edit_location_street">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Update Address 1</h5>
+                        <p class="bold c_light_black">
+                            People frequently search for busninesses that are nearby. Makes sure your address is updated and accurate so people can easily find your business.
+                        </p>
+                    </div>
+                    <div class="col s12">
+                        <div class="bold f17px mb5">Address 1</div>
+                        <div class="padding5px border1pxccc mtb10px brds5px mtb10px">
+                            <div class="d-flex alignv">
+                                <textarea class="fg1 shadow_none materialize-textarea" id="PageAddress1" value="{{SingleAddr.Address1}}" placeholder="Enter Address 1">{{SingleAddr.Address1}}</textarea>
+                            </div>
+                        </div>
+
+                        <a href="#!" class="crbox  iconfillcheck cr_iconleft paddding5px12px linkactive">
+                            <input type="checkbox" class="PageAddressCondition">
+                            <div class="cr_content">
+                                <div class="flexgrow1">
+                                    <div class="c_black ng-binding">My Page doesn't have a location</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block UpdatePageAddress"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal right-sheet brds0px bgfff open" id="single_grapevinepage_more_editpage_page_info_edit_location_address2">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Update Address 2</h5>
+
+                    </div>
+                    <div class="col s12">
+
+                        <div class="padding5px border1pxccc mtb10px brds5px mtb10px">
+                            <div class="d-flex alignv">
+
+                                <textarea class="fg1 shadow_none    materialize-textarea" id="PageAddress2" value="{{SingleAddr.Address2}}" placeholder="Enter Address 2">{{SingleAddr.Address2}}</textarea>
+                                <i class="c_light_black fa fa-angle-right mlr5px f25px"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block waves-effect UpdatePageAddress"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px bgfff" id="single_grapevinepage_more_editpage_page_info_edit_location_updatecity">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Update city</h5>
+
+                    </div>
+                    <div class="col s12">
+
+                        <div class="padding5px border1pxccc mtb10px brds5px mtb10px">
+                            <a href="#citysearch" class="d-flex alignv modal-trigger">
+
+                                <input type="text" class="fg1 shadow_none PageCity" id="PageCity" value="{{SingleAddr.City}}">
+                                <i class="c_light_black fa fa-angle-right mlr5px f25px"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block waves-effect UpdatePageAddress"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px bgfff" id="single_grapevinepage_more_editpage_page_info_edit_location_updatelocality">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close "><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Update Locality</h5>
+
+                    </div>
+                    <div class="col s12">
+
+                        <div class="padding5px border1pxccc mtb10px brds5px mtb10px">
+                            <a href="#localitysearch" class="d-flex alignv modal-trigger">
+
+                                <input type="text" class="fg1 shadow_none PageLocality" value="{{SingleAddr.Locality}}">
+                                <i class="c_light_black fa fa-angle-right mlr5px f25px"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block waves-effect UpdatePageAddress"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal bottom-sheet mxhight100 bgfff h100vh" id="localitysearch">
+        <div class="d-flex alignv borderbottom1pxed padding10px">
+            <a href="#!" class="box35px mr8px point-flex c_light_black modal-close"><i class="material-icons">close</i></a>
+            <div class="fg1">Search Locality</div>
+        </div>
+        <div class="row">
+            <div class="col s12"><input type="text" class="" ng-model="SearchLocality" placeholder="Enter Locality Name">   </div>
+            <div class="col s12">
+                <div class="collection border_none mzero c_light_black_a">
+                    <a href="#!" ng-repeat="x in Localities | filter:SearchLocality" LocalityName="{{x.locality_name}}" LocalityID="{{x.locality_id}}" class="modal-close collection-item SelectLocality">{{x.locality_name}}</a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet mxhight100 bgfff h100vh" id="citysearch">
+        <div class="d-flex alignv borderbottom1pxed padding10px">
+            <a href="#!" class="box35px mr8px point-flex c_light_black modal-close"><i class="material-icons">close</i></a>
+            <div class="fg1">Search Cities</div>
+        </div>
+        <div class="row">
+            <div class="col s12"><input type="text" ng-model="SearchCity" class="" placeholder="Enter City Name">   </div>
+            <div class="col s12">
+                <div class="collection border_none mzero c_light_black_a">
+                    <a href="#!" ng-repeat="x in Cities | filter:SearchCity" CityName="{{x.CityName}}" CityID="{{x.CityID}}" class="modal-close collection-item SelectCity">{{x.CityName}}</a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet brds0px bgfff mxhight100 h100vh" id="single_grapevinepage_search_service_area">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-close"></i></a>
+                <div class="fg1">Search for a Service Area</div>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <input type="text" placeholder="Search for a neighborhood , city , region" class="borderbottom1pxed mtb8px SearchLocation_search">
+
+                    <div class="collection border_none c_light_black_a">
+                        <a class="collection-item modal-close SetServiceArea" ng-repeat="x in location_search" PlaceType="{{x.PlaceType}}" PlaceName="{{x.PlaceName}}" CountryID="{{x.CountryID}}" StateID="{{x.StateID}}" CityID="{{x.CityID}}" RegionID="{{x.RegionID}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}} <span class="withdot_before">{{x.PlaceType}}</span></a>
+                        @*<a class="collection-item">search 1 </a>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px bgfff" id="single_grapevinepage_more_editpage_page_info_edit_location_zip">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno forstickybottom">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Zip</h5>
+
+                    </div>
+                    <div class="col s12">
+
+                        <div class="padding5px border1pxccc mtb10px brds5px mtb10px">
+                            <a href="#!" class="d-flex alignv">
+
+                                <input type="text" class="fg1 shadow_none PageZipCode" onkeyup='$(".PageZipCodeHtml").html($(this).val());$(".PageZipCodeHtml").parent().parent().removeClass("d-none")' value="{{SingleAddr.PinCode}}">
+
+                            </a>
+                        </div>
+                        <a href="#!" class="crbox  iconfillcheck cr_iconleft paddding5px12px linkactive">
+                            <input type="checkbox">
+                            <div class="cr_content">
+                                <div class="flexgrow1">
+                                    <div class="c_black ng-binding">My Page doesn't have a zip</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="paddding5px12px col s12 bgfff stickybottom">
+                    <a href="#!" class="btn btn_smt blue d-block waves-effect UpdatePageAddress"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px grey lighten-4" id="Edit_Location_Hour">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Update Page Info</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padding5pxtb d-flex forstickybottom">
+                    <div class="col s12 m10 mlr_auto z-depth-2 white brds5px mhfcc paddingno">
+                    <div class="col s12 ">
+                        <h5 class="bold_ex">Are {{SinglePageData.PageName}} hours correct ?</h5>
+
+                    </div>
+
+                    <div class="col s12">
+                        <div class="f13px c_light_black">Select Address Name </div>
+                        <select class="browser-default mt5 brds5px Page_Address_Name">
+                            <option ng-repeat="x in Page_Addresses._PlaceNametable" AddressTypeID="{{x.AddressTypeID}}" value="{{x.AddressID}}">{{x.AddressName}} {{x.ContactAddressType}}</option>
+                        </select>
+
+                        <a href="#!" class="crbox   mb8px paddding5px12px linkactive">
+                            <input type="radio" value="1" class="DayOpenStatus" ng-checked="Page_Addresses._OpenStatusShortDescriptiontable[0].OpenDayStatusID==='1'" StatusName="No Hours Available" name="businesshours">
+                            <div class="cr_content">
+                                <div class="flexgrow1">
+                                    <div class="c_black">  No Hours Available  </div>
+                                    <div class="c_light_black">  Visitors won't see business hours on this page </div>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" class="crbox   mb8px paddding5px12px linkactive">
+                            <input type="radio" value="2" class="DayOpenStatus" ng-checked="Page_Addresses._OpenStatusShortDescriptiontable[0].OpenDayStatusID==='2'" StatusName="Always Open" name="businesshours">
+                            <div class="cr_content">
+                                <div class="flexgrow1">
+                                    <div class="c_black">  Always Open  </div>
+                                    <div class="c_light_black">  e.g. Park, beaches,streets </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#!" class="crbox   mb8px paddding5px12px linkactive">
+                            <input type="radio" value="3" class="DayOpenStatus" ng-checked="Page_Addresses._OpenStatusShortDescriptiontable[0].OpenDayStatusID==='3'" StatusName="Standard Hour" name="businesshours">
+                            <div class="cr_content">
+                                <div class="flexgrow1">
+                                    <div class="c_black"> Standard Hour  </div>
+
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#edit_bussines_hour" class="mtb10px d-flex justc border1pxccc modal-trigger f15px bold c_black padding5px brds5px center-align waves-effect hide" ng-if="Page_Addresses._OpenStatusShortDescriptiontable[0].OpenDayStatusID!=='3'" id="BussinessEditHours">EDIT HOURS</a>
+                        <a href="#edit_bussines_hour" class="mtb10px d-flex justc border1pxccc modal-trigger f15px bold c_black padding5px brds5px center-align waves-effect" ng-if="Page_Addresses._OpenStatusShortDescriptiontable[0].OpenDayStatusID==='3'" id="BussinessEditHours">EDIT HOURS</a>
+                        <p class="c_black">Update your business hour so search results show when your location is open. </p>
+
+                    </div>
+                    </div>
+                </div>
+                <div class="padding5pxtb paddinglr10px-im col s12 d-flex stickybottom">
+                    <a href="#!" class="mauto col s12 m10 btn btn_smt blue d-block waves-effect UpdatePageOpeningTime"> Save</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet brds0px grey lighten-4" id="edit_bussines_hour">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Edit Business Hours</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padding5pxtb d-flex forstickybottom">
+                    <div class="col s12 m10 mlr_auto z-depth-2 white brds5px mhfcc paddingno">
+                        <div class="row mzero">
+                            @*<div class="col s12 borderbottom1pxed paddingtb10px">
+                    <select class="DayOpenStatusDrop">
+
+                        <option value="1">No Hours Available</option>
+                        <option value="2">Always Open</option>
+                        <option value="3">Permanently Closed</option>
+                        <option value="4">Standard Hours</option>
+                    </select>
+                </div>*@
+                            <div class="col s12">
+                                <div singleonoff="">
+
+                                    <div class="overflow_hidden" ng-Class="{'onoff_switch':x.ShiftNo != '0'}" tg_on_off="" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable | unique : 'WeekDay'">
+                                        <div class="d-flex aligntop mtb10px mtb10px relative">
+                                            <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="x.ShiftNo!=='0' && x.Dayoftheweek!=='0'" DayofTheWeek="{{x.Dayoftheweek}}" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                                            <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="x.ShiftNo==='0'" DayofTheWeek="{{x.Dayoftheweek}}" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                                            <div class="c_black f17px bold tg_on_off singleonoff ml10px paddinglr20px">{{x.WeekDay}} </div>
+                                        </div>
+                                        <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white">
+                                            <div class="col s12" ng-repeat="y in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.WeekDay==y.WeekDay && y.ShiftNo!=='0'">
+                                                <div class="row mb0-im">
+                                                    <div class="col s8">
+                                                        <div class="col s6 c_light_black f14px">
+                                                            From
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            To
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{y.FromTime}}">
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="{{y.ToTime}}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col s4 center-align">
+                                                        <a href="#!" class="c_blue tg_on_off" ng-click="DeletePageOpeningTime(x.AddressID,x.Dayoftheweek,x.ShiftNo);"><i class="material-icons">close</i></a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col s12" ng-repeat="y in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.WeekDay==y.WeekDay && y.ShiftNo==='0'">
+                                                <div class="row mb0-im">
+                                                    <div class="col s8">
+                                                        <div class="col s6 c_light_black f14px">
+                                                            From
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            To
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="6:00 AM">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col s4 center-align">
+                                                        <a href="#!" class="c_blue tg_on_off"><i class="material-icons RemoveBusinessHoursDiv">close</i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col s12" ng-repeat="y in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.WeekDay==y.WeekDay && y.ShiftNo==='0'">
+                                                <div class="row mb0-im">
+                                            <div class="col s8">
+                                                <div class="col s6 c_light_black f14px">
+                                                    From
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    To
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="7:00 AM">
+                                                </div>
+                                            </div>
+                                                <div class="col s4 center-align">
+                                                    <a href="#!" class="c_blue tg_on_off"><i class="material-icons RemoveBusinessHoursDiv">close</i></a>
+
+                                                </div>
+                                                </div>
+                                            </div>
+                                            <div class="col s12" tg_on_off>
+                                                <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                                <div class="row off_switch">
+                                                    <div class="col s8">
+                                                        <div class="col s6 c_light_black f14px">
+                                                            From
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            To
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                        </div>
+                                                        <div class="col s6 c_light_black f14px">
+                                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col s4 center-align">
+                                                        <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="c_blue f14px on_switch ml10px paddinglr20px">{{x.OpenDayStatus}}</div>
+
+                                    </div>
+                                    @*<div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 1).length > 0 }" tg_on_off="">
+            <div class="d-flex aligntop mtb10px mtb10px relative">
+                <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 1).length > 0" DayofTheWeek="1" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 1).length === 0" DayofTheWeek="1" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Sunday </div>
+            </div>
+
+
+            <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 1).length > 0">
+                <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='1' && x.ShiftNo!=='0'">
+                    <div class="col s6 c_light_black f14px">
+                        From
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        To
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                    </div>
+                    <div class="col s6 center-align">
+                        <a href="#!" class="c_blue tg_on_off" ng-click="DeletePageOpeningTime(x.AddressID,x.Dayoftheweek,x.ShiftNo);"><i class="material-icons">close</i></a>
+
+                    </div>
+                </div>
+
+
+                <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='1' && x.ShiftNo==='0'">
+
+                    <div class="col s6 c_light_black f14px">
+                        From
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        To
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        From
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        To
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                    </div>
+                    <div class="col s6 c_light_black f14px">
+                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                    </div>
+                </div>
+
+
+
+
+                <div class="col s12" tg_on_off>
+                    <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                    <div class="row off_switch">
+                        <div class="col s8">
+                            <div class="col s6 c_light_black f14px">
+                                From
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                To
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                            </div>
+                        </div>
+                        <div class="col s4 center-align">
+                            <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+
+        </div>
+
+
+            <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 2).length > 0 }" tg_on_off="">
+                <div class="d-flex aligntop mtb10px mtb10px relative">
+                    <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 2).length > 0" DayofTheWeek="2" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                    <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 2).length === 0" DayofTheWeek="2" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                    <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Monday </div>
+                </div>
+
+
+
+                <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 2).length > 0">
+                    <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='2' && x.ShiftNo!=='0'">
+                        <div class="col s6 c_light_black f14px">
+                            From
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            To
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                        </div>
+                        <div class="col s6 center-align">
+                            <a href="#!" class="c_blue tg_on_off" ng-click="DeletePageOpeningTime(x.AddressID,x.Dayoftheweek,x.ShiftNo);"><i class="material-icons">close</i></a>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='2' && x.ShiftNo==='0'">
+                        <div class="col s6 c_light_black f14px">
+                            From
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            To
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                        </div>
+                        <div class="col s6 c_light_black f14px">
+                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="col s12" tg_on_off>
+                        <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                        <div class="row off_switch">
+                            <div class="col s8">
+                                <div class="col s6 c_light_black f14px">
+                                    From
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    To
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                </div>
+                            </div>
+                            <div class="col s4 center-align">
+                                <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+            </div>
+
+
+
+                <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 3).length > 0 }" tg_on_off="">
+                    <div class="d-flex aligntop mtb10px mtb10px relative">
+                        <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 3).length > 0" DayofTheWeek="3" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                        <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 3).length === 0" DayofTheWeek="3" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                        <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Tuesday </div>
+                    </div>
+
+                    <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 3).length > 0">
+                        <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='3'">
+                            <div class="col s6 c_light_black f14px">
+                                From
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                To
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                            </div>
+                        </div>
+
+                        <div class="col s12" tg_on_off>
+                            <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                            <div class="row off_switch">
+                                <div class="col s8">
+                                    <div class="col s6 c_light_black f14px">
+                                        From
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        To
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                    </div>
+                                </div>
+                                <div class="col s4 center-align">
+                                    <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 3).length === 0">
+                        <div class="col s8">
+                            <div class="col s6 c_light_black f14px">
+                                From
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                To
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                            </div>
+                        </div>
+                        <div class="col s8">
+                            <div class="col s6 c_light_black f14px">
+                                From
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                To
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                            </div>
+                            <div class="col s6 c_light_black f14px">
+                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                            </div>
+                        </div>
+                        <div class="col s12" tg_on_off>
+                            <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                            <div class="row off_switch">
+                                <div class="col s8">
+                                    <div class="col s6 c_light_black f14px">
+                                        From
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        To
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                    </div>
+                                </div>
+                                <div class="col s4 center-align">
+                                    <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+                </div>
+
+
+
+                    <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 4).length > 0 }" tg_on_off="">
+                        <div class="d-flex aligntop mtb10px mtb10px relative">
+                            <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 4).length > 0" DayofTheWeek="4" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                            <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 4).length === 0" DayofTheWeek="4" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                            <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Wednesday </div>
+                        </div>
+
+                        <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 4).length > 0">
+                            <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='4'">
+                                <div class="col s6 c_light_black f14px">
+                                    From
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    To
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                                </div>
+                            </div>
+
+                            <div class="col s12" tg_on_off>
+                                <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                <div class="row off_switch">
+                                    <div class="col s8">
+                                        <div class="col s6 c_light_black f14px">
+                                            From
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            To
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                        </div>
+                                    </div>
+                                    <div class="col s4 center-align">
+                                        <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 4).length > 0">
+                            <div class="col s8">
+                                <div class="col s6 c_light_black f14px">
+                                    From
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    To
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                </div>
+                            </div>
+                            <div class="col s8">
+                                <div class="col s6 c_light_black f14px">
+                                    From
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    To
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                </div>
+                                <div class="col s6 c_light_black f14px">
+                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                </div>
+                            </div>
+                            <div class="col s12" tg_on_off>
+                                <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                <div class="row off_switch">
+                                    <div class="col s8">
+                                        <div class="col s6 c_light_black f14px">
+                                            From
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            To
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                        </div>
+                                    </div>
+                                    <div class="col s4 center-align">
+                                        <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+                    </div>
+
+
+                        <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 5).length > 0 }" tg_on_off="">
+                            <div class="d-flex aligntop mtb10px mtb10px relative">
+                                <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 5).length > 0" DayofTheWeek="5" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                                <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 5).length === 0" DayofTheWeek="5" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                                <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Thursday </div>
+                            </div>
+
+                            <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 5).length > 0">
+                                <div class="col s8">
+                                    <div class="col s6 c_light_black f14px">
+                                        From
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        To
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                    </div>
+                                </div>
+
+                                <div class="col s12" tg_on_off>
+                                    <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                    <div class="row off_switch">
+                                        <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='5'">
+                                            <div class="col s6 c_light_black f14px">
+                                                From
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                To
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                                            </div>
+                                        </div>
+                                        <div class="col s4 center-align">
+                                            <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 5).length === 0">
+                                <div class="col s8">
+                                    <div class="col s6 c_light_black f14px">
+                                        From
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        To
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                    </div>
+                                </div>
+                                <div class="col s8">
+                                    <div class="col s6 c_light_black f14px">
+                                        From
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        To
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                    </div>
+                                    <div class="col s6 c_light_black f14px">
+                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                    </div>
+                                </div>
+                                <div class="col s12" tg_on_off>
+                                    <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                    <div class="row off_switch">
+                                        <div class="col s8">
+                                            <div class="col s6 c_light_black f14px">
+                                                From
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                To
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                            </div>
+                                        </div>
+                                        <div class="col s4 center-align">
+                                            <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+                        </div>
+
+
+
+                            <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 6).length > 0 }" tg_on_off="">
+                                <div class="d-flex aligntop mtb10px mtb10px relative">
+                                    <a href="#!" class="c_light_black mw35px fwchecksq DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 6).length > 0" DayofTheWeek="6" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+                                    <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 6).length === 0" DayofTheWeek="6" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+                                    <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Friday </div>
+                                </div>
+
+
+                                <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 6).length > 0">
+                                    <div class="col s8">
+                                        <div class="col s6 c_light_black f14px">
+                                            From
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            To
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                        </div>
+                                    </div>
+
+                                    <div class="col s12" tg_on_off>
+                                        <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                        <div class="row off_switch" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='6'">
+                                            <div class="col s8">
+                                                <div class="col s6 c_light_black f14px">
+                                                    From
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    To
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                                                </div>
+                                            </div>
+                                            <div class="col s4 center-align">
+                                                <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: Dayoftheweek | filter: Dayoftheweek: 6).length === 0">
+                                    <div class="col s8">
+                                        <div class="col s6 c_light_black f14px">
+                                            From
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            To
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                        </div>
+                                    </div>
+                                    <div class="col s8">
+                                        <div class="col s6 c_light_black f14px">
+                                            From
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            To
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                        </div>
+                                        <div class="col s6 c_light_black f14px">
+                                            <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                        </div>
+                                    </div>
+                                    <div class="col s12" tg_on_off>
+                                        <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                        <div class="row off_switch">
+                                            <div class="col s8">
+                                                <div class="col s6 c_light_black f14px">
+                                                    From
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    To
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                </div>
+                                                <div class="col s6 c_light_black f14px">
+                                                    <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                                </div>
+                                            </div>
+                                            <div class="col s4 center-align">
+                                                <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+                            </div>
+
+
+
+                                <div class="overflow_hidden" ng-Class="{'onoff_switch': (Page_Addresses._OpenStatusShortDescriptiontable| filter: {Dayoftheweek : 7}).length > 0 }" tg_on_off="">
+                                    <div class="d-flex aligntop mtb10px mtb10px relative">
+                                        <a href="#!" class="c_light_black mw35px DayOfWeek tg_on_off absolute wh100" ng-Class="{'fwchecksq': (Page_Addresses._OpenStatusShortDescriptiontable| filter: {Dayoftheweek : 7}).length > 0 }" DayofTheWeek="7" tgclass="fwchecksq"><i class="fa fa-square-o vam f25px"></i></a>
+
+
+                                        <div class="c_black fwchecksq f17px bold tg_on_off singleonoff ml10px paddinglr20px">Saturday </div>
+                                    </div>
+
+                                    <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white" ng-if="(Page_Addresses._OpenStatusShortDescriptiontable| filter: {Dayoftheweek : 7}).length > 0">
+                                        <div class="col s8" ng-repeat="x in Page_Addresses._OpenStatusShortDescriptiontable" ng-if="x.Dayoftheweek ==='7' && x.ShiftNo!='0'">
+                                            <div class="col s6 c_light_black f14px">
+                                                From
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                To
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="{{x.FromTime}}">
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayTo" value="{{x.ToTime}}">
+                                            </div>
+                                        </div>
+
+                                        <div class="col s12" tg_on_off>
+                                            <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                            <div class="row off_switch">
+                                                <div class="col s8">
+                                                    <div class="col s6 c_light_black f14px">
+                                                        From
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        To
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                                    </div>
+                                                </div>
+                                                <div class="col s4 center-align">
+                                                    <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row upwardeffect bottomborder_ccc mx50vh overflow_auto off_switch white">
+                                        <div class="col s8">
+                                            <div class="col s6 c_light_black f14px">
+                                                From
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                To
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                            </div>
+                                        </div>
+                                        <div class="col s8">
+                                            <div class="col s6 c_light_black f14px">
+                                                From
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                To
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                            </div>
+                                            <div class="col s6 c_light_black f14px">
+                                                <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                            </div>
+                                        </div>
+                                        <div class="col s12" tg_on_off>
+                                            <a href="#!" class="c_black tg_on_off btn-flat on_switch"><i class="fa fa-plus mr5px"></i> Add additional hour </a>
+
+                                            <div class="row off_switch">
+                                                <div class="col s8">
+                                                    <div class="col s6 c_light_black f14px">
+                                                        From
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        To
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        <input type="text" class="timepicker shadow_none border_none DayFrom" value="11:00 AM">
+                                                    </div>
+                                                    <div class="col s6 c_light_black f14px">
+                                                        <input type="text" class="timepicker shadow_none border_none DayTo" value="5:00 AM">
+                                                    </div>
+                                                </div>
+                                                <div class="col s4 center-align">
+                                                    <a href="#!" class="c_blue tg_on_off"><i class="material-icons">close</i></a>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="c_blue f14px on_switch ml10px paddinglr20px">CLOSED</div>
+                                </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <div class="padding5pxtb paddinglr10px-im col s12 d-flex stickybottom">
+                    <a href="#!" class="mauto col s12 m10 d-block blue btn btn_smt modal-close">Done</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

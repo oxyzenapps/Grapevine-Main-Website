@@ -1,0 +1,98 @@
+﻿@model OxyzenHomes.Models.PropertyDetail
+@{
+
+    string currencyis = "<i class='fa fa-inr' aria-hidden='true' style='font-size:14px;'></i>";
+    if (Model._PropertyDetail.Count > 0)
+    {
+      //  currencyis = @Model._PropertyDetail[0].currency.ToString().Replace("`", "<i class='fa fa-inr' aria-hidden='true' style='font-size:13px;'></i>");
+    }
+}
+
+@foreach (var item in Model._PropertyDetail)
+{
+
+    <div id="filtersearch">
+    <div class="col s12" style="margin:0 auto;margin-top: 6px;">
+        <div class="outerdiv" style="border:none !important;">
+            @*<h5 style="font-size:16px; padding-left:10px;">Trending Projects</h5>*@
+            <section class="center slider" style="height:auto">
+                @if (Model._Projectimages.Where(a => a.Project_id == item.Project_id).ToList().Count > 0)
+                {
+                    foreach (var item1 in Model._Projectimages.Where(a => a.Project_id == item.Project_id).ToList())
+                    {
+
+
+                        <div id="projectiddetail" project_id="@item1.Project_id">
+                            <div class="col-md-12">
+                                <div class="course" style="border: solid 1px #dcdcdc;">
+                                    <a href="SingleProperty?Project_id=@item1.Project_id&SimilarProperty=yes">
+                                        @if (item.Exclusive_Rights == "YES")
+                                        {
+                                            <div class="featured-badge"><span>Exclusive</span></div>
+                                        }                                        
+
+                                        <div class="course-image" style="height: 130px;">
+                                            <img src="@item1.Img_Path" class="img-responsive" alt="" draggable="false">
+                                            <div class="imageuppercontent">@Html.Raw(currencyis) @item.Minprice - @Html.Raw(currencyis) @item.Maxprice</div>
+                                        </div><!-- End Course Image -->
+                                    </a>
+
+                                </div><!-- End Course -->
+                            </div>
+                        </div>
+                    }
+                }
+
+
+
+
+
+            </section>
+
+            <div class="course-info" style="text-align: left; padding:0px 10px 3px 10px;">
+                <h3 class="course-title" style="margin: 10px 0px 3px 0px; padding-top:5px;">
+                    <a style="font-size: 17px; color:#08419a;margin:0px;" href="SingleProperty?Project_id=@item.Project_id&SimilarProperty=yes" class="ln-tr">@item.Name</a>
+                    <span style="float:right" projectname="@item.Name" projectid="@item.Project_id">
+                        <i style="font-size: 13px; color:#38b308;" class="fa fa-phone call"></i>
+                        <i style="font-size: 13px; color:#38b308;" class="fa fa-comments whatsapp"></i>
+                        <i style="font-size: 13px; color:#38b308;" class="fa fa-envelope mail"></i>
+                        <i style="font-size: 13px; color:#38b308;" class="fa fa-car sitevisit"></i>
+                    </span>
+                </h3>
+                <h6 class="course-title" style="margin: 10px 0px 3px 0px;">
+                    <a style="font-size: 13px; color:#000;margin:0px;" href="SingleProperty?Project_id=@item.Project_id&SimilarProperty=yes" class="ln-tr">@item.locality_name, @item.region_name</a>
+                </h6>
+                <table class="highlight">
+                    <tbody>
+                        @if (Model._ConfigurationDetail.Where(a => a.Project_Id == item.Project_id).ToList().Count > 0)
+                        {
+                            foreach (var itemconfig in Model._ConfigurationDetail.Where(a => a.Project_Id == item.Project_id).ToList())
+                            {
+                                <tr>                                    
+                                    <td>@itemconfig.BHK</td>
+                                    <td>@itemconfig.Area</td>
+                                    <td><span class="rupee_buy">@Html.Raw(currencyis)</span> @itemconfig.Minprice
+                                    <span style="font-weight: bold;">@itemconfig.MinpriceIcon </span>- @itemconfig.Maxprice <span style="font-weight: bold;">@itemconfig.MaxpriceIcon </span></td>
+                                  
+                               </tr>
+
+                            }
+                        }
+
+
+                    </tbody>
+                </table>
+
+                <!--<div class="buttons">
+                    <a href="#" class="btn grad-btn orange-btn read-btn">Read More</a>
+                    <a href="#" class="btn grad-btn subscribe-btn">Subscribe</a>
+                </div>-->
+            </div>
+        </div>
+    </div>
+        </div>
+}
+
+
+
+

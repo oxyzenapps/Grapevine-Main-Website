@@ -1,0 +1,39 @@
+﻿@{
+    string ServiceLineID = "";
+}
+
+
+@if (Model._ServiceTimeSlot.Count > 0)
+{
+    ServiceLineID = "";
+    for (int i = 0; i < Model._ServiceTimeSlot.Count; i++)
+    {
+        if (ServiceLineID == "")
+        {
+            ServiceLineID = @Model._ServiceTimeSlot[i].ServiceLineID;
+            @Html.Raw("<div class='carousel-item overflow_auto' id='slottimestatic'><table class=''>" +
+                    "<tr> <th> Slot No </th> <th class='center-align'>Start Time</th><th class='center-align'>End Time</th><th></th></tr>" +
+                    "<tr ServiceLineID='" + @Model._ServiceTimeSlot[i].ServiceLineID + "'> <td>" + @Model._ServiceTimeSlot[i].SlotID + "</td>  <td class='center-align'>" + @Model._ServiceTimeSlot[i].StartTime + "</td><td class='center-align'>" + @Model._ServiceTimeSlot[i].EndTime + "</td><td class='right-align'><a href='#delete_timeslot' class='modal-trigger red-text circle waves-effect mzero'>" +
+                    " <i class='point-flex box30px material-icons'>delete </i></a> </td></tr>");
+        }
+        else if (ServiceLineID == Model._ServiceTimeSlot[i].ServiceLineID)
+        {
+            ServiceLineID = @Model._ServiceTimeSlot[i].ServiceLineID;
+            @Html.Raw("<tr ServiceLineID='" + @Model._ServiceTimeSlot[i].ServiceLineID + "'> <td>" + @Model._ServiceTimeSlot[i].SlotID + "</td>  <td class='center-align'>" + @Model._ServiceTimeSlot[i].StartTime + "</td><td class='center-align'>" + @Model._ServiceTimeSlot[i].EndTime + "</td><td class='right-align'><a href='#delete_timeslot' class='modal-trigger red-text circle waves-effect mzero'>" +
+        " <i class='point-flex box30px material-icons'>delete </i></a> </td></tr>");
+
+        }
+        else if (ServiceLineID != Model._ServiceTimeSlot[i].ServiceLineID)
+        {
+            ServiceLineID = @Model._ServiceTimeSlot[i].ServiceLineID;
+            @Html.Raw("</table></div><div class='carousel-item overflow_auto' id='slottimestatic'><table class=''>" +
+        "<tr> <th> Slot No </th> <th class='center-align'>Start Time</th><th class='center-align'>End Time</th><th></th></tr>" +
+        "<tr ServiceLineID='" + @Model._ServiceTimeSlot[i].ServiceLineID + "'> <td>" + @Model._ServiceTimeSlot[i].SlotID + "</td>  <td class='center-align'>" + @Model._ServiceTimeSlot[i].StartTime + "</td><td class='center-align'>" + @Model._ServiceTimeSlot[i].EndTime + "</td><td class='right-align'><a href='#delete_timeslot' class='modal-trigger red-text circle waves-effect mzero'>" +
+        " <i class='point-flex box30px material-icons'>delete </i></a> </td></tr>");
+        }
+        if (i == Model._ServiceTimeSlot.Count - 1)
+        {
+            @Html.Raw("</table></div>");
+        }
+    }
+}

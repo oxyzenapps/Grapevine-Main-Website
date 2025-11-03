@@ -1,0 +1,48 @@
+﻿@using OxyzenHomes.Models;
+
+@model Feed_Channel_List
+@if (Model._Feed_Channel_List != null)
+{
+    if (Model._Feed_Channel_List.Count > 0)
+    {
+        for (int i = 0; i < Model._Feed_Channel_List.Count; i++)
+        {
+<div class="d-flex alignv borderbottom1pxed paddingtb8pxlr0">
+    <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0, 1)"  height="50" width="50" class="brds5px mr8px coversize">
+    <div class="fg1 text_ellipse">
+        <div class="bold f17px text_ellipse"> @Model._Feed_Channel_List[i].FeedChannelTitle</div>
+        @*<div class="f15px text_ellipse">this group is informational.this group is informational.this group is informational.this group is informational.this group is informational.</div>*@
+
+    </div>
+    <a href="#!" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID" WorkTeamID="@Model._Feed_Channel_List[i].WorkTeamID" class="btn-small waves-effect waves-light mlr4px feel btn_smt mw65px sharepost_popup">Share</a>
+</div>
+        }
+    }
+    else if (Model._SuggestedFriends != null)
+    {
+        if (Model._SuggestedFriends.Count > 0)
+        {
+            for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+            {
+                <div class="d-flex alignv borderbottom1pxed paddingtb8pxlr0">
+                    <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0, 1)" height="50" width="50" class="brds5px mr8px coversize">
+                    <div class="fg1 text_ellipse">
+                        <div class="bold f17px text_ellipse"> @Model._SuggestedFriends[i].FeedChannelTitle</div>
+                        @*<div class="f15px text_ellipse">this group is informational.this group is informational.this group is informational.this group is informational.this group is informational.</div>*@
+
+                    </div>
+                    <a href="#!" FeedChannelID="@Model._SuggestedFriends[i].FeedChannel_ID" class="btn-small waves-effect waves-light mlr4px feel btn_smt mw65px sharepost_popup">Share</a>
+                </div>
+
+                @*<a href="#!" class="crbox">
+                    <input type="checkbox" class="ShareToEntity" Profile_Name="@Model._SuggestedFriends[i].FeedChannelTitle" Profile_Pic="@Model._SuggestedFriends[i].FeedChannelLogo" FeedChannelID="@Model._SuggestedFriends[i].FriendFeedChannelID">
+                    <div class="cr_content">
+                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="50" width="50" class="vam mr8px circle border1pxf1 coversize">
+                        <span class="flexgrow1">@Model._SuggestedFriends[i].FeedChannelTitle</span>
+                    </div>
+                </a>*@
+            }
+        }
+
+    }
+}

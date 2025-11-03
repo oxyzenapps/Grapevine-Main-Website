@@ -1,0 +1,37 @@
+﻿@using OxyzenHomes.Models;
+@model Feed_Channel_List
+
+
+@if (Model._Feed_Channel_List.Count > 0)
+{
+    for (int i = 0; i < Model._Feed_Channel_List.Count; i++)
+    {
+        if (i <= 3)
+        {
+            <a class="circular_with_title center-align gotofeedsgroup" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0,1)">
+                <div class="circular_title">@Model._Feed_Channel_List[i].FeedChannelTitle</div>
+
+            </a>
+        }
+        else
+        {
+
+        }
+
+
+
+    }
+    @*<a id="gotofeedlist" class="circular_with_title">
+
+        <img src="~/workplace_resfile/images/dot3.png" />
+        <div class="circular_title">See All</div>
+
+    </a>*@
+    <a href="#GroupsLists" ParticipantTypeID="9" class="modal-trigger GetAllGroups circular_with_title">
+
+        <img src="~/workplace_resfile/images/dot3.png" />
+        <div class="circular_title">See All</div>
+
+    </a>
+}

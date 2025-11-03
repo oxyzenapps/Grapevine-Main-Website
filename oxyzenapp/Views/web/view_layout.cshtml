@@ -1,0 +1,707 @@
+﻿@using oxyzenapp.Models
+@model Addviewlayout
+
+@{
+    ViewBag.Title = "indexhome";
+    Layout =null;
+}
+
+
+<style>
+    .numbertext {
+        position: absolute;
+        margin-top: -14px;
+        margin-left: 2px;
+        font-size: 12px;
+    }
+
+    .headsortupper {
+        margin: 0 auto;
+        width: 100%;
+        padding-top: 2%;
+        height: 40px;
+        background-color: #08419a;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .headsort {
+        margin: 0 auto;
+        width: 100%;
+        color: #08419a;
+        text-transform: uppercase;
+        height: 32px;
+        background-color: #fff;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .headsort1 {
+        margin: 0 auto;
+        width: 100%;
+        color: #08419a;
+        font-weight: 600;
+        text-transform: uppercase;
+        height: 30px;
+        text-align: center;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .borright {
+        text-align: center;
+        height: 45px;
+        border-right: solid #d9d9d9 1px;
+    }
+
+    tr {
+        padding: 4px;
+    }
+
+    td {
+        border-bottom: solid 1px #d9d9d9;
+        padding: 5px;
+    }
+
+    table {
+        border-collapse: separate !important;
+        border-spacing: 5px !important;
+    }
+
+    [type="checkbox"] + label {
+        position: relative;
+        padding-left: 0px;
+        cursor: pointer;
+        display: inline-block;
+        height: 25px;
+        line-height: 25px;
+        font-size: 11px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -ms-user-select: none;
+        width:100%;
+    }
+
+    .padcolor 
+    {
+        padding: 2px 0px 0px 5px;
+        background-color: #fff;
+    }
+   
+[type="checkbox"] + label:before,
+[type="checkbox"]:not(.filled-in) + label:after {
+  content: '';
+  position: absolute;
+  top: 0;
+   right: 8px !important;
+  left: auto !important;
+  width: 18px;
+  height: 18px;
+  z-index: 0;
+  border: 2px solid #5a5a5a;
+  border-radius: 1px;
+  margin-top: 2px;
+  transition: .2s;
+}
+</style>
+
+<link href="~/css/jquery.bootstrap-touchspin.css" rel="stylesheet" />
+<style type="text/css">
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow-y: scroll;
+        overflow-x: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .slider {
+        width: 100%;
+        margin: 0px 0px;
+    }
+
+    .slick-slide {
+        margin: 0px 4px 0px 0px;
+    }
+
+        .slick-slide:first-child {
+            margin: 0px -15px;
+        }
+
+        .slick-slide .projecttype:first-child {
+            margin: 0px -8px;
+            /*width:130px;*/
+            text-align: left;
+        }
+
+        .slick-slide .projecttype1:first-child {
+            margin: 0px 10px;
+             height: 90px !important;
+            width: 98%;
+            /*width: 140px;
+                height: 150px;
+                text-align: center;*/
+        }
+
+        .slick-slide .projecttype3:first-child {
+            margin: 0px -5px;
+            /*width: 200px;
+                text-align: center;*/
+        }
+
+        .slick-slide img {
+            width: 100%;
+            height: 130px;
+        }
+
+        .slick-slide .projecttype img {
+            width: 85%;
+            height: auto;
+        }
+
+        .slick-slide .projecttype1 img {
+            width: 100%;
+            height: auto;
+        }
+
+        .slick-slide .projecttype3 img {
+            width: 100%;
+            height: auto;
+        }
+
+    .slick-prev:before,
+    .slick-next:before {
+        color: black;
+    }
+
+    .textboxsearch {
+        margin: 0 0 0px 0 !important;
+        box-sizing: inherit !important;
+        width: 65% !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        height: 28px !important;
+        border-radius: 4px !important;
+        border: none !important;
+    }
+
+    .outerdiv {
+        background-color: #fff;
+        width: 100%;
+        margin: 0 auto;
+        /*border: solid 1px #e3e3e3;*/
+    }
+
+    .imageuppercontent {
+        position: relative;
+        top: -30px;
+        width: 65%;
+        padding-top: 6px;
+        margin: 0 auto;
+        color: #ccc;
+        height: 30px;
+        background-color: #000;
+    }
+
+    p {
+        -webkit-margin-before: 0em;
+        -webkit-margin-after: 0.3em;
+    }
+
+    .course-description {
+        /*margin-bottom: 8px;*/
+        font-size: 13px;
+        text-align: left;
+        line-height: 17px;
+        color: #3c3e46;
+        padding: 0 0px;
+    }
+
+    .course-description1 {
+        margin-bottom: 3px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        color: rgba(0, 0, 0, 0.62);
+        padding: 0 0px;
+    }
+
+    .course-description2 {
+        margin-bottom: 0px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        font-weight: 600;
+        color: #626263;
+        padding: 0 0px;
+    }
+
+    .course-description3 {
+        margin-bottom: 4px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #626263;
+        padding: 0 0px;
+    }
+
+    .grid-widget__item {
+        border-width: 1px 2px 2px 1px;
+        border-color: #fff;
+        border-style: solid;
+        -webkit-transition: all;
+        -o-transition: all;
+        transition: all;
+        -webkit-transition-duration: .2s;
+        transition-duration: .2s;
+    }
+
+    .grid-widget__info {
+        position: relative;
+        bottom: 53px;
+        left: 0;
+        width: 94%;
+        text-align: left;
+        color: #fff;
+        padding: 1px 8px 4px;
+        background-color: rgba(0, 0, 0, .4);
+        border-radius: 0 0 3px 3px;
+    }
+
+        .grid-widget__info > small {
+            color: #fff;
+            overflow: hidden;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .grid-widget__info > h3 {
+            color: #fff;
+            /* overflow: hidden; */
+            /* text-overflow: ellipsis; */
+            /* white-space: nowrap; */
+            margin: 0 0 0px;
+            font-size: 12px;
+        }
+    /*.draggable:first-child{
+                padding: 0px 10px !important;
+        }*/
+    .coursenewstyle {
+        margin: 0px 0px 2px 0px;
+        padding: 5px;
+        font-weight: 400 !important;
+        color: #fff !important;
+        background-color: #08419a;
+        line-height: 18px !important;
+        height: 30px;
+    }
+
+    .coursenewstyle1 {
+        margin: 0px 0px 2px 0px;
+        padding: 5px;
+        font-weight: 400 !important;
+        color: #08419a !important;
+        border-top: solid 1px #ccc;
+        background-color: #fff;
+        line-height: 18px !important;
+        height: 30px;
+    }
+
+    .infonew {
+        position: relative;
+        height: 54px;
+        bottom: 54px;
+        padding: 5px 7px 0px;
+        color: #fff;
+        background-color: rgba(0, 0, 0, 0.45);
+        width: 100%;
+        font-size: 12px;
+    }
+
+        .infonew > h3 {
+            color: #fff;
+            margin: 0 0 0px;
+            font-size: 12px;
+        }
+
+        .infonew > small {
+            color: #fff;
+            overflow: hidden;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    /*singlepage css start*/
+    .project-title {
+        font-size: 25px;
+        margin: 2px 0;
+        font-weight: 400;
+        display: inline-block;
+    }
+
+    .builder-text {
+        margin-top: 3px;
+        letter-spacing: .5px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .project-baseprice {
+        font-size: 15px;
+        margin: 2px 0;
+        color: #353535;
+        font-weight: 400;
+    }
+
+    .location-view1 {
+        color: #4c4b4b;
+        margin-top: 3px;
+        /* background: url(../img/download.png) 58px top no-repeat; */
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 24px;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .morelink {
+        display: block;
+        color: #08419a;
+    }
+
+    .maindiv {
+        border: #d9d9d9 solid 1px;
+        padding: 0px !important;
+        width: 95% !important;
+        float: none !important;
+        height: 220px;
+        margin: 0 auto !important;
+    }
+
+    .basecss {
+        padding: 6px !important;
+        border-bottom: solid 1px #d9d9d9;
+        background-color: #f6f6f6;
+        font-size: 16px;
+        margin-top: 0px;
+    }
+
+    .layoutcss {
+        margin-top: 4px;
+        color: #08419a;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .bankimage {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-bottom: solid 1px #d9d9d9;
+    }
+
+    .amenity-icon {
+        font-size: 22px;
+        /*margin-right: 6px;*/
+        display: inline-block;
+        width: 22px;
+        color: #08419a;
+        height: 22px;
+    }
+
+    #card-contact .dd-bhk-container {
+        margin-bottom: 10px;
+        font-size: 14px;
+        padding-left: 5px;
+    }
+
+    .generic-tag-container .config-tag.selected {
+        color: #fff;
+        background-color: #062b65;
+    }
+
+    .generic-tag-container .config-tag {
+        display: inline-block;
+        padding: 3px 12px;
+        color: #08419a;
+        border: 1px solid #08419a;
+        border-radius: 40px;
+        font-size: 12px;
+        cursor: pointer;
+        margin: 0px 3px;
+    }
+
+    .generic-tag-container .dummy-form-elem {
+        height: 0;
+        border: none;
+    }
+
+    .form-element {
+        line-height: 58px;
+        height: 58px;
+        background: #fff;
+        position: relative;
+        margin-bottom: -1px;
+        border: 1px solid #E6E6E6;
+        -webkit-transition: .3s border,.3s height;
+        -o-transition: .3s border,.3s height;
+        transition: .3s border,.3s height;
+    }
+
+    .input-container .form-element:last-child {
+        border-bottom: none;
+    }
+
+    .form-element .input {
+        /*position: absolute;
+    top: 0;*/
+        left: 13px;
+        width: 100%;
+        /* height: 100%; */
+        background: 0 0;
+        border: none;
+        outline: 0 !important;
+        -webkit-appearance: none;
+        line-height: 14px;
+        /* padding: 21px 20px; */
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+    .btnoffer {
+        font-family: bold 13px 'open sans, lucida grande, lucida sans unicode, helvetica, arial, sans-serif';
+        display: inline-block;
+        height: 33px;
+        line-height: 28px;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 0 15px;
+        border-radius: 4px;
+        margin-right: 2px !important;
+        border: solid 1px #f3da03;
+        background-color: #08419a;
+    }
+
+    .input-container {
+        padding: 20px 20px 15px;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+
+        .input-container .sent-button-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+input[type=text]{
+    background-color: transparent;
+    border: none;
+    /* border-bottom: 1px solid #daa103; */
+    outline: none;
+    height: 2rem;
+    width: 67%;
+    text-align:center;
+    display: inline-block !important;
+    font-size: 1rem;
+    margin: 0 0 0px 0;
+    padding: 0px 0px 2px 0px;
+    box-shadow: none;
+    box-sizing: content-box;
+    transition: all 0.3s;
+}
+.btn
+{
+        margin-right: 0px !important;
+}
+.ds-gallery-nav-box .nav-item.active {
+    background-color: #08419a;
+    color: #fff;
+    border: 1px solid #08419a;
+    height: 30px;
+}
+.ds-gallery-nav-box .nav-item {
+    font-weight: 500;
+    color: #7f7f7f;
+    float: left;
+    width: 45px;
+    line-height: 28px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+}
+ .select-wrapper input.select-dropdown {
+    position: relative;
+    cursor: pointer;
+     background-color:transparent !important; 
+     border: solid 0px #f3f3f3 !important; 
+    border: none;
+     border-bottom: 0px solid #9e9e9e; 
+    outline: none;
+    color: #fff;
+    height: 1rem;
+    text-align: left;
+    line-height: 2rem;
+    width:100%;
+    font-size: 1rem;
+    margin: 0 0 0px 0;
+    /* padding-left: 4px; */
+    display: block;
+}
+ .select-wrapper span.caret {
+    color: initial;
+    position: absolute;
+    right: 6px;
+    top: 0;
+    bottom: 0;
+    z-index: 9;
+    height: 10px;
+    margin: auto 0;
+    color: #fff;
+    font-size: 10px;
+    line-height: 10px;
+}
+</style>
+
+
+<div id="order" class="container fourthpageback ordermain-div" style="padding-top:0% !important;">
+    <div class="row headsortupper" style="margin-left:0px; margin-right:0px;">
+        <div class="row" id="nav" style="margin-bottom: 2px; margin-top:0px;">
+            <div class="col s12" style="text-align:center;">
+                <div class="col s2" style="padding: 0px; text-align: left; padding-left: 8px;">
+                    <i class="fa fa-long-arrow-left" style="color:#fff; font-size:24px;"></i>
+
+                    @*<img src="~/images/left_arrow1600.png"  width="12%" height="auto"/>*@
+                </div>
+                <div class="col s5 right-align" style="padding:0px; padding-top: 3px; padding-right:20px">
+
+                    <div class="input-field col s12">
+                        <select id="viewlayoutname">
+                            <option  value="All" selected>ALL</option>
+                            
+                            @foreach (var item in Model._viewlayout_configuration)
+                            {
+                            <option id="@item.Basic_Config_Name">@item.Basic_Config_Name</option>
+                            }
+                           </select>
+                    </div>
+                  
+                    
+
+
+                    
+                </div>
+                <div class="col s5 right-align">
+
+                 &nbsp;
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  
+@Html.Partial("_Partialview_layout",Model)
+
+    @*<div class="row headsort1" style="margin-left:0px; margin-right:0px; margin-bottom:0px; line-height:34px;">
+            <div class="col s12">
+               116 Results
+            </div>
+     </div>*@
+    <!--   First Section   -->
+    <div class="col s12" style="margin:0 auto;margin-top: 6px;">
+
+    </div>
+    <!-- First Secion End-->
+    <!--Second Div Start-->
+    <div class="col s12" style="margin:0 auto;margin-top: 10px;">
+    </div>
+    <!--Second Div End-->
+
+
+
+
+
+
+    <script>
+        $(function () {
+            setfooter(2);
+            $('select').material_select();
+            $('.modal').modal();
+            $("input[name='demo3']").TouchSpin();
+        });
+       
+    </script>
+<script>
+
+</script>
+
+   
+<script type="text/javascript">
+    
+    $(document).on('ready', function () {
+        $('.materialboxed').materialbox();
+            var showChar = 100;  // How many characters are shown by default
+            var ellipsestext = "...";
+            var moretext = "Read more";
+            var lesstext = "Read less";
+
+
+            $('.more').each(function () {
+                var content = $(this).html();
+
+                if (content.length > showChar) {
+
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar, content.length - showChar);
+
+                    var html = c + '<span class="moreellipses">' + ellipsestext + '&nbsp;</span><span class="morecontent"><span>' + h + '</span>&nbsp;&nbsp;<a href="#!" class="morelink">' + moretext + '</a></span>';
+
+                    $(this).html(html);
+                }
+
+            });
+
+            $(".morelink").click(function () {
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle("blind");
+                $(this).prev().toggle("blind");
+                return false;
+            });
+            function callback() {
+                setTimeout(function () {
+                    $(".more").removeAttr("style").hide().fadeIn();
+                }, 1000);
+            };
+     
+     
+
+
+    });
+</script>
+
+    
+

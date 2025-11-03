@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Account Deauthorized</title>
+</head>
+<body>
+    <h1>Authorization Removed</h1>
+    <p>Processing deauthorization...</p>
+    <script>
+    const apiUrl = "/api/deauthorize"; // Replace with your API endpoint
+
+    fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: "user_identifier_if_any" }) // Optionally send user info
+    })
+    .then(res => {
+      if (res.ok) {
+        document.querySelector("p").innerText = "Your connection to our app has been removed successfully.";
+      } else {
+        throw new Error("API call failed");
+      }
+    })
+    .catch(err => {
+      document.querySelector("p").innerText = "There was a problem processing your request. Please try again later.";
+      console.error(err);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿<div class="modal-content no-padding ">
+    <header class="pageheader bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1"><img src="https://www.searchpng.com/wp-content/uploads/2019/02/UPI-Lpgo-UPI-Icon-PNG-715x342.png" height="25" width="35" class="vab"> UPI IDs</div>
+
+    </header>
+    <div class="row">
+        <div class="col s12  right-align  padding12pxtb bottomborder_ccc ">
+            <a href="#addUPI" class="modal-trigger border1pxinherit brds5px waves-effect padding10px center-align blue white-text padding12pxlr"><div class="d-flex alignv"><span class="material-icons-outlined mauto f20px">add</span></div></a>
+
+
+        </div>
+        <div class="row bgfff mb8px">
+
+            @foreach (var Upi in Model)
+            {
+                <div class="col s12 padding5pxtb  center-align bottomborder_ccc">
+                    <div class="d-flex alignv">
+                        <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickforUpi" UPIID="@Upi.UPIID">
+                            <input type="checkbox">
+                            <div class="cr_content paddingl35px">
+                                <div>
+                                    <div class="f15px">@Upi.UPIVirtualAddress</div>
+                                    @*<div class="f13px c_ccc crbox_checkedmsg">Audience will change from Only me to Public</div>*@
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#!" class="c_light_black linkactive editUPIID" UPIID="@Upi.UPIID"><i class="material-icons">edit</i></a>
+                        <a href="#!" class="c_light_black linkactive ml5px DelUPIID" UPIID="@Upi.UPIID"><i class="material-icons ">delete</i></a>
+                    </div>
+
+
+                </div>
+            }
+            @*<div class="col s12 padding12pxtb bottomborder_ccc center-align">
+                    <a href="#addUPI" class="d-block bold btn-small waves-effect waves-light btn_smt silver c_blue-im  modal-trigger bold_ex">Add UPI</a>
+                </div>*@
+
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,25 @@
+﻿<div class="d-flex alignv paddding5px12px" ng-repeat="x in GetAllActivities_Attending | limitTo:3" ng-if="x.EventByLoginID===1">
+    <a href="#event_create_tab_event_singlepage" FeedID="{{x.FeedID}}" ActivityID="{{x.ActivityID}}" ActivityTypeID="{{x.ActivityTypeID}}" class="d-flex alignv linkactive fg1 modal-trigger SelectEvent">
+        <div class="relative mr8px">
+            <img ng-src="{{x.ActivityImagePath}}" height="60" width="60" class="mw60px coversize vam">
+            @*<div class="blackscreen_overlay d-flex flex_col alignv justc   c_white">
+                    <span>{{x.EventStartDate.split(' ')[1]}}</span>
+                    <span class="f20px">{{x.EventStartDate.split(' ')[0]}}</span>
+
+                </div>*@
+        </div>
+
+        <div class="fg1">
+            <div class="c_red bold5">{{x.EventDateTime}}</div>
+            <div class="c_black bold">{{x.ActivityDetails}} <span class="withdot_before grey-text">{{x.ActivityTypeName}}</span></div>
+            <div class="c_black">{{x.ActivityDisplayLine}}</div>
+        </div>
+    </a>
+    <a href="#dropdwoncancelmodal" ActivityID="{{x.ActivityID}}" class="c_black dropdown-trigger linkactive drop OpenActivityAction">
+        <i class="material-icons">more_horiz</i>
+    </a>
+
+</div>
+
+
+

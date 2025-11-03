@@ -1,0 +1,608 @@
+﻿ @using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model User_Details
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+
+    cookies _cookies = new cookies();
+
+    var ssn = "";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    var UserTypeName = "";
+
+
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Profile</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&libraries=places&location=@logininfo[0].Latitude,@logininfo[0].Longitude&radius=1000&callback=initialize"
+            async defer></script>
+    <script src="~/workplace_resfile/js/AllFeeds.js"></script>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.23.0.min.js"></script>
+    <script src="~/workplace_resfile/js/IndexPage.js"></script>
+    
+    <style>
+          .FeedLocation .centerMarker,
+        #map_canvas .centerMarker {
+            position: absolute;
+            /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat;
+            /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px;
+            /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+
+
+        function initialize() {
+            var lat = $("#Latitude").val();
+            var long = $("#Longitude").val();
+            //var latt = $("#latt").val();
+            //var longi = $("#longi").val();
+
+            //$("#Latitude").val(lat);
+            //$("#longitude").val(long);
+
+            var mapOptions = {
+                zoom: 14,
+                center: new google.maps.LatLng(lat, long),
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                radius: 1500,
+
+            };
+            setTimeout(function () {
+                map = new google.maps.Map(document.getElementById('map_canvas'),
+             mapOptions);
+                //google.maps.event.addListener(map,'dragend', function() {
+                //    document.getElementById('lattitude').value = map.getCenter().lat();
+                //    document.getElementById('longitude').value = map.getCenter().lng();
+                //});
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                  //do something onclick
+                  .click(function () {
+                      var that = $(this);
+                      if (!that.data('win')) {
+                          that.data('win', new google.maps.InfoWindow({
+                              content: 'this is the center'
+                          }));
+                          that.data('win').bindTo('position', map, 'center');
+                      }
+                      that.data('win').open(map);
+                  });
+                //map.setCenter(new google.maps.LatLng(lat, long));
+                //map.setZoom(5);
+
+                //var marker = new google.maps.Marker({
+                //    map: map,
+                //    title: "marker " + i,
+                //    position: new google.maps.LatLng(lat, long),
+                //});
+                ////google.maps.event.addListener(marker, 'click', function (evt) {
+                ////    infoWin.setContent(location[0] + "<br>" + location[1]);
+                ////    infoWin.open(map, this);
+                ////})
+
+                //var radius = 1500;
+                //var position = marker.getPosition();
+
+                //var circle = new google.maps.Circle({
+                //    center: position,
+                //    radius: radius,
+                //    fillColor: "#0000FF",
+                //    fillOpacity: 0.1,
+                //    map: map,
+                //    strokeColor: "#FFFFFF",
+                //    strokeOpacity: 0.1,
+                //    strokeWeight: 2
+                //});
+                var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+                google.maps.event.trigger(map, "resize");
+                var placestype = ""
+                var request = {
+                    location: pyrmont,
+                    radius: '1500',
+                    //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapisNon Politicalt|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+                };
+
+                service = new google.maps.places.PlacesService(map);
+                service.nearbySearch(request, callback);
+            }, 3000)
+
+
+        }
+        function callback(results, status) {
+            $("#NearByPlaces").html("");
+            if (status == google.maps.places.PlacesServiceStatus.OK) {
+                for (var i = 0; i < results.length; i++) {
+                    var place = results[i];
+                    var City = place.vicinity.split(",")
+                    City = City[City.length - 1].trim();
+                    var Latitude = place.geometry.location.lat();
+                    var Longitude = place.geometry.location.lng();
+                    $("#NearByPlaces").append("<a href='#!' class='padding12px d-flex linkactive alignv sendLocation' Address='" + place.vicinity + "' PlaceName='" + place.name + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+
+                                "<div class='hw40px40px circle bged mr8px d-flex alignv justc'>" +
+                                    "<img src='" + place.icon + "' class='' height='25' width='25'>" +
+                                "</div>" +
+                                "<span class='c_black f17px'>" + place.name + "</span>" +
+
+                            "</a>");
+                    //$("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' cityname='" + City + "' PlaceName='" + place.name + "' Address='" + place.vicinity + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+                    //        "<img src='" + place.icon + "' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+                    //        "<div class='fg1 ml5px'>" +
+                    //            "<div class='c_black '>" + place.name + "</div>" +
+                    //            "<div class='c_ccc f13px'>" + place.vicinity + "</div>" +
+                    //            //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+                    //        "</div>" +
+                    //    "</a>")
+
+                    //createMarker(results[i]);
+                }
+            }
+        }
+
+        function crm_feed_remove_searchResults(SearchID) {
+            $.ajax({
+                type: "GET",
+                url: "/workplace/crm_feed_remove_searchResults",
+                data: { SearchID: SearchID },
+                async: false,
+                success: function (response) {
+
+                }
+            })
+        }
+        $(document).on("click", ".SelectSharePostToEntities", function () {
+            var ParticipantTypeID = $(this).attr("ParticipantTypeID");
+            var ParticipantName = $(this).attr("ParticipantName");
+            var From = $(this).attr("From");
+            var FeedID = $("#SharePost").attr("FeedID");
+            if (From == "Privacy") {
+                $("a[href='#Destination']").html(ParticipantName);
+            }
+            else {
+                var FeedObjectType = $(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedObjectType");
+                if (FeedObjectType == "Video Clip") {
+                    $("#SharePostImg").addClass("hide-im");
+                    $("#SharePostvideo").removeClass("hide-im");
+                    $("#SharePostvideo").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ObjectTypeSrc"));
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "Picture") {
+                    $("#SharePostImg").removeClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $("#SharePostImg").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ObjectTypeSrc"));
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "Text") {
+                    $("#SharePostImg").addClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "JSON") {
+                    $("#SharePostImg").removeClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $("#SharePostImg").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ApplicationLogo"));
+                    $(".SharePostTitle").html("");
+                }
+            }
+            GetAllSharePostToEntities(ParticipantTypeID, ParticipantName, From);
+        });
+        function GetAllSharePostToEntities(ParticipantTypeID, ShareToPostHeader, From) {
+            $.ajax({
+                type: "GET",
+                url: "/workplace/GetSharePostToEntities",
+                data: { ParticipantTypeID: ParticipantTypeID, Type: From },
+                async: false,
+                success: function (response) {
+                    if (From == "Share") {
+                        $("#ShareToEntity").html(response);
+                    }
+                    else {
+                        $("#SharePostToEntities").html(response);
+                        $("#ShareToPostHeader").html(ShareToPostHeader);
+                    }
+
+
+
+                }
+            })
+        }
+        $(document).on("change", ".FriendsExcept", function () {
+            if ($(".FriendsExcept:checked").length > 0) {
+                $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>people</i> Friends; except:" + $($(".FriendsExcept:checked")[0]).attr("fname"));
+                $(".SpecificFriends").removeAttr("checked");
+                $(".SpecificFriends").prop("checked", false);
+                $(".CustomList").removeAttr("checked");
+                $(".CustomList").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='5']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+
+        });
+        $(document).on("change", ".SpecificFriends", function () {
+            if ($(".SpecificFriends:checked").length > 0) {
+                if ($(".SpecificFriends:checked").length == 1) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname"));
+                }
+                else if ($(".SpecificFriends:checked").length == 2) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname") + " and " + $($(".SpecificFriends:checked")[1]).attr("fname"));
+                }
+                else if ($(".SpecificFriends:checked").length > 2) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname") + " and " + $($(".SpecificFriends:checked")[1]).attr("fname"));
+                }
+                $(".CustomList").removeAttr("checked");
+                $(".CustomList").prop("checked", false);
+                $(".FriendsExcept").removeAttr("checked");
+                $(".FriendsExcept").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='6']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+
+        });
+        $(document).on("change", ".CustomList", function () {
+            if ($(".CustomList:checked").length > 0) {
+                $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>people</i> Custom List");
+                $(".FriendsExcept").removeAttr("checked");
+                $(".FriendsExcept").prop("checked", false);
+                $(".SpecificFriends").removeAttr("checked");
+                $(".SpecificFriends").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='8']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+        });
+        $(document).on("change", ".ShareGroupPrivacyType", function () {
+            $(".ShareGroupPrivacyType").removeAttr("checked");
+            $(this).attr("checked", true);
+        });
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || 0;
+            }
+        }
+        $(document).ready(function () {
+            $(".pageloader").addClass("showloader");
+            setTimeout(function () {
+                $(".pageloader").removeClass("showloader");
+                $("#allfeeds").attr("style", "display:block!important");
+                $("body").attr("style", "overflow:scroll");
+            }, 3000)
+        });
+        $(document).on("click", "#backtohome", function () {
+            var backurl = urlParam("backpage");
+            $(".pageloader").addClass("showloader");
+            var inputlength = $(".SearchID").length;
+            var SearchID = $(".SearchID")[inputlength - 1];
+
+            SearchID = $(SearchID).val();
+            crm_feed_remove_searchResults(SearchID);
+            if (backurl != '' && backurl!=null) {
+                window.location.href = backurl.replace(/~/g, "&").replace(/!/g, "&");
+            }
+            else
+            {
+                window.location.href = "/workplace/Index";
+            }
+            
+        });
+        $(document).on("click", ".gotoEdituser", function () {
+            var inputlength = $(".SearchID").length;
+            var SearchID = $(".SearchID")[inputlength - 1];
+
+            SearchID = $(SearchID).val();
+            crm_feed_remove_searchResults(SearchID);
+            window.location.href = "https://m.oxyzenhomes.com/Web/Edit_User_Profile?ContactID=" + urlParam("Contact_ID") + "&WebsiteID=9&PrevPage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+            //window.location.href = "/workplace/User_Edit_Profile?ContactID=" + urlParam("Contact_ID") + "&backpage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+        })
+        //$(document).on("click", ".gotofeedsgroup", function () {
+        //    var FeedChannelID = $(this).attr("FeedChannelID");
+        //    $(".pageloader").addClass("showloader");
+        //    var inputlength = $(".SearchID").length;
+        //    var SearchID = $(".SearchID")[inputlength - 1];
+
+        //    SearchID = $(SearchID).val();
+        //    crm_feed_remove_searchResults(SearchID);
+        //    //window.location.href = "/workplace/Feeds_Groups?FeedChannelID=" + FeedChannelID + "&backpage=" + window.location.href;
+        //    window.location.href = "/workplace/Post_Feed?FeedChannelID=" + FeedChannelID + "&Page=Profile&ContactID=" + urlParam("Contact_ID") + "&backpage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+        //});
+    </script>
+</head>
+<body class="darkgray" ng-app="Index" ng-controller="GroupChannel">
+    <input type="hidden" id="Applicant_IDoffreinds" value="@CustomerAppId" full_name="@logininfo[0].name" />
+    <input type="hidden" id="user_FeedChannelID" value="@logininfo[0].FeedChannelID" />
+    <input type="hidden" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <input type="hidden" id="Latitude" value="@logininfo[0].Latitude" />
+    <input type="hidden" id="Longitude" value="@logininfo[0].Longitude" />
+    <input type="hidden" id="user_address" value="@logininfo[0].Address" />
+    <div class="pageloader showloader"></div>
+    <div id="map"></div>
+    <header class="pageheader">
+        @*<a id="backtohome" class="goback"><i class="fa fa-arrow-left"></i></a>*@
+        <a id="backtohomefromiframe" style="display:none;" class="goback"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">
+            <div class="searchbar">
+                <input type="text" placeholder="search"><i class="material-icons searchicon">search</i>
+            </div>
+        </div>
+
+    </header>
+
+    <div class="user-profile-sec bgfff">
+     
+        @if (Model.DisplayMode == "Edit")
+        {
+            @*@Html.Partial("_LoginUserProfilePartial", Model)*@
+        }
+        else
+        {
+            @*@Html.Partial("_FriendProfilePartial", Model)*@
+
+        }
+    </div>
+    @if (Model._Feed_Channel_List1._Feed_Channel_List_Created.Count > 0)
+    {
+        <div class="row bgfff mtb10px SinglePage">
+            <div class="col s12 fz19px "> Groups</div>
+
+            <div class="col s12 c_5f"><span>@Model._Feed_Channel_List1._Feed_Channel_List_Created.Count</span> Groups</div>
+
+            <div class="slideritem  mlr12px_div user_select_none_div swipe-me">
+                @if (Model._Feed_Channel_List1._Feed_Channel_List_Created.Count > 0)
+                {
+                    foreach (var item in Model._Feed_Channel_List1._Feed_Channel_List_Created)
+                    {
+                <div class="mw110px">
+                    <div class="card overflow_hidden">
+                        <a class="c_black block" zm="card">
+                            <div class="card-image">
+                                @if (item.FeedChannelTitle != "")
+                                        {
+                                        <img src="@item.FeedChannelLogo" alt_firstleter="@item.FeedChannelTitle.Trim().Substring(0,1)" height="110px">
+
+                                        }
+                                        else
+                                        {
+                                        <img src="@item.FeedChannelLogo" alt_firstleter="G" height="110px">
+                                        }
+
+                            </div>
+                            <div class="card-content padding5px-im">
+                                <p class="text_ellipse">@item.FeedChannelTitle</p>
+                                @*<p class="c_5f"><span>@item.Members</span> Members</p>*@
+
+                            </div>
+                        </a>
+                        <div class="center-align"> <a  class="waves-effect waves-light btn-small oxyprimarybtn borderbtn mtb8px JoinGroup" from="Suggested" FeedChannelID="@item.FeedChannel_ID" btntype="Join" page="profile" tgclass="borderbtn">Join</a></div>
+                    </div>
+                </div>
+                    }
+                }
+
+
+
+
+            </div>
+
+
+
+
+        </div>
+    }
+
+    @if (Model.DisplayMode == "Edit")
+    {
+        <div class="mt8px">
+            <div class="row nomarginlr mt10px-only mzero bgfff">
+
+                <div class="col s12">
+                    <div class="d-flex mt5">
+                        <div class="bold_ex fz19px fg1">Posts</div>
+                        <a href="#filterpostupload" class="modal-trigger grey lighten-4 c_black brds5px mw35px d-flex point-center waves-effect"><i class="fa fa-sliders"></i></a>
+                        <a href="#filterpostupload_settings" class="modal-trigger grey lighten-4 c_black brds5px mlr8px mw35px d-flex point-center waves-effect"><i class="fa fa-cog"></i></a>
+                    </div>
+                </div>
+                <div class="col s12">
+                    <div class="d-flex alignv padding12pxtb">
+                        @if (logininfo.Count > 0)
+                        {
+                            if (logininfo[0].name != "")
+                            {
+                                <a href="#userprofile" class="modal-trigger"> <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0, 1)" height="50" width="50" class="vam circle border1pxf1  coversize"></a>
+                            }
+                            else
+                            {
+                                <a href="#userprofile" class="modal-trigger"> <img src="@logininfo[0].image" height="50" width="50" class="vam circle border1pxf1  coversize"></a>
+                            }
+
+                        }
+                        <a  class="c_black ml10px fg1 f17px gotofeedsgroup" FeedChannelID="0" full_name="" Profile="Profile"> Write something here...</a>
+                    </div>
+                </div>
+                <div class="col s12  bordertop_ccc bottomborder_ccc paddingno">
+                    <div class="d-flex ">
+                        <a  class="linkwithfontsizeicon col s4  center-align mzero paddingtb8pxlr0"> <i class="fa fa-video-camera fzicon c_red" aria-hidden="true"></i>Live</a>
+
+
+                        <a  class="linkwithfontsizeicon col s4 center-align mzero paddingtb8pxlr0 brdslr1pxccc fileuploadbtn"> <i class="fa fa-picture-o fzicon c_lightgreen" aria-hidden="true"></i><input type="file" id="SendToPost" multiple="" accept="image/*">Photo</a>
+
+
+                        <a href="#cratelife_event_userprofile" class="linkwithfontsizeicon col s4 center-align mzero modal-trigger paddingtb8pxlr0" profile="Profile" checkin="checkin">
+                            <i class="fa fa-calendar-check-o   fzicon c_blue" aria-hidden="true"></i> Life Events
+                        </a>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class="row mtb8px bgfff SinglePage">
+                <div class="col s12 padding8pxtblr0 ">
+                    <div class="shadow_none_btn_all slideritem  mlr8px_a scrollsnap_c_a padding5pxtb padding12pxtb activelink_all">
+                        <a href="#useruploadphoto_userprofile" class="squarebox bgccc modal-trigger c_black bold getAllFriends" zms><i class="fa fa-picture-o mr5px"></i>  Photo</a>
+                        <a href="#lifeevents_userprofile" class="squarebox bgccc modal-trigger c_black bold GetAllLifeEventFeeds" zms><i class="fa fa-star mr5px"></i> Life Events</a>
+
+                        <a  class="grapevinemusic_modal_btn squarebox bgccc c_black bold goformusicpage" zms><i class="fa fa-music mr5px"></i> Music</a>
+                        <a href="#index_saved_item" class="grapevinemusic_modal_btn squarebox bgccc modal-trigger c_black bold" zms><i class="fa fa-bookmark mr5px"></i> Saved item</a>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="fixbackdrop"></div>
+
+
+
+        </div>
+
+    }
+    else
+    {
+        if (Model._FriendUser_detail.ICanPost > 0)
+        {
+            <div class="show_not_with_another">
+                <div class="row nomarginlr mt10px-only mzero bgfff">
+                    <div class="col s12 fz19px "> Post</div>
+                    <div class="col s12">
+                        <div class="d-flex alignv padding12pxtb">
+                            @if (logininfo.Count > 0)
+                    {
+                        if (logininfo[0].name != "")
+                        {
+                                    <a href="#userprofile" class="modal-trigger"> <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0, 1)" height="50" width="50" class="vam circle border1pxf1  coversize"></a>
+                                }
+                                else
+                                {
+                                    <a href="#userprofile" class="modal-trigger"> <img src="@logininfo[0].image" height="50" width="50" class="vam circle border1pxf1  coversize"></a>
+                                }
+
+                            }
+                            <a  class="c_black ml10px fg1 f17px gotofeedsgroup" FeedChannelID="@Model._FriendUser_detail.FeedChannelID" full_name="@Model._FriendUser_detail.full_name" Profile="Profile"> Write something to @Model._FriendUser_detail.full_name...</a>
+                        </div>
+                    </div>
+                    <div class="col s12  bordertop_ccc bottomborder_ccc paddingno">
+                        <div class="d-flex ">
+                            <a  class="linkwithfontsizeicon col s6  center-align mzero paddingtb8pxlr0"> <i class="fa fa-video-camera fzicon c_red" aria-hidden="true"></i>Live</a>
+
+
+                            <a  class="linkwithfontsizeicon col s6 center-align mzero paddingtb8pxlr0 brdslr1pxccc"> <i class="fa fa-picture-o fzicon c_lightgreen" aria-hidden="true"></i><input type="file" id="SendToPost" multiple style="opacity: 0; width: 32%; position: absolute;" accept="image/*">Photo</a>
+
+
+                            @*<a  class="linkwithfontsizeicon  center-align mzero"> <i class="fa fa-calendar-check-o fzicon c_blue" aria-hidden="true"></i>Life Event</a>*@
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <div class="row mtb8px bgfff SinglePage">
+                    <div class="col s12 padding8pxtblr0 ">
+                        <div class="shadow_none_btn_all slideritem  mlr8px_a scrollsnap_c_a padding5pxtb padding12pxtb activelink_all">
+                            <a href="#useruploadphoto_userprofile" class="squarebox bgccc modal-trigger c_black bold getAllFriends" zms><i class="fa fa-picture-o mr5px"></i>  Photo</a>
+                            <a href="#lifeevents_userprofile" class="squarebox bgccc modal-trigger c_black bold" zms><i class="fa fa-star mr5px"></i> Life Events</a>
+
+                            <a  class="grapevinemusic_modal_btn squarebox bgccc modal-trigger c_black bold goformusicpage" zms><i class="fa fa-music mr5px"></i> Music</a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="fixbackdrop"></div>
+
+
+
+            </div>
+        }
+    }
+   
+
+    <div id="allfeeds">
+        @Html.Partial("_AllFeeds", Model._Feed_Channel_List)
+    </div>
+
+    <div class="fixbackdrop"></div>
+
+    <!-- ,,,,,,,,,,,,,,,,modals -->
+   
+
+    
+
+    
+
+    @Html.Partial("_ChatMessagePartial", Model._Feed_Channel_List)
+   
+    
+
+
+
+
+    <iframe name="noaction"></iframe>
+</body>
+</html>
+

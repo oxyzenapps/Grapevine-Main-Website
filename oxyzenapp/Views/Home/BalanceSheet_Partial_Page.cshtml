@@ -1,0 +1,142 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+
+@model VaucherPrint
+<div class="trial-balance-cover" style="font-family: sans-serif;font-size: 14px;max-width: 850px;margin: 0 auto;white-space: nowrap;">
+    <div style="display: flex;justify-content: center;margin-bottom: 15px;font-family: sans-serif;font-size: 14px;white-space: nowrap;">
+        <div style="max-width: 220px;font-family: sans-serif;font-size: 14px;white-space: nowrap;">
+            <div style="text-align: center;margin-bottom: 0;font-size: 16px;font-family: sans-serif;white-space: nowrap;">@Model.EntityFeedChannel</div>
+            <div style="text-align: center;margin-top: 4px;margin-bottom: 0;font-family: sans-serif;font-size: 14px;white-space: nowrap;"><span style="font-family: sans-serif;font-size: 14px;white-space: nowrap"></span></div>
+            <div style="font-size: 16px;text-align: center;border-top: 1px solid rgb(0 0 0 / 0.3);padding-top: 10px;margin-bottom: 0;margin-top: 2px;font-family: sans-serif;white-space: nowrap;">Balance Sheet</div>
+            <div style="text-align: center;margin-top: 1px;font-family: sans-serif;font-size: 14px;white-space: nowrap;">as at @Model.ToDate</div>
+        </div>
+    </div>
+    <div style="display:flex;">
+        <div style="flex:0 0 100%">
+
+
+            <table style="border-collapse: collapse;width: 100%;white-space: nowrap;height:100%;" class="paddingtdth_intial">
+                <tbody>
+                    <tr>
+                        <td style="border-right: 1px solid #000;padding:0;vertical-align:top;width:50%;" colspan="3">
+                            <table style="border-collapse: collapse;width: 100%;white-space: nowrap;">
+                                <thead style="white-space: nowrap;">
+                                    <tr style="white-space: nowrap;border:none;">
+                                        <th style="border-top: 1px solid #000;border-bottom: 1px solid #000;letter-spacing: 3px;padding-top: 3px;padding-bottom: 3px;text-align: left;padding-left: 15px;white-space: nowrap;">Liabilities</th>
+                                        <th colspan="2" style="border-top: 1px solid #000;border-bottom: 1px solid #000;text-align: center;padding-top: 3px;padding-bottom: 3px;white-space: nowrap;"> <span style="font-weight: 400;white-space: nowrap;">as at @Model.ToDate</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody style="white-space: nowrap;">
+                                    @foreach (var level1 in Model.BalanceList)
+                                    {
+                                        if (@level1.AccountGroupTypeNumber == "01")
+                                        {
+                                    <tr style="white-space: nowrap;border:none;">
+                                        @if (@level1.GroupOrAccount == "Group")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right:5px;font-weight:400"><b style="white-space: nowrap;">@level1.AccountGroupDescription</b></td>
+                                        }
+                                        else if (@level1.GroupOrAccount == "Account" && @level1.Title == "")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 5px;font-weight:400"><i>@level1.AccountHeadDescription</i></td>
+                                        }
+                                        else if (@level1.GroupOrAccount == "Account" && @level1.Title != "")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 5px;font-weight:400"><i>@level1.Title</i></td>
+                                        }
+                                        <td style="white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 15px;"></td>
+                                        @if (@level1.GroupOrAccount == "Account" && @level1.Title != "")
+                                        {
+
+                                            <td style="text-align: right;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;font-weight:400">@level1.FormattedBalance</td>
+                                        }
+                                        else
+                                        {
+                                            <td style="text-align: right;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;font-weight:400"><b style="white-space: nowrap;">@level1.FormattedBalance</b></td>
+                                        }
+                                    </tr>
+                                        }
+                                    }
+                                    @if (@Model.ProfitLossAmount < 0)
+                                    {
+                                        <tr style="white-space: nowrap;border:none;">
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left: 5px;padding-right: 5px;font-weight:400"><b><i>Accumulated Profit & Loss </i></b></td>
+                                            <td style="white-space: nowrap;padding-left: 25px;padding-right: 5px;"></td>
+                                            <td style="text-align: left;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left: 20px;font-weight:400"><b>@Model.FormattedProfitLoss @Model.FormattedAmountDirection</b></td>
+                                        </tr>
+                                    }                                   
+                                </tbody>
+                            </table>
+                        </td>
+                        <td style="padding:0;vertical-align:top;width:50%;" colspan="3">
+                            <table style="border-collapse: collapse;width: 100%;white-space: nowrap;">
+                                <thead style="white-space: nowrap;">
+                                    <tr style="white-space: nowrap;border:none;">
+                                        <th style="border-top: 1px solid #000;border-bottom: 1px solid #000;letter-spacing: 3px;padding-top: 3px;padding-bottom: 3px;text-align: left;padding-left: 15px;white-space: nowrap;">Assets</th>
+                                        <th colspan="2" style="border-top: 1px solid #000;border-bottom: 1px solid #000;text-align: center;padding-top: 3px;padding-bottom: 3px;white-space: nowrap;"> <span style="font-weight: 400;white-space: nowrap;">as at @Model.ToDate</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody style="white-space: nowrap;">
+                                    @foreach (var level1 in Model.BalanceList)
+                                    {
+                                        if (@level1.AccountGroupTypeNumber == "02")
+                                        {
+                                    <tr style="white-space: nowrap;border:none;">
+                                        @if (@level1.GroupOrAccount == "Group")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 5px;font-weight:400"><b style="white-space: nowrap;">@level1.AccountGroupDescription</b></td>
+                                        }
+                                        else if (@level1.GroupOrAccount == "Account" && @level1.Title == "")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 5px;font-weight:400"><i>@level1.AccountHeadDescription</i></td>
+                                        }
+                                        else if (@level1.GroupOrAccount == "Account" && @level1.Title != "")
+                                        {
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;padding-right: 5px;font-weight:400"><i>@level1.Title</i></td>
+                                        }
+                                        <td style="white-space: nowrap;padding-left: 5px;padding-right: 5px;"></td>
+
+                                        @if (@level1.GroupOrAccount == "Account" && @level1.Title != "")
+                                        {
+
+                                            <td style="text-align: right;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;font-weight:400">@level1.FormattedBalance</td>
+                                        }
+                                        else
+                                        {
+                                            <td style="text-align: right;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left:@level1.TreeLevel@level1.Type;font-weight:400"><b style="white-space: nowrap;">@level1.FormattedBalance</b></td>
+                                        }
+                                    </tr>
+                                        }
+                                       }
+                                    @if (@Model.ProfitLossAmount > 0)
+                                    {
+                                        <tr style="white-space: nowrap;border:none;">
+                                            <td style="font-size: 15px;white-space: nowrap;padding-left: 5px;padding-right: 5px;font-weight:400"><b><i>Accumulated Profit & Loss </i></b></td>
+                                            <td style="white-space: nowrap;padding-left: 25px;padding-right: 5px;"></td>
+                                            <td style="text-align: left;padding-right: 15px;font-size: 15px;white-space: nowrap;padding-left: 20px;font-weight:400"><b>@Model.FormattedProfitLoss @Model.FormattedAmountDirection</b></td>
+                                        </tr>
+                                    }                                                                                                                                                    
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+
+                    <tr>
+                        <td style="letter-spacing: 3px; border-top: 1px solid #000; border-bottom: 1px solid #000; padding-bottom: 5px; font-size: 15px; white-space: nowrap; padding-left: 5px; padding-right: 5px; font-weight: 400; font-weight: 400 "><b>Total</b></td>
+                        <td style="border-top: 1px solid #000;border-bottom: 1px solid #000;padding-bottom: 5px;white-space: nowrap;padding-left: 5px;padding-right: 5px;"></td>
+                        <td style="text-align: right; border-right: 1px solid #000; border-bottom: 1px solid #000; border-top: 1px solid #000; padding-top: 5px; padding-bottom: 5px; font-size: 15px; padding-right: 30px; white-space: nowrap; padding-left: 5px; font-weight: 400"><b>@Model.LiabilitiesTotal</b></td>
+
+                        <td style="letter-spacing: 3px; border-top: 1px solid #000; border-bottom: 1px solid #000; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; font-size: 15px; white-space: nowrap; padding-right: 5px; font-weight: 400"><b>Total</b></td>
+                        <td style="border-top: 1px solid #000;border-bottom: 1px solid #000;padding-bottom: 5px;white-space: nowrap;padding-left: 5px;padding-right: 5px;"></td>
+                        <td style="text-align: right; border-top: 1px solid #000; border-bottom: 1px solid #000; padding-bottom: 5px; font-size: 15px; white-space: nowrap; padding-left: 5px; padding-right: 30px; font-weight: 400"><b>@Model.AssetsTotal</b></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+    </div>
+</div>

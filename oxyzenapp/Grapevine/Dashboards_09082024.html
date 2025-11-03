@@ -1,0 +1,520 @@
+﻿
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboards</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css_pirkhar.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    <link href="https://vjs.zencdn.net/7.8.4/video-js.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/dev-new.css" rel="stylesheet" />
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script src="https://vjs.zencdn.net/ie8/1.1.2/videojs-ie8.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+
+        .leftPanel {
+            padding: 0px 0px 0px 14px;
+            width: 20% !important;
+            border: 1px solid black;
+            border-radius: 15px;
+        }
+
+        .righPanel {
+            width: 80% !important;
+            border: 1px solid black;
+            border-radius:15px;
+        }
+        .previewTitle {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            
+        }
+        a[href='http://www.amcharts.com']{
+            display:none !important;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="Dashboard" ng-controller="DashboardController">
+
+
+        <div class="d-flex flex_col h100vh w100 lightgray overflow_auto">
+            <div class="fg1">
+                <div class="stickytop mb10px z-depth-1">
+                    <header class="pageheader white borderbottom1pxed">
+                        <a href="#ConfirmExits" class="modal-trigger  goback modal-close gobackPageIframe"><i class="fa fa-arrow-left"></i></a>
+                        <div class="flexgrow1 hide">  Dashboards </div>
+                        <div class="fg1"></div>
+
+                    </header>
+                    <ul class="tabs OnDomLoad" id="MainTabs">
+                        <li class="tab"><a href="#CreateLayouts" ng-click="insert_update_Dashboard_Layout('Get')" class="active">Layout</a></li>
+                        <li class="tab"><a href="#CreateLayoutParameter" class=""></a></li>
+                        <li class="tab"><a href="#presale_Messages" ng-click="GetMesssage()"></a></li>
+                        <li class="tab"><a href="#presale_site_visits" ng-click="Lead_Activity_View(false,'AST-8,AST-9','','Site Visit')"></a></li>
+                        <li class="tab"><a href="#presale_quotes" ng-click="GetAllQuotes('')"></a></li>
+                        <li class="tab"><a href="#presale_leads" class="WonProjects" ng-click="GetProjectsOnStatus('#058514')"></a></li>
+                        <li class="tab"><a href="#channel_partner_leads" ng-click="clear_CP();GetChannelPartners('1','1')"></a></li>
+                        <li class="tab"><a href="#presale_list" ng-click="ShowLists(1,10)"></a></li>
+                        <li class="tab"><a href="#drip_campaings" ng-click="GetDripCampaign()"></a></li>
+                    </ul>
+                </div>
+
+                <div class="fg1">
+                    <div class="d-none crmTabs" tabType="Layouts" id="CreateLayouts">
+                        <div class="d-flex row">
+                            <div class="col m8 s12 paddingno mauto">
+                                <div class="row mlr0px">
+                                    <div class="col s12 white">
+                                        <div class="d-flex alignv paddingtb10px mb10px">
+                                            <div class="searchbar flex_dir_unset  brds30px    border_none grey lighten-4">
+                                                <input type="text" ng-model="main_model.txt_search_layout" class="txtSearchListName" placeholder="Search.." required="">
+                                                <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px c_nat_black">
+                                                    <i class="material-icons box25px f17px point-flex">close</i>
+                                                </a>
+                                            </div>
+                                            <a href="#CreateHTML" ng-click="Open_Create_Layouts_Forms('Add')"
+                                               class="padding5px modal-trigger ml10px mwfc whitespace_nowrap border1pxinherit blue lighten-5 blue-text brds5px  d-flex-inline alignv waves-effect  ">
+                                                <i class="material-icons mr5px f15px">add</i> New Layout
+                                            </a>
+                                        </div>
+                                        <main>
+                                            <section class="border1pxccc brds5px padding5px mb10px relative" ng-repeat="x in LayoutList | filter:main_model.txt_search_layout">
+                                                <!--<a href="#Layout_Items_Popup" ng-click="Open_Single_Layout()" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white"></a>-->
+                                                <a ng-click="Open_Single_Layout()" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white"></a>
+                                                <div class="d-flex alignv paddingbottom5px borderbottom1pxed">
+                                                    <div class="fg1  text_ellipse1lines bold4">{{x.layout_name}}</div>
+
+                                                    <a href="#CreateHTML" ng-click="Open_Create_Layouts_Forms('Edit')" class="modal-trigger circle ml5px box25px f17px mw25px waves-effect point-flex material-icons">edit</a>
+                                                    <a href="#!" ng-click="Open_Create_Layouts_Forms('Delete')" class="circle ml5px box25px f17px  mw25px waves-effect point-flex red-text material-icons">delete</a>
+                                                </div>
+
+                                            </section>
+
+                                        </main>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div id="Create_Layout_Parameter" class="modal right-sheet lightgray">
+            <div class="d-flex flex_col wh100">
+                <div class="stickytop z12 mb10px">
+                    <header class="pageheader white w100 borderbottom1pxed">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Parameters</div>
+                    </header>
+                </div>
+                <div class="fg1">
+                    <div class="d-flex row">
+                        <div class="col m8 s12 paddingno mauto">
+                            <div class="row mlr0px">
+                                <div class="col s12 white">
+                                    <div class="d-flex alignv paddingtb10px mb10px">
+                                        <div class="searchbar flex_dir_unset  brds30px    border_none grey lighten-4">
+                                            <input type="text" ng-model="main_model.txt_search_parameter" class="txtSearchListName" placeholder="Search.." required="">
+                                            <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px c_nat_black">
+                                                <i class="material-icons box25px f17px point-flex">close</i>
+                                            </a>
+                                        </div>
+                                        <a href="#Create_Parameter" ng-click="Open_Create_Parameters_Forms('Add')"
+                                           class="padding5px modal-trigger ml10px mwfc whitespace_nowrap border1pxinherit blue lighten-5 blue-text brds5px  d-flex-inline alignv waves-effect  ">
+                                            <i class="material-icons mr5px f15px">add</i> New Parameter
+                                        </a>
+                                    </div>
+                                    <main>
+                                        <section class="border1pxccc brds5px padding5px mb10px relative" ng-repeat="x in ParameterList | filter:main_model.txt_search_parameter">
+                                            <a href="#!" class="wh100 absolute topleft0px waves-effect waves-light-white"></a>
+                                            <div class="d-flex alignv paddingbottom5px borderbottom1pxed">
+                                                <div class="fg1  text_ellipse1lines bold4">{{x.parameter_name}}</div>
+
+                                                <a href="#Create_Parameter" ng-click="Open_Create_Parameters_Forms('Edit')" class="modal-trigger circle ml5px box25px f17px mw25px waves-effect point-flex material-icons">edit</a>
+                                                <a href="#!" ng-click="Open_Create_Parameters_Forms('Delete')" class="circle ml5px box25px f17px  mw25px waves-effect point-flex red-text material-icons">delete</a>
+                                            </div>
+
+                                        </section>
+
+                                    </main>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="Create_Parameter" class="modal right-sheet lightgray">
+            <div class="d-flex flex_col wh100">
+                <div class="stickytop z12 mb10px">
+                    <header class="pageheader white w100 borderbottom1pxed">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Add Parameters</div>
+                    </header>
+                </div>
+                <div class="fg1">
+                    <div class="wh100">
+                        <div class="d-flex flex_col wh100">
+                            <div class="fg1 overflow_auto">
+                                <div class="row d-flex">
+                                    <div class="col m8 s12 paddingno mauto">
+                                        <section class="white paddingtb10px mb10px">
+                                            <div class="row mb0-im mlr0px">
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Parameter Name</div>
+                                                    <input type="text" ng-model="parameter_model.parameter_name" placeholder="Enter Parameter Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stickybottom white z12 padding10px mb0-im">
+                                <a href="#!" class="btn d-block blue waves-effect waves-light modal-close" ng-click="insert_update_Layout_Parameters('Insert')">Submit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal right-sheet" id="CreateHTML">
+            <header class="pageheader white w100 borderbottom1pxed mb10px">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Create Dashboard Layout</div>
+            </header>
+            <div class="row white">
+                <div class="col s6 leftPanel h100vh ">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-6 paddinglr25px">
+                                <input class="form-control" placeholder="Layout Name" ng-model="html_model.layout_name" />
+                                <br />
+                                <div class="d-flex alignv padding10px overflow_auto w100-im scrollbaroff bottomborder_ccc">
+                                    <div class="fg1 center-align">
+                                        <div class="cr_toggle brds30px overflow_hidden">
+                                            <input type="radio" class="cr_input chkHTML" name="HTMLTab" chkType="Desktop_HTML" cr_input_addresspoint=".DesktopHTML" checked="checked">
+                                            <div class="cr_default padding5px10px"><div class="fg1 whitespace_nowrap">Desktop</div></div>
+                                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap bold4">Desktop</div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="fg1 center-align">
+                                        <div class="cr_toggle brds30px overflow_hidden">
+                                            <input type="radio" class="cr_input chkHTML" name="HTMLTab" chkType="Mobile_HTML" cr_input_addresspoint=".MobileHTML">
+                                            <div class="cr_default padding5px10px"><div class="fg1 whitespace_nowrap">Mobile</div></div>
+                                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap bold4">Mobile</div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 ">
+
+                                <div class="d-flex padding10px white alignv float-right">
+                                    <button class="padding8px paddinglr20px modal-trigger center-align blue white-text brds5px waves-effect bold5" ng-click="PreviewHtml()">Preview</button>
+                                    <button class="padding8px paddinglr20px modal-trigger center-align blue white-text brds5px waves-effect bold5 ml20px" ng-click="insert_update_Dashboard_Layout('Insert')">Save</button>
+
+                                </div>
+
+                                <div class="DesktopHTML">
+                                    <div class="padding10px white">
+                                        <textarea class="h75vh" ng-model="html_model.desktop_html" placeholder="Desktop HTML"></textarea>
+                                    </div>
+                                </div>
+                                <div class="MobileHTML">
+                                    <div class="padding10px white">
+                                        <textarea class="h75vh" ng-model="html_model.mobile_html" placeholder="Mobile HTML"></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="col s6 righPanel h100vh">
+                    <div class="row">
+                        <div class="col-md-12 paddinglr25px">
+                            <div class="DesktopHTML">
+                                <div class="padding10px white">
+                                    <div id="Desktop_HTML"><span class="bold6 f30px grptype">Preview Screen</span></div>
+                                </div>
+                            </div>
+                            <div class="MobileHTML">
+                                <div class="padding10px white">
+                                    <div id="Mobile_HTML"><span class="bold7 f30px grptype">Preview Screen</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div id="Layout_Items_Popup" class="modal right-sheet bgfff">
+            <header class="pageheader white w100   mb10px    borderbottom1pxed">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Layout</div>
+            </header>
+            <div>
+                <section class="borderbottom1pxed f13px relative padding5px">
+                    <div class="border1pxccc mb10px brds5px padding5px">
+                        <a href="#Create_Layout_Parameter" ng-click="insert_update_Layout_Parameters('Get')" class="modal-trigger borderbottom1pxed d-flex black-text alignv paddingbottom5px">
+                            <div class="fg1 bold4">Layout Parameters</div>
+                            <div class="ml5px">
+                                <i class="modal-trigger material-icons blue-text ml5px">chevron_right</i>
+                            </div>
+                        </a>
+                        <a href="#Create_Layout_Elements" ng-click="insert_update_Layout_Elements('Get')" class="modal-trigger borderbottom1pxed d-flex black-text alignv paddingbottom5px">
+                            <div class="fg1 bold4">Layout Elements</div>
+                            <div class="ml5px">
+                                <i class="modal-trigger material-icons blue-text ml5px">chevron_right</i>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="Create_Layout_Elements" class="modal right-sheet lightgray">
+            <div class="d-flex flex_col wh100">
+                <div class="stickytop z12 mb10px">
+                    <header class="pageheader white w100 borderbottom1pxed">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Elements</div>
+                    </header>
+                </div>
+                <div class="fg1">
+                    <div class="d-flex row">
+                        <div class="col m8 s12 paddingno mauto">
+                            <div class="row mlr0px">
+                                <div class="col s12 white">
+                                    <div class="d-flex alignv paddingtb10px mb10px">
+                                        <div class="searchbar flex_dir_unset  brds30px    border_none grey lighten-4">
+                                            <input type="text" ng-model="main_model.txt_search_elements" class="txtSearchListName" placeholder="Search.." required="">
+                                            <a href="#!" class="box25px mw25px textclear circle waves-effect ml5px c_nat_black">
+                                                <i class="material-icons box25px f17px point-flex">close</i>
+                                            </a>
+                                        </div>
+                                        <a href="#Create_Elements" ng-click="Open_Create_Elements_Forms('Add')"
+                                           class="padding5px ml10px mwfc whitespace_nowrap border1pxinherit blue lighten-5 blue-text brds5px  d-flex-inline alignv waves-effect  ">
+                                            <i class="material-icons mr5px f15px">add</i> New Element
+                                        </a>
+                                    </div>
+                                    <main>
+                                        <section class="border1pxccc brds5px padding5px mb10px relative" ng-repeat="x in ElementsList | filter:main_model.txt_search_elements">
+                                            <a href="#!" class="wh100 absolute modal-trigger topleft0px waves-effect waves-light-white"></a>
+                                            <div class="d-flex alignv paddingbottom5px borderbottom1pxed">
+                                                <div class="fg1  text_ellipse1lines bold4">{{x.procedurename}}</div>
+
+                                                <a href="#Create_Elements" ng-click="Open_Create_Elements_Forms('Edit')" class="modal-trigger circle ml5px box25px f17px mw25px waves-effect point-flex material-icons">edit</a>
+                                                <a href="#!" ng-click="Open_Create_Elements_Forms('Delete')" class="circle ml5px box25px f17px  mw25px waves-effect point-flex red-text material-icons">delete</a>
+                                            </div>
+
+                                        </section>
+
+                                    </main>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="Create_Elements" class="modal right-sheet lightgray">
+            <div class="d-flex flex_col wh100">
+                <div class="stickytop z12 mb10px">
+                    <header class="pageheader white w100 borderbottom1pxed">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">Add Elements</div>
+                    </header>
+                </div>
+                <div class="fg1">
+                    <div class="wh100">
+                        <div class="d-flex flex_col wh100">
+                            <div class="fg1 overflow_auto">
+                                <div class="row d-flex">
+                                    <div class="col m8 s12 paddingno mauto">
+                                        <section class="white paddingtb10px mb10px">
+                                            <div class="row mb0-im mlr0px">
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Div ID</div>
+                                                    <input type="text" ng-model="element_model.divid" placeholder="Enter Div ID" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                </div>
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Graph Type</div>
+
+                                                    <div class="select-in-box mt10px">
+                                                        <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                                            <div class="select-in-data fg1 component_type_desc">Select</div>
+                                                            <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                                        </a>
+                                                        <select class="wrap-in-element updateleads_select" ng-model="element_model.graph_type_id">
+
+                                                            <option value="{{x.graph_type_id}}" ng-repeat="x in GraphTypeList">{{x.graph_type}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Graph Properties Json</div>
+                                                    <textarea class="h50vh" ng-model="element_model.graph_properties_json" placeholder="Graph Properties Json"></textarea>
+
+                                                </div>
+
+
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Procedure Name</div>
+                                                    <input type="text" ng-model="element_model.procedurename" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                </div>
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Parameter String</div>
+                                                    <input type="text" ng-model="element_model.parameter_string" placeholder="Enter Parameter String" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                </div>
+                                                <div class="input-field mb0-im col s12">
+                                                    <div class="f13px left-align bold blue-text text-oxy">Category Field Name</div>
+                                                    <input type="text" ng-model="element_model.category_field_name" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                </div>
+
+                                                <div class="col s12 paddingno">
+
+                                                    <div class="input-field mb0-im col s6">
+                                                        <div class="f13px left-align bold blue-text text-oxy">Column Name</div>
+                                                        <input type="text" ng-model="graph_detail.column_name" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                    </div>
+                                                    <div class="input-field mb0-im col s6">
+                                                        <div class="f13px left-align bold blue-text text-oxy">Bar Color</div>
+                                                        <input type="text" ng-model="graph_detail.bar_color" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                    </div>
+                                                    <div class="input-field mb0-im col s6">
+                                                        <div class="f13px left-align bold blue-text text-oxy">Bar Title</div>
+                                                        <input type="text" ng-model="graph_detail.bar_title" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                    </div>
+                                                    <div class="input-field mb0-im col s6">
+                                                        <div class="f13px left-align bold blue-text text-oxy">Text Field</div>
+                                                        <input type="text" ng-model="graph_detail.text_field" placeholder="Enter Procedure Name" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                    </div>
+                                                    <div class="input-field mb0-im col s12">
+                                                        <a href="#!" class="btn d-block blue waves-effect waves-light" ng-click="AddGraphDetails('')">Add</a>
+                                                    </div>
+                                                </div>
+                                                <div class="col s12" ng-if="Graph_Detail.length>0">
+                                                    <table>
+                                                        <tr style="font-weight:bold">
+                                                            <td>Column Name</td>
+                                                            <td>Bar Color</td>
+                                                            <td>Bar Title</td>
+                                                            <td>Text Field</td>
+                                                            <td>Action</td>
+                                                        </tr>
+                                                        <tr ng-repeat="x in Graph_Detail">
+                                                            <td>{{x.column_name}}</td>
+                                                            <td>{{x.bar_color}}</td>
+                                                            <td>{{x.bar_title}}</td>
+                                                            <td>{{x.text_field}}</td>
+                                                            <td><a class="material-icons" ng-click="RemoveGraphDetail()">delete</a></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+
+                                                <div class="col s12 paddingno">
+
+                                                    <div class="input-field mb0-im col s6">
+                                                        <div class="f13px left-align bold blue-text text-oxy">Parameter Value</div>
+                                                        <input type="text" ng-model="graph_detail.parameter_value" placeholder="Enter Parameter Value" class="relative f15px  mb0-im z1 shadow_none" required>
+                                                    </div>
+
+                                                    <div class="input-field mb0-im col s12">
+                                                        <a href="#!" class="btn d-block blue waves-effect waves-light" ng-click="AddParameterValue('')">Add</a>
+                                                    </div>
+                                                </div>
+                                                <div class="col s12" ng-if="Parameter_Value_Array.length>0">
+                                                    <table>
+                                                        <tr style="font-weight:bold">
+                                                            <td>Parameter Value</td>
+                                                            <td>Action</td>
+                                                        </tr>
+                                                        <tr ng-repeat="x in Parameter_Value_Array">
+                                                            <td>{{x.parameter_value}}</td>
+                                                            <td><a class="material-icons" ng-click="RemoveParmeterValue()">delete</a></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stickybottom white z12 padding10px mb0-im">
+                                <a href="#!" class="btn d-block blue waves-effect waves-light modal-close" ng-click="AddLayoutElements()">Submit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="DynamicDashboard" class="modal right-sheet">
+            <div class="d-flex flex_col wh100">
+                <div class="stickytop z12 mb10px">
+                    <header class="pageheader white w100 borderbottom1pxed">
+                        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1 text_ellipse1lines">{{Selected_Layout.layout_name}}</div>
+                    </header>
+                </div>
+                <div class="fg1">
+                    <div class="wh100">
+                        <div class="d-flex flex_col wh100" id="DashboardDiv">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script src="../js/Plugins/amcharts.js"></script>
+
+<script src="../js/Plugins/xy.js"></script>
+<script src="../js/Plugins/pie.js"></script>
+<script src="../js/Plugins/serial.js"></script>
+
+<script src="../Scripts/angular.js"></script>
+<script src="../workplace_resfile/js/angular.min.js"></script>
+<script src="../workplace_resfile/js/angular-filter.js"></script>
+<script src="../Scripts/angular-route.min.js"></script>
+<script src="../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/workplace_js.js"></script>
+<script src="../workplace_resfile/js/Dashboards.js"></script>

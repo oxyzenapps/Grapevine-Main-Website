@@ -1,0 +1,35 @@
+﻿@using OxyzenHomes.Models
+@model List<Project>
+@{
+    ViewBag.Title = "NewProject";
+    Layout = null;
+}
+
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px;">New Projects</h5>
+        <section class="center2 slider" style="height:auto;">
+@foreach (var item in Model)
+{
+            <div class="col-md-12">
+                <div class="projecttype1">
+                    <a  href="SingleProperty?Project_id=@item.Project_id&SimilarProperty=yes">
+                        @if (item.Exclusive_Rights == "YES")
+                        {
+                        <div class="featured-badge"><span>Exclusive</span></div>
+                        }
+                        <img src=@item.Project_Logo class="shadownew">
+                        <div class="infonew">
+                            <h3>@item.Name </h3>
+                            <small>@item.locality_name, @item.district_name</small>
+                            <h3>@Html.Raw(@item.Currency) @item.Price_Caption</h3>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+}
+        </section>
+    </div>
+</div>

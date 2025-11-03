@@ -1,0 +1,35 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+</head>
+<body>
+    <div>
+        @Html.Partial("~/Views/workplace/_CreateGrapevinePage.cshtml")
+        @*@Html.Partial("~/Views/workplace/_NearByPlacePopup.cshtml")*@
+        <div class="modal bottom-sheet brds0px bgfff mxhight100 h100vh" id="LocationSearchGooglePageIndep">
+            <div class="modal-content padddingno">
+                <header class="pageheader  bottomborder_ccc bgfff">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-close"></i></a>
+                    <div class="fg1">Search for Location</div>
+                </header>
+                <div class="row">
+                    <div class="col s12">
+                        <input type="text" id="GooglePageLocation" placeholder="Search for a neighborhood , city , region" class="borderbottom1pxed mtb8px SearchLocation_search">
+
+                        <div class="collection border_none c_light_black_a">
+                            <a class="collection-item SetGooglePageLocation" ng-repeat="x in location_search" PlaceType="{{x.PlaceType}}" PlaceName="{{x.PlaceName}}" CountryID="{{x.CountryID}}" StateID="{{x.StateID}}" CityID="{{x.CityID}}" RegionID="{{x.RegionID}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}} <span class="withdot_before">{{x.PlaceType}}</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

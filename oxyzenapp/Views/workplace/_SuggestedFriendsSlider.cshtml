@@ -1,0 +1,57 @@
+﻿
+        @if (Model._SuggestedFriends.Count > 0)
+        {
+            for (int i=0;i<Model._SuggestedFriends.Count;i++)
+            {
+                <div class="border1pxccc brds5px overflow-hidden" dompx_prop="min-width,margin-right" dompx_value="1.4,40"  ChannelID="@Model._SuggestedFriends[i].FeedChannel_ID" contactid="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID">
+                    <a href="#!" class="d-block gotoprofile" PageNo="@Model._SuggestedFriends[i].PageNo" ChannelID="@Model._SuggestedFriends[i].FeedChannel_ID" contactid="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID">
+                        <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" class="coversize w100 vam" dompx_prop="height" dompx_value="1.5">
+
+                        <div class="paddding5px12px">
+                            <div class="f17px bold_ex c_black text_ellipse1lines gotoprofile" contactid="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID">@Model._SuggestedFriends[i].FeedChannelTitle.Trim() </div>
+                            @if (Model._SuggestedFriends[i].MutualFriends != "0")
+                            {
+                                <div class="f15px c_light_black text_ellipse1lines">@Model._SuggestedFriends[i].MutualFriends Mutual Fiends </div>
+                            }
+                            else
+                            {
+                                <div class="f15px c_light_black text_ellipse1lines">No Mutual Fiends </div>
+                            }
+                            
+                            
+                        </div>
+                    </a>
+                    <div class="paddding5px12px d-flex alignv center-align">
+                        <a href="#!" class="padding8px brds5px waves-effect fg1 point-flex white-text blue  mr8px AddFriends" page="Index" ParticipantID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" ChannelID="@Model._SuggestedFriends[i].FeedChannel_ID"><i class="fa fa-user mr5px"></i> Add Friend</a>
+                        @*<a href="#!" class="padding10px brds5px waves-effect fg1 point-flex silver "> Remove</a>*@
+                        <a href="#teammessages" class="padding8px brds5px waves-effect fg1 point-flex white-text green    setUserMessageBox"  FeedChannelID="@Model._SuggestedFriends[i].FeedChannel_ID" feedchannellogo="@Model._SuggestedFriends[i].FeedChannelLogo" feedchanneltitle="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" feedchannelgroupid="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" ParticipantID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID">
+                            <canvas height="20" width="20" class="vam grpv-icons vam grpv-msg white mr5px">svg</canvas> Message
+                        </a>
+                    </div>
+                    <div class="paddding5px12px d-flex alignv  hide">
+                        <a class="waves-effect waves-light btn silver flexgrow1 CancelFriends" page="Index" ParticipantID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" ChannelID="@Model._SuggestedFriends[i].FeedChannel_ID">Cancel</a>
+                    </div>
+                </div>
+
+                if (Model._SuggestedFriends[i].PageNo == "1")
+                {
+                    <div class="border1pxccc brds5px overflow_hidden d-none animation_shining  grey lighten-4  addfriendloader" dompx_prop="min-width,margin-right" dompx_value="1.4,40">
+                        <div class="w100 grey lighten-3 point-flex" dompx_prop="height" dompx_value="1.5">
+                            <i class="fa fa-spinner fa-spin fa-2x grey-text"></i>
+                        </div>
+                        <div class="paddding5px12px">
+                            <div class="w100 grey lighten-3" dompx_prop="height" dompx_value="30"></div>
+                            <div class="w100 grey lighten-3 mt5" dompx_prop="height" dompx_value="40"></div>
+                        </div>
+                        <div class="paddding5px12px d-flex alignv center-align">
+                            <div dompx_prop="height " dompx_value="10" class="brds5px  grey lighten-3 fg1  mr8px"></div>
+                            <div dompx_prop="height" dompx_value="10" class="brds5px grey lighten-3 fg1"></div>
+                        </div>
+                    </div>
+                }
+            }
+        }
+        
+      
+
+    

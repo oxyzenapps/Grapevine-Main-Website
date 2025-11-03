@@ -1,0 +1,30 @@
+﻿@foreach (var stock in Model.VendorCategory)
+{
+    <div class="bordertop1pxed  upwardeffect">
+        <div class="padding5px black-text d-flex alignv">
+            <div class="crbox paddinglr5px-im d-flex-inline wauto cr_iconleft">
+                @if (stock.CheckBoxValue=="1")
+                {
+                    <input type="checkbox" name="xyz" class="SaveStockUnitValues" StockUnitName="@stock.StockUnitName" FeedListTagValueID="@stock.FeedListTagValueID" StockUnitID="@stock.StockUnitID" FeedListTagValue="@stock.FeedListTagValue" checked>
+                }
+                else
+                {
+                    <input type="checkbox" name="xyz"  class="SaveStockUnitValues"  StockUnitName="@stock.StockUnitName" FeedListTagValueID="@stock.FeedListTagValueID" StockUnitID="@stock.StockUnitID" FeedListTagValue="@stock.FeedListTagValue">
+                }
+
+                <div class="cr_content black-text-text f15px"></div>
+            </div>
+            <a class="bold fg1 padding5pxtb black-text" href="#!">@stock.StockUnitName</a>
+            <a href="#!" class="ml5px grey-text whitespace_nowrap text-darken-1 grpv_dropdown_btn GetBrandStkVarriants"  StockUnitName="@stock.StockUnitName" FeedListTagValueID="@stock.FeedListTagValueID" StockUnitID="@stock.StockUnitID" FeedListTagValue="@stock.FeedListTagValue">
+                <span class="mr5px">@stock.ActiveCount / @stock.TotalCount</span>
+                <i class="fa fa-chevron-down grpvdrp_arrow"></i>
+            </a>
+        </div>
+        <div class="bordertop1pxed white d-none  upwardeffect grpv_dropdown">
+            <div id="AllBrandStockVarriant-@stock.StockUnitID">
+              
+            </div>
+        </div>
+    </div>
+}
+

@@ -1,0 +1,144 @@
+﻿   <div class="borderbottom1pxed mb10px brds5px overflow_hidden relative white link-hover {{clientVisitDirectiveClasses}}" ng-repeat="x in LeadActivityList.Data  ">
+        <div>
+            <div class="d-flex alignv">
+                <div class="fg1 f15px green-text text-darken-1 bold_4_5 text_ellipse1lines paddinglr5px f12px"><i class="ng-binding">{{x.pname}}</i></div>
+                <a class="waves-effect d-flex  paddinglr5px brds5px green-text text-darken-1 bold4 "> <div class="text_ellipse1lines">{{x.source}}</div></a>
+            </div>
+
+            <div class="d-flex alignv">
+                <a href="#workteam_updateleads_change" style="color: {{x.leadstatus_color}} !important;" ng-click="Change_Lead_Status()" class="modal-trigger circle point-flex f10px box20px mw20px waves-effect mr5px  green-text text-darken-1 material-icons">
+                    circle
+                </a>
+
+                <div class="fg1 d-flex alignv">
+                    <a href="#workteam_updateleads_update" ng-click="Lead_For_Update()" class="text_ellipse1lines modal-trigger waves-effect f15px green-text text-darken-1 bold_4_5 text_ellipse1lines ng-binding">{{x.name}}</a>
+
+                </div>
+                <div class="d-flex alignv">
+                    <a href="#!" messagetype="Messages" feedchannelid="{{x.feedchannelid}}" class="gotofeedsgroup circle point-flex f17px box25px mw25px waves-effect ml2px"><canvas class="grpv-icons grpv-msg blue vam" height="15" width="15"></canvas></a>
+                    <a href="#workteam_leaduserinfo" ng-click="Get_Associate_Details();Open_Reassign_Form()" class="ml2px modal-trigger waves-effect brds5px whitespace_nowrap ng-binding">({{x.associate_abbr}})</a>
+                </div>
+
+                <div class="grey-text text-darken-4 ml5px f12px whitespace_nowrap"><i class="ng-binding">{{x.leaddate}}</i></div>
+                <a href="#leadmoreoption_{{x.activitythreadid}}" class="material-icons dropdown-trigger lead_dropdown circle point-flex f17px box25px mw25px waves-effect  ml5px grey-text text-darken-1">more_vert</a>
+                <ul class="dropdown-content wfc" id="leadmoreoption_{{x.activitythreadid}}">
+                    <li class="minhightunset"><a href="https://wa.me/{{x.mobile_country_code}}{{x.contact}}/?text=" class="d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap wfc"><i class="fa fa-whatsapp grey-text text-darken-1 mr5px f17px"></i> <div class="ng-binding"><span>{{x.mobile_country_code}}</span> {{x.contact}} </div></a></li>
+                    <li class="minhightunset"><a messagetype="Messages" feedchannelid="{{x.feedchannelid}}" class="gotofeedsgroup d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap wfc"><i><canvas class="grpv-icons grpv-msg grey  darken-1 vam" height="15" width="15"></canvas> </i><div>Grapevine Message </div></a></li>
+
+                </ul>
+
+
+            </div>
+            <div class="d-flex alignv grey ml5px lighten-5 row mzero">
+                <a href="mailto:{{x.email}}" class="waves-effect d-flex  paddinglr5px brds5px grey lighten-5 bold4 fg1"><i class="material-icons alignv_s  f12px mr2px">mail</i> <div class="text_ellipse1lines ng-binding">{{x.email}}</div></a>
+                <div class="col s6 paddinglr5px-im right-align whitespace_nowrap">
+                    <a href="intent://CallToLeadUser&amp;Mobile={{x.contact}}&amp;Associate_ID={{x.associate_contactid}}&amp;LeadThreadID={{x.leadthreadid}}&amp;FeedChannelID={{x.feedchannelid}}#Intent;scheme=https;" class="waves-effect d-flex paddinglr5px bold4 brds5px grey lighten-5"><i class="material-icons alignv_s  f12px mr2px">call</i> <span class="mr5px">{{x.mobile_country_code}}</span>  <div class="text_ellipse1lines ng-binding">{{x.contact}}</div></a>
+                </div>
+            </div>
+        </div>
+        <div singleonoff>
+            <div tg_on_off class="overflow_hidden">
+             
+                <div class="d-flex  relative row alignv borderbottom1pxed mzero padding5pxtb">
+                    <a href="#!" class="absolute-im wh100 waves-light-white topleft0px waves-effect tg_on_off singleonoff"></a>
+                    <div class="col s4 paddinglr5px-im">
+                        <a href="#crm_createactivity" ng-click="Open_Add_Activity_Form('Edit','Parent')" style="background-color:{{x.activitystatus_color}}!important" class="modal-trigger   point-flex-inline f13px waves-effect  white-text  paddinglr5px brds5px orange">
+                            {{x.activity_status}}
+
+                        </a>
+                        <a href="#!" ng-if="x.activitystatusid=='AS-1' && x.confirm_sts=='1'  && x.confirmed=='1'" class="point-flex-inline f8px waves-effect white-text paddinglr5px brds15px box20px center-align" style="background-color: #8bc34a!important;"><i class="material-icons alignv_s  f12px mr2px">done_all</i></a>
+                        <a href="#!" ng-if="x.activitystatusid=='AS-1' && x.confirm_sts=='1' && x.confirmed=='0'" class="point-flex-inline f8px waves-effect white-text paddinglr5px brds15px box20px center-align" style="background-color: #f44336!important;">?</a>
+                    </div>
+                    <div class="col s4 center-align  d-flex alignv paddinglr5px-im">
+                        <div class="d-flex-inline alignv">
+                            <img ng-src="{{x.subtypeimage}}" alt_firstleter="{{x.subtype_description.substring(0,1)}}" class="box15px-im circle vam mr5px">
+                            <div class="left-align f13px">{{x.subtype_description}}</div>
+                            <a href="#page2media_play_page" ng-if="x.mediacount>0" ng-click="getActivityMedia()" class="point-flex-inline f8px waves-effect white-text paddinglr5px brds15px box20px center-align modal-trigger"><i class="fa fa-play f15px vam blue-text"></i></a>
+                        </div>
+                    </div>
+                    <div class="col s5 right-align  paddinglr5px-im d-flex alignv">
+                        <a href="#!" ng-if="x.schedue==0" class="f13px black-text waves-effect paddinglr5px brds5px">{{x.activitydaterange.split('~')[0]}}</a>
+
+                        <a href="#activityschedule" ng-if="x.schedue==1" ng-click="Select_List_Activity('Schedule','Parent')" class="f13px  modal-trigger black-text waves-effect paddinglr5px brds5px">{{x.activitydaterange.split('~')[0]}} </a>
+
+                        <i class="material-icons blue-text ml5px f20px d-flex alignv just_fend relative z1 GetAllActivitiesOverThreadID" ng-click="crm_get_lead_activity_over_thread_id()" ActivityThreadID="{{x.activitythreadid}}">expand_more</i>
+                    </div>
+                </div>
+                <div class="upwardeffect off_switch">
+                    <a href="#activity_purposeoutcomes" ng-click="Select_List_Activity('Outcome','Parent')" class="d-block grey lighten-5 paddinglr5px f12px fc_inherit modal-trigger">
+                        <div class="d-flex fc_inherit waves-effect alignv  borderbottom1pxed paddingbottom5px bold4">  Outcome : {{x.outcome}}</div>
+                        <div class="d-flex fc_inherit waves-effect alignv mb5px bold4">  Purpose  : {{x.purpose}}  </div>
+                    </a>
+
+                    <div class="d-flex alignv grey lighten-5 padding5px">
+                        <div class="fg1 bold4 d-flex grey-text text-darken-3">
+                            <a href="#addtag_leads" ng-click="Open_Tag_Pop_WithFields(x.associatename,x.leadthreadid,'Activity Tag','Parent')" class="d-flex-inline mr10px modal-trigger black-text  grey lighten-3 alignv brds30px"><i class="fa-tag fa f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{x.thread_data_count}}</span></a>
+                            <a href="#activityreviews" ng-click="Select_List_Activity('Review','Parent')" class="d-flex-inline   mr10px modal-trigger  black-text grey lighten-3 alignv brds30px"><i class="fa fa-comment-o f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{x.thread_review_count}}</span></a>
+                            <a href="#Activity_ShortListed" ng-click="Select_List_Activity('','Parent');Get_Shortlisted_Items(x.leadthreadid,x.activitythreadid,'Parent')" class="d-flex-inline   mr10px modal-trigger  black-text grey lighten-3 alignv brds30px"><i class="fa fa-building-o f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{x.shortlisted_count}}</span></a>
+
+                        </div>
+
+                        <div class="d-flex-inline alignv">
+                            <img ng-src="{{x.associate_pic}}" alt_firstleter="{{x.associate_name.substring(0,1)}}" class="box25px circle vam mr5px">
+                            <div class="left-align">{{x.associate_name}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div tg_on_off class="overflow_hidden" ng-repeat="y in CRM_List_LeadThreadID_Activity" ng-if="y.leadthreadid==x.leadthreadid">
+              
+                <div class="d-flex  relative row alignv borderbottom1pxed mb0-im padding5pxtb">
+                    <a href="#!" class="absolute wh100 waves-light-white topleft0px waves-effect tg_on_off singleonoff"></a>
+                    <div class="col s4 paddinglr5px-im">
+                        <a href="#crm_createactivity" ng-click="Open_Add_Activity_Form('Edit','Child')" style="background-color:{{y.activitystatus_color}}!important" class="modal-trigger   point-flex-inline f13px waves-effect  white-text  paddinglr5px brds5px orange">
+                            {{y.activity_status}}
+
+                        </a>
+                        <a href="#!" ng-if="y.activitystatusid=='AS-1' && y.confirm_sts=='1'  && y.confirmed=='1'" class="point-flex-inline f8px waves-effect white-text paddinglr5px brds15px" style="background-color: #8bc34a!important;"><i class="material-icons alignv_s  f12px mr2px">done_all</i></a>
+                        <a href="#!" ng-if="y.activitystatusid=='AS-1' && y.confirm_sts=='1' && y.confirmed=='0'" class="point-flex-inline f8px waves-effect white-text paddinglr5px brds15px" style="background-color: #f44336!important;">?</a>
+                    </div>
+                    <div class="col s4 center-align  d-flex alignv paddinglr5px-im">
+                        <div class="d-flex-inline alignv">
+                            <img ng-src="{{y.subtypeimage}}" alt_firstleter="{{y.subtype_description.substring(0,1)}}" class="box25px circle vam mr5px">
+                            <div class="left-align f13px">{{y.subtype_description}}</div>
+                        </div>
+                    </div>
+                    <div class="col s4 right-align  paddinglr5px-im">
+                        <a href="#!" ng-if="y.schedue==0" class="f13px black-text waves-effect paddinglr5px brds5px">{{y.activitydaterange.split('~')[0]}}</a>
+
+                        <a href="#activityschedule" ng-if="y.schedue==1" ng-click="Select_List_Activity('Schedule','Child')" class="f13px  modal-trigger black-text waves-effect paddinglr5px brds5px">{{y.activitydaterange.split('~')[0]}} </a>
+                    </div>
+                    
+                </div>
+                <div class="upwardeffect off_switch">
+                    <a href="#activity_purposeoutcomes" ng-click="Select_List_Activity('Outcome','Child')" class="d-block grey lighten-5 paddinglr5px f12px fc_inherit modal-trigger">
+                        <div class="d-flex fc_inherit waves-effect alignv  borderbottom1pxed paddingbottom5px bold4">  Outcome : {{y.outcome}}</div>
+                        <div class="d-flex fc_inherit waves-effect alignv mb5px bold4">  Purpose  : {{y.purpose}}  </div>
+                    </a>
+
+                    <div class="d-flex alignv grey lighten-5 padding5px">
+                        <div class="fg1 bold4 d-flex grey-text text-darken-3">
+                            <a href="#addtag_leads" ng-click="Open_Tag_Pop_WithFields(y.associatename,y.leadthreadid,'Activity Tag','Child')" class="d-flex-inline mr10px modal-trigger black-text  grey lighten-3 alignv brds30px"><i class="fa-tag fa f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{y.thread_data_count}}</span></a>
+                            <a href="#activityreviews" ng-click="Select_List_Activity('Review','Child')" class="d-flex-inline   mr10px modal-trigger  black-text grey lighten-3 alignv brds30px"><i class="fa fa-comment-o f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{y.thread_review_count}}</span></a>
+                            <a href="#Activity_ShortListed" ng-click="Select_List_Activity('','Child');Get_Shortlisted_Items(y.leadthreadid,y.activitythreadid,'Child')" class="d-flex-inline   mr10px modal-trigger  black-text grey lighten-3 alignv brds30px"><i class="fa fa-building-o f13px ml5px"></i> <span class="paddinglr5px  mr5px">{{y.shortlisted_count}}</span></a>
+
+                        </div>
+
+                        <div class="d-flex-inline alignv">
+                            <img ng-src="{{y.associate_pic}}" alt_firstleter="{{y.associate_name.substring(0,1)}}" class="box25px circle vam mr5px">
+                            <div class="left-align">{{y.associate_name}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="" ng-if="LeadActivityList.Loading">
+<div class="grey lighten-3 mb10px animation_shining overflow_hidden"  ng-repeat="x in countLoop(3,0)" style="height:100px"></div>
+</div>
+<div class="point-flex padding20px grey-text  text-darken-2 h100per" ng-if="LeadActivityList.Data.length==0">
+    <div class="center-align">
+        <i class="material-icons f40px">tour</i>
+        <div class=" "> No Upcoming Client Visit </div>
+    </div>
+</div>

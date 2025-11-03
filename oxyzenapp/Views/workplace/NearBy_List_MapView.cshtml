@@ -1,0 +1,119 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPEhtml>
+<html>
+<head>
+    <title>Google Map</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div id="gmap_wrapper" style="height:400px; width:650px;">
+        <div id="gmap_canvas" style="height:100vh;width:100%"></div>
+    </div>
+</body>
+</html>
+
+
+<script type="text/javascript">
+  jQuery(function($) {
+    // Asynchronously load the googlemap API on webpage
+    var js = document.createElement('script');
+	 js.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&callback=initMap";
+
+    document.body.appendChild(js);
+});
+  function initMap()
+  {
+      var BannerView = 1;
+      var ListCatgeoryID = "3";
+      var MinRating = "";
+      var MinLikes = "";
+      var FeedChannelPageTypeID = "";
+      var Longitude='';
+      var Latitude='';
+      var RadiusinKm=2;
+      var SortOption = "1";
+    var gmap;
+    var bounds = new google.maps.LatLngBounds();
+    var mapOptions =
+    {
+        mapTypeId: 'roadmap'
+    };
+
+    // Display a google map on the web page
+    gmap = new google.maps.Map(document.getElementById("gmap_canvas"), mapOptions);
+    gmap.setTilt(45);
+
+      // Multiple location Markers
+    var myLocations = [];
+    var locationsval = [];
+    $.ajax({
+        type: "POST",
+        url: "/Home/Crm_get_feed_nearby",
+        data: { ListCatgeoryID: ListCatgeoryID, MinRating: MinRating, MinLikes: MinLikes, FeedChannelPageTypeID: FeedChannelPageTypeID, Longitude: Longitude, Latitude: Latitude, RadiusinKm: RadiusinKm, SortOption: SortOption, BannerView: BannerView },
+        success: function (Response) {
+            $.each(Response, function (i)
+            {
+                //locationsval = locationsval + [Response[i].PageName, parseFloat(Response[i].Latitude), parseFloat(Response[i].Longitude), Response[i].Place];
+                myLocations.push(Response[i].PageName, parseFloat(Response[i].Latitude), parseFloat(Response[i].Longitude), Response[i].Place);
+
+            });
+           // GetNearByMapView(myLocations);
+        }
+    });
+
+
+    //var myLocations = [
+    //    ['Oxyzen', 28.390710699999996, 79.45059559999999,'Bareilly, Uttar Pradesh 243122, India'],
+    //    ['OxyZen Digital State', 28.3913785,79.4491165, 'Near Phoenix Mall, Gaganvihar Colony']
+    //];
+
+
+    // Info Window Content
+    var infoPopupWindowContent = [];
+    var temp =''
+    for( i = 0; i < myLocations.length; i++ )
+{
+       temp = ['<div class="info_content OpenPageStore" myLocations="'+myLocations[i][0] +'">' + '<div style="display:flex;width:100%;    align-items: center"><img src="https://cdn.grapevine.work/grapevine.work/Page/Logo/93997_oxyzen logo (1).png" style="height:30px;width:30px;border-radius:50%; margin-right:8px"><h3>'+myLocations[i][0]+'</h3> </div>' + '<p>'+myLocations[i][3]+'</p>' + '</div>'];
+       infoPopupWindowContent.push(temp);
+
+  }
+    // Show multiple location markers on the google map
+    var infoPopupWindow = new google.maps.InfoWindow(), marker, i;
+
+    // generate the markers & place each one on the google map
+    for( i = 0; i < myLocations.length; i++ ) {
+        var position = new google.maps.LatLng(myLocations[i][1], myLocations[i][2]);
+        bounds.extend(position);
+        marker = new google.maps.Marker({
+            position: position,
+            map: gmap,
+            title: myLocations[i][0]
+        });
+
+        // Set each location marker to a infowindow
+        google.maps.event.addListener(marker, 'click', (function(marker, i) {
+            return function() {
+                infoPopupWindow.setContent(infoPopupWindowContent[i][0]);
+                infoPopupWindow.open(gmap, marker);
+            }
+        })(marker, i));
+        // Ot Fitting Automatically center the screen
+        gmap.fitBounds(bounds);
+    }
+    // Customize google map zoom level once fitBounds run
+    var boundsListener = google.maps.event.addListener((gmap), '', function(event) {
+        this.setZoom(12);
+        google.maps.event.removeListener(boundsListener);
+    });
+
+}
+   $(document).on("click", ".OpenPageStore", function ()
+   {
+   var mylocations=$(this).attr("mylocations");
+   alert(mylocations);
+   })
+
+</script>
+

@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Instagram API Demo</title>
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Instagram Integration</h1>
+
+    <div>
+        <button onclick="loginWithInstagram()">Login with Instagram</button>
+    </div>
+
+    <div id="userInfo" style="margin-top: 20px;"></div>
+
+    <hr />
+
+    <h3>Post an Image</h3>
+    <input type="text" id="imageUrl" placeholder="Image URL" />
+    <input type="text" id="caption" placeholder="Caption" />
+    <button onclick="postToInstagram()">Post</button>
+
+    <div id="responseMessage" style="margin-top: 20px;"></div>
+
+    <script>
+        const backendBase = 'http://localhost:58980/'; // Change to your backend URL
+        let accessToken = null;
+
+        function loginWithInstagram() {
+            
+            $.ajax({
+                type: "GET",
+                url: "/Instagram/Login",
+                data: {},
+                async: false,
+                success: function (response) {
+                    window.location.href = response;
+                }
+            });
+            //window.location.href = backendBase + '/Instagram/Login';
+        }
+
+        // This function is called if redirected back with a code
+        async function getAccessTokenFromCode() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("code")) {
+                const code = params.get("code");
+
+                const response = await fetch(`${backendBase}/api/instagram/exchange-code?code=${code}`);
+                const result = await response.json();
+                accessToken = result.access_token;
+
+                document.getElementById("userInfo").innerText = `Access Token: ${accessToken}`;
+            }
+        }
+
+        async function postToInstagram() {
+            const imageUrl = document.getElementById("imageUrl").value;
+            const caption = document.getElementById("caption").value;
+
+            const mediaResp = await fetch(`${backendBase}/api/instagram/create-media`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ imageUrl, caption, accessToken })
+            });
+
+            const mediaData = await mediaResp.json();
+
+            const publishResp = await fetch(`${backendBase}/api/instagram/publish-media`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ creationId: mediaData.creation_id, accessToken })
+            });
+
+            const publishData = await publishResp.json();
+            document.getElementById("responseMessage").innerText = JSON.stringify(publishData);
+        }
+
+        // Trigger on load
+        getAccessTokenFromCode();
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,93 @@
+﻿@if (Model.StockUnitVariant.Count>0)
+{
+foreach (var varriants in Model.StockUnitVariant)
+{
+    <ul class="tabs">
+        <li class="tab"><a href="#Variant_stcoktems=@varriants.StockUnitID" class="active">Variant </a></li>
+        <li class="tab"><a href="#varientsimages_stcoktems=@varriants.StockUnitID" class="">Images </a></li>
+        <li class="tab"><a href="#tags_stcoktems=@varriants.StockUnitID" class="">Tags </a></li>
+        <li class="tab"><a href="#info_stcoktems=@varriants.StockUnitID" class="">Info </a></li>
+    </ul>
+    <div id="Variant_stcoktems=@varriants.StockUnitID" class="padding5px">
+        <div class="right-align mb5px">
+            <a href="#!" class="paddinglr5px blue-text    btn_smt brds5px bold waves-effect underline AddStockUnitVariant" StockUnitID="@varriants.StockUnitID" StockUnitVariantID="0" StockUnitTopicID="@Model.StockUnitTopicID"> Add Variant</a>
+        </div>
+        <div class="d-flex alignv outline_none white borderbottom1pxed padding5px">
+            <div class="fg1 text_ellipse1lines bold4">@varriants.StockUnitVariantText </div>
+            <a href="#!" class="box25px mw25px ml5px circle f20px  point-flex waves-effect material-icons  blue-text EditStockUnitVariant" StockUnitID="@varriants.StockUnitID" StockUnitVariantID="@varriants.StockUnitVariantID">edit</a>
+            <a href="#!" class="box25px mw25px circle ml5px f20px point-flex  waves-effect material-icons  red-text  DelStockUnitVariant" StockUnitID="@varriants.StockUnitID" StockUnitVariantID="@varriants.StockUnitVariantID">delete</a>
+        </div>
+        <ul class="tabs borderbottom1pxed">
+            <li class="tab"><a href="#pricevarrients_stcoktems" class="active">Prices </a></li>
+            <li class="tab"><a href="#varientsimagesvarrients_stcoktems" class="">Images </a></li>
+            <li class="tab"><a href="#tagsvarrients_stcoktems" class="">Tags </a></li>
+        </ul>
+        <div id="varientsimagesvarrients_stcoktems=@varriants.StockUnitID" class="padding5px white">
+            <div class="right-align mb5px">
+                <div class="paddinglr5px blue-text  fileuploadbtn btn_smt brds5px bold waves-effect underline" ><input type="file"  StockUnitID="@varriants.StockUnitID" StockUnitVariantID="@varriants.StockUnitVariantID" class="Addimages"> Add Images</div>
+            </div>
+            @foreach (var images in Model.StockImages)
+            {
+                if (@varriants.StockUnitVariantID == @images.StockUnitVariantID)
+                {
+                    <div class="d-flex alignv borderbottom1pxed white padding2px mb5px brds5px">
+                        <div class="fg1 d-flex alignv">
+                            <div class="relative d-inline">
+                                <img src="@images.ImagePath" class="brds5px coversize materialboxed border1pxccc padding2px white" height="50" width="50" />
+                                <i class="material-icons absolute bottomright0px brds5px f17px white-text text-darken-3 bg_tran_black_light">zoom_in</i>
+                            </div>
+                        </div>
+                        <a href="#!" class="box25px mw25px circle ml5px f20px point-flex  waves-effect material-icons  red-text DeleteStockImages"  StockUnitID="@images.StockUnitID" StockUnitVariantID="@images.StockUnitVariantID" ImagePath="@images.ImagePath" ImageID="@images.ImageID">delete</a>
+                    </div>
+                }
+
+            }
+        </div>
+        <div id="pricevarrients_stcoktems=@varriants.StockUnitID" class="padding5px white">
+            <div class="right-align mb5px">
+                <a href="#!" class="paddinglr5px blue-text modal-trigger   btn_smt brds5px bold waves-effect underline GetPriceList" StockUnitID="@varriants.StockUnitID" StockUnitVariantID="@varriants.StockUnitVariantID"> Add Price</a>
+            </div>
+            @foreach (var price in Model._PriceList)
+            {
+                if (@varriants.StockUnitVariantID == @price.StockUnitVariantID)
+                {
+
+                    <div class="d-flex alignv white borderbottom1pxed padding2px mb5px brds5px">
+                        <div class="fg1">
+                            @price.districtname, @price.State_Name, @price.CountryName
+                        </div>
+                        <div class="bold4 ml5px">@price.Currency_Prefix , @price.Total</div>
+                        <a href="#!" class="box25px mw25px  circle ml5px f20px point-flex  waves-effect material-icons  red-text DeleteStockVarriantPrice" StockUnitId="@price.StockUnitId" StockUnitVariantID="@price.StockUnitVariantID" CountryID="@price.CountryID" StateID="@price.StateID" CityID="@price.CityID" Currency="@price.Currency" Price="@price.Price" Tax="@price.Tax" Total="@price.Total">delete</a>
+                    </div>
+                }
+            }
+        </div>
+        <div id="tagsvarrients_stcoktems=@varriants.StockUnitID" class="padding5px white">
+            <div class="right-align mb5px">
+                <a href="#!" class="paddinglr5px blue-text modal-trigger   btn_smt brds5px bold waves-effect underline GetAllSpefications" StockUnitTopicID="@Model.StockUnitTopicID"  StockUnitID="@varriants.StockUnitID" StockUnitVariantID="@varriants.StockUnitVariantID"> Add Tags</a>
+            </div>
+            @foreach (var tag in Model.StockTagValues)
+            {
+                if (@varriants.StockUnitVariantID == @tag.StockUnitVariantID)
+                {
+                    <div class="d-flex alignv white borderbottom1pxed padding2px mb5px brds5px">
+                        <div class="fg1">
+                            @tag.FeedListTagValue
+                        </div>
+                        <div class="bold4 ml5px"></div>
+                        <a href="#!" class="box25px mw25px circle ml5px f20px point-flex  waves-effect material-icons  red-text deletemsg DelTagValues" StockUnitID="@tag.StockUnitID" StockUnitVariantID="@tag.StockUnitVariantID" FeedListTagValueID="@tag.FeedListTagValueID" FeedListTagValue="@tag.FeedListTagValue">delete</a>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    }
+
+}
+else
+{
+    <div class="right-align mb5px">
+        <a href="#!" class="paddinglr5px blue-text    btn_smt brds5px bold waves-effect underline EditStockUnitVariant" StockUnitID="@Model.StockUnitID"> Add Variant</a>
+    </div>
+}
+

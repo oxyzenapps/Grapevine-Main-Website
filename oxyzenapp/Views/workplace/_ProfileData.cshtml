@@ -1,0 +1,186 @@
+﻿
+
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">Profile Picture</div>
+        <a href="#!" class="c_blue waves-effect   padding5px fileuploadbtn" accept="image/*">
+            @if (Model._EditUserProfile[0].UpdateUserProfile == null || Model._EditUserProfile[0].UpdateUserProfile == "" || Model._EditUserProfile[0].UpdateUserProfile == "https://s3.ap-south-1.amazonaws.com/ode.oxyzen")
+            {
+                <span>Add</span>
+            }
+            else
+            {
+                <span> Edit</span>
+            }
+            <input type="file" id="UpdateUserProfile" accept="image/*">
+        </a>
+
+    </div>
+    <div class="center-align">
+        <span class="fileuploadbtn">
+            @if (Model._EditUserProfile.Count > 0)
+            {
+                for (int i = 0; i < Model._EditUserProfile.Count; i++)
+                {
+                    <img id="ProfilePic" src="@Model._EditUserProfile[i].UpdateUserProfile" class="coversize materialboxed mauto circle radiusnone_with_materialboxed" height="200" width="200">
+
+                }
+
+            }
+
+            @*<input type="file" id="UpdateUserProfile">*@
+        </span>
+    </div>
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">Cover Photo</div>
+        <a href="#!" class="c_blue  waves-effect   padding5px fileuploadbtn" accept="image/*">
+            @if (Model._EditUserProfile[0].UpdateCoverImage == null || Model._EditUserProfile[0].UpdateCoverImage == "" || Model._EditUserProfile[0].UpdateCoverImage == "https://s3.ap-south-1.amazonaws.com/ode.oxyzen")
+            {
+                <span>Add</span>
+            }
+            else
+            {
+                <span> Edit</span>
+            }
+
+
+            <input type="file" id="UpdateCoverImage" accept="image/*">
+        </a>
+
+    </div>
+    <div class="center-align">
+        <span class="fileuploadbtn bgccc brds5px">
+            @if (Model._EditUserProfile.Count > 0)
+            {
+                for (int i = 0; i < Model._EditUserProfile.Count; i++)
+                {
+                    <img src="@Model._EditUserProfile[i].UpdateCoverImage" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165">
+
+                }
+
+            }
+
+            @*<input type="file" id="UpdateCoverImage">*@
+        </span>
+    </div>
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>
+@*----------7 jan 2020-----------------------------*@
+
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">Basic Details</div>
+        @if ((Model._EditUserProfile[0].full_name == "" || Model._EditUserProfile[0].full_name == null) && (Model._EditUserProfile[0].Email == "" || Model._EditUserProfile[0].Email == null))
+        {
+            <a href="#!" class="c_blue  waves-effect   padding5px  Editname">Add</a>
+        }
+        else
+
+        {
+            <a href="#!" class="c_blue  waves-effect   padding5px Editname">Edit</a>
+        }
+    </div>
+    <div class="col s12">
+        <div class="right-aligned">
+
+            @if (Model._EditUserProfile.Count > 0)
+            {
+                for (int i = 0; i < Model._EditUserProfile.Count; i++)
+                {
+                    @Model._EditUserProfile[i].full_name
+
+                }
+
+            }
+        </div>
+    </div>
+    <div class="col s12">
+        <div class="right-aligned">
+            @if (Model._EditUserProfile.Count > 0)
+            {
+                for (int i = 0; i < Model._EditUserProfile.Count; i++)
+                {
+                    @Model._EditUserProfile[i].Email
+
+                }
+
+            }
+
+        </div>
+    </div>
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">DOB</div>
+        @if ((Model._EditUserProfile[0].dob == "" || Model._EditUserProfile[0].dob == null))
+        {
+            <a href="#dateofbirth" class="c_blue  waves-effect   padding5px modal-trigger appenddata">Add</a>
+        }
+        else
+
+        {
+            <a href="#dateofbirth" class="c_blue  waves-effect   padding5px modal-trigger appenddata">Edit</a>
+        }
+    </div>
+    <div class="col s12">
+        <div class="right-aligned DateOfBirthSet" DateOfBirthSet="@Model._EditUserProfile[0].dob">
+            @Model._EditUserProfile[0].dob
+        </div>
+    </div>
+
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">Language</div>
+        @if (Model.GetContactLangues.Count > 0)
+        {
+
+            <a href="#addlanguages" class="c_blue  waves-effect   padding5px modal-trigger">Edit</a>
+        }
+        else
+        {
+            <a href="#addlanguages" class="c_blue  waves-effect   padding5px modal-trigger">Add</a>
+
+        }
+
+    </div>
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>
+@*----------------------------------------------------*@
+<div class="col s12">
+    <div class="grow1">
+        <div class="f18px growme">Bio</div>
+        @if ((Model._EditUserProfile[0].AddBiodata == "" || Model._EditUserProfile[0].AddBiodata == null))
+        {
+
+            <a href="#editbios" class="c_blue  waves-effect   padding5px modal-trigger editbioData" id="AddBio">Add</a>
+        }
+
+        else
+
+        {
+            <a href="#editbios" class="c_blue  waves-effect   padding5px modal-trigger editbioData" id="AddBios">Edit</a>
+
+        }
+
+
+    </div>
+    <div class="center-align">
+        @if (Model._EditUserProfile.Count > 0)
+        {
+            for (int i = 0; i < Model._EditUserProfile.Count; i++)
+            {
+                <a href="#editbio" class="c_5f modal-trigger" id="editbio">@Model._EditUserProfile[i].AddBiodata</a>
+
+            }
+
+        }
+
+    </div>
+    <div class="col s12 bottomborder_ccc mtb8px"></div>
+</div>

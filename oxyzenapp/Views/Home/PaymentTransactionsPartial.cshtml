@@ -1,0 +1,53 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+@Html.Partial("_GrapeVineShopHeader")
+  
+<ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+<div class="row mt10px">
+    <div class="col s12">
+        @if (Model.PaymentsList.Count > 0)
+        {
+            foreach (var payments in Model.PaymentsList)
+            {
+                <section class="white shadow_card mb15px ">
+                    <div class="padding10px">
+                        <div class="d-flex alignv f17px mb15px">
+                            <a href="#!" class="fg1 blue-text bold_4_5 PaymentPrintSlip" PaymentID="@payments.PaymentID"><i class="material-icons vam mb4px f18px">local_printshop</i></a>
+                            @if (payments.PaymentStatus == "Pending")
+                            {
+                                <span class="badge red lighten-5 fz_inherit red-text bold">@payments.PaymentStatus </span>
+                            }
+                            else if (payments.PaymentStatus == "Cleared")
+                            {
+                                <span class="badge red lighten-5 fz_inherit green-text bold">@payments.PaymentStatus </span>
+
+                            }
+                            else
+                            {
+                                <span class="badge red lighten-5 fz_inherit yellow-text bold">@payments.PaymentStatus </span>
+
+                            }
+                        </div>
+                        <div class="d-flex alignv f17px mb15px ">
+                            <div class="fg1 c_light_black bold_4_5 ">@payments.PaymentPrintNo</div>
+                            <span class="c_black bold_ex">@payments.Currency @payments.NetPayment </span>
+                        </div>
+                        <div class="d-flex alignv f17px mb15px">
+                            <div class="fg1 c_light_black  bold_4_5">Payment Date  </div>
+                            <span class="bold c_black">@payments.PaymentDate </span>
+                        </div>
+                    </div>
+                </section>
+            }
+        }
+        else
+        {
+        <span>No  Payment Transactions Available </span>
+        }
+
+    </div>
+</div>
+

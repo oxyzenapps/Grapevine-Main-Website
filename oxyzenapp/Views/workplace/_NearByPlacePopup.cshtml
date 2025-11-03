@@ -1,0 +1,84 @@
+﻿
+<div class="modal right-sheet white" id="MapPartial">
+    <div class="d-flex h100vh flex_col w100">
+        <div class="relative">
+            <header class="pageheader white borderbottom1pxed  overflow-hidden">
+                <a href="#!" class="goback modal-close  black-text"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 black-text mr10px  text_ellipse1lines">
+                    <div class="searchbar paddingno search_friends_bar grey lighten-4 flex_dir_unset d-flex alignv  border_none brds30px">
+                        <input type="text" id="LocationAutoCompleteMapPartial" placeholder="Search Location..." required="">
+
+                        <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                        <a href="#!" class="scalezero_ani invalid_disable box35px mw35px circle waves-effect mlr5px point-flex"><i class="material-icons centerlize">search</i></a>
+
+                    </div>
+                </div>
+                
+            </header>
+            <div class="absolute mzero z12 collection z-depth-1 border_none upwardeffect MapListShowHide NearByPlacesMapPartial" id="NearByPlacesMapPartial">
+                
+            </div>
+        </div>
+        <div class="fg1 hide" id="StaticMapPartialShowHide">
+        <iframe id="StaticMapPartial" class="w100 header_height hide" name="StaticMapApiPartial" border="0" src="/workplace_resfile/images/transparent_img.png" allowfullscreen>
+        </iframe>
+        </div>
+        <div class="fg1 relative"  @*background-img="https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTS78Uki6QMvXW4mLcaiGgnK8dGJT3wQNa_Pw&usqp=CAU"*@>
+            <div class="padding10px  absolute-im bottomleft0px">
+                <a href="#!" class="box50px f23px mw50px waves-effect circle  point-flex bg_tran_black white-text">
+                    <img src="~/workplace_resfile/images/mode_of_travel_img.png" />
+                </a>
+            </div>
+            <div class="wh100" id="mapPagePartialMap"></div>
+
+        </div>
+        <div class="white padding10px">
+            <a href="#!" class="blue btn btn_smt waves-effect bold waves-light point-flex modal-close SaveLocation">Save</a>
+        </div>
+       
+    </div>
+
+    </div>
+<div id="checkin" class="modal right-sheet bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close backtopost" id="jobback" onclick="GetLocation()"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Add Location</div>
+            <a href="#!" class="dropdown-trigger c_light_black mlr8px-im" data-target='checkplace'><i class="material-icons">edit</i></a>
+            <ul id='checkplace' class='dropdown-content w100-im mxwidth300px' style="width:100%;">
+                <li><a href="#!" class="c_black">Suggest Edits</a></li>
+                <li><a href="#!" class="c_black">Report Duplicates</a></li>
+                <li><a href="#!" class="c_black">Inappropriate Content</a></li>
+                <li><a href="#!" class="c_black">Not a Public Place</a></li>
+            </ul>
+
+        </header>
+        <div class="row">
+            <div class="col s12 bottomborder_ededed stickytop bgfff" style="top:52px">
+                <div class="d-flex alignv">
+                    <i class="fa fa-search c_ccc f25px mr8px"></i>
+                    <input type="text" class="borderinput flexgrow1 border_none mzero" id="LocationAutoComplete" placeholder="Search">
+                    <a href="#!"  @*href="#tagpeopleforpost"*@ class="modal-close c_light_black mw40px center-align" onclick="GetLocation()"><i class="fa fa-chevron-right"></i></a>
+                </div>
+
+
+            </div>
+            <div class="col s12 bged padding5pxtb">
+
+                RECENT PLACES
+
+            </div>
+            <div class="col s12 paddingno">
+                <div class="mtb8px_a NearByPlaces" id="NearByPlaces">
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+       
+    </div>
+</div>
+

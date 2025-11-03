@@ -1,0 +1,145 @@
+﻿@{
+    int j = 0;
+    string PeriodDisplay = "";
+}
+
+
+
+
+
+@if (Model._ListAllChatMedia.Count > 0)
+{
+    for (int i = 0; i < Model._ListAllChatMedia.Count; i++)
+    {
+        if (i == 0)
+        {
+            if (Model._ListAllChatMedia[i].FeedobjectType == "Media" || Model._ListAllChatMedia[i].FeedobjectType == "Photo" || Model._ListAllChatMedia[i].FeedobjectType == "Video Clip")
+            {
+                @Html.Raw("<div class='d-flex flexwrap  row mb0-im SinglePage'  id='ChatMeidaContainer'>")
+            }
+            else if (Model._ListAllChatMedia[i].FeedobjectType == "URL")
+            {
+                @Html.Raw("<div class='row mb0'> <div class='col s12 mt5' id='ChatURL'>")
+            }
+        }
+
+        if (j == 0)
+        {
+            PeriodDisplay = Model._ListAllChatMedia[i].PeriodDisplay;
+            j++;
+            <div class="col s12  bold black-text grey lighten-4 padding10px">@Model._ListAllChatMedia[i].PeriodDisplay</div>
+        }
+        else if (j > 0 && Model._ListAllChatMedia[i].PeriodDisplay != PeriodDisplay)
+        {
+            PeriodDisplay = Model._ListAllChatMedia[i].PeriodDisplay;
+            <div class="col s12 bold  black-text grey lighten-4 padding10px">@Model._ListAllChatMedia[i].PeriodDisplay</div>
+        }
+
+
+        if (Model._ListAllChatMedia[i].FeedobjectType == "Media" || Model._ListAllChatMedia[i].FeedobjectType == "Photo")
+        {
+            if (Model._ListAllChatMedia[i].MediaobjectType == "Photo")
+            {
+                <div class="col s4 paddingno mzero" dompx_prop="height" dompx_value="3.5">
+                    <a class="featuredimg wh100">
+                        <img src="@Model._ListAllChatMedia[i].ObjectLink" class="vam coversize wh100 chatimgpop" FeedByName="@Model._ListAllChatMedia[i].FeedByContactName" TimeOfPost="@Model._ListAllChatMedia[i].TimeOfPost" FeedID="@Model._ListAllChatMedia[i].feedid">
+                    </a>
+                </div>
+            }
+            else if (Model._ListAllChatMedia[i].MediaobjectType == "Video Clip")
+            {
+                <div class="col s4 paddingno mzero" dompx_prop="height" dompx_value="3.5">
+                    <a href="#!" class="featuredimg wh100 ">
+                        <video class="vam wh100 coversize chatimgpop" FeedByName="@Model._ListAllChatMedia[i].FeedByContactName" TimeOfPost="@Model._ListAllChatMedia[i].TimeOfPost" FeedID="@Model._ListAllChatMedia[i].feedid">
+
+
+                            <source src="@Model._ListAllChatMedia[i].ObjectLink" type="video/mp4">
+                        </video>
+                    </a>
+                </div>
+            }
+
+        }
+        else if (Model._ListAllChatMedia[i].FeedobjectType == "Audio Clip")
+        {
+            <div class="audioplayer pointer_none w100 fg1" dompx_prop="height" dompx_value="3.5">
+                <div class="relative">
+
+                    <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+
+                </div>
+                <div class="audio_actionbox">
+
+                    <div class="feedaudiocontrol">
+                        <a href="#!" class="feedpplaytbn waves-effect"><i class="fa fa-refresh fa-spin"></i></a>
+                        <div class="fg1">
+                            <div class="feedauidoname text_ellipse1lines">@Model._ListAllChatMedia[i].FileName</div>
+                            <div class="d-flex alignv">
+                                <div class="feedaudiotime"><span class="feedaudio_ct">00:00</span> /  
+                                <span class="feedauido_du">@Model._ListAllChatMedia[i].PDuration </span></div>
+                                <div class="rangeslider feedaudio_range"><div class="range_timeline"></div>
+                                <input type="range" class="range_striker" min="0" max="100" value="0"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <audio src="@Model._ListAllChatMedia[i].ObjectLink" class="audioplayerfeed" onloadeddata="fa_onloadeddata();"></audio>
+                </div>
+
+            </div>
+
+        }
+        else if (Model._ListAllChatMedia[i].FeedobjectType == "Doc")
+        {
+
+
+            <a href="#!" class="d-flex alignv linkactive borderbottom1pxed paddding5px12px">
+                <i class="fa fa-file fa-3x mr8px c_ed bold" overfa_icon_text="@Model._ListAllChatMedia[i].Extension"></i>
+                <div class="fg1">
+                    <div class="text_ellipse1lines c_black bold f17px">@Model._ListAllChatMedia[i].FileName</div>
+                    <div class="d-flex alignv c_light_black">
+                        <div class="fg1 c_light_black"> <span>@Model._ListAllChatMedia[i].FileSize</span> | <span>@Model._ListAllChatMedia[i].Extension</span>  </div>
+                        <span>06/02/20</span>
+                    </div>
+                </div>
+            </a>
+
+        }
+        else if (Model._ListAllChatMedia[i].FeedobjectType == "URL")
+        {
+
+            <a href="#!" class="border1pxccc d-block mb12 brds2px">
+                <div class="d-flex alignv c_light_black bgf6">
+                    <div class="box65px bgccc mw65px  d-flex alignv justc mr5px">
+                        <i class="fa fa-link f20px c_white"></i>
+                    </div>
+                    <div class="fg1 paddinglr5px">
+                        <div class="c_black text_ellipse2lines word_break">@Model._ListAllChatMedia[i].ObjectLink </div>
+                        <div class="">@Model._ListAllChatMedia[i].FileName</div>
+                    </div>
+                </div>
+                <div class="d-flex alignv c_light_black paddding5px12px">
+                    <div class="fg1 text_ellipse1lines">@Model._ListAllChatMedia[i].FileName</div>
+                    <i class="fa fa-chevron-right f17px ml5px"></i>
+                </div>
+            </a>
+
+
+
+        }
+        if (i == Model._ListAllChatMedia.Count - 1)
+        {
+            if (Model._ListAllChatMedia[i].FeedobjectType == "URL")
+            {
+                @Html.Raw("</div></div>")
+            }
+
+            @Html.Raw("</div>")
+        }
+
+    }
+}
+
+
+

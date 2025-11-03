@@ -1,0 +1,616 @@
+﻿@using oxyzenapp.Models;
+@model CompanyProfile
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.ckeditor.com/4.11.1/standard/ckeditor.js"></script>
+    <title>CompanyAdd</title>
+    <style>
+        .toolbar, .toolbarin {
+    display: flex;
+    height: 60px;
+    left: 0;
+    z-index: 9991;
+    box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    background: #0f4599;
+    width: 100%;
+        font-family: 'Roboto', sans-serif;
+            box-sizing: inherit;
+}.page-title {
+    width: calc(100% - 100px);
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 500;
+    height: 60px;
+        margin: 0;
+    padding: 0;
+    margin-left: 7%;
+    font-family: 'Roboto', sans-serif;
+        box-sizing: inherit;
+}
+ .pttl {
+    font-size: 18px;
+    line-height: 60px;
+    display: inline;
+    margin: 0;
+    font-weight: 400;
+    padding: 0 5px;
+        font-family: 'Roboto', sans-serif;
+            box-sizing: inherit;
+}
+    </style>
+
+    <style>
+        .slideme{position:fixed;right:-100%;width:100%;background:#fff;height:100vh;top:0px;transition:all .3s linear;z-index:9990}
+        .slideonadd{right:0px;z-index:9992!important}
+            .customform{width:100%;overflow-x:hidden;}
+            .inpcts{width:100%;position:relative;font-family:roboto;padding:0 10px;box-sizing:border-box}
+            .inpcts>input{width:100%;height:30px;background:none;border-bottom:1px solid #ccc!important;border:none;outline:none;margin-top:25px}
+            .inpcts>input:focus{border-color:#0036b6;}
+            .inpcts>input:focus + span , .inpcts>input:valid + span {color:#0036b6;font-weight:500;top:10px;left:10px;font-size:12px}
+
+            .inpcts span{position:absolute;top:calc(25% + 15px);left:15px;z-index:-1;color:#666;transition:all .1s linear;font-size:16px}
+             .inpcts select{width:100%;margin-top:40px;height:30px;border:none;border-bottom:1px solid #ccc;font-size:16px;color:#666;outline:none;    -webkit-appearance: none;font-size:16px;padding:0 5px;background:none}
+            .inpcts select:focus +span{color:#0036b6;}
+
+            .inpcts select+span , .inpcts>input[type=date] + span {top:20px;font-size:12px;width:90%;box-sizing:border-box;left:10px}
+            .inpcts select+span:before{position:absolute;content:"\f078";font-family:fontawesome;right:0px;top:25px;}
+            .inpcts .radiocustom{    padding: 12px!important;
+    display: flex;
+    width: 100%;
+    margin: 10px 0;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+    margin-top: 19px;
+    box-sizing: border-box;}
+            .inpcts .radiocustom>li{list-style:none;width:33.33%;}
+            .inpcts .radiocustom>li:not(first-child){text-align:center}
+            .inpcts .radiocustom input{-webkit-appearance: none;height:15px;width:15px;border-radius:50%;border:1px solid #0036b6;box-shadow:0 2px 2px rgba(0,0,0,0.16); outline:none;}
+            .inpcts .radiocustom input:checked{background:#0036b6;animation:lksd .2s linear}
+            @@keyframes lksd{from{transform:scale(-1)}}
+           .inpcts .radiocustom  .trt{font-weight:500;font-size:16px;color:#666;text-align: left}
+            .inpcts input[type="file"]{z-index: 2; position:absolute;opacity:0;height:100%;width:100%}
+            .inpcts  input[type="file"]+span{height: 55px;
+    padding: 0 12px;
+    background: #f1f2f9;
+    top: 12px;
+    color: #666;
+    text-align: left;
+    line-height: 56px;
+    border-radius: 12px;
+    display: block;
+    width: 100%;
+    font-weight: 600;
+    z-index: 1;
+    position: relative;
+    margin: 25px 0;
+    box-sizing: border-box;
+    left: 0px;}
+            .inpcts  input[type="file"]+span>img{height:50px;width:50px;border-radius:50%;position:absolute;right:12px;top:2px;box-shadow:0 2px 2px rgba(0,0,0,0.16)}
+            .inpcts textarea{width:100%;margin:25px 0;border:1px solid #ccc;border-radius:5px;outline:none;overflow-x:hidden}
+            .inpcts textarea+span{position:absolute;top:5px;font-size:12px;outline:none;}
+            .inpcts textarea:focus{border-color:#0036b6;}
+            .submitbtn{background:#0036b6;color:#fff;height:30px;display:inline-block;text-align:center;padding:0 12px;font-family:roboto;text-decoration:none;margin-bottom:20px;line-height:30px;border-radius:4px}
+            .text-center{text-align: center}
+
+
+    .tabcustW{padding:10px;width:100%;list-style:none;font-family:roboto;box-sizing: border-box}
+    .tabcustW>li{margin-bottom:10px}
+    .tabcustW>li .tabbtnW{display: inline-block;background:#f5f4f4;width:100%;padding:10px 7px;box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,0.16);color:#444;text-decoration:none;font-weight:500;user-select:none;}
+    .collapsecusW{display:none;}
+    .tabcustW>li .tabbtnW:hover{text-decoration:none!none;}
+     .tabcustW>li .tabbtnW.activeW{color:#0036b6;}
+    .tabcustW>li .tabbtnW.activeW>i{transition:all .3s linear}
+     .tabcustW>li .tabbtnW.activeW>i.fa-plus:before {content:"\f068"!important}
+    .tabcustW>li .tabbtnW.activeW>i{transform:rotate(-180deg)}
+    .activeW+.collapsecusW{display:block;animation:slihn .3s linear}
+    @@keyframes slihn{from{height:0px;overflow:hidden}
+        to{height:100vh;}}
+    .grideing{width:100%;border-collapse:collapse}
+    .grideing th{background:#0035b6;color:#fff;text-align:center;height:30px;}
+     .grideing td{text-align:center;height:30px}
+    .grideing th:first-child ,   .grideing td:first-child{text-align:left;padding-left:2px;}
+        .grideing th:last-child ,  .grideing td:last-child  {text-align:right;padding-right:2px;}
+    .actbtnQ{color:#0036b6;text-align:center;}
+    </style>
+    <script>
+        $(document).ready(function(){
+            $(".tabbtnW").click(function(){
+
+                if($(this).hasClass("activeW")){
+                    $(this).removeClass("activeW");
+                }
+                else{
+                    $(".tabbtnW").removeClass("activeW");
+                    $(this).addClass("activeW");
+                }
+
+
+            });
+
+        //if (urlParam("CompanyID") != "" && urlParam("CompanyID") != null )
+        //{
+        //    $("#editableTabs").show();
+        //}
+        //else {
+        //    $("#editableTabs").hide();
+        //}
+
+    });
+    function urlParam(name) {
+        var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+        if (results == null) {
+            return null;
+        }
+        else {
+            return decodeURI(results[1]) || "";
+        }
+    }
+    $(document).on('click', '.donesearch,#htmldesc', function () {
+        CKEDITOR.instances['txtprofile'].setData($("#htmldataAppend").text());
+        $(".slideme").toggleClass("slideonadd");
+    });
+    $(document).on('click', '.savehtmlData', function () {
+        $("#htmldataAppend").text(CKEDITOR.instances['txtprofile'].getData());
+        $(".slideme").toggleClass("slideonadd");
+    });
+   
+        var CompanyLogo = "";
+        var CompanyBanner = "";
+        
+    $(document).on('click', '#submitCompany', function () {
+        var name = $('#txtname').val();
+        var CompanytypeId = $('#txtCompanytypeId').val();
+        var TaxStatusID = $('#txtTaxStatusID').val();
+        var establishedsince = $('#txtestablishedsince').val();
+        var websiteUrl = $('#txtwebsiteUrl').val();
+        var active = jQuery.trim($("input[name='txtactive']:checked")[0].nextSibling.nodeValue);
+        var subscriptionno = $('#txtsubscriptionno').val();
+        var profile = $("#htmldataAppend").text();
+        var companyId = "";
+       
+        if (urlParam("CompanyID") != "" && urlParam("CompanyID") != null)
+        {
+            companyId = urlParam("CompanyID");
+        }
+        else if (urlParam("companyID") != "" && urlParam("companyID") != null) {
+            companyId = urlParam("companyID");
+        }
+        else {
+            companyId = "";
+        }
+        if (window.FormData !== undefined) {
+            var files = $("#txtCompanyLogo").get(0).files;
+            var data = new FormData();
+            for (var i = 0; i < files.length ; i++) {
+            data.append(files[i].name, files[i]);
+            }
+            if ($("#txtCompanyLogo").val() == "") {
+                var CompanyLogoN = $("#txtCompanyLogoShow").attr("src");
+                CompanyLogo = CompanyLogoN.replace("https://s3.ap-south-1.amazonaws.com/ode.oxyzen/", "/");
+                if ($("#txtCompanyLogoShow").attr("src") == CompanyLogo)
+                 {
+                  CompanyBanner = "";
+                 }
+            }
+            else {
+                $.ajax({
+                    url: '/Web/CompanyLogoUpload?PathPrefix=/IMG_CompanyLogo/',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: data,
+                    async: false,
+                    success: function (response) {
+                        CompanyLogo = response;
+                    },
+                    error: function (err) {
+                        alert("Image not Uploaded");
+                        //toastclick();
+                    }
+                });
+            }
+        }
+        if (window.FormData !== undefined)
+        {
+            var files = $("#txtCompanyBanner").get(0).files;
+            var fileData = new FormData();
+            for (var i = 0; i < files.length; i++)
+            {
+                 fileData.append(files[i].name, files[i]);
+            }
+           
+            if ($("#txtCompanyBanner").val() == "")
+            {
+                   var  CompanyBannerN = $("#txtCompanyBannerShow").attr("src");
+                    CompanyBanner = CompanyBannerN.replace("https://s3.ap-south-1.amazonaws.com/ode.oxyzen/", "/");
+                 if ($("#txtCompanyBannerShow").attr("src") == CompanyBanner)
+                 {
+                     CompanyBanner = "";
+                 }
+            }
+              
+                 else
+                 {
+                    $.ajax({
+                    url: '/Web/CompanyLogoUpload?PathPrefix=/IMG_CompanyBanner/',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: fileData,
+                    async: false,
+                    success: function (response) {
+                        CompanyBanner = response;
+                 },
+                        error: function (err)
+                        {
+                        alert("Image not Uploaded");
+                        //toastclick();
+                        }
+                    });
+                 }
+         }
+       
+                $.ajax({
+                    type: "POST",
+                    url: "/web/InsertUpdateCompany",
+                    data: {
+                        name: name,
+                        CompanytypeId: CompanytypeId,
+                        TaxStatusID: TaxStatusID,
+                        establishedsince: establishedsince,
+                        websiteUrl: websiteUrl,
+                        active: active,
+                        subscriptionno: subscriptionno,
+                        profile: profile,
+                        CompanyLogo: CompanyLogo,
+                        CompanyBanner:CompanyBanner,
+                        companyId: companyId,
+                    },
+                    success: function (response) {
+                        if (response == "True") {
+                            alert("Company Changes Success!!");
+                            var PrevPage = urlParam("PrevPage");
+                            if (PrevPage != "" && PrevPage != undefined && PrevPage != null && PrevPage != "null") {
+                                if (PrevPage.indexOf("!") != -1) {
+                                    window.location.href = PrevPage.replace(/!/g, "&");
+                                }
+                                else {
+                                    window.location.href = PrevPage;
+                                }
+
+                            }
+                            else {
+                                window.location.href = "/Web/ProfileCompany";
+                            }
+                        }
+                        else {
+                            alert("Something Went Wrong.");
+
+                        }
+
+                    },
+                    failure: function (response) {
+                        alert("Something Went Wrong.");
+                    },
+                    error: function (response) {
+                        alert("Something Went Wrong.");
+                    }
+                });
+    });
+    $(document).on("click", "#BackToPrevPage", function () {
+        var PrevPage = urlParam("PrevPage");
+        if (PrevPage != "" && PrevPage != undefined && PrevPage != null && PrevPage != "null") {
+            if (PrevPage.indexOf("!") != -1) {
+                window.location.href = PrevPage.replace(/!/g,"&");
+            }
+            else {
+                window.location.href = PrevPage;
+            }
+            
+        }
+        else {
+            window.location.href = "/Web/ProfileCompany";
+        }
+    });
+    </script>
+</head>
+<body>
+    <header class="toolbarin" style="position: fixed;top: 0;">
+        <a id="BackToPrevPage">
+            <div class="nav-back bck">
+                <i style="color: white;margin-top: 75%;" class="material-icons">arrow_back</i>
+
+            </div>
+        </a>
+        <div class="page-title"><span class="pttl">Add Company</span></div>
+    </header>
+    <div class="customform" style="margin-top:17%">
+        <div class="inpcts"><input type="text" value="@Model.name" id="txtname" required><span>Company Name</span></div>
+        <div class="inpcts">
+            <select id="txtCompanytypeId">
+                @foreach (var item in Model.CompanyEntityType)
+                {
+                    if (item.Company_typeid.ToString() == Model.Company_Typeid.ToString())
+                    {
+                        <option value="@item.Company_typeid" selected>@item.type_desc</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Company_typeid">@item.type_desc</option>
+                    }
+                }
+            </select>
+            <span>Company Entity Type</span>
+        </div>
+        <div class="inpcts">
+            <select id="txtTaxStatusID">
+                @foreach (var item in Model.TaxStatus)
+                {
+                    if (item.TaxStatusID.ToString() == Model.TaxStatusID.ToString())
+                    {
+                        <option value="@item.TaxStatusID" selected>@item.TaxStatusDescription</option>
+                    }
+                    else
+                    {
+                        <option value="@item.TaxStatusID">@item.TaxStatusDescription</option>
+                    }
+                }
+            </select>
+            <span>Company Tax Status</span>
+        </div>
+        <div class="inpcts"><input type="date" id="txtestablishedsince" value="@Model.Established_Since"><span>Established Since</span></div>
+        <div class="inpcts"><input type="text" id="txtwebsiteUrl" value="@Model.Website_Url" required><span>Website URL</span></div>
+        <div class="inpcts">
+            <ul class="radiocustom">
+                <li class="trt">Active</li>
+                @if (Model.Active == "yes" || Model.Active == "Yes")
+                {
+                    <li><input type="radio" name="txtactive" class="txtactive" checked> Yes</li>
+                    <li><input type="radio" name="txtactive" class="txtactive"> No</li>
+                }
+                else
+                {
+                    <li><input type="radio" name="txtactive" class="txtactive"> Yes</li>
+                    <li><input type="radio" name="txtactive" class="txtactive" checked> No</li>
+                }
+
+            </ul>
+
+        </div>
+        <div class="inpcts"><input type="text" id="txtsubscriptionno" value="@Model.Subscription_Number" required><span>Subcription Number</span></div>
+        <div class="inpcts">
+            <input type="file" onchange="loadFile(event)" id="txtCompanyLogo">
+
+            <span class="Logotext">
+                SELECT LOGO
+                @if (Model.CompanyLogo != "" && Model.CompanyLogo != "https://s3.ap-south-1.amazonaws.com/ode.oxyzen")
+                {
+                    <img id="txtCompanyLogoShow" src="@Model.CompanyLogo">
+                }
+                else
+                {
+                    <img id="txtCompanyLogoShow" src="https://assets.materialup.com/uploads/9ffe2f61-1193-494f-97a3-d9e334335ae0/preview.jpg">
+                }
+            </span>
+
+        </div>
+        <div class="inpcts">
+            <input type="file" onchange="loadFile2(event)" id="txtCompanyBanner">
+
+            <span class="Logotext">
+                SELECT BANNER
+                @if (Model.CompanyBanner != "" && Model.CompanyBanner != "https://s3.ap-south-1.amazonaws.com/ode.oxyzen")
+                {
+                    <img id="txtCompanyBannerShow" src="@Model.CompanyBanner">
+                }
+                else
+                {
+                    <img id="txtCompanyBannerShow" src="https://assets.materialup.com/uploads/9ffe2f61-1193-494f-97a3-d9e334335ae0/preview.jpg">
+                }
+            </span>
+
+
+        </div>
+        <div class="inpcts">
+            <textarea rows="2" id="htmldesc" readonly></textarea>
+            <span> Description</span>
+
+        </div>
+
+        <ul class="tabcustW" id="editableTabs" hidden>
+            <li>
+                <!-- button-->  <a class="tabbtnW"> Add Address <i class="fa fa-plus pull-right"></i></a>
+                <div class="collapsecusW">
+                    <!-- content-->
+                    <table class="grideing" border="1">
+                        <tr>
+                            <th></th>
+                            <th>Address Type</th>
+                            <th>Address</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>harshit</td>
+                            <td>shiv</td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-edit"></i></a></td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-trash"></i></a></td>
+                        </tr>
+
+                    </table>
+
+                </div>
+            </li>
+            <li>
+                <!-- button-->  <a class="tabbtnW"> Add Executives <i class="fa fa-plus pull-right"></i></a>
+                <div class="collapsecusW">
+                    <!-- content-->
+                    <table class="grideing" border="1">
+                        <tr>
+                            <th></th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>harshit</td>
+                            <td>shiv</td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-edit"></i></a></td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-trash"></i></a></td>
+                        </tr>
+                    </table>
+                </div>
+            </li>
+            <li>
+                <!-- button-->  <a class="tabbtnW"> Add Bank Accounts <i class="fa fa-plus pull-right"></i></a>
+                <div class="collapsecusW">
+                    <!-- content-->
+                    <table class="grideing" border="1">
+                        <tr>
+                            <th></th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>harshit</td>
+                            <td>shiv</td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-edit"></i></a></td>
+                            <td><a href="#!" class="actbtnQ"><i class="fa fa-trash"></i></a></td>
+                        </tr>
+
+                    </table>
+                </div>
+            </li>
+        </ul>
+        <div class="text-center">
+            <a href="#!" class="submitbtn" id="submitCompany">Submit</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
+<div class="searchbox slideme" id="searchfield_profileCompany" style="font-family:roboto;padding-top: 65px">
+    <header class="toolbarin" id="head2" style="position: fixed;top: 0;z-index:9992!important">
+        <a class="donesearch">
+            <div class="nav-back bck">
+                <i style="color: white;margin-top: 75%;" class="material-icons">arrow_back</i>
+            </div>
+        </a>
+        <div class="page-title"><span class="pttl">Add Company</span></div>
+    </header>
+
+    <div>
+        <textarea name="editor1" id="txtprofile"></textarea>
+        <script>
+            window.onload = function () {
+			       
+                CKEDITOR.replace('editor1',
+                                {
+                                    height: '350px',
+                                });     
+            }
+        </script>
+    </div>
+    <a class="submitbtn savehtmlData" style="margin-top: 6px;"><i class="fa fa-check" aria-hidden="true"></i> Save</a>
+    <textarea id="htmldataAppend" type="text" hidden>@Model.Profile</textarea>
+</div>
+<style>
+    .alertpop {
+        display: none;
+        position: fixed;
+        bottom: -1px;
+        left: 0px;
+        width: 100%;
+        animation: skd .3s linear;
+        padding: 15px 11px;
+        background: #fcd024;
+        color: #0036b6;
+        z-index: 99999;
+        font-weight: 500;
+        font-family: roboto;
+        border-bottom: 4px solid #0036b3;
+    }
+
+    .alerttext {
+        font-size: 4vw;
+    }
+
+    @@keyframes skd {
+        from {
+            transform: translateX(100%);
+        }
+    }
+</style>
+<div class="alertpop">
+    <div class="alerttext"></div>
+</div>
+<script>
+    (function (proxied) {
+        window.alert = function (Msg) {
+            $('.alerttext').html(Msg);
+            $('.alertpop').show();
+            setTimeout(function () {
+                $('.alertpop').hide();
+            }, 5000);
+        };
+    })(window.alert);
+
+
+                var loadFile = function (event) {
+                    var ext = (event.target.files["0"].name).substr(((event.target.files["0"].name).lastIndexOf('.') + 1));
+                    var output = document.getElementById('txtCompanyLogoShow');
+                    output.src = "https://www.oxyzenhomes.com/AgencyLogo/backadd.png";
+                    if (ext == "jpg" || ext == "JPG" || ext == "png" || ext == "PNG") {
+                        var output = document.getElementById('txtCompanyLogoShow');
+                        output.src = URL.createObjectURL(event.target.files[0]);
+                    }
+                    else {
+                        alert("Please select only image file");
+                    }
+                };
+
+</script>
+
+<script>
+    (function (proxied) {
+        window.alert = function (Msg) {
+            $('.alerttext').html(Msg);
+            $('.alertpop').show();
+            setTimeout(function () {
+                $('.alertpop').hide();
+            }, 5000);
+        };
+    })(window.alert);
+
+
+    var loadFile2 = function (event) {
+        var ext = (event.target.files["0"].name).substr(((event.target.files["0"].name).lastIndexOf('.') + 1));
+        var output = document.getElementById('txtCompanyBannerShow');
+        output.src = "https://www.oxyzenhomes.com/AgencyLogo/backadd.png";
+        if (ext == "jpg" || ext == "JPG" || ext == "png" || ext == "PNG") {
+            var output = document.getElementById('txtCompanyBannerShow');
+            output.src = URL.createObjectURL(event.target.files[0]);
+        }
+        else {
+            alert("Please select only image file");
+        }
+    };
+
+</script>

@@ -1,0 +1,198 @@
+﻿@{
+    Layout = null;
+}
+<div class="viewprofile">
+    <a class="userprofilecover first_blank_html GetLogoBannerFeed brdstl_none brdstr_none" Mode="Banner" href="#!" @*insert-img="profilecoverphoto"*@ text-af="Add Cover Photo">
+        @if (Model._FriendUser_detail.Cover_Photo != "" && Model._FriendUser_detail.Cover_Photo != null)
+        {
+            <img src="@Model._FriendUser_detail.Cover_Photo" alt_firstleter="@Model._FriendUser_detail.full_name.Trim().Substring(0,1)" class="coversize newCoverPhoto" />
+        }
+        else
+        {
+            <img src="/workplace_resfile/images/transparent_img.png" alt_firstleter="@Model._FriendUser_detail.full_name.Trim().Substring(0,1)" class="coversize newCoverPhoto" />
+        }
+        <span class="absolute grey lighten-4 grey-text text-darken-2 circle box30px d-flex alignv justc right0 mt20px mr10px" style="top: 60%;"><span class="material-icons f18px mt2">photo_camera</span></span>
+    </a>
+    <a class="userprofilepicture single-pic modal-trigger GetLogoBannerFeed left0px-im ml10px" Mode="Logo" href="#!" @*insert-img="profilephoto"*@ imgpop2place="userprofile">
+        @if (Model._FriendUser_detail.Profile_Pic != "")
+        {
+            <img src="@Model._FriendUser_detail.Profile_Pic" alt_firstleter="@Model._FriendUser_detail.full_name.Trim().Substring(0,1)" class="newProfilePic" />
+        }
+        else
+        {
+            <img src="/workplace_resfile/images/transparent_img.png" alt_firstleter="@Model._FriendUser_detail.full_name.Trim().Substring(0,1)" class="newProfilePic" />
+        }
+    </a>
+</div>
+<div class="padding5px10px">
+<div class="mb10px">
+   <div class="f20px black-text bold_ex">@Model._FriendUser_detail.full_name </div>
+   <div class="f13px grey-text text-darken-2 italic">@Model._FriendUser_detail.Describeyourself </div>
+    </div>
+      <div class="black-text">
+          <a href="#userprofile_following" class="modal-trigger f15px grey-text d-inline bold mr10px GetUserFollowings" ParticipantTypeID="0" OnlyPages="0" OnlyGroups="0" OnlyWorkteams="0" OnlyPeople="0" FeedChannelID="@Model._FriendUser_detail.FeedChannelID"><span class="mr2px bold6 black-text">@Model._FriendUser_detail.Following</span> Following </a>
+          <a href="#showallfollowers" class="modal-trigger f15px grey-text d-inline bold ShowAllFollowers" FeedChannelID="@Model._FriendUser_detail.FeedChannelID"><span class="mr2px bold6 black-text">@Model._FriendUser_detail.Followers</span> Followers </a>
+      </div>
+    </div>
+@*<div class="d-block center-align ShowOnLockUnlockProfile" ng-if="UserLockProfile.Locked =='True'">
+    <div class="d-flex alignv">
+            <span class="box40px blue circle white-text d-flex alignv m5px">
+                <span class="material-icons f23px mauto">gpp_good</span>
+            </span>
+        <div class="fg1 left-align">
+            <div class="bold6 f18px">{{UserLockProfile.LockedLine}}</div>
+            <a href="#Youlockedyourprofile_page" class="modal-trigger bold f15px">Learn More</a>
+        </div>
+    </div>
+ 
+</div>*@
+
+<div class="modal right-sheet" id="userprofile_following">
+    <div class="modal-content padddingno">
+        <header class="pageheader mb15px bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 whitespace_nowrap">Following</div>
+        </header>
+        <div class="row mzero">
+            <div class="col s12  upwardeffect">
+                <div class="relative padding5px mb15px z-depth-1">
+                    <img src="../workplace_resfile/images/facacoverlike.png" class="absolute zindex_minus   topleft0px wh100 coversize">
+                    <div class="absolute topleft0px wh100  bg_tran_black"></div>
+                    <div class="relative z4" ng-repeat="x in LoginUserFollowing.table1" ng-if="x.feedchannelparticiapnttypeid==15">
+                        <div class="f20px  bold d-flex alignv white-text shadow_text_black">
+                            <div class="fg1">Pages</div>
+                            <a href="#!" class="bold paddinglr5px brds5px f15px blue white-text waves-effect">Add</a>
+                        </div>
+                        <div class="paddingtb10pxn white-text bold f25px">
+                            {{x.count}}<span class="withdot_before">Likes</span>
+    </div>
+                        <div class="bg_ultra_tran_white brds10px padding5px">
+                            <a href="#!" ng-repeat="y in LoginUserFollowing.table2" ng-if="y.feedchannelparticiapnttypeid==15" ContactID="" ParticipantDescription="{{y.partcipanttypedescription}}" feedchanneltitle="{{y.feedchanneltitle}}" participanttypeid="{{y.feedchannelparticiapnttypeid}}" ChannelID="{{y.feedchannel_id}}" class="d-flex alignv waves-effect brds5px padding5px white-text OpenFriendProfilePage">
+                                <img ng-src="{{y.logo}}" ng-if="y.logo!=''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="y.logo==''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <div class="fg1 bold">{{y.feedchanneltitle}}</div>
+                            </a>
+
+                        </div>
+                        <a href="#userprofilefollowing_more" class="padding10px modal-trigger white-text center-text btn_smt waves-effect point-flex bold f17px  GetUserFollowings" ParticipantTypeID="{{x.feedchannelparticiapnttypeid}}" OnlyPages="1" OnlyGroups="0" OnlyPeople="0" OnlyWorkteams="0"><span>See more</span> <i class="material-icons mt5">chevron_right</i></a>
+                    </div>
+                </div>
+                <div class="relative padding5px mb15px z-depth-1">
+                    <img src="../workplace_resfile/images/Avatar-Group-Home-Page_v2_1x.png" class="absolute zindex_minus   topleft0px wh100 coversize">
+
+                    <div class="absolute topleft0px wh100  bg_tran_black"></div>
+                    <div class="relative z4" ng-repeat="x in LoginUserFollowing.table1" ng-if="x.feedchannelparticiapnttypeid==7">
+                        <div class="f20px  bold d-flex alignv white-text shadow_text_black">
+
+                            <div class="fg1">Groups</div>
+                            <a href="#!" class="bold paddinglr5px brds5px f15px blue white-text waves-effect">Add</a>
+                        </div>
+                        <div class="paddingtb10pxn white-text bold f25px">
+                            {{x.count}}<span class="withdot_before">Memberships</span>
+
+                        </div>
+                        <div class="bg_ultra_tran_white brds10px padding5px">
+                            <a href="#!" ng-repeat="y in LoginUserFollowing.table2" ng-if="y.feedchannelparticiapnttypeid==7" contactid="" ParticipantDescription="{{y.partcipanttypedescription}}" feedchanneltitle="{{y.feedchanneltitle}}" participanttypeid="{{y.feedchannelparticiapnttypeid}}" ChannelID="{{y.feedchannel_id}}" class="d-flex alignv waves-effect brds5px padding5px white-text OpenFriendProfilePage">
+                                <img ng-src="{{y.logo}}" ng-if="y.logo!=''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="y.logo==''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <div class="fg1 bold">{{y.feedchanneltitle}}</div>
+                            </a>
+                        </div>
+                        <a href="#userprofilefollowing_more" class="padding10px modal-trigger white-text center-text btn_smt waves-effect point-flex bold f17px  GetUserFollowings" ParticipantTypeID="{{x.feedchannelparticiapnttypeid}}" OnlyPages="0" OnlyGroups="1" OnlyPeople="0" OnlyWorkteams="0"><span>See more</span> <i class="material-icons mt5">chevron_right</i></a>
+                    </div>
+                </div>
+
+                <div class="relative padding5px mb15px z-depth-1">
+                    <img src="../workplace_resfile/images/gropimage.jpg" class="absolute zindex_minus   topleft0px wh100 coversize">
+                    <div class="absolute topleft0px wh100  bg_tran_black"></div>
+                    <div class="relative z4" ng-repeat="x in LoginUserFollowing.table1" ng-if="x.feedchannelparticiapnttypeid==9">
+                        <div class="f20px  bold d-flex alignv white-text shadow_text_black">
+
+                            <div class="fg1">Workteams</div>
+                            <a href="#!" class="bold paddinglr5px brds5px f15px blue white-text waves-effect">Add</a>
+                        </div>
+                        <div class="paddingtb10pxn white-text bold f25px">
+                            {{x.count}}<span class="withdot_before">Teams</span>
+
+                        </div>
+                        <div class="bg_ultra_tran_white brds10px padding5px">
+                            <a href="#!" ng-repeat="y in LoginUserFollowing.table2" ng-if="y.feedchannelparticiapnttypeid==9" contactid="" ParticipantDescription="{{y.partcipanttypedescription}}" feedchanneltitle="{{y.feedchanneltitle}}" participanttypeid="{{y.feedchannelparticiapnttypeid}}" ChannelID="{{y.feedchannel_id}}" class="d-flex alignv waves-effect brds5px padding5px white-text OpenFriendProfilePage">
+                                <img ng-src="{{y.logo}}" ng-if="y.logo!=''"alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="y.logo==''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <div class="fg1 bold">{{y.feedchanneltitle}}</div>
+                            </a>
+                        </div>
+                        <a href="#userprofilefollowing_more" class="padding10px modal-trigger white-text center-text btn_smt waves-effect point-flex bold f17px  GetUserFollowings" ParticipantTypeID="{{x.feedchannelparticiapnttypeid}}" OnlyPages="0" OnlyGroups="0" OnlyPeople="0" OnlyWorkteams="1"><span>See more</span> <i class="material-icons mt5">chevron_right</i></a>
+                    </div>
+                </div>
+
+                <div class="relative padding5px mb15px z-depth-1">
+                    <img src="../workplace_resfile/images/appdownloadscreen.png" class="absolute zindex_minus   topleft0px wh100 coversize">
+                    <div class="absolute topleft0px wh100  bg_tran_black"></div>
+                    <div class="relative z4" ng-repeat="x in LoginUserFollowing.table1" ng-if="x.feedchannelparticiapnttypeid==1">
+                        <div class="f20px  bold d-flex alignv white-text shadow_text_black">
+
+                            <div class="fg1">People</div>
+                            <a href="#!" class="bold paddinglr5px brds5px f15px blue white-text waves-effect">Add</a>
+                        </div>
+                        <div class="paddingtb10pxn white-text bold f25px">
+                            {{x.count}}<span class="withdot_before">Friends</span>
+
+                        </div>
+                        <div class="bg_ultra_tran_white brds10px padding5px">
+                            <a href="#!" ng-repeat="y in LoginUserFollowing.table2" ng-if="y.feedchannelparticiapnttypeid==1" contactid="{{y.feedchannelparticipantgroupid}}" ParticipantDescription="{{y.partcipanttypedescription}}" feedchanneltitle="{{y.feedchanneltitle}}" participanttypeid="{{y.feedchannelparticiapnttypeid}}" ChannelID="{{y.feedchannel_id}}" class="d-flex alignv waves-effect brds5px padding5px white-text OpenFriendProfilePage">
+                                <img ng-src="{{y.logo}}" ng-if="y.logo!=''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="y.logo==''" alt_firstleter="{{y.feedchanneltitle.trim().substring(0,1)}}" class="box35px mw35px coversize circle mr10px">
+                                <div class="fg1 bold">{{y.feedchanneltitle}}</div>
+                            </a>
+                        </div>
+                        <a href="#userprofilefollowing_more" class="padding10px modal-trigger white-text center-text btn_smt waves-effect point-flex bold f15px  GetUserFollowings" ParticipantTypeID="{{x.feedchannelparticiapnttypeid}}" OnlyPages="0" OnlyGroups="0" OnlyPeople="1" OnlyWorkteams="0"><span>See more</span> <i class="material-icons mt5">chevron_right</i></a>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+<div class="modal right-sheet white" id="userprofilefollowing_more">
+    <div class="modal-content padddingno">
+        <header class="pageheader mb15px bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 whitespace_nowrap">{{SelectedFollowing.participanttypedescription}}</div>
+            <span class="mlr5px  f15px">
+                {{SelectedFollowing.count}}
+                <span class="withdot_before">{{SelectedFollowing.participantdescription}}</span>
+            </span>
+        </header>
+        <div class="row mzero">
+            <div class="col s12">
+                <a href="#!" ng-if="SelectedFollowing.feedchannelparticiapnttypeid==15" class="d-flex alignv waves-effect padding5pxtb black-text OpenFriendProfilePage" ng-repeat="x in LoginUserPageFollowing.table2" contactid="" ParticipantDescription="{{x.partcipanttypedescription}}" feedchanneltitle="{{x.feedchanneltitle}}" participanttypeid="{{x.feedchannelparticiapnttypeid}}" ChannelID="{{x.feedchannel_id}}">
+                    <img ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <div class="fg1 bold4">{{x.feedchanneltitle}}</div>
+                </a>
+                <a href="#!" ng-if="SelectedFollowing.feedchannelparticiapnttypeid==7" class="d-flex alignv waves-effect padding5pxtb black-text OpenFriendProfilePage" ng-repeat="x in LoginUserGroupsFollowing.table2" contactid="" ParticipantDescription="{{x.partcipanttypedescription}}" feedchanneltitle="{{x.feedchanneltitle}}" participanttypeid="{{x.feedchannelparticiapnttypeid}}" ChannelID="{{x.feedchannel_id}}">
+                    <img ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <div class="fg1 bold4">{{x.feedchanneltitle}}</div>
+                </a>
+                <a href="#!" ng-if="SelectedFollowing.feedchannelparticiapnttypeid==9" class="d-flex alignv waves-effect padding5pxtb black-text OpenFriendProfilePage" ng-repeat="x in LoginUserWorkteamsFollowing.table2" contactid="" ParticipantDescription="{{x.partcipanttypedescription}}" feedchanneltitle="{{x.feedchanneltitle}}" participanttypeid="{{x.feedchannelparticiapnttypeid}}" ChannelID="{{x.feedchannel_id}}">
+                    <img ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <div class="fg1 bold4">{{x.feedchanneltitle}}</div>
+                </a>
+                <a href="#!" ng-if="SelectedFollowing.feedchannelparticiapnttypeid==1" class="d-flex alignv waves-effect padding5pxtb black-text OpenFriendProfilePage" ng-repeat="x in LoginUserPeopleFollowing.table2" contactid="{{x.feedchannelparticipantgroupid}}" ParticipantDescription="{{x.partcipanttypedescription}}" feedchanneltitle="{{x.feedchanneltitle}}" participanttypeid="{{x.feedchannelparticiapnttypeid}}" ChannelID="{{x.feedchannel_id}}">
+                    <img ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.feedchanneltitle.trim().substring(0,1)}}" class="box40px mw40px coversize circle mr10px">
+                    <div class="fg1 bold4">{{x.feedchanneltitle}}</div>
+                </a>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>

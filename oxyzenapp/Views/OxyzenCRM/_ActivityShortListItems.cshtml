@@ -1,0 +1,46 @@
+﻿<div class="row">
+    <div class="col s12 padding10px">
+        <div class="mb10px border1pxccc brds5px" ng-repeat="x in ShortListed_Item_List">
+            <div class="paddinglr5px grey lighten-5 hide">
+                <div class="d-flex padding5pxtb borderbottom1pxed alignv ">
+                    <div class="fg1">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.logo==''" alt_firstleter="{{x.title.trim().substring(0,1)}}"
+                             class="circle mr10px box40px mw40px coversize materialboxed" />
+                        <img ng-src="{{x.logo}}" ng-if="x.logo!=''" alt_firstleter="{{x.title.trim().substring(0,1)}}"
+                             class="circle mr10px box40px mw40px coversize materialboxed" />
+                    </div>
+                    <span>{{x.title.trim()}}</span>
+
+                </div>
+            </div>
+            <div class="d-flex mzero row borderbottom1pxed padding5pxtb mb0-im alignv">
+                <div class="col s2 paddinglr5px-im f18px bold">{{x.priority}}</div>
+                <div class="col s4 paddinglr5px-im center-align bold4">{{x.unitdescription}}</div>
+                <div class="col s6 right-align d-flex alignv just_fend paddinglr5px-im">
+                    <div class="bold4"><span ng-bind-html="x.currencysymbol | trust" compile-html></span> {{x.famount}}</div>
+                    <a href="#addeditshortlistedassest" ng-click="Open_ShortListed_Assets_Form('Edit')" class="modal-trigger material-icons ml5px point-flex box25px mw25px f15px circle  waves-effect">edit</a>
+                    <a href="#!" ng-click="Open_ShortListed_Assets_Form('Delete')" class="material-icons ml5px point-flex box25px mw25px f15px circle  waves-effect red-text">delete</a>
+
+                </div>
+            </div>
+            <div class="paddinglr5px grey lighten-5">
+                <div class="d-flex padding5pxtb borderbottom1pxed alignv ">
+                    <div class="fg1">{{x.spec1}}</div>
+                    <span>{{x.spec2}}</span>
+
+                </div><div class="d-flex alignv padding5pxtb">
+                    <div class="fg1">{{x.spec3}}</div>
+                    <span>{{x.quantity}} {{x.unitname}}</span>
+
+                </div>
+            </div>
+            <div class="d-flex mzero row borderbottom1pxed padding5pxtb mb0-im alignv">
+                <div class="col s8 paddinglr5px-im"><span class="bold4 f13px black-text">24 Feb 2023 10:25 AM</span></div>
+                <div class="col s6 paddinglr5px-im center-align" ng-if="x.inventoryid!='0' && x.inventoryid!=''"><a href="#ConfirmDeletePopup" ng-click="CreateBookingOverAssests(x.quoteid)" class="waves-effect modal-trigger bold4 f13px blue-text">Create Booking</a></div>
+                <div class="col s6 right-align d-flex alignv just_fend paddinglr5px-im">
+                    <a href="#CheckAssetShortlistQueue_page" ng-click="OpenAssetsQueue()" class="waves-effect modal-trigger bold4 f13px blue-text">Check Queue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

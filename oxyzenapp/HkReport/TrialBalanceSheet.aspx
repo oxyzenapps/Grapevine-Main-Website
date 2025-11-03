@@ -1,0 +1,30 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TrialBalanceSheet.aspx.cs" Inherits="oxyzenapp.HkReport.TrialBalanceSheet" %>
+<%@ Register Assembly="Microsoft.ReportViewer.WebForms" Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
+<!DOCTYPE html>
+<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title></title>
+
+    <style type="text/css">
+        #form1 {
+            width: 831px;
+            height: 848px;
+            margin-bottom: 190px;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+             <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+          <rsweb:ReportViewer ID="ReportViewer1" runat="server" Height="806px" Width="819px">               
+            </rsweb:ReportViewer>   
+        </div>
+       
+    </form>
+</body>
+</html>

@@ -1,0 +1,80 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addChannelExecutiveCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="channelExecutiveFormGroup" novalidate>
+
+              <div class="select-in-box">
+                  <label class="select-in-box-label">Designation</label>
+                  <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.companyDesignation}">{{loader.companyDesignation ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Designation" class="wrap-in-element" add-invalid-class ng-model="channelExecutiveForm.DesignationID" id="Designation" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelExecutiveForm.DesignationID == x.CompanyDesignationID" ng-repeat="x in companyDesignationList" value="{{x.CompanyDesignationID}}">{{x.Designations}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box">
+                  <label class="select-in-box-label">Role</label>
+                  <a class="select-in-trigger select-in-box-area borderbottom1pxinherit  padding5pxtb fc_inherit mb10px   select-in-box-area d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text select-in-box-arrow " ng-class="{'fa-spin':loader.companyRole}">{{loader.companyDesignation ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Role" class="wrap-in-element" add-invalid-class ng-model="channelExecutiveForm.RoleID" id="Role" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelExecutiveForm.RoleID == x.CompanyDesignationID" ng-repeat="x in companyRoleList" value="{{x.roleid}}">{{x.roledescription}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box">
+                  <label class="select-in-box-label">Sales Team</label>
+                  <a class="select-in-trigger  select-in-box-area padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.salesTeamList}">{{loader.salesTeamList ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Sales Team" class="wrap-in-element" add-invalid-class ng-model="channelExecutiveForm.SalesTeamID" id="SalesTeamID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelExecutiveForm.SalesTeamID == x.payrollteamid" ng-repeat="x in salesTeamList" value="{{x.payrollteamid}}">{{x.payrollteamdescription}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box">
+                  <label class="black-text select-in-box-label">Resource</label>
+                  <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.channelPartnerOffice}">{{loader.channelPartnerOffice ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Resource" class="wrap-in-element" add-invalid-class ng-model="channelExecutiveForm.ExecutiveFeedChannelID" id="CPEntityAddressID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelExecutiveForm.ExecutiveFeedChannelID == x.feedchannelid" ng-repeat="x in channelPartnersOfficeList" value="{{x.feedchannelid}}">{{x.employeename}}</option>
+
+                  </select>
+              </div>
+              <div class="select-in-box mb25px">
+                  <label class="select-in-box-label">Reporting To Resource</label>
+                  <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons  select-in-box-arrow" ng-class="{'fa-spin':loader.channelPartnerOffice}">{{loader.channelPartnerOffice ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Reporting To Resource" add-invalid-class class="wrap-in-element" ng-model="channelExecutiveForm.ReportingToExecutiveFeedChannelID" id="CPEntityAddressID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelExecutiveForm.ReportingToExecutiveFeedChannelID == x.feedchannelid" ng-repeat="x in channelPartnersOfficeList" value="{{x.feedchannelid}}">{{x.employeename}}</option>
+
+                  </select>
+              </div>
+              <div class="input-field">
+                  <input type="text" value="" ng-model="channelExecutiveForm.AssignmentDate"   class="relative z1   datepicker   shadow_none" required>
+                  <label>Assign From</label>
+              </div>
+              <div class="  right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveChannelPartner()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

@@ -1,0 +1,214 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+<div id="orderid_listing_pack" class="white col s12  padddingno">
+    <div class="col s12 right-align">
+        <a href="#!" class="btn btn-small waves-effect waves-light orange mt10px btn_smt CreateVenorPacket mb8px"> Create Packet </a>
+    </div>
+    <div class="col s12 overflow_auto">
+        <table class="centered padding3px_trth">
+            <thead>
+                <tr>  <th><label class="d-inline mt10px"><input type="checkbox" class="filled-in CheckAllPackets" /></label><span> </span></th>  
+                <th class="left-align-im"> Item</th> <th>P.Qty/Qty</th>  <th>  PacketNo</th><th>  </th><th class="right-align-im"> P.A/A.</th> </tr>
+            </thead>
+            <tbody>
+@foreach (var tab1 in Model.PackTab)
+{
+    <tr >
+        <td>
+            <label class="d-inline mt10px">
+                @if (tab1.PackingSlipID == null || tab1.PackingSlipID == "" || tab1.PackingSlipID == "0")
+                {
+                    <input type="checkbox" class="filled-in GetVendorCreatePacket" ListingOrderID="@tab1.ListingOrderID" OrderLineID="@tab1.OrderLineID" />
+                }
+                else
+                {
+                    <input type="checkbox" class="filled-in d-none" ListingOrderID="@tab1.ListingOrderID" OrderLineID="@tab1.OrderLineID" disabled/>
+
+                }               
+                <span> </span>
+            </label>
+        </td>
+        @if(tab1.PackingSlipID == null || tab1.PackingSlipID == "" || tab1.PackingSlipID == "0")
+
+        {
+            <td class="left-align-im" ListingOrderID="@tab1.ListingOrderID" OrderLineID="@tab1.OrderLineID" ListingID="@tab1.ListingID" StockUnitID="@tab1.StockUnitID" StockUnitVariantID="@tab1.StockUnitVariantID" Quantity="@tab1.Quantity" PackedQuantity="@tab1.PackedQuantity" Price="@tab1.Price" Discount="@tab1.Discount" NetPrice="@tab1.NetPrice" Amount="@tab1.Amount" Taxes="@tab1.Taxes" LineTotal="@tab1.LineTotal">                           
+                <div>@tab1.StockUnitName   <a href="#!" class="mr4px c-p UpdatePacketQuontity" ListingOrderID="@tab1.ListingOrderID" OrderLineID="@tab1.OrderLineID" ListingID="@tab1.ListingID" StockUnitID="@tab1.StockUnitID" StockUnitVariantID="@tab1.StockUnitVariantID" Quantity="@tab1.Quantity" PackedQuantity="@tab1.PackedQuantity" Price="@tab1.Price" Discount="@tab1.Discount" NetPrice="@tab1.NetPrice" Amount="@tab1.Amount" Taxes="@tab1.Taxes" LineTotal="@tab1.LineTotal"><i class="material-icons">edit</i></a></div>
+                <div>@tab1.StockUnitVariantText </div>
+            </td>
+        }
+        else
+        {
+            <td class="left-align-im" ListingOrderID="@tab1.ListingOrderID" OrderLineID="@tab1.OrderLineID" ListingID="@tab1.ListingID" StockUnitID="@tab1.StockUnitID" StockUnitVariantID="@tab1.StockUnitVariantID" Quantity="@tab1.Quantity" PackedQuantity="@tab1.PackedQuantity" Price="@tab1.Price" Discount="@tab1.Discount" NetPrice="@tab1.NetPrice" Amount="@tab1.Amount" Taxes="@tab1.Taxes" LineTotal="@tab1.LineTotal">
+                <div>@tab1.StockUnitName</div>
+                <div>@tab1.StockUnitVariantText</div>
+            </td>
+
+        }            
+        <td> @tab1.PackedQuantity/@tab1.Quantity  </td>
+        <td> @tab1.PackingSlipID </td>
+        <td> </td>
+        <td class="right-align-im">   @tab1.Currency_Prefix  @tab1.PackedLineTotal/@tab1.LineTotal    </td>
+    </tr>
+}
+              
+         
+                <tr>
+                   
+                    <td colspan="3" class="left-align-im bold">
+                        Order.Total
+                        <span class="ml8px">@Model.Currency_Prefix  @Model.PackTabTotal </span>
+
+                    </td>
+                    <td colspan="3" class="right-align-im bold">
+                        Packet.Total
+                        <span class="ml8px">@Model.Currency_Prefix  @Model.PackedLineTotal </span>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div id="orderid_listing_bill" class="white">
+    <div class="col s12 right-align">
+        <a href="#!" class="btn btn-small waves-effect waves-light orange mt10px btn_smt mb8px CreateBill">   Create Bill  </a>
+    </div>
+    <div class="col s12 overflow_auto">
+        <table class="centered padding3px_trth">
+            <thead>
+                <tr>  <th> <label class="d-inline mt10px"><input type="checkbox" class="filled-in CheckAllBill" /></label> <span> </span> </th> 
+                 <th class="left-align-im">Packing No.</th>  
+                  <th>Bill No.</th><th>Quantity</th><th>Amount</th>
+                <th>Taxes</th> <th class="right-align-im">Total</th> </tr>
+            </thead>
+            <tbody>
+@foreach (var tab2 in Model.BillTab)
+{
+                <tr>
+                    <td>
+                        <label class="d-inline mt10px ">
+@if (tab2.BillingID == null || tab2.BillingID == "" || tab2.BillingID == "0")
+{
+
+    <input type="checkbox" class="filled-in GetVendorBill" ListingOrderID="@tab2.ListingOrderID" OrderLineID="@tab2.OrderLineID" PackingSlipID="@tab2.PackingSlipID"/>
+}
+else
+{
+    <input type="checkbox" class="filled-in d-none " ListingOrderID="@tab2.ListingOrderID" OrderLineID="@tab2.OrderLineID" PackingSlipID="@tab2.PackingSlipID" disabled />
+}
+                            
+                            <span> </span>
+                        </label>
+                    </td>
+                    <td class="left-align-im">
+                      @tab2.PackingSlipID 
+                    </td>
+                    <td >
+                        @tab2.BillingID
+
+                        @if(@tab2.BillingID == null || @tab2.BillingID == "")
+                        {
+
+                        }
+                        else if(@tab2.ShippingIDs== null||@tab2.ShippingIDs=="")
+                        {
+
+                        }
+                        else
+                        {
+
+
+                            <a href="#!" class="mr4px c-p"><i class="material-icons BillPrint" BillIDs="@tab2.BillIDs" OrderByFeedChannelID="@Model.OrderByFeedChannelID">print</i></a>
+                        }
+
+                    </td>
+                    <td class="left-align-im">
+                        @tab2.PackedQuantity
+                    </td>
+                    <td>   @tab2.Currency_Prefix @tab2.PackedAmount    </td>
+                    <td>   @tab2.Currency_Prefix  @tab2.PackedTaxes    </td>
+                    <td class="right-align-im">   @tab2.Currency  @tab2.PackedLineTotal   </td>
+                </tr>
+}
+                <tr>
+                                  
+                    <td colspan="7" class="right-align-im bold">
+                    Total
+                        <span class="ml8px"> @Model.Currency_Prefix @Model.BillPackedLineTotal</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<div id="orderid_listing_ship" class="white">
+    <div class="col s12 right-align">
+        <a href="#!" class="btn btn-small waves-effect waves-light orange mt10px btn_smt SelectShippingVendor mb8px">   Create Shipping </a>
+    </div>
+    <div class="col s12">
+        <table class="centered padding3px_trth">
+            <thead>
+                <tr>  <th> <label class="d-inline mt10px"><input type="checkbox" class="filled-in CheckAllShiPing"/><span> </span></label></th>  <th class="left-align-im">  Bill </th>    <th>  Shipping</th> <th class="right-align-im"> Amount</th> </tr>
+            </thead>
+            <tbody>
+@foreach (var tab3 in Model.ShipTab)
+{
+    <tr class=""   ShippingID="@tab3.ShippingID">
+        <td class="left-align-im">
+            <label class="d-inline mt10px">
+@if (tab3.ShippingID == null || tab3.ShippingID == "" || tab3.ShippingID == "0")
+{
+                <input type="checkbox" class="filled-in GetVendorShips" ListingOrderID="@tab3.ListingOrderID" OrderLineID="@tab3.OrderLineID" BillingID="@tab3.BillingID" ShippingID="@tab3.ShippingID"/>
+                <span> </span>
+}
+else
+{
+    <input type="checkbox" class="filled-in d-none " ListingOrderID="@tab3.ListingOrderID" OrderLineID="@tab3.OrderLineID" BillingID="@tab3.BillingID" ShippingID="@tab3.ShippingID" disabled/>
+    <span> </span>
+}
+            </label>
+        </td>
+        <td class="">
+            @tab3.BillingID
+        </td>
+   
+
+
+
+
+
+    <td>
+         @if (tab3.ShippingID == null || tab3.ShippingID == "" || tab3.ShippingID == "0")
+         {
+         }
+         else
+         {
+            <a href="#!" class="grey-text text-darken-1 underline bold linkactive UpdatestatusLogpop" ShippingID="@tab3.ShippingID"> @tab3.ShippingID   <i class="fa fa-external-link f10px" aria-hidden="true"></i> </a>
+
+            <a href="#!" class="mr4px c-p ShippingPrint" ShippingIDs="@tab3.ShippingIDs" BillIDs="@tab3.BillIDs" PackingSlipID="@tab3.PackingSlipID" OrderByFeedChannelID="@Model.OrderByFeedChannelID"><i class="material-icons">print</i></a>
+         }   
+    </td>
+
+
+    <td class="right-align-im">@tab3.Currency_Prefix @tab3.LineTotal  <a href="#!" class="mr4px c-p PrintLabel" ShippingCustomer="@tab3.ShippingCustomer" ShippingMobile="@tab3.ShippingMobile" DeliveryAddress="@tab3.DeliveryAddress" ShippingID="@tab3.ShippingID" AddressLine1="@tab3.AddressLine1" AddressLine2="@tab3.AddressLine2" district_name="@tab3.district_name" locality_name="@tab3.locality_name" PinCode="@tab3.PinCode"><i class="fa fa-download" aria-hidden="true"></i></a> </td>
+
+
+    </tr>
+
+}                     
+                <tr>
+                    <td colspan="6" class="right-align-im bold">
+                        TOTAL
+                        <span class="ml8px">@Model.Currency_Prefix @Model.ShipTabTotal</span>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

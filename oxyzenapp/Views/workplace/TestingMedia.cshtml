@@ -1,0 +1,84 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+</head>
+<body>
+    <div>
+        <div class="mxhight100 h100vh" id="videocallring">
+            <img src="~/workplace_resfile/images/activitybackkground.png" class="w100 mh100vh absolute topleft0px coversize d-none  black" id="">
+            <video id="myVideo" class="w100 mh100vh absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+            <div class="d-flex alignv w100 flex_col center-align">
+                <div class="mh50vh w100 c_white bg_trns_t_b_exlight">
+                    <div class="d-flex alignv  mt10px">
+                        <a href="#!" class="c_white modal-close"><i class="fa fa-chevron-down mw50px"></i></a>
+                        <div class="fg1" id="CallStatus">GRAPEVINE VIDEO CALL </div>
+                        <a href="#!"><i class="fa fa-chevron mw50px"></i></a>
+                    </div>
+                    <img id="CallToUserPic" alticonimg="user" class="mw80px mtb12px coversize circle shadow_25black" height="80" width="80">
+
+                    <div class="f17px mb8px callingstatus">Calling</div>
+                    <div class="f20px mb12px" id="CalltoUser">Udai Inventive</div>
+                </div>
+                <div class="mh50vh bg_trns_b_t_exlight w100 d-flex align_end justc wrap  c_white">
+                    <a href="#!" class="box50px mtb12px point-flex red circle waves-effect  c_white modal-close" id="close-video1" zms=""><i class="material-icons">call_end</i> </a>
+                    <div class="d-flex alignv w100 mtb12px fg1 mb8px">
+                        <div class="fg1 point-flex  center-align"> <a href="#selectmedia" id="flip_camera" class="modal-trigger box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">flip_camera_ios</i></a></div>
+                        <div class="fg1 point-flex center-align"> <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">videocam_off</i></a>   </div>
+                        <div class="fg1 point-flex center-align"> <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">mic_off</i></a>        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet h100vh mxhight100" id="selectmedia">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Select your media</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px">Confirm</a>
+            </header>
+            <div class="row">
+                <div class="col s12 borderbottom1pxed paddingtb10px ">
+                    <select class="browser-default" id="audioSource"></select>
+                </div>
+                <div class="col s12 borderbottom1pxed paddingtb10px ">
+                    <select class="browser-default" id="videoSource"></select>
+                </div>
+
+
+                <a href="#!" class="btn getmedia">get set</a>
+                <div class="media">
+                    <video id="myVideo25" class="w100 mh100vh absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/LiveVideoStreamJs/main2.js"></script>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+
+   
+</body>
+
+</html>

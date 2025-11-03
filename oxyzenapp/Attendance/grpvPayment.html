@@ -1,0 +1,58 @@
+﻿<div class="fg1  relative overflow_auto">
+    <div class="row mb0-im wh100">
+        <div class="col s12 l8 offset-l2">
+            <h6 class=" grey-text text-darken-1">Payment By </h6>
+
+            <div class="mb25px select-in-box">
+
+                <div>
+                    <input type="text" class="hide mce_inpclear" id="GrpvPaymentByFeedChannelId" ng-model="PaymentSelectionModeObj.PaymentByFeedChannelID">
+                    
+                    <a href="#!" ng-click="" class="fc_inherit bottomborder_ccc paddingtb10px d-flex">
+                        <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                        <div class="anses d-none fg1">   Choose payment company   </div>
+                        <i class="material-icons ml10px  ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                            expand_more
+                        </i>
+                    </a>
+
+                </div>
+
+            </div>
+            <div class="divider padding5px mb20px brds30px"></div>
+            <h6 class=" grey-text text-darken-1"> Payment Through</h6>
+            <div class="crbox borderbottom1pxed paddingtb10px paddinglr0px">
+                <input type="radio" ng-change="GrpvPaymentGateWayAction({action:PaymentSelectionModeObj.PaymentModeMethod})" ng-model="PaymentSelectionModeObj.PaymentModeMethod" value="cashfree" name="PaymentModeSelection">
+                <div class="cr_content">
+                    <img src="~/workplace_resfile/images/icons/cashfreeLogo.png" class="circle box35px mw35px mr10px">
+
+                    <div class="black-text bold">
+                        CashFree
+                    </div>
+                </div>
+            </div>
+            <div class="borderbottom1pxed paddingtb10px">
+                <div class="crbox paddinglr0px">
+
+                    <input type="radio" ng-change="GrpvPaymentGateWayAction({action:PaymentSelectionModeObj.PaymentModeMethod})" ng-model="PaymentSelectionModeObj.PaymentModeMethod" value="mannual" name="PaymentModeSelection">
+                    <div class="cr_content">
+
+                        <img src="~/workplace_resfile/images/icons/mannualCashIcon.png" class="circle box35px mw35px mr10px">
+                        <div class="black-text bold">
+                            Mannual
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+<div class="padding10px z-depth-1">
+    @*{{PaymentSelectionModeObj | json}}*@
+    <a href="#!" class="point-flex blue waves-effect btn-large grdtoprighttranswhite {{PaymentSelectionModeObj.PaymentByFeedChannelID >0  &&  PaymentSelectionModeObj.PaymentModeMethod != false  ?'':'disabled'}}" ng-click="GrpvPaymentGateWayAction(MergeObject([{action:'resolve'},PaymentSelectionModeObj]))">Continue <i class="material-icons ml10px f25px">chevron_right</i></a>
+</div>

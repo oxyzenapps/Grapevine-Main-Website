@@ -1,0 +1,55 @@
+﻿<div class="modal-content no-padding">
+    <header class="pageheader bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle"> Bank</div>
+
+    </header>
+    <div class="row">
+        <div class="col s12  right-align mtb10px">
+            <a href="#bankdetail_pay" class="modal-trigger border1pxinherit brds5px waves-effect padding10px center-align blue white-text padding12pxlr"><div class="d-flex alignv"><span class="material-icons-outlined mauto f20px">add</span></div></a>
+
+
+        </div>
+        <div class="col s12">
+            <div class="bank_info">
+                @foreach (var Banks in Model)
+                {
+                    <div class="bankinformtion">
+                        <div class="adjbtntopright">
+                            <div class="valign valignjusflexend">
+                                <div>
+                                    <div class="right-align">
+                                        <a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editbank" rowid="@Banks.ContactBankID">
+                                            <i class="fa fa-edit styicon" aria-hidden="true"></i>
+                                        </a>
+                                        <a class="stylistbtn dangerstyle stylebtn onlyicon Deletebank" rowid="@Banks.ContactBankID">
+                                            <i class="fa fa-trash-o styicon" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hereclick clickforbanks" rowid="@Banks.ContactBankID">
+                            <img src="@Banks.BankSmallDisplayLogo" class="bankimage">
+                            <div class="col s4">
+                                <small>Account Type</small>
+                                <div class="bold">@Banks.BankAccountTypeDescription </div>
+                            </div>
+                            <div class="col s8 right-align">
+                                <small>  Bank Account No</small>
+                                <div class="bold">@Banks.Account_No</div>
+                            </div>
+                            <div class="col s12 " style="border-top:1px solid ;margin-top:8px;">
+                                <small class="underline"> Bank Branch Address </small>
+                                <div class="f14px">@Banks.BrnachADDRESS</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

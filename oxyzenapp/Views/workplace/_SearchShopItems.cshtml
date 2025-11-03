@@ -1,0 +1,70 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+@foreach (var AllItems in Model.stockunits)
+{
+    int count = 0;
+    <div class="d-flex row mzero w100 white borderbottom1pxed upwardeffect_viewport" dompx_prop="padding-top,padding-bottom,min-height" dompx_value="36,36,5">
+        @foreach (var imagesitem in Model.Images)
+        {
+
+            if (@AllItems.StockUnitID == @imagesitem.StockUnitID && @imagesitem.StockUnitVariantID == @AllItems.StockUnitID)
+            {
+
+                if (count == 0)
+                {
+                    count = 1;
+                    <div class="col s4 relative ">
+                        <a href="#!" class="d-block"> <img src="@imagesitem.ImagePath" alt="" class="centerlize padding10px"></a>
+                    </div>
+                }
+            }
+        }
+
+        <div class="col s8 paddinglr10px">
+            <div class="c_nat_black bold text_ellipse3lines" dompx_prop="font-size" dompx_value="24">@AllItems.StockUnitName, 5kg</div>
+            <div class="yellow-text text-darken-5 d-flex alignv" dompx_prop="font-size" dompx_value="20">
+                <i class="fz_inherit fa fa-star"></i>
+                <i class="fz_inherit fa fa-star"></i>
+                <i class="fz_inherit fa fa-star"></i>
+                <i class="fz_inherit fa fa-star"></i>
+                <i class="fz_inherit fa fa-star-half-o"></i>
+
+            </div>
+            <div class="d-flex wrap alignv c_light_black" dompx_prop="font-size" dompx_value="25">
+                <div class="red-text darken-5 d-flex alignv">
+                    <i class="fa fa-inr fz_inherit mr5px"></i>
+                    <span dompx_prop="font-size" dompx_value="16" class="bold"> @AllItems.Currency @AllItems.TotalPrice</span>
+                </div>
+                <div class="fz_inherit bold relative mlr8px">
+                    @AllItems.Currency @AllItems.TotalPriceWithoutOffer
+                    <div class="strikethrough" dompx_prop="height" dompx_value="320"></div>
+                </div>
+                <div class="fz_inherit d-inline">Save @AllItems.Currency @AllItems.Discount</div>
+                <select class="browser-default heightauto mtb10px border1pxccc fz_inherit brds5px outline_none">
+                    <option> 10 kg </option>
+                    <option> 20 kg </option>
+                    <option> 30 kg </option>
+                </select>
+                <div class="fz_inherit d-flex alignv w100">
+                    <div class="fg1"> FREE Delivery by Grapevine</div>
+                    <div class="mlr8px right-align indecrement_box">
+                        <a href="#!" class="brds5px indecrement_box_btn light-green accent-2 accent-2 white-text padding5px10px waves-effect waves-light SaveCartItems" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Discount" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice">Add</a>
+                        <div class="indecrement_control d-none">
+                            <div class="d-flex  alignv d-none">
+                                <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px"><i class="fa fa-minus vam"></i></a>
+                                <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex">1</div>
+                                <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px" data-count="10"><i class="fa fa-plus vam"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    count = 0;
+
+}

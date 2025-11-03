@@ -1,0 +1,165 @@
+﻿<div class="h100per paddingtb10px grey lighten-4" ng-controller="channelsCtrl">
+ 
+  
+        <div class="row h100per">
+            <div class="col s12 offset-l3 col l6 h100per d-flex flex_col">
+                <div class="right-align mb20px"> <a href="#addChannels" class="btn blue waves-effect"><i class="material-icons left">add </i> New</a> </div>
+                <div class=" fg1" no-data ng-if="channelList.length == 0 "></div>
+                <div class="z-depth-1 white upwardeffect" ng-repeat="x in channelList">
+
+
+                    <div class="grey lighten-5 " >
+                        <div class="d-flex  alignv padding5px10px borderbottom1pxed white relative">
+                            <a class="absolute-im topleft0px wh100  waves-effect" ng-click="toggleDrp(x,'channelDrp')"></a>
+                            <div class="fg1">{{x.scmschannelname}}</div>
+                            <div class="channelInfo hide">
+                                <div class=" black-text left-align">
+                                    <div class="padding5px white mb10px brds5px">
+                                        <div class="f10px  grey-text text-darken-3">Target Stake Holder Type</div>
+                                        <div class="bold">{{x.stakeholdertype}}</div>
+                                    </div>
+                                    <div class="padding5px white mb10px brds5px">
+                                        <div class="f10px  grey-text text-darken-3">Application</div>
+                                        <div class="bold">{{x.applicationdescription}}</div>
+                                    </div>
+                                    <div class="padding5px white mb10px brds5px">
+                                        <div class="f10px  grey-text text-darken-3">Application Sales Channel</div>
+                                        <div class="bold">{{x.applicationsaleschannel}}</div>
+                                    </div>
+                                    <div class="padding5px white mb10px brds5px">
+                                        <div class="f10px  grey-text text-darken-3">Work Space</div>
+                                        <div class="bold">{{x.workspace}}</div>
+                                    </div>
+                                    <div class="padding5px white mb10px brds5px">
+                                        <div class="f10px  grey-text text-darken-3">Space</div>
+                                        <div class="bold">{{x.space}}</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <a class="material-icons ml5px box35px mw35px waves-effect circle green-text point-flex tooltipped" data-tooltip="html" tooltip-target=".channelInfo" title="Channel  Details">info</a>
+                            <a href="#addChannels" ng-click="editChannel(x)" class="material-icons   box35px mw35px waves-effect circle blue-text point-flex  " title="Edit Channel">edit</a>
+                            <button class="btn-flat material-icons   box35px mw35px waves-effect circle red-text point-flex" ng-click="deleteChannel(x)" title="Delete Channel">delete</button>
+                            <a href="#ChannelSetting" ng-click="addGeoLevel(x)" class="material-icons   box35px mw35px waves-effect circle orange-text point-flex  " title="Channel Settings">settings</a>
+                            <a class="material-icons   box35px mw35px  circle blue-text point-flex  " title="Channel Geo Levels &  Path">keyboard_arrow_{{x.channelDrp ? 'up':'down'}}</a>
+
+                        </div>
+
+                        <div class="upwardeffect " ng-if="x.channelDrp">
+                            <div class="d-flex alignv paddinglr10px grey bottomborder_ccc lighten-3 relative">
+                                <a class="absolute-im topleft0px wh100  waves-effect" ng-click="toggleDrp(x,'geoLevelDrp');getGeoLevel(x);"></a>
+                                <div class="fg1">Geo Levels</div>
+                                <a href="#addGeoLevels" ng-click="addGeoLevel(x)" class="material-icons ml5px box35px mw35px waves-effect circle blue-text point-flex  " title="Add geo level under {{x.scmschannelname}}">
+                                    add
+                                </a>
+                                <i class="material-icons ml5px box35px mw35px  circle blue-text point-flex">
+                                    keyboard_arrow_{{x.geoLevelDrp ? 'up':'down'}}
+                                </i>
+                            </div>
+                            <div class="upwardeffect whitespace_nowrap overflow_auto  w100-im grey lighten-3" ng-if="x.geoLevelDrp">
+
+                                <div class="grey lighten-3">
+                                    <div class="red-text center-align" ng-if="geolevelListing.length ==0">No Data</div>
+                                    <div ng-if="geolevelListing.length > 0">
+
+                                        <div class="d-flex" ng-repeat="groupItem in geolevelListing">
+
+                                            <div class="">
+                                                <div class="grey" style="width: 1.5px;height: calc(100% - 0px);margin-left: 10px;position: relative;"></div>
+                                            </div>
+                                            <div class="fg1 ItemsBlock  {{dsk ? 'hoveronoff':''}}">
+                                                <div class="d-flex alignv relative">
+                                                    <a class="absolute-im topleft0px wh100  waves-effect" ng-click="getGeoLevel(groupItem,$event)"></a>
+                                                    <div class="grey" style="width: 10px;height: 1.5px;"></div>
+
+                                                    <a href="#addGeoLevels" ng-click="addGeoLevel(groupItem)" class="material-icons  f20px box30px blue lighten-5 mw30px waves-effect circle blue-text point-flex" title="Add geo level">add</a>
+                                                    <a href="#geoLevelRoles" ng-click="addGeoLevel(groupItem)" class="material-icons   ml5px lighten-5   f20px box30px mw30px waves-effect circle orange-text point-flex" title="Add geo level role">add_moderator</a>
+                                                    <div class="ml10px">{{groupItem.geolevelname}}</div>
+                                                    <div class="ml5px hovershow-im  {{dsk ? 'd-none':''}}">
+                                                        <div class=" d-flex alignv">
+                                                        <a href="#addGeoLevels" ng-click="editGeoLevel(groupItem)" class="btn-flat f15px material-icons   box20px mw20px waves-effect circle blue-text point-flex padding5px-im"  title="Edit Geo Level" style="
+">
+                                                            edit
+                                                        </a>
+                                                        <button class="btn-flat f15px material-icons   box20px mw20px waves-effect circle red-text point-flex padding5px-im" ng-click="deleteGeoLevel(groupItem, $event)" title="Delete Geo Level">delete</button>
+                                                       </div>
+                                                        </div>
+                                                </div>
+                                                <div class="appendContainer"></div>
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                
+                            </div>
+
+                            <div class="d-flex alignv paddinglr10px grey bottomborder_ccc lighten-3 relative">
+                                <a class="absolute-im topleft0px wh100  waves-effect" ng-click="toggleDrp(x,'channelPathDrp');getChannelPathBelow(x)"></a>
+                                <div class="fg1">Channel Path </div>
+                                <a href="#addChannelPath" ng-click="addGeoLevel(x)" class="material-icons ml5px box35px mw35px waves-effect circle blue-text point-flex  " title="Add geo level under {{x.scmschannelname}}">
+                                    add
+                                </a>
+                                <i class="material-icons ml5px box35px mw35px  circle blue-text point-flex">
+                                    keyboard_arrow_{{x.channelPathDrp ? 'up':'down'}}
+                                </i>
+                            </div>
+                            <div class="upwardeffect whitespace_nowrap overflow_auto  w100-im grey lighten-3" ng-if="x.channelPathDrp">
+
+                                <div class="grey lighten-3">
+                                    <div class="red-text center-align" ng-if="channelPathListing.length ==0">No Data</div>
+                                    <div ng-if="channelPathListing.length > 0">
+
+                                        <div class="d-flex" ng-repeat="item in channelPathListing">
+
+                                            <div class="">
+                                                <div class="grey" style="width: 1.5px;height: calc(100% - 0px);margin-left: 10px;position: relative;"></div>
+                                            </div>
+                                            <div class="fg1 ItemsBlock   {{dsk ? 'hoveronoff':''}}">
+                                                <div class="d-flex alignv relative">
+                                                    <a class="absolute-im topleft0px wh100  waves-effect" ng-click="getChannelPathBelow(item,$event)"></a>
+                                                    <div class="grey" style="width: 10px;height: 1.5px;"></div>
+                                                    <div ng-if="item.islastlevel" class="material-icons  f20px box30px grey lighten-2 mw30px waves-effect circle grey-text point-flex">start</div>
+                                                    <a  ng-if="!item.islastlevel" href="#addChannelPath" ng-click="addGeoLevel(item)" class="material-icons  f20px box30px blue lighten-5 mw30px waves-effect circle blue-text point-flex" title="Add geo level under  a">add</a>
+                                                    <a href="#channelPartner" ng-click="addGeoLevel(item)" class="ml5px lighten-5  paddinglr5px  brds10px  f13px    waves-effect   green-text point-flex   border1pxinherit" title="Add Channel Partner">
+                                                        <i class="material-icons f20px mr5px">add</i>
+                                                        <div>CP</div>
+
+                                                    </a>
+                                                    <a href="#ChExe" ng-click="addGeoLevel(item)" class="material-icons   ml5px lighten-5   f20px box30px mw30px waves-effect circle orange-text point-flex" title="Add Channel Executive">group_add</a>
+                                                    <div class="ml10px">{{item.channelpathname}}</div>
+                                                    <div class="ml5px hovershow-im  {{dsk ? 'd-none':''}}">
+                                                        <div class=" d-flex alignv">
+                                                            <a href="#addChannelPath" ng-click="editGeoLevel(item)" class="btn-flat f15px material-icons   box20px mw20px waves-effect circle blue-text point-flex padding5px-im" title="Edit" style="
+">
+                                                                edit
+                                                            </a>
+                                                            <button class="btn-flat f15px material-icons   box20px mw20px waves-effect circle red-text point-flex padding5px-im" ng-click="deleteChannelPath(item, $event)" title="Delete">delete</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="appendContainer"></div>
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+</div>

@@ -1,0 +1,58 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="addTemplateSubsCtrl">
+    <div class="row padding10px">
+        <div class="col s12 offset-l4 col l4">
+            <div class="grey-text  d-flex brds10px padding10px border1pxed    alignv text-darken-1 mb10px">
+                <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+            </div>
+            <form name="FormGroup" novalidate>
+                <div class="mb20px">
+                    <div class="select-in-box mb10px">
+                        <label class="select-in-box-label">BOT Template </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select BOT Template </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.botTemplateList}">expand_more</i>
+                        </a>
+                        <select title="Application" class="wrap-in-element" add-invalid-class ng-model="addForm.BOTTemplateID" required>
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.BOTTemplateID == x.applicationid" ng-repeat="x in botTemplateList" value="{{x.bottemplateid}}">{{x.templatedescription}}</option>
+
+                        </select>
+                    </div>
+
+                </div>
+                <div class="mb20px">
+                    <div class="select-in-box">
+                        <label class="select-in-box-label">Page </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Page </div>
+                            <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.pageList}">expand_more</i>
+                        </a>
+                        <select title="Page"
+                                id="page"
+                                ng="true"
+                                pagecount="1"
+                                pagination="getPageList()"
+                                searchonclick="getPageList()"
+                                searchonclear="getPageList()"
+                                class="wrap-in-element" add-invalid-class ng-model="addForm.PageFeedChannelID" required>
+
+                            <option html-data="<div class='d-flex alignv'><img  src='{{x.logo}}' alt_firstleter='{{x.feedchanneltitle.trim().slice(0,1)}}' class='box40px mw40px  circle  coversize mr10px'><div class='fg1'>{{x.feedchanneltitle}}</div></div>"
+                                    ng-selected="addForm.PageFeedChannelID == x.feedchannel_id"
+                                    ng-repeat="x in pageList" value="{{x.feedchannel_id}}"></option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="  right-align">
+                    <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="save()">{{edit ? 'Update':'Save'}}  </button>
+                    <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+ 
+</div>

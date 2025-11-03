@@ -1,0 +1,85 @@
+﻿@using oxyzenapp.Models
+@model Adddispalyimagebanner
+@{
+    Layout = null;
+}
+
+<link href="~/css/app_slider.css" rel="stylesheet" />
+<link href="~/css/reset.min.css" rel="stylesheet" /> 
+<div class="row">
+
+    <div class="slider-container">
+        <div class="slider" id="animalSlider">
+            @foreach (var item in Model._dispalyimagebanner)
+            {
+                <figure class="slider__item">
+                    <img src="@item.Img_Path" />
+                   
+                </figure>
+               
+            }
+                </div>
+            </div>
+    
+        </div>
+<div class="row" id="nav" style="margin-top: -96px; margin-bottom: 60px; z-index: 999; position: relative;">
+    <div class="col s12" style="text-align:center;">
+        <div class="col s6" style="padding: 0px; text-align: left; padding-left: 30px;">
+            <a href="/web/projects"><i class="fa fa-long-arrow-left" style="color:#fff; font-size:24px;"></i></a>
+        </div>
+        <div class="col s6 right-align" style="padding:0px; padding-right:30px;">
+            <i class="fa fa-share-alt fa-2x" style="color:#fff; font-size:20px;"></i>&nbsp;&nbsp;
+@if (Model._profilepic.Count > 0)
+{ 
+            <a href="#modal11"><i class="fa fa-heart" style="color:#fff; font-size:20px;"></i></a>
+}
+else
+{
+    <i class="fa fa-heart" style="color:#fff; font-size:20px;"></i>
+}
+        </div>
+    </div>
+</div>
+<script src="~/js/index.js"></script>
+<div id="modal11" class="modal" style="overflow-x: hidden; overflow-y: scroll; top:5% !important; max-height:83%">
+
+    @*<div class="row">
+
+                <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+                    <div class="col-md-12" style="padding-left: 25px; font-size: 16px; margin: 5px 0px;"> Add To Wish List</div>
+                </div>
+                <div class='row'>
+                        <div class="col s6 center-align" style="margin:10px 0px">
+                            <span style="display:block;font-size: 12px; margin-top: 6px;"> Enter Your Details</span>
+                        </div>
+                </div>
+        </div>*@
+    @if (Model._profilepic.Count > 0)
+    {
+    <div class="row row-margin-zero" style="margin-bottom:0px;" id="wishlistmodel">
+        <div class="hide-sm hide-md col s12 wl-modal__col" style="background-image:url('@Model._SingleProperty[0].Project_Logo');     background-size: 100%; ">
+            <div class=" media-cover media-cover-dark background-cover background-listing-img" style="background-image:url('@Model._SingleProperty[0].Project_Logo');    background-size: 100%;">
+            </div>
+            <div class="panel-overlay-top-left text-contrast wl-modal-listing-tabbed">
+                <div class="va-container media">
+                    <img src="@Model._profilepic[0].profile_pic" class="pull-left host-profile-img media-photo media-round space-2" height="67" width="67" style="border: 2px solid #FFC107; margin-top: 7px; margin-left: 3px; padding-right: 0px; margin-right:4px; margin-bottom:4px;">
+
+                    <div class="media-body va-middle">
+                        <div class="h4 space-1 wl-modal-listing__name" style="font-weight:600;padding-top: 7px;">
+                            @Model._SingleProperty[0].Name <br><span style="font-size:14px;line-height: 27px;">
+                                by @Model._SingleProperty[0].devloper_name
+                            </span>
+                            <br><span style="font-size:13px;">@Model._SingleProperty[0].locality_name</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="removewishlist">
+            @Html.Partial("_PartialDisplayImageBanner", Model)
+        </div>
+    </div>
+    }
+</div>
+<link href="~/css/compair-popup.css" rel="stylesheet" />
+

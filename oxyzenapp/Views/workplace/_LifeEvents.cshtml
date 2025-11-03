@@ -1,0 +1,520 @@
+﻿
+<div id="lifeevents_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Life Events</div>
+        </header>
+        <div class="row mt10">
+            <div class="col s12">
+                <div class="shadow_25black brds5px padding10px">
+                    <div class="c_black f13px bold">Add a Life Events</div>
+                    <div class="d-flex align_end ">
+                        <div class="fg1 bold_ex roboto f20px ">Highlight special moments with a unique post</div>
+                        <a href="#cratelife_event_userprofile" class="btn btn_smt ml10px modal-trigger silver ml5px linkactive "> Create</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="cratelife_event_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 borderbottom1pxed paddingbottom12  center-align">
+                <img src="~/workplace_resfile/images/icons/facebook_icon/lifeeventbanner.png" class="w100 vam">
+                <div class="bold_ex f23px">Life Events</div>
+                <p class="c_light_black f15px col s10 offset-s1">Share and remember important moments from your life</p>
+            </div>
+            <div class="col s12">
+                <div class="bold_ex f15px mtb10px center-align">SELECT A CATEGORY</div>
+                <div class="d-flex align-center wrap">
+                    @*@foreach (var Category in Model._FeedActivityCategory)
+                        {
+                            <a href="#!" class="linkactive modal-trigger w33per padding5px center-align CreateEvent" ActivityTypeiD="@Category.FeedActivityTypeID" ActivityCategoryID="@Category.FeedActivityCategoryID" FeedActivityCategory="@Category.FeedActivityCategory">
+                                <img src="@Category.Path" class="vam" height="50">
+                                <div class="c_light_black bold">@Category.FeedActivityCategory</div>
+                            </a>
+                        }*@
+                    <a href="#!" ng-repeat="x in ActivityCategory" class="linkactive modal-trigger w33per padding5px center-align CreateEvent" 
+                       ActivityTypeiD="{{x.FeedActivityTypeID}}" ActivityCategoryID="{{x.FeedActivityCategoryID}}" FeedActivityCategory="{{x.FeedActivityCategory}}">
+                        <img ng-src="{{x.Path}}" class="vam" height="50">
+                        <div class="c_light_black bold">{{x.FeedActivityCategory}}</div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<div id="work_cratelife_myevent_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname" id="EventTitle">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="center-align paddingtb10px borderbottom1pxed">
+                    <img src="~/workplace_resfile/images/icons/facebook_icon/bag.gif" class="padding10px  vam circle" height="60" width="60" id="LifeEventImages">
+                </div>
+                <div id="AllLinks">
+                    <a href="#single_life_event_page" class="modal-trigger linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">New Job</a>
+                    <a href="#single_life_event_page" class="modal-trigger linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Promotion</a>
+                    <a href="#single_life_event_page" class="modal-trigger linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Left Job</a>
+                    <a href="#single_life_event_page" class="modal-trigger linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Retirement</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="next_life_event" class="modal bottom-sheet mxhight90">
+    <div class="modal-content padddingno">
+        <div class="row">
+            <div class="col s12">
+                <p class=""><a href="#!" class="c_black modal-close"><i class="material-icons">close</i></a> </p>
+                <p class="c_black f15px">Share To</p>
+                <div class="d-flex alignv">
+                    <i class="fa fa-calendar-check-o fa-2x c_blue padding12px circle"></i>
+                    <div class="fg1">
+                        <div class="bold_ex f15px ">News Feed</div>
+                        <a href="#groupprivacy_checked" class="c_blue  modal-trigger GetPrivacyPop" id="SelectedPrivacyType">Public<i class="fa fa-caret-down ml5px"></i></a>
+                    </div>
+                </div>
+                <a href="#!" class="mtb10px btn-small blue shadow_none d-block modal-close" id="CreateEventFinally">Submit</a>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="school_cratelife_myevent_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="center-align paddingtb10px borderbottom1pxed">
+                    <img src="~/workplace_resfile/images/icons/facebook_icon/cap.gif" class="padding10px blue_invert vam circle filter_invert" height="60" width="60">
+                </div>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">New School</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Graduated</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Left School</a>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="relationship_cratelife_myevent_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="center-align paddingtb10px borderbottom1pxed">
+                    <img src="~/workplace_resfile/images/icons/facebook_icon/twoheart.gif" class="padding10px blue_invert vam circle filter_invert" height="60" width="60">
+                </div>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">New Relationship</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Engagement</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Marriage</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">First Met</a>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="home_cratelife_myevent_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="center-align paddingtb10px borderbottom1pxed">
+                    <img src="~/workplace_resfile/images/icons/facebook_icon/home.gif" class="padding10px blue_invert vam circle filter_invert" height="60" width="60">
+                </div>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Moved</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Place l've Lived</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Hometown</a>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="family_cratelife_myevent_userprofile" class="modal right-sheet bgfff scrollfunction">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname">Create Life Events</div>
+        </header>
+        <div class="row">
+            <div class="col s12 padddingno">
+                <div class="center-align paddingtb10px borderbottom1pxed">
+                    <img src="~/workplace_resfile/images/icons/facebook_icon/tree.gif" class="padding10px blue_invert vam circle filter_invert" height="60" width="60">
+                </div>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">New Child</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Parenthood</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">New Pet</a>
+                <a class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto">Loss of a Loved One</a>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="single_life_event_page" class="modal right-sheet ">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1  user_friendname" id="OptionTile">Create Life Events</div>
+            <a href="#next_life_event" class="c_black mr5px btn-flat modal-trigger">NEXT</a>
+        </header>
+        <div class="row mt10 mb0">
+            <div class="col s12 ">
+                <div class="z-depth-1 brds5px overflow-hidden">
+                    <div class="relative">
+                        <img height="250" class="w100 vam coversize" id="OptionCoverImag">
+                        <div class="d-flex alignv absolute w100 padding5px topleftbtn" style="top:0px;left:0px;">
+                            <a class="c_white"><i class="material-icons">close</i></a>
+                            <div class="fg1 right-align">
+                                <span class="chip bgfff c_black mzero">
+                                    <span class="fileuploadbtn">
+                                        <i class="material-icons mr5px vam"> add_to_photos</i>
+                                        <span class="bold">photo/Videos</span>
+                                        <input type="file" id="EventImages" accept="image/*">
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt20pxminus center-align">
+                            <img src="~/workplace_resfile/images/icons/facebook_icon/bag.gif" class="blue_invert vam circle filter_invert border2px_000" height="40" width="40" id="OptionIcons">
+                        </div>
+                        <div class="borderbottom1pxed">
+                            <input type="text" class="shadow_none border_none center-align bold f20px roboto" value="Started Job" placeholder="Enter Title..." id="Joboption">
+                        </div>
+                        <div class="center-align mtb10px" id="PageHint">
+                            <a href="#addemployee_life_events" class="c_black modal-trigger"><i class="material-icons f10px">add</i> Add an employer (required) </a>
+                            @*if upper field have*@
+                            @*<span class="c_black"><a  class="c_black mr5px"><i class="material-icons vam f15px c_red ">room</i> name</a> <a  class="c_light_black"><i class="material-icons vam  f15px">close</i></a>  </span>*@
+                        </div>
+                        <div class="mtb10px center-align" id="SchoolType">
+                        </div>
+                        <div class="mtb10px center-align GetDatePop">
+                            <a href="#add_dates" class="modal-trigger c_light_black bged paddding5px12px brds20px GetDatePop">Date : <span class="bold mr5px c_black GetDatePop" id="EventDate">Today</span> <i class="fa fa-angle-down"></i> </a>
+                        </div>
+                        <div class="mt20px borderbottom1pxed"></div>
+                        <textarea class="shadow_none border_none padding5px boxsize_bb center-align materialize-textarea" placeholder="Say something about this" id="ActivityDetails"></textarea>
+                    </div>
+                </div>
+            </div>
+            <a href="#joblocation_grapevine" class="col s12 bgccc padding10px mt20px c_black bold f17px modal-trigger JobLocation" id="GetNearPlace"><i class="material-icons vam">room</i>&nbsp; <span id="selectedLocation">Tag Location</span></a>
+            <a href="#tagpeopleforpost" class="col s12 bgccc padding10px mt20px c_black bold f17px modal-trigger GetAllFriends"><span class="lble"> <i class="material-icons vam">tag_faces</i> Tag Peoples</span> </a>
+        </div>
+    </div>
+</div>
+<div class="modal bottom-sheet h100vh mxhight100" id="joblocation_grapevine">
+    <div class="modal-content padddingno">
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close c_blue-im" id="joblocationcancle">Cancel</a>
+            <div class="flexgrow1 center-align lineheight17px">
+                <span class="bold f17px c_black roboto">Choose Location</span><br />
+            </div>
+            <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px" id="locationconfirm">Confirm</a>
+        </header>
+        <div class="row d-flex flex_col h100vh_adj51px mb0">
+            <div class="col s12 borderbottom1pxed d-flex alignv">
+                <i class="material-icons mr8px">search</i>
+                <input type="text" class="border_none shadow_none" id="joblocation" placeholder="Search by name or enter an address">
+            </div>
+            <div class="wh100" id="map_job">
+            </div>
+        </div>
+    </div>
+</div>
+<div id="tagpeopleforpost" class="modal bottom-sheet mxhight100 right-sheet height100 bgfff ">
+    <div class="modal-content padddingno">
+
+        <header class="pageheader">
+            <a href="#!" class="goback modal-close backtopost"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1"> Tag People</div>
+            <a class="f17px waves-effect c_light_black mr8px underline modal-close backtopost setTa setselectedfreinds">Next</a>
+
+        </header>
+        <div class="row">
+            <div class="col s12 paddingno bgfff mt5">
+                <div class="d-flex alignv">
+
+                    <input type="text" class="borderinput flexgrow1 border_none mzero" id="FindFriendByNames" placeholder="Search">
+                    <a @*href="#tagpeopleforpost"*@ class="c_light_black mw40px center-align SearchFriendNames"><i class="fa fa-search c_ccc f25px mr8px"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12 paddingno bgfff mt5">
+                <div class="slideritem col s12 mt5" id="TaggedWorkteamMembers">
+                </div>
+            </div>
+        </div>
+        <div class="tagpeopleforpost">
+            <div class="row">
+                <div class="col s12 paddingno bgfff mt5">
+                    <div class="crbox" ng-repeat="x in SearchFriends">
+                        <input type="checkbox" class="WorkTeamMembers" ContactID="{{x.FeedChannelParticipantGroupID}}" Profile_Pic="{{x.FeedChannelLogo}}" Profile_Name="{{x.FeedChannelTitle.trim()}}">
+                        <div class="cr_content">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="vam mr8px circle">
+                            <span class="flexgrow1 black-text">{{x.FeedChannelTitle.trim()}}</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="addemployee_life_events" class="modal right-sheet  bgfff">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff borderbottom1pxed">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Select Workplace</div>
+
+        </header>
+        <div class="row">
+            <div class="col s12">
+                <div class="d-flex alignv">
+                    <i class="material-icons f25px mr8px">search </i>
+                    <input type="text" class="borderbottom1pxed shadow_none mb0 fg1" placeholder="Select Workplace">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="add_dates" class="modal right-sheet  bgfff ">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff borderbottom1pxed">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Add Dates</div>
+            <a class="c_light_black f13px btn-flat modal-close " id="SelectEventDate">Done</a>
+        </header>
+        <div class="row mt10">
+            <div class="input-field col s12">
+                <select id="EventYear">
+
+
+
+
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                    <option value="2009">2009</option>
+                    <option value="2008">2008</option>
+                    <option value="2007">2007</option>
+                    <option value="2006">2006</option>
+                    <option value="2005">2005</option>
+                    <option value="2004">2004</option>
+                    <option value="2003">2003</option>
+                    <option value="2002">2002</option>
+                    <option value="2001">2001</option>
+                    <option value="2000">2000</option>
+                    <option value="1999">1999</option>
+                    <option value="1998">1998</option>
+                    <option value="1997">1997</option>
+                    <option value="1996">1996</option>
+                    <option value="1995">1995</option>
+                    <option value="1994">1994</option>
+                    <option value="1993">1993</option>
+                    <option value="1992">1992</option>
+                    <option value="1991">1991</option>
+                    <option value="1990">1990</option>
+                    <option value="1989">1989</option>
+                    <option value="1988">1988</option>
+                    <option value="1987">1987</option>
+                    <option value="1986">1986</option>
+                    <option value="1985">1985</option>
+                    <option value="1984">1984</option>
+                    <option value="1983">1983</option>
+                    <option value="1982">1982</option>
+                    <option value="1981">1981</option>
+                    <option value="1980">1980</option>
+                    <option value="1979">1979</option>
+                    <option value="1978">1978</option>
+                    <option value="1977">1977</option>
+                    <option value="1976">1976</option>
+                    <option value="1975">1975</option>
+                    <option value="1974">1974</option>
+                    <option value="1973">1973</option>
+                    <option value="1972">1972</option>
+                    <option value="1971">1971</option>
+                    <option value="1970">1970</option>
+                    <option value="1969">1969</option>
+                    <option value="1968">1968</option>
+                    <option value="1967">1967</option>
+                    <option value="1966">1966</option>
+                    <option value="1965">1965</option>
+                    <option value="1964">1964</option>
+                    <option value="1963">1963</option>
+                    <option value="1962">1962</option>
+                    <option value="1961">1961</option>
+                    <option value="1960">1960</option>
+                    <option value="1959">1959</option>
+                    <option value="1958">1958</option>
+                    <option value="1957">1957</option>
+                    <option value="1956">1956</option>
+                    <option value="1955">1955</option>
+                    <option value="1954">1954</option>
+                    <option value="1953">1953</option>
+                    <option value="1952">1952</option>
+                    <option value="1951">1951</option>
+                    <option value="1950">1950</option>
+                </select>
+                <label>Year</label>
+            </div>
+            <div class="d-flex alignv col s12 padddingno" tg_on_off>
+                <div class="col s12 off_switch w100 mb8px">
+                    <a class="c_blue paddding5px12px f15px  tg_on_off  bottomborder_ccc w100"> <i class="material-icons f13px">add</i> Add Month</a>
+                </div>
+                <div class="input-field col s12 on_switch">
+                    <select id="EventMonth">
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                    <label>Month</label>
+                </div>
+                <a class="c_black mlr5px linkactive tg_on_off on_switch"><i class="fa fa-times-circle fa-2x"></i> </a>
+            </div>
+            <div class="d-flex alignv col s12 padddingno" tg_on_off>
+                <div class="col s12 off_switch w100 mb8px">
+                    <a class="c_blue paddding5px12px f15px  tg_on_off  bottomborder_ccc w100 "> <i class="material-icons f13px">add</i> Add Day</a>
+                </div>
+
+                <div class="input-field col s12 on_switch">
+                    <select id="selectEventDate">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                        <option value="16">16</option>
+                        <option value="17">17</option>
+                        <option value="18">18</option>
+                        <option value="19">19</option>
+                        <option value="20">20</option>
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                        <option value="25">25</option>
+                        <option value="26">26</option>
+                        <option value="27">27</option>
+                        <option value="28">28</option>
+                        <option value="29">29</option>
+                        <option value="30">30</option>
+                        <option value="31">31</option>
+                    </select>
+                    <label>Day</label>
+                </div>
+                <a class="c_black mlr5px linkactive tg_on_off on_switch"><i class="fa fa-times-circle fa-2x"></i> </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div id="groupprivacy_checked" class="modal right-sheet">
+    <div class="modal-content no-padding">
+        <header class="pageheader bgfff">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Select Privacy</div>
+        </header>
+        <div class="row">
+            <div class="col s12 bgfff onlyonetg GetPrivacyConditions" tgparent="">
+                @*@if (Model._Feed_Channel_List._List_Crm_FeedVisiblity.Count > 0)
+                    {
+                        for (int i = 1; i < Model._Feed_Channel_List._List_Crm_FeedVisiblity.Count; i++)
+                        {
+                            if (Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityID != "0")
+                            {
+                                if (Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility == "Public")
+                                {
+                                    <a class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType" grouptypeid="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityID" SelectContributorsGroupType="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility" tgclass="fwcheck">
+                                        <img src="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Public</div>
+                                            <div class="c_light_black f15px">Anyone on or off Facebook</div>
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+                                    </a>
+                                }
+                                else if (Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends of Contributors")
+                                {
+                                    <a class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType fwcheck" grouptypeid="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityID" SelectContributorsGroupType="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility" tgclass="fwcheck">
+                                        <img src="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Friends of Contributors</div>
+                                            <div class="c_light_black f15px">Contributors and their friends</div>
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+                                    </a>
+                                }
+                                else if (Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility == "Contributors Only")
+                                {
+                                    <a class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType" grouptypeid="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityID" SelectContributorsGroupType="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibility" tgclass="fwcheck">
+                                        <img src="@Model._Feed_Channel_List._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Contributors Only</div>
+                                            <div class="c_light_black f15px">Only contributors added to this album</div>
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+                                    </a>
+                                }
+                            }
+                        }
+                    }*@
+            </div>
+        </div>
+    </div>
+</div>

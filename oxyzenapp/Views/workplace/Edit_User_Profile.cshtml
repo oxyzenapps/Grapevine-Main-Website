@@ -1,0 +1,2698 @@
+﻿@*@using OxyzenHomes.Models;
+    @using OxyzenHomes.Framework;
+    @using OxyzenHomes.App_Start;*@
+@using OxyzenHomes.Models;
+@using oxyzenapp.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Edit_UserProfile
+@{
+    Layout = null;
+    //Main mainobj = new Main();
+    //var CookiesCity = mainobj.GetLayout();
+    //var UserLatitude = CookiesCity.Latitude;
+    //var UserLongitude = CookiesCity.Longitude;
+    //var CustomerAppId = "";
+
+    //cookies _cookies = new cookies();
+    //CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.CustomerAppId"));
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+
+
+    <style>
+        .c_ccc {
+            color: #484747 !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .validate + label {
+            z-index: -1;
+        }
+
+        .ui-autocomplete {
+            background: no-repeat !important;
+            border: none !important;
+            z-index: 99999 !important;
+            position: fixed;
+            height: calc(100% - 60px);
+            width: 65% !important;
+            left: auto;
+            overflow-y: scroll;
+        }
+
+            .ui-autocomplete > li {
+                padding: 10px 35px 10px 10px !important;
+                background: #FFF;
+                border-radius: 20px;
+                position: relative !important;
+                box-shadow: 0 1px 3px rgba(0,0,0,.2);
+            }
+
+                .ui-autocomplete > li + li {
+                    margin-top: 10px !important;
+                }
+    </style>
+
+    
+    <style>
+        div#mapdiv {
+            z-index: 1003;
+            opacity: 1;
+            top: 10%;
+            transform: scaleX(1) scaleY(1);
+            max-height: 50%;
+            top: 0%;
+            padding: 0px;
+            margin: 0px;
+            width: 100%;
+        }
+
+        #map {
+            height: 200px;
+        }
+
+            .MessageFeedLocation .centerMarker,
+            .FeedLocation .centerMarker,
+            #eventmap .centerMarker,
+            #group_map .centerMarker,
+            #PageLocation .centerMarker,
+            #map_job .centerMarker,
+            #map .centerMarker,
+            #mapPagePartialMap .centerMarker,
+            #map_canvas .centerMarker {
+                position: absolute;
+                /*url of the marker*/
+                background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat;
+                /*center the marker*/
+                top: 50%;
+                left: 50%;
+                z-index: 1;
+                /*fix offset when needed*/
+                margin-left: -10px;
+                margin-top: -34px;
+                /*size of the image*/
+                height: 34px;
+                width: 35px;
+                background-size: contain;
+                cursor: pointer;
+            }
+    </style>
+</head>
+<body>
+    <div ng-app="EditProfile" ng-controller="EditUserProfile">
+
+        <input type="hidden" id="Latitude" value="{{Latitude}}" />
+        <input type="hidden" id="Longitude" value="{{Longitude}}" />
+        <input type="hidden" id="GoogleApiKey" value="{{GoogleApiKey}}" />
+        <input type="hidden" id="user_FeedChannelID" value="{{FeedChannelID}}" />
+        <header class="pageheader bgfff bottomborder_ccc">
+
+
+            <a onclick="prev();" id="backbutton" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <a href="#!" id="backbuttonForJob" class="goback hide"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle">Edit Profile</div>
+
+        </header>
+        <a href="#!" id="backbutton2" class="goback hide"><i class="fa fa-arrow-left"></i></a>
+        <a href="#!" id="backbuttonForJob2" class="goback hide"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle"></div>
+        <div class="pageloader higher_zindex" id="Pageloaders"></div>
+        <div class="modal right-sheet hide" style="display:none" id="choosemaplocation">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback box50px modal-close"><i href="#!" class="fa fa-arrow-left"> </i> </a>
+                <div class="paddinglr10px ">Location</div>
+                <a href="#checkin" class="c_light_black box35px point-flex mr8px waves-circle waves-effect modal-trigger"><i class="fa fa-search"></i></a>
+            </header>
+            <div class="row mb0">
+                <div class="col s12 forstickybottom bged" id="PageLocation">
+
+                </div>
+                <div class="col s12 bgfff d-flex align-center stickybottom paddingtb10px">
+                    <a href="#!" class="btn btn_smt mr5px fg1 waves-effect waves-light">Save</a>
+                    <a href="#!" class="btn silver btn_smt mr5px fg1 modal-close waves-effect">Cancel</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="map_canvas" style="display:none"></div>
+        <div class="row mt15px mb0-im">
+            <div class="ProfileData">
+                <div class="col s12 mb5px">
+                    <div class="grow1 mb10px">
+                        <div class="f18px growme bold6 fg1">Profile Picture</div>
+                        <a href="#!" class="c_blue waves-effect fileuploadbtn" accept="image/*">
+                            <span ng-if="UserEditProfile[0].logo==''" class="Profiletext"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></span>
+                            <span ng-if="UserEditProfile[0].logo!=''" class="Profiletext circle mw35px point-flex f16px bold6">Edit</span>
+                            <input type="file" id="UpdateUserProfile" accept="image/*">
+                        </a>
+                    </div>
+                    <div class="center-align msggalleryedit_screen mb15px">
+                        <span class="">
+                            <img id="ProfilePic" ng-src="{{UserEditProfile[0].logo}}" ng-if="UserEditProfile[0].logo!=''" alt_firstleter="{{UserEditProfile[0].full_name.trim().substring(0,1)}}" class="coversize materialboxed mauto circle radiusnone_with_materialboxed" height="140" width="140">
+                            <img id="ProfilePic" ng-src="~/workplace_resfile/images/transparent_img.png" ng-if="UserEditProfile[0].logo==''" alt_firstleter="{{UserEditProfile[0].full_name.trim().substring(0,1)}}" class="coversize materialboxed mauto circle radiusnone_with_materialboxed" height="140" width="140">
+                        </span>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                <div class="col s12 mb5px">
+                    <div class="d-block mb20px">
+                        <div class="grow1 mb10px">
+                            <div class="fg1">
+                                <div class="f18px growme bold6">Avatar</div>
+                            </div>
+                            @*<a href="#!" class="c_blue waves-effect padding5px"><i class="fa fa-plus circle box35px mw35px point-flex f16px"></i></a>*@
+                        </div>
+                        <div class="d-block">
+                            <div class="d-flex alignv justc mb8px">
+                                @*<div class="d-block box80px"><img src="/workplace_resfile/images/images/Avatar/Avatar1.png" class="w100"></div>
+                                <div class="d-block box80px mt20px"><img src="/workplace_resfile/images/images/Avatar/Avatar2.png" class="w100"></div>
+                                <div class="d-block box80px"><img src="/workplace_resfile/images/images/Avatar/Avatar3.png" class="w100"></div>
+                                <div class="d-block box80px mt20px"><img src="/workplace_resfile/images/images/Avatar/Avatar4.png" class="w100"></div>
+                                <div class="d-block box80px"><img src="/workplace_resfile/images/images/Avatar/Avatar5.png" class="w100"></div>*@
+                                <div class="d-block grey lighten-4 circle" style="height:130px; width:130px"><img src="/workplace_resfile/images/images/Avatar/Avatar5.png" class="coversize wh100 circle"></div>
+                            </div>
+                            <div class="center-align grey-text text-darken-1 mb10px bold6 f14px">
+                                Create your own unique avatar to show another side of yourself.
+                            </div>
+                            <div class="padding2px d-flex">
+                                @*<a href="#CreateAvatar_page" class="modal-trigger padding5px10px waves-effect blue brds5px d-flex alignv mauto white-text"><div class="d-flex alignv mauto"><span class="material-icons-outlined mr5px mb3px f18px">person_outline</span>Create Avatar</div></a>*@
+                                <a href="#CreateAvatar_page" class="modal-trigger padding5px10px waves-effect blue lighten-5 blue-text text-darken-1 bold6 brds5px d-flex alignv mauto"><div class="d-flex alignv mauto">Create avatar to show on profile</div></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                <div class="col s12 mb5px">
+                    <div class="grow1 mb10px">
+                        <div class="f18px growme bold6 fg1">Cover Photo</div>
+                        <a href="#!" class="c_blue  waves-effect  fileuploadbtn" accept="image/*">
+                            <span ng-if="UserEditProfile[0].banner==''" class="Covertext"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></span>
+                            <span ng-if="UserEditProfile[0].banner!=''" class="Covertext circle mw35px point-flex f16px bold6">Edit</span>
+                            <input type="file" id="UpdateCoverImage" accept="image/*">
+                        </a>
+                    </div>
+                    <div class="center-align msggalleryedit_screen mb15px">
+                       
+                        <span class="fileuploadbtn bgccc brds10px">
+                            <img ng-src="{{UserEditProfile[0].banner}}" ng-if="UserEditProfile[0].banner!=''" alt_firstleter="{{UserEditProfile[0].full_name.trim().substring(0,1)}}" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165" id="CoverPhotoImage">
+                            <img ng-src="~/workplace_resfile/images/transparent_img.png" ng-if="UserEditProfile[0].banner==''" alt_firstleter="{{UserEditProfile[0].full_name.trim().substring(0,1)}}" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165" id="CoverPhotoImage">
+                        </span>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+            
+                <div class="col s12">
+                    <div class="grow1">
+                        <div class="f18px growme bold6">Basic Details</div>
+                        <a href="#!" ng-if="UserEditProfile[0].full_name=='' && UserEditProfile[0].email==''" class="c_blue  waves-effect   padding5px  Editname"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                        <a href="#!" ng-if="UserEditProfile[0].full_name!='' || UserEditProfile[0].email!=''" class="c_blue  waves-effect   padding5px Editname circle mw35px point-flex f16px bold6">Edit</a>
+                    </div>
+                    <div class="d-block mb5px">
+                        <div class="right-aligned">
+                            {{UserEditProfile[0].full_name}}
+                        </div>
+                        <div class="right-aligned">
+                            {{UserEditProfile[0].email}}
+                        </div>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                <div class="col s12">
+                    <div class="grow1">
+                        <div class="f18px growme bold6">DOB</div>
+                        <a href="#dateofbirth" ng-if="UserEditProfile[0].dob==''" class="c_blue waves-effect padding5px modal-trigger appenddata"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                        <a href="#dateofbirth" ng-if="UserEditProfile[0].dob!=''" class="c_blue waves-effect padding5px modal-trigger appenddata circle mw35px point-flex f16px bold6">Edit</a>
+                    </div>
+                    <div class="d-block mb5px">
+                        <div class="right-aligned DateOfBirthSet" DateOfBirthSet="{{UserEditProfile[0].dob}}">
+                            {{UserEditProfile[0].dob}}
+                        </div>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                <div class="col s12">
+                    <div class="grow1">
+                        <div class="f18px growme bold6">Language</div>
+                        <a href="#addlanguages" ng-if="ContactLanguage.length>0" class="GetContactLanguages c_blue waves-effect padding5px modal-trigger circle mw35px point-flex f16px bold6">Edit</a>
+                        <a href="#addlanguages" ng-if="ContactLanguage.length==0" class="c_blue waves-effect padding5px modal-trigger"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="d-block mb5px">
+                        <span class="c_5f" ng-repeat="x in ContactLanguage" ng-if="x.lread==true || x.lspeak==true || x.lwrite==true">
+                            {{x.description}} {{{true: '', false: ', '}[$last]}}
+                        </span>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                @*----------------------------------------------------*@
+                <div class="col s12">
+                    <div class="grow1">
+                        <div class="f18px growme bold6">Bio</div>
+                        <a href="#editbios" ng-if="UserEditProfile[0].describeyourself==''" class="c_blue  waves-effect padding5px modal-trigger editbioData" id="AddBio"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                        <a href="#editbios" ng-if="UserEditProfile[0].describeyourself!=''" class="c_blue  waves-effect padding5px modal-trigger editbioData circle mw35px point-flex f16px bold6" id="AddBios">Edit</a>
+                    </div>
+                    <div class="center-align">
+                        <a href="#editbio" class="c_5f modal-trigger">{{UserEditProfile[0].describeyourself}}</a>
+                        @*id="editbio"*@
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+                <div class="col s12">
+                    <div class="d-flex alignv mtb10px">
+                        <a href="#Editprofile_Opento_page" class="modal-trigger fg1 mr5px m0_lastele d-flex alignv brds30px padding5px10px f15px border1pxinherit blue white-text"><span class="mauto">Open to</span></a>
+                        <a href="#Editprofile_Addprofilesection_page" class="modal-trigger fg1 mr5px m0_lastele d-flex alignv brds30px padding5px10px f15px border1pxinherit" ng-click="GetProfileSectionTypes()"><span class="mauto">Add profile section</span></a>
+                        <a href="#Editprofile_Moresection_page" class="modal-trigger fg1 mr5px m0_lastele d-flex alignv brds30px padding5px10px f15px border1pxinherit"><span class="mauto">More</span></a>
+                    </div>
+                    <div class="col s12 bottomborder_ccc mtb8px"></div>
+                </div>
+
+                <div class="col s12 bottomborder_ccc">
+                    <div class="grow1">
+                        <div class="f18px growme bold6">My Theme</div>
+                        @if (Model.AnthemTrackFeedID != "0")
+                        {
+
+                            <a href="#editprofileanthem" class="c_blue waves-effect padding5px modal-trigger EditAnthemSong circle mw35px point-flex f16px bold6">Edit</a>
+                        }
+                        else
+                        {
+                            <a href="#addMusic" class="c_blue  waves-effect   padding5px modal-trigger OpenMyAnthem"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                        }
+                    </div>
+                    @if (Model._FeedObjectFilePath.Count > 0)
+                    {
+                        if (Model._FeedObjectFilePath[0].FeedText != "")
+                        {
+
+                            <div class="col s12 mtb8px NameEditSong text_ellipse1lines">@Model._FeedObjectFilePath[0].FeedText</div>
+                        }
+                        else
+                        {
+                            <div class="col s12 mtb8px NameEditSong text_ellipse1lines">@Model._FeedObjectFilePath[0].FileName</div>
+                        }
+                    }
+
+
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6">Details</div>
+                    <a href="#!" class="c_blue  waves-effect   padding5px editdetail circle mw35px point-flex f16px bold6">Edit</a>
+                </div>
+                <div class="c_i_all_light_silver" id="UserEducation">
+                    <a href="#!" ng-if="UserEditProfile[0].companyname==''" class="linkwithfontsizeicon  editdetail "> <i class="material-icons fzicon">room</i>Add Work Details</a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].companyname!=''" class="linkwithfontsizeicon editdetail"> <i class="material-icons fzicon">  business_center</i>Work  <span class="bold_ex ml5px">{{UserEditProfile[0].currentdesignation}} <span>at</span> {{UserEditProfile[0].companyname}}</span></a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].graduate==''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i> Add Graduate Details</a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].graduate!=''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i> Studied at <span class="bold_ex ml5px">{{UserEditProfile[0].graduate}}</span></a>
+
+                    @*<a href="#!" ng-if="UserEditProfile[0].inter==''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i> Add Inter Details</a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].inter!=''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i><div> Studied 12 at <span class="bold_ex ml5px"> {{UserEditProfile[0].inter}}</span></div></a>*@
+
+                    @*<a href="#!" ng-if="UserEditProfile[0].inter==''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i> Add Inter Details</a>*@
+
+                    <a href="#!" ng-repeat="x in EucationalList" ng-if="x.educationqualificationid=='3'" class="linkwithfontsizeicon editdetail">
+                        <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i>
+                        <div>
+                            Studied 12 at <span class="bold_ex ml5px"> {{x.educationinstitute}}</span>
+                        </div>
+                    </a>
+
+                    @*<a href="#!" ng-if="UserEditProfile[0].highschool==''" class="linkwithfontsizeicon editdetail">
+                        <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i>
+                        Add High School
+
+                    </a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].highschool!=''" class="linkwithfontsizeicon editdetail">
+                        <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i>
+                        Went to <span class="bold_ex ml5px">{{UserEditProfile[0].highschool}}</span>
+
+                    </a>*@
+
+                    @*<a href="#!" ng-if="UserEditProfile[0].highschool==''" class="linkwithfontsizeicon editdetail">
+                        <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i>
+                        Add High School
+
+                    </a>*@
+
+                    <a href="#!" ng-repeat="x in EucationalList" ng-if="x.educationqualificationid=='2'" class="linkwithfontsizeicon editdetail">
+                        <i class="fa fa-graduation-cap fzicon" aria-hidden="true"></i>
+                        Went to <span class="bold_ex ml5px">{{x.educationinstitute}}</span>
+
+                    </a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].currentcity=='' || UserEditProfile[0].currentcity==null" class="linkwithfontsizeicon editdetail"><i class="material-icons fzicon">  business_center</i>Add Current City</a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].currentcity!='' && UserEditProfile[0].currentcity!=null" class="linkwithfontsizeicon editdetail"><i class="material-icons fzicon">  home</i>Lives in <span class="bold_ex ml5px"> {{UserEditProfile[0].currentcity}} </span></a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].hometown=='' || UserEditProfile[0].hometown==null" class="linkwithfontsizeicon editdetail"><i class="fa fa-home fzicon"></i> Add Hometown City</a>
+
+                    <a href="#!" ng-if="UserEditProfile[0].hometown!='' && UserEditProfile[0].hometown!=null" class="linkwithfontsizeicon editdetail"><i class="fa fa-map-marker fzicon"></i>From <span class="bold_ex ml5px"> {{UserEditProfile[0].hometown}}</span></a>
+
+                    @*<a href="#!" ng-if="UserEditProfile[0].maritial_statustext==''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-heart fzicon" aria-hidden="true"></i> add relationShip status</a>*@
+
+                    <div ng-if="UserEditProfile[0].maritial_statustext!=''">
+                        @*<span>
+                            <a href="#!" ng-if="UserEditProfile[0].nameofperson==''" class="linkwithfontsizeicon editdetail"> <i class="fa fa-heart fzicon" aria-hidden="true"></i>Relationship status<span class="bold_ex ml5px">{{UserEditProfile[0].maritial_statustext}}</span></a>
+                        </span>*@
+                        <span>
+                            <a href="#!" ng-if="UserEditProfile[0].maritial_statustext!=''" class="linkwithfontsizeicon editdetail">
+                                <i class="fa fa-heart fzicon" aria-hidden="true"></i>Relationship status<span class="bold_ex ml5px">
+                                    {{UserEditProfile[0].maritial_statustext}} @*{{UserEditProfile[0].maritial_statustext}} <span>with</span> {{UserEditProfile[0].nameofperson}}*@
+                                </span>
+                            </a>
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+
+            <div class="col s12">
+                <section class="d-block">
+                    <div class="fg1 mb5px d-block">
+                        <div class="f18px growme bold6">Analytics</div>
+                        <div class="d-flex alignv grey-text text-darken-1">
+                            <span class="material-icons mr5px f18px">
+                                visibility
+                            </span> Private to you
+                        </div>
+                    </div>
+                    <div class="d-block">
+                        <div class="d-flex paddingtb10px bottomborder_ccc bordernone_lastele">
+                            <div class="box30px mw30px mr10px d-flex alignv">
+                                <i class="material-icons f23px mauto black-text">people</i>
+                            </div>
+
+                            <div class="fg1 d-flex alignv wrap w100_div">
+                                <div class="bold6 f15px black-text">
+                                    3 profile views
+                                </div>
+                                <div class="f15px c_light_black">Discover who's viewed your profile.</div>
+                            </div>
+
+                        </div><div class="d-flex paddingtb10px bottomborder_ccc bordernone_lastele">
+                            <div class="box30px mw30px mr10px d-flex alignv">
+                                <i class="material-icons f23px mauto black-text">leaderboard</i>
+                            </div>
+
+                            <div class="fg1 d-flex alignv wrap w100_div">
+                                <div class="bold6 f15px black-text">157 post impressions</div>
+                                <div class="f15px c_light_black">Check out who's engaging with your posts.</div>
+                            </div>
+
+                        </div><div class="d-flex paddingtb10px bottomborder_ccc bordernone_lastele">
+                            <div class="box30px mw30px mr10px d-flex alignv">
+                                <i class="material-icons f23px mauto black-text">search</i>
+                            </div>
+
+                            <div class="fg1 d-flex alignv wrap w100_div">
+                                <div class="bold6 f15px black-text">2 search appearances</div>
+                                <div class="f15px c_light_black">See how often you appear in search results.</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            @*......................................Detailed address ..........................................*@
+            <div>
+                <div class="col s12 mb10px">
+                    <div class="bottomborder_ccc col s12 paddinglr0px paddingbottom8px">
+                        <div class="grow1">
+                            <div class="f18px growme bold6">Addresses </div>
+
+                            <a href="#detailListaddress" class="c_blue waves-effect modal-trigger modal-trigger GetContactIdForDetailedAddress" Applicant_ID="{{customer_applicant}}" FeedChannelID="{{FeedChannelID}}"><i class="material-icons circle box35px mw35px point-flex f20px" aria-hidden="true">edit</i></a>
+                            @*<a href="#detailaddress" class="c_blue waves-effect modal-trigger padding5px modal-trigger GetContactIdForDetailedAddress" Applicant_ID="{{customer_applicant}}" FeedChannelID="{{FeedChannelID}}"><i class="material-icons circle box30px mw30px point-flex f16px" aria-hidden="true">edit</i></a>*@  @*GetCurrentAddress*@
+                        </div>
+                        <div class="col s12">
+                            <a href="#!" class="c_light_black"><i class="fa fa-lock"></i> Only me</a>
+                            <div class="f13px c_light_black">
+                                (Details of your Payment Accounts are strictly private
+
+                                and personal and not shared with anyone)
+                            </div>
+                        </div>
+                        @Html.Partial("_ProfileDetailedAddress")
+                    </div>
+                </div>
+            </div>
+            @*...................................... end Detailed address ..........................................*@
+
+
+
+
+            @*......................................RELATIONSHIP ..........................................*@
+            @*<div class="col s12 mb10px">
+                <div class="grow1">
+                    <div class="f18px growme bold5">Relationship </div>
+                </div>
+                <div class="col s12 padding5pxtb  center-align bottomborder_ccc paddinglr0px" ng-if="UserEditProfile[0].maritial_statustext!=''">
+                    <div class="d-flex alignv">
+                        <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon">
+
+                            <input type="checkbox" ng-if="UserEditProfile[0].relationshipvisibilityid=='3'" relationshipwithfeedchannelid="{{UserEditProfile[0].relationshipwithfeedchannelid}}" class="CreatePublic" types="RelationShip" checked>
+
+                            <input type="checkbox" ng-if="UserEditProfile[0].relationshipvisibilityid!='3'" relationshipwithfeedchannelid="{{UserEditProfile[0].relationshipwithfeedchannelid}}" class="CreatePublic" types="RelationShip">
+                            <div class="cr_content paddingl35px">
+                                <div>
+                                    <span ng-if="UserEditProfile[0].nameofperson==''">{{UserEditProfile[0].maritial_statustext}}</span>
+                                    <span ng-if="UserEditProfile[0].nameofperson!=''">{{UserEditProfile[0].maritial_statustext}}<span> with </span>{{UserEditProfile[0].nameofperson}}</span>
+
+
+
+                                    <div class="crbox_checkedmsg f13px c_ccc">Audience will change from Only me to Public</div>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#!" class="linkactive c_blue waves-effect padding5px circle box35px mw35px point-flex f20px material-icons modal-trigger EditRelationship">edit</a>
+                        <a href="#!" class="linkactive c_red waves-effect padding5px circle box35px mw35px point-flex f20px material-icons ml5px DeleteRelationship" RelationshipWithFeedChannelID="{{UserEditProfile[0].relationshipwithfeedchannelid}}">delete</a>
+                    </div>
+                </div>
+            </div>*@
+            @*......................................end RELATIONSHIP ..........................................*@
+
+            @*......................................Family Member ..........................................*@
+            @*<div class="col s12 mb10px">
+                <div class="bottomborder_ccc col s12 paddingno">
+                    <div class="grow1">
+                        <div class="f18px growme bold5">Family Members </div>
+                        <a href="#AddFamilyMembers" class="c_blue waves-effect modal-trigger padding5px modal-trigger"><i class="fa fa-plus circle box30px mw30px point-flex f16px" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="col s12 padding5pxtb  center-align" ng-repeat="x in ContactFamily">
+                        <div class="d-flex alignv">
+                            <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon">
+
+                                <input type="checkbox" ng-if="x.visibilityid=='3'" class="CreatePublic" types="FamilyMember" friendid="{{x.relatedfeedchannelid}}" checked>
+
+                                <input type="checkbox" ng-if="x.visibilityid!='3'" class="CreatePublic" types="FamilyMember" friendid="{{x.relatedfeedchannelid}}">
+
+                                <div class="cr_content paddingl35px">
+                                    <div>
+                                        <span>
+                                            {{x.relatedtitle}}
+                                        </span>
+
+                                        <span>
+                                            <span>, {{x.relationship}}</span>
+                                        </span>
+                                        <div class="f15px">
+                                        </div>
+                                        <div class="crbox_checkedmsg f13px c_ccc">Audience will change from Only me to Public</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#!" class="linkactive c_blue waves-effect padding5px circle box35px mw35px point-flex f20px material-icons modal-trigger EditFriendList" contactfeedchannelid="{{x.contactfeedchannelid}}" relatedfeedchannelid="{{x.relatedfeedchannelid}}"><i class="material-icons">edit</i></a>
+                            <a href="#!" class="linkactive c_red waves-effect padding5px circle box35px mw35px point-flex f20px material-icons ml5px DeletFreindList" contactfeedchannelid="{{x.contactfeedchannelid}}" relatedfeedchannelid="{{x.relatedfeedchannelid}}"><i class="material-icons">delete</i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>*@
+            @*...................................... end Family Member ..........................................*@
+
+            @*...................................... Custom List ..........................................*@
+
+            @*<div class="col s12 mb10px">
+                <div class="bottomborder_ccc col s12 paddingno">
+                    <div class="grow1">
+                        <div class="f18px growme bold5">Custom List </div>
+                        <a href="#AddCustomListName" class="c_blue waves-effect modal-trigger padding5px modal-trigger AddCustomListNamePopUp"><i class="fa fa-plus circle box30px mw30px point-flex f16px" aria-hidden="true"></i></a>
+                    </div>
+
+                    <div class="col s12 padding5pxtb center-align paddinglr0px bottomborder_ccc bordernone_lastele" ng-repeat="x in Customlists">
+                        <div class="lo_loop">
+                            <div class="d-flex alignv">
+                                <div class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon">
+
+                                    <input type="checkbox" ng-if="x.visibilityid=='3'" CustomListID="{{x.customlistid}}" class="CreatePublic" types="Custom List" checked style="width:10%">
+                                    <input type="checkbox" ng-if="x.visibilityid!='3'" CustomListID="{{x.customlistid}}" class="CreatePublic" types="Custom List" style="width:10%">
+
+
+                                    <div class="cr_content paddingl35px GetAllCustomMember" CustomListName="{{x.customlistname}}" CustomListID="{{x.customlistid}}">
+                                        <div class="fg1 d-flex alignv">
+                                            <img id="ProfilePic" src="https://img.favpng.com/1/23/20/computer-icons-icon-design-download-users-group-png-favpng-5mLyX8nd2maqY1EJhwQMSUJH3.jpg" height="30" width="30">
+                                            <div class="f14px c_black bold ml10px">{{x.customlistname}}</div>
+                                        </div>
+                                    </div>
+
+                                    <a href="#!" class="linkactive c_blue waves-effect padding5px circle box35px mw35px point-flex f20px material-icons modal-trigger EditCustomListname" ng-if="x.customlistname != 'Family Members' && x.customlistname != 'Acquaintances' && x.customlistname != 'Close friends'" CustomListID="{{x.customlistid}}" CustomListName="{{x.customlistname}}"><i class="material-icons">edit</i></a>
+                                    <a href="#!" class="linkactive c_red waves-effect padding5px circle box35px mw35px point-flex f20px material-icons modal-trigger ml5px DeletCustomListsname" ng-if="x.customlistname != 'Family Members' && x.customlistname != 'Acquaintances' && x.customlistname != 'Close friends'" CustomListID="{{x.customlistid}}"><i class="material-icons">delete</i></a>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+
+                </div>
+            </div>*@
+            @*...................................... end Custom List ..........................................*@
+
+
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6">Payment Accounts</div>
+                    <a href="#paymentaccounts" class="modal-trigger c_blue  waves-effect padding5px paymentaccounts circle material-icons box35px mw35px point-flex f20px GetPaymentFeedChannelID" FeedChannelID="{{FeedChannelID}}" FeedChannelName="{{UserName}}">edit</a>
+
+                </div>
+                <div class="col s12">
+                    <a href="#!" class="c_light_black"><i class="fa fa-lock"></i> Only me</a>
+                    <div class="f13px c_light_black">
+                        (Details of your Payment Accounts are strictly private
+
+                        and personal and not shared with anyone)
+                    </div>
+                </div>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6"> Government Issued IDs</div>  @*govermentids*@
+                    <a href="#govermentids" class="modal-trigger c_blue  waves-effect  padding5px  circle material-icons box35px mw35px point-flex f20px GetGovernmentIssuedID" Applicant_ID="{{customer_applicant}}" FeedChannelID="{{FeedChannelID}}">edit</a>
+
+                </div>
+                <div class="col s12">
+                    <a href="#!" class="c_light_black"><i class="fa fa-lock"></i> Only me</a>
+                    <div class="f13px c_light_black">
+                        (Details of your Government IDs are strictly private
+                        and personal and not shared with anyone)
+                    </div>
+                </div>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+
+
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6">Hobbies</div>
+                    <a href="#hobbies" class="c_blue  waves-effect modal-trigger padding5px"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                </div>
+                <div class="d-flex wrap" id="AllUserHobies">
+                    <div class="chip blue" ng-repeat="x in ContactHobbies">
+                        <img ng-src="{{x.hobbyicon}}" class="vam mr8px">
+                        <label class="c_white">{{x.hobby}}</label> <i class="close material-icons RemoveHobbies white-text" HobbyID="{{x.hobbyid}}" ContactID="{{x.contactfeedchannelid}}">close</i>
+                    </div>
+                </div>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6">Skills</div>
+                    <a href="#skill" class="c_blue  waves-effect modal-trigger padding5px GetContactSkillRating"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                </div>
+                <div class="slideritem mb10px" id="AllUserSkills">
+                    <div class="mr10px d-flex alignv waves-effect grey lighten-4 brds30px blue-text text-darken-6 waves-light-white mwfc center-align heightauto SkillDiv" ng-repeat="x in ContactSkills" SkillID="{{x.SkillID}}" style="overflow: unset">
+                        <div class="box50px padding2px">
+                            <img src="" ng-src="{{x.SkillImage}}" class="coversize wh100 vam circle">
+                        </div>
+                        <div class="fg1 ml5px mr5px d-flex">
+                            <div class="fg1">
+                                <a href="#ratingviewer" class="modal-trigger fg1 f14px bold6 text_ellipse1lines black-text AllSkillUser">{{x.SkillDescription}}</a>
+                                <div class="d-flex alignv mb2px">
+                                    <a href="#ratingviewer" class="modal-trigger f13px grey-text waves-effect grey-text text-darken-4 d-block alignv AllSkillUser" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">
+                                        <span class="d-block"> {{x.Rating}}   |   {{x.RatingCount}} ratings</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ml10px mr10px">
+                                <i class="close material-icons DeleteSkillRating f20px black-text mt2" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">close</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="d-flex wrap" id="AllUserSkills">
+                    <div class="mb5px mr10px  grey brds10px lighten-3 SkillDiv" ng-repeat="x in ContactSkills" SkillID="{{x.SkillID}}">
+                        <div class="chip blue mzero">
+                            <img src="" ng-src="{{x.SkillImage}}" class="vam mr8px">
+                            <label class="c_white">{{x.SkillDescription}}</label> <i class="close material-icons DeleteSkillRating " FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">close</i>
+                        </div>
+                        <a href="#ratingviewer" class="modal-trigger f13px grey-text paddinglr5px waves-effect  text-darken-4 d-flex alignv AllSkillUser" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">
+                            <span>    {{x.Rating}}   |   {{x.RatingCount}} ratings</span>
+                        </a>
+
+                    </div>
+                </div>*@
+
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            <div class="col s12">
+                <div class="grow1">
+                    @*<div class="f18px growme bold5">Featured</div>*@
+                    <a href="#Featured_edit_Listpage" ng-if="BindFeaturedSetList.length>0" class="c_blue  waves-effect padding5px c_blue waves-effect padding5px circle material-icons box35px mw35px point-flex f20px modal-trigger">edit</a>
+
+                    @*<a href="#!" class="c_blue  waves-effect EditImages  padding5px c_blue waves-effect padding5px circle material-icons box35px mw35px point-flex f20px">edit</a>*@
+                    @*@if (Model._GetFetureImages.Count > 0)
+                    {
+                        <a href="#Featured_edit_Listpage" class="c_blue  waves-effect padding5px c_blue waves-effect padding5px circle material-icons box35px mw35px point-flex f20px modal-trigger">edit</a>
+
+
+                    }
+                    else
+                    {
+                        <a href="#!" class="c_blue  waves-effect EditImages padding5px"><i class="fa fa-plus circle box35px mw35px point-flex f16px " aria-hidden="true"></i></a>
+
+                    }*@
+
+                </div>
+                @Html.Partial("_AddProfileFeaturedImages")
+
+                <div class="d-flex flexwrap brds5px overflow_hidden allfImagess hide" mxeqlimgbox="3" gutter="24" mxeql3_link_mr="1">
+                    @{
+                        int count = 1;
+                    }
+                    @foreach (var contactimages in Model._GetFetureImages)
+                    {
+                        if (count <= 9)
+                        {
+                            @*<a href="#!" class="UpdatefeatureImages" ContactID="@contactimages.ContactID" ImagePath="@contactimages.ImagePath" ImageID="@contactimages.ImageID"><img src="@contactimages.ImagePath" class="vam   coversize"> </a>*@
+                            <a href="#!" class="UpdatefeatureImages brds5px mr5px mb5px mh82px border1pxccc" FeedID="@contactimages.FeedID" ObjectID="@contactimages.ObjectID" ImagePath="@contactimages.ImagePath" ImageID="@contactimages.ImageID" style="width: 105px;"><img src="@contactimages.ImagePath" class="vam wh100-im coversize brds5px"> </a>
+                        }
+                        count = count + 1;
+                    }
+
+                </div>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            <div class="col s12">
+                <div class="grow1">
+                    <div class="f18px growme bold6">Link</div>
+                    <a href="#editlink" class="c_blue  waves-effect modal-trigger  padding5px modal-trigger" ng-click="SaveSocialMedia('Get')"><i class="fa fa-plus circle box35px mw35px point-flex f16px" aria-hidden="true"></i></a>
+                </div>
+                <div class="d-flex alignv mb8px" ng-repeat="x in SocialMediaContactList">
+                    <i class="fa fa-twitter f18px grey-text mw25px"></i>
+                    @*<div class="bold6 f14px" Social_Media_Id="{{x.social_media_id}}" ng-if="x.social_media_name=='Facebook'" onclick="checkLoginState('Get Pages')">{{x.social_media_name}}</div>*@
+                    <div class="bold6 f14px" Social_Media_Id="{{x.social_media_id}}">{{x.social_media_name}}</div>
+                </div>
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+            @*<div class="col s12 center-align">
+                <a href="#seemoreuserprofile" class="btn-small feel shadow_none brds5px waves-effect modal-trigger">Edit Your About Info</a>
+            </div>*@
+            <div class="col s12">
+                <div class="grow1 mb5px">
+                    <div class="f18px growme bold6"> Custom List</div>
+                </div>
+                @Html.Partial("_CustomList")
+                <div class="col s12 bottomborder_ccc mtb8px"></div>
+            </div>
+
+            @Html.Partial("_AddUserHealthDetail")
+
+
+
+
+            <div class="padding8px w100">
+                <a href="#seemoreuserprofile" class="modal-trigger forloginUser padding8px waves-effect bold6 blue lighten-5 forloginUser brds5px d-flex alignv mauto"><div class="d-flex alignv mauto"><span class="material-icons-outlined mr5px mb3px">person_outline</span>Edit Your About Info</div></a>
+            </div>
+        </div>
+        <div id="FacebookPages" class="modal right-sheet lightgray">
+            <div class="modal-content padddingno">
+                <header class="pageheader bgfff mythemecolor">
+                    <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle search_friends_header">Your Facebook Pages</div>
+                    <div class="flexgrow1">
+
+                    </div>
+                    <a href="#!" class="modal-close c_green waves-effect waves-circle mw45px saveFacebookPages">Save</a>
+                </header>
+                <div class="row">
+                    <div class='col s12 paddingno bgfff mt5' id='divPages'>
+                        
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="CreateAvatar_page" class="modal right-sheet white">
+            <header class="pageheader white mt5">
+                <a href="#!" class="goback modal-close paddingtb10px d-flex alignv"><span class="material-icons f25px">close</span></a>
+            </header>
+            <div class="forstickybottom">
+                <div class="d-block padding10px">
+                    <div class="f20px bold6 mb10px">Choose a skin tone for your avatar</div>
+                    <div class="d-block f14px grey-text text-darken-1 bold6 mb5px">Next, your can choose gairstyles, outfits and more.</div>
+                </div>
+                <div class="d-flex mb10px row paddinglr10px">
+                    <div class="fg1 col s6 paddingno">
+
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone" checked="checked">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #573a1c;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #573a1c;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #56321a;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #56321a;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #603a2f;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #603a2f;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #67492d;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #67492d;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #6f482b;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #6f482b;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #6d4a37;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #6d4a37;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #745133;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #745133;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #784e35;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #784e35;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #7d5345;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #7d5345;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #926141;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #926141;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #9a6843;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #9a6843;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #996953;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #996953;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #a07950;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #a07950;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #a27150;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #a27150;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #a4745e;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #a4745e;"></div>
+                        </div>
+                    </div>
+                    <div class="fg1 col s6 paddingno">
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #cca079;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #cca079;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #cd9775;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #cd9775;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #cf9682;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #cf9682;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #dbb38f;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #dbb38f;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #dfae8d;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #dfae8d;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #dbab95;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #dbab95;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #e4c1a1;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #e4c1a1;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #ebc8ac;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #ebc8ac;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #e4bdaa;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #e4bdaa;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #ead1bb;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #ead1bb;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #edd3c2;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #edd3c2;"></div>
+                        </div>
+                        <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px box60px">
+                            <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                            <div class="cr_active brds5px wh100 border1pxinherit black-text" style="background: #e5bfac;"></div>
+                            <div class="cr_default brds5px wh100 border1pxinherit white-text" style="background: #e5bfac;"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="d-block stickybottom white alignv z-depth-1 padding10px">
+                <div class="d-block mb10px">
+                    <a href="#CreateAvatarstyle_page" class="modal-trigger mr5px m0_lastele d-block center-align brds5px padding8px f15px blue white-text">Next</a>
+                </div>
+            </div>
+        </div>
+        <div id="CreateAvatarstyle_page" class="modal right-sheet grey lighten-4">
+            <header class="pageheader white mt5 paddinglr15px grey lighten-4">
+                <div class="d-flex alignv w100">
+                    <div class="fg1">
+                        <a href="#!" class="goback modal-close paddingtb10px d-flex alignv grey-text">
+                            <span class="material-icons f30px">
+                                west
+                            </span>
+                        </a>
+                    </div>
+                    <a href="#!" class="black-text f16px bold6">Done</a>
+                </div>
+            </header>
+            <div class="d-block stickytop top50px grey lighten-4">
+                <div class="d-block paddinglr20px">
+                    <img src="/workplace_resfile/images/Avatar_image.png" class="d-block wauto mauto" style="height: 290px;">
+                </div>
+                <div class="slideritem d-flex alignv white overflow_auto whitespace_nowrap brds30px padding10px brdsbl_none brdsbr_none">
+                    <div class="center-align mlr5px scroll_btn_click" copy="10">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input" name="SinglePageRealState" tabfor="Highlight" cr_input_addresspoint="#Highlight_click">
+                            <div class="cr_default"><div class="fg1 brds30px padding12pxlr-im padding5pxtb blue lighten-5 blue-text"><span class="material-icons">face</span></div></div>
+                            <div class="cr_active"><div class="fg1 brds30px padding12pxlr-im padding5pxtb bold blue white-text d-flex alignv"><span class="material-icons-outlined">face</span><span class="ml2px">Face</span></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-block white paddinglr5px">
+                <div class="fg1 col s12 paddingno">
+                    <div class="cr_toggle padding5px whitespace_nowrap bold f15px waves-effect mwfc brds5px" style="width: 128px;height: 128px;" copy="10">
+                        <input type="radio" class="cr_input" name="CreateAvatarskintone">
+                        <div class="cr_active brds5px wh100 border1pxinherit black-text grey lighten-4"><img src="/workplace_resfile/images/Avatar_image.png" class="z1 wh100"></div>
+                        <div class="cr_default brds5px wh100 border1pxinherit white-text grey lighten-4"><img src="/workplace_resfile/images/Avatar_image.png" class="z1 wh100"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div id="Editprofile_Moresection_page" class="modal bottom-sheet brds15pxlrt mxhight90 white">
+            <div class="d-flex alignv mt10px mw30px paddinglr10px stickytop">
+                <div class="fg1"></div>
+                <a href="#!" class="box30px mw35px brds5px waves-effect point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            </div>
+            <div class="d-block padding10px">
+                <a href="#!" class="modal-trigger black-text d-flex alignv paddingtb10px bottomborder_ccc bordernone_lastele">
+                    <span class="material-icons box35px mw35px d-flex alignv mr5px grey-text text-darken-2">send</span>
+                    <div class="bold fg1 f16px">Share profile via message</div>
+                </a>
+                <a href="#!" class="modal-trigger black-text d-flex alignv paddingtb10px bottomborder_ccc bordernone_lastele">
+                    <span class="material-icons box35px mw35px d-flex alignv mr5px grey-text text-darken-2">share</span>
+                    <div class="bold fg1 f16px">Share profile via</div>
+                </a>
+                <a href="#!" class="modal-trigger black-text d-flex alignv paddingtb10px bottomborder_ccc bordernone_lastele">
+                    <span class="material-icons box35px mw35px d-flex alignv mr5px grey-text text-darken-2">book</span>
+                    <div class="bold fg1 f16px">Contact info</div>
+                </a>
+                <a href="#!" class="modal-trigger black-text d-flex alignv paddingtb10px bottomborder_ccc bordernone_lastele">
+                    <span class="material-icons box35px mw35px d-flex alignv mr5px grey-text text-darken-2">info</span>
+                    <div class="bold fg1 f16px">About this profile</div>
+                </a>
+            </div>
+        </div>
+        <div id="Editprofile_Opento_page" class="modal bottom-sheet brds15pxlrt mxhight90">
+            <div class="d-flex alignv mw30px paddinglr10px mt10px grey lighten-5 stickytop">
+                <div class="fg1"></div>
+                <a href="#!" class="box30px mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            </div>
+            <div class="d-block padding10px">
+                <a href="#Findinganewjob_page" class="modal-trigger black-text d-block paddingtb10px bottomborder_ccc bordernone_lastele" ng-click="AddJobPreference()">
+                    <div class="bold6 fg1 f16px">Finding a new job</div>
+                    <div class="grey-text text-darken-1 f15px">Show recruiters and Others that you're Open to work</div>
+                </a>
+                <a href="#Hiringjob_page" class="modal-trigger black-text d-block paddingtb10px bottomborder_ccc bordernone_lastele" ng-click="AddJobPreference()">
+                    <div class="bold6 fg1 f16px">Hiring</div>
+                    <div class="grey-text text-darken-1 f15px">Share that you're hiring and attract qualified candidates</div>
+                </a>
+                <a href="#Providingservices_page" class="modal-trigger black-text d-block paddingtb10px bottomborder_ccc bordernone_lastele">
+                    <div class="bold6 fg1 f16px">Providing services</div>
+                    <div class="grey-text text-darken-1 f15px">Showcase services you offer so new clients can discover you</div>
+                </a>
+            </div>
+        </div>
+        <div id="Choosewhoseesyouareopen_page" class="modal bottom-sheet brds15pxlrt mxhight90">
+            <div class="d-flex alignv mb10px mw30px padding10px grey lighten-5 stickytop">
+                <a href="#!" class="box30px mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            </div>
+            <div class="d-block paddinglr10px">
+                <div class="bold6 f15px mb10px">Choose who sees you're open*</div>
+                <div class="cr_toggle wh100 fg1 paddingtb10px d-flex alignv">
+                    <input type="radio" class="cr_input" name="Choosewhoseesyouareopen_name" checked="checked">
+                    <div class="d-flex fg1 mr10px">
+                        <img src="/workplace_resfile/images/userphotoicon.jpg" class="circle box40px vam coversize mw40px z1 mt5">
+                        <div class="fg1 d-block ml10px">
+                            <div class="bold6 f15px black-text">All LinkedIn members</div><div class="f14px black-text text-darken-1 relative d-flex alignv">This also includes recruiters and people at your current company. </div>
+                            <div class="f13px grey-text text-darken-1 relative d-flex alignv">Adds the #OpenToWork photo frame. </div>
+                        </div>
+                    </div><div class="cr_default mr5px box30px mw30px"></div>
+                    <div class="cr_active mr5px box30px mw30px">
+                        <span class="material-icons-outlined blue-text">
+                            done
+                        </span>
+                    </div>
+                </div><div class="cr_toggle wh100 fg1 paddingtb10px d-flex alignv">
+                    <input type="radio" class="cr_input" name="Choosewhoseesyouareopen_name">
+                    <div class="d-flex fg1 mr10px">
+                        <img src="/workplace_resfile/images/userphotoicon.jpg" class="circle box40px vam coversize mw40px z1 mt5">
+                        <div class="fg1 d-block ml10px">
+                            <div class="bold6 f15px black-text">Recruiters only </div><div class="f14px black-text text-darken-1 relative d-flex alignv">People using LinkedIn Recruiter. </div><div class="f13px grey-text text-darken-1 relative d-flex alignv">We take steps to not show recruiters at your current company, though can't guarantee complete privacy. </div>
+
+                        </div>
+                    </div><div class="cr_default mr5px box30px mw30px"></div>
+                    <div class="cr_active mr5px box30px mw30px">
+                        <span class="material-icons-outlined blue-text">
+                            done
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="Editprofile_Addprofilesection_page" class="modal bottom-sheet brds15pxlrt mxhight90 white">
+            <div class="d-flex alignv mw30px mt10px paddinglr10px stickytop">
+                <div class="fg1"></div>
+                <a href="#!" class="box30px mw35px brds5px waves-effect white point-flex modal-close mr5px" zms=""><i class="material-icons">close</i></a>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 padding10px">
+                    <a href="#AddProfileSectionForm" class="modal-trigger d-flex f16px alignv black-text paddingtb10px bottomborder_ccc bordernone_lastele" ng-click="OpenProfileSectionForm(x)" ng-repeat="x in ProfileSectionTypesList">
+                        <div class="mw35px left-align mr2px mw35px padding5pxtb">
+                            <i class="material-icons vam">person</i>
+                        </div>
+                        <span>{{x.selectprofilesectiontype}}</span>
+                    </a>
+                    @*<a href="#AddProfileSectionForm" class="modal-trigger d-flex f16px alignv black-text padding10px5px borderbottom1pxed">
+                        <div class="mw35px center-align mr5px mw40px padding5pxtb">
+                            <i class="material-icons vam">person</i>
+                        </div>
+                        <span>Patents</span>
+                    </a>*@
+                </div>
+            </div>
+        </div>
+        <div id="seemoreuserprofile" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle user_friendname">About</div>
+                </header>
+                <div class="row AppendPartial" PageName="_AboutInfoPage">
+
+                </div>
+            </div>
+        </div>
+
+
+        <div id="editprofileanthem" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">My Anthem</div>
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom">
+                    <div class="col s12 bottomborder_ccc padding2pxtb-im lightgray">
+                        <i class="fa fa-music c_light_black f17px"></i><span class="ml10px">Anthem</span>
+                    </div>
+                    <div class="col s12 padding5pxtb  center-align bottomborder_ccc">
+                        <div class="d-flex alignv">
+                            <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon">
+                                <input type="checkbox" AnthemTrackFeedID="{{AnthemDetails.AnthemTrackFeedID}}" Statustext="" class="PinAnthem" checked ng-if="AnthemDetails.PinAnthemToProfile=='True'">
+                                <input type="checkbox" AnthemTrackFeedID="{{AnthemDetails.AnthemTrackFeedID}}" Statustext="" class="PinAnthem" ng-if="AnthemDetails.PinAnthemToProfile!='True'">
+                                <div class="cr_content paddingl35px">
+                                    <div>
+                                        <div class="f15px text_ellipse1lines" dompx_prop="width" dompx_value="2">
+                                            <span ng-if="AnthemDetails._FeedObjectFilePath[0].FeedText!=''">{{AnthemDetails._FeedObjectFilePath[0].FeedText}}</span>
+                                            <span ng-if="AnthemDetails._FeedObjectFilePath[0].FeedText==''">{{AnthemDetails._FeedObjectFilePath[0].FileName}}</span>
+                                        </div>
+                                        @*<div class="crbox_checkedmsg f13px c_ccc">Pin Anthem</div>*@
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#addMusic" class="c_light_black linkactive modal-trigger OpenMyAnthem" PinAnthemToProfile="{{AnthemDetails.PinAnthemToProfile}}" AnthemTrackFeedID="{{AnthemDetails.AnthemTrackFeedID}}" Statustext=""><i class="material-icons">edit</i></a>
+                            @*<a href="#!" class="c_light_black linkactive ml5px modal-close DeleteAnthemSong"  PinAnthemToProfile="0" AnthemTrackFeedID="0" Statustext=""><i class="material-icons">delete</i></a>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="coverpicture" class="modal bottom-sheet brds15pxlrt">
+            <div class="modal-content padding5px-im">
+                <div class="grouplist mtb8px_a ">
+                    <a href="#!" class="modal-close grouplistitem fileuploadbtn ">   <i class="grouplisticon fa fa-upload" aria-hidden="true"></i> Upload Photo <input type="file" accept="image/*" uploadimgid="profilecoverphoto"> </a>
+                    <a href="#!" class="grouplistitem"> <i class="fa fa-object-group grouplisticon" aria-hidden="true"></i> Select Photo on Oxyzen CRM </a>
+                    <a href="#!" class="grouplistitem">  <i class="fa fa-th-large grouplisticon" aria-hidden="true"></i> Cretae Cover Collage </a>
+                </div>
+            </div>
+        </div>
+        <div id="skilledit" class="modal right-sheet">
+            <div class="modal-content padding5px-im">
+                <div class="grouplist mtb8px_a ">
+                    <a href="#!" class="grouplistitem   modal-close">   <i class="grouplisticon fa  fa-picture-o" aria-hidden="true"></i>  close</a>
+                </div>
+            </div>
+        </div>
+        <div id="profilepicture" class="modal bottom-sheet brds15pxlrt">
+            <div class="modal-content padding5px-im">
+                <div class="grouplist mtb8px_a ">
+                    <a href="#!" class="grouplistitem fileuploadbtn modal-close">   <i class="grouplisticon fa  fa-picture-o" aria-hidden="true"></i> Select Profile Picture <input type="file" accept="image/*" uploadimgid="profilephoto"> </a>
+                </div>
+            </div>
+        </div>
+        <div id="location" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="mythemecolor pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="fg1 d-flex s-a-t-profile">
+                        <div class="flexgrow1">Edit Location</div>
+                        <a href="#!" class="modal-close btn_smt"><div class="f14px mr8px">Save</div></a>
+                    </div>
+                </header>
+            </div>
+            <div class="row bottomborder_ccc" style="margin:0;">
+                <div class="col s12">
+                    <div class="edit_location">
+                        <div class="fg1 d-flex mtb8px">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                            <input type="text" id="LocationAutoComplete" placeholder="Search" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s12">
+                    <div class="f14px c_light_black mtb8px">Locations</div>
+                    <div class="edit_location NearByPlaces" id="NearByPlaces">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*------------------7jan 2020---------*@
+
+
+        @*--------*@
+
+        <div id="Political_popup" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Political Views</div>
+                </header>
+                <div class="padding10px">
+
+                    <div class="input-field col s12">
+                        <div class="select-in-box">
+
+                            <a href="#Search_Political_Party_Popup" class="modal-trigger d-flex alignv grey-text text-darken-1 borderbottom1pxinherit">
+                                <div class="fg1">
+                                    <input class="mb0-im border_none" placeholder="Political Party" type="text" id="Show_Search_Political_Party_Popup" value="{{Political_Views[0].politicalparty}}" PoliticalPartyFeedChannelID="{{Political_Views[0].politicalpartyfeedchannelid}}">
+                                </div>
+                                <i class="material-icons blackicon grey-text text-darken-1 f21px box30px circle waves-effect">chevron_right</i>
+                            </a>
+
+                        </div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1 ">
+                            <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="VisibiltyPoliticalViews">Public</span> <i class="fa fa-chevron-down"></i></a>
+                        </div>
+                        <a href="#!" class="padding5px10px brds5px blue mlr4px wave-effect white-text f14px SavePoliticalViews">Save</a>
+                        <a href="#!" class="padding5px10px brds5px blue mlr4px wave-effect black-text f14px silver wave-effect goback modal-close">Cancel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal right-sheet white" id="Search_Political_Party_Popup">
+            <header class="pageheader    mb10px white bottomborder_ccc">
+                <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Search</div>
+            </header>
+
+            <div class="row">
+                <div class="col s12">
+                    <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                        <input type="text" placeholder="Search.." required="" id="Search_Political_Party" ng-model="SearchPoliticalParty">
+                        <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                        <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px "><i class="material-icons">search</i></a>
+                    </div>
+                    <div class="row mb0-im">
+                        <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                        <div class="col s12">
+                            <a href="#!" class="modal-close selectPoliticalPartyFeedChannelID padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit" ng-repeat="x in SearchGrapevine._Feed_Channel_List | filter:SearchPoliticalParty" PoliticalPartyFeedChannelID="{{x.FeedChannel_ID}}" PoliticalParty="{{x.FeedChannelTitle}}">{{x.FeedChannelTitle}}</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div id="ReligiousViews_popup" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Religious Views</div>
+                </header>
+                <div class="padding10px">
+                    <div class="d-block mb15px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                <input type="hidden" />
+                                <div class="select-in-data fg1">Religion</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="SelectReligion" ng-change="GetCastesList()" ng-model="ReligionId">
+                                <option value="0">Select Religion</option>
+                                <option ng-repeat="x in ReligionList" value="{{x.religionid}}">{{x.religiondescription}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block mb15px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                <input type="hidden" />
+                                <div class="select-in-data fg1">Caste</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="SelectCaste" ng-model="CastesId" ng-change="GetSubCasteList()">
+                                <option value="0">Select Caste</option>
+                                <option ng-repeat="x in CastesList" value="{{x.castid}}">{{x.castdescription}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block mb15px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                <input type="hidden" />
+                                <div class="select-in-data fg1">SubCaste</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="SelectSubCaste">
+                                <option value="0">Select SubCaste</option>
+                                <option ng-repeat="x in SubCastesList" value="{{x.subcasteid}}">{{x.subcastedescription}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block mb15px">
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex left-align f15px">
+                                <input type="hidden" />
+                                <div class="select-in-data fg1">DietType</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" id="SelectDietType">
+                                <option value="0">Select DietType</option>
+                                <option ng-repeat="x in DietTypeList" value="{{x.diettypeid}}">{{x.diettype}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex alignv">
+                        <div class="fg1 ">
+                            <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="VisibiltyReligiousViews">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+                        </div>
+                        <a href="#!" class="padding5px10px brds5px blue mlr4px wave-effect white-text f14px SaveReligiousViews">Save</a>
+                        <a href="#!" class="padding5px10px brds5px blue mlr4px wave-effect black-text f14px silver wave-effect goback modal-close">Cancel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="editbios" class="modal right-sheet white">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Edit Bio</div>
+                    <a href="#!" class="blue brds5px white-text f15px padding12pxlr padding5pxtb linkactive mr10px" id="saveBio">Save</a>
+                </header>
+                <div class="row">
+                    <div class="col s12 bottomborder_ccc padding10px mb10px">
+                        <div class="d-flex aligntop">
+                            <img id="ProfilePic" ng-src="{{UserEditProfile[0].logo}}" class="circle border1pxf1 actualsize" height="55" width="55">
+                            <div class="padding8pxlr">
+                                <div class="black-text bold"> {{UserEditProfile[0].full_name}}</div>
+                                <div class="c_ccc"><i class="fa fa-globe" aria-hidden="true"></i> <span class="ml5px">Public </span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="padding10px col s12">
+                        <div class="brds5px border1pxccc padding7px10px paddingbottom0">
+                            <textarea class="enable-valid materialize-textarea textcounter border_none shadow_none paddingno" id="AddBiodata" data-length="101" placeholder="what's new?"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="editdetail" class="modal right-sheet">
+            @Html.Partial("_EditUserDetails")
+        </div>
+        <div class="modal right-sheet bgfff" id="ShowAllcustomListMember">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Member List</div>
+                </header>
+                <div class="row no-padding">
+                    <div class="paddding5px12px">
+                        <a href="#!" class="right-align AddCustomListMember" style="float: right;" CustomListName="" CustomListID="" id="memberlist">
+                            <div class="d-flex alignv">Add Member&nbsp;@*<i class="material-icons">add</i>*@</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div id="featured" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle finalySaveAllImage ">Featured</div>
+                    <a href="#!" class="mlr4px c_black finalySaveAllImage">Save</a>
+
+                </header>
+                <div class="row">
+                    <div class="col s12 c_light_black f13px lightgray padding5pxtb">
+                        <i class="fa fa-globe"></i> <span class="ml5px"> Your featured item are Public.</span>
+                    </div>
+                    <div class="col s12 bold mtb8px">Choose up to 9 item you'd like to feature.</div>
+                    @if (Model._GetFetureImages.Count >= 9)
+                    {
+                        <div class="col s12 bold mtb8px"> Click on Image and Replace </div>
+                    }
+                    else
+                    {
+                        <div class="col s12 bold mtb8px"><a href="#!" class="btn-small waves-effect feel d-block btn_smt fileuploadbtn  UploadFEaturedImages"><i class="material-icons f25px vam-im"> add_photo_alternate</i> Add Photo <input type="file" id="FeaturedImages" name="files[]" multiple="" /></a></div>
+                    }
+
+                    <div class="col s12 bold mtb8px grid border1pxfff_a imgwidth100all coversize_all allfeaturedimages">
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images0" class="CustomFileUpload" inputFieldid="fileInput0"><input type="file" class="FileUploador" accept="image/*" id="fileInput0" imgid="images0"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images1" class="CustomFileUpload" inputFieldid="fileInput1"><input type="file" class="FileUploador" accept="image/*" id="fileInput1" imgid="images1"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images2" class="CustomFileUpload" inputFieldid="fileInput2"><input type="file" class="FileUploador" accept="image/*" id="fileInput2" imgid="images2"></a>
+
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images3" class="CustomFileUpload" inputFieldid="fileInput3"><input type="file" class="FileUploador" accept="image/*" id="fileInput3" imgid="images3"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images4" class="CustomFileUpload" inputFieldid="fileInput4"><input type="file" class="FileUploador" accept="image/*" id="fileInput4" imgid="images4"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images5" class="CustomFileUpload" inputFieldid="fileInput5"><input type="file" class="FileUploador" accept="image/*" id="fileInput5" imgid="images5"></a>
+
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images6" class="CustomFileUpload" inputFieldid="fileInput6"><input type="file" class="FileUploador" accept="image/*" id="fileInput6" imgid="images6"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images7" class="CustomFileUpload" inputFieldid="fileInput7"><input type="file" class="FileUploador" accept="image/*" id="fileInput7" imgid="images7"></a>
+                        <a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" id="images8" class="CustomFileUpload" inputFieldid="fileInput8"><input type="file" class="FileUploador" accept="image/*" id="fileInput8" imgid="images8"></a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="WorkPlaceAlbum" class="modal right-sheet white">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle text_ellipse1lines">Select Album Photo for Featured Images</div>
+                    @*<div class="ml5px waves-effect brds5px paddinglr5px fileuploadbtn d-flex-im alignv mr5px"><input type="file"> Add image</div>*@
+                </header>
+                <div class="forstickybottom">
+                    <div class="row">
+                        <div class="col s12 c_light_black f13px lightgray paddingtb10px">
+                            <i class="fa fa-globe"></i> <span class="ml5px"> Your featured item are Public.</span>
+                        </div>
+                        <div class="col s12 bold mtb8px">Choose up to 9 item you'd like to feature from Album.</div>
+                        <div class="col s12 bold mtb8px grid border1pxfff_a imgwidth100all coversize_all padding2px">
+                            <a class="col s4  center-align paddingno" href="#!">
+                                <div class="cr_toggle wh100">
+                                    <input type="checkbox" class="cr_input">
+                                    <div class="cr_default wh100">
+                                        <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+                                    <div class="cr_active wh100">
+                                        <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                            <span class="material-icons f23px">
+                                                done
+                                            </span>
+                                        </i>
+
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+
+                                </div>
+
+                            </a>
+                            <a class="col s4  center-align paddingno" href="#!">
+                                <div class="cr_toggle wh100">
+                                    <input type="checkbox" class="cr_input">
+                                    <div class="cr_default wh100">
+                                        <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+                                    <div class="cr_active wh100">
+                                        <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                            <span class="material-icons f23px">
+                                                done
+                                            </span>
+                                        </i>
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+
+                                </div>
+
+                            </a>
+                            <a class="col s4  center-align paddingno" href="#!">
+                                <div class="cr_toggle wh100">
+                                    <input type="checkbox" class="cr_input">
+                                    <div class="cr_default wh100">
+                                        <i class="box25px vam point-flex white-text border2pxinherit f20px absolute bottomright10px z1 circle"></i>
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+                                    <div class="cr_active wh100">
+                                        <i class="box25px vam point-flex blue-text text-oxy f20px absolute bottomright10px z1 white circle">
+                                            <span class="material-icons f23px">
+                                                done
+                                            </span>
+                                        </i>
+                                        <img height="100" alticon="" src="https://cdn.grapevine.work/grapevine.work/feedChannelImages/25/Logo/image/798abab6-23bc-41df-b1f1-426e73fa325d.jpg" class="coversize w100" dompx_prop="height" dompx_value="2">
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+
+                        </div>
+                        <div class="col s12 bold mtb8px grid border1pxfff_a imgwidth100all coversize_all albumworkplace">
+                            <a href="#!" ng-repeat="x in AlbumPics" class="fileuploadbtn SelectAlbumPics" FeedObjectFilePathFull="{{x.FeedObjectFilePathFull}}" FeedID="{{x.FeedID}}" ObjectID="{{x.ObjectID}}">
+                                <img ng-src="{{x.FeedObjectFilePathFull}}" height="100" alticon="">
+                            </a>
+                            @*<a href="#!" class="fileuploadbtn"><img src="" height="100" alticon="" class="SelectAlbumPics"></a>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex padding10px stickybottom white alignv">
+                    <a href="#EditFeaturedCollection_page" class="padding8px bold4 modal-trigger center-align z-depth-1 blue white-text fg1 brds5px waves-effect d-block">Next</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="editlink" class="modal right-sheet white">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1" id="">Edit Links</div>
+                @*<a href="#!" class="modal-trigger blue-text d-block mr10px center-align bold6 f14px">Save</a>*@
+            </header>
+            <div class="d-block padding10px">
+                <div class="d-flex pb12px bottomborder_ccc mb15px">
+                    <span class="material-icons mr10px">public</span>
+                    <div class="d-block">Links you set to <span>Public</span> will appear in your intro and won't post to News Feed.</div>
+                </div>
+                <div class="d-block pb12px bottomborder_ccc mb15px">
+                    <div class="d-flex alignv mb10px">
+                        <div class="fg1 bold6 f16px">Social Links</div>
+                        <div class="d-block">
+                            <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i><span class="VisibiltyRelationship">Public</span><i class="fa fa-chevron-down"></i></a>
+                        </div>
+                    </div>
+                    <a href="#Savesocialmedialinks_page" class="modal-trigger grey lighten-2 black-text d-block brds5px padding8px center-align bold6" 
+                       ng-click="ode_insert_social_media()">Add Social Link</a>
+                </div>
+                <div class="d-block pb12px bottomborder_ccc mb15px" ng-repeat="x in UserMediaList">
+                    <div class="d-flex alignv">
+                        <i class="grey lighten-2 box35px mw35px d-flex alignv circle mr8px">
+                            <i class="fa fa-twitter f23px black-text mauto"></i>
+                        </i>
+                        <div class="fg1 lineheight17px"><div class="bold6 f15px">{{x.contact_social_media_name}}</div><div class="bold6 f13px grey-text">{{x.social_media_name}}</div></div>
+                        <a href="#!" class="blue-text d-block mr10px center-align bold6 f14px" Social_Media_Id="{{x.social_media_id}}" ng-if="x.social_media_name=='Facebook' && x.is_connect==0" onclick="checkLoginState('Get Pages')">Connect</a>
+                        <a href="#!" class="blue-text d-block mr10px center-align bold6 f14px" ng-if="x.social_media_name!='Facebook' || x.is_connect==0">Connect</a>
+                    </div>
+                    <a href="#!" class="modal-trigger grey lighten-2 black-text d-block brds5px padding8px center-align bold6 mt12px"  ng-click="SaveSocialMedia('Delete')">Remove</a>
+                </div>
+                <div class="d-block mb20px">
+                    <div class="d-flex alignv mb10px">
+                        <div class="fg1 bold6 f16px">Websites</div>
+                        <div class="d-block"><a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i><span class="VisibiltyRelationship">Public</span><i class="fa fa-chevron-down"></i></a></div>
+                    </div>
+                    <a href="#!" class="modal-trigger grey lighten-2 black-text d-block brds5px padding8px center-align bold6">Add Website</a>
+                </div>
+            </div>
+        </div>
+        <div class="modal center-sheet mxhight90 brds10px white" id="Savesocialmedialinks_page" tabindex="0" opened="no">
+            <div class="d-flex alignv padding5px stickytop borderbottom1pxed">
+                <a href="#!" class="point-flex box30px mw30px mr10px grey-text text-darken-1 waves-effect circle material-icons modal-close">close</a>
+                <div class="fg1 bold text_ellipse1lines f15px"> </div>
+            </div>
+            <div class="d-block padding12px">
+                <div class="d-block alignv mb10px">
+                    <div class="d-block alignv fg1 mb20px">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold black-text">Select Social media</div>
+                        </div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger bottomborder_ccc waves-effect waves-light padding5pxtb black-text point-flex  f15px left-align f15px mr5px">
+                                <div class="select-in-data fg1">Select</div>
+                                <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                            </a>
+                            <select class="wrap-in-element" title="" ng-model="main_model.social_media_id">
+                                <option ng-repeat="x in BindSocialMediaList" value="{{x.social_media_id}}">{{x.social_media_name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-block alignv fg1 mb20px">
+                        <div class="padding5pxtb">
+                            <div class="f15px left-align bold black-text">Social media links</div>
+                        </div>
+                        <div class="bottomborder_ccc">
+                            <input type="text" placeholder="Social media links" class="border_none mb0-im" ng-model="main_model.contact_social_media_url" />
+                        </div>
+                    </div>
+                    <div class="center-align d-flex alignv mt15px">
+                        <a href="#!" class="d-flex alignv padding5pxtb paddinglr25px brds5px blue-text border1pxinherit ml10px mauto"ng-click="SaveSocialMedia('Insert')"><span class="mauto">Add</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div id="addprimarySchoolName" class="modal right-sheet">
+    <div class="modal-content no-padding bgfff">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1 pageheadertitle" id="SetschoolLevel">Add  School</div>
+        </header>
+        <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">-->
+        @*<div class="col s12">
+            <div class="d-flex alignv">
+                <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                <input type="text" id="primarySchoolName" class="borderinput flexgrow1" placeholder="School Name (Required)">
+            </div>
+
+        </div>*@
+
+        <!--<div class="col s12 input-field">
+                    <img src="https://image.flaticon.com/icons/png/512/49/49944.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                    <input class="txt_searchName validate" placeholder="Search School" ng-model="SearchPrimaryName" type="text" AttrID="" id="AddPrimarySchools" required>
+                    <ul class="collection with_inp_list SelectCollege bgfff z1">
+                        <li class="collection-item SelectCollegeUser" ng-repeat="x in search_College | filter:SearchPrimaryName" EducationInstituteID="{{x.EducationInstituteID}}" EducationInstitute="{{x.EducationInstitute}}" CityID="{{x.CityID}}" City="{{x.City}}">{{x.EducationInstitute}}</li>
+                    </ul>
+                </div>
+                <div class="col s12" style="text-align: right; margin-bottom: 10px;color: #f00;"><a href="#AddInstituteOnly" class="rectbadge d-inline mt5 modal-trigger">Add</a></div>
+
+                <div class="col s12 borderbottom1pxed"></div>
+                <div class="col s12 ">
+                    <span style="width:100%">
+                        <select class="browser-default border_none EducationQualification" id="primaryEducationQualificationID"></select>
+                    </span>
+                </div>
+                <div class="col s12 ">
+                    <span style="width:100%">
+                        <select class="browser-default border_none EducationDiscipline" id="primaryEducationDisciplineID"></select>
+                    </span>
+                </div>
+                <div class="input-field col s12">
+                    <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="primaryOtherDiscipline_describe">
+                </div>
+
+                <div class="input-field col s12">
+                    <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="primarycompletionyearmonth">
+                </div>
+
+
+
+                <div class="input-field col s12">
+                    <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="primarySchoolCity">
+                    <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="primarySchoolCity"></a>
+
+                </div>
+                <div class="col s12">
+                    <div class="file-field input-field">
+                        <div class="btn">
+                            <span>Add Mark Sheet/Transcript</span>
+                            <input type="file" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/*" id="PrimaryMarksheet" name="PrimaryMarksheet">
+                        </div>
+                        <div class="file-path-wrapper">
+                            <input class="file-path validate" type="text">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="file-field input-field">
+                        <div class="btn">
+                            <span>Add Certificate</span>
+                            <input type="file" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/*" id="PrimaryCertificate" name="PrimaryCertificate">
+                        </div>
+                        <div class="file-path-wrapper">
+                            <input class="file-path validate" type="text">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col s12 borderbottom1pxed"></div>
+                <div class="col s12">
+                    <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="VisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                </div>
+            </div>
+            <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="SavePrimarySchoolDetails">SAVE</a>
+            </div>
+        </div>
+    </div>
+    <div id="addhighschool" class="modal right-sheet">
+        <div class="modal-content no-padding bgfff">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add High School</div>
+
+            </header>
+            <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                <div class="col s12">
+                    <div class="d-flex alignv">
+                        <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                        <input type="text" id="HighSchoolName" class="borderinput flexgrow1" placeholder="High School Name (Required)">
+
+                    </div>
+
+                </div>
+                <div class="col s12 borderbottom1pxed"></div>
+                <div class="col s12 ">
+                    <span style="width:100%">
+                        <select class="browser-default border_none EducationQualification" id="highEducationQualificationID"></select>
+                    </span>
+                </div>
+                <div class="col s12 ">
+                    <span style="width:100%">
+                        <select class="browser-default border_none EducationDiscipline" id="highEducationDisciplineID"></select>
+                    </span>
+                </div>
+                <div class="input-field col s12">
+                    <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="highOtherDiscipline_describe">
+                </div>
+
+                <div class="input-field col s12">
+                    <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="heighcompletionyearmonth">
+                </div>
+
+
+
+                <div class="input-field col s12">
+                    <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="HighSchoolCity">
+                    <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="HighSchoolCity"></a>
+
+                </div>
+
+                <div class="col s12 borderbottom1pxed"></div>
+                <div class="col s12">
+                    <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="VisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                </div>
+            </div>
+            <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="SaveHighSchoolDetails">SAVE</a>
+            </div>
+        </div>
+    </div>-->
+        @*<div id="Other" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Add Your Institution</div>
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12">
+                        <div class="d-flex alignv">
+                            <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                            <input type="text" id="OtherName" class="borderinput flexgrow1" placeholder="Enter Institution Name(Required)">
+                        </div>
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationQualification" id="OtherEducationQualificationID"></select>
+                        </span>
+                    </div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationDiscipline" id="OtherEducationDisciplineID"></select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="OtherOtherDiscipline_describe">
+                    </div>
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="Othercompletionyearmonth">
+                    </div>
+
+
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="OtherCity">
+                        <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="OtherCity"></a>
+
+                    </div>
+
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12">
+                        <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="VisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="SaveOtherDetails">SAVE</a>
+                </div>
+            </div>
+        </div>*@
+        @*--Education Update section---*@
+        <div id="AddCollegeCity" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Add City</div>
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none " id="SelectCountry">
+                                <option value="1" selected>India</option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none " id="SelectState">
+                                <option value="0">select State</option>
+                                <option ng-repeat="x in AllStates" value="{{x.State_Id}}" Country_Id="{{x.Country_Id}}">{{x.State_Name}}</option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="Enter City" type="text" AttrID="" id="NewCityAdd">
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none modal-close" id="SaveCity">SAVE</a>
+                </div>
+            </div>
+        </div>
+        @*<div id="UpdateprimarySchoolName" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Update  School</div>
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12">
+                        <div class="d-flex alignv">
+                            <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                            <input type="text" id="UpdateprimarySchoolName" class="borderinput flexgrow1" placeholder="High School Name (Required)">
+                        </div>
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationQualification" id="UpdateprimaryEducationQualificationID"></select>
+                        </span>
+                    </div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationDiscipline" id="UpdateprimaryEducationDisciplineID"></select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="UpdateprimaryOtherDiscipline_describe">
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="Updateprimarycompletionyearmonth">
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="UpdateprimarySchoolCity">
+                        <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="UpdateprimarySchoolCity"></a>
+
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12">
+                        <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="UpdateVisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="UpdatePrimarySchoolDetails">SAVE</a>
+                </div>
+            </div>
+        </div>
+        <div id="Updatehighschool" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Update High School</div>
+
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12">
+                        <div class="d-flex alignv">
+                            <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                            <input type="text" id="UpdateHighSchoolName" class="borderinput flexgrow1" placeholder="High School Name (Required)">
+
+                        </div>
+
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationQualification" id="UpdatehighEducationQualificationID"></select>
+                        </span>
+                    </div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationDiscipline" id="UpdatehighEducationDisciplineID"></select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="UpdatehighOtherDiscipline_describe">
+                    </div>
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="Updateheighcompletionyearmonth">
+                    </div>
+
+
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="UpdateHighSchoolCity">
+                        <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="UpdateHighSchoolCity"></a>
+                    </div>
+
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12">
+                        <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="UpdateVisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="UpdateHighSchoolDetails">SAVE</a>
+                </div>
+            </div>
+        </div>*@
+        @*<div id="Updatecollege" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Update Your College</div>
+
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12">
+                        <div class="d-flex alignv">
+                            <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                            <input type="text" id="UpdateCollegeName" class="borderinput flexgrow1" placeholder="College Name (Required)">
+
+                        </div>
+
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationQualification" id="UpdateCollegeEducationQualificationID"></select>
+                        </span>
+                    </div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationDiscipline" id="UpdateCollegeEducationDisciplineID"></select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="UpdateCollegeOtherDiscipline_describe">
+                    </div>
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="UpdateCollegecompletionyearmonth">
+                    </div>
+
+
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="UpdateGraduatedCity">
+                    </div>
+
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12">
+                        <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="UpdateVisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="UpdateCollegeSchoolDetails">SAVE</a>
+                </div>
+            </div>
+        </div>*@
+        @*<div id="UpdateOther" class="modal right-sheet">
+            <div class="modal-content no-padding bgfff">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Add Your Institution</div>
+
+                </header>
+                <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                    <div class="col s12">
+                        <div class="d-flex alignv">
+                            <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                            <input type="text" id="UpdateOtherName" class="borderinput flexgrow1" placeholder="Enter Institution Name(Required)">
+                        </div>
+                    </div>
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationQualification" id="UpdateOtherEducationQualificationID"></select>
+                        </span>
+                    </div>
+                    <div class="col s12 ">
+                        <span style="width:100%">
+                            <select class="browser-default border_none EducationDiscipline" id="UpdateOtherEducationDisciplineID"></select>
+                        </span>
+                    </div>
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="OtherDiscipline_describe" type="text" id="UpdateOtherOtherDiscipline_describe">
+                    </div>
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity  datepicker" placeholder="Completion year month" type="text" AttrID="" id="UpdateOthercompletionyearmonth">
+                    </div>
+
+
+
+                    <div class="input-field col s12">
+                        <input class="txt_searchcity" placeholder="City" type="text" AttrID="" id="UpdateOtherCity">
+                        <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="UpdateOtherCity"></a>
+
+                    </div>
+
+                    <div class="col s12 borderbottom1pxed"></div>
+                    <div class="col s12">
+                        <a href="#schoolprivacy" class="rectbadge d-inline mt5 modal-trigger"> <i class="fa fa-globe"></i> <span class="UpdateVisiblityName">Public</span>  &nbsp; <i class="fa fa-chevron-down"></i></a>
+
+                    </div>
+                </div>
+                <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                    <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none" id="UpdateOtherDetails">SAVE</a>
+                </div>
+            </div>
+        </div>*@
+        @*---------------------------------*@
+
+
+        <div class="modal bottom-sheet brds0px bgfff mxhight100 h100vh" id="EducationLocation">
+            <div class="modal-content padddingno">
+                <header class="pageheader  bottomborder_ccc bgfff">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-close"></i></a>
+                    <div class="fg1">Search for Locality/City</div>
+                </header>
+                <div class="row">
+                    <div class="col s12">
+                        <input type="text" placeholder="Search for a Locality" class="borderbottom1pxed mtb8px SearchLocation_search">
+                        <div class="collection border_none c_light_black_a">
+                            <a class="collection-item modal-close SetEducationLocation" ng-repeat="x in location_search" ng-if="x.PlaceType=='CityID' || x.PlaceType=='LocalityID'" PlaceType="{{x.PlaceType}}" PlaceName="{{x.PlaceName}}" CountryID="{{x.CountryID}}" StateID="{{x.StateID}}" CityID="{{x.CityID}}" RegionID="{{x.RegionID}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}} <span class="withdot_before">{{x.PlaceType}}</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div id="schoolprivacy" class="modal bottom-sheet mxhight90 ">
+            <div class="modal-content padding5px-im">
+                <div class="grouplist mtb20px">
+                    <a href="#!" class="grouplistitem Visibilty modal-close" PrivacyID="3">
+                        <i class="fa fa-globe grouplistitem-fonticons"></i>
+                        <div>
+                            Public
+                            <div class="helptext"> Anyone on or off Facebook</div>
+                        </div>
+                    </a>
+                    <a href="#!" class="grouplistitem Visibilty modal-close" PrivacyID="4">
+                        <i class="fa fa-group grouplistitem-fonticons"></i>
+                        <div>
+                            Friends
+                            <div class="helptext"> Your friends on Facebook </div>
+                        </div>
+                    </a>
+                    <a href="#!" class="grouplistitem Visibilty modal-close" PrivacyID="7">
+                        <i class="fa fa-lock grouplistitem-fonticons"></i>
+                        <div>
+                            Only me
+                            <div class="helptext"> Only me </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        @*<div class="modal right-sheet white" id="GetAllProjects">
+
+            <header class="pageheader mb10px white bottomborder_ccc">
+                <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Projects</div>
+            </header>
+            <div class="row">
+                <div class="col s12 grey-text bold" dompx_prop="margin-bottom,font-size" dompx_value="40,22">Select Projects </div>
+                <div class="col s12">
+                    <input type="text" id="GetProjects_Name" ng-model="Projects">
+
+                </div>
+                <div id="AllProjects">
+                    <div class="col s12 white shadow_card upwardeffect_viewport modal-close SelectProjects" dompx_prop="margin-bottom,font-size" dompx_value="40,20">
+
+                        <div class="c_nat_black modal-close SetProjects" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="20,20,22" ng-repeat="x in GetAllProjects | filter:Projects" Project_id="{{x.project_id}}" project_name="{{x.project_name}}" AddressLine1="{{x.site_address}}" AddressLine2="{{x.region}}" LandmarkID1="" LandmarkID2="" Pincode="{{x.pincode}}" Locality="{{x.locality}}" LocalityIDs="{{x.localityid}}">
+                            <div class="f1p2em bold" dompx_prop="margin-bottom" dompx_value="40">
+                                {{x.project_name}},{{x.locality}},{{x.city}}
+                            </div>
+                            <div class="fz_inherit" dompx_prop="margin-bottom" dompx_value="40"></div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>*@
+        <div id="mapmodal" class="modal">
+            <div class="modal-content no-padding">
+                <div id="map" class="w100 d-flex" style="height:300px">
+                </div>
+                <div class="row mb0">
+                    <div class="col s12 mtb10px right-align">
+                        <a href="#!" class="modal-close btn blue">Close</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailaddressUpdate" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Update Address</div>
+
+                </header>
+                <div class="row">
+                    <br>
+                    <label>Select Office Type</label>
+                    <br>
+                    <div class="input-field col s12">
+                        <span style="width:100%">
+
+                            <select class="browser-default border_none ContactAddressType" id="UpdateContactAddressTypeId"></select>
+
+                        </span>
+
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">person</i>
+                        <input id="UpdateAddressNickName" type="text" class="validate" required>
+                        <label for="icon_prefix">Address Nick Name</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="fa fa-building-o prefix"></i>
+                        <input class="txt_search " type="text" AttrID="" id="UpdateAddCity" required>
+                        <label for="UpdateAddCity">City</label>
+                        <a href="#CitySelection" class="modal-trigger wh100 absolute topleft0px waves-effect CityModal" From="UpdateAddCity"></a>
+
+                    </div>
+                    <div class="input-field col s12">
+                        <textarea id="UpdateFlatUnitNoBuildingName" class="materialize-textarea validate"></textarea>
+                        <label for="UpdateFlatUnitNoBuildingName">Flat/Unit/Building No   <sup>*</sup></label>
+                    </div>
+                    <div class="col s12">
+                        <a href="#Search_CHSRWA" class="c_blue  f15px modal-trigger GetAllSociety" SocietyType="Update">Search Society/RWA</a>
+                        @*<a href="#!" class="c_blue  f15px modal-trigger GetAllSociety" SocietyType="Update">Search Society/RWA</a>*@
+                        &nbsp;:<span id="SelectedSociety"></span>
+                        @*<div class="input-field ">
+                            <textarea id="address1" type="text" class="validate materialize-textarea" required></textarea>
+                            <label for="address1">Address Line 1  <sup>*</sup></label>
+                        </div>*@
+                        <div class="input-field">
+                            <i class="fa fa-folder-open prefix"></i>
+                            <input id="UpdateRWA_CHS_ID" type="text" class="validate" required>
+                            <label for="UpdateRWA_CHS_ID">RWA/CHS/Projects</label>
+                        </div>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">home</i>
+                        <textarea id="UpdateAddressLine1" class="materialize-textarea" required></textarea>
+                        <label for="UpdateAddressLine1">Address 1</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">home</i>
+                        <textarea id="UpdateAddressLine2" class="materialize-textarea" required></textarea>
+                        <label for="UpdateAddressLine2">Address 2</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="fa fa-map-pin prefix"></i>
+                        <input id="UpdatePinCode" type="number" class="validate" required>
+                        <label for="UpdatePinCode">Pincode</label>
+                    </div>
+
+                    <div class="input-field col s12">
+                        <i class="fa fa-building-o prefix"></i>
+                        <input class="txt_searchName validate" placeholder="" ng-model="SearchlocalityName" type="text" AttrID="" id="Updatelocality_name">
+                        <ul class="collection with_inp_list selectuserul bgfff z1" id="Updatelocality_li">
+                            <li class="collection-item selectuser" ng-repeat="x in search_locality | filter:SearchlocalityName" locality_id="{{x.locality_id}}" locality_name="{{x.locality_name}}">{{x.locality_name}}</li>
+                        </ul>
+                        <label for="locality_name">Search Locality</label>
+                    </div>
+
+                    @*<div class="input-field col s12">
+                        <i class="fa fa-folder-open prefix"></i>
+                        <input id="UpdateRWA_CHS_ID" type="text" class="validate">
+                        <label for="UpdateRWA_CHS_ID">RWA/CHS/Projects</label>
+                    </div>*@
+                    <div class="input-field col s12">
+                        <i class="fa fa-map-marker prefix"></i>
+                        <input id="UpdateLandmark1" type="text" class="validate">
+                        <label for="UpdateLandmark1">Landmark 1</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="fa fa-map-marker prefix"></i>
+                        <input id="UpdateLandmark2" type="text" class="validate">
+                        <label for="UpdateLandmark2">Landmark 2</label>
+                    </div>
+                    <div class="col s12 center-align">
+                        <a href="#!" class="btn-small wave-effect waves-light blue saveaddressedit" data-dismiss="modal">Update Address</a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="Updategovermentid" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Update Goverment ID</div>
+                </header>
+                <div class="row forstickybottom">
+                    <div class="col s12 input-field">
+                        <input type="text" id="updatedescription" required>
+                        <label for="updatedescription">Document Description</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <div>Government ID</div>
+                        <select class="browser-default border_none Government_IDs mt5" id="Government_IDs">
+                            <option ng-repeat="x in GovnTypeList" distid="{{x.doc_id}}" value="{{x.doc_id}}">{{x.doc_description}}</option>
+                        </select>
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="UpdateID_Issue_Date" required="" class="datepicker">
+                        <label for="UpdateID_Issue_Date">ID Issue Date</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="UpdateID_Validity_Date" class="datepicker" required="">
+                        <label for="UpdateID_Validity_Date">ID Validity Date</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="UpdateID_Number" required>
+                        <label for="UpdateID_Number">ID Number</label>
+                    </div>
+                    <div class="col s12">
+                        <div class="file-field input-field col s12">
+                            <div class="btn">
+                                <span>Change Image </span>
+                                <input type="file" accept="image/*" name="updateDocumentFrentside" id="updateDocumentFrentside">
+                            </div>
+                            <div class="file-path-wrapper">
+                                <input class="file-path validate" type="text" placeholder="Upload Image">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col s12 center-align stickybottom">
+                <a href="#!" class="btn wave-effect blue  d-block" id="UpdateGovernment_ID">Save</a>
+            </div>
+
+        </div>
+
+
+        <div id="UPdateCard" class="modal right-sheet">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Add Payment Card</div>
+                </header>
+                <div class="row">
+                    <div class="col s12 mt5px">
+                        <p class="c_light_black f17px">We accept</p>
+                        <div class="d-flex mb12">
+                            <div class="visacard" id="visacardUPDATE">   <img src="/workplace_resfile/images/transparent_img.png" @*src="https://gold.novabills.com/Areas/images/visalogo.gif"*@ height="40" width="40" class="vam bordered circle"></div>
+                            <div class="mastercard" id="mastercardUPDATE"><img src="/workplace_resfile/images/transparent_img.png" @*src="https://cdn.mos.cms.futurecdn.net/H3evjLMg9aGDBbaEw9EF2m-320-80.jpg"*@ height="40" width="40" class="vam bordered circle mlr8px-im"></div>
+                            <div class="rupaycard" id="rupaycardUPDATE">
+                                @*<img src="http://www.medianama.com/wp-content/uploads/rupay.jpg" height="40" width="40" class="vam bordered circle">*@
+                                <img src="~/workplace_resfile/images/transparent_img.png" height="40" width="40" class="vam bordered circle">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">person</i>
+                        <input id="CardHolderNameUPDATE" type="text" class="validate">
+                        <label for="accountholdername">Account Holder Name</label>
+                    </div>
+                    <div class="input-field col s12">
+                        <i class="fa fa-credit-card prefix"></i>
+                        <input type="number" id="CustomerCardNumberUPDATE" class="validate CardValidation" />
+                        <label for="cardnumber">Card Number</label>
+                    </div>
+                    <div class="col s12">
+                        Card Expiry
+                    </div>
+                    <div class="input-field col s6">
+                        <select clas="validatefield" id="CardSelectedMonthUPDATE">
+                            <option value="0">MM</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="11">12</option>
+                        </select>
+                    </div>
+                    <div class="input-field col s6">
+                        <select class="validatefield" id="CardSelectedYearUPDATE">
+                            <option value="0">YYYY</option>
+                            <option value="2019">2019</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                            <option value="2031">2031</option>
+                        </select>
+                    </div>
+                    <div class="col s12 center-align">
+                        <a href="#!" class="btn-small wave-effect blue UpdateCard">Update Card</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="modal bgfff" id="ModalForAlert">
+            <div class="modal-content padding10px">
+                <p class="c_black" id="DeleteMessage"></p>
+                <p class="right-align">
+                    <a href="#!" class="btn-flat c_blue modal-close confirmDelete">
+                        OK
+                    </a>
+                    <a href="#!" class="btn-flat c_blue modal-close">
+                        paymentaccounts
+                        Cancel
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="modal right-sheet white" id="Primary_Click">
+            <header class="pageheader    mb10px white bottomborder_ccc">
+                <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Primary</div>
+            </header>
+
+            <div class="row">
+                <div class="input-field col s12">
+                    <div class="crbox cr_iconleft">
+                        <input type="radio" name="fav_language">
+                        <div class="cr_content">
+                            <div class="ml10px">
+                                Yes
+                            </div>
+                        </div>
+                    </div>
+                    <div class="crbox cr_iconleft">
+                        <input type="radio" name="fav_language">
+                        <div class="cr_content">
+                            <div class="ml10px">
+                                No
+                            </div>
+                        </div>
+                    </div>
+                    <label class="active">Primary</label>
+                </div>
+            </div>
+        </div>
+
+
+
+        @*<div id="paymentaccounts" class="modal right-sheet">
+        </div>*@
+
+
+
+        <div id="ProfilePhotImages" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding ">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1"> Change Profile Picture </div>
+                </header>
+                <div class="row">
+                    <div class="col s12">
+                        <div class="grow1">
+                            <div class="f18px growme">Profile Picture</div>
+                            <a href="#!" class="c_blue waves-effect   padding5px" accept="image/*" id="ChangeProfilePic">
+                                <span class="Profiletext"> Confirm</span>
+                            </a>
+                        </div>
+                        <div class="center-align">
+                            <span class="fileuploadbtn">
+                                <img id="NewProfilePic" src="~/workplace_resfile/images/transparent_img.png" class="coversize materialboxed mauto circle radiusnone_with_materialboxed" height="200" width="200">
+                            </span>
+                        </div>
+                        <div class="col s12 bottomborder_ccc mtb8px"></div>
+                    </div>
+                    <div class="col s12">
+                        <div class="grow1">
+                            <div class="f18px growme">Cover Photo</div>
+                            <a href="#!" class="c_blue  waves-effect   padding5px fileuploadbtn" accept="image/*" id="ChangeCoverPhoto">
+                                <span class="Covertext">Confirm Save</span>
+                            </a>
+                        </div>
+                        <div class="center-align">
+                            <span class="fileuploadbtn bgccc brds5px">
+                                <img ng-src="{{UserEditProfile[0].banner}}" ng-if="UserEditProfile[0].banner!=''" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165" id="CoverPhotoImageUpdate">
+                                <img ng-src="~/workplace_resfile/images/transparent_img.png" ng-if="UserEditProfile[0].banner==''" alt_firstleter="{{UserEditProfile[0].full_name.trim().substring(0,1)}}" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165" id="CoverPhotoImageUpdate">
+                            </span>
+                        </div>
+                        <div class="col s12 bottomborder_ccc mtb8px"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="UpdateCoverImagess" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding ">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1">Cover Photo </div>
+                </header>
+                <div class="row">
+                    <div class="col s12">
+                        <div class="grow1">
+                            <div class="f18px growme">Cover Photo</div>
+                            <a href="#!" class="c_blue  waves-effect   padding5px fileuploadbtn" accept="image/*" id="ChangeCoverPhotos">
+                                <span class="Covertext"> Confirm Save</span>
+                            </a>
+                        </div>
+                        <div class="center-align">
+                            <span class="fileuploadbtn bgccc brds5px">
+                                <img src="/workplace_resfile/images/transparent_img.png" class="coversize materialboxed mauto  radiusnone_with_materialboxed vam w100" height="165" id="NewCoverPhots">
+                            </span>
+                        </div>
+                        <div class="col s12 bottomborder_ccc mtb8px"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col s12  padddingno" style="height:200px">
+            <div id="group_map" class="wh100"></div>
+        </div>
+        <div class="wh100" id="map_job">
+        </div>
+
+        <div class="bottom-sheet modal onselfDiscoaudio white mxhight90 height70" id="addMusic">
+            <div class="modal-content no-padding">
+                <div class="discolight"></div>
+                <div class="stickytop">
+                    <div class="padding10px white d-flex alignv borderbottom1pxed">
+                        <a href="#!" class="waves-effect box30px grey-text  mr5px circle modal-close bold4  point-flex  material-icons wave-light">close</a>
+                        <a href="#searchmusic" class="grey modal-trigger d-flex alignv lighten-4 brds20px padding10px bold grey-text text-darken-1 fg1" ng-click="AllSpinSearchedAudio()"><i class="fa fa-search mr10px"></i> Search Music  </a>
+                    </div>
+                </div>
+                <div class="relative z1 paddingbottom12">
+
+                    @*<div class="slideritem shadow_none_btn_all c_light_black_a mlr8px_a scrollsnap_c_a padding5pxtb activelink_all">
+                        <a href="#searchmusic_browse" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> <i class="material-icons vam f20px mr5px">format_list_bulleted</i>Browse</a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms>  Party Hits</a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> Marathi </a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> Indian Pop</a>
+                    </div>*@
+                    <ul class="tabs borderbottom1pxed">
+                        <li class="tab"><a href="#addmusic_uploads" class="active">Uploads</a></li>
+                        <li class="tab"><a href="#addmusic_media" class="MediaAnthem">Media</a></li>
+                    </ul>
+                    <div id="addmusic_media">
+                        <section class="paddinglr10px">
+                            <div class="f17px bold_ex mb5px" id="AddmusicMode" Mode="Spin"></div>
+                            <div class="mh50vh" name="mysonglist">
+                                <div class="d-flex padding5pxtb alignv borderbottom1pxed AddmusicMediaShowHide" role="loader">
+                                    <div class="box40px overflow-hidden mw40px brds5px mr10px grey lighten-4 animation_shining"></div>
+                                    <div class="fg1 overflow-hidden row mzero">
+                                        <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s12"></div>
+                                        <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s7"></div>
+                                    </div>
+                                    <div class="box30px overflow-hidden mw30px circle ml10px grey lighten-4 animation_shining"></div>
+
+                                </div>
+                                <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb AllSpinMediaAudio" ng-repeat="x in AllMediaAudio._MediaTrack" PageNo="{{x.PageNo}}" @*SearchID="{{AllSpinAudio.SearchID}}"*@>
+                                    <a href="#!" class="d-flex fg1 alignv  SelectAnthemSong" From="Media" AnthemTrackFeedID="{{x.TrackFeedID}}" Statustext="">
+                                        <img src="~/workplace_resfile/images/mp3_play_img.gif" ng-src="{{x.TrackPic}}" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                        <div class="fg1 ml10px">
+                                            <div class="c_black bold f15px text_ellipse1lines f15px">
+                                                {{x.TrackTitle}}
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" audio_reciever_self="{{x.MediaURL}}">
+                                        <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                        <div class="timeline_bar_self_play"></div>
+                                    </a>
+                                </div>
+
+
+                            </div>
+
+
+                        </section>
+                    </div>
+                    <div id="addmusic_uploads">
+                        <section class="paddinglr10px">
+                            <div class="f17px bold_ex mb5px" id="AddmusicMode" Mode="Spin"></div>
+                            <div class="mh50vh" name="mysonglist">
+                                <div class="d-flex padding5pxtb alignv borderbottom1pxed AddmusicUploaadsShowHide" role="loader">
+                                    <div class="box40px overflow-hidden mw40px brds5px mr10px grey lighten-4 animation_shining"></div>
+                                    <div class="fg1 overflow-hidden row mzero">
+                                        <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s12"></div>
+                                        <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s7"></div>
+                                    </div>
+                                    <div class="box30px overflow-hidden mw30px circle ml10px grey lighten-4 animation_shining"></div>
+
+                                </div>
+                                <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb AllSpinAudio" ng-repeat="x in AllSpinAudio._AllFeeds" PageNo="{{x.PageNo}}" SearchID="{{AllSpinAudio.SearchID}}">
+                                    <a href="#!" class="d-flex fg1 alignv SelectAnthemSong" From="Uploads" AnthemTrackFeedID="{{x.FeedID}}">
+                                        <img ng-src="{{x._FeedObjectFilePath[0].FeedObjectFilePath}}" ng-if="x._FeedObjectFilePath[0].FeedObjectType=='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                        <img src="~/workplace_resfile/images/mp3_play_img.gif" ng-if="x._FeedObjectFilePath[0].FeedObjectType!='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                        <div class="fg1 ml10px">
+                                            <div class="c_black bold f15px text_ellipse1lines f15px" dompx_prop="width" dompx_value="2" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip' && x.FeedText.trim()==''">
+                                                {{y.FileName}}
+                                            </div>
+                                            <div class="c_black bold f15px text_ellipse1lines f15px" dompx_prop="width" dompx_value="2" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip' && x.FeedText.trim()!=''">
+                                                {{x.FeedText}}
+                                            </div>
+                                            <div class="grey-text text-darken-2 f13px text_ellipse1lines"></div>
+                                        </div>
+                                    </a>
+
+                                    <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip'" audio_reciever_self="{{y.FeedObjectFilePath}}">
+                                        <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                        <div class="timeline_bar_self_play"></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                @*<div class="relative z1 paddingbottom12">
+
+                    <div class="slideritem shadow_none_btn_all c_light_black_a mlr8px_a scrollsnap_c_a padding5pxtb activelink_all">
+                        <a href="#searchmusic_browse" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> <i class="material-icons vam f20px mr5px">format_list_bulleted</i>Browse</a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms>  Party Hits</a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> Marathi </a>
+                        <a href="#searchmusic_tabs" class="f15px whitespace_nowrap d-flex alignv grey lighten-4 padding5px10px brds20px modal-trigger black-text bold" zms> Indian Pop</a>
+                    </div>
+                    <section class="paddinglr10px">
+                        <div class="f17px bold_ex mb5px">Popular</div>
+                        <div class="mh50vh" name="mysonglist">
+                            <div class="d-flex padding5pxtb alignv borderbottom1pxed" role="loader">
+                                <div class="box40px overflow-hidden mw40px brds5px mr10px grey lighten-4 animation_shining"></div>
+                                <div class="fg1 overflow-hidden row mzero">
+                                    <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s12"></div>
+                                    <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s7"></div>
+                                </div>
+                                <div class="box30px overflow-hidden mw30px circle ml10px grey lighten-4 animation_shining"></div>
+
+                            </div>
+                            <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb AllSpinAudio" ng-repeat="x in AllSpinAudio._MediaTrack" PageNo="{{x.PageNo}}">
+                                <a href="#!" class="d-flex fg1 alignv SelectAnthemSong" AnthemTrackFeedID="{{x.TrackFeedID}}" Statustext="{{x.TrackTitle}}">
+                                    <img ng-src="{{x._FeedObjectFilePath[0].FeedObjectFilePath}}" ng-if="x._FeedObjectFilePath[0].FeedObjectType=='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                    <img src="~/workplace_resfile/images/mp3_play_img.gif" ng-if="x._FeedObjectFilePath[0].FeedObjectType!='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                    <div class="fg1 ml10px">
+                                        <div class="c_black bold f15px text_ellipse1lines f15px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip' && x.TrackSnippet.trim()==''">
+                                            {{y.FileName}}
+                                        </div>
+                                        <div class="c_black bold f15px text_ellipse1lines f15px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip' && x.TrackSnippet.trim()!=''">
+                                            {{x.TrackSnippet}}
+                                        </div>
+                                        <div class="grey-text text-darken-2 f13px text_ellipse1lines"></div>
+                                    </div>
+                                </a>
+
+                                <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip'" audio_reciever_self="{{y.FeedObjectFilePath}}">
+                                    <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                    <div class="timeline_bar_self_play"></div>
+                                </a>
+                            </div>
+
+
+                        </div>
+
+
+                    </section>
+
+                </div>*@
+                <div class="modal white right-sheet absolute-im" id="searchmusic">
+                    <div class="d-flex alignv padding5px stickytop white">
+                        <div class="searchbar grey lighten-4 brds20px padding5pxtb search_friends_bar flex_dir_unset d-flex alignv  border_none">
+                            <input type="text" class="SearchAudioFile" placeholder="Search Music..." ng-model="SearchAudioFile" required="">
+                            <a href="#!" class="scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc"><i class="material-icons centerlize f15px ">search</i></a>
+                        </div>
+                        <a href="#!" class="paddinglr5px d-flex-im modal-close-is brds5px mlr5px bold linkactive textclear">Cancel</a>
+                    </div>
+                    <div class="padding5px" name="mysonglist">
+                        <div class="d-flex padding5pxtb alignv borderbottom1pxed" role="loader">
+                            <div class="box40px overflow-hidden mw40px brds5px mr10px grey lighten-4 animation_shining"></div>
+                            <div class="fg1 overflow-hidden row mzero">
+                                <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s12"></div>
+                                <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s7"></div>
+                            </div>
+                            <div class="box30px overflow-hidden mw30px circle ml10px grey lighten-4 animation_shining"></div>
+
+                        </div>
+                        <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb AllSpinSearchedAudio" ng-repeat="x in AllSpinSearchedAudio._MediaTrack | filter:SearchAudioFile" PageNo="{{x.PageNo}}">
+                            <a href="#!" class="d-flex fg1 alignv SelectAnthemSong" AnthemTrackFeedID="{{x.TrackFeedID}}" Statustext="{{x.TrackTitle}}">
+                                <img ng-src="{{x._FeedObjectFilePath[0].FeedObjectFilePath}}" ng-if="x._FeedObjectFilePath[0].FeedObjectType=='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                <img src="~/workplace_resfile/images/mp3_play_img.gif" ng-if="x._FeedObjectFilePath[0].FeedObjectType!='Photo'" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                <div class="fg1 ml10px">
+                                    <div class="c_black bold f15px text_ellipse1lines f15px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip'">{{y.FileName}}</div>
+                                    <div class="grey-text text-darken-2 f13px text_ellipse1lines"></div>
+                                </div>
+                            </a>
+
+                            <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" ng-repeat="y in x._FeedObjectFilePath" ng-if="y.FeedObjectType=='Audio Clip'" audio_reciever_self="{{y.FeedObjectFilePath}}">
+                                <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                <div class="timeline_bar_self_play"></div>
+                            </a>
+                        </div>
+                        @*<div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb">
+                            <a href="#!" class="d-flex fg1 alignv">
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                <div class="fg1 ml10px">
+                                    <div class="c_black bold f15px text_ellipse1lines f15px">Tanaji theme</div>
+                                    <div class="grey-text text-darken-2 f13px text_ellipse1lines">Haridas Shinde</div>
+                                </div>
+                            </a>
+                            <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" audio_reciever_self="/workplace_resfile/ddlj.mp3">
+                                <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                <div class="timeline_bar_self_play"></div>
+                            </a>
+                        </div>*@
+
+                    </div>
+                </div>
+                <div class="modal white right-sheet absolute-im open" id="searchmusic_browse">
+                    <div class="d-flex alignv padding5px stickytop white">
+                        <a href="#!" class="box30px mw30px modal-close-is grey-text text-darken-1 circle mr10px material-icons bold point-flex waves-effect"> chevron_left</a>
+                        <div class="fg1 bold f15px">Brose All Categories</div>
+                    </div>
+                    <div class="padding5px" role="cat_list">
+                        <a href="#!" class="padding10px d-block borderbottom1pxed bold4 black-text waves-effect">Marathi</a><a href="#!" class="padding10px d-block borderbottom1pxed bold4 black-text waves-effect">Marathi</a><a href="#!" class="padding10px d-block borderbottom1pxed bold4 black-text waves-effect">Marathi</a>
+                    </div>
+
+                </div>
+                <div class="modal white right-sheet absolute-im open" id="searchmusic_tabs">
+                    <div class="d-flex alignv padding5px stickytop white">
+                        <a href="#!" class="box30px mw30px modal-close-is grey-text text-darken-1 circle mr10px material-icons bold point-flex waves-effect"> chevron_left</a>
+                        <div class="fg1 bold f15px">Party Songs</div>
+                    </div>
+                    <div class="padding5px" name="mysonglist">
+                        <div class="d-flex padding5pxtb alignv borderbottom1pxed" role="loader">
+                            <div class="box40px overflow-hidden mw40px brds5px mr10px grey lighten-4 animation_shining"></div>
+                            <div class="fg1 overflow-hidden row mzero">
+                                <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s12"></div>
+                                <div class="grey lighten-4 animation_shining brds20px padding5px mb5px col s7"></div>
+                            </div>
+                            <div class="box30px overflow-hidden mw30px circle ml10px grey lighten-4 animation_shining"></div>
+
+                        </div>
+                        <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb">
+                            <a href="#selectaudio_duration" class="d-flex fg1 alignv modal-trigger">
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                <div class="fg1 ml10px">
+                                    <div class="c_black bold f15px text_ellipse1lines f15px">Tanaji theme</div>
+                                    <div class="grey-text text-darken-2 f13px text_ellipse1lines">Haridas Shinde</div>
+                                </div>
+                            </a>
+                            <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" audio_reciever_self="/workplace_resfile/ddlj.mp3">
+                                <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                <div class="timeline_bar_self_play"></div>
+                            </a>
+                        </div>
+                        <div class="d-flex alignv fg1 borderbottom1pxed padding5pxtb">
+                            <a href="#!" class="d-flex fg1 alignv">
+                                <img src="/workplace_resfile/images/audio_player_img.jpg" height="40" width="40" class="brds5px mw40px mr10px vam coversize">
+                                <div class="fg1 ml10px">
+                                    <div class="c_black bold f15px text_ellipse1lines f15px">Tanaji theme</div>
+                                    <div class="grey-text text-darken-2 f13px text_ellipse1lines">Haridas Shinde</div>
+                                </div>
+                            </a>
+                            <a href="#!" class="relative circle point-flex ml10px overflow-hidden grey lighten-3 box30px mw30px" audio_reciever_self="/workplace_resfile/ddlj.mp3">
+                                <i class="fa fa-play grey-text text-darken-4 vam songmode_icon"></i>
+                                <div class="timeline_bar_self_play"></div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @Html.Partial("_NearByPlacePopup")
+        @Html.Partial("_PaymentSections")
+        @Html.Partial("_AddGovernmentIssuedID")
+        @Html.Partial("_EditUserDetailsPopUps")
+
+
+        @*<div class="row AppendPartial" PageName="_PaymentSections">
+
+        </div>*@
+
+
+    </div>
+            <div id="CreateGrapevinePage">
+
+            </div>
+            @*<div id="NearByPlacePopup"></div>*@
+            @*@Html.Partial("_NearByPlacePopup")*@
+</body>
+</html>
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+<script src="~/Scripts/angular-route.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="../workplace_resfile/js/workplace_js.js"></script>
+<script src="https://requirejs.org/docs/release/2.3.5/minified/require.js"></script>
+<script src="~/workplace_resfile/js/FacebookSDK.js"></script>
+<script src="~/workplace_resfile/js/FacebookLogin.js"></script>
+<script src="~/workplace_resfile/js/MapPlace.js"></script>
+<script src="~/workplace_resfile/js/Edit_User_Profile.js"></script>
+@*<script src="~/workplace_resfile/js/EditProfileBankDetails.js"></script>*@
+<script src="~/workplace_resfile/js/PaymentSection.js"></script>
+@*<script src="~/workplace_resfile/js/CreateGrapevinePage.js"></script>*@
+<script src="~/workplace_resfile/js/EditUserDetailsPopUp.js"></script>
+<script src="~/workplace_resfile/js/ProfileDetailedAddress.js"></script>
+<script src="~/workplace_resfile/js/AddGovernmentIssuedID.js"></script>
+<script src="~/workplace_resfile/js/AddProfileFeaturedImages.js"></script>
+<script src="~/workplace_resfile/js/CustomList.js"></script>
+<script src="~/workplace_resfile/js/AddUserHealthDetail.js"></script>

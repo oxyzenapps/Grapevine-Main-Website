@@ -1,0 +1,388 @@
+﻿<div ng-controller="AddCompanyContact" id="CompanyContactContainer">
+    <div class="modal right-sheet" id="hisab-kitab-AddNew-Contact">
+        <div id="add-contact">
+            <div class="mb10px white stickytop">
+                <div class="d-flex alignv stickytop borderbottom1pxed padding10px">
+                    <a href="#!" class="box30px mr10px  shadow_softele mw35px brds5px waves-effect white point-flex modal-close GetBookingDetails" zms=""><i class="material-icons">chevron_left</i></a>
+                    <div class="fg1 ml10px  f15px text_ellipse1lines bold">Add Contact/Company</div>
+                </div>
+                <ul class="tabs  borderbottom1pxed" id="ContactCompanytabs">
+                    <li class="tab col s3"><a class="active" href="#a_contact">Contact</a></li>
+                    <li class="tab col s3"><a href="#a_company" class="GetAllCompany" types="@Model.FromType">Company</a></li>
+                </ul>
+            </div>
+            <div id="a_contact" class="">
+                <div class="row">
+                    <div class="col s12  HideClassContactSearch">
+                        <div class="searchbar flex_dir_unset brds30px  mb20px relative   padding5pxtb  border_none grey lighten-3">
+                            <input type="text" placeholder="Search with Name/Email/Number" class="filterChatclearHishavKitab" id="AddcompanyContacts" data-list-target="AddNewConatct" required>
+                            <a href="#!" class="box20px mw20px showonvalid textclear  circle waves-effect ml5px c_nat_black">
+                                <i class="material-icons  box20px point-flex f15px point-flex">close</i>
+                            </a>
+                            <a href="#!" class="box35px mw35px invalid_disable wh100  circle waves-effect point-flex blue-text ml5px filterChatclearHishavKitab">
+                                <i class="material-icons">search</i>
+                            </a>
+                            <div class="collection bgfff z-depth-1" data-list="AddNewConatct">
+                                <a ng-repeat="x in ChatParticipantListHisabKitab._Feed_Channel_List" FeedChannelLogo="{{x.FeedChannelLogo}}" PageNo="{{x.PageNo}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelGroupID="{{x.FeedChannelParticipantGroupID}}" FeedChannelID="{{x.FeedChannel_ID}}" FeedChannelTitle="{{x.FeedChannelTitle}}" Phone="{{x.Phone}}" Email="{{x.Email}}" lastPostedon="{{x.lastPostedon}}" types="@Model.FromType" class="c_black d-flex alignv   data-list-item collection-item black-text text-darken-5 SelectionpartmainToHishavKitab padding10px" data-list-target="AddNewConatct">
+                                    <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40" class="circle coversize border1pxf1">
+                                    <div class="fg1 ml10px">
+                                        <div class="f15px  c_black bold"> {{x.FeedChannelTitle}}</div>
+                                        <div class="f13px  grey-text text-darken-1 bold4"> {{x.Phone}}</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col s12">
+                        <div class="white z-depth-1 padding10px mb10px">
+                            <div class="d-flex alignv input-field ">
+                                <label class="active">Photo and Name </label>
+                                <div class="mr10px">
+                                    <div class="fileuploadbtn w100   grey-text text-darken-1 brds10px waves-effect waves-light-white">
+                                        <div class="absolute hide topright0px  padding2px "><i class="material-icons box20px circle point-flex bg_tran_black_light white-text f12px">edit</i></div>
+                                        <img ng-src="{{ProfileDetails.Logo}}" alt_firstleter="{{ProfileDetails.Title.trim().substring(0,1)}}" id="AddnewContactImages" class="coversize w100 brds10px  mce_altimgclear vam   box40px mw40px">
+                                        <input type="file" id="AddnewContactImages" accept="image/*">
+                                    </div>
+                                </div>
+                                @*<div class="input-field">
+                                        <select>
+                                            <option value="" disabled selected>Choose your Gender</option>
+                                            <option>Male</option>
+                                            <option>Female</option>
+                                            <option>Other</option>
+                                        </select>
+                                        <label>Gender</label>
+                                    </div>*@
+                                <div class="fg1 d-flex alignv mt10px">
+                                    <input type="text" class="relative z1 shadow_none" id="AddNewContactName" value="{{ProfileDetails.Title}}" placeholder="Enter Name " required>
+                                </div>
+                            </div>
+                            <div class="input-field">
+                                <input type="text" class="relative z1 shadow_none" id="AddNewContactemail" value="{{ProfileDetails.Email}}" required="">
+                                <label class="d-flex-inline alignv"><i class="material-icons f20px grey-text text-darken-1 mr10px">mail</i>Email</label>
+                            </div>
+                            <div class="input-field">
+                                <input type="number" class="relative z1 shadow_none" id="AddContactMobileNumber" value="{{ProfileDetails.Mobile}}" required="">
+                                <label class="d-flex-inline alignv"><i class="material-icons f20px grey-text text-darken-1 mr10px">call</i>Phone Number</label>
+                            </div>
+                            <div class="input-field">
+                                <input type="text" class="relative z1 datepicker shadow_none" id="AddContactDateofBirth" value="{{ProfileDetails.dob}}" required="">
+                                <label class="d-flex-inline alignv"><i class="material-icons f20px grey-text text-darken-1 mr10px"></i>DOB</label>
+                            </div>
+                            @*<div class="input-field">
+                                    <input type="text" class="relative datepicker z1 shadow_none" id="AddContactAnnivDate" value="{{ProfileDetails.doa}}" required>
+                                    <label class="d-flex-inline alignv"><i class="material-icons f20px grey-text text-darken-1 mr10px"></i>Anniversary Date</label>
+                                </div>*@
+                            <a href="#!" class="btn brds5px blue d-block shadow_none waves-effect waves-light AddNewContact" FeedChannelID="{{ProfileDetails.FeedChannelID}}" Applicant_ID="{{ProfileDetails.Applicant_ID}}">Save</a>
+                        </div>
+                        <div class="white z-depth-1  mb10px bottomborder_ccc" singleonoff>
+                            <div class="bottomborder_ccc overflow_hidden" tg_on_off>
+                                <a href="#!" class="d-flex alignv fc_inherit tg_on_off singleonoff borderbottom1pxed bold padding10px">
+                                    <div class="fg1">Addresses </div>
+                                    <i class="material-icons on_drp_switch">expand_more</i>
+                                </a>
+                                <div class="upwardeffect off_switch bordertop1pxed">
+                                    <div class="mx50vh overflow_auto">
+                                        <div class="paddinglr10px  white borderbottom1pxed" ng-repeat="x in ProfileDetails.AllAddress" ContactAddressID="{{x.ContactAddressID}}" AddressNickName="{{x.AddressNickName}}" ContactAddressType="{{x.ContactAddressType}}" FeedChannelParticiapntTypeID="{{x.FeedChannelParticiapntTypeID}}" AddresString="{{x.FlatUnitNo}} {{x.BuildingName}},{{x.AddressLine1}} ,{{x.AddressLine2}} {{x.PinCode}} {{x.Landmark1}} {{x.Landmark2}} {{x.Locality}} {{x.City}}">
+                                            <a href="#addresschangeoption-{{x.ContactAddressID}}" class="row dropdown-trigger c_light_black pull-right waves-effect waves-circle waves-light-white"><i class="material-icons vam fz_inherit">more_vert</i></a>
+                                            <ul id='addresschangeoption-{{x.ContactAddressID}}' class='dropdown-content wfc' ng-if="x.FeedChannelParticiapntTypeID=='1'">
+                                                <li><a href="#!" class="d-flex alignv  black-text f16px EditAddress" dompx_prop="font-size" dompx_value="25" ContactAddressID="{{x.ContactAddressID}}"><i class="material-icons blue-text f20px mzero fz_inherit">edit</i> Edit</a></li>
+                                                <li><a href="#!" class="d-flex alignv  black-text f16px DeleteAddress" dompx_prop="font-size" dompx_value="25" ContactAddressID="{{x.ContactAddressID}}"><i class="material-icons red-text f20px mzero fz_inherit">delete</i> Delete</a></li>
+                                            </ul>
+                                            <div class="black-text" dompx_prop="padding-top,padding-bottom,font-size" dompx_value="36,36,25.78">
+                                                <div class="bold">{{x.AddressNickName}}<small class="mlr4px grey padding5px brds5px grey-text text-darken-1 lighten-4">{{x.ContactAddressType}}</small></div>
+                                                <div class="fz_inherit">
+                                                    {{x.FlatUnitNo}} {{x.BuildingName}},{{x.AddressLine1}} ,{{x.AddressLine2}} {{x.PinCode}} {{x.Landmark1}} {{x.Landmark2}} {{x.Locality}} {{x.City}} {{x.PinCode}} {{x.State_Name}}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    @*<div class="row mb-10">
+                                            <div class="col s12" ng-repeat="x in ProfileDetails.AllAddress">
+                                                <div class="bold ng-binding AddressNickName">{{x.AddressNickName}}<small class="mlr4px grey padding5px brds5px grey-text text-darken-1 lighten-4 ng-binding ContactAddressType">{{x.ContactAddressType}}</small></div>
+                                                <a href="#!" class="clr-blk" ContactAddressID="{{x.ContactAddressID}}">{{x.FlatUnitNo}}  {{x.BuildingName}},{{x.AddressLine1}},{{x.AddressLine2}} ,{{x.Landmark1}},{{x.Landmark2}},{{x.Locality}},{{x.City}},{{x.PinCode}},{{x.PinCode}},{{x.State_Name}}</a>
+                                            </div>
+                                        </div>*@
+                                    <div class="padding5px10px">
+                                        <a href="#addnewaddress" class="modal-trigger btn brds5px blue d-block shadow_none waves-effect waves-light Hk_New_Add" ng-if="ProfileDetails.FeedChannelID>'0'" FeedChannelID="{{ProfileDetails.FeedChannelID}}" Applicant_ID="{{ProfileDetails.Applicant_ID}}"><i class="material-icons mr10px">add</i> New Address</a>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="bottomborder_ccc overflow_hidden" tg_on_off>
+                                <a href="#!" class="d-flex alignv fc_inherit tg_on_off singleonoff borderbottom1pxed bold padding10px">
+                                    <div class="fg1">IDs </div>
+                                    <i class="material-icons on_drp_switch">expand_more</i>
+                                </a>
+                                <div class="upwardeffect off_switch bordertop1pxed mx50vh overflow_auto  padding5px grey lighten-4 ">
+
+                                    <div class="white mb5px new-entry-crd-cover" ng-repeat="x in ProfileDetails._GovermentDocument">
+                                        <div class="d-flex alignv borderbottom1pxed padding5px">
+                                            <div class="f15px bold4 fg1">
+                                                {{x.description}}
+                                            </div>
+                                            <a href="#!" class="box25px point-flex mw25px  waves-effect circle ml5px EditGovermentId" Government_ID="{{x.Government_ID}}"><i class="material-icons f20px">edit</i></a>
+                                            <a href="#!" class="box25px point-flex mw25px red-text waves-effect circle ml5px DeleteGovermentId" Government_ID="{{x.Government_ID}}"><i class="material-icons f20px">delete</i></a>
+                                        </div>
+                                        <div class="padding5px">
+                                            <div class="d-flex">
+                                                <img ng-src="{{x.doc_image}}" class="vam brds5px box60px mw60px  padding2px border1pxccc   materialboxed coversize mr10px">
+                                                <div class="fg1">
+                                                    <div class="d-flex alignv bold4 grey-text text-darken-2 f13px ">
+                                                        <div class="fg1">  ID Number</div>
+                                                        <div>  {{x.ID_Number}} </div>
+                                                    </div>
+
+                                                    <div class="d-flex alignv bold4 grey-text text-darken-2 f13px ">
+                                                        <div class="fg1"> Issued on </div>
+                                                        <div class="bold">{{x.ID_Issue_Date}}</div>
+                                                    </div>
+                                                    <div class="d-flex alignv bold4 grey-text text-darken-2 f13px ">
+                                                        <div class="fg1"> Expiry On </div>
+                                                        <div>{{x.ID_Validity_Date}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="padding5px10px">
+                                        <a href="#addgovermentid" class="modal-trigger btn brds5px blue d-block shadow_none waves-effect waves-light  AddNewGovId" ng-if="ProfileDetails.FeedChannelID>'0'" FeedChannelID="{{ProfileDetails.FeedChannelID}}" Applicant_ID="{{ProfileDetails.Applicant_ID}}"><i class="material-icons mr10px">add</i> New ID</a>
+
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="new-entry-crd-cover pb-5 pt-0 hisab-kitab-account-settings-hd-nd-gp-itmes-cover">
+                        <div class="row">
+                            <div class="col c-info-img-col s3">
+                                <img class="w-100 c-info-img" ng-src="{{ProfileDetails.Logo}}" height="50" width="50" alt_firstleter="{{ProfileDetails.Title.trim().substring(0,1)}}" id="AddImagesFiles" />
+                                <div>
+                                    <input type="file" id="AddnewContactImages" />
+                                    <i class="material-icons">add</i>
+                                </div>
+                            </div>
+                            <div class="col s9">
+                                <div class="input-field input-cus-2 relative mb-5 mt-5">
+                                    <i class="material-icons prefix">account_circle</i>
+                                    <input id="AddNewContactName" type="text" class="validate z1" value="{{ProfileDetails.Title}}" required>
+                                    <label for="AddNewContactName">Name</label>
+                                </div>
+                                <div class="input-field input-cus-2 relative mb-5 mt-5">
+                                    <i class="material-icons prefix">email</i>
+                                    <input id="AddNewContactemail" type="text" class="validate z1" value="{{ProfileDetails.Email}}" required>
+                                    <label for="AddNewContactemail">Email</label>
+                                </div>
+                                <div class="input-field input-cus-2 relative mb-5 mt-5">
+                                    <i class="material-icons prefix">phone</i>
+                                    <input type="text" class="validate z1" id="AddContactMobileNumber" value="{{ProfileDetails.Mobile}}" required>
+                                    <label for="icon_prefix">Mobile</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+                @*<div class="row">
+                        <div class="col s12">
+                            <p class="right-align mb-0 mt-5">
+                                <a href="#!" class="btn sm-btn-2 modal-trigger AddNewContact" FeedChannelID="{{ProfileDetails.FeedChannelID}}" Applicant_ID="{{ProfileDetails.Applicant_ID}}">Save</a>
+                            </p>
+                        </div>
+                    </div>*@
+
+
+            </div>
+            <div id="a_company">
+                <div class="row">
+                    <div class="col s12">
+                        <div class="d-flex brds10px white lighten-5 mtb10px overflow_hidden addNewActivityStatusbox">
+                            <input type="text" class="browser-default  nobg border_none outline_none padding10px5px  mlr10px fg1 stsname SearchCompanyName" placeholder="Search Company" required="">
+                            <a href="#!" class="textclear alignv_s grey-text  text-darken-1   showonvalid"><i class="material-icons  f15px mr5px box20px mw20px  point-flex circle waves-effect">close</i></a>
+                            <a href="#!" class="padding5px10px d-flex-inline waves-light alignv  white-text  waves-effect waves-light blue addNewActivityStatus OpenAddConmpany" ststyeid="1"><i class="material-icons  f15px mr10px">add</i><div class="mr10px">Add</div> </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s12 white paddinglr5px-im">
+                        <div class="d-flex alignv borderbottom1pxed padding10px" ng-repeat="x in CompanyProfiledetails.CompanyListing">
+                            <a href="#!" class="d-flex alignv waves-effect fc_inherit CompanyDetailsBtn fg1" ContactID="{{x.Applicant_ID}}" Company_ID="{{x.Company_ID}}" feedchannelid="{{x.PageFeedChannelID}}">
+                                <img ng-src="{{x.CompanyLogo}}" class="box30px white mw30px mr10px circle SelectionpartmainToHishavKitab" alt_firstleter="{{x.name.trim().substring(0,1)}}" feedchannellogo="{{x.PageLogo}}" pageno="0" participanttypeid="15" feedchannelgroupid="{{x.Applicant_ID}}" feedchannelid="{{x.PageFeedChannelID}}" feedchanneltitle="{{x.name}}" phone="" email="" lastpostedon="">
+                                <div class="fg1 SelectionpartmainToHishavKitab" feedchannellogo="{{x.PageLogo}}" pageno="0" participanttypeid="15" feedchannelgroupid="{{x.Applicant_ID}}" feedchannelid="{{x.PageFeedChannelID}}" feedchanneltitle="{{x.name}}" phone="" email="" lastpostedon="">
+                                    <div class="f15px">
+                                        {{x.name}}
+                                    </div>
+                                </div>
+                            </a>
+                            @*<a class="box30px mw30px f20px  ml5px point-flex  circle blue-text  waves-effect  material-icons hide Link_buttoncode" Company_ID="{{x.Company_ID}}">link</a>*@
+                            <a class="box30px mw30px f20px ml5px oth-ico-bck-btn point-flex blue-text  waves-effect  material-icons Get_CompanyID" PageFeedChannelID="{{x.PageFeedChannelID}}" value="{{x.Company_ID}}" Link="/web/ProfileCompany?FeedChannelID={{x.PageFeedChannelID}}&PopType=company_profiledetail" ContactID="{{x.Applicant_ID}}" Company_ID="{{x.Company_ID}}" ng-if="x.CanEdit=='1'">edit</a>
+                            <a class="box30px mw30px f20px ml5px oth-ico-bck-btn point-flex red-text  waves-effect  material-icons delete_buttoncode" PageFeedChannelID="{{x.PageFeedChannelID}}" value="{{x.Company_ID}}" ContactID="{{x.Applicant_ID}}" CanEdit="{{x.CanEdit}}" ng-if="x.CanEdit=='1'">delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+
+    <div id="addgovermentid" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Goverment ID</div>
+            </header>
+            <div class="row forstickybottom">
+                <div class="col s12 input-field">
+                    <input type="text" id="description" required="">
+                    <label for="description">Document Description</label>
+                </div>
+                <div class="col s12 input-field">
+                    <div>Select Document Type</div>
+                    <select class="browser-default border_none Government_IDs mt5" id="Government_ID"></select>
+                </div>
+                <div class="col s12 input-field">
+                    <input type="text" id="ID_Issue_Date" required="" class="datepicker">
+                    <label for="ID_Issue_Date">ID Issue Date</label>
+                </div>
+                <div class="col s12 input-field">
+                    <input type="text" id="ID_Validity_Date" class="datepicker" required="">
+                    <label for="ID_Validity_Date">ID Validity Date</label>
+                </div>
+                <div class="col s12 input-field">
+                    <input type="text" id="ID_Number" required>
+                    <label for="ID_Number">Document Number</label>
+                </div>
+                <div class="file-field input-field col s12">
+                    <div class="btn">
+                        <span>Upload Image Frent Side </span>
+                        <input type="file" name="DocumentFrentside" id="DocumentFrentside">
+                    </div>
+                    <div class="file-path-wrapper">
+                        <input class="file-path validate" type="text" placeholder="Upload Image">
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 center-align stickybottom">
+                <a href="#!" class="btn wave-effect blue  d-block" id="SaveGovermentDocument">Save</a>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="addnewaddress">
+        <header class="d-flex alignv white borderbottom1pxed stickytop" dompx_prop="height,font-size" dompx_value="8.4,24">
+            <a href="#!" class="material-icons  circle waves-effect point-flex waves-light-white modal-close   black-text   modal-close" dompx_prop="height,width,min-width" dompx_value="10,10,10">arrow_back</a>
+            <div class="fg1 black-text bold  ml5px   fz_inherit">Add a new Addresses</div>
+        </header>
+        <div class="row mb0-im mt5">
+            <div class="col s12">
+                <select class="browser-default  outline_none" id="SelectAddressType">
+                    <option value="0">Select  Address Type </option>
+                    <option value="{{x.ContactAddressTypeID}}" ng-repeat="x in CityContact._AddressType">{{x.ContactAddressType}}</option>
+                </select>
+
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <input id="AddressNickName" type="text" class="validate" value="My Home" required>
+                    <label for="AddressNickName">Address NickName <sup>*</sup></label>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <input id="City" type="text" class="validate  shadow_none" data-list-target="CityNames" required>
+                    <label for="City">Select Locality,City </label>
+                    <div class="collection   bgfff z-depth-1" data-list="CityNames">
+
+                        <a href="#!" class="data-list-item collection-item black-text text-darken-5 setCityId" ng-repeat="x in CityContact._City" district_id="{{x.district_id}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}}</a>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <textarea id="FlatUnitNoBuildingName" class="materialize-textarea validate"></textarea>
+                    <label for="FlatUnitNoBuildingName">Flat No/Unit No   <sup>*</sup></label>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="d-flex alignv">
+                    <div class="input-field fg1">
+                        <input id="RWA_Society" type="text" class="validate shadow_none invalid GetSocietyName" data-list-target="rhwlist" required="">
+                        <label for="RWA_Society" class="">Your Apartment Complex, Society, RWA </label>
+                        <div class="collection bgfff z-depth-1 AllSociety" data-list="rhwlist">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 OpenMap">
+                <div class="c_light_black f13px"> Map Location </div>
+                <div class="height120px W100 mt5" id="LocationShowMap">
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <textarea id="address1" type="text" class="validate materialize-textarea" required style="height:56px;"></textarea>
+                    <label for="address1">Address Line 1  <sup>*</sup></label>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <textarea id="address2" class="materialize-textarea validate" style="height:56px;"></textarea>
+                    <label for="address2">Address Line 2   <sup>*</sup></label>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <input id="pincode" type="number" class="validate" required>
+                    <label for="pincode">Pincode <sup>*</sup></label>
+                </div>
+            </div>
+            <div class="col s12 hide">
+                <div class="input-field ">
+                    <select id="CityLocality" class="browser-default">
+                        <option value="0" selected>Select  Locality </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <input id="landmark1" type="text" class="validate" required>
+                    <label for="landmark1">Landmark1 (Optional)</label>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="input-field ">
+                    <input id="landmark2" type="text" class="validate" required>
+                    <label for="landmark2">Landmark1 (Optional)</label>
+                </div>
+            </div>
+            <div class="col s12 stickybottom paddingtb10px white bordertop1pxed">
+                <a href="#!" class="btn btn_smt blue d-block  btn-small bold darken-5 waves-effect SaveAddress modal-close" id="AddNewAddress">Save </a>
+
+            </div>
+        </div>
+    </div>
+    <div id="Del_Current_Address" class="modal center-sheet">
+        <div class="modal-content">
+            <div class="f17px c_black d-flex-im alignv">
+                <i class="material-icons mr12px c_light_balck">delete</i>
+                <div>Delete ?</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect  btn-flat">Cancel</a>
+            <a href="#!" class="modal-close waves-effect   btn-flat blue-text DelCurrentAddress">Yes</a>
+        </div>
+    </div>
+
+
+</div>

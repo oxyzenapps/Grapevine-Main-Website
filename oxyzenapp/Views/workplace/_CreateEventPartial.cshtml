@@ -1,0 +1,139 @@
+﻿<div class="col s12 padddingno">
+    <div class="relative fileuploadbtn">
+
+        <img id="EventImage" src="https://www.pngitem.com/pimgs/m/344-3442039_blank-white-image-50-kb-hd-png-download.png" height="170" class="w100 coversize vam">
+        <a class="blackscreen_overlay c_white d-flex justc alignv">
+            <span class="paddding5px12px border1pxfff brds5px">
+                <i class="material-icons vam">add_photo_alternate</i> Add Photo
+            </span>
+
+        </a>
+        <input type="file" accept="image/*" id="EventFiles">
+    </div>
+
+</div>
+
+<div class="col s12 bgfff">
+    <div class="row mb0">
+
+
+        <div class="input-field col s4 offset-s8">
+            <select class="browser-default" id="Attendees">
+                <option value="0">Public</option>
+                <option value="1">Private</option>
+            </select>
+        </div>
+        <div class="input-field col s12">
+
+            <input placeholder="Event name" id="EventName" type="text">
+
+        </div>
+
+        <div class="input-field col s7">
+            <i class="material-icons prefix">watch_later</i>
+            <input value="Today" placeholder="Start Date" id="EventStartDate" type="text" class="datepicker">
+        </div>
+        <div class="input-field col s5">
+
+            <input value="3:00 AM" placeholder="Start Time" id="EventStartTime" type="text" class="timepicker">
+
+        </div>
+        <div class="input-field col s7">
+            <i class="material-icons prefix"></i>
+            <input placeholder="End Date" type="text" id="EventEndDate" class="datepicker">
+
+        </div>
+        <div class="input-field col s5">
+
+            <input placeholder="End Time" type="text" id="EventEndTime" class="timepicker">
+
+        </div>
+        <div class="input-field col s12 OpenLocation">
+            <i class="material-icons prefix">room</i>
+            <input disabled value="" class="borderstylesolid_bottom" id="EventLocation"  placeholder="Location" type="text">
+
+        </div>
+        <div class="input-field col s12">
+            <i class="material-icons prefix c_black">mode_edit</i>
+            <textarea id="EventDescription" class="materialize-textarea" placeholder="Detail"></textarea>
+
+        </div>
+        <div class="input-field col s12">
+            <i class="material-icons prefix c_black">receipt</i>
+            <textarea id="TicketLink" class="materialize-textarea" placeholder="Ticket Link"></textarea>
+
+        </div>
+        <div class="input-field col s12 modal-trigger SelectCoHosts" data-target="CoHostsFriends">
+            <i class="material-icons prefix">supervisor_account</i>
+            <input class="borderstylesolid_bottom SelectedCoHosts" id="SelectedCoHosts" placeholder="Co-hosts" type="text">
+
+        </div>
+        <div class="input-field col s12 d-none" id="EventPassWordDiv">
+            <i class="material-icons prefix">vpn_key</i>
+            <input class="borderstylesolid_bottom" id="EventPassword" placeholder="Password" type="password">
+
+        </div>
+        <div class="input-field col s12">
+
+
+            <div class="switch">
+                <label class="d-flex alignv">
+                    <i class="material-icons f25px mr8px c_black">email</i>
+                    <span class="fg1 f15px c_black fg1 ml8px"> Guests can invite friends</span>
+                    <input type="checkbox" id="GuestCanInvite">
+                    <span class="lever"></span>
+
+                </label>
+            </div>
+        </div>
+        <div class="input-field col s12">
+
+
+            <div class="switch">
+                <label class="d-flex alignv">
+                    <i class="material-icons f25px mr8px c_black">supervisor_account</i>
+                    
+                    <span class="fg1 f15px c_black fg1 ml8px">Only admins can post to event wall</span>
+                    <input type="checkbox" id="AdminsCanPost">
+                    <span class="lever"></span>
+
+                </label>
+            </div>
+        </div>
+        <div class="input-field col s12">
+
+
+            <div class="switch">
+                <label class="d-flex alignv">
+                    <i class="material-icons f25px mr8px c_black">message</i>
+                    <span class="fg1 f15px c_black fg1 ml8px">Post must be approved by admin</span>
+                    <input type="checkbox" id="PostApprovedByAdmin">
+                    <span class="lever"></span>
+
+                </label>
+            </div>
+        </div>
+        @*<div class="input-field col s12">
+
+
+            <div class="switch">
+                <label class="d-flex alignv">
+
+                    <img class="create-evnt-ico f25px mr8px" src="~/workplace_resfile/images/svg/megaphone.svg" />
+                    <span class="fg1 f15px c_black fg1 ml8px">Promote event after it has been created</span>
+                    <input type="checkbox" id="PromoteEvent">
+                    <span class="lever"></span>
+
+                </label>
+            </div>
+        </div>*@
+
+
+    </div>
+
+
+</div>
+<div class="col s12 stickybottom z-depth-1 bgfff">
+    <a href="#!" id="CreateEvent" class="btn blue btn_smt mtb10px d-block">Create</a>
+
+</div>

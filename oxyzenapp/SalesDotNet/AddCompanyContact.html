@@ -1,0 +1,94 @@
+﻿<img src="/SalesDotNet/images/contactus.png" class="fixed w100 filter_grysc  bottomleft0px          upwardeffect opacity_p1" >
+<div class="d-flex flex_col wh100 bg_tran_white">
+<div class="row mb0-im relative z5 paddingtb10px fg1 w100 overflow_auto">
+<div class="col s12 l6 offset-l3 ">
+ 
+    <form name="CompanyContactForm" class="rightsideeffect">
+         
+            <div class="mb20px">
+                <div class="f12px">Channel Partner </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Channel Partner </div>
+
+                    <div class="point-flex ml10px">
+                        <i class="material-icons {{AgencyList.Loading? 'orange-text fa-spin' : 'green-text'}}">{{AgencyList.Loading?'rotate_right':'expand_more'}} </i>
+                    </div>
+                    <input type="text" ng-change="OnCompanyChange({CompanyFeedChannelID:CompanyContactFormObj.CompanyFeedChannelID})" selectbox_selected="{{CompanyContactFormObj.CompanyContactFormChannelPartner}}" name="CompanyContactFormEntityType" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="CompanyContactFormChannelPartner" ng-model="CompanyContactFormObj.CompanyFeedChannelID">
+                    <div select-agency-directive inpid="#CompanyContactFormChannelPartner"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyContactForm.CompanyContactFormChannelPartner.$touched && CompanyContactForm.CompanyContactFormChannelPartner.$invalid">Channel Partner  is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="number" ng-minlength="10" ng-maxlength="10" class="relative z1 {{CompanyContactForm.MobileNumber.$invalid && CompanyContactForm.MobileNumber.$touched ?'invalid':CompanyContactForm.MobileNumber.$valid &&  CompanyContactForm.CompanyName.$touched ?'valid':''}}" name="MobileNumber" ng-model="CompanyContactFormObj.mobile" required>
+                <label class="">Mobile Number </label>
+                
+                <span class="helper-text red-text" ng-if="CompanyContactForm.MobileNumber.$touched && CompanyContactForm.MobileNumber.$invalid">{{CompanyContactFormObj.MobileNumber?'Mobile Number is ok.':'Mobile Number is not valid.' }} </span>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1 {{CompanyContactForm.CompanyName.$invalid && CompanyContactForm.ContactName.$touched ?'invalid':CompanyContactForm.ContactName.$valid &&  CompanyContactForm.ContactName.$touched ?'valid':''}}" name="ContactName" ng-model="CompanyContactFormObj.name" required>
+                <label class=""> Name</label>
+                <span class="helper-text red-text" ng-if="CompanyContactForm.ContactName.$touched && CompanyContactForm.ContactName.$invalid">Contact  Name is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="email" class="relative z1 {{CompanyContactForm.Email.$invalid && CompanyContactForm.Email.$touched ?'invalid':CompanyContactForm.Email.$valid &&  CompanyContactForm.Email.$touched ?'valid':''}}" name="Email" ng-model="CompanyContactFormObj.email" required>
+                <label class=""> Email</label>
+                
+                <span class="helper-text red-text" ng-if="CompanyContactForm.Email.$touched && CompanyContactForm.Email.$invalid">  Email not Valid  </span>
+            </div>
+
+            <div class="mb20px {{CompanyContactFormObj.CompanyFeedChannelID>0?'':'disabled-content'}}">
+                <div class="f12px">Desgination  </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose Locality City  </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="Desigination" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="ConatctDesigination"  selectbox_selected="{{CompanyContactFormObj.ConatctDesigination}}"  ng-model="CompanyContactFormObj.CompanyDesignationid" required>
+                    <div select-company-degination-directive inpid="#ConatctDesigination"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyContactForm.Desigination.$touched && CompanyContactForm.Desigination.$invalid">Desigination is required.  </span>
+            </div>
+            <div class="mb20px  {{CompanyContactFormObj.CompanyFeedChannelID>0?'':'disabled-content'}}"  >
+                <div class="f12px">Role </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose role </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons green-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="roleInCompany" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="roleInCompany" selectbox_selected="{{CompanyContactFormObj.role}}" ng-model="CompanyContactFormObj.RoleID" required>
+                    <div select-company-role-directive inpid="#roleInCompany"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyContactForm.ContactRole.$touched && CompanyContactForm.ContactRole.$invalid">Role is required.  </span>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Select Reporting To </div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data">  Choose   Reporting person </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons {{AgencyList.Loading? 'orange-text fa-spin' : 'green-text'}}">{{AgencyList.Loading?'rotate_right':'expand_more'}} </i>
+                    </div>
+                    <input type="text" name="ReportTo" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " selectbox_selected="{{CompanyContactFormObj.ReportTo}}" id="ReportTo" ng-model="CompanyContactFormObj.ReportingToEmployeeID" required> 
+                    <div  select-agency-directive inpid="#ReportTo"></div>
+                </div>
+                <span class="helper-text red-text" ng-if="CompanyContactForm.ReportTo.$touched && CompanyContactForm.ReportTo.$invalid"> Reporting Person is required.  </span>
+            </div>
+           
+    
+         
+    </form>
+    
+</div>
+</div>
+<div class="row mb0-im relative z5 paddingtb10px white z-depth-1 w100">
+    <div class="col s12 l6 offset-l3 ">
+        <button class="green btn-large w100 waves-effect {{CompanyContactForm.$invalid?'disabled':''}}" ng-click="SubmitCompanyContact(CompanyContactFormObj)" >Submit</button>
+      
+    </div>
+     
+</div>
+
+</div>

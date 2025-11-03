@@ -1,0 +1,250 @@
+﻿@model oxyzenapp.Models.LeadexpensionModel
+@{
+    ViewBag.Title = "indexhome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .numbertext
+    {
+        position: absolute;
+        margin-top: -15px;
+        margin-left: 4px;
+        font-weight: 400;
+        font-size: 12px;
+    }
+    .projectname
+    {
+        color:#08419a; font-weight:400;
+    }
+     .localityname
+    {
+        color:#2b2b2b;
+        font-size:13px;
+        font-weight:400;
+    }
+     .imageshadow
+     {
+         box-shadow: 3px 3px 3px 0px #ccc;
+     }
+     .emailidnew
+     {
+        float: right;
+        font-size: 13px;
+        font-weight: 500;
+     }
+      .emailidnewcolor
+     {
+        color:#08419a;
+        font-size: 12px;
+        font-weight: 500;
+     }
+      .bottomtext
+      {font-size: 12px; line-height: 16px; font-weight:500;  text-align: center; padding: 4px !important; background-color: #e6f2ff;}
+      .maindiv
+      {
+          background-color:#fff; width: 95%; height: 85%; overflow-y: scroll; padding: 0px 4px 0px 4px;box-shadow: 3px 3px 5px 1px rgba(199,199,199,1);
+      }
+</style>
+<div class="container fourthpageback ordermain-div">
+
+    <!--   Icon Section   -->
+
+    <div class="row" style="margin:0 auto; margin-left:0px; margin-right:0px;">
+        <div class="col s12 orderrow">
+            <a class="waves-effect waves-light" style="width:50%; color:#2b2b2b; font-size:18px;">LEADS</a>
+        </div>
+    </div>
+    <div class="container maindiv" style="">
+        <div class="row" style=" margin-bottom: 0px ; margin-left:0px; margin-right:0px;">
+            <div class="col s12" style="padding:0px;">
+                <div class="col grid-example s8 m8 l2" style="padding-top:8px">
+                    <span class="flow-text">
+                        <span class="projectname">@Model.PropertyModel.Name, </span>
+                        <span class="localityname">Neral East</span>
+                    </span>
+                </div>
+
+                <div class="col grid-example s4 m4 l2" style="text-align: right; margin-top: 10px; padding: 0px; padding-top: 4px;">
+                    <span class="flow-text">
+                        <img src="~/images/redicon.png" />
+                        <span class="numbertext">12</span>
+                        <img src="~/images/carroticon.png" />
+                        <span class="numbertext">12</span>
+                        <img src="~/images/mangoicon.png" />
+                        <span class="numbertext">12</span>
+                        <img src="~/images/lemonicon.png" />
+
+                       
+                    </span>
+                </div>
+              </div>
+        </div>
+        <hr />
+        <div class="row" style="margin-bottom:2px; margin-left:0px; margin-right:0px;">
+            <div class="col grid-example s8 m8">
+                <span>
+                    <img style="top: 4px; position: relative;" src="~/images/carroticon.png" />
+                    <span style="color:#08419a; margin-left: 0px;">@Model.CustomerModel.full_name </span>
+                </span>
+            </div>
+            <div class="col grid-example s4 m4 " style="text-align: right; padding-right: 14px;">
+                <div class="fixed-action-btn horizontal click-to-toggle" style="top: 7px;">
+                    <a class="">
+                        @Model.CustomerModel.mobile
+                    </a>
+                    <ul>
+                        <li><a href="tel:@Model.CustomerModel.mobile" class=""><img src="~/images/call.png" /></a></li>
+                        <li><a class=""><img src="~/images/message.png" /></a></li>
+                        <li><a class=""><img src="~/images/mail.png" /></a></li>
+                        <li><a class=""><img src="~/images/whatsapp.png" /></a></li>
+                        <li><a class=""><img src="~/images/audio.png" /></a></li>
+                        <li><a class=""><img src="~/images/video.png" /></a></li>
+                        <li><a class=""><img src="~/images/skype.png" /></a></li>
+                        <li><a class=""><img src="~/images/hangout.png" /></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <ul id="tabs-swipe-demo" class="tabs">
+            <li class="tab col s2"><a href="#test-swipe-1">OVERVIEW</a></li>
+            <li class="tab col s3"><a class="active" href="#test-swipe-2">INTERACTION</a></li>
+            <li class="tab col s2"><a href="#test-swipe-3">ACTIVITIES</a></li>
+            <li class="tab col s3"><a href="#test-swipe-4">QUOTES</a></li>
+          
+        </ul>
+        <div id="test-swipe-1" class="col s12" style="padding:0px;">
+            <div class="row" style=" margin-bottom: 0px; margin-left:0px; margin-right:0px;">
+                <div class="col s12" style="padding:0px;">
+                    <div class="col s3 m3 l3" style="padding-top:8px; padding: 5px 0px 0px 5px; text-align:center;">
+                        @if (Model.CustomerModel.profile_pic != null && Model.CustomerModel.profile_pic!="")
+                        {
+                            <img src="@Model.CustomerModel.profile_pic" class="imageshadow" style="float:left;    width: 90%;" />
+                        }
+                        else
+                        {
+                            <img src="~/images/man.png" class="imageshadow" style="float:left;    width: 90%;" />
+                        }
+                        
+                        <span>Indian</span>
+                    </div>
+
+                    <div class="col grid-example s9 m9 l9" style="padding: 0px 0px 5px 12px;">
+                        <span class="emailidnew">@Model.CustomerModel.email</span>
+                        <span class="emailidnew">Male, Born on - <span class="emailidnewcolor">@Model.CustomerModel.dob</span>
+                        <span class="emailidnew">Married on <span class="emailidnewcolor">@Model.CustomerModel.doa</span>
+                        <span class="emailidnew" style="text-align:right;">
+                            <span style="background-color:#ffd800; color:#08419a; padding:3px; vertical-align: top;">Ready to Move</span>
+                            <span><img style="width:8%" src="~/images/fb.png" /></span>
+                            <span><img style="width:8%" src="~/images/tw.png" /></span>
+                            <span><img style="width:8%" src="~/images/in.png" /></span>
+                            <span><img style="width:8%" src="~/images/sk.png" /></span>
+                            <span><img style="width:8%" src="~/images/ms.png" /></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row" style=" margin-top: 0px ; margin-bottom:3px; margin-left:0px; margin-right:0px;">
+                <div class="col s12" style="padding:0px;">
+                    <div class="col s6" style="text-align:left">
+                        <span class="emailidnewcolor">1<sup>st</sup>, Oct, 1984, 2:30pm</span>
+                    </div>
+                    <div class="col s6" style="text-align:right">
+                        <i class="fa fa-angle-left" style="font-size:16px; font-weight:800;"></i> &nbsp;<span class="emailidnewcolor">1<sup>st</sup>, Oct, 1984, 2:30pm</span>
+                    </div>
+                </div>
+                <div class="col s12" style="padding:0px;">
+                    <div class="col s12" style="font-size: 12px; font-weight: 500; line-height: 16px; margin-bottom:3px">
+                        This is a dummy text Original text will be updated soon.  This is a dummy text Original text will be updated soon.
+                    </div>
+                    <hr />
+                    <div class="col s12" style="font-size: 12px; font-weight: 500; line-height: 16px; margin-top:3px;">
+                        This is a dummy text Original text will be updated soon.  This is a dummy text Original text will be updated soon.
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row" style=" margin-top: 3px ; margin-bottom:3px; margin-left:0px; margin-right:0px;">
+                <div class="col s12" style="padding:0px;">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><span><img src="~/images/dotyellow.png" style="vertical-align: middle;" /></span>@Model.PropertyModel.Bhk_Caption</td>
+                                <td>@Model.PropertyModel.Area_Caption</td>
+                                <td>@Model.PropertyModel.Price_Caption</td>
+                                <td>₹ @Model.PropertyModel.Value_Range</td>
+                                <td>₹ @Model.PropertyModel.Average_Price_Caption</td>
+                            </tr>
+                            <tr>
+                                <td style="color:#08419a">Aug, 2016</td>
+                                <td style="color:#08419a">Sqft</td>
+                                <td style="color:#08419a">P Sqft</td>
+                                <td style="color:#08419a">Basic</td>
+                                <td style="color:#08419a">Total</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <div class="row" style=" margin-top: 3px ; margin-bottom:3px; margin-left:0px; margin-right:0px;">
+                <div class="col s12" style="font-size: 12px; line-height: 16px;">
+                    <div class="col s12" style="padding:0px;"><span class="emailidnew" style="float:left;">@Model.PropertyModel.Site_Address
+</span></div>
+                    <div class="col s12" style="padding:0px;"><span class="emailidnewcolor">Software Engineer, Inventive IT Services</span></div>
+                    <div class="col s12" style="padding:0px;"><span class="emailidnewcolor">C-Block, Durga Apartment Mumbai, Maharasthra</span></div>
+                    <div class="col s12" style="padding:0px; font-size:10px; font-weight:500; margin-top:4px; text-align:center;padding:0px;">
+                        <div class="col s2" style="padding:0px; width:14%;">PAN <img src="~/images/approved.png" style="vertical-align:bottom;" /></div>
+                        <div class="col s2" style="padding:0px; width:23%;">PASSPORT <img src="~/images/approved.png" style="vertical-align:bottom;" /></div>
+                        <div class="col s5" style="padding:0px; width:33%;">DRIVING LICENSE <img src="~/images/approved.png" style="vertical-align:bottom;" /></div>
+                        <div class="col s3" style="padding:0px; width:30%;">AADHAR CARD <img src="~/images/approved.png" style="vertical-align:bottom;" /></div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row" style="margin-top: 3px; margin-bottom:3px; margin-left:0px; margin-right:0px;">
+                <div class="col s12" style="font-size: 11px; line-height: 13px; font-weight:500;  text-align: center;">
+                    <div class="col s3" style="padding:0px;">
+                        <span style="display:block"><img src="~/images/phone.png" /></span>
+                        <span style="display:block; color:#08419a;">23, Dec 2016</span>
+                        <span>2:30pm</span>
+                    </div>
+                    <div class="col s3" style="padding:0px;">
+                        <span style="display:block"><img src="~/images/phone.png" /></span>
+                        <span style="display:block; color:#08419a;">23, Dec 2016</span>
+                        <span>2:30pm</span>
+                    </div>
+                    <div class="col s3" style="padding:0px;">
+                        <span style="display:block"><img src="~/images/phone.png" /></span>
+                        <span style="display:block; color:#08419a;">23, Dec 2016</span>
+                        <span>2:30pm</span>
+                    </div>
+                    <div class="col s3" style="padding:0px;">
+                        <span style="display:block"><img src="~/images/phone.png" /></span>
+                        <span style="display:block; color:#08419a;">23, Dec 2016</span>
+                        <span>2:30pm</span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row" style="margin-top: 3px; margin-bottom:3px; margin-left:0px; margin-right:0px;">
+                <div class="col s12 bottomtext" style="">
+                    <div class="col s6">Arihant Aloki, Mumbai</div>
+                    <div class="col s3">Mobile</div>
+                    <div class="col s3">Facebook</div>
+                </div>
+            </div>
+        </div>
+        <div id="test-swipe-2" class="col s12">Test 2</div>
+        <div id="test-swipe-3" class="col s12">Test 3</div>
+        <div id="test-swipe-4" class="col s12">Test 4</div>
+        
+    </div>
+</div>
+<script>
+    $(function () {
+        setfooter(2);
+    });
+
+</script>

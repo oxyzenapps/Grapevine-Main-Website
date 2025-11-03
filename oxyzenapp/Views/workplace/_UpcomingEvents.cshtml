@@ -1,0 +1,49 @@
+﻿<div class="d-flex alignv paddding5px12px" ng-repeat="x in GetAllActivitiesUpcoming | limitTo:3" ng-if="x.IsPastEvent==='0' && GetAllActivitiesUpcoming[GetAllActivitiesUpcoming.length-1].PageNo==='1'" PageNo="{{x.PageNo}}">
+    <a href="#event_create_tab_event_singlepage" FeedID="{{x.FeedID}}" ActivityID="{{x.ActivityID}}" ActivityTypeID="{{x.ActivityTypeID}}" class="d-flex alignv linkactive fg1 modal-trigger SelectEvent">
+        <div class="relative mr8px">
+            <img ng-src="{{x.ActivityImagePath}}" height="60" width="60" class="mw60px coversize vam">
+            @*<div class="blackscreen_overlay d-flex flex_col alignv justc   c_white">
+                    <span>{{x.EventStartDate.split(' ')[1]}}</span>
+                    <span class="f20px">{{x.EventStartDate.split(' ')[0]}}</span>
+
+                </div>*@
+        </div>
+
+        <div class="fg1">
+            <div class="c_red">{{x.EventDateTime}}</div>
+            <div class="c_black bold">{{x.ActivityDetails}} <span class="withdot_before grey-text">{{x.ActivityTypeName}}</span></div>
+            <div class="c_black">{{x.ActivityDisplayLine}}</div>
+        </div>
+    </a>
+    @*<a href="#dropdwoncancelmodal" ActivityID="{{x.ActivityID}}" class="c_black dropdown-trigger linkactive drop OpenActivityAction">
+        <i class="material-icons">more_horiz</i>
+    </a>*@
+
+</div>
+<div class="padding12px point-flex grey-text text-darken-1 grey mb8px brds5px lighten-4 f15px"  ng-if="GetAllActivitiesUpcoming.length<1">
+    <div class="center-align"><i class="fa fa-calendar mb5px f25px" aria-hidden="true"></i><br>No Upcoming  Events</div>
+</div>
+@*<div class="d-flex alignv paddding5px12px"  ng-if="GetAllActivitiesUpcoming.length<1">
+    No Record Found
+</div>*@
+
+<div class="d-flex alignv paddding5px12px" ng-repeat="x in GetAllActivitiesUpcoming" ng-if="x.IsPastEvent==='0' && GetAllActivitiesUpcoming[GetAllActivitiesUpcoming.length-1].PageNo!='1'" PageNo="{{x.PageNo}}">
+    <a href="#event_create_tab_event_singlepage" FeedID="{{x.FeedID}}" ActivityID="{{x.ActivityID}}" ActivityTypeID="{{x.ActivityTypeID}}" class="d-flex alignv linkactive fg1 modal-trigger SelectEvent">
+        <div class="relative mr8px">
+            <img ng-src="{{x.ActivityImagePath}}" height="60" width="60" class="mw60px coversize vam">
+            @*<div class="blackscreen_overlay d-flex flex_col alignv justc   c_white">
+                    <span>{{x.EventStartDate.split(' ')[1]}}</span>
+                    <span class="f20px">{{x.EventStartDate.split(' ')[0]}}</span>
+
+                </div>*@
+        </div>
+
+        <div class="fg1">
+            <div class="c_red">{{x.EventDateTime}}</div>
+            <div class="c_black bold">{{x.ActivityDetails}} <span class="withdot_before grey-text">{{x.ActivityTypeName}}</span></div>
+            <div class="c_black">{{x.ActivityDisplayLine}}</div>
+        </div>
+    </a>
+    @*<a href="#dropdwoncancelmodal" ActivityID="{{x.ActivityID}}" class="c_black dropdown-trigger linkactive drop OpenActivityAction"><i class="material-icons">more_horiz</i></a>*@
+
+</div>

@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+@{
+    int count = 0;
+}
+
+
+<div singleonoff>
+@foreach (var slots1 in Model.timeslots2)
+{
+    count = 0;
+    <section class="overflow_hidden mb3px" tg_on_off="">
+@if (count == 0)
+{
+        <a href="#!" class="padding10px grey lighten-3 d-flex-im black-text  bold   alignv singleonoff  tg_on_off">
+
+            <div class="fg1">@slots1.FormatDeliveryDate</div>
+            <i class="material-icons on_drp_switch">expand_more</i>
+        </a>
+    count = 1;
+}
+       
+        @foreach (var slots2 in Model.timeslots)
+        {
+            if (@slots1.DeliveryDate == @slots2.DeliveryDate)
+            {
+                <div class="upwardeffect off_switch">
+
+                    <div class="padding5px10px d-flex-im black-text waves-effect cr_toggle   alignv alignv">
+                        <input type="radio" class="cr_input selectedTimeSlotsValues" name="dfd" TimeSlotID="@slots2.TimeSlotID" FormatDeliveryDate="@slots2.FormatDeliveryDate" DeliveryDate="@slots2.DeliveryDate" TimeSlotString="@slots2.FromPickup - @slots2.ToPickup" DeliveryID="@slots2.DeliveryID">
+                        <i class="material-icons box35px mw35px point-flex mr8px">access_time</i><div class="fg1">@slots2.FromPickup - @slots2.ToPickup</div>
+                        <div class="cr_active"><i class="material-icons blue-text vam">check</i></div>
+                    </div>
+                </div>
+
+            }
+        }
+    </section>
+}
+</div>
+
+

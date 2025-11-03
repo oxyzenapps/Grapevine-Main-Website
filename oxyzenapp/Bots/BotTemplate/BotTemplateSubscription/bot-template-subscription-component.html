@@ -1,0 +1,36 @@
+﻿<div class="h100per paddingtb10px white leftsideeffect" ng-controller="templateSubscriptionCtrl">
+    <div class="row">
+        <div class="col s12 l4 offset-l4">
+
+            <div class="right-align mb20px">
+                <a href="#addBotTmplSbsc" ng-click="setDataInService()" class="btn blue"><i class="material-icons left">add</i> New</a>
+            </div>
+
+            <div>
+                <div class="row padding5px">
+                    <div class="col s12">
+                        <div class="h50vh" loader ng-if="loader.list"></div>
+                        <div class="h50vh" ng-if="list.length == 0" no-data></div>
+                        <div class="grey-text  point-flex brds10px padding10px   alignv text-darken-1 mb10px" ng-if="list.length >  0">
+                            <img src="/workplace_resfile/images/icons/chatBot.png" class="box25px mw325px mr10px vam filter_grysc"> {{details.description}}
+                        </div>
+                          <div class="hoverable white z-depth-1 padding5px d-flex alignv relative mb10px" ng-repeat="x in list" ng-if="!loader.list">
+                             <div class="fg1">
+                                 <div>{{x.templatedescription }} </div>
+                                 <div class="grey-text f13px">{{x.applicationdescription }} </div>
+
+                            </div>
+                            <div class="d-flex alignv padding5px ">
+                               <!-- <a href="#addBotAvatar" title="Edit" class="point-flex material-icons f20px box30px waves-effect bg_tran_white  blue-text ml10px    border_none circle mw30px" ng-click="edit(x)">edit</a>-->
+                                <button title="Delete" class="point-flex material-icons f20px box30px waves-effect   bg_tran_white  red-text ml10px  border_none circle mw30px" ng-click="delete(x)">delete</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

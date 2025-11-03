@@ -1,0 +1,42 @@
+﻿<div class="padding10px borderbottom1pxed d-flex alignv stickytop">
+    <a href="#!" class="modal-close box35px mw35px point-flex material-icons mr10px waves-effect waves-hover grey-text text-darken-3 circle">close</a>
+     <div class="fg1 center-align">
+    <div class="d-flex-inline relative  alignv border1pxed  grey lighten-3 brds30px overflow_hidden">
+        <input type="text" class="hide ng-pristine ng-untouched ng-valid" ng-model="paymentDetailsInfoTabs">
+
+        <a ng-click="paymentDetailsInfoTabsfn(MergeObject([paymentDetailsInfoTabsObj,{ tab:1}]))" class="mw100px padding5px10px transeffecter waves-effect" ng-class="{'blue white-text rightsideeffect' : paymentDetailsInfoTabs == 1 ,'grey  lighten-4 grey-text text-darken-3' : paymentDetailsInfoTabs != 1}">Bank Details</a>
+        <a   ng-click="paymentDetailsInfoTabsfn(MergeObject([paymentDetailsInfoTabsObj,{ tab:2}]))" class="mw100px padding5px10px   waves-effect" ng-class="{'blue white-text leftsideeffect' : paymentDetailsInfoTabs == 2 ,'grey lighten-4 grey-text text-darken-3' : paymentDetailsInfoTabs != 2}">Payment Details</a>
+
+    </div>
+    </div>
+    <div class="mw35px"></div>
+</div>
+<div class="paddinglr5px mb20px" ng-if="paymentDetailsInfoTabs==1 && GetBankAccountSts.Loading==false">
+    <div ng-repeat="x in BankAccountDetails">
+        <div class="grey-text text-darkne-2 f13px" ng-if="BankAccountDetails.length>1">Account - {{$index + 1}}</div>
+        <table border="1" class="padding10px f13px">
+            <tr> <th class="padding5px">Account Name</th> <td class="padding5px"> {{x.accountname}}</td>   </tr>
+            <tr> <th class="padding5px">Account No.</th> <td class="padding5px"> {{x.account_no}}</td>   </tr>
+            <tr> <th class="padding5px">Addreess</th> <td class="padding5px"> {{x.accountname}}</td>   </tr>
+            <tr> <th class="padding5px">Bank</th> <td class="padding5px"> {{x.bank}} </td>   </tr>
+            <tr> <th class="padding5px">Bank Status</th> <td class="padding5px"> {{x.bankaccountstatus}}</td>   </tr>
+            <tr> <th class="padding5px">Bank Type</th> <td class="padding5px"> {{x.bankaccounttypedescription}}</td>   </tr>
+            <tr> <th class="padding5px">Bank Branch</th> <td class="padding5px"> {{x.branch}} </td>   </tr>
+            <tr> <th class="padding5px">IFSC Code</th> <td class="padding5px"> {{x.ifsc_code}} </td>   </tr>
+
+        </table>
+        <div class="divider mtb10px padding2px brds10px" ng-if="BankAccountDetails.length>1"></div>
+    </div>
+</div>
+<div ng-if="paymentDetailsInfoTabs==2 && GetPaymentDetailsPayrollSts.Loading==false">
+    <div class="padding10px" payment-details-info-list-directive>
+        
+    </div>
+
+
+</div>
+<div class="wh100 point-flex mh50vh" ng-if="paymentDetailsInfoTabs==1 && GetBankAccountSts.Loading==true ||paymentDetailsInfoTabs==2 && GetPaymentDetailsPayrollSts.Loading==true">
+    <i class="material-icons fa-spin grey-text text-darken-3 f30px">rotate_right</i>
+
+
+</div>

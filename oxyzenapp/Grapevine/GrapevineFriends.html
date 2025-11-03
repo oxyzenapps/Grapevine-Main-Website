@@ -1,0 +1,676 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/js/video-js.css" rel="stylesheet" />
+    <style>
+        #toast-container > .toast {
+            color: yellow;
+        }
+
+        .MessageFeedLocation .centerMarker,
+        .FeedLocation .centerMarker,
+        #eventmap .centerMarker,
+        #group_map .centerMarker,
+        #PageLocation .centerMarker,
+        #map_job .centerMarker,
+        #LocationShowMap .centerMarker,
+        #mapPage .centerMarker,
+        #mapPagePartialMap .centerMarker,
+        #map_canvas .centerMarker,
+        #PageInfoMapDiv .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+
+        #my-input-searchbox {
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.08);
+            font-size: 15px;
+            border-radius: 3px;
+            border: 0;
+            margin-top: 10px;
+            width: 270px;
+            height: 40px;
+            text-overflow: ellipsis;
+            padding: 0 1em;
+        }
+    </style>
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../../workplace_resfile/js/videojs-ie8.min.js"></script>
+</head>
+<body>
+    
+
+    <div ng-app="Friends" ng-controller="GrapevineFriends" id="friends">
+        <input type="hidden" id="user_FeedChannelID" ng-model="LoginInfo.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="customer_applicant" ng-model="LoginInfo.loginInfo[0].FeedChannelID" />
+        <div class="deskmoview_index">
+            <div class="deskmoview-hometabs_side">
+                <div class="d-flex  alignv bgfff padding10px shadow_25black  padding5pxtb stickytop bgfff">
+                    <a href="#!" class="modal-close mr8px box35px point-flex wh100 waves-circle waves-effect material-icons c_light_black gobackHome">arrow_back</a>
+                    <div class="fg1 ml10px f20px text_ellipse1lines bold_ex align-left-im mr40px">Friends</div>
+                </div>
+
+                <div class="d-flex alignv padding10px overflow_auto w100-im white bold6 stickytop top50px">
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input" name="GrapevineFriendstab" tabfor="Friend" cr_input_addresspoint="#GrapevineFriendstabs_Friends" checked="checked">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Friends</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Friends </div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input" name="GrapevineFriendstab" ng-click="GetBirthdayList('Birthdays')" tabfor="Birthdays" cr_input_addresspoint="#GrapevineBirthdaystabs_Friends">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Birthdays</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect">
+                                    <div class="fg1 whitespace_nowrap">Birthdays</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input" name="GrapevineFriendstab" tabfor="Customlists" 
+                                   cr_input_addresspoint="#GrapevineCustomliststabs_Friends">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Custom lists</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Custom lists</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input searchfriends" name="GrapevineFriendstab" tabfor="Nearby" searchtype="Nearby" cr_input_addresspoint="#GrapevineNearbytabs_Friends">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Nearby</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Nearby</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input searchfriends" name="GrapevineFriendstab" tabfor="CoWorkers" searchtype="CoWorkers" cr_input_addresspoint="#GrapevineCoWorkersstabs_Friends">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Co-Workers</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Co-Workers</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 center-align mr10px m0_lastele">
+                        <div class="cr_toggle brds30px overflow_hidden">
+                            <input type="radio" class="cr_input searchfriends" name="GrapevineFriendstab" tabfor="Collegemates" searchtype="Collegemates" cr_input_addresspoint="#GrapevineCollegematestabs_Friends">
+                            <div class="cr_default padding5px10px grey lighten-3"><div class="fg1 whitespace_nowrap">Collegemates</div></div>
+                            <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Collegemates</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="padding8px">
+
+                    <div class="fg1" id="GrapevineFriendstabs_Friends">
+                        <div class="z-depth-1 brds5px">
+                            <div class="row">
+                                <div class="col s12 mtb8px">
+                                    <div class="d-flex alignv">
+                                        <div class="flexgrow1 bold_ex f25px">Friends</div>
+                                        <a href="#searchAllgroupsfriends" class="modal-trigger c_5f f23px searchAllgroups GetPartial" PageName="_SearchFriends" ParticipantTypeID="1" posts="0" FeedChannels="1"><i class="fa fa-search fa-backcircle"></i></a>
+                                    </div>
+                                </div>
+                                <div class="col s12">
+                                    <div class="d-flex alignv mtb10px">
+                                        <a href="#searchfriends" class="modal-trigger waves-effect blue bold5 waves-light btn-small  ml10px flexgrow1  btn_smt f15px searchfriends flexgrow1 GetPartial" PageName="_InvitedFriends" SearchType="Requests">Invites</a>
+                                        <a href="#allfriends" class="modal-trigger waves-effect waves-light btn-small  ml10px flexgrow1 silver btn_smt bold5 f15px AllFriendTab searchfriends flexgrow1 GetPartial" PageName="_User_Friends" SearchType="AllFriends">All Friends</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb0-im">
+                                <div id="AcceptedFriends">
+                                </div>
+                                <div class="col s12 bottomborder_ccc mt15px"></div>
+                                <div class="col s12 bold_ex f18px mtb8px">Friend requests </div>
+                                <div id="PendingRequests">
+                                </div>
+                                <div class="col s12">
+                                    <div class="col s12 bottomborder_ccc mt15px"></div>
+                                </div>
+                                <div class="col s12  d-flex mtb8px alignv">
+                                    <div class="bold_ex f15px fg1"> People you may Know</div>
+                                    <a href="#invitecontact_dailog" class="modal-trigger c_blue bold5 whitespace_nowrap"> Invite Phone Contact </a>
+                                </div>
+                                <div class="shadow_none_btn_all all_a_cap brds5pxall_a AppendPartial" PageName="_SuggestedFriends">
+
+                                </div>
+                            </div>
+                            <div id="friendrequest" class="modal right-sheet bgfff">
+                                <div class="modal-content no-padding">
+                                    <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+                                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                                        <div class="flexgrow1 pageheadertitle">Friends Request</div>
+                                        <a href="#!" class="c_5f f25px padding8pxlr search_on_icon_click"><i class="fa fa-search fa-backcircle"></i></a>
+                                        <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                                            <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+                                            <div class="searchbar search_friends_bar  mr8px border_none">
+                                                <input type="text" placeholder="Search here..." class="">
+                                            </div>
+                                        </div>
+                                    </header>
+                                    <div class="row" id="AllPendingRequests">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fg1 d-none" id="GrapevineBirthdaystabs_Friends">
+                        <div class="d-block mb15px">
+                            <a href="#AllBirthdayslist_page" class="d-flex alignv waves-effect modal-trigger padding10px brds5px z-depth-1 " ng-click="GetAllBirthdayList();">
+                                <div class="bold6 black-text f14px fg1">All Birthdays </div>
+                                <i class="material-icons ml5px f20px black-text">chevron_right</i>
+                            </a>
+                        </div>
+                        <div class="z-depth-1 paddinglr10px brds5px mb15px" ng-repeat="x in BirthdaysList | unique: '[tag]'">
+                            <div class="flexgrow1 bold_ex f20px padding10px" ng-if="x.tag=='1'">Today</div>
+                            <div class="flexgrow1 bold_ex f20px padding10px" ng-if="x.tag=='2'">Recent</div>
+                            <div class="flexgrow1 bold_ex f20px padding10px" ng-if="x.tag=='3'">Upcoming</div>
+                            <div class="flexgrow1 bold_ex f20px padding10px" ng-if="x.tag=='4'">others</div>
+                            <div class="col s12 paddingno" ng-repeat="y in BirthdaysList | orderBy : 'sortorder'" ng-if="x.tag===y.tag">
+                                <div class="d-flex alignv relative paddingtb10px bottomborder_ccc">
+                                    <!--<a class="absolute wh100 z1 top0px left0px"></a>-->
+                                    <a class=""></a>
+                                    <img class="circle coversize border1pxf1 box60px padding2px gotoprofile" channelid="{{y.feedchannelid}}" contactid="" alt_firstleter="{{y.title.trim().SubString(0,1)}}" ng-src="{{y.logo}}">
+                                    <div class="flexgrow1 ml10px">
+                                        <div class="d-block aligntop">
+                                            <div class="d-flex alignv bold  fg1">
+                                                <div class="d-block fg1 gotoprofile" channelid="{{y.feedchannelid}}" contactid="">
+                                                    <span class="c_black f17px text_ellipse1lines fg1">{{y.title.trim()}}</span>
+                                                    <div class="fg1">
+                                                        <span class="c_light_black d-block f13px">{{y.dobdate.trim()}}</span>
+                                                    </div>
+
+                                                </div>
+                                                <a class="modal-trigger mw30px box30px green circle point-flex shadow_25black waves-effect waves-light waves-circle ml10px gotofeedsgroup" href="#!" MessageType="Messages" feedchannelid="{{y.feedchannelid}}" DefaultMessage="Happy Birthday!😊">
+                                                    <canvas class="vam grpv-icons grpv-msg white" height="20" width="20">
+                                                        svg
+                                                    </canvas>
+                                                </a>
+                                            </div>
+                                            <!--<div class="d-flex alignv">
+
+                                                <div class="c_light_black whitespace_nowrap f13px">
+                                                    {{y.age}} years Old
+                                                </div>
+                                            </div>-->
+                                        </div>
+                                        <div class="grey lighten-4 brds15px d-flex alignv padding8px mt5">
+                                            <input class="border_none mb0-im f15px heightauto" ng-click="PostOnTimeLineForBirthday(y.feedchannelid,y.title.trim())" placeholder="Write on his timeline... " type="text">
+                                            <i class="fa fa-smile-o f23px grey-text" aria-hidden="true"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!--<div class="z-depth-1 brds5px mb15px">
+                            <div class="flexgrow1 bold_ex f20px padding10px">Today's brithdays</div>
+                            <div class="col s12 paddingno">
+                                <div class="d-flex alignv relative padding5px10px mb5px">
+                                    <a class="absolute wh100 z1 top0px left0px"></a> <img class="circle coversize border1pxf1 box60px padding2px" alt_firstleter="T" src="/workplace_resfile/images/transparent_img.png">
+                                    <div class="flexgrow1 ml10px">
+                                        <div class="d-block aligntop">
+                                            <div class="bold c_black f17px fg1 mb5px">
+                                                <div class="d-flex alignv">
+                                                    <span class="text_ellipse1lines fg1">Manjeet Kumar Ram</span> <a class="modal-trigger mw30px box30px green circle point-flex shadow_25black waves-effect waves-light waves-circle ml10px" href="#!">
+                                                        <canvas class="vam grpv-icons grpv-msg white" height="20" width="20">
+                                                            svg
+                                                        </canvas>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex alignv">
+                                                <div class="fg1">
+                                                    <span class="c_light_black d-block f13px">1 November 1998</span>
+                                                </div>
+                                                <div class="c_light_black whitespace_nowrap f13px">
+                                                    24 years Old
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="z-depth-1 brds5px mb15px">
+                            <div class="flexgrow1 bold_ex f20px padding10px">Recent brithdays</div>
+                            <div class="col s12 paddingno">
+                                <div class="d-flex alignv relative padding5px10px mb5px">
+                                    <a class="absolute wh100 z1 top0px left0px"></a> <img class="circle coversize border1pxf1 box60px padding2px" alt_firstleter="T" src="/workplace_resfile/images/transparent_img.png">
+                                    <div class="flexgrow1 ml10px">
+                                        <div class="d-block aligntop">
+                                            <div class="bold c_black f17px fg1 mb5px">
+                                                <div class="d-flex alignv">
+                                                    <span class="text_ellipse1lines fg1">Manjeet Kumar Ram</span> <a class="modal-trigger mw30px box30px green circle point-flex shadow_25black waves-effect waves-light waves-circle ml10px" href="#!">
+                                                        <canvas class="vam grpv-icons grpv-msg white" height="20" width="20">
+                                                            svg
+                                                        </canvas>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex alignv">
+                                                <div class="fg1">
+                                                    <span class="c_light_black d-block f13px">1 November 1998</span>
+                                                </div>
+                                                <div class="c_light_black whitespace_nowrap f13px">
+                                                    24 years Old
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+                    </div>
+                    <div class="fg1 d-none" id="GrapevineCustomliststabs_Friends">
+                        <div class="z-depth-1 brds5px">
+                            <div class="AppendPartial" PageName="_CustomList"></div>
+                        </div>
+                    </div>
+                    <div class="fg1 d-none" id="GrapevineNearbytabs_Friends" PageNo="1">
+                        <div class="z-depth-1 brds5px d-block" ng-repeat="x in SearchNearbyList">
+                            <div class="col s12 paddingno">
+                                <div class="d-flex alignv relative padding5px mb10px">
+                                    <!--<a class="coverboxlink linkactive">
+                                    </a>-->
+                                    <img alt_firstleter="N" class="circle coversize border1pxf1 mw60px padding2px box60px gotoprofile" channelid="{{x.friendfeedchannelid}}" contactid="" ng-src="{{x.profile_pic}}">
+
+                                    <div class="flexgrow1  ml10px">
+                                        <div class="d-flex alignv">
+                                            <span class="c_black f17px fg1 gotoprofile" channelid="{{x.friendfeedchannelid}}" contactid="">
+                                                <span class="bold6 text_ellipse1lines">
+                                                    {{x.full_name}}
+                                                </span>
+                                            </span>
+
+
+                                            <a href="#!" data-target="MessagePopup" ng-click="GetMessagePopupDetail(x.mobile,x.friendfeedchannelid);" class="green circle material-icons dropdown-trigger lead_dropdown circle point-flex f17px box30px mw30px waves-effect  ml5px grey-text text-darken-1"><canvas height="20" width="20" class="vam grpv-icons grpv-msg white">svg</canvas></a>
+
+
+                                        </div>
+                                        <div class="d-flex relative alignv z1">
+                                            <div class="black-text fg1 fg1 gotoprofile" channelid="{{x.friendfeedchannelid}}" contactid="">
+                                                <div class="black-text fg1 mr5px">
+                                                    <div class="f13px text_ellipse1lines">About {{x.distanceinkm | number : 2}} km {{x.duration==""?"":","}} {{x.duration}}</div>
+                                                </div><div class="f13px text_ellipse1lines" ng-if="x.mutualfriends!='0'">{{x.mutualfriends}} Mutual Friends</div>
+                                                <div class="f13px text_ellipse1lines" ng-if="x.mutualfriends===0">No Mutual Friends</div>
+                                            </div>
+
+
+                                            <div class="{{x.friendshipstatus===0?'':'hide'}}">
+                                                <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue center-align brds5px f12px whitespace_nowrap AddFriends" page="Index" ParticipantID="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.friendfeedchannelid}}">Add Friend</a>
+                                            </div>
+                                            <div class="{{x.friendshipstatus===2?'':'hide'}}">
+                                                <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue silver  center-align brds5px f12px whitespace_nowrap CancelFriends   " page="Index" participantid="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.friendfeedchannelid}}">Cancel</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <ul class="dropdown-content wfc" id="MessagePopup" tabindex="0" style="">
+                        <li class="minhightunset" tabindex="0"><a href="https://wa.me/+91{{MessagePopupMobileNo}}/?text=" class="d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap wfc"><i class="fa fa-whatsapp green-text text-darken-1 wauto mr10px-im f17px"></i> <div class="ng-binding"><span>+91</span> {{MessagePopupMobileNo}} </div></a></li>
+                        <li class="minhightunset" tabindex="0"><a messagetype="Messages" feedchannelid="{{MessagePopupFriendFeedChannelID}}" class="gotofeedsgroup d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap wfc"><i class="wauto mr10px-im"><canvas class="grpv-icons grpv-msg green darken-1 vam" height="15" width="15"></canvas> </i><div>Grapevine Message </div></a></li>
+
+                    </ul>
+                    <div class="fg1 d-none" id="GrapevineCoWorkersstabs_Friends" PageNo="1">
+                        <div class="z-depth-1 brds5px">
+                            <div class="z-depth-1 brds5px d-block" ng-repeat="x in SearchCoWorkersList">
+                                <div class="col s12 paddingno">
+                                    <div class="d-flex alignv relative padding5px mb10px">
+                                        <!--<a class="coverboxlink linkactive">
+                                        </a>-->
+                                        <img alt_firstleter="N" class="circle coversize border1pxf1 mw60px padding2px box60px gotoprofile" channelid="{{x.feedchannelid}}" contactid="" ng-src="{{x.logo}}">
+
+                                        <div class="flexgrow1  ml10px">
+                                            <div class="d-flex alignv">
+                                                <span class="c_black f17px fg1 gotoprofile" channelid="{{x.feedchannelid}}" contactid="">
+                                                    <span class="bold6 text_ellipse1lines">
+                                                        {{x.title}}
+                                                    </span>
+                                                </span>
+
+
+                                                <a href="#!" data-target="MessagePopup" ng-click="GetMessagePopupDetail(x.mobile,x.feedchannelid);" class="green circle material-icons dropdown-trigger lead_dropdown circle point-flex f17px box30px mw30px waves-effect  ml5px grey-text text-darken-1"><canvas height="20" width="20" class="vam grpv-icons grpv-msg white">svg</canvas></a>
+
+
+                                            </div>
+                                            <div class="d-flex relative alignv z1">
+                                                <div class="black-text fg1 fg1 gotoprofile" channelid="{{x.feedchannelid}}" contactid="">
+                                                    <div class="black-text fg1 mr5px">
+                                                        <div class="f13px text_ellipse2lines">About {{x.distanceinkm | number : 2}} km, {{x.duration}}</div>
+                                                    </div><div class="f13px text_ellipse2lines" ng-if="x.mutualfriends!='0'">{{x.mutualfriends}} Mutual Friends</div>
+                                                    <div class="f13px text_ellipse1lines" ng-if="x.mutualfriends===0">No Mutual Friends</div>
+                                                </div>
+                                                <div class="{{x.isfriendshipstatus===0?'':'hide'}}">
+                                                    <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue center-align brds5px f12px whitespace_nowrap AddFriends" page="Index" ParticipantID="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.feedchannelid}}">Add Friend</a>
+                                                </div>
+                                                <div class="{{x.isfriendshipstatus===2?'':'hide'}}">
+                                                    <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue silver  center-align brds5px f12px whitespace_nowrap CancelFriends   " page="Index" participantid="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.feedchannelid}}">Cancel</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fg1 d-none" id="GrapevineCollegematestabs_Friends" PageNo="1">
+                        <div class="z-depth-1 brds5px">
+                            <div class="z-depth-1 brds5px d-block" ng-repeat="x in SearchCollegeMatesList">
+                                <div class="col s12 paddingno">
+                                    <div class="d-flex alignv relative padding5px mb10px">
+                                        <!--<a class="coverboxlink linkactive">
+                                        </a>-->
+                                        <img alt_firstleter="N" class="circle coversize border1pxf1 mw60px padding2px box60px gotoprofile" channelid="{{x.feedchannelid}}" contactid="" ng-src="{{x.logo}}">
+                                        <div class="flexgrow1  ml10px">
+                                            <div class="d-flex alignv gotoprofile" channelid="{{x.feedchannelid}}" contactid="">
+                                                <span class="c_black f17px fg1 ">
+                                                    <span class="bold6 text_ellipse1lines">{{x.title}}</span>
+                                                </span>
+                                                <a href="#MessagePopup" ng-click="GetMessagePopupDetail(x.mobile,x.feedchannelid);" class="green circle material-icons dropdown-trigger lead_dropdown circle point-flex f17px box30px mw30px waves-effect  ml5px grey-text text-darken-1"><canvas height="20" width="20" class="vam grpv-icons grpv-msg white">svg</canvas></a>
+
+                                            </div>
+                                            <div class="d-flex relative alignv z1">
+                                                <div class="black-text fg1 fg1 gotoprofile" channelid="{{x.feedchannelid}}" contactid="">
+                                                    <div class="black-text fg1 mr5px">
+                                                        <div class="f13px text_ellipse1lines">About {{x.distanceinkm | number : 2}} km, {{x.duration}}</div>
+                                                    </div><div class="f13px text_ellipse1lines" ng-if="x.mutualfriends!='0'">{{x.mutualfriends}} Mutual Friends</div>
+                                                    <div class="f13px text_ellipse1lines" ng-if="x.mutualfriends===0">No Mutual Friends</div>
+                                                </div>
+
+
+
+                                                <div class="{{x.isfriendshipstatus===0?'':'hide'}}">
+                                                    <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue center-align brds5px f12px whitespace_nowrap AddFriends" page="Index" ParticipantID="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.feedchannelid}}">Add Friend</a>
+                                                </div>
+                                                <div class="{{x.isfriendshipstatus===2?'':'hide'}}">
+                                                    <a class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue silver  center-align brds5px f12px whitespace_nowrap CancelFriends   " page="Index" participantid="{{x.feedchannelparticipantgroupid}}" ChannelID="{{x.feedchannelid}}">Cancel</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchfriends" class="modal right-sheet bgfff onscrollfunction">
+            <div class="modal-content no-padding">
+                <header class="pageheader  bottomborder_ccc overflow-hidden">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle search_friends_header">Search Friends</div>
+                    <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                    <div class="pageheader  bottomborder_ccc search_on_icon bgfff">
+                        <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+                        <div class="searchbar search_friends_bar  mr8px border_none">
+                            <input type="text" placeholder="Search here..." id="SearchInvitedFriends" ng-model="SearchInvitedFriends" class="">
+                        </div>
+                    </div>
+                </header>
+                <div class="row AppendPartial" PageName="_InvitedFriends" id="SearchedFriends">
+                </div>
+            </div>
+        </div>
+        <div id="searchAllgroupsfriends" class="modal right-sheet bgfff onscrollfunction">
+            <div class="modal-content no-padding">
+                <header class="pageheader  bottomborder_ccc">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="searchbar search_friends_bar">
+                        <input type="text" placeholder="Search here..." id="FilterGroupFriendByName">
+                    </div>
+                    <a href="#!" class="mlr8px-im c_black" id="SearchGrapevine" opentype="Open"><i class="fa fa-search circular_linkactive"></i></a>
+                </header>
+                <div class="row RecentSearchMain">
+                    <div class="col s12">
+                        <div class="mtb8px">
+                            <a class="alignv SearchfromRecentSearchName" ng-repeat="x in feed_log_activity" ng-if="x.ParticipantTypeID===ParticipantTypeID" ActivityText="{{x.ActivityText}}">
+                                <div class="fg1 d-flex alignv  approval_sett-location mtb12px">
+                                    <img loading="lazy" src="/workplace_resfile/images/TeamType/social.png" class="box40px coversize circle z-depth-1" alt_firstleter="{{x.ActivityText.trim().substring(0,1)}}">
+                                    <div class="c_black f15px bold ml10px">{{x.ActivityText}}</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row AppendPartial" PageName="_SearchFriends" id="searchedAllgroupsfriends">
+                </div>
+            </div>
+        </div>
+        <div id="allfriends" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+                    <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">All Friends</div>
+                    <a href="#!" class="c_5f f25px padding8pxlr search_on_icon_click"><i class="fa fa-search fa-backcircle"></i></a>
+                    <div class="pageheader  bottomborder_ccc search_on_icon bgfff">
+                        <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+                        <div class="searchbar search_friends_bar  mr8px border_none">
+                            <input type="text" placeholder="Search here..." id="SearchYourFriends" ng-model="SearchYourFriends" class="">
+                        </div>
+                    </div>
+                </header>
+                <div class="row AppendPartial" PageName="_User_Friends" id="usersallfriends">
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="modal" id="friendblock">
+            <div class="modal-content padddingno">
+                <div class="row mzero">
+                    <div class="col s12">
+                        <div class="bold f17px c_black mtb8px FriendNameToBeBlocked">Block Akshay</div>
+                        <div class="f15px">People you block can no longer tag you, invite you to events pr groups ,start a conversation with you ,add you as a friends or see things you post on your timeline. if you're friends , blocking someone will also unfriend them. </div>
+                    </div>
+                    <div class="col s12 right-align paddingno">
+                        <p class="mr8px bold">
+                            <a href="#!" class="c_blue   waves-effect mr8px modal-close">Cancel</a>
+                            <a href="#!" class="c_blue  waves-effect mr8px modal-close BlockFriend">Block</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="unfriendwithfriendlist">
+            <div class="modal-content padddingno">
+                <div class="row mzero">
+                    <div class="col s12">
+                        <div class="bold f17px c_black mtb8px FriendNameToBeBlocked">Unfriend Akshay</div>
+                        <div class="f15px">
+                            Are you sure you want to remove <span class="friendnametobeunfriend"></span> as your friend
+                        </div>
+                    </div>
+                    <div class="col s12 right-align paddingno">
+                        <p class="mr8px bold">
+                            <a href="#!" class="c_blue   waves-effect mr8px modal-close">Cancel</a>
+                            <a href="#!" class="c_blue  waves-effect mr8px modal-close UnFriend">Confirm</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal hoveronoff right-sheet gravine_browser topleft0px" backdrop-overlay="false" modal-overlay="false" id="gravine_browser" eclose_callback="gravine_browserClose" ops_callback="gravine_browserOpen">
+            <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+                <div class="hovershow">
+                    <div class="d-flex alignv">
+                        <div class="fg1 d-flex alignv just_fend">
+                            <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                            <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <header class="pageheader white bottomborder_ccc hide">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+                <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex">more_vert</a>
+                <ul class="dropdown-content wfc" id="gravine_browser_option">
+                    <li>
+                        <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                        </div>
+                    </li>
+                    <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                    <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                    <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                    <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                    <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                    <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                    <li class="divider"></li>
+                    <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+                </ul>
+            </header>
+            <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+        </div>
+
+        <div id="AllBirthdayslist_page" class="modal right-sheet  white" pageno="1">
+            <header class="pageheader  bottomborder_ccc mb10px bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1"> All Birthdays list </div>
+            </header>
+            <div class="d-block padding10px" id="AllBirthdayslistpagescroll">
+                <div class="z-depth-1 brds5px mb15px" ng-repeat="x in AllBirthdaysList | unique: '[dobmonth]'">
+                    <div class="flexgrow1 bold_ex f18px padding5px10px mb5px">
+                        <div class="flexgrow1 bold_ex f18px">
+                            {{x.dobmonth}}
+                        </div><div class="flexgrow1 bold6 f14px" ng-bind-html="x.monthstr | trust" compile-html></div>
+                    </div>
+                    <div class="col s12 paddingno d-inline row mb0-im w100">
+                        <div class="d-block center-align relative padding2px left col s4 gotoprofile" contactid="null" channelid="{{y.feedchannelid}}" ng-repeat="y in AllBirthdaysList | orderBy : 'sortorder'" ng-if="x.dobmonth==y.dobmonth">
+                            <a class="absolute wh100 z1 top0px left0px"></a>
+                            <div class="d-block relative box60px mauto">
+                                <img class="circle coversize border1pxf1 box60px padding2px" alt_firstleter="{{y.title.trim().SubString(0,1)}}" ng-src="{{y.logo}}">
+                                <!--<img src="../workplace_resfile/images/zodia/gemini.png" class="absolute box25px z-depth-1 z1 bottom0 right0 white circle mr5pxminus">-->
+                                <span class="absolute z1 bottom0 right0 mr5pxminus" ng-bind-html="x.zodiac | trust" compile-html></span>
+
+                            </div>
+                            <div class="d-block">
+                                <div class="text_ellipse1lines fg1 f13px">{{y.title}}</div>
+                                <div class="c_light_black d-block f10px">{{y.dobdate}}</div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal bottom-sheet brds15lrt white brds15pxlrt" id="sortlist">
+            <div class="d-flex alignv padding5px borderbottom1pxed">
+                <a class="modal-close material-icons waves-effect grey-text circle box30px mw30px point-flex">close</a>
+                <div class="fg1"></div>
+            </div>
+            <div class="">
+                <a href="#!" ng-click="SortFriends(0)" class="d-flex waves-effect  black-text padding10px alignv modal-close">
+                    <div class="relative  white  brds5px mw35px mr10px">
+                        <i class="material-icons ">notes</i>
+                    </div> <div class="fg1">Default</div>
+                </a>
+                <a href="#!" ng-click="SortFriends(1)" class="d-flex black-text  waves-effect white  padding10px alignv modal-close">
+                    <div class="relative  white  brds5px mw35px mr10px">
+                        <i class="material-icons ">notes</i>
+                        <i class="material-icons absolute bottomright0px f20px white">north</i>
+                    </div> <div class="fg1 ">{{main_model.NewestFirst}}</div>
+                </a>
+                <a href="#!" ng-click="SortFriends(2)" class="d-flex black-text  waves-effect  padding10px alignv modal-close">
+                    <div class="relative  white  brds5px mw35px mr10px">
+                        <i class="material-icons ">notes</i>
+                        <i class="material-icons absolute bottomright0px f20px white">south</i>
+                    </div> <div class="fg1">{{main_model.OldestFirst}}</div>
+                </a>
+            </div>
+        </div>
+        <div id="invitecontact_dailog" class="modal white  center-sheet mxhight90">
+            <div class="modal-content paddingtb10px justify-align">
+                <div class="f18px bold c_black mb8px">Invite Phone Contact</div>
+                <div class="f15px flow-text mb8px">
+                    We use your phone contact data for the limited purpose of inviting the contacts to the app as your friend.
+                </div>
+                <div class="f15px flow-text mb8px">
+                    An email invitation on your behalf is sent to them for downloading app and joining Grapevine.
+                    Once they join Grapevine by following invitation link, they are updated automatically as your friends.
+                </div>
+                <div class="f15px flow-text mb8px">
+                    We don’t use these invited contacts for any purpose other than above and don’t share the contact details with any third party or use same within the app.
+                </div>
+                <div class="f15px flow-text mb8px">
+                    Please go through our <a href="#!" class="OpenPrivacy underline bold">Privacy Policy</a> and Select the option below as your decision to go ahead or not.
+
+                </div>
+            </div>
+            <div class="padding10px bordertop1pxed stickybottom right-align white">
+                <a href="#!" class="modal-close red lighten-5 red-text waves-effect  btn-flat bold">Deny</a>
+                <a href="intent://GetAllContacts#Intent;scheme=http;" target="noaction" class="modal-close waves-effect green lighten-5 green-text  btn-flat bold">Accept</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="Chat_Message_Partial"></div>
+</body>
+</html>
+
+<script src="../../workplace_resfile/js/grapevine.io.js"></script>
+<script src="../../Scripts/angular.js"></script>
+<script src="../../workplace_resfile/js/angular.min.js"></script>
+<script src="../../workplace_resfile/js/angular-filter.js"></script>
+
+<script src="../../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../../workplace_resfile/js/materialize.js"></script>
+
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="../../workplace_resfile/js/workplace_js.js"></script>
+<script src="../../workplace_resfile/js/hls.js"></script>
+<script src="../../workplace_resfile/js/AllFeeds.js"></script>
+<script src="../workplace_resfile/js/MapPlace.js"></script>
+
+<script src="../../workplace_resfile/js/GrapevineFriends.js"></script>
+<script src="../../workplace_resfile/js/ChatMessage.js"></script>
+<script src="../workplace_resfile/js/CustomList.js"></script>

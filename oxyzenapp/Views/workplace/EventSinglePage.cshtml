@@ -1,0 +1,1360 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+    cookies _cookies = new cookies();
+
+    var ssn = "";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    var UserTypeName = "";
+
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Event</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    @Html.Raw(Model.MetaDetail)
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/nouislider.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <style>
+        
+        #eventmap .centerMarker {
+            position: absolute; /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat; /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1; /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px; /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="Event" ng-controller="EventPage" id="Event_Single" @*class="darkgray"*@>
+        @if (@Model.loginInfo.Count > 0)
+        {
+            <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+            <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+            <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+            <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+            <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+            <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+            <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+            <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        }
+        <input type="hidden" id="fromUuid" />
+        <input type="hidden" id="customer_applicant" value="@CustomerAppId" />
+        <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+        <input type="hidden" id="EntityID" value="@UserType" />
+        <div class="modal right-sheet darkgray Stickout_scroll" id="singlepage_discoverevent">
+            <header class="pageheader fixed topleft0px  black-text white onwhite_borderbottom overflow-hidden coverimageofeventsingle" targetPointremovetg="black-text white fixed" targetPointaddtg="black-text white borderbottom1pxed stickytop">
+                <a href="#!" class="goback fc_inherit black-text BackIFrameActivity"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1  fc_inherit" targetPointremovetg="d-none"><div class="text_ellipse1lines">{{GetAllActivitiesOnActivityID[0].ActivityDetails}} </div></div>
+            </header>
+
+            <div ng-repeat="x in GetAllActivitiesOnActivityID" class="paddingbottom52 mb25px">
+                <div class="relative z101">
+                    <header class="pageheader absolute topleft0px  white-text  bg_trns_t_b_exlight  onwhite_borderbottom overflow-hidden coverimageofeventsingle z1" targetPointremovetg="white-text bg_trns_t_b_exlight fixed" targetPointaddtg="white black-text borderbottom1pxed stickytop">
+                        <a href="#!" class="goback fc_inherit white-text BackIFrameActivity"><i class="fa fa-arrow-left"></i></a>
+                        <div class="fg1  fc_inherit  d-none" targetPointremovetg="d-none"><div class="text_ellipse1lines">{{x.ActivityDetails}} </div></div>
+                    </header>
+                    <img ng-src={{x.ActivityImagePath}} class="vam w100 white coversize " dompx_value="2" dompx_prop="height">
+                </div>
+                <div class="row mb25px paddingbottom52 white">
+                    <div class="StickyOutLocator" targetPoint=".coverimageofeventsingle"></div>
+
+                    <div class="col s12 paddingtb10px">
+
+                        <div class="grey-text text-darken-1 f13px bold6 mb3px">{{x.EventDateTime}}</div>
+                        <div class="black-text f20px lineheight24px bold_ex mb3px">
+                            {{x.ActivityDetails}}
+                        </div>
+                        <div class="d-block">
+                            <div class="row mzero paddingtb10px d-flex alignv slideritem scroll_start_div whitespace_nowrap">
+                                <div class="col s4 center-align paddingno mr10px m0_lastele SelectEventFeed" ng-repeat="x in CoHostsEvents" Feedid="{{x.FeedID}}" Activityid="{{x.ActivityID}}" feedchannelid="{{x.FeedChannelID}}" Activitytypeid="{{x.ActivityTypeID}}">
+                                    <div class="border1pxed brds5px cr_toggle ">
+                                        <input type="radio" class="cr_input " name="fgh" checked="checked">
+                                        <div class="cr_default grey lighten-3 grey-text text-darken-2 bold6 brds5px padding5px f13px ">
+
+                                            {{x.EventWeekName}},{{x.EventStartDate}}
+                                        </div>
+                                        <div class="cr_active blue lighten-5 blue-text text-darken-2 bold6 brds5px padding5px f13px ">{{x.EventWeekName}},{{x.EventStartDate}}</div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="mt10px modal-trigger black-text d-block mb10px upwardeffect z-depth-1 padding10px brds5px" ng-if="Get_ClassInfo.length>0">
+                                <div class="d-block mb15px">
+                                    <div class="f16px bold6 fg1">Almost there!</div>
+                                    <div class="grey-text text-darken-1 f15px">Follow these steps to get moew students</div>
+                                </div><div class="f16px bold6 mb15px"><span class="green-text mr5px">0 of 3</span>Steps completed</div>
+                                <a href="#Event_Addcoverphoto_page" class="modal-trigger black-text d-flex mb10px">
+                                    <div class="grey-text text-darken-1 f15px mt5">
+                                        <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">image</i>
+                                    </div>
+                                    <div class="d-flex alignv bold f15px fg1">
+                                        <div class="d-block fg1">
+                                            <div class="bold fg1 f16px">Add cover photo</div>
+                                            <div class="grey-text text-darken-1 f15px fg1">Attract more students by adding a photo</div>
+                                        </div>
+                                        <i class="material-icons blackicon">chevron_right</i>
+                                    </div>
+                                </a>
+                                <a href="#Event_InviteStudents" class="modal-trigger black-text d-flex mb10px" ng-click="GetAllStudentsList('','1',1,'20')">
+                                    <div class="grey-text text-darken-1 f15px mt5">
+                                        <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">person_add</i>
+                                    </div>
+                                    <div class="d-flex alignv bold f15px fg1">
+                                        <div class="d-block fg1">
+                                            <div class="bold fg1 f16px">Invite Students</div>
+                                            <div class="grey-text text-darken-1 f15px fg1">Reach out to people so they can join this class</div>
+                                        </div>
+                                        <i class="material-icons blackicon">chevron_right</i>
+                                    </div>
+                                </a>
+                                <div id="Event_InviteStudents_seeMore" style="display:none;">
+                                    <a href="#!" class="modal-trigger black-text d-flex mb10px">
+                                        <div class="grey-text text-darken-1 f15px mt5">
+                                            <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">edit</i>
+                                        </div>
+                                        <div class="d-flex alignv bold f15px fg1">
+                                            <div class="d-block fg1">
+                                                <div class="bold fg1 f16px">Start Discussion</div>
+                                                <div class="grey-text text-darken-1 f15px fg1">Build exciement by getting a conversation going</div>
+                                            </div>
+                                            <i class="material-icons blackicon">chevron_right</i>
+                                        </div>
+                                    </a>
+                                    <a href="#!" class="modal-trigger black-text d-flex mb10px">
+                                        <div class="grey-text text-darken-1 f15px mt5">
+                                            <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">location_on</i>
+                                        </div>
+                                        <div class="d-flex alignv bold f15px fg1">
+                                            <div class="d-block fg1">
+                                                <div class="bold fg1 f16px">Add Location</div>
+                                                <div class="grey-text text-darken-1 f15px fg1">Let People know where your event is</div>
+                                            </div>
+                                            <i class="material-icons blackicon">chevron_right</i>
+                                        </div>
+                                    </a>
+                                    <a href="#!" class="modal-trigger black-text d-flex mb10px">
+                                        <div class="grey-text text-darken-1 f15px mt5">
+                                            <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">edit_note</i>
+                                        </div>
+                                        <div class="d-flex alignv bold f15px fg1">
+                                            <div class="d-block fg1">
+                                                <div class="bold fg1 f16px">Add description</div>
+                                                <div class="grey-text text-darken-1 f15px fg1">Help members understand what the event id about</div>
+                                            </div>
+                                            <i class="material-icons blackicon">chevron_right</i>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="cr_toggle brds5px overflow_hidden fg1 f15px">
+                                    <input type="checkbox" class="cr_input " name="Event_InviteStudents_seeMore" tabfor="Event_InviteStudents_seeMore" cr_input_addresspoint="#Event_InviteStudents_seeMore">
+                                    <div class="cr_default padding10px grey lighten-3 black-text brds5px center-align">See more</div>
+                                    <div class="cr_active padding10px blue lighten-5 blue-text text-darken-2 brds5px center-align">See less</div>
+                                </div>
+                            </div>
+                            <div class="d-flex w100 mb15px" ng-if="x.IsPastEvent=='0'">
+                                <div class="fg1" ng-if="x.OnlineDeliveryMethod!=''">
+                                    <a href="#!" class="btn modal-trigger brds5px waves-effect f15px btn_smt point-flex bold" ng-click="StartOnlineEvent()"
+                                       Feedid="{{x.FeedID}}" Activityid="{{x.ActivityID}}" feedchannelid="{{x.FeedChannelID}}" Activitytypeid="{{x.ActivityTypeID}}">
+                                        <i class="fa fa-video-camera mr5px"></i>
+                                        <span ng-if="x.EventByLoginID=='1'">Start {{x.ActivityTypeName}}</span>
+                                        <span ng-if="x.EventByLoginID=='0'">Join {{x.ActivityTypeName}}</span>
+                                    </a>
+                                </div>
+
+                                <a href="#!" ng-if="x.EventByLoginID=='0'" class="point-flex grey fc_inherit lighten-3 brds5px mw40px waves-effect modal-trigger ml10px gotofeedsgroup"
+                                   type="Feed"
+                                   FeedChannelID="{{x.FeedbyFeedChannelID}}">
+                                    <canvas class="grpv-icons grpv-msg black vam" height="20" width="20"></canvas>
+
+                                </a>
+                                <a href="#!" class="material-icons point-flex grey fc_inherit lighten-3 brds5px mw40px waves-effect modal-trigger ml10px">more_horiz</a>
+                            </div>
+                            <div class="d-flex alignv w100 mb15px blue-text" ng-if="x.EventByLoginID=='1' && (x.OnlineDeliveryMethod=='rtmp' || x.ActivityTypeID=='14' || x.ActivityTypeID=='15')">
+                                <span class="fg1" ng-if="x.OnlineDeliveryMethod=='rtmp'">rtmp://cdn.grapevine.work:1935/live/{{x.FeedID}}</span>
+                                <span class="fg1" ng-if="x.OnlineActivityJoiningLink!=''">{{x.OnlineActivityJoiningLink}}</span>
+                                <a href="#!" ng-if="x.OnlineDeliveryMethod=='rtmp'" class="point-flex grey fc_inherit lighten-3 brds5px mw40px waves-effect CopyAppLink ml10px"
+                                   btnType="copy" link="rtmp://cdn.grapevine.work:1935/live/{{x.FeedID}}">
+                                    <i class="fa fa-clone f20px box40px point-flex"></i>
+
+                                </a>
+                                <a href="#!" ng-if="x.ActivityTypeID=='14' || x.ActivityTypeID=='15'" class="point-flex grey fc_inherit lighten-3 brds5px mw40px waves-effect CopyAppLink ml10px"
+                                   btnType="copy" link="{{x.OnlineActivityJoiningLink}}">
+                                    <i class="fa circle f20px fa-link box40px point-flex"></i>
+
+                                </a>
+                            </div>
+
+                            <div class="mb10px TriggerofEvents" targetPointremovetg="mb10px" targetPointaddtg="fixed white w100 bottomleft0px z-depth-2 z101 padding10px">
+                                <div class="bold_ex f15px mb15px col s12 paddingno">{{x.ActivityQuestion}}</div>
+                                <div class="d-flex w100">
+                                    <div class="row mb0-im fg1">
+
+                                        @*<div class="col s6" ng-repeat="y in x._PollOptions" ng-if="x.IsPastEvent=='0'">*@
+                                        <div class="col s6" ng-repeat="y in x._PollOptions">
+                                            <div class="cr_toggle waves-effect brds5px bold overflow_hidden fg1 w100 mb8px">
+                                                <input type="checkbox" ng-if="x.AllowMultipleAnswers==='True'  && y.MyResponse==='1'" OptionText="{{y.OptionText}}" checked class="cr_input SinglePollOptionCheckGroup" activityid="{{y.ActivityID}}" feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                <input type="checkbox" ng-if="x.AllowMultipleAnswers==='True'  && y.MyResponse==='0'" OptionText="{{y.OptionText}}" class="cr_input SinglePollOptionCheckGroup" activityid="{{y.ActivityID}}" feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                <input type="radio" ng-if="x.AllowMultipleAnswers==='False'  && y.MyResponse==='1'" OptionText="{{y.OptionText}}" checked name="Option" class="cr_input SinglePollOptionCheckGroup" activityid="{{y.ActivityID}}" feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                <input type="radio" ng-if="x.AllowMultipleAnswers==='False'  && y.MyResponse==='0'" OptionText="{{y.OptionText}}" name="Option" class="cr_input SinglePollOptionCheckGroup" activityid="{{y.ActivityID}}" feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                <div class="cr_default blue-text border1pxinherit brds5px">
+                                                    <div class="d-block center-align alignv padding5px10px brds5px">
+                                                        {{y.OptionText}}
+                                                    </div>
+                                                </div>
+                                                <div class="cr_active blue lighten-5 blue-text text-lighten-5 border1pxinherit brds5px w100">
+                                                    <div class="d-block center-align alignv padding5px10px blue-text">
+                                                        {{y.OptionText}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="#moer_singlediscoverevent" class="material-icons point-flex grey fc_inherit lighten-3 brds5px mw40px waves-effect modal-trigger ml10px mb10px">more_horiz</a>
+                                </div>
+                            </div>
+                            <div class="StickyOutLocator" targetPoint=".TriggerofEvents"></div>
+                            @*<a href="#!" class="brds5px grey d-flex alignv lighten-3 mb15px f17px  waves-effect padding10px  black-text">
+                                <div class="fg1 d-flex alignv wrap f14px">
+                                    Your  Response is visible  to the  hosts and
+                                    <span class="d-flex alignv bold6 whitespace_nowrap">
+                                        <span class="material-icons-outlined f18px mw20px  mr5px">people_alt</span>
+                                    </span>
+                                </div>
+                                <i class="material-icons">chevron_right</i>
+                            </a>*@
+                            <div class="f15px">
+                                <a href="#!" class="d-flex aligntop padding5px row mb0-im waves-effect">
+                                    <i class="material-icons grey-text mw35px mr5px point-flex">group</i>
+                                    <div class="fg1 black-text">
+                                        <span ng-if="x.Option1Text==''">0 Interested</span><span ng-if="x.Option1Text !=''">{{x.Option1Text}}</span> <span class="withdot_before" ng-if="x.Option2Text==''">0 Going</span> <span ng-if="x.Option2Text !=''">{{x.Option2Text}}</span> <span class="withdot_before" ng-if="x.vShareCount==''">0 shares</span><span ng-if="x.vShareCount !=''">{{x.vShareCount}}</span>
+                                    </div>
+                                </a>
+                                <a href="#!" class="d-flex aligntop  padding5px row mb0-im waves-effect">
+                                    <i class="material-icons f25px grey-text mw35px mr5px point-flex"> language</i>
+                                    <div class="fg1 black-text">
+                                        {{x.ActivityTypeName}}
+                                    </div>
+                                </a>
+                                <a href="#!" class="d-flex aligntop  padding5px row mb0-im waves-effect">
+                                    <i class="material-icons f25px grey-text mw35px mr5px point-flex"> place</i>
+                                    <div class="fg1 black-text d-block">
+                                        <span class="bold">{{x._crm_FeedLocation.CItyName}}</span>
+                                        <span class="f13px">{{x._crm_FeedLocation.Place}}</</span>
+                                    </div>
+                                </a><a href="#!" class="d-flex aligntop  padding5px row mb0-im waves-effect">
+                                    <i class="material-icons f25px grey-text mw35px mr5px point-flex">videocam</i>
+                                    <div class="fg1 black-text">
+                                        {{x.ActivityMethod}} with Grapevine Live
+
+                                    </div>
+                                </a>
+                                <a href="#!" class="d-flex aligntop  padding5px row mb0-im waves-effect">
+                                    <i class="fa fa-globe f25px grey-text mw35px mr5px point-flex"> </i>
+                                    <div class="fg1 black-text">
+                                        <span>{{x.NewAttendees}}</span> <span class="withdot_before"> Hosted by <span class="bold black-text"> {{x.FeedChannelTitle}}</span></span>
+                                    </div>
+                                </a>
+                                <a href="#!" class="d-flex aligntop  padding5px row mb0-im waves-effect ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{GetAllActivitiesOnActivityID[0].FeedChannelID}}&FeedID={{GetAllActivitiesOnActivityID[0].FeedID}}&ActivityTypeID={{GetAllActivitiesOnActivityID[0].ActivityTypeID}}&ActivityID={{GetAllActivitiesOnActivityID[0].ActivityID}}&PageFrom=">
+                                    <i class="fa fa-link f23px mt5 grey-text mw35px mr5px point-flex"> </i>
+                                    <div class="fg1 black-text">
+                                        <span class="fg1 black-text d-block">Anyone can share link</span>
+                                        <span class="fg1 f13px grey-text d-block">Anyone can find this event and join the room</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col s12 paddinglr0px stickytop top50px padding5pxtb borderbottom1pxed white">
+                        <div class="row mzero paddingbottom8px">
+                            <div class="col s6">
+                                <div class="cr_toggle waves-effect brds20px mr10px overflow_hidden w100">
+                                    <input type="radio" name="postcate" class="cr_input" cr_input_addresspoint="#about_eventdiscover" checked="checked">
+                                    <div class="padding8px point-flex bold6 blue lighten-5 blue-text" crdefaultclass="grey black-text lighten-3  text-darken-1" cractiveclass="blue lighten-5 blue-text">About</div>
+                                </div>
+                            </div>
+                            <div class="col s6">
+                                <div class="cr_toggle waves-effect brds20px mr10px overflow_hidden w100">
+                                    <input type="radio" name="postcate" class="cr_input" ng-click="GetFeeds('0',x.ActivityID)" cr_input_addresspoint="#discussion_eventdiscover">
+                                    <div class="grey  lighten-3 padding8px point-flex  black-text text-darken-1 bold6" crdefaultclass="grey black-text lighten-3  text-darken-1" cractiveclass="blue lighten-5 blue-text">Discussion</div>
+                                </div>
+                            </div>
+                        </div>
+                        @*<ul class="tabs tablikeround  white d-blank ">
+                            <li class="tab d-flex-im"><i class="ml5px"></i> <a href="#about_eventdiscover" class="active point-flex f17px bold">About</a> <i class="mr5px"></i></li>
+                            <li class="tab d-flex-im"> <i class="ml5px"></i><a href="#discussion_eventdiscover" class="point-flex f17px bold">Discussion</a> <i class="mr5px"></i> </li>
+                        </ul>*@
+                    </div>
+                    <div id="about_eventdiscover" class="active white">
+                        <div class="row mb0-im">
+                            <div class="col s12 mb5px">
+                                <div class="bottomborder_ccc paddingtb10px" ng-if="Get_ClassInfo.length>0">
+                                    <div class="f16px bold6 mb10px">What To Expect</div>
+                                    <div class="d-block">
+                                        <div class="d-block f13px black-text">
+                                            <div class="fg1">{{Get_ClassInfo[0].whattoexpect}}</div>
+                                            @*<div class="fg1">Those in Lusaka are highly encouraged to Visit us at </div>
+                        <div class="fg1">Provident House (Old NPS House Cairo Road) 7th</div>
+                        <div class="fg1">Floor Office 734 for inquiries</div>
+                        <div class="fg1">You can also Call or WhatsApp</div>
+                        <div class="fg1">+919876543210</div>
+                        <div class="fg1">+919876543210</div>*@
+                                        </div>
+                                    </div>
+                                    <a href="#EventTransparency_popup" class="mt10px modal-trigger black-text d-flex mb10px upwardeffect z-depth-1 paddinglr10px brds5px">
+                                        <div class="grey-text text-darken-1 f15px mt8px">
+                                            <img src="../workplace_resfile/images/grapevinelogocircular.png" class="mr10px box40px mw40px coversize">
+                                        </div>
+                                        <div class="d-block alignv bold f15px padding5pxtb">
+                                            <div class="d-flex alignv bold f15px">
+                                                <div class="d-block">
+                                                    <div class="bold fg1 f16px">Event Transparency</div>
+                                                    <div class="grey-text text-darken-1 f15px mb10px">Grapevine is showing informtion to help your better understand the purpose of this event.</div>
+                                                </div>
+                                                <i class="material-icons blackicon">chevron_right</i>
+                                            </div>
+
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px" ng-if="Get_ClassInfo.length>0">
+                                    <div class="f16px bold6 mb10px">Requiements</div>
+                                    <div class="d-flex alignv padding5pxtb">
+                                        <div class="d-block f13px black-text">
+                                            <div class="fg1">{{Get_ClassInfo[0].requirements}}</div>
+                                            @*<div class="fg1">1. Must be able to read write in English</div>
+                        <div class="fg1">2. Must Have at lest a junior Secondary School Certificate</div>*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px" ng-if="x.OnlineEvent=='True'">
+                                    <div class="f16px bold6 mb10px">How to attend</div>
+                                    <div class="d-block padding5pxtb">
+                                        <a href="#!" class="modal-trigger black-text bgfff d-flex mb10px upwardeffect bottomborder_ccc bordernone_lastele">
+                                            <div class="grey-text text-darken-1 f15px mt8px">
+                                                <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">live_tv</i>
+                                            </div>
+                                            <div class="d-block alignv bold f15px padding5pxtb">
+                                                <div class="d-flex bold f15px">
+                                                    <div class="d-block">
+                                                        <div class="bold fg1 f16px">Hosted on Grapevine Live</div>
+                                                        <div class="grey-text text-darken-1 f15px mb10px">When the event starts, you'all watch the live cideo on this event page.</div>
+                                                    </div>
+                                                    <i class="material-icons blackicon">chevron_right</i>
+                                                </div>
+
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px" ng-if="Get_ClassInfo.length>0">
+                                    <div class="f16px bold6 mb10px">Grapevine Classes</div>
+                                    <div class="bgfff d-flex upwardeffect">
+                                        <i class="fa fa-link f20px box35px grey-text text-darken-2 padding8px mr10px circular_with_title"></i>
+                                        <div class="d-block alignv bold f15px padding5pxtb">
+                                            <div class="bold6 fg1 f14px">Third party links</div>
+                                            <div class="grey-text text-darken-1 f13px">You instructor will host classes using another tool. You can open the to join.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bgfff d-flex upwardeffect">
+                                        <i class="material-icons f20px box35px grey-text text-darken-2 padding8px mr10px circular_with_title">assignment</i>
+                                        <div class="d-block alignv bold f15px padding5pxtb">
+                                            <div class="bold6 fg1 f14px">A group chat for your class</div>
+                                            <div class="grey-text text-darken-1 f13px">Message your class group chat to ask your instructor questions or get support from other students.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px">
+                                    <div class="d-flex alignv ">
+                                        <div class="f16px bold6 mb10px fg1">Meet your hosts</div>
+                                        <a href="#!" class="paddinglr5px waves-effect brds5px bold">See All</a>
+                                    </div>
+
+                                    <div class="row mb0-im">
+                                        <div class="col s12">
+                                            <div class="slideritem scroll_start_div">
+                                                @*<div class="brds5px overflow_hidden z-depth-1 mw80per fg1 w100 mr10px mtb5px" style="">
+                                <div class=" waves-effect waves-light" zm="zoomer">
+                                    <img src="../workplace_resfile/images/upcoming_event.png" class="w100 vam" dompx_value="2" dompx_prop="height" style="height:180px;">
+                                    <div class="paddinglr10px">
+                                        <div class="bottomborder_ccc center-align mtb10px">
+                                            <div class="black-text f17px bold_ex">Hagia Sopa Toour</div><div class="grey-text f13px bold mb10px">MON, MUG 1 AT 8:30 PM UYC+05:30</div>
+                                        </div>
+                                        <div class="d-block mh82px">
+                                            <div class="grey-text text-darken-1 f14px mb10px">We are a registered Institution With Zambia Counselling Council, PACRA and cleared with...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-block alignv padding10px">
+                                    <a href="#!" class="padding7px10px grey w100 d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text"><div class="mauto d-flex alignv f15px old6"> <i class="fa fa-thumbs-up mr5px"></i>Like</div></a>
+                                </div>
+                            </div>
+                            <div class="brds5px overflow_hidden z-depth-1 mw80per fg1 w100 mr10px mtb5px" style="">
+                                <div class=" waves-effect waves-light" zm="zoomer">
+                                    <img src="../workplace_resfile/images/upcoming_event.png" class="w100 vam" dompx_value="2" dompx_prop="height" style="height:180px;">
+                                    <div class="paddinglr10px">
+                                        <div class="bottomborder_ccc center-align mtb10px">
+                                            <div class="black-text f17px bold_ex">Hagia Sopa Toour</div><div class="grey-text f13px bold mb10px">MON, MUG 1 AT 8:30 PM UYC+05:30</div>
+                                        </div>
+                                        <div class="d-block mh82px">
+                                            <div class="grey-text text-darken-1 f14px mb10px">We are a registered Institution With Zambia Counselling Council, PACRA and cleared with...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-block alignv padding10px">
+                                    <a href="#!" class="padding7px10px grey w100 d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text"><div class="mauto d-flex alignv f15px old6"> <i class="fa fa-thumbs-up mr5px"></i>Like</div></a>
+                                </div>
+                            </div>*@
+                                                <div class="brds5px overflow_hidden z-depth-1 mw80per fg1 w100 mr10px mtb5px" style="" ng-repeat="z in x._EventCo_Hosts">
+                                                    <div class="w100 waves-effect waves-light" zm="zoomer">
+                                                        <div class="d-flex alignv" dompx_value="2" dompx_prop="height" style="height:180px;">
+                                                            <div class="box150px mauto">
+                                                                <img ng-src="{{z.ProfilePic}}" class="wh100 coversize circle">
+                                                            </div>
+                                                        </div>
+                                                        <div class="paddinglr10px">
+                                                            <div class="bottomborder_ccc center-align mt10px">
+                                                                <div class="black-text f17px bold_ex">{{z.FeedChannelTitle}}</div><div class="grey-text f13px bold mb10px">Host</div>
+                                                            </div>
+                                                            <div class="d-block mh82px hide">
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-block alignv padding10px" ng-if="z.IsFriend==0">
+                                                        <a href="#!" class="padding7px10px grey w100 d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text">
+                                                            <div class="mauto d-flex alignv f15px old6 AddFriends"> <i class="fa fa-user-plus mr5px"></i>Add Friend</div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="bottomborder_ccc paddingtb10px">
+                                    <div class="f16px bold6 mb10px">Responses</div>
+
+                                    <div class="d-flex align center-align mb20px f16px" ng-repeat="x in GetAllActivitiesOnActivityID">
+                                        @*<a href="#Responses_Page" ng-repeat="y in x._PollOptions" ng-if="y.OptionText=='Going'" class="modal-trigger waves-effect col s4 padding8px black-text border1pxccc brds5px mr12px m0_lastele"> <div class="mb2px bold">Going</div> <div class="bold_ex f20px">{{y.ResponseCount}}</div></a>*@
+                                        <a href="#Responses_Page" ng-click="GetAttendingUsers()" class="modal-trigger waves-effect col s4 padding8px black-text border1pxccc brds5px mr12px m0_lastele">
+                                            <div class="mb2px bold"></div> <div class="bold_ex f20px"><span ng-if="x.Option2Text==''">0 Going</span><span ng-if="x.Option2Text !=''">{{x.Option2Text}}</span></div>
+                                        </a>
+
+
+                                        <a href="#Responses_Page" class="modal-trigger waves-effect col s4 padding8px black-text border1pxccc brds5px mr12px m0_lastele"> <div class="mb2px bold"></div> <div class="bold_ex f20px InterestedCount"><span ng-if="x.Option1Text==''">0 Interested</span><span ng-if="x.Option1Text !=''">{{x.Option1Text}}</span></div></a>
+                                        <a href="#!" class="col s4 padding8px black-text border1pxccc brds5px mr12px m0_lastele"> <div class="mb2px bold"></div> <div class="bold_ex f20px"><span ng-if="x.Option1Text==''">0 Shares</span><span ng-if="x.vShareCount !=''">{{x.vShareCount}}</span></div></a>
+
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px">
+                                    <div class="d-flex alignv ">
+                                        <div class="f16px bold6 mb10px fg1">More Classes by this Host</div>
+                                        <a href="#!" class="paddinglr5px waves-effect brds5px bold">See All</a>
+                                    </div>
+
+                                    <div class="row mb0-im">
+                                        <div class="col s12">
+                                            <div class="slideritem scroll_start_div" id="slider_height">
+
+                                                <div class="brds5px overflow_hidden z-depth-1 mw80per fg1 w100 mr10px mtb5px" ng-repeat="x in CoHostsEvents" style="">
+                                                    <div class=" waves-effect waves-light SelectEventFeed" zm="zoomer" Feedid="{{x.FeedID}}" Activityid="{{x.ActivityID}}" feedchannelid="{{x.FeedChannelID}}" Activitytypeid="{{x.ActivityTypeID}}">
+                                                        <img ng-src="{{x.ActivityImagePath}}" class="slideritemevent w100 coversize vam" id="slider_height" dompx_value="2" dompx_prop="height" style="height:180px;">
+                                                        <div class="padding10px" style="min-height: 140px;">
+                                                            <div class="red-text f14px bold ">{{x.EventDateTime}}</div>
+                                                            <div class="black-text f17px bold_ex">{{x.ActivityDetails}}</div>
+                                                            <div class="grey-text text-darken-1 f14px mb10px">{{x.ActivityDescription}}</div>
+                                                            <div class="grey-text text-darken-1 f14px"><span ng-if="x.Option1Text==''">0 Interested</span><span ng-if="x.Option1Text !=''">{{x.Option1Text}} </span></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex padding10px">
+                                                        <div class="cr_toggle fg1 modal-trigger" ng-repeat="y in x._PollOptions" ng-if="x.IsPastEvent=='0' && x.ActivityID==y.ActivityID && y.OptionText=='Interested'" data-target="yourresponse_discoverevent" zms="">
+                                                            <input type="checkbox" checked="checked" class="cr_input SinglePollOptionCheckGroup interestedbtn1"
+                                                                   ng-if="y.MyResponse=='1'" activityid="{{y.ActivityID}}" OptionText="{{y.OptionText}}"
+                                                                   feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                            <input type="checkbox" class="cr_input SinglePollOptionCheckGroup interestedbtn1"
+                                                                   ng-if="y.MyResponse!=='1'" activityid="{{y.ActivityID}}" OptionText="{{y.OptionText}}"
+                                                                   feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+
+
+                                                            <div class="cr_default padding8px  grey  lighten-2  f17px center-align bold brds5px black-text"> <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                                                            <div class="cr_active padding8px f17px center-align bold brds5px feel"> <i class="fa fa-star mr8px"></i><span> Interested </span></div>
+                                                        </div>
+
+                                                        <a href="#!" class="padding8px mw45px grey d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text ml5px ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{x.FeedChannelID}}&FeedID={{x.FeedID}}&ActivityTypeID={{x.ActivityTypeID}}&ActivityID={{x.ActivityID}}&PageFrom="> <i class="fa fa-share mauto"></i></a>
+                                                    </div>
+                                                    @*<div class="d-flex alignv padding10px">
+                                    <div class="cr_toggle fg1 modal-trigger" data-target="yourresponse_discoverevent" zms="">
+                                        <input type="checkbox" class="cr_input">
+                                        <div class="cr_default padding7px10px blue f17px center-align bold brds5px white-text"> <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                                        <div class="cr_active padding7px10px f17px center-align bold brds5px feel"> <i class="fa fa-star mr8px"></i><span> Interested </span></div>
+                                    </div>
+                                    <a href="#!" class="padding7px10px grey d-block waves-effect lighten-2  f17px center-align bold brds5px black-text ml5px"> <i class="fa fa-share mr5px"></i></a>
+                                </div>*@
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px">
+                                    <div class="d-flex alignv ">
+                                        <div class="f16px bold6 mb10px fg1">Suggested Events</div>
+                                        <a href="#!" class="paddinglr5px waves-effect brds5px bold">See All</a>
+                                    </div>
+
+                                    <div class="row mb0-im">
+                                        <div class="col s12  ">
+                                            <div class="slideritem scroll_start_div">
+
+                                                <div class="brds5px overflow_hidden z-depth-1 mw80per fg1 w100 mr10px mtb5px" ng-repeat="x in GetAllActivities">
+                                                    <div class="waves-effect waves-light SelectEventFeed" @*data-target="singlepage_discoverevent"*@ zm="zoomer" Feedid="{{x.FeedID}}" Activityid="{{x.ActivityID}}" feedchannelid="{{x.FeedChannelID}}" Activitytypeid="{{x.ActivityTypeID}}">
+                                                        <img ng-src="{{x.ActivityImagePath}}" class="w100 coversize vam" dompx_value="2" dompx_prop="height" style="height:180px;">
+                                                        <div class="padding10px" style="min-height: 100px;">
+                                                            <div class="red-text f14px bold">{{x.EventDateTime}}</div>
+                                                            <div class="black-text f17px bold_ex">{{x.ActivityDetails}}</div>
+                                                            <div class="grey-text text-darken-1 f14px">{{x.ActivityDescription}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex alignv padding10px">
+                                                        @*<div class="cr_toggle fg1 modal-trigger" data-target="yourresponse_discoverevent" zms="">
+                                        <input type="checkbox" class="cr_input">
+                                        <div class="cr_default padding7px10px blue f17px center-align bold brds5px white-text">
+                                        <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                                        <div class="cr_active padding7px10px f17px center-align bold brds5px feel">
+                                        <i class="fa fa-star mr8px"></i><span> Interested </span></div>
+                                    </div>*@
+                                                        <div class="cr_toggle fg1 modal-trigger">
+                                                            <input type="checkbox" checked="checked" class="cr_input SinglePollOptionCheckGroup interestedbtn1" ng-click="getData()"
+                                                                   ng-if="y.MyResponse=='1'" activityid="{{y.ActivityID}}"
+                                                                   feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" OptionText="{{y.OptionText}}"
+                                                                   addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                                                            <input type="checkbox" class="cr_input SinglePollOptionCheckGroup interestedbtn1"
+                                                                   ng-if="y.MyResponse!=='1'" activityid="{{y.ActivityID}}" OptionText="{{y.OptionText}}"
+                                                                   feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+
+                                                            <div class="cr_default padding8px  grey  lighten-2  f17px center-align bold brds5px black-text"> <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                                                            <div class="cr_active padding8px f17px center-align bold brds5px feel blue-text selected_response"> <i class="fa fa-star mr8px"></i><span> Interested </span><i class="fa fa-caret-down mr8px blue-text"></i></div>
+                                                        </div>
+                                                        <a href="#!" class="padding7px10px grey d-block waves-effect lighten-2  f17px center-align bold brds5px black-text ml5px  ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{x.FeedChannelID}}&FeedID={{x.FeedID}}&ActivityTypeID={{x.ActivityTypeID}}&ActivityID={{x.ActivityID}}&PageFrom="> <i class="fa fa-share mr5px"></i></a>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px">
+                                    <div class="f16px bold6 mb10px">Suggested Friends</div>
+
+                                    <div class="mb20px f15px ">
+
+                                        <div class="d-flex alignv padding5pxtb" ng-repeat="x in usersallfriends_top_3" PageNo="{{x.PageNo}}"
+                                             FeedChannelLogo="{{x.FeedChannelLogo}}"
+                                             FeedChannelParticiapntTypeID="{{x.FeedChannelParticiapntTypeID}}" full_name="{{x.FeedChannelTitle.trim()}}">
+                                            <a href="#!" class="d-flex fg1 linkactive  alignv black-text">
+                                                <img ng-src="{{x.FeedChannelLogo}}" class="box40px mw40px coversize mr8px">
+                                                <div class="fg1  bold">{{x.FeedChannelTitle.trim()}}</div>
+                                            </a>
+                                            <div class="cr_toggle">
+                                                <input type="checkbox" class="cr_input invite_to_event" FeedChannelTitle="{{x.FeedChannelTitle}}" FeedChannel_ID="{{x.FriendFeedChannelID}}">
+                                                <div class="cr_active padding5px10px grey  lighten-2   center-align bold brds5px black-text">  <span>Cancel</span></div>
+                                                <div class="cr_default padding5px10px  center-align bold brds5px feel"> <span>Invite</span></div>
+                                            </div>
+                                        </div>
+                                        @*<div class="d-flex alignv padding5pxtb">
+                        <a href="#!" class="d-flex fg1 linkactive  alignv black-text">
+                            <img src="../workplace_resfile/images/icons/glogocircular.png" class="box40px mw40px coversize mr8px">
+                            <div class="fg1  bold ">Harsit Rastogi</div>
+                        </a>
+                        <div class="cr_toggle">
+                            <input type="checkbox" class="cr_input">
+                            <div class="cr_active padding5px10px blue center-align bold brds5px white-text">  <span>Cancel</span></div>
+                            <div class="cr_default padding5px10px  center-align bold brds5px feel"> <span>Invite</span></div>
+                        </div>
+                    </div>*@
+
+                                        <a href="#shareto_singlediscoverevent" btnType="EventPage" class="btn grey modal-trigger lighten-3 brds5px waves-effect f17px mt10 btn_smt point-flex black-text bold ShareFeed" FeedID="">
+                                            <i class="fa fa-user-plus mr5px"></i> Invite Friends
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="bottomborder_ccc paddingtb10px hide">
+                                    <div class="f16px bold6 mb10px">Details</div>
+                                    <div class="d-flex alignv padding5pxtb">
+                                        <a href="#!" class="d-flex fg1 linkactive  alignv black-text">
+                                            <img src="../workplace_resfile/images/icons/glogocircular.png" class="box40px mw40px coversize mr8px">
+                                            <div class="fg1 lineheight17px">
+                                                <div class="bold text_ellipse1lines">Harsit Rastogi</div>
+                                                <div class="f13px grey-text"> Host</div>
+                                            </div>
+                                        </a>
+                                        <a href="#!" class="padding5px10px black-text waves-effect  center-align bold brds5px grey lighten-3"> Message </a>
+                                    </div>
+                                    <div class="blak-text  text-darken-1 "> PLEASE SEND US MESSAGE TO REGISTER </div>
+                                    <a href="#!" class="mb5px text-darken-1"></a>
+
+                                    <div class="d-flex wrap  padding5pxtb alignv">
+                                        <a href="#!" class="squarebox padding5px10px  mr8px mb8px  waves-effect  bgf6  grey lighten-2  c_black  bold"> Gardening</a>
+                                        <a href="#!" class="squarebox padding5px10px  mr8px mb8px  waves-effect  bgf6  grey lighten-2  c_black  bold"> Gardening</a>
+                                        <a href="#!" class="squarebox padding5px10px  mr8px mb8px  waves-effect  bgf6  grey lighten-2  c_black  bold"> Gardening</a>
+                                    </div>
+                                    <div class="paddingtb10px ">
+                                        <div class="z-depth-2 d-flex waves-effect   padding10px brds5px">
+
+                                            <img src="../workplace_resfile/images/icons/glogocircular.png" class="vam circle box30px mw30px mr8px">
+                                            <div class="fg1 d-flex alignv">
+                                                <div class="fg1">
+                                                    <div class="bold f16px mb2px black-text">Event Transperency</div>
+                                                    <div class="grey-text f14px text-darken-1">Grapevine is Showing information to help you better  understand  the purpose of the event </div>
+                                                </div>
+                                                <i class="material-icons ml5px f30px">chevron_right</i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="bottomborder_ccc paddingtb10px hide">
+                                    <div class="f16px bold6 mb10px">Hosted by</div>
+
+                                    <a class="c_black d-flex  alignv linkactive paddimg5px15px" ng-repeat="z in x._EventCo_Hosts" href="#!">
+                                        <img ng-src="{{z.ProfilePic}}" class="circle vam mw40px coversize mr8px" height="40" width="40" alt_firstleter="{{z.FeedChannelTitle.trim().substring(0,1)}}">
+                                        <div class="fg1 bold">{{z.FeedChannelTitle}}</div>
+                                    </a>
+                                </div>
+
+                                <div class="bottomborder_ccc paddingtb10px hide">
+                                    <div class="f16px bold6 mb10px fg1">About Philippine Agriculture Webniar</div>
+                                    <div class="brds5px overflow_hidden z-depth-1">
+                                        <div class="w100 waves-effect waves-light">
+                                            <img src="../workplace_resfile/images/upcoming_event.png" class="w100 vam" dompx_value="2" dompx_prop="height">
+
+                                        </div>
+                                        <div class="d-flex alignv padding10px">
+                                            <img src="../workplace_resfile/images/icons/glogocircular.png" class="box40px mw40px circle bged mr10px">
+                                            <div class="fg1">
+                                                <div class="bold f15px">Philepse Agriculure webniar</div>
+                                                <div class="f13px grey-text text-darken-1">Agriculture Service <span class="withdot_before">15 k likes</span></div>
+                                            </div>
+
+                                            <div class="cr_toggle">
+                                                <input type="checkbox" class="cr_input">
+                                                <div class="cr_default padding5px10px blue f17px center-align bold brds5px white-text"> <canvas class="grpv-icons grpv-like-o white mt5" width="25" height="20"></canvas> </div>
+                                                <div class="cr_active padding5px10px     f17px center-align bold brds5px feel"> <canvas class="grpv-icons grpv-like blue mt5" width="25" height="20"></canvas></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb8px col s12 bgfff padding8pxtblr0 bottomborder_ccc" ng-if="x._crm_FeedLocation.Latitude!=null">
+                                <div class="bold_ex f15px mtb5px col s12 paddinglr0px">About the Venue</div>
+                                @*<div class="" id="eventmap" background-img="https://zdnet2.cbsistatic.com/hub/i/2019/01/16/41a395b2-f69a-4787-84ac-398d181f2aba/paris-duckduckgo.png" style="height:150px">
+            </div>*@
+                                <div class="col s12 paddinglr0px w100 coversize">
+                                    <div class="w100 coversize" id="eventmap" src="https://zdnet2.cbsistatic.com/hub/i/2019/01/16/41a395b2-f69a-4787-84ac-398d181f2aba/paris-duckduckgo.png" style="height:150px">                       </div>
+                                </div>
+                                <div class="col s12 d-flex alignv padding5pxtb paddinglr0px c_light_black mb5px">
+                                    <i class="fa fa-street-view mr8px"></i>
+                                    <div class="fg1">
+
+                                        {{x._crm_FeedLocation.Place}}
+                                    </div>
+                                </div>
+                                <div class="col s12">
+                                    <a class="d-block modal-trigger btn_smt btn silver d-block waves-effect waves-light" href="#!"> GO TO PAGE</a>
+                                </div>
+                            </div>
+                            <div class="mb8px col s12 bgfff padding8pxtblr0 bottomborder_ccc">
+                                <div class="bold_ex f15px mtb5px col s12 paddinglr0px">Documents</div>
+
+                                <div class="col s12 paddinglr0px">
+                                    <a href="#MainDocModal" class="modal-trigger btn_smt btn d-block waves-effect waves-light  mt10 bold"><i class="fa fa-plus vab mr5px f16px"></i>Add Docs </a>
+                                </div>
+
+                            </div>
+                            <div class="mb8px col s12 bgfff padding8pxtblr0 bottomborder_ccc">
+                                <div class="bold_ex f15px mtb5px col s12 paddinglr0px">Gallery</div>
+
+                                <div class="multi_img h150px_a col s12 paddinglr0px">
+                                    <a href="#!" class="multi_img_content" ng-repeat="x in GetAllActivitiesObject | limitTo:9" ng-if="x.FeedObjectType==='Photo'">
+                                        <img ng-src="{{x.FeedObjectFilePath}}">
+                                    </a>
+
+                                </div>
+
+                                <div class="col s12">
+                                    <a href="#upload_Eventalbums_tab_viewscreen" class="modal-trigger btn_smt btn d-block waves-effect waves-light silver mt10 bold GetFeedDetailsOfEvent" FeedID="{{x.FeedID}}">  See All photos <i class="fa fa-angle-right vab ml2px"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="paddinglr10px">
+                        @*@Html.Partial("_ActivityDocuments")*@
+                        <div id="discussion_eventdiscover" class="d-none">
+                            <div class="mb8px col s12 bgfff padddingno" ng-if="x.CanPost==1 || x.CanPost=='1'">
+                                <div class="d-flex alignv padding5pxtb">
+                                    <img src="~/workplace_resfile/images/userphotoicon.jpg" height="40" width="40" class="coversize circle mr8px" alt_firstleter="U">
+                                    <a class="fg1 grey-text text-darken-1 f15px gotopost" ActivityID="{{x.ActivityID}}" FeedChannelID="{{x.FeedChannelID}}" ActivityTypeName="{{x.ActivityTypeName}}" FeedID="{{x.FeedID}}" id="gotopost">Say something<sup>...</sup></a>
+                                    <div class="fileuploadbtn waves-effect padding5px brds5px ml5px">
+                                        <input type="file" accept="image/*" id="uploadActivityPhotos" FeedChannelID="{{x.FeedChannelID}}" ActivityTypeName="{{x.ActivityTypeName}}" ActivityID="{{x.ActivityID}}">
+                                        <i class="fa fa-picture-o mr2px fileicon vam" aria-hidden="true"></i>
+                                        <label class="filelable">Photo</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb0-im EventAllFeeds"></div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal hoveronoff right-sheet gravine_browser" modal-overlay="false" id="gravine_browser">
+
+            <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+                <div class="hovershow d-none">
+                    <div class="d-flex alignv ">
+                        <div class="fg1 d-flex alignv just_fend">
+                            <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                            <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <header class="pageheader white bottomborder_ccc hide">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+                <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex gravineBrowserOption">more_vert</a>  @*show this as usability  'gravineBrowserOption'*@
+                <ul class="dropdown-content wfc" id="gravine_browser_option">
+                    <li>
+                        <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                            <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                        </div>
+                    </li>
+                    <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                    <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                    <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                    <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                    <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                    <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                    <li class="divider"></li>
+                    <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+                </ul>
+            </header>
+            <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+            <div class="point-flex absolute wh100 topleft0px zindex_minus"><i class="fa fa-spinner fa-spin fa-2x black-text"></i></div>
+        </div>
+        <div class="modal hoveronoff right-sheet grapevine_externallink_browser" modal-overlay="false" id="grapevine_externallink_browser">
+
+            <div class="absolute topleft0px w100 bg_tran_black">
+                <div class="hovershow">
+                    <div class="d-flex alignv ">
+                        <div class="fg1 d-flex alignv justc">
+                            <a href="#!" class="black-text box20px mw20px point-flex waves-effect mr5px modal-close">
+                                <i class="fa fa-close"></i>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <iframe class="gravine_browser_externallink_frame point-flex absolute wh100 topleft0px zindex_minus" id="gravine_browser_externallink_iframe" name="gravine_externallink_browser"></iframe>
+
+        </div>
+        <div id="postfeed_album_create_design" class="modal right-sheet bgf6">
+            <div class="modal-content padddingno">
+                <header class="pageheader bgfff">
+                    <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1">
+                        Create Albums
+                    </div>
+                    <a class="c_light_black bold  linkactive  f18px mr8px" id="CreateAlbum">Create</a>
+                </header>
+                <div class="row bgfff mb0">
+                    <div class="input-field col s12">
+                        <input type="text" id="AlbumName" placeholder="Album name">
+                    </div>
+                    <div class="col s12">
+                        <textarea class="materialize-textarea" id="AlbumDescription" placeholder="Add a description (optional)" style="height: 43px;"></textarea>
+                    </div>
+                </div>
+                <div class="row mtb5px bgfff">
+                    <div class="col s12  padddingno  c_light_black f17px bgfff borderbottom1pxed bordertop1pxed">
+                        <a href="#groupprivacy" onclick='$(".UpdateFeedPrivacy").addClass("hide");' class="paddding5px12px padding12pxtb linkactive alignv d-flex modal-trigger linkactive contributorPrivacygroup">
+                            <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                            <div class="flexgrow1">
+                                <div class="c_black">Friends</div>
+                                <div class="c_light_black f15px">Your friends on facebook</div>
+                            </div>
+                        </a>
+                        <a href="#groupprivacy_checked" class="paddding5px12px padding12pxtb linkactive alignv d-flex modal-trigger linkactive hide contributorPrivacy GetPrivacyPop">
+                            <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                            <div class="flexgrow1">
+                                <div class="c_black">Friends of Contributors</div>
+                                <div class="c_light_black f15px">Contributors and their freinds</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="row mtb5px">
+                    <div class="col s12  bgfff    c_light_black f17px bgfff borderbottom1pxed bordertop1pxed">
+                        <div class="switch padding12pxtb">
+                            <label class="c_light_black f17px d-flex alignv">
+                                <span class="fg1">Add Contributor</span>
+                                <input type="checkbox" id="AddContributors">
+                                <span class="lever"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col s12   paddingno bgfff    c_light_black f17px bgfff borderbottom1pxed bordertop1pxed hide contributorPrivacy">
+                        <a href="#postfeed_editContributors" class="paddding5px12px padding12pxtb d-block linkactive c_light_black modal-trigger">
+                            Choose Friends
+                        </a>
+                    </div>
+                    <div class="col s12  c_light_black f13px">
+                        <div class="padding12pxtb">
+                            Add friend as contributors and they can add their own photos, text posts and more.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal right-sheet white" id="Responses_Page">
+            <header class="pageheader white w100 borderbottom1pxed mb10px">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Responses</div>
+            </header>
+            <div class="d-block padding10px" ng-repeat="x in GetAllActivitiesOnActivityID">
+                <div class="bold6 f16px"><span ng-if="x.Option1Text==''">0 Interested</span><span ng-if="x.Option1Text !=''">{{x.Option1Text}}</span> .<span ng-if="x.Option2Text==''">0 Going</span><span ng-if="x.Option2Text !=''"> {{x.Option2Text}} </span></div>
+                <div class="bold f14px">When Friends respond Interested or Attending, you'll see them here.</div>
+                <a href="#!" class="btn grey modal-trigger lighten-3 brds5px waves-effect f17px mt10 btn_smt black-text bold d-flex alignv">
+                    <div class="d-flex alignv mauto">
+                        <i class="material-icons-outlined mr5px f23px">person_add</i> Invite Friends
+                    </div>
+                </a>
+                <div class="white row mb0-im brds5px z-depth-1 mt10px">
+                    <div class="d-flex alignv padding10px overflow_auto w100-im bold6 white bottomborder_ccc">
+                        <div class="fg1 center-align">
+                            <div class="cr_toggle brds5px overflow_hidden">
+                                <input type="radio" class="cr_input " name="Responses_tab" tabfor="Hosting" cr_input_addresspoint="#Responses_Attending_tab" checked="checked">
+                                <div class="cr_default padding5px10px "><div class="fg1 whitespace_nowrap">Attending</div></div>
+                                <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                    <div class="d-flex alignv upwardeffect"><div class="fg1 whitespace_nowrap">Attending</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fg1 center-align">
+                            <div class="cr_toggle brds5px overflow_hidden">
+                                <input type="radio" class="cr_input" name="Responses_tab" tabfor="Invitations" cr_input_addresspoint="#Responses_Interested_tab">
+                                <div class="cr_default padding5px10px "><div class="fg1 whitespace_nowrap">Interested</div></div>
+                                <div class="cr_active padding5px10px blue lighten-5 blue-text">
+                                    <div class="d-flex alignv upwardeffect">
+                                        <div class="fg1 whitespace_nowrap">Interested</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col s12 bgfff padddingno mb10px" id="Responses_Attending_tab">
+
+                        <div class="row mzero">
+                            <div class="col s12">
+                                <div class="d-flex alignv paddingtb10px borderbottom1pxed " ng-repeat="x in AttendingUsers">
+                                    <div class="fg1 d-flex alignv">
+                                        <img ng-src="{{x.profilepic}}" class="box40px circle z-depth-1 mr10px gotoprofile" contactid="{{x.feedchannelparticipantgroupid}}"
+                                             feedchanneltitle="{{x.title}}" feedchannelparticiapnttypeid="{{x.feedchannelparticiapnttypeid}}" channelid="{{x.responsebyfeedchannelid}}">
+                                        <div class="fg1">
+                                            <div class="f15px bold6 gotoprofile" contactid="{{x.feedchannelparticipantgroupid}}"
+                                                 feedchanneltitle="{{x.title}}" feedchannelparticiapnttypeid="{{x.feedchannelparticiapnttypeid}}" channelid="{{x.responsebyfeedchannelid}}">{{x.title}}</div>
+                                            <div class="f13px grey-text">{{x.mutualfriends}} Mutual Friends</div>
+                                        </div>
+                                        <div class="right-align ml5px">
+                                            <a href="#!" class="padding2pxtb paddinglr5px modal-trigger d-flex alignv
+                                                blue-text brds2px bold modal-trigger border1pxinherit f13px AddFriends " page="Profile"
+                                               participantid="{{x.feedchannelparticipantgroupid}}" channelid="{{x.responsebyfeedchannelid}}"><i class="material-icons modal-trigger blue-text f16px mr5px">add</i>Friend</a>
+                                            <a href="#!" class="modal-trigger box35px mw30px waves-circle f20px waves-effect gotofeedsgroup"
+                                               type="Feed" participanttypeid="{{x.feedchannelparticiapnttypeid}}"
+                                               feedchannelbanner="{{x.coverpage}}"
+                                               feedchannelid="{{x.responsebyfeedchannelid}}" feedchannellogo="{{x.profilepic}}"
+                                               feedchanneltitle="{{x.title}}" feedchannelgroupid="{{x.feedchannelparticipantgroupid}}"><canvas class="grpv-icons grpv-msg green" height="20" width="21"></canvas></a>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col s12 bgfff padddingno mb10px" id="Responses_Interested_tab" style="display: none;">
+
+                        2
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="modal bottom-sheet mxhight90" id="shareto_singlediscoverevent" tg_on_off>
+            <div class="padding10px stickytop white center-align bold f17px d-flex alignv  borderbottom1pxed">
+                <a href="#!" class="waves-effect box30px mw30px black-text point-flex circle">
+                    <i class="material-icons on_switch modal-close">close</i>
+                    <i class="material-icons off_switch tg_on_off">arrow_back</i>
+                </a>
+
+                <div class="fg1">Share to</div>  <span class="mw30px"></span>
+            </div>
+            <div class="row mb0-im paddingtb10px on_switch">
+                <div class="col s4 waves-effect center-align">
+                    <a href="#!" class="d-block black-text paddingtb10px bold f15px ShareEventToStory">
+                        <i class="material-icons circle f25px point-flex box50px mlr_auto   grey mb5px  lighten-3">add_to_photos</i>
+                        <div>Your Story</div>
+                    </a>
+                </div>
+                <div class="col s4 waves-effect center-align">
+                    <a href="#!" class="d-block black-text paddingtb10px bold f15px gotopost">
+                        <i class="fa fa-edit circle f25px point-flex box50px mlr_auto   grey mb5px  lighten-3"> </i>
+                        <div>Post</div>
+                    </a>
+                </div>
+                <div class="col s4 waves-effect center-align">
+                    <a href="#!" class="d-block black-text paddingtb10px bold f15px ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{GetAllActivitiesOnActivityID[0].FeedChannelID}}&FeedID={{GetAllActivitiesOnActivityID[0].FeedID}}&ActivityTypeID={{GetAllActivitiesOnActivityID[0].ActivityTypeID}}&ActivityID={{GetAllActivitiesOnActivityID[0].ActivityID}}&PageFrom=">
+                        <i class="fa fa-link circle f25px point-flex box50px mlr_auto   grey mb5px  lighten-3"> </i>
+                        <div>Copy Link</div>
+                    </a>
+                </div>
+                <div class="col s4 waves-effect center-align">
+                    <a href="#sharepostwithother" participantname="Share On Messages" from="Share" participanttypeid="0"
+                       class="d-block black-text paddingtb10px bold f15px SelectSharePostToEntities modal-trigger">
+                        <div class="circle f25px point-flex box50px mlr_auto   grey mb5px  lighten-3">
+                            <canvas class="grpv-icons grpv-msg black circle" height="50" width="27"></canvas>
+                        </div>
+                        <div>Grapevine Messages</div>
+                    </a>
+                </div>
+                <div class="col s4 waves-effect center-align">
+                    <a href="#!" class="d-block black-text paddingtb10px bold f15px CodedUrlLink" btnType="EventSinglePage">
+                        <i class="material-icons circle f25px point-flex box50px mlr_auto   grey mb5px  lighten-3">more_horiz</i>
+                        <div>More</div>
+                    </a>
+                </div>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12 paddingtb10px white stickytop" dompx_value="7.058823529411765" dompx_prop="top">
+                    <div class="d-flex alignv fg1 brds20px  border1pxccc relative overflow_hidden grey mb10px lighten-5">
+                        <a class="absolute topleft0px wh100 on_switch tg_on_off focusbtn z1" nearfocus_class="sharedicoverin"></a>
+                        <i class="fa fa-search box30px mw30px point-flex grey-text"></i>
+                        <input type="text" class="browser-default fg1 border_none padding10px outline_none bgnone f15px sharedicoverin" required="" placeholder="search here...">
+                        <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                    </div>
+                    <div class="row mb0-im alignv">
+                        <div class="col s2">
+                            <img src="../workplace_resfile/images/icons/glogocircular.png" class="box50px mw50px circle mr8px">
+                        </div>
+                        <div class="col s10 relative">
+                            <a class="absolute topleft0px wh100 on_switch tg_on_off focusbtn z1" nearfocus_class="sharedicover_addnote"></a>
+                            <textarea class="materialize-textarea mzero textcounter  sharedicover_addnote" data-length="120" placeholder="Add Notes"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col s12">
+                    <div class="f15px bold paddingtb5px">Suggested Friends</div>
+                    <div class="f15px">
+
+                        <div class="d-flex alignv  padding5pxtb" ng-repeat="x in usersallfriends">
+                            <a href="#!" class="d-flex fg1 linkactive  alignv black-text">
+                                <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.slice(0,1)}}" class="box30px mw30px coversize mr8px">
+                                <div class="fg1 ">{{x.FeedChannelTitle.trim()}}</div>
+
+                            </a>
+                            <div class="cr_toggle">
+                                <input type="checkbox" class="cr_input invite_to_event" FeedChannel_ID="{{x.FriendFeedChannelID}}">
+                                <div class="cr_active padding5px grey  lighten-2   center-align bold brds5px black-text">  <span>Cancel</span></div>
+                                <div class="cr_default padding5px  center-align bold brds5px feel"> <span>Invite</span></div>
+                            </div>
+                        </div>
+                        @*<div class="d-flex alignv  padding5pxtb">
+                            <a href="#!" class="d-flex fg1 linkactive  alignv black-text">
+                                <img src="../workplace_resfile/images/icons/glogocircular.png" class="box30px mw30px coversize mr8px">
+                                <div class="fg1 ">Harsit Rastogi</div>
+                            </a>
+                            <div class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <div class="cr_active padding5px grey  lighten-2   center-align bold brds5px black-text">  <span>Cancel</span></div>
+                                <div class="cr_default padding5px  center-align bold brds5px feel"> <span>Invite</span></div>
+                            </div>
+                        </div>*@
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="modal bottom-sheet" id="yourresponse_discoverevent">
+            <div class="padding10px center-align bold_ex f17px borderbottom1pxed">Your Response</div>
+            <div class="cr_toggle fg1 padding10px bold f17px">
+                <input type="radio" class="cr_input" name="dds">
+                <div class="cr_default   black-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-star mr8px"></i>
+                        <span class="fg1"> Interested </span>
+                        <i class="material-icons">radio_button_unchecked</i>
+                    </div>
+                </div>
+                <div class="cr_active blue-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 blue lighten-5    fa-star mr8px"></i>
+                        <span class="fg1"> Interested </span>
+                        <i class="material-icons">radio_button_checked</i>
+                    </div>
+                </div>
+            </div>
+            <div class="cr_toggle fg1 padding10px bold f17px">
+                <input type="radio" class="cr_input" name="dds">
+                <div class="cr_default   black-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-check-circle mr8px"></i>
+                        <span class="fg1"> Going </span>
+                        <i class="material-icons">radio_button_unchecked</i>
+                    </div>
+                </div>
+                <div class="cr_active blue-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 blue lighten-5  fa-check-circle mr8px"></i>
+                        <span class="fg1"> Going </span>
+                        <i class="material-icons">radio_button_checked</i>
+                    </div>
+                </div>
+            </div>
+            <div class="cr_toggle fg1 padding10px bold f17px">
+                <input type="radio" class="cr_input" name="dds">
+                <div class="cr_default   black-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-times-circle mr8px"></i>
+                        <span class="fg1"> Not Interested </span>
+                        <i class="material-icons">radio_button_unchecked</i>
+                    </div>
+                </div>
+                <div class="cr_active blue-text">
+                    <div class="d-flex alignv">
+                        <i class="fa circle point-flex box40px mw40 blue lighten-5    fa-times-circle mr8px"></i>
+                        <span class="fg1"> Not Interested  </span>
+                        <i class="material-icons">radio_button_checked</i>
+                    </div>
+                </div>
+            </div>
+            <a href="#!" class="d-flex black-text alignv f17px padding10px bordertop1pxed ">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3    fa-users mr8px"></i>
+                <span class="fg1 ">Visible  to the hosts and <b>Friends </b> </span>
+                <i class="material-icons">chevron_right</i>
+            </a>
+        </div>
+        <div class="modal bottom-sheet" id="yourrespons_singlediscoverevent">
+            <div class="padding10px center-align bold f17px modal-close borderbottom1pxed"><a href="#!" class="material-icons waves-effect box30px mw30px black-text point-flex circle">close</a></div>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-star mr8px"></i>
+                <span class="fg1"> Interested </span>
+
+            </a>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3 fa-check-circle mr8px"></i>
+                <span class="fg1"> Going </span>
+
+            </a>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3 fa-times-circle mr8px"></i>
+                <span class="fg1"> Not  Interested </span>
+
+            </a>
+
+        </div>
+
+        <div class="modal bottom-sheet mxhight90" id="moer_singlediscoverevent">
+            <div class="padding10px center-align bold f17px modal-close borderbottom1pxed" id="EventFeedID" feedid="{{GetAllActivitiesOnActivityID[0].FeedID}}">
+                <a href="#!" class="material-icons waves-effect box30px mw30px black-text point-flex circle">close</a>
+            </div>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{GetAllActivitiesOnActivityID[0].FeedChannelID}}&FeedID={{GetAllActivitiesOnActivityID[0].FeedID}}&ActivityTypeID={{GetAllActivitiesOnActivityID[0].ActivityTypeID}}&ActivityID={{GetAllActivitiesOnActivityID[0].ActivityID}}&PageFrom=">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-share mr8px"></i>
+                <span class="fg1">Share</span>
+
+            </a>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3 fa-calendar mr8px"></i>
+                <span class="fg1">Add to calender</span>
+
+            </a>
+            @*<a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-bookmark mr8px"></i>
+                <span class="fg1">Save</span>
+
+            </a>*@
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text SavePost" ng-if="GetAllActivitiesOnActivityID[0].IsSaved===1" PageName="EventSinglePage" FeedID="{{GetAllActivitiesOnActivityID[0].FeedID}}" posttype="UnsavePost">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-bookmark mr8px"></i>
+                <span class="fg1">Saved</span>
+            </a>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text SavePost" ng-if="GetAllActivitiesOnActivityID[0].IsSaved===0" PageName="EventSinglePage" FeedID="{{GetAllActivitiesOnActivityID[0].FeedID}}" posttype="SaveEvent">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-bookmark mr8px"></i>
+                <span class="fg1">Save</span>
+            </a>
+            <a href="#!" class="d-flex-im waves-effect alignv padding10px bold f17px black-text CopyAppLink" link="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{GetAllActivitiesOnActivityID[0].FeedChannelID}}&FeedID={{GetAllActivitiesOnActivityID[0].FeedID}}&ActivityTypeID={{GetAllActivitiesOnActivityID[0].ActivityTypeID}}&ActivityID={{GetAllActivitiesOnActivityID[0].ActivityID}}&PageFrom=" btnType="copy">
+                <i class="fa circle point-flex box40px mw40 grey  lighten-3  fa-link mr8px "></i>
+                <span class="fg1">Copy Link</span>
+
+            </a>
+            <a href="#ReportFeed" class="grouplistitem d-flex-im waves-effect alignv padding10px bold f17px black-text modal-trigger BindReportReason">
+                <i class=" circle point-flex box40px mw40 grey  lighten-3 material-icons f20px mr8px">feedback</i>
+                <span class="fg1">Find support or report events</span>
+
+            </a>
+
+        </div>
+        <div class="modal right-sheet white" id="Event_InviteStudents">
+            <div class="modal-content no-padding">
+                <header class="pageheader white w100 borderbottom1pxed mb10px">
+                    <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                    <div class="fg1 text_ellipse1lines">Invite Students</div>
+                    @*<a href="#!" class="border1pxinherit blue-text brds5px waves-effect point-flex modal-trigger mr10px padding5px10px f15px">Save</a>*@
+                </header>
+
+                <div class="d-block padding10px">
+                    <div class="d-flex alignv relative padding5px mb15px z-depth-1 brds5px" ng-repeat="x in StudentsList._Feed_Channel_List">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.substring(0,1)}}"
+                             class="circle coversize border1pxf1 mw50px padding2px box50px">
+                        <div class="d-flex alignv fg1 ml10px">
+                            <div class="c_black f17px fg1">
+                                <span class="bold6 text_ellipse1lines">
+                                    {{x.FeedChannelTitle}}
+                                </span>
+                            </div>
+                            <a href="#!" FeedChannel_ID="{{x.FeedChannel_ID}}" FeedChannelTitle="{{x.FeedChannelTitle}}"
+                               class="mw80px w80px waves-effect waves-light padding5px blue white-text bold5 blue center-align brds5px f14px whitespace_nowrap inviteStudents">invite</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal right-sheet white" id="Event_Addcoverphoto_page">
+            <header class="pageheader white w100 borderbottom1pxed mb10px">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Add cover photo</div>
+                <a href="#!" class="border1pxinherit blue-text brds5px waves-effect point-flex modal-trigger mr10px padding5px10px f15px" id="UploadEventCover">Save</a>
+            </header>
+            <div class="row mzero">
+                <div class="col s12">
+                    <div class="d-block alignv relative mb5px">
+                        <div class="d-flex alignv right-align absolute top right0">
+                            @*<a href="#" class="modal-trigger paddinglr5px-im modal-trigger box30px waves-effect point-flex white-text blue circle">
+                                <i class="fa fa-pencil f16px"></i>
+                            </a>*@
+                            <a href="#" class="modal-trigger paddinglr5px-im modal-trigger box30px waves-effect point-flex white-text blue oxy circle">
+                                <div class="fileuploadbtn alignv bold f14px box20px">
+                                    <i class="fa fa-pencil f16px"></i><input type="file" id="FileBtnEventCover" accept="image/*">
+                                </div>
+                            </a>
+                        </div>
+                        <img ng-src={{GetAllActivitiesOnActivityID[0].ActivityImagePath}} id="EventCoverPhoto" class="w100 mt15px">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+        @*@Html.Partial("_ChatMessagePartial")*@
+        @*@Html.Partial("_FeedPopUps")*@
+        @Html.Partial("_NearByPlacePopup")
+        <div class="modal right-sheet hoveronoff" modal-overlay="false" id="gravine_browser">
+
+            <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+                <div class="hovershow d-none">
+                    <div class="d-flex alignv ">
+                        <div class="fg1 d-flex alignv just_fend">
+                            <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                            <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <iframe id="gravine_browser_iframe" class="gravine_browser_frame" name="gravine_browser"></iframe>
+            <div class="point-flex absolute wh100 topleft0px zindex_minus"><i class="fa fa-spinner fa-spin fa-2x black-text"></i></div>
+        </div>
+        <div class="modal right-sheet white" id="EventTransparency_popup">
+            <header class="pageheader white w100 borderbottom1pxed mb10px">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 text_ellipse1lines">Event Transparency</div>
+            </header>
+            <div class="d-block padding10px">
+
+                <div class="d-flex bottomborder_ccc mb10px pb12px">
+                    <div class="mauto mw70per">
+                        <img class="vam w100 h130px-im white coversize brds10px" src="https://cdn.grapevine.work/grapevine.work/EventIcon/eventicon.png">
+                        <div class="f16px bold6 mt10px center-align">Shri Yughal Parikama</div>
+                    </div>
+                </div><div class="d-block">
+                    <div class="f16px bold6 mb10px">Event History</div>
+                    <div class="d-block padding5pxtb bottomborder_ccc bordernone_lastele mb10px">
+                        <a href="#!" class="black-text bgfff d-flex mb10px upwardeffect">
+                            <div class="grey-text text-darken-1 f15px mt8px">
+                                <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">table_view</i>
+                            </div>
+                            <div class="d-block alignv bold f15px padding5pxtb">
+                                <div class="d-flex bold f15px">
+                                    <div class="d-block">
+                                        <div class="bold fg1 f16px">Name changed 1 time</div>
+                                        <div class="grey-text text-darken-1 f15px">
+                                            Original name was जलाराम जयंती उत्सव 2022
+                                        </div>
+                                    </div>
+                                    <i class="material-icons blackicon">chevron_right</i>
+                                </div>
+
+                            </div>
+                        </a>
+                        <div class="black-text bgfff d-flex mb10px upwardeffect">
+                            <div class="grey-text text-darken-1 f15px mt8px">
+                                <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">manage_history</i>
+                            </div>
+                            <div class="d-block alignv bold f15px padding5pxtb">
+                                <div class="d-flex bold f15px">
+                                    <div class="d-block">
+                                        <div class="bold fg1 f16px">Event date hasn't changed</div>
+                                        <div class="grey-text text-darken-1 f15px">
+                                            Current start date is October 31, 2022
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-block padding5pxtb bottomborder_ccc bordernone_lastele mb10px">
+                        <div class="f16px bold6 mb10px">Learn More</div><a href="#!" class="black-text bgfff d-flex alignv mb10px upwardeffect">
+                            <div class="grey-text text-darken-1 f15px">
+                                <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">info</i>
+                            </div>
+                            <div class="bold fg1 f16px">How to Report an Event</div>
+                        </a>
+                        <a href="#!" class="black-text bgfff d-flex alignv mb10px upwardeffect">
+                            <div class="grey-text text-darken-1 f15px">
+                                <i class="material-icons f20px box40px grey padding8px lighten-3 circle black-text mr10px circular_with_title">table_view</i>
+                            </div>
+                            <div class="bold fg1 f16px">Review Community Standards</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="AppendPartial" id="ActivityChecklistDiv" PageName="_ActivityDocuments"></div>
+        @*<div class="AppendPartial" PageName="_ActivityDocuments"></div>*@
+        <div class="AppendPartial" PageName="_ActivityPagePopUps"></div>
+        <div id="FeedPopup"></div>
+    <div id="Chat_Message_Partial">   </div>
+        @*<div class="AppendPartial" PageName="_ActivityDocuments"></div>*@
+</body>
+</html>
+
+<script src="~/workplace_resfile/LiveVideoStreamJs/RecordRTC.js"></script>
+<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+<script src="~/workplace_resfile/js/grapevine.io.js"></script>
+@*<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>*@
+
+<script src="../../workplace_resfile/js/grapevine.io.js"></script>
+<script src="../../Scripts/angular.js"></script>
+<script src="../../workplace_resfile/js/angular.min.js"></script>
+<script src="../../workplace_resfile/js/angular-filter.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/MapPlace.js"></script>
+<script src="~/workplace_resfile/js/AllFeeds.js"></script>
+
+<script src="~/workplace_resfile/js/EventSinglePage.js"></script>
+<script src="../workplace_resfile/js/ActivityPage.js"></script>
+<script src="../workplace_resfile/js/ActivityCheckList.js"></script>
+<script src="~/workplace_resfile/js/ChatMessage.js"></script>
+
+<script type="text/javascript" src="https://www.dropbox.com/static/api/2/dropins.js" id="dropboxjs" data-app-key="97hr2f3uj6pk3eq"></script>
+
+<script>
+    options = {
+        success: function (files) {
+            files.forEach(function (file) {
+                add_img_to_list(file);
+            });
+        },
+        cancel: function () {
+            //optional
+        },
+        linkType: "preview", // "preview" or "direct"
+        multiselect: true, // true or false
+        extensions: ['.png', '.jpg'],
+    };
+
+    var button = Dropbox.createChooseButton(options);
+    $("#dropbox-container").html(button);
+
+    function add_img_to_list(file) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = file.link;
+        var img = new Image();
+        var src = file.thumbnailLink;
+        src = src.replace("bounding_box=75", "bounding_box=256");
+        src = src.replace("mode=fit", "mode=crop");
+        $("#img_list").attr("src", src);
+        //img.src = src;
+        //img.className = "th"
+        //document.getElementById("img_list").appendChild(li).appendChild(a).appendChild(img);
+    }
+</script>

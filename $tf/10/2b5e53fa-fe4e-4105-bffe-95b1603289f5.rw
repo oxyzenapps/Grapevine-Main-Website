@@ -1,0 +1,188 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<div class="row">
+    <div class="col s12 paddingno">
+        <div class="d-flex alignv white padding10px borderbottom1pxed" dompx_value="25" dompx_prop="font-size">
+            <div class="fg1 bold fz_inherit">
+                over <span>@Model.TotalItemcount</span> results
+            </div>
+        </div>
+        <div id="Search_Products">
+
+            @foreach (var Header in Model._VendorCart)
+            {
+                
+                    foreach (var AllItems in Model.stockunits)
+                    {
+                        int count = 0;
+                        <div class="d-flex row mzero w100 white borderbottom1pxed upwardeffect_viewport" dompx_prop="padding-top,padding-bottom,min-height" dompx_value="36,36,5">
+
+                            @foreach (var imagesitem in Model.Images)
+                        {
+
+                            if (@AllItems.StockUnitID == @imagesitem.StockUnitID)
+                            {
+
+                                if (count == 0)
+                                {
+                                    count = 1;
+
+                                        <div class="col s5 relative pad4px">
+                                            <a href="#!" class="d-block relative wh100" ListingID="@AllItems.ListingID" ListingByFeedChannelID="@AllItems.ListingByFeedChannelID" FeedID="@AllItems.FeedID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID">
+                                                @if (@AllItems.DiscountText == null || @AllItems.DiscountText == "" || @AllItems.DiscountText == " ")
+                                                { }
+                                                else
+                                                {
+                                                    <div class="circle absolute   point-flex orange darken-1 z1 white-text  center-align topleftbtn" dompx_prop="height,width,font-size,padding" dompx_value="10,10,35,40" id="DiscountText-@AllItems.ListingID">@AllItems.DiscountText</div>
+                                                }
+                                                @if (AllItems.VWeight == null || AllItems.VWeight == "")
+                                                {
+                                                }
+                                                else
+                                                {
+                                                    <div class="absolute d-flex-inline align_end flex_col darken-1 z1 white-text center-align bottomright0px wauto h100per f14px">
+                                                        <div class="wm_vlr fz_inherit fg1 fa-rotate-180 blue lighten-5  blue-text point-flex bold" id="UnitName-@AllItems.ListingID"> @AllItems.StockUnitName</div>
+                                                        <div class="fz_inherit pink lighten-5 pink-text  point-flex bold padding5px" id="VarriantText-@AllItems.ListingID">@AllItems.VWeight</div>
+                                                    </div>
+                                                }
+                                                <img src="@imagesitem.ImagePath" alt="" class="centerlize padding10px">
+                                            </a>
+                                        </div>
+                                    }
+                                }
+                            }
+                            <div class="col s7 pad4px relative">
+                                <div class="d-flex ">
+                                    <div class="fg1">
+                                        <div class="c_nat_black bold text_ellipse3lines" dompx_prop="font-size" dompx_value="24" id="StockUnitName-@AllItems.ListingID">@AllItems.StockUnitName @*, 5kg*@</div>
+                                        <div class="grey-text  text-lighten-3 d-flex alignv GoForReviewPage" dompx_prop="font-size" dompx_value="20" StockUnitID="@AllItems.StockUnitID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitTopicID="@AllItems.StockUnitTopicID">
+                                            @if (@AllItems.Rating == 0)
+                                            {
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                            }
+                                            else if (@AllItems.Rating == 1)
+                                            {
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+
+                                            }
+                                            else if (@AllItems.Rating == 2)
+                                            {
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+
+                                            }
+                                            else if (@AllItems.Rating == 3)
+                                            {
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+
+                                            }
+                                            else if (@AllItems.Rating == 4)
+                                            {
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star grey-text text-darken-5"></i>
+
+                                            }
+                                            else if (@AllItems.Rating == 5)
+                                            {
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+                                                <i class="fz_inherit fa fa-star yellow-text text-darken-5"></i>
+
+                                            }
+
+
+                                            <span class="grey-text text-darken-1">( @AllItems.Users )</span>
+                                            @*<i class="fz_inherit fa fa-star"></i>
+            <i class="fz_inherit fa fa-star"></i>
+            <i class="fz_inherit fa fa-star"></i>
+            <i class="fz_inherit fa fa-star"></i>*@
+                                            @*<i class="fz_inherit fa fa-star-half-o"></i>*@
+                                        </div>
+                                    <a href="#!" class="circle white mr5px shadow_card point-flex waves-effect waves-light-white cr_toggle wishlist" dompx_prop="height,width,font-size" dompx_value="11,11,18" ListingID="@AllItems.ListingID" ListingByFeedChannelID="@AllItems.ListingByFeedChannelID" FeedID="@AllItems.FeedID" ListingCategoryID="@AllItems.ListingCategoryID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID"><input type="checkbox" class="cr_input"><i class="fa vam fa-heart fz_inherit grey-text text-lighten-3 cr_default"></i><i class="fa vam fa-heart fz_inherit light-green-text text-accent-2 cr_active scalezero_ani"></i></a>
+                                </div>
+                                    </div>
+                                <div class="c_light_black" dompx_prop="font-size" dompx_value="25">
+                                    <div class="red-text darken-5 d-flex alignv">
+
+                                        <span dompx_prop="font-size" dompx_value="19" class="bold" id="TotalPrice-@AllItems.ListingID"> @AllItems.Currency @AllItems.TotalPrice</span>
+                                    </div>
+                                    <div>
+                                        <s class="fz_inherit bold relative mr8px" id="OfferPrice-@AllItems.ListingID">
+                                            @AllItems.Currency @AllItems.TotalPriceWithoutOffer
+
+                                        </s>
+                                        <span class="fz_inherit d-inline">Save <span id="DiscountPrice-@AllItems.ListingID">@AllItems.Currency @AllItems.Discount</span></span>
+                                    </div>
+                                    <select class="browser-default heightauto mtb10px border1pxccc fz_inherit brds5px outline_none StockList" id="drop-@AllItems.ListingID">
+                                        @foreach (var stockVarriant in Model.StockUnitVarriant)
+                                        {
+                                            if (stockVarriant.ListingID == AllItems.ListingID)
+                                            {
+                                                <option Currency="@stockVarriant.Currency" VariantText="@stockVarriant.VariantText" DiscountText="@stockVarriant.DiscountText" VWeight="@stockVarriant.VWeight" ListingID="@stockVarriant.ListingID" StockUnitVariantID="@stockVarriant.StockUnitVariantID" StockUnitID="@stockVarriant.StockUnitID" Price="@stockVarriant.Price" Discount="@stockVarriant.Discount" NetPrice="@stockVarriant.NetPrice" Taxes="@stockVarriant.Taxes" TotalPrice="@stockVarriant.TotalPrice" VendorFeedChannelID="@Header.VendorFeedChannelID" CartID="@Header.CartID" CartName="@Header.CartName" CartDescription="@Header.CartDescription" CartImage="@Header.CartImage" MinimumCartValue="@Header.MinimumCartValue" CartCategoryIDList="@Header.CartCategoryIDList" CountryID="@Header.CountryID"> @stockVarriant.VariantText </option>
+                                            }
+                                        }
+
+                                    </select>
+                                    <div class="fz_inherit d-flex alignv w100">
+                                        <small class="fg1"> FREE Delivery by Grapevine</small>
+                                        <div class="mlr8px right-align indecrement_box">
+                                            @if (@Header.FixedCart == "1")
+                                            {
+
+                                            }
+                                            else
+                                            {
+                                                <a href="#!" class="brds5px indecrement_box_btn light-green accent-2 accent-2 white-text padding0px10 waves-effect bold f20px btn btn_smt waves-light AddVendorCart" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" VendorFeedChannelID="@Header.VendorFeedChannelID" CartID="@Header.CartID" CartName="@Header.CartName" CartDescription="@Header.CartDescription" CartImage="@Header.CartImage" Currency="@Header.Currency" MinimumCartValue="@Header.MinimumCartValue" CartCategoryIDList="@Header.CartCategoryIDList" CountryID="@Header.CountryID" ActionType="Insert" id="AddItem-@AllItems.ListingID">Add</a>
+                                            }
+
+                                            <div class="indecrement_control d-none">
+                                                <div class="d-flex  alignv d-none">
+
+                                                    <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px AddVendorCart" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" VendorFeedChannelID="@Header.VendorFeedChannelID" CartID="@Header.CartID" CartName="@Header.CartName" CartDescription="@Header.CartDescription" CartImage="@Header.CartImage" Currency="@Header.Currency" MinimumCartValue="@Header.MinimumCartValue" CartCategoryIDList="@Header.CartCategoryIDList" CountryID="@Header.CountryID" ActionType="Insert" id="MinusItem-@AllItems.ListingID"><i class="fa fa-minus vam"></i></a>
+                                                    <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex" id="AddItemQuotity">1</div>
+                                                    <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding5px AddVendorCart" ListingID="@AllItems.ListingID" StockUnitVariantID="@AllItems.StockUnitVariantID" StockUnitID="@AllItems.StockUnitID" Price="@AllItems.Price" Discount="@AllItems.Discount" NetPrice="@AllItems.NetPrice" Taxes="@AllItems.Taxes" TotalPrice="@AllItems.TotalPrice" VendorFeedChannelID="@Header.VendorFeedChannelID" CartID="@Header.CartID" CartName="@Header.CartName" CartDescription="@Header.CartDescription" CartImage="@Header.CartImage" Currency="@Header.Currency" MinimumCartValue="@Header.MinimumCartValue" CartCategoryIDList="@Header.CartCategoryIDList" CountryID="@Header.CountryID" ActionType="Insert" data-count="10" id="PlusItem-@AllItems.ListingID"><i class="fa fa-plus vam"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        count = 0;
+                    }
+                
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+

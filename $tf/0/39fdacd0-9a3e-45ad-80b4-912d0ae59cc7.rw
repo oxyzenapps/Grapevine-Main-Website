@@ -1,0 +1,77 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+@if (@Model.ActionType=="city")
+{
+    foreach (var city in Model._City)
+    {
+        <div class="padding10px forstickybottom   modal-close">
+            <a href="#!" class="crbox border_none  paddding5px12px linkactive">
+                <input type="checkbox" class="modal-close Selectedcity" value="1" name="a" district_name="@city.district_name" district_id="@city.district_id">
+                <div class="cr_content">
+                    <div class="flexgrow1 c_black f17px">  @city.district_name  </div>
+                </div>
+            </a>
+        </div>
+      
+    }
+
+}
+else if (@Model.ActionType=="state")
+{
+    foreach (var state in Model._state)
+    {
+
+        <div class="padding10px forstickybottom  shopSpecificatins">
+            <a href="#!" class="crbox border_none  paddding5px12px linkactive">
+                <input type="checkbox" class="modal-close SelectedSate" value="1" name="a" State_Name="@state.State_Name" State_Id="@state.State_Id">
+                <div class="cr_content">
+                    <div class="flexgrow1 c_black f17px">@state.State_Name </div>
+                </div>
+            </a>
+        </div>
+
+    }
+    <div class="d-flex alignv bordertop1pxed stickybottom  padding5px bgfff">
+        <a href="#!" class="btn waves-effect waves-light blue btn_smt fg1 mr5px mtb10px modal-close  modal-close">Apply</a>
+        <a href="#!" class="btn waves-effect waves-light  btn_smt fg1 ml5px silver mtb10px modal-close">Cancel</a>
+    </div>
+}
+else if (@Model.ActionType == "country")
+{
+    foreach (var country in Model._Country)
+    {
+
+        <div class="padding10px forstickybottom  shopSpecificatins">
+            <a href="#!" class="crbox border_none  paddding5px12px linkactive">
+                <input type="checkbox" class="modal-close selectedCountry" value="1" name="a" country_id="@country.country_id" CountryName="@country.CountryName">
+                <div class="cr_content">
+                    <div class="flexgrow1 c_black f17px">  @country.CountryName  </div>
+                </div>
+            </a>
+        </div>
+        <div class="d-flex alignv bordertop1pxed stickybottom  padding5px bgfff">
+            <a href="#!" class="btn waves-effect waves-light blue btn_smt fg1 mr5px mtb10px modal-close  modal-close">Apply</a>
+            <a href="#!" class="btn waves-effect waves-light  btn_smt fg1 ml5px silver mtb10px modal-close">Cancel</a>
+        </div>
+    }
+}
+else if (@Model.ActionType=="Currency")
+{
+    foreach (var Currency in Model._Currency)
+    {
+
+        <div class="padding10px forstickybottom  shopSpecificatins">
+            <a href="#!" class="crbox border_none  paddding5px12px linkactive">
+                <input type="checkbox" class="modal-close selectedCurrency" value="1" name="a" country_id="@Currency.country_id" CountryName="@Currency.CountryName">
+                <div class="cr_content">
+                    <div class="flexgrow1 c_black f17px">  @Currency.CountryName  </div>
+                </div>
+            </a>
+        </div>
+        <div class="d-flex alignv bordertop1pxed stickybottom  padding5px bgfff">
+            <a href="#!" class="btn waves-effect waves-light blue btn_smt fg1 mr5px mtb10px modal-close  modal-close">Apply</a>
+            <a href="#!" class="btn waves-effect waves-light  btn_smt fg1 ml5px silver mtb10px modal-close">Cancel</a>
+        </div>
+    }
+}
+

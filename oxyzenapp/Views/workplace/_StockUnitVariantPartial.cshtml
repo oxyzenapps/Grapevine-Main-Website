@@ -1,0 +1,155 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+
+@if (Model.StockUnitVariant.Count > 0)
+{
+    foreach (var StockUnitVariant in Model.StockUnitVariant)
+    {
+    <div class="col s12 ">
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px d-flex alignv c_black bold mb5px"><i class="fa  fa-user   mw25px  "></i>  Variant Model  </div>
+            <input type="text" class="border_none shadow_none f17px bold alignv mb0 heightauto  c_black" placeholder="Enter Variant Model" required="" id="StockUnitVariantModel" value="@StockUnitVariant.StockUnitVariantModel">
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetUnitType">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-pie-chart     mw25px  "></i> <div class="fg1"> Quantity</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveClassUnit">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span><div class="c_black SelectUnit" rowid="@StockUnitVariant.QuantityUnitID">@StockUnitVariant.QuantityUnit</div>
+                </div>
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span><div class="fg1"> Quantity    </div><div class="c_black" id="EnterQuontity"> @StockUnitVariant.PackedQuantity </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block stockweight">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-balance-scale    mw25px  "></i> <div class="fg1">Weight</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="WeightClassRemove">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1"> Weight  </div><div class="c_black"></div>
+                </div>
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1" id="WightUnit" rowid="@StockUnitVariant.StockUnitWeightUnitID"> @StockUnitVariant.StockUnitWeightUnitName  </div><div class="c_black" id="WightGram">@StockUnitVariant.StockUnitWeight</div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockdimension" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block openDimensionpop">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-object-group   mw25px  "></i> <div class="fg1">Dimensions</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveDimensionClass">
+                <div class="d-flex align">
+                    <div class="mw25px"></div>
+                    <div class="fg1 c_light_black">
+                        <div class="d-flex alignv"><div class="fg1">  Length </div> <span class="c_black ml5px" id="selectStockLength"> @StockUnitVariant.StockUnitLength</span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Width </div> <span class="c_black ml5px" id="selectStocWidth"> @StockUnitVariant.StockUnitWidth</span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Height </div> <span class="c_black ml5px" id="selectStockHeight"> @StockUnitVariant.StockUnitHeight</span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Unit </div> <span class="c_black ml5px" id="selectStockUnit" rowid="@StockUnitVariant.StockUnitDimensionunitID">@StockUnitVariant.StockUnitDimensionunitName </span></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetAllSpefications">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-check-square-o   mw25px  "></i> <div class="fg1">Specification</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveClassSpecfications">
+
+                @foreach (var tal in Model.StockTagValues)
+                {
+                    <div class="d-flex alignv f15px c_light_black"><span class="c_light_black   mw25px fa fa-dot-circle-o"></span><div class="fg1">  @tal.FeedListTagValue </div> </div>
+                }
+
+            </div>
+        </a>
+        <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px bold d-flex alignv  c_black mb8px"><i class="fa  fa-picture-o   mw25px  "></i>  Images  </div>
+            <div class="f17px bold alignv  slideritem  c_black">
+                <a href="#!" class="mr5px box100px waves-effect  bged brds5px point-flex mw100px fileuploadbtn">
+                    <i class="material-icons">add </i>
+                    <input type="file" id="SelectShopImages" multiple accept="image/*">
+                </a>
+                <div class="relative mw100px mr5px" removeme="">
+                    <div class="AllselectedImages">
+                        <img src="/workplace_resfile/images/coverphotoitem.png" width="100" height="100" class="coversize vam brds5px ">
+                    </div>
+                    <a href="#!" class="absolute circle linkactive  box20px toprightbtn  point-flex bg_tran_black c_white" remove=""><i class="material-icons f17px">close</i></a>
+                </div>
+            </div>
+        </div>
+  
+    </div>
+    }
+
+}
+else
+{
+    <div class="col s12 ">
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px d-flex alignv c_black bold mb5px"><i class="fa  fa-user   mw25px  "></i>  Variant Model  </div>
+            <input type="text" class="border_none shadow_none f17px bold alignv mb0 heightauto  c_black" placeholder="Enter Variant Model" required="" id="StockUnitVariantModel" >
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetUnitType">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-pie-chart     mw25px  "></i> <div class="fg1"> Quantity</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="hide RemoveClassUnit">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span><div class="c_black SelectUnit" ></div>
+                </div>
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span><div class="fg1"> Quantity    </div><div class="c_black" id="EnterQuontity">  </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block stockweight">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-balance-scale    mw25px  "></i> <div class="fg1">Weight</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="WeightClassRemove">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1"> Weight  </div><div class="c_black"></div>
+                </div>
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1" id="WightUnit">   </div><div class="c_black" id="WightGram"></div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockdimension" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block openDimensionpop">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-object-group   mw25px  "></i> <div class="fg1">Dimensions</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="hide RemoveDimensionClass">
+                <div class="d-flex align">
+                    <div class="mw25px"></div>
+                    <div class="fg1 c_light_black">
+                        <div class="d-flex alignv"><div class="fg1">  Length </div> <span class="c_black ml5px" id="selectStockLength"></span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Width </div> <span class="c_black ml5px" id="selectStocWidth"></span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Height </div> <span class="c_black ml5px" id="selectStockHeight"></span></div>
+                        <div class="d-flex alignv"><div class="fg1">  Unit </div> <span class="c_black ml5px" id="selectStockUnit"></span></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block GetAllSpeficationsfilterforshop">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-check-square-o   mw25px  "></i> <div class="fg1">Specification</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveClassSpecfications">
+
+               
+                    <div class="d-flex alignv f15px c_light_black"><span class="c_light_black   mw25px fa fa-dot-circle-o"></span><div class="fg1 SelectedTagValues"></div> </div>
+               
+
+            </div>
+        </a>
+        <div class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px bold d-flex alignv  c_black mb8px"><i class="fa  fa-picture-o   mw25px  "></i>  Images  </div>
+            <div class="f17px bold alignv  slideritem  c_black">
+                <a href="#!" class="mr5px box100px waves-effect  bged brds5px point-flex mw100px fileuploadbtn">
+                    <i class="material-icons">add </i>
+                    <input type="file" id="SelectShopImages" multiple accept="image/*">
+                </a>
+                <div class="relative mw100px mr5px" removeme="">
+                    <div class="AllselectedImages">
+                        <img src="/workplace_resfile/images/coverphotoitem.png" width="100" height="100" class="coversize vam brds5px ">
+                    </div>
+                    <a href="#!" class="absolute circle linkactive  box20px toprightbtn  point-flex bg_tran_black c_white" remove=""><i class="material-icons f17px">close</i></a>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex alignv mb15px f17px GetPriceList">
+            <div class="fg1 bold_ex">Standard Price</div>
+            <a href="#!" class="blue-text modal-trigger   padding5px waves-effect">Add </a>
+        </div>
+    </div>
+
+}
+

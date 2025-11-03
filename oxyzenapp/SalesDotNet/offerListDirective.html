@@ -1,0 +1,27 @@
+﻿<a  class="padding10px d-flex fc_inherit waves-effect waves-light-white link-hover {{offerListDirectiveClasses}}"  ng-repeat="x in OffersList.myOffers.Data._BindJobListingValueUnit">
+    <img src="{{x._BindImages[0].FeedObjectFilePath.length>0?x._BindImages[0].FeedObjectFilePath:'../../workplace_resfile/images/icons/offers.png'}}" class="box35px mw35px circle mr10px coversize">
+    <div class="fg1">
+        <div>{{x.ListingTitle.length>0?x.ListingTitle:'Title Not Found'}} </div>
+        <div class="d-flex  alignv wrap f13px">
+            <div class=" lighten-4 d-inline paddinglr5px brds5px f13px" ng-class="{'yellow':x.ListingStatus=='Draft','pink':x.ListingStatus=='Expired','green':x.ListingStatus=='Active','red':x.ListingStatus=='Stopped'}">{{x.ListingStatus}}</div>
+
+            <div class="withdot_before" ng-if="x.DurationforSinglePage.length>0"> {{x.DurationforSinglePage}}</div>
+            <div class="withdot_before" ng-if="(x._BindJobFeedIDLocation.Locality+ x._BindJobFeedIDLocation.City).length>0">{{x._BindJobFeedIDLocation.Locality}},{{x._BindJobFeedIDLocation.City}}</div>
+
+
+        </div>
+        <div class="orange-text f13px text-darken-1" ng-if="x.Expires===1">
+            Expire :  {{x.ExpiryDate}}
+        </div>
+    </div>
+
+</a>
+<div class="padding10px" ng-if="OffersList.Loading">
+<div class="grey lighten-3 mb10px animation_shining overflow_hidden"  ng-repeat="x in countLoop(3,0)" style="height:50px"></div>
+</div>
+<div class="point-flex padding20px grey-text  text-darken-2 h100per" ng-if="OffersList.myOffers.Data._BindJobListingValueUnit.length==0">
+    <div class="center-align">
+        <img src="../../workplace_resfile/images/icons/offers.png" class="box35px mw35px circle mr10px coversize filter_grysc">
+        <div class=" "> No Offer Available </div>
+    </div>
+</div>

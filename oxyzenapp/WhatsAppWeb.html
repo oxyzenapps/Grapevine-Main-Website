@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Instance Manager</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+            button:hover {
+                background-color: #128C7E;
+            }
+
+        #qrcode {
+            max-width: 300px;
+            margin: 20px auto;
+            display: none;
+        }
+
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WhatsApp Instance Manager</h1>
+        <button onclick="createWhatsAppInstance()">Create WhatsApp Instance</button>
+        <div id="status" class="status"></div>
+        <img id="qrcode" alt="WhatsApp QR Code">
+    </div>
+
+    <script>function showStatus(message, isError = false) {
+            const statusDiv = $('#status');
+            statusDiv.text(message);
+            statusDiv.removeClass('success error');
+            statusDiv.addClass(isError ? 'error' : 'success');
+        }
+
+        function createWhatsAppInstance() {
+            showStatus('Creating WhatsApp instance...');
+
+            $.ajax({
+                url: 'http://localhost:3000/createInstance',
+                type: 'POST',
+                contentType: 'application/json',
+                success: function(response) {
+                    if (response.success) {
+                        showStatus('Instance created successfully! Getting QR code...');
+                        const instanceId = response.instanceId;
+
+                        // Get QR code
+                        $.ajax({
+                            url: 'http://localhost:3000/get_qrcode',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({
+                                instanceId: instanceId
+                            }),
+                            success: function(qrResponse) {
+                                if (qrResponse.success) {
+                                    showStatus('QR Code received! Scan it with WhatsApp.');
+                                    $('#qrcode').show();
+                                    $('#qrcode').attr('src', qrResponse.qrCode);
+                                } else {
+                                    showStatus('Failed to get QR code: ' + qrResponse.error, true);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                showStatus('Error getting QR code: ' + error, true);
+                            }
+                        });
+                    } else {
+                        showStatus('Failed to create instance: ' + response.error, true);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    showStatus('Error creating instance: ' + error, true);
+                }
+            });
+        }</script>
+</body>
+</html>

@@ -1,0 +1,1403 @@
+﻿
+<div ng-controller="PaymentSectionPartial">
+    <div id="paymentaccounts" class="modal bottom-sheet white mxhight100 h100per">
+        <header class="pageheader bgfff bottomborder_ccc">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1">Payment Accounts</div>
+        </header>
+        @*....cards....*@
+        <div class="row bgfff mb8px">
+            <div class="col s12   mtb10px">
+                <div class="d-flex alignv">
+                    <div class="fg1 bold f17px">
+                        <i class="fa fa-credit-card" aria-hidden="true"></i> Cards
+                    </div>
+                    <a href="#mysavedcards" class="modal-trigger c_blue  wave-effect btn_smt" ng-click="mysavedcards()"> Add/Edit</a>
+                </div>
+            </div>
+
+            <div class="col s12 valign d-flex wrap" ng-repeat="x in CardDefault">
+                <div class="mybankcard visacard card_saved_state cardselected shadow_none" contactcardsid="{{x.contactcardsid}}">
+                    <div class="valign padddingno_div flexwrap">
+                        <div class="col s12">
+                            <div class="inputbox">
+                                <input type="text" class="form-control NameOfCardHolder" value="{{x.nameoncard}}" required="">
+                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                            </div>
+                        </div>
+                        <div class="col s12">
+                            <div class="inputbox cardnumberinput">
+                                <input type="text" class="form-control CardNumber" value="{{x.cardnumber}}" required="">
+                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                            </div>
+                        </div>
+                        <div class="col s12 mtb6"></div>
+                        <div class="col s6">Card Expiry</div>
+                        <div class="col s6 right-align">
+                            <span class="bankselect">
+                                @*<select id="card_month1" class="ExpiryMonth browser-default">
+                                        <option value="{{x.expiremonth}}" selected>
+                                            {{x.expiremonth}}
+                                        </option>
+
+                                    </select>*@
+                                <input type="text" class="form-control Cardexpiremonth" value="{{x.expiremonth}}" required="">
+
+                            </span>
+                            <span class="bankselect">
+                                @*<select id="select_year1" class="ExpiryYear browser-default">
+
+                                        <option value="{{x.expireyear}}">
+                                            {{x.expireyear}}
+                                        </option>
+
+                                    </select>*@
+                                <input type="text" class="form-control Cardexpireyear" value="{{x.expireyear}}" required="">
+                            </span>
+                        </div>
+                        <div class="col s12 mtb12px right-align">
+                            @*<input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">*@
+                            <img class="bankcardlogo" ng-src="{{x.cardnetworklogo}}">
+                        </div>
+                        <div class="col s12 borderbottom1pxed"></div>
+                        <div class="col s12 mtb12 center-align hidenon_edit">
+                            @*<a href="#!" class="navalink4 mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                                <a href="#!" class="navalink2 edit_mode_toggle"> Discard</a>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        @*....Bank Accounts....*@
+        <div class="row bgfff mb8px">
+            <div class="col s12   mtb10px">
+                <div class="d-flex alignv">
+                    <div class="fg1 bold f17px">
+                        <i class="fa fa-bank"></i>
+                        Bank Accounts
+                    </div>
+                    <a href="#mybanklist" class="modal-trigger c_blue  wave-effect btn_smt" ng-click="MyBankList();">  Add/Edit</a>
+                </div>
+            </div>
+            <div class="col s12">
+
+
+                <div class="bankinformtion" ng-repeat="x in BanksDefault">
+                    <div class="hereclick clickforbanks cardselected" rowid="{{x.contactbankid""">
+                            <img ng-src="{{x.banksmalldisplaylogo}}" class="bankimage">
+                        <div class="col s4">
+                            <small>Account Type</small>
+                            <div class="bold">{{x.bankaccounttypedescription}} </div>
+                        </div>
+                        <div class="col s8 right-align">
+                            <small>  Bank Account No</small>
+                            <div class="bold">{{x.account_no}}</div>
+                        </div>
+                        <div class="col s12 " style="border-top:1px solid ;margin-top:8px;">
+                            <small class="underline"> Bank Branch Address </small>
+                            <div class="f14px">{{x.brnachaddress}}</div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        @*<div id="mybanklist" class="modal right-sheet">
+                <div class="modal-content no-padding">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                        <div class="flexgrow1 pageheadertitle"> Bank</div>
+                    </header>
+                    <div class="row">
+                        <div class="col s12  right-align mtb10px">
+                            <a href="#bankdetail_pay" class="btn-small blue wave-effect btn_smt modal-trigger btnaddbankaccount"><i class="fa fa-plus"></i> Add</a>
+                        </div>
+                        <div class="col s12">
+                            <div class="bank_info">
+                                @foreach (var Banks in Model._contactBank)
+                                {
+                                    <div class="bankinformtion">
+                                        <div class="adjbtntopright relative-im w100 padding5pxtb mb5px col s12">
+                                            <div class="valign valignjusflexend">
+                                                <div class="d-block">
+                                                    <div class="right-align">
+                                                        <a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon  editbank" BankFeedChannelID="@Banks.BankFeedChannelID" Account_No="@Banks.Account_No">
+
+                                                            <i class="fa fa-edit styicon" aria-hidden="true"></i>
+                                                        </a>
+                                                        <a class="stylistbtn dangerstyle stylebtn onlyicon Deletebank" BankFeedChannelID="@Banks.BankFeedChannelID" Account_No="@Banks.Account_No">
+
+                                                            <i class="fa fa-trash-o styicon" aria-hidden="true"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="hereclick clickforbanks" rowid="">
+                                            <img src="" class="bankimage">
+                                            <div class="col s4">
+                                                <small>Account Type</small>
+                                                <div class="bold">@Banks.BankAccountTypeDescription </div>
+                                            </div>
+                                            <div class="col s8 right-align">
+                                                <small>  Bank Account No</small>
+                                                <div class="bold">@Banks.Account_No</div>
+                                            </div>
+                                            <div class="col s12 bordertop_ccc mt8px padding5pxtb">
+                                                <small class="underline"> Bank Branch Address </small>
+                                                <div class="f14px">@Banks.BrnachADDRESS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>*@
+        @*......wallets..........*@
+        <div class="row bgfff mb8px">
+            <div class="col s12   mtb10px">
+                <div class="d-flex alignv">
+                    <div class="fg1 bold f17px">
+                        <img src="https://static.thenounproject.com/png/52864-200.png" height="20" width="20" class="vas">
+                        Wallet
+                    </div>
+                    <a href="#mywalletlist" class="modal-trigger c_blue  wave-effect btn_smt" ng-click="mywalletlist()">  Add/Edit</a>
+                </div>
+            </div>
+
+            <div class="col s12 padding5pxtb  center-align bottomborder_ccc" ng-repeat="x in WalletDefault">
+                <div class="d-flex alignv">
+                    <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickForDefaultWallet" WalletID="{{x.walletid}}">
+                        <input type="checkbox" checked>
+                        <div class="cr_content paddingl35px">
+                            <div class="d-flex alignv">
+                                <img ng-src="{{x.imagepath}}" height="40" width="40" class="circle vam mr8px">
+                                <div>
+                                    <div class="f15px fg1">{{x.walletaccountnumer}}</div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        @*.....UPI IDs........*@
+        <div class="row bgfff mb8px">
+            <div class="col s12   mtb10px">
+                <div class="d-flex alignv">
+                    <div class="fg1 bold f17px d-flex alignv">
+                        <img src="~/workplace_resfile/images/upi_ids_icon.png" class="mr10px" height="25" width="35" class="vas">
+                        UPI IDs
+                    </div>
+                    <a href="#myupilist" class="c_blue  wave-effect btn_smt modal-trigger" ng-click="myupilist()">  Add/Edit</a>
+                </div>
+            </div>
+
+            <div class="col s12 padding5pxtb  center-align bottomborder_ccc" ng-repeat="x in UpiDefault">
+                <div class="d-flex alignv">
+                    <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickforUpi" UPIID="{{x.upirefno}}">
+                        <input type="checkbox" checked>
+                        <div class="cr_content paddingl35px">
+                            <div>
+                                <div class="f15px">
+                                    {{x.upivirtualaddress}}
+                                </div>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="row bgfff mb8px">
+            <div class="col s12   mtb10px">
+                <div class="d-flex alignv">
+                    <div class="fg1 bold f17px">
+                        <i class="fa fa-bank"></i>
+                        Non banking Accounts
+                    </div>
+                    <a href="#mynonbankinglist" class="c_blue  wave-effect btn_smt modal-trigger" ng-click="MyNonBankAccountList()">  Add/Edit</a>
+                </div>
+            </div>
+            @*<div class="col s12">
+                    <div class="Nonbankinformtion" ng-repeat="x in NonBankAccountList">
+                        <div class="bankinformtion">
+                            <div class="col s12 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a">
+                                    <small>Company</small>
+                                    <div class="bold">
+                                        {{x.PageName}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s6 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a">
+                                    <small>Account Type</small>
+                                    <div class="bold">{{x.bankaccounttypedescription}} </div>
+                                </div>
+                            </div>
+                            <div class="col s6 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a right-align">
+                                    <small>  Account No</small>
+                                    <div class="bold">{{x.account_no}}</div>
+                                </div>
+                            </div>
+
+                            <div class="col s6 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a">
+                                    <small> Status </small>
+                                    <div class="bold ng-binding">{{x.bankaccountstatus}}</div>
+                                </div>
+                            </div>
+                            <div class="col s6 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a right-align">
+                                    <small> Primary </small>
+                                    <div class="bold ng-binding">{{x.isprimary}}</div>
+                                </div>
+                            </div>
+                            <div class="col s12 padding5pxtb bottomborder_ccc">
+                                <div class="paddingtb5px_a">
+                                    <small> Description </small>
+                                    <div class="bold ng-binding">{{x.operatinginstructions}}</div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </div>*@
+        </div>
+    </div>
+
+    <div class="modal right-sheet white" id="searchCompanyList">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Search</div>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." id="SearchCompany" required="">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px "><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12" ng-repeat="x in CompanyList">
+                        @*Company_ID="{{x.Company_ID}}"*@
+                        <a href="#!" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit" ng_click="selectCompany('0',x.feedchannelid,x.pagename)" Company_ID="0" PageFeedChannelID="{{x.feedchannelid}}" name="{{x.pagename}}">{{x.pagename}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal right-sheet white" id="searchBankList">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Search</div>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." id="SearchBankName" required="">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12" ng-repeat="x in CompanyList">
+                        @*Company_ID="{{x.Company_ID}}"*@
+                        <a href="#!" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit" ng-click="selectBankName('0',x.feedchannelid,x.pagename);" name="{{x.pagename}}">{{x.pagename}}</a> @*Company_ID="0" PageFeedChannelID="{{x.feedchannelid}}"*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal right-sheet white" id="IFSCList">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Type an Address or IFS Code</div>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." id="SearchIFSC" required="">  @*ng-keyup="SearchIFSC($event)"  ng-model="txt_searchIFSCCode"*@
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12" ng-repeat="x in IFSCList | filter:txt_searchIFSCCode">
+                        <a href="#!" class="modal-close padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit" ng-click="selectIFSC(x.ifsc,x.branch);" IFSC="{{x.ifsc}}" id="{{x.id}}">{{x.ifsc}} - {{x.branch}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bankdetail_pay" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Bank account</div>
+            </header>
+            <div class="row forstickybottom mt12px">
+                <div class="col s12 input-field">
+                    <div for="AN">Recipient Name (Account Name)</div>
+                    <input type="text" id="AN" class="ApplicantName validateBankDetailBlank" value="{{FeedChannelName}}" required>
+
+                </div>
+                <div class="col s12 input-field">
+                    <div for="AC">Account number</div>
+                    <input type="number" id="AC" class="AccountNumber validateBankDetailBlank" required>
+
+                </div>
+                <div class="col s12 input-field">
+                    <div for="reA">Re-enter account number</div>
+                    <input type="number" id="reA" class="ReAccountNumber validateBankDetailBlank" required>
+
+                </div>
+
+
+                <div class="col s12 input-field paddingno mzero">
+
+                    <a href="#searchBankList" class="modal-trigger col s12 input-field" ng-click="GetBank_NonBankList('3','87')" PageTypeID="3" PageCategoryID="87">
+                        <div for="BN" class="black-text">Bank Name</div>
+                        <input type="text" id="BN" class="BankName selectedbankname" required>
+
+                    </a>
+
+                </div>
+
+
+                @*<div class="col s12 input-field">
+
+                        <input type="text" id="bRN" class="BranchName" required>
+                        <label for="bRN">Branch Name</label>
+                    </div>*@
+
+
+
+
+
+                @*<div class="col s12 input-field">
+
+                        <input type="text" id="IFC" class="Ifsccode validateifsc validateBlank" required>
+                        <label for="IFC">IFSC Code.</label>
+                    </div>*@
+
+
+
+                <div class="col s12 input-field">
+                    @*ng-click="GetIFSCList()"*@
+                    <div for="IFC" class="black-text">IFSC Code.</div>
+                    <div class="d-flex alignv bottomborder_ccc">
+                        <input type="text" id="IFC" disabled class="Ifsccode validateifsc validateBankDetailBlank mb0-im border_none" required>
+                        <a href="#IFSCList" class="modal-trigger ml10px" PageTypeID="3" PageCategoryID="87">
+                            <span class="material-icons black-text">search</span>
+                        </a>
+                    </div>
+
+                </div>
+                <div class="input-field col s12">
+                    @*<div>Branch Name</div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px"></div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element BranchName mt5" title="" ng-model="BranchName" id="bRN" ng-change="selectBranchName()">
+                                <option value="0">Select Branch</option>
+                                <option value="{{x.bankid}}" ng-repeat="x in BranchList">{{x.banklongname}}</option>
+
+                            </select>
+                        </div>*@
+                    <input type="text" id="bRN" class="BranchName">
+                    <label for="Branch Name">Branch Name</label>
+                </div>
+                <div class="input-field col s12">
+                    <div>Account Type</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px">Current</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element validateBankDetailBlank BankAccountTypeID mt5" title="">
+                            <option value="1">Current</option>
+                            <option value="2">Overdraft</option>
+                            <option value="3">Term Loan</option>
+                            <option value="4">Fixed Deposit</option>
+                            <option value="5">Savings</option>
+                        </select>
+                    </div>
+
+                    @*<select class="validateBlank BankAccountTypeID mt5">
+                            <option value="1">Current</option>
+                            <option value="2">Overdraft</option>
+                            <option value="3">Term Loan</option>
+                            <option value="4">Fixed Deposit</option>
+                            <option value="5" selected>Savings</option>
+                        </select>*@
+
+                </div>
+                <div class="col s12 mtb10px">
+                    <a href="#!" class="crbox paddingno">
+                        <input type="checkbox" name="" id="BankPrimaryAccount">
+                        <div class="cr_content"><span class="flexgrow1 f14px">Primary Account</span></div>
+                    </a>
+                </div>
+                <div class="input-field col s12">
+                    <div>Account Status</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px">Select</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element mt5" title="" id="BankAccountStatus">
+                            <option value="" selected>Select Bank Status</option>
+                            <option value="{{x.bankaccountstatusid}}" ng-repeat="x in GetBankStatusList">{{x.bankaccountstatus}}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col s12 input-field">
+                    <div for="BankAccountOperatingInstructions">Operating Instructions</div>
+                    <input type="text" id="BankAccountOperatingInstructions">
+
+                </div>
+
+                <div class="col s12 input-field">
+                    <div for="BankAccountRouteCode">Bank Route Code</div>
+                    <input type="text" id="BankAccountRouteCode">
+
+                </div>
+
+                <div class="col s12 input-field">
+                    <div for="BankAccountSwitftCode">Bank Switft Code</div>
+                    <input type="text" id="BankAccountSwitftCode">
+
+                </div>
+
+                <div class="col s12 input-field">
+                    <div for="BankAccountBranchCode">Bank Branch Code</div>
+                    <input type="text" id="BankAccountBranchCode">
+
+                </div>
+            </div>
+            <div class="col-xs-12 padding10px stickybottom white">
+                <a href="#!" class="btn-small wave-effect d-block blue   morebtn finalSaveBankDetail" ng-click="finalSaveBankDetail()" FeedChannelID="{{x.FeedChannelID}}">Continue</a>
+            </div>
+
+        </div>
+    </div>
+    <div id="addUPI" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc mb10px">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add UPI</div>
+            </header>
+            <div class="row forstickybottom mb0-im">
+                <div class="col s12 mt5px">
+                    <p class="c_light_black f14px">ADD UPI</p>
+                </div>
+                <div class="input-field col s12 mb0-im">
+                    <div for="linkedmobilenumber">UPI Virtual Address</div>
+                    <div class="d-flex alignv">
+                        <input id="UpiVirtualAddress" type="text" class="validate w100-im mzero">
+                    </div>
+                </div>
+                <div class="input-field col s12">
+                    <div for="linkedmobilenumber">Linked Mobile No.</div>
+                    <div class="d-flex alignv">
+                        <div class="d-block alignv mb10px">
+                            <div class="select-in-box">
+                                <a href="#!" class="select-in-trigger borderbottom1pxinherit grey-text lighten-4 paddingtb10px d-flex alignv f17px left-align mr5px">
+                                    <div class="select-in-data grey-text fg1 whitespace_nowrap"> +91</div><i class="material-icons">arrow_drop_down</i>
+                                </a>
+                                <select class="wrap-in-element" title="" id="UpiLinkedMobileCountryCode">
+                                    <option value="5">+91</option>
+                                    <option value="6">+90</option>
+                                    <option value="7">+1</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input id="UpiLinkedMobileNo" type="number" class="validate">
+                    </div>
+                </div>
+
+                <div class="col s12 input-field paddingno mzero">
+
+                    <a href="#searchBankList" class="modal-trigger col s12 input-field" ng-click="GetBank_NonBankList('3','87')" PageTypeID="3" PageCategoryID="87">
+                        <div for="UpiLinkedBank" class="black-text">Linked Bank</div>
+                        <input type="text" id="UpiLinkedBank" class="LinkedBank selectedbankname" required>
+
+                    </a>
+
+                </div>
+
+                <div class="col s12 mb10px">
+                    <a href="#!" class="crbox paddingno">
+                        <input type="checkbox" name="social" id="UpiPrimaryAccount">
+                        <div class="cr_content"><span class="flexgrow1 f14px">Primary Account</span></div>
+                    </a>
+                </div>
+                <div class="col s12 input-field">
+                    <div class="row mb0-im">
+                        <div class="col s6">
+                            <div >Transaction Limit</div>
+                            <input type="number" id="UpiTransactionLimit" required>
+                        </div>
+                        <div class="col s6">
+                            <div >Daily Limit</div>
+                            <input type="number" id="UpiDailyLimit" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 mb10px">
+                    <p class="f14px mb10px">Scan QR code Associated</p>
+                    <div class="w100 h130px-im d-block mb15px">
+                        <img src="../workplace_resfile/images/icons/picture.png" id="FileaddUPIScanQRcodeSrc" class="wh100-im vam coversize z-depth-1 brds5px">
+                    </div>
+                    <div class="relative fileuploadbtn">
+                        <a href="#!" class="padding8px brds5px blue-text border1pxinherit d-block center-align bold6">Scan QR code</a>
+                        <input type="file" id="FileaddUPIScanQRcode" accept="image/*">
+                    </div>
+                </div>
+                <div class="col s12 mb10px">
+                    <div >Operating instructions</div>
+                    <a href="#!" class="paddingno">
+                        <input id="UpiOperatinginstructions" type="text" class="validate">
+                        @*<div class="cr_content"><span class="flexgrow1 f14px">Operating instructions</span></div>*@
+                    </a>
+                </div>
+                <div class="input-field col s12">
+                    <div>Status</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px">Select</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element mt5" title="" id="Upi_BankStatus">
+                            <option value="{{x.bankaccountstatusid}}" ng-repeat="x in GetBankStatusList">{{x.bankaccountstatus}}</option>
+
+                        </select>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+            <div class="d-block padding10px stickybottom white alignv">
+                <div class="col s12 center-align mtb8 paddingno">
+                    <a href="#!" class="btn-small wave-effect blue d-block" ng-click="AddUPI()">Add</a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="addnewcards" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add New Card</div>
+
+            </header>
+            <div class="forstickybottom mb0-im">
+                <div class="row padding10px">
+                    @*mybankcard*@
+                    <div class="visacard card_edit_state simplecard shadow_none max-width-auto notselected white border_none">
+                        <div class="valign nopaddingdiv flexwrap">
+                            <div class="row  padddingno_div d-flex wrap">
+                                <div class="col s12 mtb10px black-text">We Accept</div>
+                                <div class="col" id="visacard"><img src="/workplace_resfile/images/transparent_img.png" @*src="https://gold.novabills.com/Areas/images/visalogo.gif"*@ class="img35icon vam"></div>
+                                <div class="col" id="mastercard"><img src="https://cdn.mos.cms.futurecdn.net/H3evjLMg9aGDBbaEw9EF2m-320-80.jpg" class="img35icon vam"></div>
+                                @*<div class="col" id="rupaycard"><img src="http://www.medianama.com/wp-content/uploads/rupay.jpg" class="img35icon vam"></div>*@
+                                <div class="col" id="rupaycard"><img src="~/workplace_resfile/images/transparent_img.png" class="img35icon vam"></div>
+
+                                <div class="col s12 right-align show_saved_state">
+                                    <div class="iconlinkgroup">
+                                        <a href="#!" class="edit_mode_toggle"><i class="fa fa-edit"></i></a>
+                                        <a href="#!"><i class="fa fa-trash-o"></i></a>
+                                    </div>
+                                </div>
+                                <div class="col s12 hidenon_edit">
+                                    <div class="inputbox">
+                                        <div class="black-text">Account Holder Name</div>
+                                        <input type="text" class="form-control validatefield black-text" required="" id="CardHolderName">
+
+                                    </div>
+                                </div>
+                                <div class="col s12">
+                                    <div class="inputbox cardnumberinput ">
+                                        <div class="black-text"> Card No.</div>
+                                        <input type="number" class="form-control CardValidation validatefield black-text" required="" id="CustomerCardNumber">
+
+                                        <lable class="validmsg"> </lable>
+                                    </div>
+                                </div>
+                                <div class="col s12">
+                                    <div class="inputbox cardnumberinput ">
+                                        <div class="black-text"> CVV</div>
+                                        <input type="number" class="form-control CardValidation validatefield black-text" maxlegth="4" required="" id="Card_CVV">
+
+                                        <lable class="validmsg"> </lable>
+                                    </div>
+                                </div>
+                                <div class="col s12 mtb10px"></div>
+                                <div class="col s6 black-text">Card Expiry</div>
+                                <div class="col s6 right-align d-flex alignv">
+                                    <span class="bankselect mr10px w100">
+                                        <select class="validatefield browser-default" id="CardSelectedMonth">
+                                            <option value="0">MM</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                            <option value="7">7</option>
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+                                            <option value="11">11</option>
+                                            <option value="11">12</option>
+                                        </select>
+                                    </span>
+                                    <span class="bankselect w100">
+                                        <select class="validatefield browser-default" id="CardSelectedYear">
+                                            <option value="0">YY</option>
+                                            <option value="2019">2019</option>
+                                            <option value="2020">2020</option>
+                                            <option value="2021">2021</option>
+                                            <option value="2022">2022</option>
+                                            <option value="2023">2023</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                            <option value="2028">2028</option>
+                                            <option value="2029">2029</option>
+                                            <option value="2030">2030</option>
+                                            <option value="2031">2031</option>
+                                        </select>
+                                    </span>
+                                </div>
+
+                                @*<div class="input-field col s12">
+                                        <div for="linkedmobilenumber">Issuing  Bank</div>
+                                        <div class="d-flex alignv">
+                                            <input id="Card_IssuingBank" IssuingBankFeedChannelID="" type="text" class="validate">
+                                        </div>
+                                    </div>*@
+
+                                <div class="col s12 input-field paddingno mzero">
+
+                                    <a href="#searchBankList" class="modal-trigger col s12 input-field" ng-click="GetBank_NonBankList('3','87')" PageTypeID="3" PageCategoryID="87">
+                                        <div for="BN" class="black-text">Bank Name</div>
+                                        <input id="Card_IssuingBank" type="text" class="validate selectedbankname">
+
+                                    </a>
+
+                                </div>
+
+                                <div class="input-field col s12">
+                                    <div for="linkedmobilenumber">Linked Account No.</div>
+                                    <div class="d-flex alignv">
+                                        <input id="Card_LinkedAccountNo" type="text" class="validate">
+                                    </div>
+                                </div>
+                                <div class="col s12 mb10px">
+                                    <a href="#!" class="crbox paddingno">
+                                        <input type="checkbox" id="Card_PrimaryAccount">
+                                        <div class="cr_content"><span class="flexgrow1 f14px">Primary Account</span></div>
+                                    </a>
+                                </div>
+                                <div class="col s12 input-field">
+                                    <div class="row mb0-im">
+                                        <div class="col s12">
+                                            <div >Transaction Limit</div>
+                                            <input type="number" id="Card_TransactionLimit" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col s12 input-field">
+                                    <div class="row mb0-im">
+                                        <div class="col s6">
+                                            <div >Monthly Limit</div>
+                                            <input type="number" id="Card_MonthlyLimit" required>
+                                        </div>
+                                        <div class="col s6">
+                                            <div >Daily Limit</div>
+                                            <input type="number" id="Card_DailyLimit" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col s12 mb10px">
+                                    <div>Operating instructions</div>
+                                    <a href="#!" class="paddingno">
+                                        <input type="text" id="Card_Operatinginstructions" required>
+                                    </a>
+                                </div>
+                                @*<div class="col s12 mb10px">
+                                        <a href="#!" class="crbox paddingno">
+                                            <input type="text" id="Card_Operatinginstructions" required>
+                                            <div class="cr_content"><span class="flexgrow1 f14px">Operating instructions</span></div>
+                                        </a>
+                                    </div>*@
+
+                                <div class="input-field col s12">
+                                    <div>Status</div>
+                                    <div class="select-in-box">
+                                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                            <div class="select-in-data black-text fg1 f14px">Select</div>
+                                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                                        </a>
+                                        <select class="wrap-in-element mt5" title="" id="Card_BankStatus">
+                                            <option value="" selected>Select</option>
+                                            <option value="{{x.bankaccountstatusid}}" ng-repeat="x in GetBankStatusList">{{x.bankaccountstatus}}</option>
+
+                                        </select>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="d-block padding10px stickybottom white alignv">
+                <div class="col s12 mtb12px center-align hidenon_edit relative paddingno">
+                    <a href="#!" class="btn-small blue mtb8px  Save_Card d-block" ng-click="Save_Card()"> Add Card </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mynonbankinglist" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding ">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1"><i class="fa fa-bank f17px mr8px"></i> Non banking Accounts</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12  right-align  padding12pxtb bottomborder_ccc ">
+                    <a href="#AddNonBank" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="AddNonBankPopUp()"><i class="fa fa-plus"></i> Add</a>
+                </div>
+                <div class="row bgfff mb8px">
+                    <div class="col s12">
+                        <div class="Nonbankinformtion" ng-repeat="x in NonBankAccountList">
+                            <div class="bankinformtion">
+                                <div class="adjbtntopright relative-im w100 padding5pxtb mb5px col s12">
+                                    <div class="valign valignjusflexend">
+                                        <div class="d-block">
+                                            <div class="right-align">
+                                                <a href="#AddNonBank" class="modal-trigger stylistbtn lightbluestyle stylebtn onlyicon" ng-click="EditNonBankAccount(x.nonbankcompanyfeedchannelid,x.account_no)">
+
+                                                    <i class="fa fa-edit styicon" aria-hidden="true"></i>
+                                                </a>
+                                                <a href="#!" class="stylistbtn dangerstyle stylebtn onlyicon" ng-click="DeleteNonBankAccount(x.nonbankcompanyfeedchannelid,x.account_no)">
+
+                                                    <i class="fa fa-trash-o styicon" aria-hidden="true"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col s12 padding5pxtb bottomborder_ccc">
+                                    <small>Company</small>
+                                    <div class="bold">{{x.PageName}} </div>
+                                </div>
+                                <div class="col s6 padding5pxtb bottomborder_ccc">
+                                    <small>Account Type</small>
+                                    <div class="bold">{{x.bankaccounttypedescription}} </div>
+                                </div>
+                                <div class="col s6 right-align padding5pxtb bottomborder_ccc">
+                                    <small>  Account No</small>
+                                    <div class="bold">{{x.account_no}}</div>
+                                </div>
+
+                                <div class="col s6 padding5pxtb bottomborder_ccc">
+                                    <small> Status </small>
+                                    <div class="f14px bold ng-binding">{{x.bankaccountstatus}}</div>
+                                </div>
+                                <div class="col s6 right-align padding5pxtb bottomborder_ccc">
+                                    <small> Primary </small>
+                                    <div class="f14px bold ng-binding">{{x.primaryaccount}}</div>
+                                </div>
+                                <div class="col s12 padding5pxtb bottomborder_ccc">
+                                    <small> Description </small>
+                                    <div class="f14px bold ng-binding">{{x.operatinginstructions}}</div>
+                                </div>
+                                @*<div class="col s12 padding5pxtb">
+                                        <small> Address </small>
+                                        <div class="f14px bold ng-binding">{{x.nonbankaddress}}</div>
+                                    </div>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="AddNonBank" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Non Bank Account</div>
+            </header>
+            <div class="row forstickybottom">
+                <a href="#searchCompanyList" class="modal-trigger col s12 input-field" ng-click="GetBank_NonBankList('3','117')" PageTypeID="3" PageCategoryID="117">
+                    <div class="black-text">Non Bank Company Name</div>
+                    <input type="text" id="NonBankComapnyID" class="mb0-im" value="{{EditNonBankAccountList.pagename}}">
+
+                </a>
+                <div class="col s12 input-field">
+
+                    <div for="AN">Address</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px">Select</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element validateNonBankAccountBlank mt5" title="" id="NonBankComapnyAddress">
+                            <option ng-if="CompanyAddress.length==0" value="0" selected>No Address Found</option>
+                            @*<option ng-repeat="x in CompanyAddress" value="{{x.CompanyAddressId}}">{{x.Address}}</option>*@
+                            <option ng-repeat="x in CompanyAddress" value="{{x.addressid}}">{{x.addressname}}</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col s12 input-field">
+                    <div for="AC">Account number</div>
+                    <input type="number" class="validateNonBankAccountBlank mb0-im" id="NonBankAccountNumber" value="{{EditNonBankAccountList.account_no}}" required>
+
+                </div>
+
+                <div class="input-field col s12">
+                    <div>Account Type</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px">Current</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element validateNonBankAccountBlank mt5" title="" id="NonBankAccountType_ID">
+                            <option value="1" selected="selected">Current</option>
+                            <option value="2">Overdraft</option>
+                            <option value="3">Term Loan</option>
+                            <option value="4">Fixed Deposit</option>
+                            <option value="5">Savings</option>
+                        </select>
+                    </div>
+
+
+                </div>
+
+                <div class="col s12 input-field">
+                    <labeldiv for="AN">Operating Instructions</labeldiv>
+                    <input type="text" id="NonBankAccountDescription" value="{{EditNonBankAccountList.operatinginstructions}}" class="mb0-im">
+
+                </div>
+                <div class="col s12 input-field black-text">
+                    <div class="">
+                        Opened Since
+                    </div>
+                    <input type="text" id="NonBankOpenedSince" value="{{EditNonBankAccountList.openedsince}}" class="relative mzero datepicker z1 shadow_none mb0-im">
+
+                </div>
+
+                <div class="input-field col s12">
+                    <div>Status</div>
+                    <div class="select-in-box">
+                        <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                            <div class="select-in-data black-text fg1 f14px" ng-if="EditNonBankAccountList.bankaccountstatus===''">Select</div>
+                            <div class="select-in-data black-text fg1 f14px" ng-if="EditNonBankAccountList.bankaccountstatus!==''">{{EditNonBankAccountList.bankaccountstatus}}</div>
+                            <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                        </a>
+                        <select class="wrap-in-element validateNonBankAccountBlank mt5" title="" id="NonBankStatus">
+                            <option value="" selected>Select</option>
+                            <option value="{{x.bankaccountstatusid}}" ng-repeat="x in GetBankStatusList">{{x.bankaccountstatus}}</option>
+
+                        </select>
+                    </div>
+
+
+                </div>
+
+                <div class="input-field col s6">
+                    <div class="active">Primary</div>
+
+                </div>
+                <div class="input-field col s6 right-align">
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="NonBankPrimary" ng-if="EditNonBankAccountList.primaryaccount!==''" checked>
+                            <input type="checkbox" id="NonBankPrimary" ng-if="EditNonBankAccountList.primaryaccount===''">
+                            <span class="lever mzero"></span>
+                        </label>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="col-xs-12 mtb8 stickybottom padding10px white">
+                <a href="#!" class="btn-small wave-effect d-block blue morebtn SaveNonBankAccount" ng-if="EditNonBankAccountList.account_no===''" ng-click="SaveNonBankAccount()">Continue</a>
+                <a href="#!" class="btn-small wave-effect d-block blue morebtn SaveNonBankAccount" ng-if="EditNonBankAccountList.account_no!==''" ng-click="SaveNonBankAccount()">Continue</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="myupilist" class="modal right-sheet bgfff">
+
+        <div class="modal-content no-padding ">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1"><img src="/workplace_resfile/images/upi_ids_icon.png" height="25" width="35" class="vab"> UPI IDs</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12  right-align  padding12pxtb bottomborder_ccc ">
+                    <a href="#addUPI" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="AddUPIPopUp()"><i class="fa fa-plus"></i> Add</a>
+
+
+                </div>
+                <div class="row bgfff mb8px">
+
+
+                    <div class="col s12 padding5pxtb  center-align bottomborder_ccc" ng-repeat="x in GetMyUPIList">
+                        <div class="d-flex alignv">
+                            <a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickforUpi" UPIID="{{x.upirefno}}" UPIVABankFeedChannelID="{{x.upivabankfeedchannelid}}" UPIVirtualAddress="{{x.upivirtualaddress}}">
+                                <input type="checkbox" class="MyUPIListPrimaryAccount" ng-if="x.primaryaccount===true" checked ng-click="SetUPIListPrimaryAccount(x.upivabankfeedchannelid,x.upivirtualaddress)">
+                                <input type="checkbox" class="MyUPIListPrimaryAccount" ng-if="x.primaryaccount===false || x.primaryaccount===null" ng-click="SetUPIListPrimaryAccount(x.upivabankfeedchannelid,x.upivirtualaddress)">
+                                <div class="cr_content paddingl35px">
+                                    <div>
+                                        <div class="f15px">{{x.upivirtualaddress}}</div>
+                                        @*<div class="f13px c_ccc crbox_checkedmsg">Audience will change from Only me to Public</div>*@
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="#addUPI" class="modal-trigger c_light_black linkactive" ng-click="editUPIID(x.upivabankfeedchannelid,x.upivirtualaddress)" UPIVABankFeedChannelID="{{x.upivabankfeedchannelid}}" UPIVirtualAddress="{{x.upivirtualaddress}}"><i class="material-icons">edit</i></a>
+                            <a href="#!" class="c_light_black linkactive ml5px" ng-click="DelUPIID(x.upivabankfeedchannelid,x.upivirtualaddress)" UPIVABankFeedChannelID="{{x.upivabankfeedchannelid}}" UPIVirtualAddress="{{x.upivirtualaddress}}"><i class="material-icons ">delete</i></a>
+                        </div>
+
+
+                    </div>
+
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="mywalletlist" class="modal right-sheet bgfff">
+
+
+
+        <div class="modal-content no-padding ">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1"><img src="https://static.thenounproject.com/png/52864-200.png" height="25" width="25" class="vab"> Wallet</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12  right-align  padding12pxtb bottomborder_ccc ">
+                    <a href="#addwallet" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="AddWalletPopUp()"><i class="fa fa-plus"></i> Add</a>
+
+
+                </div>
+                <div class="row bgfff mb8px">
+
+
+                    <div class="col s12 padding5pxtb  center-align bottomborder_ccc" ng-repeat="x in MyWalletlist">
+                        <div class="d-flex alignv">
+                            <a href="#!" class="cr_toggle fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickForDefaultWallet d-flex alignv" WalletID="" walletnetwork_id="{{x.walletnetwork_id}}">
+                                <input type="radio" class="cr_input" name="PrimaryWalletAccount" ng-if="x.primaryaccount===true" checked ng-click="SetPrimaryWalletAccount(x.walletnetwork_id,x.walletaccountnumber)">
+                                <input type="radio" class="cr_input" name="PrimaryWalletAccount" ng-if="x.primaryaccount===false || x.primaryaccount===null" ng-click="SetPrimaryWalletAccount(x.walletnetwork_id,x.walletaccountnumber)">
+                                <div class="cr_default mr10px"><i class="fa fa-circle-o vam grey-text lighten-4 f20px padding5pxtb"></i></div>
+                                <div class="cr_active mr10px"><i class="fa fa-dot-circle-o vam point-flex blue-text text-oxy f20px padding5pxtb"></i></div>
+                                <div class="d-flex alignv">
+                                    <img ng-src="{{x.imagepath}}" height="40" width="40" class="circle vam mr8px">
+                                    <div>
+                                        <div class="f15px fg1">{{x.walletaccountnumber}}</div>
+                                        @*<div class="f13px c_ccc crbox_checkedmsg">Audience will change from Only me to Public</div>*@
+                                    </div>
+                                </div>
+                            </a>
+                            @*<a href="#!" class="crbox fg1 left-align padddingno activeno cr_iconleft cr_circleicon clickForDefaultWallet" WalletID="" walletnetwork_id="{{x.walletnetwork_id}}">
+                                    <input type="radio" name="PrimaryWalletAccount" ng-if="x.primaryaccount===true" checked ng-click="SetPrimaryWalletAccount(x.walletnetwork_id,x.walletaccountnumber)">
+                                    <input type="radio" name="PrimaryWalletAccount" ng-if="x.primaryaccount===false || x.primaryaccount===null" ng-click="SetPrimaryWalletAccount(x.walletnetwork_id,x.walletaccountnumber)">
+                                    <div class="cr_content paddingl35px">
+                                        <div class="d-flex alignv">
+                                            <img ng-src="{{x.imagepath}}" height="40" width="40" class="circle vam mr8px">
+                                            <div>
+                                                <div class="f15px fg1">{{x.walletaccountnumber}}</div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>*@
+
+
+                            <a href="#addwallet" class="modal-trigger c_light_black linkactive" ng-click="editwallitAccount(x.walletnetwork_id,x.walletaccountnumber)" WalletID="" walletnetwork_id="{{x.walletnetwork_id}}"><i class="material-icons">edit</i></a>
+                            <a href="#!" class="c_light_black linkactive ml5px" ng-click="DeleteWallitAccount(x.walletnetwork_id,x.walletaccountnumber)" WalletID="" walletnetwork_id="{{x.walletnetwork_id}}"><i class="material-icons ">delete</i></a>
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="addwallet" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc mb10px">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Wallet</div>
+            </header>
+            <div class="forstickybottom">
+                <div class="row mb0-im">
+                    <div class="col s12 mt5px">
+                        <p class="c_light_black f14px">Wallet Network</p>
+                    </div>
+                    <div class="col s12">
+                        <a href="#!" class="crbox">
+                            <input type="radio" name="social" class="networktype" id="2type" value="2">
+
+                            <div class="cr_content">
+
+                                <img src="~/workplace_resfile/images/icons/paytm.jpg" height="40" width="40" class="vam mr8px circle"> <span class="flexgrow1">Paytm</span>
+                            </div>
+                        </a>
+                        <a href="#!" class="crbox">
+                            <input type="radio" name="social" class="networktype" id="3type" value="3">
+
+                            <div class="cr_content"><img src="~/workplace_resfile/images/icons/phonepayicon.png" height="40" width="40" class="vam mr8px circle"> <span class="flexgrow1">Phone pay</span></div>
+                        </a>
+                        <a href="#!" class="crbox">
+                            <input type="radio" name="social" class="networktype" id="1type" value="1">
+                            <div class="cr_content"><img src="~/workplace_resfile/images/icons/olamoney.png" height="40" width="40" class="vam circle mr8px"> <span class="flexgrow1">OLA</span></div>
+                        </a>
+                    </div>
+                    <div class="col s12 input-field">
+                        @*<i class="fa fa-mobile prefix"></i>*@
+                        <div for="WalletMobileNumber">Linked Mobile No.</div>
+                        <div class="d-flex alignv">
+                            <div class="d-block alignv mb10px">
+                                <div class="select-in-box">
+                                    <a href="#!" class="select-in-trigger borderbottom1pxinherit grey-text lighten-4 paddingtb10px d-flex alignv f17px left-align mr5px">
+                                        <div class="select-in-data grey-text fg1 whitespace_nowrap"> +91</div><i class="material-icons">arrow_drop_down</i>
+                                    </a>
+                                    <select class="wrap-in-element" title="" id="LinkedMobileCountryCode">
+                                        <option value="5">+91</option>
+                                        <option value="6">+90</option>
+                                        <option value="7">+1</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <input type="number" id="WalletMobileNumber" required>
+                        </div>
+                    </div>
+                    <div class="col s12 input-field">
+                        @*<i class="fa fa-mobile prefix"></i>*@
+                        <div for="WalletMobileNumber">Linked Account No.</div>
+                        <div class="d-flex alignv">
+
+                            <input type="number" id="WalletACNumber" required>
+                        </div>
+                    </div>
+                    <div class="col s12 mb10px">
+                        <a href="#!" class="crbox paddingno">
+                            <input type="checkbox" name="social" id="WalletPrimaryAccount" value="1">
+                            <div class="cr_content"><span class="flexgrow1 f14px">Primary Account</span></div>
+                        </a>
+                    </div>
+                    <div class="col s12 input-field">
+                        <div class="row mb0-im">
+                            <div class="col s6">
+                                <div >Transaction Limit</div>
+                                <input type="number" id="WalletTransactionLimit" required>
+                            </div>
+                            <div class="col s6">
+                                <div >Daily Limit</div>
+                                <input type="number" id="WalletDailyLimit" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col s12 mb10px">
+                        <p class="f14px mb10px">Scan QR code Associated</p>
+                        <div class="w100 h130px-im d-block mb15px">
+                            <img src="../workplace_resfile/images/icons/picture.png" id="FileWalletScanQRcodeSrc" class="wh100-im vam coversize z-depth-1 brds5px">
+                        </div>
+                        <div class="relative fileuploadbtn">
+                            <a href="#!" class="padding8px brds5px blue-text border1pxinherit d-block center-align bold6">Scan QR code</a>
+                            <input type="file" id="FileWalletScanQRcode" accept="image/*" filepath="">
+                        </div>
+                        @*FileWalletScanQRcodeSrc*@
+                    </div>
+
+
+                    <div class="col s12 input-field">
+                        <div for="WalletOperatinginstructions">Operating Instructions</div>
+                        <input type="text" id="WalletOperatinginstructions">
+
+                    </div>
+                </div>
+                <div class="row mb0-im">
+                    <div class="input-field col s12">
+                        <div>Account Status</div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px"></div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element mt5" title="" id="WalletBankAccountStatus">
+                                <option value="" selected>Select</option>
+                                <option value="{{x.bankaccountstatusid}}" ng-repeat="x in GetBankStatusList">{{x.bankaccountstatus}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 text-center minorseprator mtb8"></div>
+                </div>
+            </div>
+            <div class="d-block padding10px stickybottom white alignv">
+                <div class="col-xs-12 text-center mtb8 paddingno">
+                    <a href="#!" class="btn-small wave-effect blue AddWallet d-block" ng-click="AddWallet()">Add</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="mysavedcards" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">My Cards</div>
+            </header>
+            <div class="row">
+                <div class="col s12  right-align mtb10px">
+                    <a href="#addnewcards" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="AddNewCardsPopUp()"><i class="fa fa-plus"></i> Add</a>
+                </div>
+                <div class="col s12 valign d-flex wrap">
+
+                    <div class="mybankcard visacard card_saved_state z-depth-1 " ng-repeat="x in MySavedCards">
+                        <div class="d-flex padddingno_div wrap">
+                            <div class="d-flex alignv w100 mb10px">
+                                <div class="fg1">
+                                    <div class="d-flex alignv">
+                                        <img ng-src="{{x.issuingbanklogo}}" id="" class="box40px vam coversize z-depth-1 circle">
+                                        <div class="fg1 ml10px">Bank Name</div>
+                                    </div>
+                                </div>
+                                <div class="col s3 right-align show_saved_state relative">
+                                    <div class="iconlinkgroup">
+                                        <a href="#!" class="edit_mode_toggle hide" ng-click="UpdateCustomerCard(x.cardnetworkcardtypeid,x.cardnumber)"><i class="fa fa-edit"></i></a>
+                                        <a href="#!" class="delete_card" ng-click="delete_card(x.cardnetworkcardtypeid,x.cardnumber)"><i class="fa fa-trash-o"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="SaveforCustomerPreference">
+                                @*contactcardsid="@Card.ContactCardsID"*@
+                                <div class="col s12">
+                                    <div class="inputbox">
+                                        <input type="text" class="form-control NameOfCardHolder" value="{{x.nameoncard}}" id="nickname1" required="">
+                                        <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                    </div>
+                                </div>
+                                <div class="col s12">
+                                    <div class="inputbox cardnumberinput">
+                                        <input type="text" class="form-control CardNumber" value="{{x.cardnumber}}" required="">
+                                        <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                    </div>
+                                </div>
+                                <div class="col s12 mtb6"></div>
+                                <div class="col s6">Card Expiry</div>
+                                <div class="col s6  right-align">
+                                    <span class="bankselect">
+                                        <select id="card_month1" class="ExpiryMonth browser-default">
+                                            <option value="0">{{x.expiremonth}}</option>
+                                        </select>
+                                        @*<select id="card_month1" class="ExpiryMonth browser-default">
+                                                <option value="0">MM</option>
+                                                @for (int i = 1; i <= 12; i++)
+                                                    {
+
+                                                        <option value="{{x.expiremonth}}" ng-if="{{x.expiremonth===@i}}"  selected>{{x.expiremonth}}</option>
+
+
+                                                        <option ng-if="{{x.expiremonth!==1}}" value="@i">@i</option>
+                                                    }
+                                                }
+                                            </select>*@
+                                    </span>
+                                    <span class="bankselect">
+                                        <select id="select_year1" class="ExpiryYear browser-default">
+                                            <option value="0">{{x.expireyear}}</option>
+                                        </select>
+                                        @*<select id="select_year1" class="ExpiryYear browser-default">
+                                                <option value="0">Year</option>
+                                                @for (int i = 2014; i <= 2028; i++)
+                                                {
+
+                                                        <option value="{{x.expireyear}}" ng-if="{{x.expireyear===1}}" selected="selected">{{x.expireyear}}</option>
+
+                                                        <option value="@i" ng-if="{{x.expireyear!==1}}">@i</option>
+                                                }
+                                            </select>*@
+                                    </span>
+                                </div>
+
+                                <div class="col s12 borderbottom1pxed mtb10px"></div>
+                                <div class="col s12 mtb12 center-align hidenon_edit relative">
+                                    <a href="#!" class="btn-small wave-effect blue edit_mode_toggle SaveCustomerCard" ng-click="SaveCustomerCard()"> Save </a>
+                                    <a href="#!" class="btn-small shadow_none wave-effect edit_mode_toggle silver"> Discard</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="mybanklist" class="modal right-sheet simple_pop">
+
+
+
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle"> Bank</div>
+            </header>
+            <div class="row">
+                <div class="col s12  right-align mtb10px">
+                    <a href="#bankdetail_pay" class="btn-small blue wave-effect btn_smt modal-trigger btnaddbankaccount" ng-click="btnaddbankaccount()"><i class="fa fa-plus"></i> Add</a>
+                </div>
+                <div class="col s12">
+                    <div class="bank_info">
+
+                        <div class="bankinformtion" ng-repeat="x in GetBankAccountList">
+                            <div class="adjbtntopright relative-im w100 padding5pxtb mb5px col s12">
+                                <div class="valign valignjusflexend">
+                                    <div class="d-block">
+                                        <div class="right-align">
+                                            <a href="#!" class="stylistbtn lightbluestyle stylebtn onlyicon" ng-click="editbank(x.bankfeedchannelid,x.account_no)" BankFeedChannelID="{{x.bankfeedchannelid}}" Account_No="{{x.account_no}}">
+
+                                                <i class="fa fa-edit styicon" aria-hidden="true"></i>
+                                            </a>
+                                            <a href="#!" class="stylistbtn dangerstyle stylebtn onlyicon" ng-click="Deletebank(x.bankfeedchannelid,x.account_no)" BankFeedChannelID="{{x.bankfeedchannelid}}" Account_No="{{x.account_no}}">
+
+                                                <i class="fa fa-trash-o styicon" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*<div class="hereclick clickforbanks" rowid="@Banks.ContactBankID">*@
+                            <div class="hereclick clickforbanks" rowid="">
+                                <img src="/workplace_resfile/images/transparent_img.png" class="bankimage"> @*@Banks.BankSmallDisplayLogo*@ @*{{x.logo}}*@
+                                <div class="col s4">
+                                    <small>Account Type</small>
+                                    <div class="bold">{{x.bankaccounttypedescription}} </div>
+                                </div>
+                                <div class="col s8 right-align">
+                                    <small>  Bank Account No</small>
+                                    <div class="bold">{{x.account_no}}</div>
+                                </div>
+                                <div class="col s12 bordertop_ccc mt8px padding5pxtb">
+                                    <small class="underline"> Bank Branch Address </small>
+                                    <div class="f14px">{{x.brnachaddress}}</div>
+                                </div>
+                            </div>
+                            <div class="col s12  right-align mtb10px">
+                                <a href="#bank_statement" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="btnaddbankaccount()">Upload Statement</a>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="bank_statement" class="modal bgfff bottom-sheet">
+        <div class="d-flex flex_col wh100">
+            <div class="stickytop z12 mb10px">
+                <header class="pageheader white w100   borderbottom1pxed">
+                    <a href="#!" class="goback modal-close close_modal"><i class="fa fa-arrow-left"></i></a>
+                    <div class="fg1 text_ellipse1lines">Update Members</div>
+                </header>
+            </div>
+            <div class="fg1">
+                <div class="row">
+                    <div class="col s12">
+                        <div class="f14px">Select File</div>
+                        <div class="file-field input-field">
+                            <div class="" d-file-upload ng-model="main_model.listfilename" ng-change="GetExcelListFile(main_model.listfilename)">
+                                @*<span>File</span>
+                                    <input type="file">*@
+                            </div>
+                            @*<div name="fileName" class="EditUpl fileuploadbtn box35px wh100"  required>
+
+                                </div>*@
+                            <div class="file-path-wrapper">
+                                <input class="file-path validate" ng-model="new_d_file_name" type="text">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+

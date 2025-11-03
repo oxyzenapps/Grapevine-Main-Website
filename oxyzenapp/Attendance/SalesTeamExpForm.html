@@ -1,0 +1,305 @@
+﻿ <div class="  white LoadCurrencyList LoadGetCompanyEmployees LoadCrmAccountHead LoadCrmMedia LoadPayrollTeam LoadCrmFeedWorkteam  " ope_callback="loadOnEndopen($('#AddPostSaleTeamExpanses'));EmployeeToWorkteamGet({ExecutiveFeedChannelID:{{Admin == 1 ? 0:LoginIDInScope.loginuser.loginfeedchannelid}} })" id="AddPostSaleTeamExpanses">
+    <div class="d-flex flex_col wh100">
+        <div class="grdtoprighttranswhite GrpvAttendanceHeaderBgStyle {{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'orange':'blue'}}">
+            <div class="d-flex alignv mb5px white-text f15px padding10px relative z1">
+                <a href="#!" class="box30px waves-hover circle f20px fc_inherit mw30px point-flex material-icons mr10px waves-effect modal-close">arrow_back</a>
+                <div class="fc_inherit d-flex alignv fg1 bold f20px">{{Admin == 1 ? PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0 ?'Edit  Sale Team':'Add  Sale Team':'Claim'}} Expenses</div>
+            </div>
+            <div class="brds20px brdsbr_none brdsbl_none white padding10px z15 relative"></div>
+        </div>
+        <div class="fg1  relative overflow_auto">
+            <div class="row">
+                <div class="col s12 l6 offset-l3">
+
+                    <div class="mtb10px   select-in-box ng-scope ansestor" ng-if="AllEmployeeToWorkteamlist.length > 0">
+                        <div class="mb10px d-flex alignv red-text f10px">
+                            <i class="material-icons mr10px fz_inherit">emergency</i>
+                            Astrick field are mandatory
+                        </div>
+                        <div class="f10px">sales  team  <sup ng-if="PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID != 3"><i class="material-icons red-text f10px">emergency</i></sup>  </div>
+                        <div>
+                            <input type="text" class="hide   mce_inpclear" ng-change="CompanyAttendenceManager({PayrollTeamID:SaleTeamExpansesPayRollTeam})" id="SaleTeamExpansesPayRollTeam" ng-class="{'PostworkteamValidation':PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID != 3}" ng-model="$parent.PostSaleTeamExpansesFormObj.CompanyPayrollTeamID" value="{{PostSaleTeamExpansesFormObj.CompanyPayrollTeamID}}" invalidmsgalert="Please choose  sales team. it is required">
+                            <a href="#!" selectbox="#SelectPayrollTeam" selectbox_selected="{{SaleTeamExpansesPayRollTeam}}" ng-click="$parent.$parent.SelectPayrollTeamObj = {valtoele:'#SaleTeamExpansesPayRollTeam',optionboundhtmlid:'#PayRollTeamHeaderhtml',hasArr:AllEmployeeToWorkteamlist}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex">
+                                <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                                <div class="anses d-none fg1">
+                                    {{PostSaleTeamExpansesFormObj.CompanyPayrollTeamName.length >0 ? PostSaleTeamExpansesFormObj.CompanyPayrollTeamName : 'Choose sales team'}}
+                                </div>
+                                <div class="point-flex ml10px">
+                                    <i class="material-icons   ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                                        expand_more
+                                    </i>
+                                </div>
+
+                            </a>
+
+
+
+                        </div>
+
+
+                    </div>
+                    <div class="anses padding10px animation_shining grey  lighten-3 height62px"></div>
+                    <div class="padding20px bold centerlize center-align grey-text text-darken-1 grey lighten-4 brds5px" ng-if="AllEmployeeToWorkteamlist.length == 0">
+                        You  are  not in  any payroll team
+
+                    </div>
+                    <div ng-if="SaleTeamExpansesPayRollTeam>0 || Admin==1">
+                        <div class="mb10px-im  row padding10px">
+                            <div class="crbox cr_toggle paddingno  row mb0-im cr_iconleft black-text">
+                                <input type="checkbox" class="cr_input" ng-model="$parent.PostSaleTeamExpansesFormObj.Claims">
+
+                                <div class="ml10px cr_content">
+                                    <div class="ml10px"> Prepaid </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="select-in-box mb10px {{PostSaleTeamExpansesFormObj.Claims?'hide':''}}">
+
+                            <input type="text" class="hide  mce_inpclear mope_update" invalidmsgAlert="Please Choose  <b> Claimed By  </b>. field is required" ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ClaimedByFeedChannelID" id="claimeByFeedChannelid">
+
+                            <div class="f10px">Claimed By  <sup><i class="material-icons red-text f10px">emergency</i></sup> </div>
+
+                            <a href="#!" selectbox="#SelectCompanyExecute" selectbox_selected="{{PostSaleTeamExpansesFormObj.ClaimedByFeedChannelID}}" class="fc_inherit  waves-effect d-flex alignv" ng-click="$parent.$parent.SelectCompanyExecuteObj = {valtoele:'#claimeByFeedChannelid',title:'Claimed By'}">
+                                <div class="select-in-data onempanses_show mce_removehtml empty_hide fg1"></div>
+                                <div class="anses d-none fg1   paddingtb10px">
+                                    <div class="d-flex alignv" ng-if="PostSaleTeamExpansesFormObj.ClaimedByFeedChannelID >0">
+                                        <img src="{{PostSaleTeamExpansesFormObj.ClaimedByFeedChannelLogo}}" alt_firstleter="{{PostSaleTeamExpansesFormObj.ClaimedByFeedChannelTitle.slice(0,1)}}" class="box40px mw40px circle coversize mr10px">
+                                        <div class="fg1"> {{PostSaleTeamExpansesFormObj.ClaimedByFeedChannelTitle}}</div>
+                                    </div>
+                                    <div class="fc_inherit d-flex bottomborder_ccc" ng-if="PostSaleTeamExpansesFormObj.ClaimedByFeedChannelID == 0">
+                                        <div class="fg1 ">Select Employee </div>
+                                        <i class="material-icons ml10px blue-text">expand_more</i>
+                                    </div>
+                                </div>
+                                <i class="material-icons ml10px blue-text " ng-if="PostSaleTeamExpansesFormObj.ClaimedByFeedChannelID > 0">edit</i>
+                            </a>
+                        </div>
+                        <div class=" mb15px select-in-box">
+                            <div class="f10px">Work Team   <sup ng-if="PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3"><i class="material-icons red-text f10px">emergency</i></sup></div>
+                            <div>
+
+                                <input type="text" class="hide" id="PostworkteamIdString" ng-change="PostSaleTeamExpansesFormObj.WorkteamID=PostworkteamIdString.split(',')[0]" ng-model="PostworkteamIdString">
+                                <input type="text" ng-class="{'PostworkteamValidation':PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3}" class="hide" id="PostworkteamId" ng-model="PostSaleTeamExpansesFormObj.WorkteamID" invalidmsgalert="Please Choose  work team. it is required.">
+                                <input type="text" ng-class="{'PostworkteamValidation':PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3}" class="hide" id="PostworkteamfeedchannelId" value="{{PostworkteamIdString.split(',')[1]}}" invalidmsgalert="Please Choose  work team. it is required.">
+
+                                <a href="#!" selectbox="#CrmFeedWorkteam" selectbox_selected="{{PostSaleTeamExpansesFormObj.WorkteamID}}" ng-click="$parent.CrmFeedWorkteamObj = {valtoele:'#PostworkteamIdString'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex">
+                                    <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                                    <div class="anses d-none fg1">
+                                        <div class="d-flex alignv" ng-if="PostSaleTeamExpansesFormObj.WorkteamID>0">
+                                            <img src="{{PostSaleTeamExpansesFormObj.WorkteamLogo}}" alt_firstleter="{{PostSaleTeamExpansesFormObj.WorkteamTitle.slice(0,1)}}" class="box40px mw40px  circle  actualsize mr10px">
+                                            <div class="fg1">
+                                                {{PostSaleTeamExpansesFormObj.WorkteamTitle}}
+                                            </div>
+                                        </div>
+                                        <span ng-if="PostSaleTeamExpansesFormObj.WorkteamID==0">   Choose Workteam </span>
+                                    </div>
+                                    <div class="point-flex ml10px">
+                                        <i class="material-icons   ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                                            expand_more
+                                        </i>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                        <div class="mb25px select-in-box">
+                            <div class="f10px">Workteam Configuration   <sup ng-if="PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3"><i class="material-icons red-text f10px">emergency</i></sup></div>
+                            <div>
+                                <input type="text" class="hide    mce_inpclear" id="PostSaleWorkTeamConfigId" ng-class="{'PostworkteamValidation':PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3}" invalidmsgalert="Please choose workteam configuration. it is requried" ng-model="PostSaleTeamExpansesFormObj.WorkTeamConfigID">
+                                <a href="#!" clickon="GetWorkTeamConfigId({WorkteamID:$('#PostworkteamId').val(),SelectID:'#SalesChannels',Selection:[$('#PostSaleWorkTeamConfigId').val()],htmldataEleId:'#PostSaleWorkTeamConfigIdTrigger'})" id="PostSaleWorkTeamConfigIdTrigger" ng-click="$parent.SalesChannelsObj = {valtoele:'#PostSaleWorkTeamConfigId'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex ng-scope">
+                                    <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+
+                                    <div class="anses d-none fg1">
+                                        <div class="w100" ng-if="PostSaleTeamExpansesFormObj.WorkTeamConfigID>0">
+                                            <div class="">
+                                                <span class="bold">OXYZEN - Sales &amp; CRM</span> - <span class="f13px grey-text text-darken-3">Residential Properties</span>
+                                            </div>
+                                            <div class="">B2B Sales (Aggregators)</div>
+                                        </div>
+                                        <span ng-if="PostSaleTeamExpansesFormObj.WorkTeamConfigID==0">Choose Workteam Configuration</span>
+
+                                    </div>
+                                    <i class="material-icons ml10px  ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                                        {{AttendenceLogDetailSts != 0 ? 'rotate_right':PostWorkteamMembersID.length > 0 ?'edit':  'expand_more'}}
+                                    </i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                        <div class="mb25px select-in-box" ng-if="Admin == 1">
+                            <div class="f10px">Media  </div>
+                            <div>
+                                <input type="text" class="hide    mce_inpclear" ng-class="{'PostworkteamValidation':PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 3}" invalidmsgalert="Please Choose Media. it is requried" id="PostSaleWorkTeamMediaId" ng-model="PostSaleTeamExpansesFormObj.MediaID">
+                                <a href="#!" selectbox="#CrmMediaList" selectbox_selected="{{PostSaleTeamExpansesFormObj.MediaID}}" ng-click="$parent.$parent.CrmMediaListObj = {valtoele:'#PostSaleWorkTeamMediaId'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex ng-scope">
+                                    <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                                    <div class="anses d-none fg1">
+                                        <span ng-if="PostSaleTeamExpansesFormObj.MediaID ==0 ">Choose media   </span>
+
+                                        <div class="d-flex alignv" ng-if="PostSaleTeamExpansesFormObj.MediaID >0"><img src="{{PostSaleTeamExpansesFormObj.MediaLogo}}" alt_firstleter="" class="box40px mw40px  circle  actualsize mr10px"><div class="fg1">{{PostSaleTeamExpansesFormObj.MediaDiscription}}</div></div>
+                                    </div>
+                                    <i class="material-icons ml10px  ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                                        {{AttendenceLogDetailSts != 0 ? 'rotate_right':PostSaleTeamExpansesFormObj.MediaID.length > 0 ?'edit':  'expand_more'}}
+                                    </i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+                        <div>
+                            <div class="d-flex alignv f20px mb10px-im grey lighten-4 row padding10px" ng-if="Admin == 1 || CompanyAttendenceIsManager == 1">
+                                <div class="cr_toggle fg1 d-flex alignv waves-effect waves-light">
+                                    <input type="radio" class="cr_input" ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID" value="0" name="choosePOstSaleTeamextype">
+                                    <i class="material-icons vam  {{PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID==0?'blue-text':'grey-text'}} point-flex">{{PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID==0?'radio_button_checked':'radio_button_unchecked'}}</i>
+
+                                    <div class="ml10px">
+                                        Executive
+                                    </div>
+                                </div>
+                                <div class="cr_toggle fg1 d-flex alignv waves-effect waves-light">
+                                    <input type="radio" class="cr_input" ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID" value="1" name="choosePOstSaleTeamextype">
+                                    <i class="material-icons vam  {{PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID>0?'blue-text':'grey-text'}} point-flex">{{PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID>0?'radio_button_checked':'radio_button_unchecked'}}</i>
+
+                                    <div class="ml10px">Team</div>
+                                </div>
+                            </div>
+
+                            <div>
+
+
+
+
+
+
+                                <div class="input-field mb15px">
+                                    <input type="text" class="relative z1 mzero  datepicker withtime mce_inpclear      shadow_none  PostworkteamValidation  " id="postteamexpdatetime" ng-model="PostSaleTeamExpansesFormObj.ExpenseDateTime" invalidmsgalert="Please choose date time. it is required" required>
+
+                                    <label class="">Date Time  <sup><i class="material-icons red-text f10px">emergency</i></sup></label>
+                                </div>
+                                <div class="mb25px select-in-box" ng-if="PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID == 0 && Admin == 1">
+                                    <div class="f10px">Sales Person  <sup><i class="material-icons red-text f10px">emergency</i></sup></div>
+                                    <div class="relative">
+                                        <input type="text" class="hide PostworkteamValidation" id="PostWorkteamMembersID" ng-model="PostSaleTeamExpansesFormObj.ExecutiveFeedChannelID" invalidmsgalert="Please Choose  sale person. it is required">
+                                        <a clickon="warningtoast('Please Select Sales team')" ng-if="PostSaleTeamExpansesFormObj.CompanyPayrollTeamID == undefined" class="wh100 absolute topleft0px"></a>
+                                        <a clickon="warningtoast('Please Choose Date TIme')" ng-if="PostSaleTeamExpansesFormObj.ExpenseDateTime == undefined" class="wh100 absolute topleft0px"></a>
+                                        <a href="#!" clickon="GetWorkteamMembers({CompanyPayrollTeamID:$('#SaleTeamExpansesPayRollTeam').val(),YearMonth:$('#postteamexpdatetime').val(),SelectID:'#WorkteamMemberslist',Selection:['{{PostSaleTeamExpansesFormObj.feedchannelid}}'],htmldataEleId:'#WorkteamMembersTrigger'})" id="WorkteamMembersTrigger" ng-click="$parent.$parent.WorkteamMemberslistObj = {valtoele:'#PostWorkteamMembersID'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex ng-scope">
+                                            <div class="fg1 ansestor empty_hide onempanses_show select-in-data"></div>
+                                            <div class="anses d-none fg1">
+                                                <div class=" d-flex alignv " ng-if="PostSaleTeamExpansesFormObj.ExecutiveFeedChannelID>0">
+                                                    <img src="{{PostSaleTeamExpansesFormObj.ExecutiveLogo}}" alt_firstleter="{{PostSaleTeamExpansesFormObj.ExecutiveTitle.slice(0,1)}}" class="box40px circle mw40px   coversize mr10px">
+                                                    <div class="fg1">{{PostSaleTeamExpansesFormObj.ExecutiveTitle}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="anses d-none fg1">   Choose sale person</div>
+                                            <i class="material-icons ml10px  ng-binding blue-text" ng-class="{'fa-spin orange-text':AttendenceLogDetailSts!=0,'blue-text':AttendenceLogDetailSts == 0}">
+                                                {{AttendenceLogDetailSts != 0 ? 'rotate_right':PostWorkteamMembersID.length > 0 ?'edit':  'expand_more'}}
+                                            </i>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+                                <div ng-if="PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID > 0">
+                                    <div class="mb15px">
+
+                                        <div class="f10px mb10px">Expenses Distribution </div>
+                                        <input type="text" class="hide PostworkteamValidation  " id="ExpensesDistributionMethod" value="{{PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID}}" invalidmsgalert="select the expenses distribution. it is required">
+
+                                        <div class="cr_toggle fg1 d-flex alignv waves-effect waves-light mb5px">
+                                            <input type="radio" class="cr_input    " ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID" value="1" name="ExpensesDistributionMethod">
+                                            <div class="cr_default"><i class="material-icons vam grey-text point-flex">radio_button_unchecked</i></div>
+                                            <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div><div class="ml10px">
+                                                Equally
+                                            </div>
+                                        </div>
+                                        <div class="cr_toggle fg1 d-flex alignv waves-effect waves-light mb5px">
+                                            <input type="radio" class="cr_input    " ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID" value="2" name="ExpensesDistributionMethod">
+                                            <div class="cr_default"><i class="material-icons vam grey-text point-flex">radio_button_unchecked</i></div>
+                                            <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div><div class="ml10px">
+                                                Ratio of Salary
+                                            </div>
+                                        </div>
+                                        <div class="cr_toggle fg1 d-flex alignv waves-effect waves-light mb5px">
+                                            <input type="radio" class="cr_input    " ng-model="$parent.$parent.PostSaleTeamExpansesFormObj.ExpenseDistributionMethodID" value="3" name="ExpensesDistributionMethod">
+                                            <div class="cr_default"><i class="material-icons vam grey-text point-flex">radio_button_unchecked</i></div>
+                                            <div class="cr_active blue-text"><i class="material-icons vam">radio_button_checked</i></div><div class="ml10px">
+                                                Ratio of Leads
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+                                <div class=" mb15px select-in-box">
+                                    <div class="f10px">Expense Head <sup><i class="material-icons red-text f10px">emergency</i></sup></div>
+                                    <div>
+                                        <input type="text" class="hide  PostworkteamValidation" ng-model="PostSaleTeamExpansesFormObj.ExpenseAccountHead" id="postteamexpExpHead" invalidmsgalert="Please Choose  Expense Head. it is required">
+                                        <a href="#!" selectbox="#CrmAccountHeadList" selectbox_selected="" ng-click="$parent.CrmAccountHeadListObj = {valtoele:'#postteamexpExpHead'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex ng-scope">
+                                            <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                                            <div class="anses d-none fg1">
+                                                {{PostSaleTeamExpansesFormObj.ExpenseAccountHeadDiscription.length >0?PostSaleTeamExpansesFormObj.ExpenseAccountHeadDiscription:'Choose expanse head'}}
+                                            </div>
+                                            <i class="material-icons ml10px  ng-binding blue-text">
+                                                expand_more
+                                            </i>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+                                <div class=" mb25px select-in-box">
+                                    <div class="f10px">Currency <sup><i class="material-icons red-text f10px">emergency</i></sup> </div>
+                                    <div>
+                                        <input type="text" class="hide PostworkteamValidation mce_inpclear" id="PostTeamCurrency" ng-model="PostSaleTeamExpansesFormObj.Currency" invalidmsgalert="Please Choose  Currency. it is required.">
+                                        <a href="#!" selectbox="#CurrencyList" selectbox_selected="{{PostSaleTeamExpansesFormObj.Currency}}" ng-click="$parent.CurrencyListObj =  {valtoele:'#PostTeamCurrency'}" class="fc_inherit bottomborder_ccc paddingtb10px d-flex ng-scope">
+                                            <div class="fg1 ansestor empty_hide onempanses_show select-in-data mce_removehtml"></div>
+                                            <div class="anses d-none fg1"> {{PostSaleTeamExpansesFormObj.Currency.length >0 ?PostSaleTeamExpansesFormObj.Currency:'Choose Currency'}}</div>
+                                            <i class="material-icons ml10px  ng-binding blue-text">
+                                                expand_more
+                                            </i>
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+                                <div class="input-field">
+                                    <input type="checkbox" ng-model="postteamExpAmountCurrencyFormat">
+                                    <input type="number" ng-class="{hide:postteamExpAmountCurrencyFormat == false}" placeholder="Enter Amount" ng-blur="$parent.postteamExpAmountCurrencyFormat= false" ng-model="$parent.PostSaleTeamExpansesFormObj.Expenses " class="relative z1           shadow_none  PostworkteamValidation" id="postteamExpAmount" invalidmsgalert="Please enter amount. it is required" required="">
+                                    <input type="text" ng-class="{hide:postteamExpAmountCurrencyFormat == true || postteamExpAmountCurrencyFormat== null}" placeholder="Enter Amount" ng-focus="$parent.postteamExpAmountCurrencyFormat = true;" value="{{PostSaleTeamExpansesFormObj.Expenses | currency:''}}" class="relative z1         shadow_none   ">
+                                    <label class="">Amount <sup><i class="material-icons red-text f10px">emergency</i></sup> </label>
+                                </div>
+                                <div class="input-field mb15px">
+                                    <textarea class="relative z1 mzero    withtime mce_inpclear   materialize-textarea   shadow_none  PostworkteamValidation" id="postteamexpDiscription" ng-model="PostSaleTeamExpansesFormObj.Description" invalidmsgalert="Please enter discription. it is required" required></textarea>
+
+                                    <label class="{{PostSaleTeamExpansesFormObj.Description.length>0?'active':''}}">Description <sup><i class="material-icons red-text f10px">emergency</i></sup></label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="z-depth-1 padding10px row mb0-im w100">
+            @*<button class=" btn grdtoprighttranswhite {{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'orange':'blue'}} waves-effect d-block col  s12 l6 offset-l3" ng-if="PostSaleTeamExpansesFormObj.distributionmethodid == 0 && Admin == 1" clickon="InsPostSaleTeamExp({CompanyPayrollTeamID:$('#SaleTeamExpansesPayRollTeam').val(), WorkTeamID: $('#PostworkteamId').val(), WorkTeamConfigID: $('#PostSaleWorkTeamConfigId').val(),MediaID:$('#PostSaleWorkTeamMediaId').val(), ExpenseDateTime: $('#postteamexpdatetime').val(), ExpenseAccountHead: $('#postteamexpExpHead').val(), Currency: $('#PostTeamCurrency').val(),Description: $('#postteamexpDiscription').val(), Expenses: $('#postteamExpAmount').val(), ExecutiveFeedChannelID: $('#PostWorkteamMembersID').val(),Claims: {{choosePayPrepaid?0:1}}{{choosePayPrepaid?'':',ClaimedByFeedChannelID:'+claimeByFeedChannelid}},vclass:'.PostworkteamValidation'})">{{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'Update':'Save'}} </button>*@
+            <button class=" btn grdtoprighttranswhite {{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'orange':'blue'}} waves-effect d-block col  s12 l6 offset-l3" ng-if="Admin == 1" ng-click="InsPostSaleTeamExp(MergeObject([PostSaleTeamExpansesFormObj,{vclass:'.PostworkteamValidation'}]))">{{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'Update':'Save'}} </button>
+            @*<button class=" btn grdtoprighttranswhite {{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'green':'blue'}} waves-effect d-block col s12 l6 offset-l3" ng-if="PostSaleTeamExpansesFormObj.distributionmethodid > 0 && Admin == 1" clickon="InsPostSaleTeamExp({CompanyPayrollTeamID:$('#SaleTeamExpansesPayRollTeam').val(), WorkTeamID: $('#PostworkteamId').val(), WorkTeamConfigID: $('#PostSaleWorkTeamConfigId').val(),MediaID:$('#PostSaleWorkTeamMediaId').val(), ExpenseDateTime: $('#postteamexpdatetime').val(), ExpenseAccountHead: $('#postteamexpExpHead').val(), Currency: $('#PostTeamCurrency').val(),Description: $('#postteamexpDiscription').val(), Expenses: $('#postteamExpAmount').val(),  DistributionMethodID:$('#ExpensesDistributionMethod').val(),Claims: {{choosePayPrepaid?0:1}}{{choosePayPrepaid?'':',ClaimedByFeedChannelID:'+claimeByFeedChannelid }},vclass:'.PostworkteamValidation'})">{{PostSaleTeamExpansesFormObj.SalesTeamExpenseTransactionID>0?'Update':'Save'}}</button>*@
+            <button class=" btn grdtoprighttranswhite blue waves-effect d-block col s12 l6 offset-l3" ng-if="Admin == 0" clickon="InsPostSaleTeamExp({ CompanyPayrollTeamID: $('#SaleTeamExpansesPayRollTeam').val(), WorkTeamID: $('#PostworkteamId').val(), WorkTeamConfigID: $('#PostSaleWorkTeamConfigId').val(), MediaID: $('#PostSaleWorkTeamMediaId').val(), ExpenseDateTime: $('#postteamexpdatetime').val(), ExpenseAccountHead: $('#postteamexpExpHead').val(), Currency: $('#PostTeamCurrency').val(), Description: $('#postteamexpDiscription').val(), Expenses: $('#postteamExpAmount').val(), DistributionMethodID: $('#ExpensesDistributionMethod').val(), Claims: {{choosePayPrepaid?0:1}}{{choosePayPrepaid?'':',ClaimedByFeedChannelID:'+claimeByFeedChannelid}},vclass:'.PostworkteamValidation'})">Claim</button>
+
+        </div>
+
+    </div>
+
+
+</div>

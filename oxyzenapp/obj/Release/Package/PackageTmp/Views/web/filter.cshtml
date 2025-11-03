@@ -1,0 +1,1285 @@
+﻿@using OxyzenHomes.Models
+@model FilterModel
+
+
+@{
+    ViewBag.Title = "indexhome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int count = 0;
+    int rem;
+    int incre = 0;
+
+}
+<link href="~/css/materialize.css" rel="stylesheet" />
+<script src="~/js/jquery-1.9.1.min.js"></script>
+<link href="~/css/jquery-ui.css" rel="stylesheet" />
+<script src="~/js/jquery-ui.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('#txt_search').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "../Web/RetrivesearchList",
+                    dataType: "json",
+                    data: {
+                        Keyword: $('#txt_search').val(),
+                        CityID: '328',
+                        RegionID: '0',
+                        LocalityId: '0'
+                    },
+                    success: function (data) {
+                        response(data);
+                    }
+                });
+            },
+            minLength: 2,
+            select: function (event, ui) {
+                event.preventDefault();
+                console.log(ui);
+                console.log("Selected: " + ui.item.Search_ID + " aka " + ui.item.Name);
+                $('#txt_search').val(ui.item.Name);
+                $('#txt_searchID').val(ui.item.Search_ID);
+                $('#txt_search_type').val(ui.item.typename);
+                return false;
+            }
+        }).data("ui-autocomplete")._renderItem = function (ul, item) {
+            var t = item.Search_ID;
+            var ID = item.Name;
+
+            var type = item.type;
+            var typename = item.typename
+            //if (type != "")
+            //{
+            //    ul.append("<li class='ui-autocomplete-category' style='padding-left:0px;pointer-events:none;text-align:right;'>" + type + "</li>")
+            //}
+            return $("<li></li>")
+         .data("item.birds", item)
+         .append("<a id=" + t + " typename=" + typename + " >" + ID + "</a>").append("<span style='float:right;pointer-events:none;text-align:right;'>" + typename + "</span>")
+     .appendTo(ul);
+        };
+
+        //$('#txt_search').blur(function () {
+        //    var Search_ID = $('#txt_searchID').val();
+        //    var Search_Type = $('#txt_search_type').val();
+        //    var searchhome = $('#txt_search').val();
+        //    //  window.location.href = "listingpage?CityID=" + CityID + "&RegionID=" + RegionID + "&LocalityID=" + LocalityID + "&Search_ID=" + Search_ID + "&Search_Type=" + Search_Type + "&Project_Type=" + Project_Type + "&Project_Subtype=" + Project_Subtype + "&Configuration=" + Configuration + "&Min_Price=" + Min_Price + "&Max_Price=" + Max_Price + "&Min_Area=" + Min_Area + "&Max_Area=" + Max_Area + "&Noof_Bedrooms=" + Noof_Bedrooms + "&Noof_Bathrooms=" + Noof_Bathrooms + "&searchhome=" + searchhome + "&hot=" + hot + "&newlist=" + newlist + "&featured=" + feature + "&localtyvertical=" + localtyvertical + "&radius=" + radius + "";
+        //    window.location.href = "listingpage?Search_ID=" + Search_ID + "&Search_Type=" + Search_Type + "&searchhome=" + searchhome + "";
+
+
+        //});
+
+        //$('.btnsubmit').click(function () {
+        //    var Search_ID = $('#txt_searchID').val();
+        //    var Search_Type = $('#txt_search_type').val();
+        //    var searchhome = $('#txt_search').val();
+        //    //  window.location.href = "listingpage?CityID=" + CityID + "&RegionID=" + RegionID + "&LocalityID=" + LocalityID + "&Search_ID=" + Search_ID + "&Search_Type=" + Search_Type + "&Project_Type=" + Project_Type + "&Project_Subtype=" + Project_Subtype + "&Configuration=" + Configuration + "&Min_Price=" + Min_Price + "&Max_Price=" + Max_Price + "&Min_Area=" + Min_Area + "&Max_Area=" + Max_Area + "&Noof_Bedrooms=" + Noof_Bedrooms + "&Noof_Bathrooms=" + Noof_Bathrooms + "&searchhome=" + searchhome + "&hot=" + hot + "&newlist=" + newlist + "&featured=" + feature + "&localtyvertical=" + localtyvertical + "&radius=" + radius + "";
+        //    window.location.href = "listingpage?Search_ID=" + Search_ID + "&Search_Type=" + Search_Type + "&searchhome=" + searchhome + "";
+
+        //});
+
+    });
+</script>
+
+<style>
+    .numbertext {
+        position: absolute;
+        margin-top: -14px;
+        margin-left: 2px;
+        font-size: 12px;
+    }
+
+    .headsortupper {
+        margin: 0 auto;
+        width: 100%;
+        padding-top: 2%;
+        height: 40px;
+        background-color: #08419a;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .headsort {
+        margin: 0 auto;
+        width: 100%;
+        color: #08419a;
+        text-transform: uppercase;
+        height: 32px;
+        background-color: #fff;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .headsort1 {
+        margin: 0 auto;
+        width: 100%;
+        color: #08419a;
+        font-weight: 600;
+        text-transform: uppercase;
+        height: 30px;
+        text-align: center;
+        background-repeat: no-repeat;
+        /* background-image: url(../../images/head.jpg); */
+        background-size: 100% auto;
+    }
+
+    .borright {
+        text-align: center;
+        height: 45px;
+        border-right: solid #d9d9d9 1px;
+    }
+
+    tr {
+        padding: 4px;
+    }
+
+    td {
+        border-bottom: solid 1px #d9d9d9;
+        padding: 5px;
+    }
+
+    table {
+        border-collapse: separate !important;
+        border-spacing: 5px !important;
+    }
+
+    [type="checkbox"] + label {
+        position: relative;
+        padding-left: 0px;
+        cursor: pointer;
+        display: inline-block;
+        height: 25px;
+        line-height: 25px;
+        font-size: 11px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -ms-user-select: none;
+        width: 100%;
+    }
+
+    .padcolor {
+        padding: 2px 0px 0px 5px;
+        background-color: #fff;
+    }
+
+    [type="checkbox"] + label:before,
+    [type="checkbox"]:not(.filled-in) + label:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 8px !important;
+        left: auto !important;
+        width: 18px;
+        height: 18px;
+        z-index: 0;
+        border: 2px solid #5a5a5a;
+        border-radius: 1px;
+        margin-top: 2px;
+        transition: .2s;
+    }
+</style>
+<link href="~/css/style.css" rel="stylesheet" />
+<link href="~/css/jquery.bootstrap-touchspin.css" rel="stylesheet" />
+<link href="~/css/slick.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="~/css/slick-theme.css">
+<style type="text/css">
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow-y: scroll;
+        overflow-x: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .slider {
+        width: 100%;
+        margin: 0px 0px;
+    }
+
+    .slick-slide {
+        margin: 0px 4px 0px 0px;
+    }
+
+        .slick-slide:first-child {
+            margin: 0px -15px;
+        }
+
+        .slick-slide .projecttype:first-child {
+            margin: 0px -8px;
+            /*width:130px;*/
+            text-align: left;
+        }
+
+        .slick-slide .projecttype1:first-child {
+            margin: 0px 10px;
+            height: auto;
+            width: 98%;
+            /*width: 140px;
+                height: 150px;
+                text-align: center;*/
+        }
+
+        .slick-slide .projecttype3:first-child {
+            margin: 0px -5px;
+            /*width: 200px;
+                text-align: center;*/
+        }
+
+        .slick-slide img {
+            width: 100%;
+            height: 130px;
+        }
+
+        .slick-slide .projecttype img {
+            width: 85%;
+            height: auto;
+        }
+
+        .slick-slide .projecttype1 img {
+            width: 100%;
+            height: auto;
+        }
+
+        .slick-slide .projecttype3 img {
+            width: 100%;
+            height: auto;
+        }
+
+    .slick-prev:before,
+    .slick-next:before {
+        color: black;
+    }
+
+    .textboxsearch {
+        margin: 0 0 0px 0 !important;
+        box-sizing: inherit !important;
+        width: 65% !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        height: 28px !important;
+        border-radius: 4px !important;
+        border: none !important;
+    }
+
+    .outerdiv {
+        background-color: #fff;
+        width: 100%;
+        margin: 0 auto;
+        /*border: solid 1px #e3e3e3;*/
+    }
+
+    .imageuppercontent {
+        position: relative;
+        top: -30px;
+        width: 65%;
+        padding-top: 6px;
+        margin: 0 auto;
+        color: #ccc;
+        height: 30px;
+        background-color: #000;
+    }
+
+    p {
+        -webkit-margin-before: 0em;
+        -webkit-margin-after: 0.3em;
+    }
+
+    .course-description {
+        /*margin-bottom: 8px;*/
+        font-size: 13px;
+        text-align: left;
+        line-height: 17px;
+        color: #3c3e46;
+        padding: 0 0px;
+    }
+
+    .course-description1 {
+        margin-bottom: 3px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        color: rgba(0, 0, 0, 0.62);
+        padding: 0 0px;
+    }
+
+    .course-description2 {
+        margin-bottom: 0px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        font-weight: 600;
+        color: #626263;
+        padding: 0 0px;
+    }
+
+    .course-description3 {
+        margin-bottom: 4px;
+        font-size: 12px;
+        text-align: left;
+        line-height: 17px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #626263;
+        padding: 0 0px;
+    }
+
+    .grid-widget__item {
+        border-width: 1px 2px 2px 1px;
+        border-color: #fff;
+        border-style: solid;
+        -webkit-transition: all;
+        -o-transition: all;
+        transition: all;
+        -webkit-transition-duration: .2s;
+        transition-duration: .2s;
+    }
+
+    .grid-widget__info {
+        position: relative;
+        bottom: 53px;
+        left: 0;
+        width: 94%;
+        text-align: left;
+        color: #fff;
+        padding: 1px 8px 4px;
+        background-color: rgba(0, 0, 0, .4);
+        border-radius: 0 0 3px 3px;
+    }
+
+        .grid-widget__info > small {
+            color: #fff;
+            overflow: hidden;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .grid-widget__info > h3 {
+            color: #fff;
+            /* overflow: hidden; */
+            /* text-overflow: ellipsis; */
+            /* white-space: nowrap; */
+            margin: 0 0 0px;
+            font-size: 12px;
+        }
+    /*.draggable:first-child{
+                padding: 0px 10px !important;
+        }*/
+    .coursenewstyle {
+        margin: 0px 0px 2px 0px;
+        padding: 5px;
+        font-weight: 400 !important;
+        color: #fff !important;
+        background-color: #08419a;
+        line-height: 18px !important;
+        height: 30px;
+    }
+
+    .coursenewstyle1 {
+        margin: 0px 0px 2px 0px;
+        padding: 5px;
+        font-weight: 400 !important;
+        color: #08419a !important;
+        border-top: solid 1px #ccc;
+        background-color: #fff;
+        line-height: 18px !important;
+        height: 30px;
+    }
+
+    .infonew {
+        position: relative;
+        height: 54px;
+        bottom: 54px;
+        padding: 5px 7px 0px;
+        color: #fff;
+        background-color: rgba(0, 0, 0, 0.45);
+        width: 100%;
+        font-size: 12px;
+    }
+
+        .infonew > h3 {
+            color: #fff;
+            margin: 0 0 0px;
+            font-size: 12px;
+        }
+
+        .infonew > small {
+            color: #fff;
+            overflow: hidden;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    /*singlepage css start*/
+    .project-title {
+        font-size: 25px;
+        margin: 2px 0;
+        font-weight: 400;
+        display: inline-block;
+    }
+
+    .builder-text {
+        margin-top: 3px;
+        letter-spacing: .5px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .project-baseprice {
+        font-size: 15px;
+        margin: 2px 0;
+        color: #353535;
+        font-weight: 400;
+    }
+
+    .location-view1 {
+        color: #4c4b4b;
+        margin-top: 3px;
+        /* background: url(../img/download.png) 58px top no-repeat; */
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 24px;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .morelink {
+        display: block;
+        color: #08419a;
+    }
+
+    .maindiv {
+        border: #d9d9d9 solid 1px;
+        padding: 0px !important;
+        width: 95% !important;
+        float: none !important;
+        height: 220px;
+        margin: 0 auto !important;
+    }
+
+    .basecss {
+        padding: 6px !important;
+        border-bottom: solid 1px #d9d9d9;
+        background-color: #f6f6f6;
+        font-size: 16px;
+        margin-top: 0px;
+    }
+
+    .layoutcss {
+        margin-top: 4px;
+        color: #08419a;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .bankimage {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-bottom: solid 1px #d9d9d9;
+    }
+
+    .amenity-icon {
+        font-size: 22px;
+        /*margin-right: 6px;*/
+        display: inline-block;
+        width: 22px;
+        color: #08419a;
+        height: 22px;
+    }
+
+    #card-contact .dd-bhk-container {
+        margin-bottom: 10px;
+        font-size: 14px;
+        padding-left: 5px;
+    }
+
+    .generic-tag-container .config-tag.selected {
+        color: #fff;
+        background-color: #062b65;
+    }
+
+    .generic-tag-container .config-tag {
+        display: inline-block;
+        padding: 3px 12px;
+        color: #08419a;
+        border: 1px solid #08419a;
+        border-radius: 40px;
+        font-size: 12px;
+        cursor: pointer;
+        margin: 0px 3px;
+    }
+
+    .generic-tag-container .dummy-form-elem {
+        height: 0;
+        border: none;
+    }
+
+    .form-element {
+        line-height: 58px;
+        height: 58px;
+        background: #fff;
+        position: relative;
+        margin-bottom: -1px;
+        border: 1px solid #E6E6E6;
+        -webkit-transition: .3s border,.3s height;
+        -o-transition: .3s border,.3s height;
+        transition: .3s border,.3s height;
+    }
+
+    .input-container .form-element:last-child {
+        border-bottom: none;
+    }
+
+    .form-element .input {
+        /*position: absolute;
+    top: 0;*/
+        left: 13px;
+        width: 100%;
+        /* height: 100%; */
+        background: 0 0;
+        border: none;
+        outline: 0 !important;
+        -webkit-appearance: none;
+        line-height: 14px;
+        /* padding: 21px 20px; */
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+    .btnoffer {
+        font-family: bold 13px 'open sans, lucida grande, lucida sans unicode, helvetica, arial, sans-serif';
+        display: inline-block;
+        height: 33px;
+        line-height: 28px;
+        color: #ffffff;
+        font-size: 13px;
+        padding: 0 15px;
+        border-radius: 4px;
+        margin-right: 2px !important;
+        border: solid 1px #f3da03;
+        background-color: #08419a;
+    }
+
+    .input-container {
+        padding: 20px 20px 15px;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+
+        .input-container .sent-button-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+    input[type=text] {
+        background-color: transparent;
+        border: none;
+        /* border-bottom: 1px solid #daa103; */
+        outline: none;
+        height: 2rem;
+        width: 67%;
+        text-align: center;
+        display: inline-block !important;
+        font-size: 1rem;
+        margin: 0 0 0px 0;
+        padding: 0px 0px 2px 0px;
+        box-shadow: none;
+        box-sizing: content-box;
+        transition: all 0.3s;
+    }
+
+    .btn {
+        margin-right: 0px !important;
+    }
+</style>
+
+
+<div id="order" class="container fourthpageback ordermain-div" style="padding-top:0% !important;">
+    <div class="row headsortupper" style="margin-left:0px; margin-right:0px;">
+        <div class="row" id="nav" style=" margin-bottom 2px; margin-top:0px;">
+            <div class="col s12" style="text-align:center;">
+                <div class="col s2" style="padding: 0px; text-align: left; padding-left: 8px;">
+                    <a href="" id="go_back"><i class="fa fa-long-arrow-left"  style="color:#fff; font-size:24px;"></i></a>
+
+                    @*<img src="~/images/left_arrow1600.png"  width="12%" height="auto"/>*@
+                </div>
+                <div class="col s10 right-align" style="padding:0px; padding-top: 3px; padding-right:20px">
+
+                    <span class="" style="color:#fff; float:left">Filter</span>
+                    <span class="" style="color:#fff;">Reset</span>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row headsort" style="margin-left:0px; margin-right:0px; ">
+
+
+    <div class="col s12" style="padding:0px;">
+        <ul class="tabs">
+            <li class="tab col s4  borright"><a class="active" href="#test1">Basic</a></li>
+            <li class="tab col s4  borright"><a href="#test2">Project</a></li>
+            <li class="tab col s4  borright"><a href="#test4">Amenities</a></li>
+        </ul>
+    </div>
+
+    <div class="row" id="nav" style=" margin-bottom 2px; margin-top:20px;">
+        <div class="col s12" style="text-align:center;">
+
+            <div class="col s12" style="padding:0px; background-color:#fff; margin-top:13px"><input class="textboxnew textboxsearch" id="txt_search" value="" type="text" placeholder="Enter  Developer, Landmark, Region, Locality or Project" style="width: 100% !important;" /></div>
+            <input type="hidden" id="txt_searchID" /><input type="hidden" id="txt_search_type" />
+        </div>
+    </div>
+
+    <div id="test1" class="col s12" style="margin-top:5px;">
+        <div class="col-md-12">
+            <div class="col s12" style="margin-bottom:10px;">LOCALITY</div>
+
+            <div class="input-field col s12" style="background-color: #fff; padding: 8px;">
+                <select id="localityid">
+
+                    @for (int i = 0; i < Model.locality_list.Count; i++)
+                    {
+                        if (i == 0)
+                        {
+                            <option selected="selected" value="@Model.locality_list[i].locality_id">@Model.locality_list[i].locality_name</option>
+                        }
+                        else
+                        {
+                            <option value="@Model.locality_list[i].locality_id">@Model.locality_list[i].locality_name</option>
+                        }
+                    }
+                 
+                    @*<option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>*@
+                </select>
+            </div>
+            <div class="col s12" style="margin-bottom:6px; margin-top:10px">RADIUS</div>
+            <div class="col s7" style="padding: 2px 3px 0px 0px;">
+                <p class="padcolor">
+                    <input type="checkbox" id="rad5" />
+                    <label for="rad5">This Locality tesf Only</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad6" />
+                    <label for="rad6">Adjacent Locality</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad7" />
+                    <label for="rad7">More Adjacent Localities</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad8" />
+                    <label for="rad8">Region of this Locality</label>
+                </p>
+            </div>
+            <div class="col s5" style="padding: 2px 3px 0px 0px;">
+                <p class="padcolor">
+                    <input type="checkbox" id="rad10" />
+                    <label for="rad10">Whole City</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad11" />
+                    <label for="rad11">Within 2.0 Km</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad12" />
+                    <label for="rad12">Within 5.0 Km</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="rad13" />
+                    <label for="rad13">Within 10.0 Km</label>
+                </p>
+            </div>
+
+            <div class="col s12" style="margin-bottom:0px; margin-top:10px">Price Range</div>
+            <div class="col s12" style="margin-top:6px; padding: 20px 20px 20px 20px; background-color:#fff;">
+                @*<div class="outerdiv">
+                    <div class="sliders" id="ddd"></div>*@
+                <select id="minpriceid" class="min_pricevalue">
+
+                    @for (int i = 0; i < Model.MinPrice.Count; i++)
+                    {
+                        if (i == 0)
+                        {
+                            <option selected="selected" value=@Model.MinPrice[i].value>@Model.MinPrice[i].Name</option>
+                        }
+                        else
+                        {
+                            <option value=@Model.MinPrice[i].value>@Model.MinPrice[i].Name</option>
+
+                        }
+                    }
+                </select>
+                @*</div>*@
+                @*<div class="outerdiv">
+                        <div class="sliders" id="ddd"></div>
+                    </div>*@
+            </div>
+
+            <div class="col s12 maxpricediv" style="margin-top:6px; padding: 20px 20px 20px 20px;; background-color:#fff;">
+                @*<div class="outerdiv">
+                    <div class="sliders" id="ddd"></div>*@
+                <select id="maxpriceid" class="max_pricerange">
+
+                    @for (int j = 0; j < Model.MaxPrice.Count; j++)
+                    {
+                        if (j == 0)
+                        {
+                            <option selected="selected" value=@Model.MaxPrice[j].value id="maxpricedropid">@Model.MaxPrice[j].Name</option>
+                        }
+                        else
+                        {
+                            <option value=@Model.MaxPrice[j].value id="maxpricedropid">@Model.MaxPrice[j].Name</option>
+                        }
+                    }
+                </select>
+                @*</div>*@
+                @*<div class="outerdiv">
+                        <div class="sliders" id="ddd"></div>
+                    </div>*@
+            </div>
+
+            <div class="col s12" style="margin-bottom:0px; margin-top:10px">Area Range</div>
+            <div class="col s12" style="margin-top:6px; padding: 20px 20px 20px 20px; background-color:#fff;">
+                @*<div class="outerdiv">
+                    <div class="sliders" id="ppp"></div>*@
+                <select id="minareaid" class="min_areavalue">
+                    @for (int j = 0; j < Model.Minarea.Count; j++)
+                    {
+                        if (j == 0)
+                        {
+                            <option selected="selected" value=@Model.Minarea[j].area id="minareadropid">@Model.Minarea[j].Name</option>
+                        }
+                        else
+                        {
+                            <option value=@Model.Minarea[j].area id="minareadropid">@Model.Minarea[j].Name</option>
+                        }
+                    }
+
+                </select>
+                @*</div>*@
+            </div>
+
+            <div class="col s12" style="margin-top:6px; margin-bottom:0px; padding: 20px 20px 20px 20px; background-color:#fff;">
+                @*<div class="outerdiv">
+                    <div class="sliders" id="ppp"></div>*@
+                <select id="maxareaid" class="maxareavalue">
+                    @for (int j = 0; j < Model.maxarea.Count; j++)
+                    {
+                        if (j == 0)
+                        {
+                            <option selected="selected" value=@Model.maxarea[j].area id="maxareadropid">@Model.maxarea[j].Name</option>
+                        }
+                        else
+                        {
+                            <option value=@Model.maxarea[j].area id="maxareadropid">@Model.maxarea[j].Name</option>
+                        }
+                    }
+
+                </select>
+                @*</div>*@
+            </div>
+        </div>
+    </div>
+    <div id="test2" class="col s12" style="margin-top:15px;">
+        <div class="col s12" style="margin-top:0px; padding: 0px;">
+            <div class="col s12" style="margin-bottom:6px;">Project Sub TYPE</div>
+        </div>
+        <div class="col s12" style="margin-top:2px; padding: 0px; background-color:#fff;">
+            <div class="col s12" style="padding:4px;">
+                @foreach (var item in Model._project_subtype)
+                {
+                    incre++;
+                    <p class="padcolor" value="@item.Project_subtypeid">
+                        <input type="checkbox" id="type-@incre" projecttype="@item.Project_subtypeid" class="projectsubtype" name="projectsubname" />
+                        <label for="type-@incre">@item.Sub_Type_Name</label>
+                    </p>
+
+                }
+
+            </div>
+
+        </div>
+        <div class="col s12" style="margin-bottom:6px; margin-top:10px;">BHK</div>
+        @foreach (var item1 in Model._bhknames)
+        {
+            count++;
+            rem = count % 2;
+            if (rem == 0)
+            {
+
+                <div class="col s6" style="padding: 2px 3px 0px 0px;">
+
+
+                    <p class="padcolor" value="@item1.HousingUnit_ConfigID">
+                        <input type="checkbox" test="@item1.HousingUnit_ConfigID" id="test-@count" class="projectclass" name="bhhkname" />
+                        <label for="test-@count">@item1.Basic_Config_Name</label>
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="col s6" style="padding: 2px 2px 0px 0px;">
+
+                    <p class="padcolor" value="@item1.HousingUnit_ConfigID">
+                        <input type="checkbox" test="@item1.HousingUnit_ConfigID" id="test-@count" class="projectclass" name="bhhkname" />
+                        <label for="test-@count">@item1.Basic_Config_Name</label>
+                </div>
+            }
+        }
+
+        <div class="col s12" style="margin-bottom:5px; margin-top:10px;"></div>
+        <div class="col s12" style="padding: 2px 3px 0px 0px; margin-bottom:5px;">
+            <p class="padcolor">
+                <input type="checkbox" id="hot5" />
+                <label for="hot5">Hot Project</label>
+            </p>
+            <p class="padcolor">
+                <input type="checkbox" id="new6" />
+                <label for="new6">Newly Launched Project</label>
+            </p>
+            <p class="padcolor">
+                <input type="checkbox" id="fea7" />
+                <label for="fea7">Featured Project</label>
+            </p>
+        </div>
+    </div>
+    <div id="test4" class="col s12" style="margin-top:0px;">
+        <div class="col s12" style="margin-top:0px; padding: 0px;">
+            <div class="col s12" style="margin-bottom:6px;">Minimum Bathroom</div>
+        </div>
+        <div class="col s12" style="margin-top:2px; text-align: center;padding: 12px; background-color:#fff;">
+            <input id="minbathroomid" type="text" value="" style="border:solid 1px #ccc" name="demo3">
+
+        </div>
+        <div class="col s12" style="margin-top:10px; padding: 0px;">
+            <div class="col s12" style="margin-bottom:6px;">Minimum Bedroom</div>
+        </div>
+        <div class="col s12" style="margin-top:2px; text-align: center;padding: 12px; background-color:#fff;">
+            <input id="minbedroomid" type="text" value="" style="border:solid 1px #ccc" name="demo3">
+
+        </div>
+        <div class="col s12" style="margin-top:10px; padding: 0px;">
+            <div class="col s12" style="margin-bottom:6px;">Facilities</div>
+        </div>
+        <div class="col s12" style="margin-top:2px; padding: 0px; background-color:#fff; margin-bottom:50px;">
+            <div class="col s12" style="padding:4px;">
+                <p class="padcolor">
+                    <input type="checkbox" id="fac1" />
+                    <label for="fac1">Lift</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="fac2" />
+                    <label for="fac2">Gym</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="fac3" />
+                    <label for="fac3">Gas Pipeline</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="fac4" />
+                    <label for="fac4">Swimming Pool</label>
+                </p>
+                <p class="padcolor">
+                    <input type="checkbox" id="fac5" />
+                    <label for="fac5">Gated Community</label>
+                </p>
+            </div>
+
+            <div class="col s12" style="margin:0 auto;margin-top: 6px;" align="center">
+            @*<input id="filterbtn" type="button" value="Submit" />*@
+                <input type="button" id="btnId" class="btnsubmit" value="Submit" />
+
+            </div>
+
+        </div>
+    </div>    
+
+</div>
+@*<div class="row headsort1" style="margin-left:0px; margin-right:0px; margin-bottom:0px; line-height:34px;">
+           <div class="col s12">
+              116 Results
+           </div>
+    </div>*@
+<!--   First Section   -->
+
+
+
+<!-- First Secion End-->
+<!--Second Div Start-->
+<div class="col s12" style="margin:0 auto;margin-top: 10px;">
+</div>
+<!--Second Div End-->
+
+
+
+<script>
+    $(function () {
+        setfooter(2);
+    });
+    $(document).ready(function () {
+        $('select').material_select();
+    });
+    $(document).ready(function () {
+        // the "href" attribute of .modal-trigger must specify the modal ID that wants to be triggered
+        $('.modal').modal();
+        $("input[name='demo3']").TouchSpin();
+    });
+    //$('#modal1').modal('open');
+    //$('#modal2').modal('open');
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        $('#go_back').click(function (e) {
+            e.preventDefault();
+            history.go(-1);
+        });
+    });
+</script>
+
+@*<script src="~/js/jquery-1.9.1.min.js"></script>*@
+@*<link href="~/css/jquery-ui.css" rel="stylesheet" />
+<script src="~/js/jquery-ui.js"></script>*@
+<script src="~/css/slick.js" type="text/javascript" charset="utf-8"></script>
+<link href="~/css/nouislider.css" rel="stylesheet" />
+<script src="~/js/nouislider.js"></script>
+<script src="~/js/jquery.bootstrap-touchspin.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //$('.materialboxed').materialbox();
+
+        var slider = document.getElementById('ddd');
+        var slider1 = document.getElementById('ppp');
+        console.log(slider);
+        noUiSlider.create(slider, {
+            start: [10, 2000],
+            connect: true,
+            tooltips: true,
+            range: {
+                'min': [5],
+                'max': [2000]
+            }
+        });
+
+        noUiSlider.create(slider1, {
+            start: [10, 2000],
+            connect: true,
+            tooltips: true,
+            range: {
+                'min': [5],
+                'max': [2000]
+            }
+        });
+
+
+        console.log(slider);
+
+        //noUiSlider.create(slider, {
+        //    start: [20, 80],
+        //    connect: true,
+        //    step: 1,
+        //    range: {
+        //        'min': 0,
+        //        'max': 100
+        //    }
+        //});
+    });
+    $(document).on('ready', function () {
+
+
+        //$(".regular").slick({
+        //  dots: true,
+        //  infinite: true,
+        //  slidesToShow: 1,
+        //  slidesToScroll: 1
+        //});
+
+        $(window).scroll(function () {
+            alert("data");
+        });
+
+        $('.center').slick({
+            centerMode: true,
+            centerPadding: '60px',
+            slidesToShow: 3,
+            responsive: [
+              {
+                  breakpoint: 768,
+                  settings: {
+                      arrows: false,
+                      centerMode: true,
+                      centerPadding: '45px',
+                      slidesToShow: 3
+                  }
+              },
+              {
+                  breakpoint: 480,
+                  settings: {
+                      arrows: false,
+                      centerMode: true,
+                      centerPadding: '20px',
+                      slidesToShow: 1
+                  }
+              }
+            ]
+        });
+
+
+
+
+        $(document).ready(function () {
+            // Configure/customize these variables.
+            var showChar = 100;  // How many characters are shown by default
+            var ellipsestext = "...";
+            var moretext = "Read more";
+            var lesstext = "Read less";
+
+
+            $('.more').each(function () {
+                var content = $(this).html();
+
+                if (content.length > showChar) {
+
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar, content.length - showChar);
+
+                    var html = c + '<span class="moreellipses">' + ellipsestext + '&nbsp;</span><span class="morecontent"><span>' + h + '</span>&nbsp;&nbsp;<a href="" class="morelink">' + moretext + '</a></span>';
+
+                    $(this).html(html);
+                }
+
+            });
+
+            $(".morelink").click(function () {
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle("blind");
+                $(this).prev().toggle("blind");
+                return false;
+            });
+            function callback() {
+                setTimeout(function () {
+                    $(".more").removeAttr("style").hide().fadeIn();
+                }, 1000);
+            };
+
+
+
+        });
+        //$(".variable").slick({
+        //  dots: true,
+        //  infinite: true,
+        //  variableWidth: true
+        //});
+
+
+
+
+
+        //var nav = $('#nav');
+
+        //var navHomeY = nav.offset().top;
+        //var isFixed = false;
+        //var $w = $(".ordermain-div");
+        //window.onscroll = function () { myFunction() };
+        //function myFunction() {
+        //    alert("data");
+        //}
+        //$("#order").on("scroll", function () {
+        //    alert("data");
+        //});
+        //$("#order").scroll(function () {
+        //    alert("data");
+        //    var scrollTop = $w.scrollTop();
+        //    var vpostion = $("#map_canvas").offset().top - 600;
+        //    var shouldBeFixed = scrollTop > navHomeY;
+        //    if (shouldBeFixed && !isFixed && scrollTop < vpostion) {
+        //        nav.css({
+        //            position: 'fixed',
+        //            top: 62,
+        //            left: nav.offset().left,
+        //            width: nav.width()
+        //        });
+
+        //        isFixed = true;
+        //    }
+        //    else if (!shouldBeFixed && isFixed) {
+        //        nav.removeAttr("style");
+
+        //        $("#myNavbar li").each(function () {
+        //            $(this).removeClass("active");
+        //            var datas = $(this).children().attr("href");
+        //            var navs = $(datas);
+        //            navs.removeAttr("style");
+        //        });
+        //        isFixed = false;
+        //    }
+        //    else if (scrollTop > vpostion) {
+        //        nav.removeAttr("style");
+
+        //        nav.css({
+        //            top: vpostion - 500,
+        //        });
+
+        //        isFixed = false;
+        //    }
+        //});
+
+
+
+
+
+    });
+</script>
+<script>
+
+    $(".min_pricevalue").change(function () {
+        var minval = $(this).val();
+        maxpricerange(minval);
+    });
+    $(".min_areavalue").change(function () {
+        var minval = $(this).val();
+        maxarearange(minval);
+    });
+
+    function maxpricerange(minval) {
+        $.ajax({
+            url: "../web/maxpricerange",
+            dataType: "json",
+            data: { minval: minval },
+            success: function (data) {
+                var array = new Array();
+                array = data;
+                var item = "";
+                for (var i = 0; i < array.length; i++) {
+                    item += "<option value=" + array[i].value + ">" + array[i].Name + "</option>"
+
+                }
+                console.log(item);
+                $(".max_pricerange").html(item);
+                //item+="<select id='maxpriceid' class='max_pricerange'>";
+
+                //for (var j = 0; j < array.length; j++)
+                //{
+                //    if (j == 0)
+                //    {
+                //        item += " <option selected='selected' value="+ array[j].value +" id='maxpricedropid'>" + array[j].Name + "</option>";
+                //    }
+                //    else
+                //    {
+                //        item += " <option  value="+ array[j].value +" id='maxpricedropid'>" + array[j].Name + "</option>";
+                //    }
+                //}
+                //item += "</select>";
+               
+                //$(".maxpricediv").html("");
+                //console.log(item);
+                //$(".maxpricediv").html(item);
+            }
+        });
+    }
+    function maxarearange(minvalarea) {
+        $.ajax({
+            url: "../web/maxarearange",
+            dataType: "json",
+            data: { minvalarea: minvalarea },
+            success: function (data) {
+                var array = new Array();
+                array = data;
+                var item = "";
+                for (var i = 0; i < array.length; i++) {
+                    item += "<option value=" + array[i].area + ">" + array[i].Name + "</option>"
+
+                }
+                console.log(item);
+                $(".maxareavalue").html(item);
+            }
+        });
+    }
+
+</script>
+<script type="text/javascript">
+
+    $("#btnId").click(function () {
+        var locality = $("#localityid :selected").val();
+        var localityname = $("#localityid :selected").text();
+        var minprice = $("#minpriceid :selected").val();
+        var minpricename = $("#minpriceid :selected").text();
+        var maxprice = $("#maxpriceid :selected").val();
+        var maxpricename = $("#maxpriceid :selected").text();
+        var minarea = $("#minareaid :selected").val();
+        var minareaname = $("#minareaid :selected").text();
+        var maxarea = $("#maxareaid :selected").val();
+        var maxareaname = $("#maxareaid :selected").text;
+        var minbathroom = $("#minbathroomid").val();        
+        var minbedroom = $("#minbedroomid").val();       
+        
+        var bhk = "";
+        $('input:checkbox[name=bhhkname]:checked').each(function () {
+            bhk += $(this).attr("test") + ",";
+        })
+        bhk = bhk.substring(0, bhk.length - 1);
+        //alert(bhk);
+
+        var bhkname = "";
+        $('input:checkbox[name=bhhkname]:checked').each(function () {
+            bhkname += $(this).next('label').text() + ",";
+        })
+        bhkname = bhkname.substring(0, bhkname.length - 1);
+        //alert(bhkname);
+
+        var projecttype = "";
+        $('input:checkbox[name=projectsubname]:checked').each(function () {
+            projecttype += $(this).attr("projecttype") + ",";
+        })
+        projecttype = projecttype.substring(0, projecttype.length - 1);
+        //alert(projecttype);
+
+        var projecttypename = "";
+        $('input:checkbox[name=projectsubname]:checked').each(function () {
+            projecttypename += $(this).next('label').text() + ",";
+        })
+        projecttypename = projecttypename.substring(0, projecttypename.length - 1);
+        //alert(projecttypename);
+
+        var Search_ID = $('#txt_searchID').val();
+        var Search_Type = $('#txt_search_type').val();
+        var searchhome = $('#txt_search').val();
+
+        window.location = "listingpage?Locality_id=" + locality + "&Locality_name=" + localityname + "&Min_Area=" + minarea + "&Min_Areaname=" + minareaname + "&Max_Area=" + maxarea + "&Max_Areaname=" + maxareaname + "&Min_Value=" + minprice + "&Min_Valuename=" + minpricename + "&Max_Value=" + maxprice + "&Max_Valuename=" + maxpricename + "&Project_Subtype=" + projecttype + "&Basic_Config_Name=" + bhk + "&Basic_Config_Nameing=" + bhkname + "&project_typename=" + projecttypename + "&No_of_Bedrooms=" + minbedroom + "&No_of_Toilets=" + minbathroom + "&Search_ID=" + Search_ID + "&Search_Type=" + Search_Type + "&searchhome=" + searchhome + " ";
+
+    });
+
+</script>
+
+
+
+

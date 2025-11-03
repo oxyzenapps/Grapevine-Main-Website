@@ -1,0 +1,31 @@
+﻿<div ng-controller="addPoiController">
+
+<div class="row">
+    <div class="col s12  offset-l4 l4">
+        <div class="center-align mb10px">
+            <div class="relative d-inline">
+        <img src="{{selfiImgData}}" sssrc="https://media.istockphoto.com/id/1486674561/photo/young-woman-taking-a-selfie.jpg?s=612x612&w=0&k=20&c=ZbH8PakbBL8UAFhvsFSRAWXJakqz92UgnFFxRC3ucj0="class="brds10px z-depth-1 mx50vh mxw100per vam" />
+        <div class="absolute-im bottomright0px align-center w100 padding10px">
+            <button class="btn-flat brds30px d-flex-inline waves-effect white-text alignv border1pxccc bg_tran_black" ng-click="retake()"><i class="material-icons mr5px">camera</i>Retake</button>
+        </div>
+        </div>
+            </div>
+        <div class="upwardeffect">
+             <div class="d-flex  mtb20px">
+                 <i class="material-icons mr5px">location_on</i>
+                  <div class="">{{currentLocation.Address}}</div>
+
+             </div>
+            <div class="z-depth-1  mb10px brds10px border1pxed padding10px">
+                <textarea class="browser-default outline_none border_none w100-im" ng-model="comments" placeholder="Write a comments...."></textarea>
+            </div>
+            <div class="right-align"><button class="btn blue  waves-effect {{ !(selfiImgData.length >0) ? 'disabled':''}}"  ng-click="addEmpPOI()">Submit</button></div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+</div>

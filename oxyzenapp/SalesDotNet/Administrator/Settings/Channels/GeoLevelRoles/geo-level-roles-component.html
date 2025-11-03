@@ -1,0 +1,46 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="geoLevelRolesCtrl">
+ <div class="row h100per">
+        <div class="col s12 offset-l3 col l6 h100per d-flex flex_col">
+            <div class="right-align mb20px"> <a href="#addGeoLevelRole" ng-click="assignExe()" class="btn blue waves-effect"><i class="material-icons left">add </i> Add</a> </div>
+            <div no-data class="fg1" ng-if="geoLevelRoleList.length==0"></div>
+            <div class="z-depth-1 brds5px white padding10px upwardeffect mb10px relative" ng-repeat="x in geoLevelRoleList">
+                <a href="#geoLevelRoleDetail" ng-click="geoLevelRoleDetail(x)" class="absolute-im waves-effect wh100 topleft0px"></a>
+                <div class="d-flex mb10px alignv borderbottom1pxed paddingbottom5px">
+                    <div class="fg1">
+                        <div class="">
+                            <div class="f17px bold_ex">{{x.designations}}</div>
+                        </div>
+                    </div>
+                    <a ng-click="deleteGeoLevelRole(x)" class="material-icons   box35px mw35px waves-effect circle red-text point-flex  " title="Delete">delete</a>
+
+
+                   
+                </div>
+                <div class="row mb0-im">
+
+
+                    <div class="col s6">
+                        <div class=" ">
+                            <div class="">{{x.roledescription}}</div>
+                        </div>
+
+
+                    </div>
+                    <div class="col s6">
+                        <div class="  right-align">
+                            <div class="green-text bold_ex">Sales Credits: {{x.salescredits}}</div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="row mb0-im">
+                     <div class="col s6">Multiple Resources</div>
+                    <div class="col s6 right-align {{x.multipleresources ? 'green-text bold_ex':'grey-text bold_ex'}}">
+                        <i class="material-icons">toggle_{{x.multipleresources ? 'on':'off'}}</i> 
+                    </div>
+                </div>
+              </div>
+            </div>
+     </div>
+</div>

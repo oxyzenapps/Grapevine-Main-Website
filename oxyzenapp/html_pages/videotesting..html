@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <style>
+        .afterwatchedControls {
+            display: none
+        }
+
+        [video_reciever_self] {
+            position: relative;
+            min-height: 300px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+            /*[video_reciever_self]:before{content:"\f04b ";font-family:fontawesome;position:absolute;display:flex;align-items:center;justify-content:center;height:100%;width:100%;color: #fff;font-size: 40px;text-shadow: 0 0 5px #00000061;} */
+            [video_reciever_self] video {
+                width: 100%;
+            }
+
+                [video_reciever_self] video::-webkit-media-controls {
+                    display: flex !important
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-panel {
+                    background: none !important
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-play-button {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-volume-slider {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-mute-button {
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-timeline {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-current-time-display {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-time-remaining-display {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-fullscreen-button {
+                    display: none
+                }
+
+                [video_reciever_self] video::-webkit-media-controls-toggle-closed-captions-button {
+                    display: none
+                }
+ 
+        .space {
+            width: 100%;
+            height: 320px;
+            background: #ededed;
+            
+        }
+        .space video{width:100%;display:}
+    </style>
+    <script>
+        var playPromise;
+        function createvideoele(thiscreatevideo) {
+            $thiscreatevideo = thiscreatevideo
+            if ($thiscreatevideo.find("video").length < 1) {
+                $thiscreatevideo.append('<video class="officer" poster="../workplace_resfile/images/blackimg.png"   preload="none"   disablepictureinpicture controlslist="nodownload" controls  ></video>');
+                if (!$("body").hasClass("videoself_soundon")) {
+                    $thiscreatevideo.find("video").get(0).muted = true;
+                }
+                if ($thiscreatevideo.hasClass("requremutebtn")) {
+                    mutecontrol($thiscreatevideo)
+                }
+
+
+            }
+        }
+        function videoSelfplay(thisvideo, videotime) {
+
+            $thisvideo = thisvideo
+            createvideoele($thisvideo)
+            var videoselfpath = $thisvideo.attr("video_reciever_self");
+            if (!$thisvideo.hasClass("onpathloaded")) {
+                $thisvideo.addClass("onpathloaded")
+                $thisvideo.find("video").attr("src", videoselfpath);
+            }
+
+            $thisvideo.find("video").get(0).currentTime = videotime;
+            try {
+
+                if ($("body").hasClass("videoself_soundon")) {
+                    $thisvideo.find("video").get(0).muted = false;
+                    $thisvideo.find(".mutecontrol").attr("checked", "checked");
+                }
+                else {
+                    $thisvideo.find("video").get(0).muted = true;
+                    $thisvideo.find(".mutecontrol").removeAttr("checked");
+                }
+                playPromise =    $thisvideo.find("video").get(0).play();
+
+            }
+            catch (erer) { }
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    $thisvideo.find("video").get(0).addEventListener('timeupdate', function () {
+                        $thisvideo.attr("videocurrenttime", $thisvideo.find("video").get(0).currentTime)
+                    }, false);}).catch(error => { });
+            }
+           
+
+            $thisvideo.find("video").get(0).onloadstart = function () {
+                $thisvideo.find(".videoselfloader").show();
+                $thisvideo.find(".videoposter").show();
+            }
+            $thisvideo.find("video").get(0).onloadeddata = function () {
+
+            }
+            $thisvideo.find("video").get(0).oncanplay = function () {
+                $thisvideo.find(".videoselfloader").hide();
+                $thisvideo.find(".videoposter").hide();
+            }
+            $thisvideo.find("video").get(0).onplay = function () {
+                $thisvideo.find(".afterwatchedControls").hide();
+                $thisvideo.find(".videoposter").hide();
+
+                $thisvideo.find(".videoselfloader").hide();
+            }
+            $thisvideo.find("video").get(0).onended = function () {
+                $thisvideo.find(".afterwatchedControls").show();
+            };
+
+        }
+        function view_videoSelfplay() {
+          
+            $("[video_reciever_self]").each(function () {
+
+                var getlimitsovideoself = $(this)[0].getBoundingClientRect();
+                if (getlimitsovideoself.top > 0 && getlimitsovideoself.bottom < $(window).height()) {
+                   
+                  var vtimeforplay = $(this).attr("videocurrenttime")
+                    if (vtimeforplay == undefined) {
+                        if ($(this).find("video").length < 1) {
+                            videoSelfplay($(this), 0);
+                         //    alert("a")
+                        }  else if ($(this).find("video").get(0).paused == true) {
+                            videoSelfplay($(this), 0);
+                          //  alert("b")
+                             }
+                       
+                    }  else {  if ($(this).find("video").get(0).paused == true) {
+                        videoSelfplay($(this), vtimeforplay);
+                  //      alert("c")
+                             }
+                        }
+                      }
+                if (getlimitsovideoself.top < 0 || getlimitsovideoself.bottom > $(window).height()) {
+                    try {
+                        if ($(this).find("video").length != 0) {
+                            if (playPromise !== undefined) {
+                                playPromise.then(_ => {
+                                    if ($(this).find("video").length > 0) {
+                                        $(this).find("video").get(0).currentTime = 0;
+                                        $(this).find("video").get(0).pause();
+                                    }
+                                    
+                                }).catch(error => { });
+                               }
+                         }
+                    }
+                 
+                    catch (err) { }
+
+                }
+                try {
+                    if ($("body").hasClass("videoself_soundon")) {
+                        $(this).find("video").get(0).muted = false;
+                    } else {
+                        $(this).find("video").get(0).muted = true;
+                    }
+                }
+                catch (err) { }
+                if (getlimitsovideoself.top < -parseInt($(window).height()) || getlimitsovideoself.bottom > (parseInt($(window).height()) + parseInt($(window).height()))) {
+                    if ($(this).find("video").length > 0) {
+                        $(this).find("video").get(0).currentTime = 0;
+                        $(this).find("video").remove();
+                    }
+                    
+                    $(this).find(".videoposter").show();
+                    $(this).removeClass("onpathloaded");
+                    
+                }
+                if (getlimitsovideoself.top > -parseInt($(window).height()) && getlimitsovideoself.top < 0 || getlimitsovideoself.bottom > parseInt($(window).height()) && getlimitsovideoself.bottom < (parseInt($(window).height()) + parseInt($(window).height()))) {
+                    createvideoele($(this))
+                   
+                }
+            });
+        }
+        //function selfvideoposter(thisforposter) {
+        //    $thisforposter = thisforposter;
+        //    if ($(".posterselfvideotag").length < 1) {
+        //        var postpathe = $thisforposter.attr("video_reciever_self")
+        //        $("body").append('<video class="posterselfvideotag vam fixed bottomleft0px visibility_hidden zindex_minus w100" src="' + postpathe + '"muted></video>')
+        //    }
+        //    if ($thisforposter.find(".videoposter").length < 1) {
+        //        $thisforposter.append('<canvas  class="videoposter absolute vam">this media not show pls Update Your Browser</canvas>');
+
+
+        //        var mypostercanvas = $thisforposter.find(".videoposter")[0];
+        //        var getposterctx = mypostercanvas.getContext('2d');
+        //        var postervideo = $(".posterselfvideotag")[0];
+        //        mypostercanvas.width = postervideo.clientWidth;
+        //        mypostercanvas.height = postervideo.clientHeight;
+
+        //        $(".posterselfvideotag").get(0).onloadeddata = function () {
+
+        //            $(".posterselfvideotag").get(0).currentTime = 2;
+        //            setTimeout(function () {
+        //                alert("d")
+        //                getposterctx.drawImage(postervideo, 0, 0, postervideo.clientWidth, postervideo.clientHeight);
+        //            }, 5000);
+
+        //        };
+
+        //    }
+        //}
+        $.fn.scrollEnd = function (callback, timeout) {
+            $(this).scroll(function () {
+                var $this = $(this);
+                if ($this.data('scrollTimeout')) {
+                    clearTimeout($this.data('scrollTimeout'));
+                }
+                $this.data('scrollTimeout', setTimeout(callback, timeout));
+            });
+        };
+        //$(window).scrollEnd(function () {
+        //    view_videoSelfplay()
+        //   }, 500);
+        $(window).scroll(function () {
+           view_videoSelfplay()
+           });
+        $(document).ready(function () { 
+
+            view_videoSelfplay()
+        });
+
+
+    </script>
+</head>
+<body class="smooth_scroll flowing">
+    <br>
+    <div class="" video_reciever_self="https://cdn.grapevine.work/grapevine.work/295200/23049172 2200-5.m4v">
+        <div class="absolute videoselfloader d-none bottomleft0px padding10px"><div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></div></div>
+    </div>
+    <div class="space">
+        <h2> scroll for next video </h2>
+
+    </div>
+    <div class="" video_reciever_self="https://cdn.grapevine.work/grapevine.work/295151/24952758 2200-6.m4v">
+        <div class="absolute videoselfloader d-none bottomleft0px padding10px"><div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></div></div>
+    </div>
+    <div class="space">
+        <h2> scroll for next video </h2>
+
+    </div>
+    <div class="" video_reciever_self="https://cdn.grapevine.work/grapevine.work/295394/53954405 2200-20.m4v#t=0.2">
+        <div class="absolute videoselfloader d-none bottomleft0px padding10px"><div class="white-text box35px circle point-flex waves-effect shadow_15black waves-light"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></div></div>
+    </div>
+
+    <div class="space">
+        <h2> scroll for next video </h2>
+
+    </div>
+
+
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/300300/51829961 750-10.m4v"></div>
+
+    <div class="space">    <h2> scroll for next video </h2> </div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295194/20889891 2200-3.m4v"></div>
+
+    <div class="space">    <h2> scroll for next video </h2></div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295196/22963491 2200-4.m4v"></div>
+
+    <div class="space">   <h2> scroll for next video </h2> </div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295409/51653917 2200-1.m4v#t=0.2"></div>
+
+    <div class="space">    <h2> scroll for next video </h2> </div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295408/51202891 2200-17.m4v#t=0.2"></div>
+
+    <div class="space">   <h2> scroll for next video </h2></div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295397/52547468 1200-18.m4v#t=0.2"></div>
+
+    <div class="space">   <h2> scroll for next video </h2> </div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295396/52667712 2200-19.m4v#t=0.2"></div>
+
+    <div class="space">   <h2> scroll for next video </h2> </div>
+    <div video_reciever_self="https://cdn.grapevine.work/grapevine.work/295131/50168685 2200-11.m4v"></div>
+
+    <div class="space">   <h2> scroll for next video </h2> </div>
+
+    <div video_reciever_self="../workplace_resfile/SampleVideo_720x480_1mb.mp4"></div>
+
+    <div class="space">   <h2> scroll for next video </h2> </div>
+
+    
+</body>
+</html>  
+ 
+ 

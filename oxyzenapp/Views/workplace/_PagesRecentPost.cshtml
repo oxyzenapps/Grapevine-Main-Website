@@ -1,0 +1,20 @@
+﻿<section class="borderbottom1pxed mb8px" ng-repeat="x in AllFeeds._AllFeeds | limitTo:3">
+    <div class="d-flex aligntop ">
+        <div class="fg1 f14px">
+            <div class="c_light_black">{{x.TimeOfPost}}</div>
+            <div class="c_black bold text_ellipse">{{x.FeedText}}</div>
+            <div class="c_black" ng-if="x.Feed_Like_Count>0">
+                <span class="imgellupse sm">
+                            <img ng-repeat="z in x._Feed_Likes._Feed_Like_Icons | limitTo:3" ng-src="{{z.FeedLikeIcon}}" class="vam">
+                </span>
+
+
+            
+            @*<span class="fa fa-thumbs-up c_blue"></span>*@ {{x.vFeed_Like_Count}}</div>
+            <div class="c_blue"><span class="fa fa-sliders rot_90"></span> {{x.Feed_Seen_Count}} people Reched</div>
+        </div>
+        <img ng-if="x.FeedObjectType==='Media'" ng-repeat="y in x._FeedObjectFilePath" ng-src="{{y.FeedObjectFilePath}}" class="vam coversize mw50px ml10px brds5px" height="50" width="50">
+
+    </div>
+    @*<a href="#!" class="btn feel btn_smt mtb10px d-block">Boost Post</a>*@
+</section>

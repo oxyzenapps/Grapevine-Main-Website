@@ -1,0 +1,118 @@
+﻿<div class="white hoverable padding5px mb10px" ng-if="paymentDetailList.Loading==false" ng-repeat="x in paymentDetailList.data">
+    <div class="d-flex alignv">
+        <div class="fg1">{{x.paymentledgerid}}</div>
+        <button ng-click="AddEditPaymentDetails({paymentledgerid:x.paymentledgerid})" class="box35px mw35px point-flex material-icons waves-effect circle blue-text  bgnone border_none waves-hover" title="Edit">edit</button>
+        <button ng-click="DelPaymentDetails({PaymentLedgerID:x.paymentledgerid})" class="box35px mw35px point-flex material-icons waves-effect circle red-text  bgnone border_none waves-hover" title="Delete">delete</button>
+    </div>
+    <div class="borderbottom1pxed  padding5px mb0-im  row">
+        <span class="left-align col s4 paddinglr5px-im whitespace_nowrap bold6">{{x.fpaymentdatetime}}</span>
+        <span class="right-align col s4 paddinglr5px-im whitespace_nowrap italic center-align">{{x.paymentdirection}}</span>
+        <span class="right-align col s4 paddinglr5px-im whitespace_nowrap bold6">{{x.fnetamonut}}</span>
+    </div>
+    <div class="row padding5px mb0-im">
+        <div class="  col s4 lcr-align  paddinglr5px-im">
+            <div class="bold f14px">
+                {{x.famonut}}
+            </div>
+            <div class="bold f12px">
+                Payment
+            </div>
+        </div>
+        <div class="  col s4  lcr-align paddinglr5px-im">
+            <div class="bold f14px">
+                {{x.ftds}}
+            </div>
+            <div class="bold f12px">
+                TDS
+            </div>
+        </div>
+        <div class="  col s4  lcr-align paddinglr5px-im ">
+            <div class="bold f14px">
+                {{x.fshortage}}
+            </div>
+            <div class="bold f12px">
+                Shortage
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex alignv mb10px">
+        <div class="bold6 black-text f16px mr10px italic mr10px whitespace_nowrap">
+            To
+        </div>
+        <div class="d-flex alignv fg1">
+            <img class="box30px coversize circle z-depth-1 white mr10px" ng-src="{{x.paymenttologo}}">
+            <div class="fg1">
+                <div class="bold black-text f15px">
+                    {{x.paymenttotitle}}
+                </div>
+            </div>
+        </div>
+        <a class="waves-effect modal-trigger black-text bold f14px whitespace_nowrap" ng-class="{'disabled-content': Partial.Payment=='View'}" ng-click="GetLedger('0',x.paymenttofeedchannelid,'Ledger')" href="#Ledger_Page">{{x.toledgerbalance}}</a>
+
+
+    </div>
+    <div class="d-flex alignv mb10px">
+        <div class="bold6 black-text f16px mr10px italic mr10px whitespace_nowrap">
+            By
+        </div>
+        <div class="d-flex alignv fg1">
+            <img class="box30px coversize circle z-depth-1 white mr10px" ng-src="{{x.paymentbylogo}}">
+            <div class="fg1">
+                <div class="bold black-text f15px">
+                    {{x.paymentbytitle}}
+                </div>
+            </div>
+        </div>
+        <a class="waves-effect modal-trigger black-text bold f14px whitespace_nowrap">{{x.byledgerbalance}}</a>
+
+
+    </div>
+
+
+    <div class="grey lighten-5 brds5px padding10px">
+        <div class="d-flex alignv fg1 mb10px">
+            <img class="box30px mw30px mr10px coversize circle z-depth-1" src="{{x.banklogo}}">
+            <div class="bold   fg1">
+                {{x.banktitle}}
+            </div>
+
+            <div class="bold z-depth-1 white paddinglr5px  whitespace_nowrap">
+                {{x.paymentstatus}}
+            </div>
+        </div>
+
+        <div class="d-flex alignv mb10px">
+            <div class="bold   fg1">
+                {{x.paymentchannel}}
+            </div>
+            <div class="black-text bold  ">
+                {{x.paymentinstrument_description}}: {{x.instrumentid}}
+            </div>
+        </div>
+        <div class="d-flex alignv">
+            <div class="d-flex alignv fg1">
+                <a href="#!" class="black-text d-flex alignv mr5px waves-hover paddinglr5px border1pxed">
+                    <div class="mr5px">{{x.paymentdescription}}</div>
+                    <i class="material-icons-outlined f20px blue-text">expand_more</i>
+                </a>
+            </div>
+            <button ng-click="getSettleBills({SDocumentID:x.paymentledgerid})" class="black-text d-flex alignv waves-hover waves-effect paddinglr5px border1pxed">
+                <div class="italic">Settled :</div>
+                <div class="ml5px mr5px">{{x.settledamount}}</div>
+                <i class="material-icons-outlined f20px blue-text">expand_more</i>
+            </button>
+
+
+        </div>
+    </div>
+</div>
+<div class="grey lighten-2 animation_shining overflow_hidden mb10px" ng-if="paymentDetailList.Loading" ng-repeat="x in countLoop(6,0)" style="height:150px;"> </div>
+<div class="mh50vh relative" ng-if="paymentDetailList.data.length==0">
+    <img src="../workplace_resfile/images/human_searchpic.png" class="wh100 actualsize opacity_p1">
+    <div class="wh100 absolute  topleft0px  mtb10px point-flex ">
+        <div class="red-text  red lighten-5 padding10px">
+            No Record Found
+        </div>
+    </div>
+</div>

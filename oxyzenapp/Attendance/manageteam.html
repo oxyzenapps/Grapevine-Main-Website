@@ -1,0 +1,102 @@
+﻿ <div class="modal right-sheet white on" ope_callback="AttendenceAdmin" id="ManageTeam">
+    <div class="d-flex flex_col wh100">
+        <div class="grdtoprighttranswhite relative blue GrpvAttendanceHeaderBgStyle">
+
+            <div class="d-flex alignv mb5px white-text f15px padding10px relative z1">
+                <a href="#!" class="box30px waves-hover circle f20px fc_inherit mw30px point-flex material-icons mr10px waves-effect modal-close">arrow_back</a>
+                <div class="fc_inherit d-flex alignv fg1 bold f25px">
+                    Manage Team
+                </div>
+
+            </div>
+            <div class="brds20px brdsbr_none brdsbl_none white padding10px z15 relative"></div>
+        </div>
+        <div class="fg1  relative overflow_auto">
+            <div class="row">
+                <div class="col s12">
+
+                    <div class="">
+                        <a class="d-flex alignv modal-trigger   waves-effect paddingtb10px fc_inherit borderbottom1pxed"   href="#teampresence">
+
+                            <div class="fg1">Team Presence</div>
+
+                            <i class="material-icons ml10px blue-text">chevron_right</i>
+                        </a>
+                        <a href="#LeaveStsInfo" class="modal-trigger   d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed" onclick="GetLeaveEmployee()">
+                            <div class="fg1">Leave Application</div>
+
+                            <i class="material-icons ml10px blue-text">chevron_right</i>
+                        </a>
+
+                        <div ng-if="CompanyAttendenceAdmin.column1 == 1">
+                            <a href="#LeaveDetails" ng-click="$parent.LeaveContentID = 3;$parent.Admin=1" class="modal-trigger   d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Holidays</div>
+
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#LeaveLimits" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Leave Limits </div>
+
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#InitialiseLeave" ng-click="$parent.AttendenceLogDetailSts = 1; $parent.InitialiseLeaveEmp = null" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Initialise Leave </div>
+
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#ApplyPayScale" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">  Pay Scales </div>
+
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#LeaveDetails" ng-click="$parent.LeaveContentID = 4" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Edit Attendence </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#AllocateLeave" clickon="GetCompanyEmployees({ManagerFeedChannelID:{{CompanyAttendenceAdmin.column1 == 1 ? 0 : LoginIDInScope.feeduser.feedchannelid}}})" ng-click="$parent.Admin = 1" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Allocate Leave </div>
+
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+
+                            <a href="#payRoll" ng-click="$parent.Admin = 1; $parent.$parent.SelectExecPayRollfeedChannelid = 0" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">PayRoll </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#payRollPosting" ng-click="$parent.Admin = 1;" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">PayRoll Posting </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#empAdvance" onclick="GetExecutiveAdvanceSummary({ExecutiveFeedChannelID: 0})" ng-click="$parent.Admin = 1" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1"> Employee Advances </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+
+                            <a href="#AdvanceProvidingCompanies" onclick="GetExecutiveAdvanceSummary({ExecutiveFeedChannelID: 0})" ng-click="$parent.Admin = 1" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1"> Advance Providing Companies </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#StatutoryPayrollTypes" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1"> Statutory Payroll Types </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#PostSaleTeamExpanses" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1"> Post Sales Team Expenses </div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                            <a href="#employeeWorkTeamAssignment" class="modal-trigger d-flex alignv waves-effect paddingtb10px fc_inherit borderbottom1pxed">
+                                <div class="fg1">Employee Workteam Assignment</div>
+                                <i class="material-icons ml10px blue-text">chevron_right</i>
+                            </a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+

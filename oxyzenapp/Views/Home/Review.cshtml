@@ -1,0 +1,203 @@
+﻿@{
+    Layout = null;
+}
+
+@*@using OxyzenHomes.Areas.RentalApp.Common
+
+
+    @{
+        Layout = null;
+        CustomerEntity _customerobj = new CustomerEntity();
+    }*@
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Review</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://gold.novabills.com/Areas/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="~/workplace_resfile/js/materialize.min.js"></script>
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/FAQDetails.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+   
+    @*<link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .ratingparent {
+            padding: 0 15px;
+        }
+
+        .rating {
+            padding: 0 5px;
+            padding-right: 7px;
+        }
+
+        }
+
+        .rating > .col-xs-6 {
+            padding: 0px;
+        }
+
+            .rating > .col-xs-6:nth-child(even) {
+                text-align: right;
+            }
+
+        .fa {
+            color: #ffffff;
+            text-shadow: 1px 1px 4px #000000;
+        }
+
+        span.checked {
+            color: #ffcc00;
+            text-shadow: 1px 1px 4px #000000;
+        }
+
+        .header {
+            background: #0036b6;
+            line-height: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+            .header a, .header i {
+                vertical-align: middle;
+                color: #fff;
+            }
+
+        .samebtn {
+            display: inline-block;
+            height: 33px;
+            line-height: 28px;
+            color: #ffffff !important;
+            font-size: 15px;
+            padding: 0 15px;
+            border-radius: 4px;
+            margin-right: 2px !important;
+            border: solid 1px #f3da03;
+            background-color: #08419a !important;
+        }
+        .wordbreak{word-break: break-all!important;}
+        .rating .col-xs-6:nth-child(even) {
+            white-space: nowrap;
+        }
+
+        .rating .col-xs-6 > p {
+            margin: 0px;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+    <script src="~/workplace_resfile/js/overview.js"></script>
+    <script>
+        //$(document).ready(function () {
+        //    $(".RatingStar").click(function () {
+        //        $(this).toggleClass("checked");
+        //        $(this).nextAll().removeClass("checked");
+        //        $(this).prevAll().addClass("checked");
+        //    });
+        //});
+
+    </script>
+</head>
+<body ng-controller="Overview" ng-app="Property">
+    <input type="hidden" value="@*@_customerobj.CurrentCustomer.applicant_id*@" id="txthiddenapplicantid" />
+    <input type="hidden" value="@*@_customerobj.CurrentCustomer.name*@" id="txthiddenname" />
+    <input type="hidden" value="@*@_customerobj.CurrentCustomer.email*@" id="txthiddenemail" />
+
+    <div class="container-fluid">
+        <div class="row header">
+            <div class="col-xs-2">
+                <a href="#!"class="BackToHome"><i class="material-icons">arrow_back</i></a>
+            </div>
+            <div class="col-xs-8 text-center"> Write a review</div>
+
+            @*<i style="color:#ffffff;font-size:20px;" class="fa fa-arrow-left" aria-hidden="true"></i>*@
+
+        </div>
+        <div class="row">
+            <h3 class="text-center">Your review will help others make their decision!</h3>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-12">
+                <form action="/action_page.php">
+                    <div class="form-group">
+                        <label for="title">Title of Your Review:</label>
+                        <textarea rows="1" class="form-control" id="txttitle" value="{{ReviewParameter.ThreadTitle}}">{{ReviewParameter.ThreadTitle}}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="review">Write your review:</label>
+                        <textarea class="form-control" rows="4" id="txtreview" value="{{ReviewParameter.GuestText}}">{{ReviewParameter.GuestText}}</textarea>
+                    </div>
+
+
+
+                </form>
+            </div>
+        </div>
+
+        <div class="row rating">
+            <div class="col-xs-6 wordbreak" ng-repeat="x in ReviewParameter._Rating" ng-if="ReviewParameter._Rating.length!=0">
+                <p>{{x.ParameterDescription}}:</p>
+                <div ng-if="x.Score===1">
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" class="fa fa-star checked RatingStar" data-rate="1" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" class="fa fa-star RatingStar" data-rate="2" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" class="fa fa-star RatingStar" data-rate="3" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" class="fa fa-star RatingStar" data-rate="4" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" class="fa fa-star RatingStar" data-rate="5" aria-hidden="true"></span>
+                </div>
+                <div ng-if="x.Score===2">
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="1" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="2" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="3" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="4" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="5" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                </div>
+                <div ng-if="x.Score===3">
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="1" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="2" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="3" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="4" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="5" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                </div>
+                <div ng-if="x.Score===4">
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="1" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="2" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="3" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="4" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="5" class="fa fa-star RatingStar" aria-hidden="true"></span>
+                </div>
+                <div ng-if="x.Score===5">
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="1" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="2" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="3" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="4" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                    <span onClick="StarClick(this)" ParameterID="{{x.ReviewParameterID}}" data-rate="5" class="fa fa-star checked RatingStar" aria-hidden="true"></span>
+                </div>
+            </div>
+            <div class="col-xs-6" ng-repeat="x in ReviewParameter._ReviewRating" ng-if="ReviewParameter._Rating.length===0">
+                <p>{{x.ParameterDescription}}:</p>
+                <span onClick="StarClick(this)" class="fa fa-star checked RatingStar" data-rate="1" ParameterID="{{x.ParameterID}}"></span>
+                <span onClick="StarClick(this)" class="fa fa-star checked RatingStar" data-rate="2" ParameterID="{{x.ParameterID}}"></span>
+                <span onClick="StarClick(this)" class="fa fa-star checked RatingStar" data-rate="3" ParameterID="{{x.ParameterID}}"></span>
+                <span onClick="StarClick(this)" class="fa fa-star checked RatingStar" data-rate="4" ParameterID="{{x.ParameterID}}"></span>
+                <span onClick="StarClick(this)" class="fa fa-star checked RatingStar" data-rate="5" ParameterID="{{x.ParameterID}}"></span>
+            </div>
+        </div>
+
+
+
+        <div style="padding: 25px 0 50px 0;" class="row text-center">
+            <button style="padding-left:40px; padding-right:40px;" type="submit" class="btn btn-info samebtn" onclick="ReviewRating()">Submit</button>
+        </div>
+    </div>
+</body>
+
+</html>
+
+

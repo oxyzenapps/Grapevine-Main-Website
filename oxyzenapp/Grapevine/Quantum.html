@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantum</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css_pirkhar.css" rel="stylesheet" />
+
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/newsheet.css" rel="stylesheet" />
+    
+    <link href="../../workplace_resfile/css/dev-new.css" rel="stylesheet" />
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <style>
+        [ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x- ng-cloak {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="Quantum" ng-controller="QuantumController" id="LeadsMainCtrl">
+        <div class="d-flex flex_col h100vh w100 grey lighten-4 overflow_auto" id="Scroll_Parent_Leads">
+            <div class="fg1">
+                <div class="stickytop mb10px z-depth-1">
+                    <header class="pageheader white borderbottom1pxed">
+                        <a href="#ConfirmExits" class="modal-trigger  goback modal-close gobackPageIframe"><i class="fa fa-arrow-left"></i></a>
+                        
+                        <div class="fg1"></div>
+                        <a class="modal-trigger d-flex-inline fc_inherit  waves-effect brds5px alignv GetAllBusiness ContentDisabled" href="#AllBusiness">
+                            <img src="/workplace_resfile/images/transparent_img.png" id="CompanyLogo" class="box30px mw30px circle mr10px CompanyLogo"> <div id="CompanyName" class="CompanyName text_ellipse1lines f15px"></div>
+                            <i class="material-icons">expand_more</i>
+                        </a>
+                        <a href="#quantum_settings"
+                           class="box35px modal-trigger hideonvalid mw35px circle waves-effect black-text ml5px"><i class="material-icons point-flex wh100">settings</i></a>
+                    </header>
+                    <ul class="tabs OnDomLoad" id="MainTabs">
+                        <li class="tab"><a href="#project_dashboard" ng-click="LeadProj()" class="Dashboard active">Project</a></li>
+                        <li class="tab"><a href="#presale_leads" ng-click="LeadProj()" class="Realstate"></a></li>
+                        <li class="tab"><a href="#presale_Messages" ng-click="GetMesssage()"></a></li>
+                        <li class="tab"><a href="#presale_site_visits" ng-click="Lead_Activity_View(false,'AST-8,AST-9','','Site Visit')"></a></li>
+                        <li class="tab"><a href="#presale_quotes" ng-click="GetAllQuotes('')"></a></li>
+                        <li class="tab"><a href="#presale_leads" class="WonProjects" ng-click="GetProjectsOnStatus('#058514')"></a></li>
+                        <li class="tab"><a href="#channel_partner_leads" ng-click="clear_CP();GetChannelPartners('1','1')"></a></li>
+                        <li class="tab"><a href="#presale_list" ng-click="ShowLists(1,10)"></a></li>
+                        <li class="tab"><a href="#drip_campaings" ng-click="GetDripCampaign()"></a></li>
+                    </ul>
+                </div>
+                <div class="fg1">
+                    <div class="crmTab d-none" tabType="Projects" id="project_dashboard">
+                        <div class="row d-flex">
+                            <div class="col m8 s12 paddingno mauto">
+                                    <div class="padding10px">
+                                        <div class="alignv searchbar flex_dir_unset  brds30px  border_none white mb10px">
+                                            <input type="text" ng-model="main_model.txtProjectSearch" class="txtSearchLeadProjects" btntype="Project" placeholder="Search.." required="">
+                                            <a href="#!" ng-click="main_model.txtProjectSearch='';Search_Text_Base_Project()" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons box35px point-flex">close</i></a>
+                                            <a href="#!" ng-click="Search_Text_Base_Project()" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                                            <a href="#searchfilter" ng-click="Set_Filter_Type('Project')" class="box35px modal-trigger hideonvalid mw35px circle waves-effect  blue-text ml5px"><i class="material-icons point-flex wh100">filter_alt</i></a>
+                                            <a href="#quantum_create_project" ng-click="Project_For_Create('Add')" class="box35px modal-trigger hideonvalid mw35px circle waves-effect  blue-text ml5px"><i class="material-icons point-flex wh100">add</i></a>
+                                        </div>
+                                        <div class="d-block paddinglr5px">
+                                            <div class="slideritem Fil_Proj"></div>
+                                        </div>
+                                    </div>
+                                    <div class="paddinglr10px">
+                                        <main class="mb0-im">
+                                            <div class="z-depth-1 mb12 brds5px padding10px white padding5pxtb relative d-flex" ng-repeat="x in Project_List"  class="d-flex alignv borderbottom1pxed bordernone_lastele  padding5px10px waves-effect waves-light-white fc_inherit fz_inherit">
+                                                <a href="#ProjectLandPopup" ng-click="Get_Project_Land_Parcels()" class="absolute modal-trigger topleft0px wh100 waves-effect waves-light-white"></a>
+                                                <!--<img ng-src="{{x.logo}}" al_firstleter="{{x.project_name.substring(0,1)}}" class="mr10px  box60px mw60px circle coversize">-->
+                                                <div class="fg1 bold4 f15px text_ellipse1lines">{{x.project_name}}</div>
+                                                <!--<span class="paddinglr5px grey lighten-4 brds5px">{{x.project_description}}</span>-->
+                                                <a ng-click="Get_Project_Chronology('Show')" href="#calculate_chronology_popup" 
+                                                   class="circle ml10px modal-trigger box20px mw20px waves-effect fz_inherit material-icons point-flex f20px grey-text">remove_red_eye</a>                                                
+                                                <a ng-click="Get_Project_Chronology('Calculate')" href="#calculate_chronology_popup" 
+                                                   class="circle ml10px modal-trigger box20px mw20px waves-effect fz_inherit material-icons point-flex f20px amber-text text-accent-4">calculate</a>
+                                                <!--<a ng-click="Calculate_buildability()"><i class="material-icons blue-text ml5px">calculate</i></a>-->
+                                                <a ng-click="Project_For_Create('Edit')" href="#quantum_create_project"
+                                                   class="circle ml10px modal-trigger box20px mw20px waves-effect fz_inherit material-icons point-flex f20px green-text">edit</a>
+                                                <a ng-click="Get_DCR_Documents('Project')" href="#DCR_Documents_Popup"
+                                                   class="circle ml10px modal-trigger box20px mw20px waves-effect fz_inherit material-icons point-flex f20px">folder_open</a>
+                                            </div>
+                                        </main>
+                                    </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+        <div class="AppendPartial" PageName="_QuantumPopups"></div>
+    </div>
+    <div id="ConfirmExits" class="modal  bottom-sheet mxhight90 brds15pxlrt">
+        <div class="row padding10px mb0-im">
+            <div class="f17px col center align mb15px s12 bold4">
+                Exit from Quantum  ?
+            </div>
+            <div class="col s12  padding10px">
+                <div class="col s6">
+                    <a href="../../Grapevine/Index.html" class="btn-flat grey  grey lighten-2  d-block btn_smt center-align  black-text ml10px waves-effect  bold4" id="backtohomefromiframe">Yes</a>
+                </div>
+                <div class="col s6">
+                    <a href="#!" class="btn-flat grey lighten-2   d-block btn_smt center-align  black-text ml10px waves-effect modal-close bold4">No</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal hoveronoff right-sheet gravine_browser topleft0px" backdrop-overlay="false" modal-overlay="false" id="gravine_browser" eclose_callback="gravine_browserClose" ops_callback="gravine_browserOpen">
+        <div class="thermal_action absolute topleft0px w100 bg_tran_black_light">
+            <div class="hovershow">
+                <div class="d-flex alignv">
+                    <div class="fg1 d-flex alignv just_fend">
+                        <a href="#!" title="minimize" class="thermal_action_minimize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-window-minimize"></i></a>
+                        <a href="#!" title="maximize" class="thermal_action_maximize white-text box20px mw20px point-flex waves-effect mr5px"><i class="fa fa-expand"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <header class="pageheader white bottomborder_ccc hide">
+            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1 center-align f14px black-text browserpagetitle text_ellipse1lines bold3">Title name</div>
+            <a href="#gravine_browser_option" class="box30px grey-text dropdown-trigger mw30px waves-effect circle material-icons mr5px point-flex">more_vert</a>
+            <ul class="dropdown-content wfc" id="gravine_browser_option">
+                <li>
+                    <div class="d-flex f20px grey-text text-darken-1 alignv borderbottom1pxed white">
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">arrow_forward</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">refresh</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons rot_nY180">reply</a>
+                        <a href="#!" class="fg1 fc_inherit point-flex fz_inherit waves-effect padding10px material-icons">bookmark</a>
+                    </div>
+                </li>
+                <li><a href="#!" class="black-text bold4">Send in Messenger</a></li>
+                <li><a href="#!" class="black-text bold4">View saved item</a></li>
+                <li><a href="#!" class="black-text bold4">Copy link</a></li>
+                <li><a href="#!" class="black-text bold4">Open in crome</a></li>
+                <li><a href="#!" class="black-text bold4">Browser Settings</a></li>
+                <li><a href="#!" class="black-text bold4">Make link as suspicious</a></li>
+                <li class="divider"></li>
+                <li class="f13px grey-text point-flex bold4">Grapevine Mobile Browser</li>
+
+            </ul>
+        </header>
+        <iframe class="gravine_browser_frame" id="gravine_browser_iframe" name="gravine_browser"></iframe>
+    </div>
+    <div id="ProfileCompany">
+    </div>
+    <div class="AppendPartial" id="ActivityChecklistDiv" PageName="_ActivityDocuments"></div>
+</body>
+</html>
+
+<script src="../workplace_resfile/js/grapevine.io.js"></script>
+<script src="../Scripts/angular.js"></script>
+<script src="../workplace_resfile/js/angular.min.js"></script>
+<script src="../workplace_resfile/js/angular-filter.js"></script>
+<script src="../Scripts/angular-route.min.js"></script>
+<script src="../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+<script src="../workplace_resfile/js/materialize.js"></script>
+<script src="../workplace_resfile/js/dash.all.min.js"></script>
+<script src="../workplace_resfile/js/hls.js"></script>
+<script src="../workplace_resfile/js/dFileUpload.js"></script>
+<script src="../workplace_resfile/js/workplace_js.js"></script>
+<script src="../workplace_resfile/js/QuantumAppModule.js"></script>
+<script src="../workplace_resfile/js/Quantum.js"></script>
+<script src="../workplace_resfile/js/ProfileCompany.js"></script>
+<script src="../workplace_resfile/js/ProfileDetailedAddress.js"></script>
+<script src="../workplace_resfile/js/AddGovernmentIssuedID.js"></script>
+<script src="../workplace_resfile/js/ActivityCheckList.js"></script>

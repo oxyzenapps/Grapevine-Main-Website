@@ -1,0 +1,61 @@
+﻿<div class="d-flex flex_col wh100">
+  <div class="fg1  relative overflow_auto">
+        <div class="row ">
+            <div class="col  l6 offset-l3 s12">
+
+                <form  name="companyPolicyDocForms" novalidate>
+                    <div class="mb10px">
+                        <div class="input-field">
+                            <input type="text" class="relative z1     shadow_none" ng-model="companyPolicyDocForm.policyTitle" name="policyTitle" required>
+                            <label>Policy Title</label>
+                        </div>
+                        
+                        <div class="input-field">
+                             <input type="text" class="relative z1  datepicker    shadow_none"  ng-model="companyPolicyDocForm.EffectiveDate" name="EffectiveDate" required>
+                            <label>Date</label>
+                        </div>
+                        <div class=" w100 center-align  mb10px grey lighten-4 padding15px  grey-text text-darken-1 brds10px waves-effect waves-light-white">
+                           <div class="center-align" ng-if="policyFileUrl.serverPath == null">
+                            <div class="fileuploadbtn" ng-if="!loader.fileUploader">
+                                <div class="btn shadow_none mb10px brds20px" >
+                                    Upload Policy PDF File  <i class="fa fa-file-pdf-o right"></i>
+
+                                </div>
+                                <div class="">
+                                    or drop a file
+                                </div>
+                                <input type="file" class="mce_inpclear default" title="Choose  Policy PDF file" file-input="policyDocUpload($file)" id="policyDocFile" ng-model="companyPolicyDocForm.policyDocFile" name="policyDocFile" accept=".pdf">
+
+                            </div>
+
+                            <div class="btn shadow_none mb10px brds20px" ng-if="loader.fileUploader">
+                                Uploading...  <i class="fa fa-spinner fa-spin right"></i>
+
+                            </div>
+                            </div>
+                            <div ng-if="policyFileUrl.serverPath != null">
+                                <div class="d-flex alignv"><div class="fg1 d-flex alignv">File: {{policyFileUrl.name}} 
+                                                               <div class="fileuploadbtn blue-text ml5px">
+                                                                   <i class="fa fa-edit"></i>
+                                                                   <input type="file" class="mce_inpclear default" title="Choose  Policy PDF file" file-input="policyDocUpload($file)" id="policyDocFile" ng-model="companyPolicyDocForm.policyDocFile" name="policyDocFile" accept=".pdf">
+
+
+                                                               </div>
+                                      </div> <a href="{{policyFileUrl.url}}" target="_blank" class="btn-flat blue-text">View</a></div>
+
+                                 
+                            </div>
+                            
+                           </div>
+                    </div>
+
+                </form>
+                <div class="padding10px center-align  {{loader.formLoader || loader.fileUploader ?'disabled-content':''}}">
+                    <button class="btn     {{edit ? 'orange':'green'}} waves-effect "  ng-click="saveCompanyPolicy()">{{edit ? 'Update':'Save'}} </button>
+                    <button class="btn-flat     red-text waves-effect ml5px" ng-click="GoBackActivity()">Cancel </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

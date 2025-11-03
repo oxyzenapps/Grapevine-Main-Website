@@ -1,0 +1,119 @@
+﻿ <div class="row mb0-im d-flex flex_col wh100">
+    <div class="col s12 l6 offset-l3 fg1 overflow_auto modernbar">
+        <form name="AddBankDetailsForm">
+            <div class="input-field ">
+                <input type="text" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.BankDetailsAccountName.$touched && AddBankDetailsForm.BankDetailsAccountName.$invalid,'valid':AddBankDetailsForm.BankDetailsAccountName.$touched && AddBankDetailsForm.BankDetailsAccountName.$valid}" name="BankDetailsAccountName" ng-model="BankDetailsObj.ApplicantName" required>
+                <label class="">Account Name  <small>(Based on Bank Passbook) </small></label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankDetailsAccountName.$touched && AddBankDetailsForm.BankDetailsAccountName.$invalid">Account  Name is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="number" class="relative z1  text-security" ng-class="{'invalid':AddBankDetailsForm.BankDetailsAccountNumber.$touched && AddBankDetailsForm.BankDetailsAccountNumber.$invalid,'valid':AddBankDetailsForm.BankDetailsAccountNumber.$touched && AddBankDetailsForm.BankDetailsAccountNumber.$valid}" name="BankDetailsAccountNumber" ng-model="BankDetailsObj.Account_Number" required>
+                <label class="">Account Number</label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankDetailsAccountNumber.$touched && AddBankDetailsForm.BankDetailsAccountNumber.$invalid">Account  Number is required.  </span>
+            </div>
+            <div class="input-field mb0-im ">
+                <input type="number" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.BankDetailsReEnterAccountNumber.$touched && AddBankDetailsForm.BankDetailsReEnterAccountNumber.$invalid,'valid':AddBankDetailsForm.BankDetailsReEnterAccountNumber.$touched && AddBankDetailsForm.BankDetailsReEnterAccountNumber.$valid}" name="BankDetailsReEnterAccountNumber" ng-model="BankDetailsReEnterAccountNumber" required>
+                <label class="">Re-enter Account Number</label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankDetailsReEnterAccountNumber.$touched && AddBankDetailsForm.BankDetailsReEnterAccountNumber.$invalid">Please re-enter your account number.  </span>
+                <span class="helper-text green-text d-flex alignv bold mb10px" ng-if="AddBankDetailsForm.BankDetailsReEnterAccountNumber.$touched && BankDetailsObj.Account_Number == BankDetailsReEnterAccountNumber && BankDetailsReEnterAccountNumber.toString().length>0"><i class="material-icons mr10px vam rightsideeffect">check_circle</i>Account Number Matched  </span>
+                <span class="helper-text red-text d-flex alignv bold mb10px" ng-if="AddBankDetailsForm.BankDetailsReEnterAccountNumber.$touched && BankDetailsObj.Account_Number != BankDetailsReEnterAccountNumber && BankDetailsReEnterAccountNumber.toString().length>0"><i class="material-icons mr10px vam rightsideeffect">cancel</i>Account number not match please check.  </span>
+            </div>
+            <div class="input-field relative">
+
+                <input type="text" class="relative z1 text-uppercase" ng-focus="BankDetailsObj.ifsccodeSuggestion=true" ng-class="{'invalid':AddBankDetailsForm.BankDetailsIfscCode.$touched && AddBankDetailsForm.BankDetailsIfscCode.$invalid,'valid':AddBankDetailsForm.BankDetailsIfscCode.$touched && AddBankDetailsForm.BankDetailsIfscCode.$valid}" name="BankDetailsIfscCode" ng-change="BankDetailsObj.bank_Ifsc_code.length>0 ?GetBankInfo({SearchString:BankDetailsObj.bank_Ifsc_code}):''" ng-model="BankDetailsObj.bank_Ifsc_code" required>
+                <label class="">IFSC Code</label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankDetailsIfscCode.$touched && AddBankDetailsForm.BankDetailsIfscCode.$invalid">IFSC Code is required.  </span>
+                <a href="#findBankIfsc" ng-if="IfscCodeBankList.Loading != true" class="btn blue waves-effect box35px absolute-im topright0px material-icons point-flex {{IfscCodeBankList.Data.length==0?'pulse':''}}">search</a>
+                <div ng-if="IfscCodeBankList.Loading==true" class="box35px absolute-im topright0px material-icons point-flex orange-text fa-spin">rotate_right</div>
+                <div class="red-text f13px" ng-if="IfscCodeBankList.Data.length==0">Please enter IFSC thats belongs to your bank.</div>
+                <div class="padding5px  absolute-im w100 white z5   z-depth-1 mx50vh overflow_auto" ng-if="IfscCodeBankList.Data.length>0 && BankDetailsObj.bank_Ifsc_code.length>0 && BankDetailsObj.ifsccodeSuggestion && IfscCodeBankList.Loading==false">
+                    <div class="f13px grey-text text-darken-1 padding5px">Select Your Bank  </div>
+                    <button ng-click="BankDetailsObj.bank_Ifsc_code=x.IFSC;BankDetailsObj.bankname = x.BANK;BankDetailsObj.bankbranch = x.BRANCH;BankDetailsObj.BankID = x.BankFeedChannelID;BankDetailsObj.ifsccodeSuggestion=false" class="d-flex bgnone border_none w100 left-align-im alignv f13px padding10px upwardeffect hoverable borderbottom1pxed waves-effect" ng-repeat="x in IfscCodeBankList.Data">
+                        <img src="{{x.BankLogo}}" alt="" class="circle box35px mw35px mr10px actualsize">
+                        <div class="fg1">
+                            <div class="bold_ex">{{x.BANK}}</div>
+                            <div class="grey-text text-darken-3"> {{x.BRANCH}}  </div>
+                        </div>
+                        <div class="f13px bold grey lighten-3 brds5px ml5px whitespace_nowrap bold_ex"> {{x.IFSC}}  </div>
+
+
+                    </button>
+                </div>
+            </div>
+            <div class="grey-text text-darken-2" ng-if="BankDetailsObj.bank_Ifsc_code.length>0">
+                <div class="mb10px">
+                    <div class="f12px">Bank Name</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex  ">
+                        <div class="fg1">  {{BankDetailsObj.bankname}} </div>
+                    </div>
+                </div>
+                <div class="mb10px">
+                    <div class="f12px">Bank Branch Name</div>
+                    <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex  ">
+                        <div class="fg1"> {{BankDetailsObj.bankbranch}} </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Account Type</div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data"> {{BankDetailsObj.BankAccountTypeDescription==undefined ? 'Choose Account Type': BankDetailsObj.BankAccountTypeDescription}}   </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons blue-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="AccountType" selectbox_selected="{{BankDetailsObj.Account_Type}}" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger " id="Account_Type" ng-model="BankDetailsObj.Account_Type" required>
+                    <div select-account-type-directive inpid="#Account_Type"></div>
+                </div>
+                <div class="f13px red-text" ng-if="AddBankDetailsForm.AccountType.$touched && AddBankDetailsForm.AccountType.$invalid">Account type selection is required</div>
+            </div>
+            <div class="mtb10px d-flex alignv">
+                <label>
+                    <input type="checkbox" class="filled-in ng-pristine ng-untouched ng-valid" ng-model="BankDetailsObj.BankPrimaryAccount">
+                    <span class="black-text">Primary Account</span>
+                </label>
+
+            </div>
+            <div class="mb20px">
+                <div class="f12px">Account Status</div>
+                <div class="fc_inherit bottomborder_ccc paddingtb10px d-flex select-in-box relative">
+
+                    <div class="fg1       select-in-data ng-binding">{{BankDetailsObj.BankAccountStatusDiscription==undefined ? 'Choose Account Status': BankDetailsObj.BankAccountStatusDiscription}}   </div>
+                    <div class="point-flex ml10px">
+                        <i class="material-icons blue-text"> expand_more </i>
+                    </div>
+                    <input type="text" name="BankAccountStatus" selectbox_selected="{{BankDetailsObj.BankAccountStatus}}" class="absolute-im topleft0px waves-effect wh100 opacity_0 select-in-trigger" id="BankAccountStatus" ng-model="BankDetailsObj.BankAccountStatus" required="">
+                    <div select-bank-status-directive inpid="#BankAccountStatus"> </div>
+                </div>
+                <div class="f13px red-text" ng-if="AddBankDetailsForm.BankAccountStatus.$touched && AddBankDetailsForm.BankAccountStatus.$invalid">Account Status selection is required</div>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.OperatingInstructions.$touched && AddBankDetailsForm.OperatingInstructions.$invalid,'valid':AddBankDetailsForm.OperatingInstructions.$touched && AddBankDetailsForm.OperatingInstructions.$valid}" name="OperatingInstructions" ng-model="BankDetailsObj.BankAccountOperatingInstructions" required>
+                <label class="">Operating Instructions  </label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.OperatingInstructions.$touched && AddBankDetailsForm.OperatingInstructions.$invalid">Operating Instructions is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.BankRouteCode.$touched && AddBankDetailsForm.BankRouteCode.$invalid,'valid':AddBankDetailsForm.BankRouteCode.$touched && AddBankDetailsForm.BankRouteCode.$valid}" name="BankRouteCode" ng-model="BankDetailsObj.BankAccountRouteCode" required>
+                <label class="">Bank Route Code </label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankRouteCode.$touched && AddBankDetailsForm.BankRouteCode.$invalid">Bank Route Code is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.BankSwitftCode.$touched && AddBankDetailsForm.BankSwitftCode.$invalid,'valid':AddBankDetailsForm.BankSwitftCode.$touched && AddBankDetailsForm.BankSwitftCode.$valid}" name="BankSwitftCode" ng-model="BankDetailsObj.BankAccountSwitftCode" required>
+                <label class="">Bank Switft Code</label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankSwitftCode.$touched && AddBankDetailsForm.BankSwitftCode.$invalid">Bank Swift Code is required.  </span>
+            </div>
+            <div class="input-field ">
+                <input type="text" class="relative z1  " ng-class="{'invalid':AddBankDetailsForm.BankBranchCode.$touched && AddBankDetailsForm.BankBranchCode.$invalid,'valid':AddBankDetailsForm.BankBranchCode.$touched && AddBankDetailsForm.BankBranchCode.$valid}" name="BankBranchCode" ng-model="BankDetailsObj.BankAccountBranchCode" required>
+                <label class="">Bank Branch Code</label>
+                <span class="helper-text red-text" ng-if="AddBankDetailsForm.BankBranchCode.$touched && AddBankDetailsForm.BankBranchCode.$invalid">Bank Branch   Code is required.  </span>
+            </div>
+        </form>
+
+    </div>
+    <div class="row mb0-im z-depth-1  w100">
+        <div class="col s12 l6 offset-l3 padding10px">
+
+            <button class="btn-large  waves-effect w100 {{BankDetailsObj.editMode?'orange':'blue'}} {{AddBankDetailsForm.$invalid  ? 'disabled':BankDetailsObj.Account_Number != BankDetailsReEnterAccountNumber?'disabled':''}}" ng-click="SaveBankDetails(BankDetailsObj)"> {{BankDetailsObj.editMode?'Update':'Add'}}</button>
+        </div>
+    </div>
+</div>

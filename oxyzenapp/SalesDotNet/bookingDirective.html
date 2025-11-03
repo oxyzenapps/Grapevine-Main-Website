@@ -1,0 +1,94 @@
+﻿<section class="borderbottom1pxed d- f13px  relative {{BookingDirectiveClasses}}" ng-repeat="x in LeadList.Data">
+
+    <a href="#workteam_myleads" ng-click="Open_Single_Child_Lead()" class="absolute-im modal-trigger topleft0px wh100 waves-effect waves-light-white"></a>
+    <div class="d-flex alignv">
+        <a href="#workteam_updateleads_change" style="color: {{x.color}} !important;" ng-click="Change_Lead_Status()" class="modal-trigger circle point-flex f10px box20px mw20px waves-effect mr5px  green-text text-darken-1 material-icons">
+            circle
+        </a>
+
+        <div class="fg1 d-flex alignv">
+            <a href="#workteam_updateleads_update" ng-click="Lead_For_Update()" class="text_ellipse1lines modal-trigger waves-effect f15px  green-text text-darken-1 bold_4_5 text_ellipse1lines">{{x.name}}</a>
+        </div>
+
+        <a href="#workteam_leaduserinfo" ng-click="Get_Associate_Details();Open_Reassign_Form()" class="ml5px modal-trigger waves-effect paddinglr2px brds5px whitespace_nowrap">({{x.name1}})</a>
+
+        <a href="#crm_reassign" ng-click="Open_Reassign_Form()" class="waves-effect modal-trigger  box25px mw25px waves-effect  circle ml5px"><img src="../../workplace_resfile/images/icons/reassign-icons.png" class="wh100 actualsize wh100 padding2px"></a>
+
+        <a href="#leadmoreoption_{{x.leadthreadid}}" class="dropdown-trigger lead_dropdown circle point-flex f17px box25px mw25px waves-effect  ml5px grey-text text-darken-1"><img src="../../Images/whatsapp.png" class="box30px padding5px" /></a>
+        <ul class="dropdown-content wfc" id="leadmoreoption_{{x.leadthreadid}}">
+            <li class="minhightunset"><a ng-click="OpenWhatsapp(x.contact.replace('-',''),x.feedchannelid)" class="d-flex-im padding10px borderbottom1pxed  fc_inherit alignv mzero whitespace_nowrap fg1"><i class="mr10px-im f20px wauto relative d-flex alignv"><span class="absolute topleft0px wh100 waves-effect waves-light-white blue brds30px"></span><img class="circle box20px coversize mauto z1 padding2px" src="~/Images/whatsapp.png" /></i> <div><span>+91</span> {{x.contact.replace("+91-","")}} </div></a></li>
+            <li class="minhightunset"><a href="#!" ng-click="crm_get_Lead_messages_project(x.leadtagvalue,x.associatefeedchannelid,'Lead',x.feedchannelid);SetLeadType('True')" class="d-flex-im padding10px borderbottom1pxed fc_inherit alignv mzero whitespace_nowrap fg1"><i class="mr10px-im f20px wauto relative d-flex alignv"><span class="absolute topleft0px wh100 waves-effect waves-light-white blue brds30px"></span><img class="circle box20px coversize mauto z1 padding2px" ng-src="{{x.plogo}}"></i><div>What's app  </div></a></li>
+            <li class="minhightunset"><a MessageType="Messages" FeedChannelID="{{x.feedchannelid}}" class="gotofeedsgroup d-flex-im padding10px borderbottom1pxed fc_inherit alignv mzero whitespace_nowrap wfc"><i class="mr10px-im f20px wauto"><canvas class="grpv-icons grpv-msg blue darken-1 vam f20px wa" height="20" width="20"></canvas> </i><div>Grapevine Message </div></a></li>
+        </ul>
+
+
+
+    </div>
+    <div class="d-flex alignv grey lighten-5 row mzero">
+
+        <a href="mailto:{{x.email}}" class="waves-effect d-flex  paddinglr5px-im brds5px grey lighten-5 bold4 fg1"><i class="material-icons alignv_s  f12px mr2px">mail</i> <div class="text_ellipse1lines">{{x.email}}</div></a>
+        <div class="col s5 paddinglr5px-im right-align">
+            <a href="intent://CallToLeadUser&Mobile={{x.contact.replace('-','').replace('+91','')}}&Associate_ID={{x.associate_id}}&LeadThreadID={{x.leadthreadid}}&FeedChannelID={{x.feedchannelid}}&ProjectName={{SingleLeadProjects.project}}#Intent;scheme=https;" ng-click="Lead_Stage()" class="waves-effect d-flex  paddinglr5px bold4  brds5px grey ml5px lighten-5 d-flex-inline"><i class="material-icons alignv_s  f12px mr2px">call</i> <span class="mr5px">+91</span>  <div class="text_ellipse1lines ng-binding">{{x.contact.replace("+91-","")}}</div></a>
+        </div>
+    </div>
+    <div class="d-flex alignv">
+        <div class="fg1 grey-text text-darken-4 f12px fg1"><i>{{x.leadcreationdate}}</i></div>
+        <a href="#!" ng-click="Lead_Stage()" style="background-color:{{x.stagecolor}}!important" class="ml5px bold4 paddinglr2px waves-effect brds5px f10px orange lighten-3 white-text">{{x.stagedesc}}- {{x.leadthreadper}}</a>
+
+
+
+        <a href="#ActivityPopup_page" ng-click="ShowLeadTabsRecord('Activities',x.leadthreadid,'0')" class="material-icons modal-trigger circle ml5px  box25px mw25px waves-effect fz_inherit point-flex">
+            <img src="../../workplace_resfile/images/activity_icon_new.png" width="17" height="17" />
+        </a>
+        <a href="#leads_sitevisit" ng-click="Open_Site_Visit_Form()" class="circle ml5px modal-trigger  box25px mw25px waves-effect fz_inherit material-icons point-flex">directions_car</a>
+        <a ng-click="Get_Documents_For_Share()" class="circle ml5px modal-trigger  box25px mw25px waves-effect fz_inherit material-icons point-flex">share</a>
+    </div>
+    <div class="d-flex alignv">
+        <a href="#addtag_leads" ng-click="Open_Tag_Pop_WithFields(x.name,x.leadthreadid,'Lead Tag')" class="text_ellipse3lines  modal-trigger brds5px d-flex alignv padding2px waves-effect fz_inherit fg1">
+            <i class="material-icons   mr10px  f15px  point-flex">local_offer</i>
+            <div class="fg1  black-text">
+                {{x.tags}}
+            </div>
+        </a>
+        <a href="#LeadName_Remarks_page" ng-click="GetRemark(x.leadthreadid,'LTTTID-11','')" class="modal-trigger padding2px red-text bold_ex brds5px ml10px border1pxinherit box20px d-flex alignv f12px point-flex mr5px waves-effect">{{x.remarkcount}}</a>
+    </div>
+    <div class="row mzero">
+        <a href="#!" class="col s12 paddingno waves-effect black-text" ng-click="ViewAgencyPage(x.agencyfeedchannelid)" AgencyFeedChannelID="{{x.agencyfeedchannelid}}" ng-if="x.agencyfeedchannelid>0">
+
+            <img ng-src="{{x.agencylogo}}" height="13" class="mr5px" /> {{x.agencyname}}
+        </a>
+    </div>
+    <div class="row d-flex alignv f13px mlr0px mt5 mb0-im">
+        <div class="col s6 paddingno" ng-if="x.agencyfeedchannelid==0">
+            <img ng-src="{{x.medialogo}}" height="13" class="mr5px" />
+
+        </div>
+        <div class="col s6 paddingno">
+            <div class="whitespace_nowrap mr10px">{{x.mediatypedescription}}</div>
+
+        </div>
+
+
+        <div class="col s6 right-align paddingno">
+            <div class="fg1 bold4 right-align paddinglr2px brds5px d-flex alignv">
+                <div class="fg1"></div>
+                <a href="#page2media_play_page" ng-if="x.mediacount>0" ng-click="getActivityMedia('Leads')" class="point-flex-inline f8px waves-effect blue-text paddinglr5px brds15px center-align modal-trigger border1pxinherit circle box30px d-flex alignv"><i class="fa fa-play f15px vam blue-text mauto"></i></a>
+
+                <div class="d-flex-inline alignv grey lighten-2 brds5px box30px ml10px">
+
+                    <i class="material-icons f20px mauto">chevron_right</i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="" ng-if="LeadList.Loading">
+    <div class="grey lighten-3 mb10px animation_shining overflow_hidden" ng-repeat="x in countLoop(3,0)" style="height:100px"></div>
+</div>
+<div class="point-flex padding20px grey-text  text-darken-2 h100per" ng-if="LeadList.Data.length==0">
+    <div class="center-align">
+        <i class="material-icons f40px">leaderboard</i>
+        <div class=" "> No Upcoming Booking</div>
+    </div>
+</div>

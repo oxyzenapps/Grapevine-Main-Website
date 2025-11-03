@@ -1,0 +1,29 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+<div class="d-flex alignv borderbottom1pxed bgfff stickytop paddingtb10px" dompx_prop="font-size,padding-left,padding-right" dompx_value="18,36,36">
+    <div class="fg1 fz_inherit bold c_light_black ">Search result</div>
+    <a href="#!" class="c_light_black      waves-effect point-flex   "><i class="material-icons bold_ex fz_inherit">close</i></a>
+</div>
+<div class="d-flex flex_col h100per">
+    <div class="white w100 roboto" dompx_prop="font-size,padding-left,padding-right" dompx_value="22,36,36">
+        <div class="d-flex alignv borderbottom1pxed padding5px10px linkactive fz_inherit" removeme>
+            <a href="#!" class="Eoff_search material-icons material-icons fz_inherit   mr12px c_light_black" remove>close</a>
+            <a href="#!" class="d-flex alignv fz_inherit c_light_black fg1">
+                <div class="fg1 purple-text darken-4 bold">@Model.SearchString</div>
+                <i class="material-icons rot_nY180 fz_inherit">call_made</i>
+            </a>
+        </div>
+        @foreach (var Srs in Model.stockunits)
+        {
+
+            <div class="d-flex alignv borderbottom1pxed padding5px10px linkactive fz_inherit" removeme>
+                <a href="#!" class="d-flex alignv fz_inherit c_light_black fg1 FindAllProducts"   ResultType="@Srs.ResultType" ResultTypeID="@Srs.ResultTypeID" >
+                    <div class="fg1 black-text darken-4 bold">@Srs.DisplayString</div>
+                    <i class="material-icons rot_nY180 fz_inherit">call_made</i>
+                </a>
+            </div>
+        }
+      
+    </div>
+    <a href="#!" class="fg1 d-block"></a>
+</div>

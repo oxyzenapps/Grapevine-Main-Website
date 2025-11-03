@@ -1,0 +1,813 @@
+﻿<div ng-controller="CreatePagePartial">
+
+    <div class="modal right-sheet grey lighten-4" id="create_grapvinepages">
+        <div class="modal-content padddingno h100vh">
+            <div class="screenbox" id="AllPagesSlides">
+                <div class="splash_screen">
+                    <div class="row mb0 h100vh white">
+                        <img src="~/workplace_resfile/images/createyourpage.gif" class="absolute-im top bottom0 mauto w100" />
+                        <div class="col s12 right-align mtb10px">
+                            <a href="#!" class="c_black modal-close"><i class="material-icons">close</i> </a>
+                        </div>
+                        <div class="col s12 black-text">
+                            <div class="relative bg_tran_black_light brds2px padding10px">
+                                <div class="bold_ex f18px">Create Your Page</div>
+                                <div class="f16px bold4">A Page is a space where people can publicly connect with your business personal brand or oragnisation.</div>
+                            </div>
+                        </div>
+                        <div class="col s12 center-align bg_tran_black padding12pxtb bottom0 fixed">
+                            <a href="#!" class="btn blue d-block mb5px btn_smt waves-effect waves-light tg_splash_screen">Get Started</a>
+                            <a href="#proceedwithmap" class="btn white grey-text text-darken-1 d-block btn_smt waves-effect   modal-trigger padding2px mb5px">Create Page from Google Business</a>
+                            <div class="c_white f13px">
+                                By clicking Get Started , you agree to the <br /><a href="#!" class="yellow-text"> Grapevine pages terms</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="screen-items AllPagesSlides">
+                    <div class="screen-level screenbox-active">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                        <a class="screen_back padding10px c_black tg_splash_screen" href="#!">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 grey-text text-darken-3 bold_ex f20px">What do you want to name this Page ?</div>
+                                            <div class="col s12 mt10px">
+                                                <input type="text" class="simple_input padding8px heightauto blue-grey lighten-5" id="PageName" placeholder="Page name">
+                                                <p class="black-text bold4 paddingtb10px">
+                                                    The Page name should be the name of your business, personal brand or  organization. You can request to change this later.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+                                    <div class="col s12">
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screenChange">Next</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="screen-level">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                        <a href="#!" class="screen_back padding10px c_black goback_screen">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 black-text  bold_ex f18px">What type best describes this Page ?</div>
+                                            <div class="col s12 mtb10px">
+                                                <div class="searchbar flex_dir_unset  simple_input padding5px10px heightauto blue-grey lighten-5 mb10px-im">
+                                                    <input type="text" class="simple_input paddinglr0px" id="PageTypes" placeholder="Search for Categories">
+                                                    <a href="#!" class="box35px invalid_disable mw30px circle waves-effect point-flex grey-text ml5px "><i class="material-icons">search</i></a>
+                                                </div>
+
+                                                <p class="black-text bold4 mb20px">
+                                                    A Page type will help people find this Page in search result.
+                                                </p>
+                                                <div>
+                                                    <div class="bold black-text">Popular Types</div>
+                                                    <div class="d-flex wrap mtb10px">
+                                                        <a class="chip brds5px bged black-text bold_ex" ng-click="SetPageType()" ng-repeat="x in PageType">
+                                                            {{x.FeedChannelPageType}}
+                                                        </a>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+                                    <div class="col s12">
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screenChange">Next</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screen-level">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                        <a href="#!" class="screen_back padding10px c_black goback_screen">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 black-text bold_ex f18px mt5">What category best describes this Page ?</div>
+                                            <div class="col s12 mtb10px">
+                                                <div class="searchbar flex_dir_unset  simple_input padding5px10px heightauto blue-grey lighten-5 mb10px-im">
+                                                    <input type="text" class="simple_input paddinglr0px" id="PageCategories" placeholder="Search for Categories">
+                                                    <a href="#!" class="box35px invalid_disable mw30px circle waves-effect point-flex grey-text ml5px "><i class="material-icons">search</i></a>
+                                                </div>
+
+                                                <p class="black-text bold4 mb20px">
+                                                    A category will help people find this Page in search result. You can add upto 3.
+                                                </p>
+                                                <div>
+                                                    <div class="bold black-text">Popular Categories</div>
+                                                    <div class="d-flex wrap mtb10px">
+                                                        <a class="chip brds5px bged black-text bold_ex" ng-click="SetPageCategory()" ng-repeat="x in PageCategory">
+                                                            {{x.FeedChannelPageCategory}}
+                                                        </a>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+                                    <div class="col s12">
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screenChange">Next</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screen-level">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv white stickytop paddding5px12px bottomborder_ededed">
+                                        <a href="#!" class="screen_back c_black padding10px goback_screen fg1">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                        <a href="#!" class="gonext_screen c_light_black f13px">Skip</a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 c_black bold_ex f18px mt5">Do you want to add an Address</div>
+                                            <div class="col s12 mt10px">
+                                                <p class="black-text bold mb10px">
+                                                    This helps people find and visit the location of page name
+                                                </p>
+                                                <input type="text" class="simple_input padding8px heightauto blue-grey lighten-5" id="PageAddress" placeholder="Enter address or city">
+                                                <p class="black-text bold4 paddingtb10px">
+                                                    You can add just the city and state if you don't want to publicly share an address.
+                                                </p>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+                                    <div class="col s12 mtb10px">
+                                        <label class="">
+                                            <input type="checkbox" id="PageAddressCheck" />
+                                            <span>I don't want to add an address</span>
+                                        </label>
+
+                                    </div>
+                                    <div class="col s12">
+
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="screen-level">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv white stickytop paddding5px12px bottomborder_ededed">
+                                        <a href="#!" class="screen_back c_black padding10px goback_screen fg1">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                        <a href="#!" class="c_light_black gonext_screen f13px">Skip</a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 c_black bold_ex f18px mt5">Do you have a website for page name</div>
+                                            <div class="col s12 mtb10px">
+                                                <p class="black-text bold4 mb20px">
+                                                    Add a link so that people can visit your websites or blog from this page.
+                                                </p>
+                                                <input type="text" class="simple_input padding8px heightauto blue-grey lighten-5" id="PageWebsite" placeholder="Enter website">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+                                    <div class="col s12 mtb10px">
+                                        <label class="">
+                                            <input type="checkbox" id="PageWebsiteCheck" />
+                                            <span>I don't have a website</span>
+                                        </label>
+
+                                    </div>
+                                    <div class="col s12">
+
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                    <div class="screen-level">
+                        <div class="row mb0 h100per">
+                            <div class="d-flex flex_col h100per">
+                                <div class="fg1">
+                                    <div class="d-flex alignv white stickytop paddding5px12px bottomborder_ededed">
+                                        <a href="#!" class="screen_back c_black padding10px goback_screen">
+                                            <i class="fa fa-arrow-left grey-text f18px"></i>
+                                        </a>
+                                    </div>
+                                    <div class="padding10px">
+                                        <div class="white brds5px row mb0-im paddingtb10px">
+                                            <div class="col s12 c_black bold_ex f18px mt5">Add Images to This Page </div>
+                                            <div class="col s12 mtb10px">
+                                                <p class="c_black">
+                                                    Use images that represent what this Page is about, like a logo. these will appear in Search result.
+                                                </p>
+                                            </div>
+                                            <div class="col s12 padddingno">
+                                                <div class="viewprofile border_none">
+                                                    <a class="userprofilecover brds_none fileuploadbtn first_blank_html" href="#coverpicture" insert-img="profilecoverphoto" text-af="Add Cover Photo">
+
+                                                        <img alt_imgtext="Add cover photo">
+                                                        <input type="file" accept="image/*" id="PageCoverImage">
+                                                    </a>
+                                                    <a class="userprofilepicture single-pic fileuploadbtn afterbeforenone" href="#profilepicture" insert-img="profilephoto" imgpop2place="userprofile">
+
+                                                        <img alt_imgtext="Add Profile Picture">
+                                                        <input type="file" accept="image/*" id="PageLogoImage">
+                                                    </a>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mzero stickybottom paddingtb10px white">
+
+                                    <div class="col s12">
+
+                                        <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light" id="CreatePage">Done</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*<div class="screenbox ">
+                    <div class="splash_screen">
+                        <div class="row mb0 h100vh" style="background: url(../workplace_resfile/images/crarftscreenimg1.png);">
+                            <div class="col s12 right-align mtb10px">
+                                <a href="#!" class="c_black modal-close"><i class="material-icons">close</i> </a>
+                            </div>
+                            <div class="col s12 white-text">
+                                <div class="bold_ex f18px">Create Your Page</div>
+                                <div class="f17px">A Page is a space where people can publicly connect with your business personal brand or oragnisation.</div>
+
+                            </div>
+                            <div class="col s12 center-align bg_tran_black padding12pxtb bottom0 fixed">
+                                <a href="#!" class="btn blue d-block mb8px btn_smt waves-effect waves-light tg_splash_screen">Get Started</a>
+                                <a href="#proceedwithmap" class="btn white grey-text text-darken-1 d-block btn_smt waves-effect   modal-trigger padding2px mb5px">Create Page from Google Business</a>
+                                <div class="c_white f10px">
+                                    By clicking Get Started , you agree to the <a href="#!" class="yellow-text"> Grapevine pages terms</a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="screen-items">
+                        <div class="screen-level screenbox-active">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                            <a class="screen_back padding10px c_black tg_splash_screen" href="#!"><i class="fa fa-arrow-left grey-text f18px"></i></a>
+                                        </div>
+                                        <div class="col s12 grey-text text-darken-3 bold5 f23px mt5">What do you want to name this Page ?</div>
+                                        <div class="col s12 mtb10px">
+                                            <input type="text" class="simple_input" id="PageName" placeholder="Page name">
+                                            <p class="c_light_black paddingtb10px">
+                                                The Page name should be the name of your business, personal brand or  organization. You can request to change this later.
+                                            </p>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="row mzero stickybottom">
+                                        <div class="col s12">
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="screen-level">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                            <a href="#!" class="screen_back c_black goback_screen"><i class="material-icons vam">keyboard_backspace</i></a>
+                                        </div>
+
+                                        <div class="col s12 c_black bold_ex f18px mt5">What type best describes this Page ?</div>
+                                        <div class="col s12 mtb10px">
+                                            <input type="text" class="simple_input" id="PageTypes" placeholder="Search for Categories">
+                                            <p class="c_light_black">
+                                                A Page type will help people find this Page in search result.
+                                            </p>
+                                            <div>
+                                                <div class="bold c_light_black">Popular Types</div>
+                                                <div class="d-flex wrap mtb10px">
+                                                    <a class="chip brds5px bged c_light_black bold_ex" ng-click="SetPageType()" ng-repeat="x in PageType">
+                                                        {{x.FeedChannelPageType}}
+                                                    </a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                    <div class="row mzero stickybottom">
+                                        <div class="col s12">
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="screen-level">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv stickytop white paddding5px12px bottomborder_ededed">
+                                            <a href="#!" class="screen_back c_black goback_screen"><i class="material-icons vam">keyboard_backspace</i></a>
+                                        </div>
+                                        <div class="col s12 c_black bold_ex f18px mt5">What category best describes this Page ?</div>
+                                        <div class="col s12 mtb10px">
+                                            <input type="text" class="simple_input" id="PageCategories" placeholder="Search for Categories">
+                                            <p class="c_light_black">
+                                                A category will help people find this Page in search result. You can add upto 3.
+                                            </p>
+                                            <div>
+                                                <div class="bold c_light_black">Popular Categories</div>
+                                                <div class="d-flex wrap mtb10px">
+                                                    <a class="chip brds5px bged c_light_black bold_ex" ng-click="SetPageCategory()" ng-repeat="x in PageCategory">
+                                                        {{x.FeedChannelPageCategory}}
+                                                    </a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="row mzero stickybottom">
+                                        <div class="col s12">
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="screen-level">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv white stickytop paddding5px12px bottomborder_ededed">
+                                            <a href="#!" class="screen_back c_black goback_screen fg1"><i class="material-icons vam">keyboard_backspace</i></a>
+                                            <a href="#!" class="gonext_screen c_light_black f13px">Skip</a>
+                                        </div>
+                                        <div class="col s12 c_black bold_ex f18px mt5">Do you want to add an Address</div>
+                                        <div class="col s12 mtb10px">
+                                            <p class="c_black">
+                                                This helps people find and visit the location of page name
+                                            </p>
+                                            <input type="text" class="simple_input" id="PageAddress" placeholder="Enter address or city">
+                                            <p class="c_light_black">
+                                                You can add just the city and state if you don't want to publicly share an address.
+                                            </p>
+
+
+                                        </div>
+                                    </div>
+                                    <div class="row mzero stickybottom ">
+                                        <div class="col s12 mtb10px">
+                                            <label class="">
+                                                <input type="checkbox" id="PageAddressCheck" />
+                                                <span>I don't want to add an address</span>
+                                            </label>
+
+                                        </div>
+                                        <div class="col s12">
+
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="screen-level">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv stickytop paddding5px12px bottomborder_ededed">
+                                            <a href="#!" class="screen_back c_black fg1"><i class="material-icons vam goback_screen">keyboard_backspace</i></a>
+                                            <a href="#!" class="c_light_black gonext_screen f13px">Skip</a>
+                                        </div>
+                                        <div class="col s12 c_black bold_ex f18px mt5">Do you have a website for page name</div>
+                                        <div class="col s12 mtb10px">
+                                            <p class="c_black">
+                                                Add a link so that people can visit your websites or blog from this page.
+                                            </p>
+                                            <input type="text" class="simple_input" id="PageWebsite" placeholder="Enter website">
+                                        </div>
+                                    </div>
+                                    <div class="row mzero stickybottom ">
+                                        <div class="col s12 mtb10px">
+                                            <label class="">
+                                                <input type="checkbox" id="PageWebsiteCheck" />
+                                                <span>I don't have a website</span>
+                                            </label>
+
+                                        </div>
+                                        <div class="col s12">
+
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light  gonext_screen gonext_screenChange">Next</a>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <div class="screen-level">
+                            <div class="row mb0 h100per">
+                                <div class="d-flex flex_col h100per">
+                                    <div class="fg1">
+                                        <div class="d-flex alignv white stickytop paddding5px12px bottomborder_ededed">
+                                            <a href="#!" class="screen_back c_black goback_screen"><i class="material-icons vam">keyboard_backspace</i></a>
+                                        </div>
+                                        <div class="col s12 c_black bold_ex f18px mt5">Add Images to This Page </div>
+                                        <div class="col s12 mtb10px">
+                                            <p class="c_black">
+                                                Use images that represent what this Page is about, like a logo. these will appear in Search result.
+                                            </p>
+                                        </div>
+                                        <div class="col s12 padddingno">
+                                            <div class="viewprofile border_none">
+                                                <a class="userprofilecover brds_none fileuploadbtn first_blank_html" href="#coverpicture" insert-img="profilecoverphoto" text-af="Add Cover Photo">
+
+                                                    <img alt_imgtext="Add cover photo">
+                                                    <input type="file" accept="image/*" id="PageCoverImage">
+                                                </a>
+                                                <a class="userprofilepicture single-pic fileuploadbtn afterbeforenone" href="#profilepicture" insert-img="profilephoto" imgpop2place="userprofile">
+
+                                                    <img alt_imgtext="Add Profile Picture">
+                                                    <input type="file" accept="image/*" id="PageLogoImage">
+                                                </a>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mzero stickybottom ">
+
+                                        <div class="col s12">
+
+                                            <a href="#!" class="btn shadow_none brds5px d-block blue waves-effect waves-light" id="CreatePage">Done</a>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+
+    <div class="modal right-sheet white" id="proceedwithmap">
+        <div class="absolute wh100 absolute topleft0px opacity_3 zindex_minus  animation_backposfrwd animation_infinite" background-img="../workplace_resfile/images/whiteskyfood.png"></div>
+        <div class="point-flex wh100">
+            <div class="fg1 modal-content center-align">
+
+                <div class="box100px mlr_auto mb20px center-align">
+                    <img src="../workplace_resfile/images/icons/gmap.png" class="wh100 actualsize  vam">
+                </div>
+                <div class="f17px bold mb15px center-align">Your Business on Google</div>
+                <div class="f15px  mb20px center-align">We help you Create Page <br> from google map <br> &amp; <br> Keep It synched, Both Ways</div>
+
+                <a href="#createpage_withmap" class="btn modal-trigger btn_smt d-block waves-effect wave-light mb15px showhidelocatioAndType" @*onclick="loadGoogleMaps()*@>Proceed</a>
+                <a href="#!" class="btn-flat btn_smt blue-text  waves-effect wave-light mb15px modal-close"><i class="material-icons vam">arrow_back</i> <span class="mlr5px">Back </span></a>
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+    <div class="modal right-sheet white" id="createpage_withmap">
+        <a href="#!" class="box40px circle waves-effect point-flex grey-text text-darken-1  mlr8px mt8px modal-close absolute-im topleft0px z1"><i class="material-icons vam">arrow_back</i></a>
+        <div class="absolute wh100 absolute topleft0px opacity_3 zindex_minus  animation_backposfrwd animation_infinite" background-img="../workplace_resfile/images/business_backcover.png"></div>
+        <div class="point-flex wh100">
+            <div class="fg1 modal-content center-align">
+
+                <div class=" bg_tran_white brds5px mb15px padding10px center-align">
+                    <div class="box100px mlr_auto mb20px   center-align circle z-depth-1">
+                        <img src="../../workplace_resfile/images/icons/glogocircular.png" class="wh100 actualsize  vam materialboxed googlepageImage">
+                    </div>
+                    <div class="f17px bold mt20px  center-align GooglePageBusinessName">Business name</div>
+                    <div class="f15px bold mb5px center-align GooglePageBusinessType">Business Type</div>
+                    <div class="f15px center-align GooglePageBusinessAddress">Address</div>
+                </div>
+                <div class="mb15px bg_tran_white ">
+                    @*<a href="#BussinessType" class="modal-trigger waves-light-white brds5px  waves-effect border1pxinherit   center-align  d-block paddding5px12px   bold GetBussinessType"> Select Business Type</a>*@
+                    <div class="brds5px  grey-text text-darken-1 left-align d-block paddding5px12px bold ShowHideBussinessType">
+                        <div class="d-flex alignv">
+                            <div class="f12px fg1">Business Type</div>
+                            <a href="#BussinessType" class="modal-trigger box20px f15px waves-effect circle mw20px point-flex material-icons EditHideBussinessType">edit</a>
+                        </div>
+                        <div class="black-text BusinessTypeFilterValue"></div>
+
+                    </div>
+
+                </div>
+                <div class="mb15px bg_tran_white ">
+                    @*<a href="#BussinessCategory" class="modal-trigger waves-light-white brds5px  waves-effect border1pxinherit   center-align  d-block paddding5px12px   bold GetBussinessCategory"> Select Business Category</a>*@
+                    <div class="brds5px  grey-text text-darken-1 left-align d-block paddding5px12px bold ShowHideBussinessCategory">
+                        <div class="d-flex alignv">
+                            <div class="f12px fg1">Business Category</div>
+                            <a href="#BussinessCategory" class="modal-trigger box20px f15px waves-effect circle mw20px point-flex material-icons EditBussinessCategory">edit</a>
+                        </div>
+                        <div class="black-text BusinesCategoryFilterValue"></div>
+
+                    </div>
+
+                </div>
+                <div class="mb15px bg_tran_white ">
+                    @*<a href="#LocationSearchGooglePageIndep" class="modal-trigger waves-light-white brds5px  waves-effect border1pxinherit   center-align  d-block paddding5px12px   bold  LocalityShowHide"> Select City, Locality</a>*@
+                    <div class="brds5px  grey-text text-darken-1 left-align d-block paddding5px12px bold ShowHideLocation">
+                        <div class="d-flex alignv">
+                            <div class="f12px fg1">Location</div>
+                            <a href="#LocationSearchGooglePageIndep" class="modal-trigger box20px f15px waves-effect circle mw20px point-flex material-icons">edit</a>
+                        </div>
+                        <div class="black-text LocationFilterValue"></div>
+                    </div>
+
+                </div>
+                @*<div class="mb15px bg_tran_white ">
+            <div class="f12px fg1">Page Type</div>
+            <div class="bottomborder_ccc paddingtb10px">
+                <div class="select-in-box">
+                    <a href="#!" class="select-in-trigger  waves-effect waves-light black-text point-flex f15px center-align">
+                        <div class="select-in-data fg1 left-align"> Page Type </div>
+                        <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                    </a>
+                    <select class="wrap-in-element" title="">
+                        <option> Select</option>
+                    </select>
+
+                </div>
+
+            </div>
+        </div>*@
+
+                @*<a href="#BussinessCategory" class="modal-trigger bg_tran_white waves-light-white  waves-effect mb15px  paddding5px12px center-align d-block brds5px  -text bold  border1pxinherit"> Select Business Type</a>
+        <a href="#LocationSearchGooglePage" class="modal-trigger bg_tran_white  waves-light-white waves-effect mb15px  paddding5px12px center-align d-block brds5px  -text bold  border1pxinherit"> Select City, Locality</a>*@
+                <a href="#!" class="modal-trigger bg_tran_white  waves-light-white waves-effect mb15px  paddding5px12px center-align d-block brds5px  -text bold LoadMapGoogle  border1pxinherit" ng-click="OpenMapToCreatePage()"> Check on Map</a>
+                @*<a href="#MapPartial" class="modal-trigger bg_tran_white  waves-light-white waves-effect mb15px  paddding5px12px center-align d-block brds5px  -text bold LoadMapGoogle  border1pxinherit"> Check on Map</a>*@
+                <a href="#!" class="btn btn_smt brds5px d-block waves-effect waves-light-white mb15px disabled" id="CreatePageGoogle">Create Page</a>
+                <div class="mb15px bg_tran_white PreCreatePageDiv hide">
+                    <div class="black-text bold">Page Exists, Someone else has already created this page.</div>
+                    <div class="mtb8px">
+                        <a class="alignv OpenSinglePageUserAll" ng-repeat="x in SearchGrapevine._Feed_Channel_List | limitTo:1" FeedChannel_ID="{{x.FeedChannel_ID}}" participanttypeid="15">
+                            <div class="fg1 d-flex approval_sett-location mtb12px">
+                                <img src="/workplace_resfile/images/TeamType/social.png" ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}">
+                                <div class="c_black f15px bold">{{x.FeedChannelTitle}}</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div id="BussinessType" class="modal right-sheet bgfff">
+        <div class="row mb0 mh100vh">
+            <div class="d-flex alignv stickytop paddding5px12px bottomborder_ededed">
+                <a href="#!" class="screen_back c_black modal-close goback_screen"><i class="material-icons vam">keyboard_backspace</i></a>
+            </div>
+            <div class="col s12 c_black bold_ex f18px mt5">What type best describes this Page ?</div>
+            <div class="col s12 mtb10px">
+                <input type="text" class="simple_input" id="PageBusinessTypes" @*id="PageTypes"*@ placeholder="Search for Page Type">
+                <p class="c_light_black">
+                    A Page type will help people find this Page in search result.
+                </p>
+                <div>
+                    <div class="bold c_light_black">Popular Types</div>
+                    <div class="d-flex wrap mtb10px">
+                        <a class="chip brds5px bged c_light_black bold_ex" ng-click="SetPageType()" ng-repeat="x in PageType">
+                            {{x.FeedChannelPageType}}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div id="BussinessCategory" class="modal right-sheet bgfff">
+        <div class="row mb0 mh100vh">
+            <div class="d-flex alignv stickytop paddding5px12px bottomborder_ededed">
+                <a href="#!" class="goback modal-close"><i class="material-icons vam">keyboard_backspace</i></a>
+            </div>
+            <div class="col s12 c_black bold_ex f18px mt5">What category best describes this Page ?</div>
+            <div class="col s12 mtb10px">
+                <input type="text" class="simple_input" id="PageBusinessCategories" ng-model="BusinessCategory" placeholder="Search for Categories">
+                <p class="c_light_black">
+                    A category will help people find this Page in search result.
+                </p>
+                <div>
+                    <div class="bold c_light_black">Popular Categories</div>
+                    <div class="d-flex wrap mtb10px">
+                        <a class="chip brds5px bged c_light_black bold_ex" ng-click="SetBusinessCategory()" ng-repeat="x in PageCategory | filter:BusinessCategory">
+                            {{x.FeedChannelPageCategory}}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal bottom-sheet brds0px bgfff mxhight100 h100vh" id="LocationSearchGooglePageIndep">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-close"></i></a>
+                <div class="fg1">Search for Location</div>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <input type="text" id="GooglePageLocation" placeholder="Search for a neighborhood , city , region" class="borderbottom1pxed mtb8px SearchLocation_search">
+
+                    <div class="collection border_none c_light_black_a">
+                        <a class="modal-close collection-item SetGooglePageLocationIndep" ng-repeat="x in location_search" PlaceType="{{x.PlaceType}}" PlaceName="{{x.PlaceName}}" CountryID="{{x.CountryID}}" StateID="{{x.StateID}}" longitude="{{x.longitude}}" latitude="{{x.latitude}}" CityID="{{x.CityID}}" RegionID="{{x.RegionID}}" LocalityID="{{x.LocalityID}}">{{x.PlaceName}} <span class="withdot_before">{{x.PlaceType}}</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet" id="GooglePagechoosemaplocation">
+        <header class="pageheader  bottomborder_ccc bgfff">
+            <a href="#!" class="goback box50px modal-close"><i href="#!" class="fa fa-arrow-left"> </i> </a>
+            <input type="text" class="borderinput flexgrow1 border_none mzero" id="LocationAutoCompleteGooglePage" placeholder="Search">
+            @*<a href="#checkinGooglePage" class="c_light_black box35px point-flex mr8px waves-circle waves-effect modal-trigger"><i class="fa fa-search"></i></a>*@
+        </header>
+        <div class="col s12 paddingno d-none GoogleAutocompletelist">
+            <div class="mtb8px_a" id="NearByPlacesGooglePage">
+            </div>
+        </div>
+        <div class="row mb0">
+            @*<input id="my-input-searchbox" type="text" placeholder="Autocomplete Widget">*@
+            <iframe id="StaticMap" class="w100 header_height hide" name="StaticMapApi" border="0" src="/workplace_resfile/images/transparent_img.png" allowfullscreen>
+            </iframe>
+            <div class="col s12 header_height bged" id="mapPage">
+
+            </div>
+            @*<div class="col s12 bgfff d-flex align-center stickybottom paddingtb10px">
+                    <a href="#!" class="btn btn_smt mr5px fg1 waves-effect waves-light UpdateGooglePageMapLocation">Save</a>
+                    <a href="#!" class="btn silver btn_smt mr5px fg1 modal-close waves-effect">Cancel</a>
+                </div>*@
+
+        </div>
+
+    </div>
+    <div class="modal right-sheet white" id="Search_CHSRWA">
+        <header class="pageheader    mb10px white bottomborder_ccc">
+            <a href="#!" class="goback modal-close fc_inherit"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1">Society CHS-RWA</div>
+            <a href="#createpage_withmap" class="modal-trigger padding2px brds5px blue-text border1pxinherit d-flex alignv mr10px setBusinessCategoryCartPage"><span class="material-icons mauto">add</span></a>
+        </header>
+
+        <div class="row">
+            <div class="col s12">
+                <div class="searchbar flex_dir_unset brds30px mb10px  padding5pxtb  border_none grey lighten-4">
+                    <input type="text" placeholder="Search.." id="TextCHSRWA" required="">
+                    <a href="#!" class="box35px mw35px textclear circle waves-effect ml5px c_nat_black"><i class="material-icons f17px box35px point-flex">close</i></a>
+                    <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px "><i class="material-icons">search</i></a>
+                </div>
+                <div class="row mb0-im">
+                    <div class="col s12"><div class="f13px bold mb10px">Search Result</div></div>
+                    <div class="col s12" ng-repeat="x in CHSRWAList">
+                        <a href="#!" class="padding10px d-block borderbottom1pxed waves-effect waves-light-white fc_inherit fz_inherit" ng-click="SetCHSRWA()" CHSRWAID="{{x.CHSRWAID}}">{{x.SocietyRWADescription}}</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+    <!--<div id="checkinGooglePage" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close backtopost" id="jobback" onclick="GetLocation()"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Location</div>
+                <a href="#!" class="dropdown-trigger c_light_black mlr8px-im" data-target='checkplace'><i class="material-icons">edit</i></a>
+                <ul id='checkplace' class='dropdown-content w100-im mxwidth300px' style="width:100%;">
+                    <li><a href="#!" class="c_black">Suggest Edits</a></li>
+                    <li><a href="#!" class="c_black">Report Duplicates</a></li>
+                    <li><a href="#!" class="c_black">Inappropriate Content</a></li>
+                    <li><a href="#!" class="c_black">Not a Public Place</a></li>
+
+
+                </ul>
+
+            </header>
+            <div class="row">
+                <div class="col s12 bottomborder_ededed stickytop bgfff" style="top:52px">
+                    <div class="d-flex alignv">
+                        <i class="fa fa-search c_ccc f25px mr8px"></i>
+                        <input type="text" class="borderinput flexgrow1 border_none mzero" id="LocationAutoCompleteGooglePage" placeholder="Search">
+                        <a-->
+    @*href="#tagpeopleforpost"*@
+    <!--class="modal-close c_light_black mw40px center-align" onclick="GetLocation()"><i class="fa fa-chevron-right"></i></a>
+                    </div>
+
+
+                </div>
+                <div class="col s12 bged padding5pxtb">
+
+                    RECENT PLACES
+
+                </div>
+                <div class="col s12 paddingno">
+                    <div class="mtb8px_a NearByPlaces" id="NearByPlacesGooglePage">
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>-->
+
+</div>
+@*<script src="~/workplace_resfile/js/CreateGrapevinePage.js"></script>*@

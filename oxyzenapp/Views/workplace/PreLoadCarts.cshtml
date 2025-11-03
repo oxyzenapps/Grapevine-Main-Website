@@ -1,0 +1,229 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+</head>
+<body class="grey lighten-4">
+    <header class="bgyel stickytop Emainheader scrollchange_allow">
+        <div class="d-flex alignv" dompx_prop="height,font-size,padding" dompx_value="8,17,85">
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="/workplace/ShopingHomePage" class="material-icons  circle waves-effect point-flex waves-light   c_green fz_inherit wh100 point-flex">arrow_back</a>
+            <div class="flexgrow1">
+                <span class="f12px">Pre-Loaded Carts</span>
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="32" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <div class="wauto d-flex alignv fg1 fz_inherit grey-text userselect_none" dompx_prop="height" dompx_value="12">Search</div>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">search  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="modal-trigger waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">mic  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit point-flex wh100" notification_count=""> shopping_cart</i></a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block  circle waves-effect waves-light fz_inherit sidenav-trigger" data-target="ecommerce-menu"><i class="vam material-icons fz_inherit point-flex wh100">menu</i></a>
+        </div>
+        <div class="headersearchoption d-flex flex_col h100per">
+            <div dompx_prop="padding-left,padding-right,padding-bottom" dompx_value="38,38,55">
+                <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc  white roboto" dompx_prop="font-size" dompx_value="20">
+                    <a href="#!" nearfocus_class="searchproductfocus" class="c_light_black fa fa-search fz_inherit mr8px ClickValues" dompx_prop="margin-left,margin-right" dompx_value="120,120"></a>
+                    <input type="text" class="mb0-im searchproductfocus  shadow_none brds_none border_none wauto fg1 fz_inherit serchproduct_input SearchString" placeholder="Serach" dompx_prop="height" dompx_value="11" required>
+                    <a href="#!" class="c_light_black material-icons linkactive brds5px fz_inherit textclear">close</a>
+                    <div class="hideonvalid d-flex alignv">
+                        <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                        <a href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></a>
+                    </div>
+                </div>
+            </div>
+            <section class="productsearchsection d-none AllSearchResult">
+              
+            </section>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mb0 white">
+        <div class="col s12">   
+            @foreach (var cart in Model._VendorCart)
+            {
+                <div class="border-b1pxgrey">
+                    <ul class="allection">
+                        <li class="allection-item raftar">
+                            <a href="#CartDetails" class="modal-trigger GetCartTabs" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency" MinimumCartValue="@cart.MinimumCartValue" CartName="@cart.CartName" CartDescription="@cart.CartDescription"><span style="border-bottom: 1px solid blue; font-size:16px;">@cart.CartName</span></a>
+                            <span class="title ml20px black-text"></span>
+                            <a href="#!" class="notsecend-content mr10pxx"><img src="@cart.CartImage" alt="this" class="circle border1pxccc"></a>
+                        </li>
+                        <li class="allection-item">
+                            <div class="card-d-flex-in">
+                                <div class="">By @cart.Name</div>
+                                <img src="http://oxyzenhomes.com/assets/img/oxizen-logo.png" alt="this" class="circle ml-10px whb19pxx">
+                            </div>
+                        </li>
+                        <li class="allection-item newbbtn allection-item letter-s-1">
+                            @cart.Currency @cart.MinimumCartValue , @cart.Counts Items
+                            <div class="">
+                                <a href="#" class="btn-inc Processedcarts" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency">Processed Cart</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            }
+        </div>
+    </div>
+
+    <div class="modal right-sheet bgfff open" id="CartDetails" tabindex="0" style="z-index: 1009;opacity: 1; top: 10%; transform: scaleX(1) scaleY(1);">
+        <div class="modal-content padddingno">
+            <header class="pageheader  bottomborder_ccc bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1 f17px blue-text" id="Cartname"></div>
+                <a href="#!" class="mlr8px f16px waves-effect padding5px brds5px"></a>
+            </header>
+            <div class="row">
+                <div class="col s12">
+                    <div class="row m-b-0 bckg">
+                        <div class="col s12">
+                            <div class="tmani d-f-a-c">
+                                <div class="te-le">
+                                    <a href="#" class="clac f-w600ppx">Minimum Order Value</a>
+                                </div>
+                                <div class="ml10px f12px fg1">
+                                    <a href="#" class="clac f12px f-w600ppx" id="MinimumcartValues"></a>
+                                </div>
+                                <span class="mr10px">|</span>
+                                <div class="">
+                                    <a href="#" class="clac f12px f-w600ppx">Cart Now Value:</a>
+                                    <span class="f12px" id="NowCartValues"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row m-b-0">
+                        <div class="col s12">
+                            <ul class="tabs t-h-i">
+                                <li class="tab  line-hh" style="line-height: 30px;"><a href="#test5">Cart Now</a></li>
+                                <li class="tab  line-hh" style="line-height: 30px;"><a class="active" href="#test1">Add Item</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="test5" class="row pad">
+                        <div id="CartListings">
+                            <div class="col s4"><div class="img-ci-w"><img src="../Images/orange.jpg" class="circle border1pxccc" style="width:100%;height:100%;"></div></div>
+                            <div class="col s8 d-flex alignk ">
+                                <div class="f15px fg1">Bhindi</div>
+                                <a href="#" class="f15px modal-trigger f18px alin-i-c black-text"><i class="material-icons colrgray">delete </i></a>
+                            </div>
+                            <div class="col s8 d-flex alignk">
+                                <div class="f15px fg1">Bhindi</div>
+                                <div class="indecrement_control d-none mt20px" style="display: block;">
+                                    <div class="d-flex  alignv d-none" style="margin-left: 31px;margin-top: -20px;">
+                                        <a href="#!" class="decrement_btn light-green-text text-accent-2 border1pxinherit  linkactive_light waves-effect brds5px point-flex padding2px UpdateQuantity"><i class="fa fa-minus vam" style="font-size: 20px;"></i></a>
+                                        <div class="light-green-text center-align text-accent-2 screenment mlr8px bold_ex" id="ItemQuotity">1</div>
+                                        <a href="#!" class="increment_btn light-green-text text-accent-2 border1pxinherit linkactive_light waves-effect brds5px point-flex padding2px UpdateQuantity" listingid="92" stockunitvariantid="1" stockunitid="11" price="0" discount="0" netprice="0" taxes="0" totalprice="2" data-count="10"><i class="fa fa-plus vam" style="font-size: 20px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col s8 d-flex alignk">
+                                <div class="f15px fg1">500g</div>
+                                <div class="f15px">INR 3440</div>
+                            </div>
+                            <div class="row alignk ma-bb">
+                                <div class="col s6">
+                                    <div class="hhff">Total</div>
+                                </div>
+                                <div class="col s6">
+                                    <div class="text-align">INR 3440</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div id="test1" class="col s12">
+                        <div id="AllStocksItems"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+    $(document).ready(function () {
+        var WidgetID = 0;
+        $.ajax({
+            url: "/Home/crm_feed_Widget_Button",
+            type: 'Get',
+            data: { WidgetID:WidgetID},
+            async: false,
+            success: function (response) {
+                $.each(response, function (i)
+                {
+                    if (response[i].PageURL == "" || response[i].PageURL == undefined) {
+                        //$("#" + response[i].WidgetButtonID).attr("href", "");
+                        //$("#" + response[i].WidgetButtonID).attr("href", "/Main/Products?ItemVariantID=&ItemID=&TagValues=0&WidgetID=" + response[i].WidgetID + "&SortString=&DesignIDList=&fromPage=JewelleryPage&ApplyCookies=yes");
+                    } else {
+
+                        $("#" + response[i].WidgetButtonID).attr("href", "");
+                        $("#" + response[i].WidgetButtonID).attr("href", response[i].PageURL + "?FeedListCategoryID=3&StockUnitIDList=" + response[i].StockUnitIDList + "&TopicIDList=" + response[i].TopicIDList + "&TagValueIDList=" + response[i].TagIDList + "");
+                    }
+
+
+                });
+
+            }
+        });
+    });
+    //$(document).on("click", "#DirectJumpToCart", function () {
+    //    var fromPage = "JewellryHomePage"
+    //        window.location.href = "/Dashboard/AddToCart?fromPage=" + fromPage;
+    //});
+
+    //$(document).on("click", ".GetAllWishList", function () {
+    //var DesignValueList = [];
+    //var TagValueList = [];
+    //    $.ajax({
+    //        url: "/Oxyzenhome/GetAllWishList",
+    //        type: 'GET',
+    //        data: {},
+    //        async: false,
+    //        success: function (response) {
+    //            $.each(response, function (i) {
+    //                if (response[i].TagValue == "" || response[i].TagValue == undefined) { }
+    //                else {
+    //                    $("#" + response[i].TagValue).addClass("checked");
+    //                    DesignValueList.push(response[i].TagValue);
+    //                }
+    //            });
+    //        }
+    //    });
+    //    window.location.href = "/Main/Products?ItemVariantID=&ItemID=&TagValues=&SortString=&DesignIDList=" + DesignValueList + "&fromPage=JewelleryPage&ApplyCookies=yes";
+    //});
+
+
+
+</script>
+

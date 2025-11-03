@@ -1,0 +1,2144 @@
+﻿ @using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+
+@{
+    Layout = null;
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+    var UserTypeID = "";
+    var UserType = "";
+    var UserTypeName = "";
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    cookies _cookies = new cookies();
+
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @*@if (Model._Feed_Channel_List.Count > 0)
+        {
+            <title>@Model._Feed_Channel_List[0].FeedChannelTitle</title>
+        }*@
+
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+    @if (Model.loginInfo.Count > 0)
+        {
+            if (Model.loginInfo[0].GoogleApiKey != "" && Model.loginInfo[0].GoogleApiKey != null)
+            {
+                <script src="https://maps.googleapis.com/maps/api/js?key=@Model.loginInfo[0].GoogleApiKey&libraries=places&location=@Model.loginInfo[0].Latitude,@Model.loginInfo[0].Longitude&radius=1000&callback=initialize"
+                        async defer></script>
+            }
+
+        }
+    @*<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&libraries=places&location=@logininfo[0].Latitude,@logininfo[0].Longitude&radius=1000&callback=initialize"
+            async defer></script>*@
+    <style>
+        .withonshortstate i::before{
+            display:none;
+        }
+        #map .centerMarker {
+            position: absolute;
+            /*url of the marker*/
+            background: url(https://www.oxyzenhomes.com/Areas/RentalApp/images/marker.png) no-repeat;
+            /*center the marker*/
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            /*fix offset when needed*/
+            margin-left: -10px;
+            margin-top: -34px;
+            /*size of the image*/
+            height: 34px;
+            width: 35px;
+            background-size: contain;
+            cursor: pointer;
+        }
+    </style>
+
+    
+    <script>
+
+         // We need to turn off the automatic editor creation first.
+
+        //----near by places----//
+        var map1;
+        var service;
+        var infowindow;
+        //initMap();
+        function initialize() {
+            var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: pyrmont,
+                zoom: 15
+            });
+            var placestype = ""
+            var request = {
+                location: pyrmont,
+                radius: '10000',
+                //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapist|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+            };
+
+            //service = new google.maps.places.PlacesService(map);
+            //service.nearbySearch(request, callback);
+            //initAutocomplete();
+        }
+        function callback(results, status) {
+            $("#NearByPlaces").html("");
+            if (status == google.maps.places.PlacesServiceStatus.OK) {
+                for (var i = 0; i < results.length; i++) {
+                    var place = results[i];
+                    var City = place.vicinity.split(",")
+                    City = City[City.length - 1].trim();
+                    var Latitude = place.geometry.location.lat();
+                    var Longitude = place.geometry.location.lng();
+                    var place_id = place.place_id;
+                    $("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' place_id='" + place_id + "' cityname='" + City + "' PlaceName='" + place.name + "' Address='" + place.vicinity + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+                            "<img src='" + place.icon + "' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+                            "<div class='fg1 ml5px'>"+
+                                "<div class='c_black '>" + place.name + "</div>" +
+                                "<div class='c_ccc f13px'>" + place.vicinity + "</div>" +
+                                //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+                            "</div>"+
+                        "</a>")
+
+                    //createMarker(results[i]);
+                }
+            }
+        }
+        ////----near by places----//
+        //$(document).on("click", ".setNearByPlace", function () {
+        //    var Address = $(this).attr("Address");
+        //    var Longitude = $(this).attr("Longitude");
+        //    var Latitude = $(this).attr("Latitude");
+        //    var PlaceName = $(this).attr("PlaceName");
+        //    var City = $(this).attr("cityname");
+        //    var Place_ID = $(this).attr("place_id");
+        //    //Address = PlaceName + "," + Address;
+        //    $("#LocationAutoComplete").attr("Latitude", Latitude);
+        //    $("#LocationAutoComplete").attr("Longitude", Longitude);
+        //    $("#LocationAutoComplete").attr("Address", Address);
+        //    $("#LocationAutoComplete").attr("Place_ID", Place_ID);
+        //    $("#LocationAutoComplete").attr("CheckInFlag", "1");
+        //    $("#LocationAutoComplete").val(PlaceName);
+        //    $("#EventLocation").val(Address);
+        //    Address = Address.split(",");
+        //    Address = Address[Address.length - 1] + ", " + Address[Address.length - 2];
+        //    $("#CityName").html(Address);
+        //    $(".enable-valid-me").addClass("enable-valid-enable");
+        //    GetLocation();
+        //    $("#tagpeopleforpost").modal("open");
+        //})
+
+
+
+        var componentForm = {
+            street_number: 'short_name',
+            route: 'long_name',
+            locality: 'long_name',
+            administrative_area_level_1: 'short_name',
+            country: 'long_name',
+            postal_code: 'short_name'
+        };
+        var geocoder = "";
+        var map = "";
+        var placeSearch, autocomplete;
+        var Latitude = "";
+        var Longitude = "";
+
+        //var pyrmont = new google.maps.LatLng($("#Latitude").val(),$("#Longitude").val());
+        //function initAutocomplete() {
+        //    // Create the autocomplete object, restricting the search predictions to
+        //    // geographical location types.
+
+        //    map = new google.maps.Map(document.getElementById('map'), {
+        //        center: { lat: $("#Latitude").val(), lng: $("#Longitude").val() },
+        //        zoom: 13
+        //    });
+        //    // map.controls[google.maps.ControlPosition.TOP_RIGHT].push(card);
+        //    geocoder = new google.maps.Geocoder();
+        //    autocomplete = new google.maps.places.Autocomplete(
+        //        document.getElementById('LocationAutoComplete'), { types: ['establishment'] });
+
+        //    // Avoid paying for data that you don't need by restricting the set of
+        //    // place fields that are returned to just the address components.
+
+        //    autocomplete.setComponentRestrictions(
+        //            { 'country': ['IN']});
+        //    autocomplete.setFields(
+        //              ['address_components', 'geometry', 'icon', 'name']);
+        //    autocomplete.setOptions({ strictBounds: true });
+        //    //autocomplete.bindTo('bounds', map);
+        //    // When the user selects an address from the drop-down, populate the
+        //    // address fields in the form.
+        //    //autocomplete.addListener('place_changed', fillInAddress);
+        //}
+        //$(document).on("change", "#LocationAutoComplete", function () {
+        //    $("#tagpeopleforpost").modal("open");
+        //});
+        function GetLocation() {
+            geocodeAddress1(geocoder, '');
+        }
+
+        function geocodeAddress1(geocoder, resultsMap) {
+            var address = document.getElementById('LocationAutoComplete').value;
+            var cityname = address.split(",");
+            cityname = cityname[cityname.length - 1];
+            $("#CityName").html(cityname);
+            geocoder = new google.maps.Geocoder();
+            geocoder.geocode({ 'address': address }, function (results, status) {
+                if (status === 'OK') {
+                     //resultsMap.setCenter(results[0].geometry.location);
+                    //alert(results[0].geometry.location.lat());
+                    //alert(results[0].geometry.location.lng());
+                    $("#LocationAutoComplete").attr("Latitude", results[0].geometry.location.lat());
+                    $("#LocationAutoComplete").attr("Longitude", results[0].geometry.location.lng());
+                    //$("#tagpeopleforpost").modal("open");
+                    //$("#withinkm").show();
+                    if (!$("#event_create_tab_create_now").hasClass("open")) {
+                        $('#mapdiv').show();
+                        $('#mapdiv').attr("visiblity", "show");
+                    }
+
+                    map = new google.maps.Map(document.getElementById('map'), {
+                        center: { lat:  results[0].geometry.location.lat(), lng: results[0].geometry.location.lng() },
+                        zoom: 13
+                    });
+                    var marker = new google.maps.Marker({
+                        map: resultsMap,
+                        position: results[0].geometry.location
+                    });
+                    $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+              //do something onclick
+              .click(function () {
+                  var that = $(this);
+                  if (!that.data('win')) {
+                      that.data('win', new google.maps.InfoWindow({
+                          content: 'this is the center'
+                      }));
+                      that.data('win').bindTo('position', map, 'center');
+                  }
+                  that.data('win').open(map);
+              });
+                } else {
+                    //alert('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
+
+
+        //$(document).on("keyup", "#LocationAutoComplete", function () {
+        //    if ($(this).val().length > 3) {
+        //        GetPlaces($(this).val());
+        //    }
+
+        //})
+
+        //function GetPlaces(value) {
+        //    return new Promise(function (resolve, reject) {
+        //        var request = new XMLHttpRequest();
+
+        //        var method = 'GET';
+        //        var type = 'establishment'
+        //        var url = "https://maps.googleapis.com/maps/api/place/autocomplete/xml?input=" + value + "&types=" + type + "&origin=" + $("#Latitude").val() + "," + $("#Longitude").val() + "&offset=0&location=" + $("#Latitude").val() + "," + $("#Longitude").val() + "&radius=20000&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE";
+        //       // var url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&libraries=places&radius=1500&keyword=' + value + '&key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE'
+        //        //var url = 'https://maps.googleapis.com/maps/api/place/nearby/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=' + $("#Latitude").val() + ',' + $("#Longitude").val() + '&sensor=true';
+        //        //var url = 'https://maps.googleapis.com/maps/api/geocode/json?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&latlng=19.1179,72.8631&sensor=true';
+        //        var async = false;
+        //        //request.setHeader('Access-Control-Allow-Origin', '*');
+
+        //        //// Request methods you wish to allow
+        //        //request.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
+
+        //        //// Request headers you wish to allow
+        //        //request.setHeader('Access-Control-Allow-Headers', 'Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers,X-Access-Token,XKey,Authorization');
+
+        //        ////  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+        //        var proxyurl = "https://cors-anywhere.herokuapp.com/";
+        //        request.open(method, proxyurl+url, async);
+        //        request.onreadystatechange = function () {
+        //            if (request.readyState == 4) {
+        //                if (request.status == 200) {
+        //                    var data = $.parseXML(request.responseText);
+        //                    $("#NearByPlaces").html("");
+        //                    var structured_formatting = $(data).find("structured_formatting");
+        //                    var PlaceName = [];
+        //                    var Address = [];
+        //                    var distance = [];
+        //                    var place_id = [];
+        //                    $(data).find("description").each(function (i) {
+        //                        var place = $(this).text();
+        //                        var placestring = "";
+        //                        if (i % 2 == 1) {
+        //                            PlaceName.push(place);
+        //                        }
+        //                        //$.each(place, function (i) {
+        //                        //    if (i <= place.length - 3) {
+        //                        //        if (placestring == "") {
+        //                        //            placestring = place[i];
+        //                        //        }
+        //                        //        else {
+        //                        //            placestring = placestring + ", " + place[i];
+        //                        //        }
+        //                        //    }
+        //                        //});
+
+
+        //                    });
+        //                    $(data).find("place_id").each(function (i) {
+        //                        var place = $(this).text();
+        //                        var placestring = "";
+                           
+        //                            place_id.push(place);
+
+        //                    });
+        //                    $(data).find("distance_meters").each(function () {
+        //                        var place = $(this).text();
+        //                        place = parseFloat(place) / 1000;
+
+        //                        distance.push(place+" km");
+
+        //                    });
+        //                    $(data).find("description").each(function (i) {
+        //                        var place = $(this).text();
+        //                        if (i % 2 == 0) {
+        //                            Address.push(place);
+        //                        }
+
+
+
+        //                    });
+        //                    $.each(PlaceName,function (i) {
+        //                        $("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' place_id='" + place_id[i] + "' PlaceName='" + PlaceName[i] + "' Address='" + Address[i] + "' Longitude='' Latitude=''>" +
+        //                   "<img src='https://maps.gstatic.com/mapfiles/place_api/icons/lodging-71.png' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+        //                   "<div class='fg1 ml5px'>" +
+        //                       "<div class='c_black bold f17px'>" + PlaceName[i] + "</div>" +
+        //                       "<div class='c_light_black f13px'>" + Address[i] + "</div>" +
+        //                       "<div class='c_light_black f13px'> <i class='fa fa-map-signs' aria-hidden='true'></i> " + distance[i] + "</div>" +
+        //                       //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+        //                   "</div>" +
+        //               "</a>")
+        //                    })
+        //                   // var data = JSON.parse(request.responseText);
+
+        //                //    $.each(data.all, function (i) {
+        //                //        $("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' PlaceName='" + data.all[i].textContent + "' Address='' Longitude='' Latitude=''>" +
+        //                //    "<img src='' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+        //                //    "<div class='fg1 ml5px'>" +
+        //                //        "<div class='c_black '>" + data.all[i].innerHTML + "</div>" +
+
+        //                //        //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+        //                //    "</div>" +
+        //                //"</a>")
+        //                //    })
+        //                //    $.each(data.results, function (i) {
+        //                //        $("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' PlaceName='" + data.results[i].name + "' Address='" + data.results[i].vicinity + "' Longitude='" + data.results[i].geometry.location.lat + "' Latitude='" + data.results[i].geometry.location.lng + "'>" +
+        //                //    "<img src='" + data.results[i].icon + "' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+        //                //    "<div class='fg1 ml5px'>" +
+        //                //        "<div class='c_black '>" + data.results[i].name + "</div>" +
+        //                //        "<div class='c_ccc f13px'>" + data.results[i].vicinity + "</div>" +
+        //                //        //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+        //                //    "</div>" +
+        //                //"</a>")
+        //                //    })
+        //                }
+        //                else {
+        //                    reject(request.status);
+        //                }
+        //            }
+        //        };
+        //        request.send();
+        //    });
+        //};
+
+
+
+        $(document).ready(function () {
+            var count = 0;
+            if ($(".imgwithremovebtn").children().length > 0) {
+                count = 1;
+            }
+            if($("#mapdiv").attr("visiblity")=="show")
+            {
+                count = 1;
+            }
+            if ($("#ShareLinkDetail").html() != undefined) {
+                count = 1;
+            }
+            if (count == 1) {
+                $(".enable-valid-me").addClass("enable-valid-enable");
+            }
+        })
+
+
+    </script>
+</head>
+<body ng-app="Post" ng-controller="Post_Feed">
+    <div class="pageloader"></div>
+    @*<div id="map"></div>*@
+    <input type="hidden" id="user_FeedChannelID" value="@logininfo[0].FeedChannelID" />
+    <input type="hidden" id="Latitude" value="@logininfo[0].Latitude" />
+    <input type="hidden" id="Longitude" value="@logininfo[0].Longitude" />
+    <input type="hidden" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <input type="hidden" id="GoogleApiKey" value="@logininfo[0].GoogleApiKey" />
+    <div class="d-flex flex_col h100vh w100">
+        <header class="pageheader white bottomborder_ccc z1">
+            <a @*id="backtohome"*@ href="#!" id="discardpostingpostfromback" style="display:none;" class="goback white "><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 pageheadertitle" id="pageheadertitle">Post to a Group</div>
+            <a id="Post_Feed" WorkTeamID="{{WorkTeamID}}" class="padding2pxtb padding12pxlr f14px bold brds5px mlr8px-im enable-valid-me">Post</a>
+        </header>
+        <div class="fg1 overflow_auto w100">
+            <div class="row mb0-im d-flex h100per">
+                <div class="col s12 m6 paddingno mauto h100per">
+                    <div class="postactionbox d-flex flex_col wh100">
+                        <div class="d-flex  padding10px">
+                            @if (logininfo.Count > 0)
+                            {
+                                if (logininfo[0].name != "")
+                                {
+                                    <img src="@logininfo[0].image" id="PostToImg" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)" class="box40px mw40px circle  mr10px coversize">
+                                }
+                                else
+                                {
+                                    <img src="@logininfo[0].image" id="PostToImg" alt_firstleter="G" class="box40px mw40px circle mr10px coversize">
+                                }
+
+                                <div class="fg1">
+                                    <div id="PostToName" class="f18px bold6 black-text">
+                                        @logininfo[0].name
+                                    </div>
+                                    <div>
+                                        <a href="#selectmember" class="modal-trigger longdash c_5f "> <span id="TaggedMembers"></span></a>
+                                    </div>
+                                    <div>
+                                        <a class="blue lighten-5 blue-text text-darken-1 padding5pxtb bold6 border_none d-flex alignv rectbadge tooltipped
+                                           modal-trigger withdownarrow d-inline vas_i text_ellipse mxwidth300px"
+                                           data-position="bottom" @*data-tooltip="This post will be visible to members of {{FeedChannelTitle}}"*@>
+                                            <span class="d-flex alignv mauto"><i class="material-icons f18px mr5px">group</i><span>Members of {{FeedChannelTitle}} </span></span>
+                                        </a>
+                                        <a href="#postfeed_album_create" ng-if="GetAllAlbums._AlbumDetails.length>0"
+                                           class="blue lighten-5 blue-text text-darken-1 padding5pxtb bold6 border_none d-flex alignv rectbadge  modal-trigger
+                                           withdownarrow d-inline vas_i text_ellipse mxwidth300px bold AlbumPhotoPost">
+                                            <span class="d-flex alignv mauto"><i class="material-icons f18px mr5px">add</i><span>{{AlbumName}}</span></span>
+                                        </a>
+                                        <a href="#postfeed_album_create" ng-if="GetAllAlbums._AlbumDetails.length===0"
+                                           class="blue lighten-5 blue-text text-darken-1 padding5pxtb bold6 border_none d-flex alignv rectbadge
+                                            modal-trigger withdownarrow d-inline vas_i text_ellipse mxwidth300px bold AlbumPhotoPost">
+                                            <span class="d-flex alignv mauto"><i class="material-icons f18px mr5px">add</i><span>Album</span></span>
+                                        </a>
+                                        @*<a href="#postfeed_album_create"  class="rectbadge  modal-trigger withdownarrow d-inline vas_i text_ellipse mxwidth300px bold"> <i class="material-icons rectbadge-icon">add</i> AlbumName  </a>*@
+                                    </div>
+                                    <div id="groupprivacy" class="modal right-sheet">
+                                        <header class="pageheader bgfff bottomborder_ccc">
+                                            <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                                            <div class="flexgrow1">Select Privacy</div>
+
+                                        </header>
+                                        <div class="forstickybottom">
+                                            <div class="row mlr0px mb15px mt10px">
+                                                <div class="col s12">
+                                                    <div class="f15px bold6 black-text mb3px">Who can see your post ?</div>
+                                                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                                                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="f15px bold6 black-text paddinglr10px">Choose audience</div>
+                                            @if (Model._List_Crm_FeedVisiblity.Count > 0)
+                                            {
+                                                for (int i = 1; i < Model._List_Crm_FeedVisiblity.Count; i++)
+                                                {
+                                                    if (Model._List_Crm_FeedVisiblity[i].FeedVisibilityID != "0")
+                                                    {
+                                                        if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Public")
+                                                        {
+                                                            <div class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck bottomborder_ededed">
+                                                                <input type="radio" class="GroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="fa fa-globe f30px  mlr8px-im grouplistitem-fonticons"></i>*@
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                                                        <div class="c_light_black f13px">Anyone on or off Facebook</div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends")
+                                                        {
+                                                            <div class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck bottomborder_ededed">
+                                                                <input type="radio" class="GroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" checked>
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> people</i>*@
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                                                        <div class="c_light_black f13px">Your friends on facebook</div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends Except")
+                                                        {
+                                                            <a href="#friendsexcept" class="crbox paddding5px12px linkactive cr_iconleft bottomborder_ededed iconfillcheck modal-trigger">
+                                                                <input type="radio" class="GroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> people</i>*@
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility...</div>
+                                                                        <div class="c_light_black f13px">Don't show to some friends</div>
+
+                                                                    </div>
+                                                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right f15px grey-text"></i></span>
+                                                                </div>
+                                                            </a>
+                                                        }
+                                                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Specific Friends")
+                                                        {
+                                                            <a href="#specificfriends" class="crbox paddding5px12px linkactive cr_iconleft bottomborder_ededed iconfillcheck modal-trigger">
+                                                                <input type="radio" class="GroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> person</i>*@
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                                                        <div class="c_light_black f13px">Only show to some friends</div>
+
+                                                                    </div>
+                                                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right f15px grey-text"></i></span>
+                                                                </div>
+                                                            </a>
+                                                        }
+                                                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Custom List")
+                                                        {
+                                                            <a href="#customlist" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck bottomborder_ededed modal-trigger GetAllCustomList">
+                                                                <input type="radio" class="GroupPrivacyType" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" name="a">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> person</i>*@
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                                                        <div class="c_light_black f13px">Custom List</div>
+
+                                                                    </div>
+                                                                    <span href="#!" class="c_light_black"><i class="fa fa-chevron-right f15px grey-text"></i></span>
+                                                                </div>
+                                                            </a>
+                                                        }
+                                                        else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility != "Friends of Contributors" && Model._List_Crm_FeedVisiblity[i].FeedVisibility != "Contributors Only")
+                                                        {
+                                                            <div class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck bottomborder_ededed">
+                                                                <input type="radio" class="GroupPrivacyType" name="a" value="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="25" class="vam mr8px" />
+                                                                    @*<i class="material-icons f30px  mlr8px-im grouplistitem-fonticons"> lock</i>*@
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black f15px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+                                                                        <div class="c_light_black f13px">@Model._List_Crm_FeedVisiblity[i].FeedVisibility</div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                        <div class="d-flex padding10px stickybottom white alignv">
+                                            <a href="#!" class="padding8px bold4 modal-trigger center-align z-depth-1 blue white-text fg1 brds5px waves-effect bold4 d-block">Done</a>
+                                        </div>
+
+                                    </div>
+                                    <div id="friendsexcept" class="modal right-sheet">
+                                        <div class="modal-content padddingno">
+                                            <header class="pageheader bgfff bottomborder_ccc">
+                                                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                                                <div class="flexgrow1">Friends Except...</div>
+
+                                            </header>
+                                            <div class="row stickytop bgfff" style="top:53px">
+                                                <div class="col s12">
+                                                    <div class="f15px c_light_black">Who can see your post ?</div>
+                                                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                                                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                                                </div>
+                                                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                                                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                                                    <div class="filter_searchinputbar posaferpageheader fg1">
+                                                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterFriendsExcept"*@ required="">
+                                                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterFriendsExceptclear"></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="FriendsExceptList">
+                                                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror" ng-repeat="x in SearchFriends">
+                                                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" FeedChannelID="{{x.FriendFeedChannelID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="FriendsExcept" name="a">
+                                                    <div class="cr_content aligntop">
+                                                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                                                        <div class="flexgrow1">
+                                                            <div class="c_black">{{x.FeedChannelTitle}}</div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                @*@if (Model._SuggestedFriends.Count > 0)
+                                                    {
+                                                        for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+                                                        {
+                                                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror">
+                                                                <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" Fname="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" class="FriendsExcept" name="a">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+
+                                                        }
+                                                    }*@
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <div id="specificfriends" class="modal right-sheet">
+                                        <div class="modal-content padddingno">
+                                            <header class="pageheader bgfff bottomborder_ccc">
+                                                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                                                <div class="flexgrow1">Specific Friends</div>
+
+                                            </header>
+                                            <div class="row stickytop bgfff" style="top:53px">
+                                                <div class="col s12">
+                                                    <div class="f15px c_light_black">Who can see your post ?</div>
+                                                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                                                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                                                </div>
+                                                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                                                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                                                    <div class="filter_searchinputbar posaferpageheader fg1">
+                                                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterSpecificFriendsList"*@ required="">
+                                                        <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterSpecificFriendsListclear"></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="SpecificFriendsList">
+                                                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck" ng-repeat="x in SearchFriends">
+                                                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" FeedChannelID="{{x.FriendFeedChannelID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="SpecificFriends" name="a">
+                                                    <div class="cr_content aligntop">
+                                                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                                                        <div class="flexgrow1">
+                                                            <div class="c_black">{{x.FeedChannelTitle}}</div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                @*@if (Model._SuggestedFriends.Count > 0)
+                                                    {
+                                                        for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+                                                        {
+
+                                                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                                                <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" fname="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" class="SpecificFriends" name="a">
+                                                                <div class="cr_content aligntop">
+                                                                    <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+
+
+                                                        }
+                                                    }*@
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <div id="customlist" class="modal right-sheet">
+                                        <div class="modal-content padddingno">
+                                            <header class="pageheader bgfff bottomborder_ccc">
+                                                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                                                <div class="flexgrow1">Custom List...</div>
+
+                                            </header>
+                                            <div class="row stickytop bgfff" style="top:53px">
+                                                <div class="col s12">
+                                                    <div class="f15px c_light_black">Who can see your post ?</div>
+                                                    <div class="f15px c_light_black">Your post will show up in News, on your profile and in search results.</div>
+                                                    <div class="f15px c_light_black">Learn more about <a href="#!" class="c_blue">Post privacy</a>.</div>
+
+                                                </div>
+                                                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                                                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                                                    <div class="filter_searchinputbar posaferpageheader fg1">
+                                                        <input type="text" placeholder="Search" class="filter_searchinput mzero" @*id="filterFriendsExcept"*@ required="">
+                                                        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="CustomList">
+                                                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror" ng-repeat="x in CustomList">
+                                                    <input type="checkbox" ContactID="{{x.CustomListID}}" Fname="{{x.CustomListName.trim()}}" class="CustomList" name="a">
+                                                    <div class="cr_content aligntop">
+
+                                                        <div class="flexgrow1">
+                                                            <div class="c_black">{{x.CustomListName}}</div>
+
+
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                                @*@if (Model._CustomList.Count > 0)
+                                                    {
+                                                        for (int i = 0; i < Model._CustomList.Count; i++)
+                                                        {
+                                                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconerror">
+                                                                <input type="checkbox" ContactID="@Model._CustomList[i].CustomListID" Fname="@Model._CustomList[i].CustomListName.Trim()" class="CustomList" name="a">
+                                                                <div class="cr_content aligntop">
+
+                                                                    <div class="flexgrow1">
+                                                                        <div class="c_black">@Model._CustomList[i].CustomListName</div>
+
+
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+
+                                                        }
+                                                    }*@
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                    <a href="#selectmember" class="rectbadge d-inline mt5 modal-trigger opencoworker">Select Co-Workers  &nbsp; <i class="fa fa-tags"></i></a>
+
+
+                                </div>
+                            }
+
+                        </div>
+                        <div class="fg1 overflow_auto">
+                            <style>
+                                div#mapdiv {
+                                    z-index: 1003;
+                                    opacity: 1;
+                                    top: 10%;
+                                    transform: scaleX(1) scaleY(1);
+                                    max-height: 50%;
+                                    top: 0%;
+                                    padding: 0px;
+                                    margin: 0px;
+                                    width: 100%;
+                                }
+
+                                #map {
+                                    height: 200px;
+                                }
+                            </style>
+                            <div class="input-funtion-box fileupload-switch">
+                                <div class="designitems w100 overflow_auto mxh50vh">
+                                    @*<div class="filedesigntimeline row timeline_design w100 d-none">
+                                            <div class="col s12">
+                                                <input type="text" class="shadow_none border_none" placeholder="Say something about this file...">
+                                                <div class="d-flex alignv  padding15px bged relative">
+                                                    <i class="fa fa-file fa-3x mr8px c_white "></i>
+                                                    <div class="bold_ex f17px text_ellipse" id="DocFileName">file name</div>
+                                                    <a href="#!" class="absolute f23px" style="right: -4px;top: -13px;"><i class="fa fa-times-circle c_black"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>*@
+                                    <div class="polldesign row mb0 timeline_design" id="PollPartial">
+
+                                    </div>
+                                    <div class="Posthtml relative">
+                                        <a href="#hindipost_page" class="modal-trigger brds5px border2pxinherit absolute padding5px top0px right0 mt8px mr8px lineheight15px d-flex alignv grey-text point-flex bold6 f18px">अ</a>
+                                        <div contentEditable="true" id="Post_Comment" class="input_function-post enable-valid timeline_design timline_background_style" placeholder="What's on your mind?"></div>
+                                    </div>
+                                    <textarea id="description" style="display:none;" name="description" maxlength="300"></textarea>
+                                    @*@if (Model._ShareLinkRecord.website != null && Model._ShareLinkRecord.website != "")
+                                        {
+                                            <div class="row" id="ShareLinkDetail" Website="@Model._ShareLinkRecord.website" WebsiteName="@Model._ShareLinkRecord.WebsiteName" WebsiteTitle="@Model._ShareLinkRecord.Title" post_url="@Model._ShareLinkRecord.post_url" description="@Model._ShareLinkRecord.Description">
+                                                <div class="col s12 m6">
+                                                    <div class="card bgfff">
+                                                        <div class="card-content white-text padddingno">
+                                                            @if (Model._ShareLinkRecord._ShareLinkImages != null)
+                                                            {
+                                                                if (Model._ShareLinkRecord._ShareLinkImages.Count > 0)
+                                                                {
+                                                                    <img src="@Model._ShareLinkRecord._ShareLinkImages[0].Images" height="140" class="w100 vam coversize" id="ImageLink">
+                                                                }
+                                                            }
+
+
+                                                        </div>
+                                                        <div class="card-action bged padding10px">
+                                                            <div class="c_light_black f13px">@Model._ShareLinkRecord.WebsiteName</div>
+                                                            <div class="c_black bold_ex">@Model._ShareLinkRecord.Title</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }*@
+
+                                    <div class="row" id="mapdiv" style="display:none;">
+                                        <div class="col s12">
+                                            <div class="card relative">
+                                                <div class="card-image waves-effect waves-block waves-light">
+                                                    <div id="map"></div>
+                                                </div>
+                                                <div class="card-content padding5px">
+                                                    <div class="d-flex alignv">
+                                                        <img src="" height="40" width="40" class="circle border1pxf1 vam mr8px">
+                                                        <div>
+                                                            <div class="c_black" id="CityName">Bareilly</div>
+                                                            <div class="c_ccc f15px">city</div>
+                                                            <div class="c_ccc f15px">19,39,493 visits</div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <a href="#!" class="cornerright   f25px c_black" onclick="$('#mapdiv').hide();$('#mapdiv').attr('visiblity', 'hide');"><i class="fa fa-times-circle"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="uploadimages imgwithremovebtn imgaspopseries" id="FilesBeforePost" insert-img="postimages">
+                                        @*<a class="postdoc" tgclass="imgaspop" ng-repeat="x in TempFileOfUser"><img ng-src="{{x.FileLink}}" class="PostPhoto">
+                                            <a href="#!" class="removemeimg deletetempfilebyid" TempfileID="{{x.TempfileID}}"><i class="fa fa-times"></i></a></a>*@
+                                        @*@if (Model.FileLink != null)
+                                            {
+                                                if (Model.FileLink.Count > 0)
+                                                {
+                                                    for (int i = 0; i < Model.FileLink.Count; i++)
+                                                    {
+                                                        <a class="postdoc" tgclass="imgaspop">
+                                                            <img src="@Model.FileLink[i].FileLink" class="PostPhoto" FileSize="@Model.FileLink[i].FileSize">
+                                                            <span class="removemeimg deletetempfilebyid" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                        </a>
+                                                    }
+                                                }
+
+                                            }*@
+                                        @Html.Partial("_TempFilesToPost", Model)
+
+                                    </div>
+                                </div>
+                                <div class="text_ui_box text_ui_box_collapse alignv fixed-im bottomright10px-im paddingbottom52-im mb10px hide">
+                                    <div class="backstyle_header border_none padding8px">
+                                        <div class="bottomborder_ccc d-flex alingv padding2pxtb w100">
+                                            <div class="backstyle_header_title f15px mt5">
+                                                Choose Backgorund
+                                            </div>
+                                            <a href="#!" class="container_trigger ml8px c_black box35px mw35px waves-circle waves-effect point-flex"><i class="material-icons f23px">close</i></a>
+                                        </div>
+                                    </div>
+                                    <a href="#!" class="text_ui_toggle"></a>
+                                    <div class="background_ui_design moxibox">
+                                        <div class="backstyle_title">New</div>
+                                        <a href="#!" class="default_backstyle m4px"></a>
+                                        @if (Model._BackGroundImages.Count > 0)
+                                        {
+                                            for (int i = 0; i < Model._BackGroundImages.Count; i++)
+                                            {
+                                                <a href="#!" class="m4px" background_style="@Model._BackGroundImages[i].BgImage" font-color="@Model._BackGroundImages[i].FontColorCode"><img src="@Model._BackGroundImages[i].ThumbNail" alticonimg="picture"></a>
+                                            }
+
+                                        }
+                                        @*<a href="#!" class="" background_style="~/workplace_resfile/images/Blue.jpg" font-color="#fff"><img src="~/workplace_resfile/images/Blue.jpg" alticonimg="picture"></a>
+                                            <a href="#!" class="" background_style="~/workplace_resfile/images/Pink.jpg" font-color="#000"><img src="~/workplace_resfile/images/Pink.jpg" alticonimg="picture"></a>*@
+                                    </div>
+                                    <div class="background_ui_design">
+                                        <div class="backstyle_title">More</div>
+                                        @if (Model._BackGroundImages.Count > 0)
+                                        {
+                                            for (int i = 0; i < Model._BackGroundImages.Count; i++)
+                                            {
+                                                if (Model._BackGroundImages[i].IsRecent != "1")
+                                                {
+                                                    <a href="#!" class="m4px" background_style="@Model._BackGroundImages[i].BgImage" font-color="@Model._BackGroundImages[i].FontColorCode"><img src="@Model._BackGroundImages[i].BgImage" alticonimg="picture"></a>
+                                                }
+
+                                            }
+
+                                        }
+                                    </div>
+                                    <div class="z-depth-2 brds5px">
+                                        <a href="#!" class="point-flex textui_container container_trigger z-depth-0"><i class="material-icons">apps</i></a>
+                                    </div>
+                                </div>
+                                <a href="#!" class="exploreoption top0px mzero" tgclass="exploresibbling">
+                                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                </a>
+                                <ul class="expsibling slideup_gesture_post bgfff w100 mt5 z12 mb0-im">
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <div class="fileuploadbtn CameraDisabled imgiconlistLink d-flex alignv" sourceid="2">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/picture.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align">Photo/Video </span>
+                                            <input type="file" uploadimgid="postimages" accept="image/*,video/*" id="getPicTabImagefile" multiple>
+                                        </div>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#!" class="d-flex alignv black-text OpenEditor">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/htmlimage.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align">HTML</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#!" sourceid="1" camera_access="postphoto" class="CameraDisabled d-flex alignv black-text">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/camera.png" class="w100 mauto">
+                                            </div>@*<input type="file" accept="capture/*" id="getPicTabCameraFile" />*@
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align">Camera</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#tagpeopleforpost" class="modal-trigger d-flex alignv black-text GetAllFriends">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/tag.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align">Tag People</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#feelingactivity" class="modal-trigger d-flex alignv black-text GetAllFriends">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/emoji/smileemj.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align">Feeling/Activity</span>
+                                        </a>
+                                    </li>
+                                    @*<li><a href="#!"> <img src="~/workplace_resfile/images/icons/video.png"> <span class="lble">Go Live</span> </a></li>*@
+                                    <li class="bordertop_ccc padding10px">
+                                        <a href="#checkin" type="checkinpost" class="modal-trigger d-flex alignv black-text GetAllFriends">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/placeholder.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Check In </span>
+                                        </a>
+                                    </li>
+                                    @*<li> <a href="#!"><img src="~/workplace_resfile/images/icons/giffile.png"> <span class="lble">Gif </span> </a></li>*@
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#!" class="d-flex alignv black-text poll_call_click">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/polling.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Poll</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#!" class="d-flex alignv black-text CreateEventPartial OpenURL" url="/Grapevine/ActivityPage.html">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/eventicon.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Event</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#!" class="d-flex alignv black-text GetAllDraftPosts">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/savedraft.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Draft</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px ReviewPostsShowHide hide">
+                                        <a href="#!" class="d-flex alignv black-text GetAllReviewPosts">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/savedraft.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Review</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a class="d-flex alignv black-text fileuploadbtn" sourceid="2" design_call="filedesigntimeline">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/linkfile.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> File/Audio</span>
+                                            <input type="file" accept="application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,audio/*,audio/mpeg" id="getPicTabDocfile">
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#gifstore" class="modal-trigger d-flex alignv black-text">
+                                            <div class="box25px d-flex alignv mauto"><img src="~/workplace_resfile/images/icons/giffile.png" class="w100 mauto"></div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> GIF</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px">
+                                        <a href="#livestreamview" class="modal-trigger d-flex alignv black-text">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/livestreamicon.svg" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> Post URL/Link</span>
+                                        </a>
+                                    </li>
+                                    <li class="fg1 bordertop_ccc padding10px more_details_section hide">
+                                        <a href="#!" class="modal-trigger d-flex alignv black-text">
+                                            <div class="box25px d-flex alignv mauto">
+                                                <img src="~/workplace_resfile/images/icons/view_more_details_icon.png" class="w100 mauto">
+                                            </div>
+                                            <span class="lble grey-text text-darken-2 bold6 ml10px fg1 left-align"> </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet white" id="hindipost_page">
+        <header class="pageheader white w100 borderbottom1pxed mb10px">
+            <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+            <div class="d-flex alignv w100">
+                <div class="text_ellipse1lines bold fg1">Back</div>
+                <a href="#!" class="black-text f15px bold6 mr10px">SAVE</a>
+            </div>
+        </header>
+        <div class="forstickybottom">
+            <div class="padding10px">
+                <textarea placeholder="Type in English to see Hindi suggesations. 'aap' -> 'आप'" class="border_none wh100 outline_none f15px" rows="30"></textarea>
+            </div>
+        </div>
+        <div class="d-flex padding10px stickybottom white alignv">
+            <div class="d-flex alignv overflow_auto w100-im scrollbaroff">
+                <div class="fg1 center-align">
+                    <div class="cr_toggle overflow_hidden">
+                        <input type="radio" class="cr_input" name="hindiposttab" checked="checked">
+                        <div class="cr_default padding5px10px white grey-text text-darken-2 border1pxinherit"><div class="fg1 whitespace_nowrap bold5 grey-text text-darken-4">English</div></div>
+                        <div class="cr_active padding5px10px blue blue-text border1pxinherit"><div class="d-flex alignv upwardeffect white-text"><div class="fg1 whitespace_nowrap bold5 white-text">English</div></div></div>
+                    </div>
+                </div>
+                <div class="fg1 center-align">
+                    <div class="cr_toggle overflow_hidden">
+                        <input type="radio" class="cr_input" name="hindiposttab">
+                        <div class="cr_default padding5px10px white grey-text text-darken-2 border1pxinherit"><div class="fg1 whitespace_nowrap bold5 grey-text text-darken-4">A to अ</div></div>
+                        <div class="cr_active padding5px10px blue blue-text border1pxinherit"><div class="d-flex alignv upwardeffect white-text"><div class="fg1 whitespace_nowrap bold5 white-text">A to अ</div></div></div>
+                    </div>
+                </div>
+                <div class="fg1 center-align">
+                    <div class="cr_toggle overflow_hidden">
+                        <input type="radio" class="cr_input" name="hindiposttab">
+                        <div class="cr_default padding5px10px white grey-text text-darken-2 border1pxinherit"><div class="fg1 whitespace_nowrap bold5 grey-text text-darken-4">हिन्दी</div></div>
+                        <div class="cr_active padding5px10px blue blue-text border1pxinherit"><div class="d-flex alignv upwardeffect white-text"><div class="fg1 whitespace_nowrap bold5 white-text">हिन्दी</div></div></div>
+                    </div>
+                </div>
+                <a href="#languagehindipost_page" class="modal-trigger padding5px grey-text text-darken-1 d-flex alignv"><span class="material-icons-outlined mauto">language</span></a>
+            </div>
+        </div>
+    </div>
+    <div class="modal center-sheet mwfc" id="languagehindipost_page">
+        <div class="modal-content paddingno">
+            <div class="bottomborder_ccc padding15px f18px">Select Language</div>
+            <div class="d-block alignv w100 padding10px">
+                <div class="cr_toggle grey-text text-darken-2 waves-effect waves-light padding5px10px d-flex alignv w100">
+                    <input type="radio" class="cr_input goback modal-close" name="languagehindiposttab">
+                    <div class="fg1 f15px alignv_s black-text bold">हिन्दी</div>
+                    <div class="cr_default">
+                        <div class="d-flex alignv fg1">
+                            <i class="fa fa-circle-o vam grey-text lighten-4 f20px"></i>
+                        </div>
+                    </div>
+                    <div class="cr_active">
+                        <div class="d-flex alignv fg1">
+                            <i class="fa fa-dot-circle-o vam point-flex blue-text f20px"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="selectmember" class="modal bottom-sheet mxhight100 right-sheet height100 bgfff">
+        <div class="grow1 modal-header border_none">
+            <a href="#!" class="modal-close"><i class="fa  fa-chevron-left"></i></a>
+
+        </div>
+        <div class="grouplist selectable  mrzero-im grouplist_font-icon-multicolor paddding_a12px15px bordertope1_a">
+            <a href="#!" class="grouplistitem addtagmember" ng-repeat="x in GetGroupMembersAdmin._GroupAdminMembers" contactid="{{x.MemberID}}" ContactName="{{x.full_name}}">
+                <img ng-src="{{x.ProfilePic}}" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" class="grouplistitem-fonticons">
+
+                <span class="flexgrow1">{{x.full_name.trim()}}</span>
+                <i class="fa fa-tag c_lightgreen f25px" aria-hidden="true"></i>
+
+            </a>
+            @*@if (Model._GroupDetails._GroupAdminMembers.Count > 0)
+                {
+                    for (int i = 0; i < Model._GroupDetails._GroupAdminMembers.Count; i++)
+                    {
+                        <a href="#!" class="grouplistitem addtagmember" contactid="@Model._GroupDetails._GroupAdminMembers[i].MemberID" ContactName="@Model._GroupDetails._GroupAdminMembers[i].full_name">
+                            <img src="@Model._GroupDetails._GroupAdminMembers[i].ProfilePic" class="grouplistitem-fonticons">
+
+                            <span class="flexgrow1">@Model._GroupDetails._GroupAdminMembers[i].full_name</span>
+                            <i class="fa fa-tag c_lightgreen f25px" aria-hidden="true"></i>
+
+                        </a>
+                    }
+
+                }*@
+        </div>
+    </div>
+
+
+    <div id="tagpeopleforpost" class="modal bottom-sheet mxhight100 right-sheet height100 bgfff ">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a class="goback modal-close backtopost"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1"> Tag People</div>
+                <a href="#!" class="f17px waves-effect c_light_black mr8px underline modal-close backtopost">Next</a>
+            </header>
+
+
+            <div class="row">
+                <div class="col s12 bottomborder_ededed stickytop bgfff" style="top:52px">
+                    <div class="d-flex alignv">
+                        <i class="fa fa-search c_ccc f25px mr8px"></i>
+                        <input type="text" class="borderinput flexgrow1 border_none mzero" ng-model="txtTaggedMembers" placeholder="Search">
+                        <a @*href="#tagpeopleforpost"*@ class="c_light_black mw40px center-align contributorPrivacy"><i class="fa fa-search"></i></a>
+                    </div>
+
+
+                </div>
+                <div class="col s12 paddingno bgfff mt5">
+
+                    <div class="slideritem col s12 mt5" id="TaggedWorkteamMembers">
+
+                    </div>
+                </div>
+                <div class="col s12 paddingno bgfff mt5">
+
+                    <div class="crbox" ng-repeat="x in SearchFriends | filter:txtTaggedMembers">
+                        <input type="checkbox" class="WorkTeamMembers" PageNo="{{x.PageNo}}" ContactID="{{x.FeedChannelParticipantGroupID}}" Profile_Pic="{{x.FeedChannelLogo}}" Profile_Name="{{x.FeedChannelTitle.trim()}}">
+                        <div class="cr_content">
+                            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="35" width="35" class="vam mr8px circle">
+                            <span class="flexgrow1 black-text">{{x.FeedChannelTitle.trim()}}</span>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+    </div>
+
+    <div class="modal right-sheet bgfff" id="feelingactivity">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 ">How Are You Feelings?</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12 no-padding stkafertprimaryafter" style="top:52px;">
+                    <ul class="tabs ">
+                        <li class="tab col s3"><a class="active UserEmotion" href="#feeling">FEELINGS</a></li>
+                        <li class="tab col s3"><a href="#activities" class="UserEmotion">ACTIVITIES</a></li>
+
+                    </ul>
+                </div>
+                <div id="feeling">
+                    <div class="row">
+                        <div class="col s12 no-padding stkafertprimaryafter bgfff" style="top:101px;">
+                            <div class="col s12 bottomborder_ededed">
+                                <div class="d-flex alignv">
+                                    <i class="fa fa-search c_ccc f25px mr8px"></i>
+                                    <input type="text" class="borderinput flexgrow1 border_none mzero" placeholder="Search">
+                                </div>
+
+                            </div>
+                            <div class="col s12 bottomborder_ededed ">
+                                <div class="d-flex alignv padding12pxtb UserFeeling">
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col s12 no-padding">
+                            <div class="col s6 bottomborder_ededed borderrightodd_div linkactive_all" ng-repeat="x in GetFeedTagType" ng-if="x.FeedTagTypeID==='1'">
+                                <div TagIcon="{{x.TagValueIconPath}}" TagValue="{{x.Tagvalue}}" TagTypeID="{{x.FeedTagTypeID}}" TagValueID="{{x.FeedTagTypeValueID}}" class="d-flex alignv padding12pxtb setUserFeeling">
+
+                                    <img ng-src="{{x.TagValueIconPath}}" alt_firsleter="{{x.Tagvalue.trim().substring(0,1)}}" height="30" width="30" class="vam mr8px">
+                                    <div class="c_black fg1"> {{x.Tagvalue}}</div>
+
+                                </div>
+
+                            </div>
+                            @*@if (Model._FeedTagType.Count > 0)
+                                {
+                                    for (int i = 0; i < Model._FeedTagType.Count; i++)
+                                    {
+                                        if (Model._FeedTagType[i].FeedTagTypeID == "1")
+                                        {
+                                            <div class="col s6 bottomborder_ededed borderrightodd_div linkactive_all">
+                                                <div TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValue="@Model._FeedTagType[i].Tagvalue" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb setUserFeeling">
+                                                    <img src="@Model._FeedTagType[i].TagValueIconPath" height="30" width="30" class="vam mr8px">
+                                                    <div class="c_black fg1"> @Model._FeedTagType[i].Tagvalue</div>
+
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    }
+                                }*@
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+                <div id="activities" class="">
+                    <div class="row">
+                        <div class="col s12 no-padding stkafertprimaryafter bgfff" style="top:101px;">
+                            <div class="col s12 bottomborder_ededed">
+                                <div class="d-flex alignv">
+                                    <i class="fa fa-search c_ccc f25px mr8px"></i>
+                                    <input type="text" class="borderinput flexgrow1 border_none mzero" placeholder="Search">
+                                </div>
+
+                            </div>
+                            <div class="col s12 bottomborder_ededed ">
+                                <div class="d-flex alignv padding12pxtb UserFeeling">
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        @*<div class="col s12 no-padding borderrightodd_div linkactive_all padding12px_a">
+                                @if (Model._FeedTagType.Count > 0)
+                                {
+                                    for (int i = 0; i < Model._FeedTagType.Count; i++)
+                                    {
+                                        if (Model._FeedTagType[i].FeedTagTypeID == "2")
+                                        {
+
+                                            <div class="col s6 bottomborder_ededed  name padddingno">
+                                                <a href="#selectactivity" TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagValue="@Model._FeedTagType[i].Tagvalue" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb setUserFeeling modal-trigger">
+                                                    <img src="@Model._FeedTagType[i].TagValueIconPath" height="30" width="30" class="vam mr8px">
+                                                    <div class="c_black fg1"> @Model._FeedTagType[i].Tagvalue</div>
+
+                                                </a>
+
+                                            </div>
+                                        }
+
+                                    }
+                                }
+
+                            </div>*@
+
+                        <div class="col s12 no-padding borderrightodd_div linkactive_all">
+                            <div class="col s6 bottomborder_ededed " ng-repeat="x in GetFeedTagType" ng-if="x.FeedTagTypeID==='2'">
+                                <div TagIcon="{{x.TagValueIconPath}}" TagValue="{{x.Tagvalue}}" TagTypeID="{{x.FeedTagTypeID}}" TagValueID="{{x.FeedTagTypeValueID}}" class="d-flex alignv padding12pxtb setUserFeeling">
+                                    <a href="#selectactivity" TagIcon="{{x.TagValueIconPath}}" TagValue="{{x.Tagvalue}}" TagTypeID="{{x.FeedTagTypeID}}" TagValueID="{{x.FeedTagTypeValueID}}" class="d-flex alignv padding12pxtb setUserActivity modal-trigger">
+                                        <img ng-src="{{x.TagValueIconPath}}" alt_firsleter="{{x.Tagvalue.trim().substring(0,1)}}" height="30" width="30" class="vam mr8px">
+                                        <div class="c_black fg1"> {{x.Tagvalue}}</div>
+                                    </a>
+                                </div>
+
+                            </div>
+                            @*@if (Model._FeedTagType.Count > 0)
+                                {
+                                    for (int i = 0; i < Model._FeedTagType.Count; i++)
+                                    {
+                                        if (Model._FeedTagType[i].FeedTagTypeID == "2")
+                                        {
+
+                                            <div class="col s6 bottomborder_ededed ">
+                                                <div TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagValue="@Model._FeedTagType[i].Tagvalue" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb">
+                                                    <a href="#selectactivity" TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagValue="@Model._FeedTagType[i].Tagvalue" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb setUserActivity modal-trigger">
+                                                        <img src="@Model._FeedTagType[i].TagValueIconPath" height="30" width="30" class="vam mr8px">
+                                                        <div class="c_black fg1"> @Model._FeedTagType[i].Tagvalue</div>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    }
+                                }*@
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+    <div class="modal right-sheet bgfff" id="selectactivity">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 Activity">{{TagValue}}</div>
+
+            </header>
+            <div class="row">
+                <div class="col s12 bottomborder_ededed">
+                    <div class="d-flex alignv">
+                        <i class="fa fa-search c_ccc f25px mr8px"></i>
+                        <input type="text" class="borderinput flexgrow1 border_none mzero" placeholder="Search">
+                    </div>
+
+                </div>
+
+                <div class="col s12 no-padding borderrightodd_div linkactive_all">
+                    <div class="col s6 bottomborder_ededed " ng-repeat="x in GetFeedTagTypeOnParentID">
+                        <div TagIcon="{{x.TagValueIconPath}}" TagValue="{{x.Tagvalue}}" TagTypeID="{{x.FeedTagTypeID}}" TagValueID="{{x.FeedTagTypeValueID}}" class="d-flex alignv padding12pxtb setUserFeeling">
+                            <a href="#!" TagIcon="{{x.TagValueIconPath}}" TagValue="{{x.Tagvalue}}" TagTypeID="{{x.FeedTagTypeID}}" TagValueID="{{x.FeedTagTypeValueID}}" class="d-flex alignv padding12pxtb setUserFeeling goback modal-close">
+                                <img ng-src="{{x.TagValueIconPath}}" alt_firsleter="{{x.Tagvalue.trim().substring(0,1)}}" height="30" width="30" class="vam mr8px">
+                                <div class="c_black fg1"> {{x.Tagvalue}}</div>
+                            </a>
+                        </div>
+
+                    </div>
+                    @*@if (Model._FeedTagType.Count > 0)
+                        {
+                            for (int i = 0; i < Model._FeedTagType.Count; i++)
+                            {
+                                if (Model._FeedTagType[i].FeedTagTypeID == "2" && Model._FeedTagType[i].FeedTagTypeParentValueID!="0")
+                                {
+
+                                    <div class="col s6 bottomborder_ededed ">
+                                        <div TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagValue="@Model._FeedTagType[i].Tagvalue" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb setUserFeeling">
+                                            <a href="#selectactivity" TagIcon="@Model._FeedTagType[i].TagValueIconPath" TagValue="@Model._FeedTagType[i].Tagvalue" TagTypeID="@Model._FeedTagType[i].FeedTagTypeID" TagValueID="@Model._FeedTagType[i].FeedTagTypeValueID" class="d-flex alignv padding12pxtb setUserFeeling modal-trigger">
+                                                <img src="@Model._FeedTagType[i].TagValueIconPath" height="30" width="30" class="vam mr8px">
+                                                <div class="c_black fg1"> @Model._FeedTagType[i].Tagvalue</div>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                }
+
+                            }
+                        }*@
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="livestreamview" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader mb10px bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="fg1">Post a URL or Link directly</div>
+            </header>
+            <div class="row mzero">
+                <div class="col s12">
+                    <div class="white z-depth-1 mb10px padding5px brds5px">
+                        @*photo*@   <div class="hide" dompx_prop="height,max-height" dompx_value="2,1">
+
+
+                            <img src="~/workplace_resfile/images/coverphotoitem.png" class="coversize vam wh100">
+                        </div>
+                        @*Audio*@
+                        <div class="grey lighten-3 padding10px brds20px  hide">
+                            <a class="d-flex alignv relative overflow_hidden  fg1 bg_tran_white_light brds30px padding5px fc_inherit" audio_reciever_self="https://cdn.grapevine.work/grapevine.work/280190/Bolna - Arijit Singh - 320Kbps.mp3">
+                                <div class="brds5px overflow-hidden mw50px">
+                                    <div class="relative">
+                                        <img src="/workplace_resfile/images/mp3_play_img.gif" height="50" width="50" class="brds5px mw50px vam coversize">
+                                        <div class="c_white absolute topleft0px wh100 point-flex">
+                                            <i class="fa fa-play vam songmode_icon"></i>
+
+                                        </div>
+                                    </div>
+                                    <div class="timeline_bar_self_play widthStyle  topleft0px"></div>
+                                </div>
+                                <div class="fg1 ml10px">
+                                    <div class="f15px text_ellipse1lines  ">Bolna - Arijit Singh - 320Kbps.mp3</div>
+
+                                </div>
+                            </a>
+
+
+
+                        </div>
+                        @*video*@
+                        <div class="w100 black hide point-flex" id="customanyid" video_reciever_self="https://www.youtube.com/embed/tgbNymZ7vqY" dompx_prop="height,max-height" dompx_value="2,1">
+                            @*videoSelfplay($("#customanyid"), 0);*@
+
+                            <div class="absolute bottomright0px padding10px"><div class="cr_toggle white-text box35px circle point-flex waves-effect waves-light"><input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default"><i class="material-icons vam">volume_off</i></div><div class="cr_active"><i class="material-icons vam">volume_up</i></div></div></div>
+                            <i class="fa fa-spin fa-spinner d-none white-text shadow_text_black_dark absolute fa-2x videoselfloader"></i>
+                        </div>
+                        <div class="f13px black-text borderbottom1pxed bold padding5pxtb">Post a URL or Link directly</div>
+                        <div class="d-flex alignv">
+                            <div class="searchbar paddingno fg1 wauto paddingtb10px border_none   flex_dir_unset d-flex alignv">
+                                <input type="text" placeholder="Enter URL" id="LiveStreamURL" class="border_none" required>
+                                <a href="#!" btnType="Close" class="PreviewOfLinkUrl scalezero_ani grey-text lighten-3 f15px grey circle text-darken-1 showonvalid box20px mw20px circle waves-effect mlr5px d-flex alignv justc textclear"><i class="material-icons centerlize f15px ">close</i></a>
+                            </div>
+                            @*<div class="fileuploadbtn z-depth-1 orange brds30px white-text padding5px10px d-flex alignv"><input type="file"accept="video/m3u8" ><i class="material-icons mr5px f20px">folder</i> File </div>*@
+
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="crbox cr_toggle cr_iconleft col s6">
+                            <input type="radio" FeedObjectTypeID="5" class="cr_input LinkUrl_FeedObjectTypeID" name="qw">
+                            <div class="cr_content">
+                                <span class="ml10px"> Photo     </span>
+                            </div>
+                        </div>
+
+                        <div class="crbox cr_toggle cr_iconleft col s6">
+                            <input type="radio" FeedObjectTypeID="13" class="cr_input LinkUrl_FeedObjectTypeID" name="qw">
+                            <div class="cr_content">
+                                <span class="ml10px">  Audio   </span>
+                            </div>
+                        </div>
+
+                        <div class="crbox cr_toggle cr_iconleft col s6">
+                            <input type="radio" FeedObjectTypeID="6" class="cr_input LinkUrl_FeedObjectTypeID" name="qw" checked="">
+                            <div class="cr_content">
+                                <span class="ml10px">   Video  </span>
+                            </div>
+                        </div>
+
+                        <div class="crbox cr_toggle cr_iconleft col s6">
+                            <input type="radio" FeedObjectTypeID="20" class="cr_input LinkUrl_FeedObjectTypeID" name="qw">
+                            <div class="cr_content">
+                                <span class="ml10px">    Live Stream </span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#!" btnType="Open" class="btn blue mb10px waves-effect  d-block PreviewOfLinkUrl">Preview</a>
+
+
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+
+    </div>
+    @Html.Partial("_NearByPlacePopup")
+    @*<div id="checkin" class="modal right-sheet bgfff">
+            <div class="modal-content no-padding">
+                <header class="pageheader bgfff bottomborder_ccc">
+                    <a href="#!" class="goback modal-close backtopost" onclick="GetLocation()"><i class="fa fa-arrow-left"></i></a>
+                    <div class="flexgrow1 pageheadertitle">Add Location</div>
+                    <a href="#!" class="dropdown-trigger c_light_black mlr8px-im" data-target='checkplace'><i class="material-icons">edit</i></a>
+
+
+
+
+                    <ul id='checkplace' class='dropdown-content w100-im mxwidth300px' style="width:100%;">
+                        <li><a href="#!" class="c_black">Suggest Edits</a></li>
+                        <li><a href="#!" class="c_black">Report Duplicates</a></li>
+                        <li><a href="#!" class="c_black">Inappropriate Content</a></li>
+                        <li><a href="#!" class="c_black">Not a Public Place</a></li>
+
+
+                    </ul>
+
+                </header>
+                <div class="row">
+                    <div class="col s12 bottomborder_ededed stickytop bgfff" style="top:52px">
+                        <div class="d-flex alignv">
+                            <i class="fa fa-search c_ccc f25px mr8px"></i>
+                            <input type="text" class="borderinput flexgrow1 border_none mzero" id="LocationAutoComplete"  placeholder="Search">
+                            <a href="#tagpeopleforpost" class="modal-trigger c_light_black mw40px center-align" onclick="GetLocation()"><i class="fa fa-chevron-right"></i></a>
+                       </div>
+
+
+                    </div>
+
+                    <div class="col s12 bged padding5pxtb">
+
+                        RECENT PLACES
+
+                    </div>
+                    <div class="col s12 paddingno">
+                        <div class="mtb8px_a" id="NearByPlaces">
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+
+        </div>*@
+
+
+    <div id="postfeed_album_create" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Select Album</div>
+
+            </header>
+            <a href="#postfeed_album_create_design" class="modal-trigger bold  d-flex justc alignv w100 black c_white" style="height:150px">
+                <i class="material-icons mr5px">add</i> CREATE NEW ALBUM
+
+            </a>
+            <a href="#!" ng-repeat="x in GetAllAlbums._AlbumDetails" class="modal-close mylinkside_discriton mtb5px selectAlbum" AlbumID="{{x.AlbumID}}" link_dis_title="{{x.AlbumName}}" link_dis_subtitle="{{x.pcount}} Photos" style="height:150px;">
+                <img ng-repeat="y in x._Feed_ObjectFilePath | limitTo:1" ng-src="{{y.FeedObjectFilePath}}" height="150" class="vam coversize w100">
+            </a>
+            @*<a href="#!" class="modal-close mylinkside_discriton mtb5px" link_dis_title="Album name" link_dis_subtitle="1 photo" style="height:150px">
+                    <img src="https://media.gettyimages.com/photos/bow-bridge-in-central-park-at-autumn-new-york-manhattan-photo-picture-id913657510?s=612x612" height="150" class="vam coversize w100">
+                </a>
+                <a href="#!" class="modal-close mylinkside_discriton mtb5px" link_dis_title="Album name" link_dis_subtitle="1 photo" style="height:150px">
+                    <img src="https://media.gettyimages.com/photos/bow-bridge-in-central-park-at-autumn-new-york-manhattan-photo-picture-id913657510?s=612x612" height="150" class="vam coversize w100">
+                </a>
+                <a href="#!" class="modal-close mylinkside_discriton mtb5px" link_dis_title="Album name" link_dis_subtitle="1 photo" style="height:150px">
+                    <img src="https://media.gettyimages.com/photos/bow-bridge-in-central-park-at-autumn-new-york-manhattan-photo-picture-id913657510?s=612x612" height="150" class="vam coversize w100">
+                </a>*@
+
+        </div>
+    </div>
+    <div id="postfeed_album_create_design" class="modal right-sheet bgf6">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">
+                    Create Albums
+                </div>
+                <a href="#!" class="c_light_black bold  linkactive  f18px mr8px" id="CreateAlbum">Create</a>
+            </header>
+            <div class="row bgfff mb0">
+                <div class="input-field col s12">
+                    <input type="text" id="AlbumName" placeholder="Album name">
+                </div>
+                <div class="col s12">
+                    <textarea class="materialize-textarea" id="AlbumDescription" placeholder="Add a description (optional)" style="height: 43px;"></textarea>
+                </div>
+            </div>
+            <div class="row mtb5px bgfff">
+                <div class="col s12  padddingno  c_light_black f17px bgfff borderbottom1pxed bordertop1pxed">
+                    <a href="#groupprivacy" class="paddding5px12px padding12pxtb linkactive alignv d-flex modal-trigger linkactive contributorPrivacygroup">
+                        <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                        <div class="flexgrow1">
+                            <div class="c_black">Friends</div>
+                            <div class="c_light_black f15px">Your friends on facebook</div>
+
+                        </div>
+                    </a>
+
+                    @*...../.....this show when add contributor  checked..*@
+                    <a href="#groupprivacy_checked" class="paddding5px12px padding12pxtb linkactive alignv d-flex modal-trigger linkactive hide contributorPrivacy">
+                        <img src="https://cdn.grapevine.work/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                        <div class="flexgrow1">
+                            <div class="c_black">Friends of Contributors</div>
+                            <div class="c_light_black f15px">Contributors and their freinds</div>
+
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="row mtb5px">
+                <div class="col s12  bgfff    c_light_black f17px bgfff borderbottom1pxed bordertop1pxed">
+                    <div class="switch padding12pxtb">
+                        <label class="c_light_black f17px d-flex alignv">
+                            <span class="fg1">Add Contributor</span>
+                            <input type="checkbox" id="AddContributors">
+                            <span class="lever"></span>
+
+                        </label>
+                    </div>
+                </div>
+                <div class="col s12   paddingno bgfff    c_light_black f17px bgfff borderbottom1pxed bordertop1pxed hide contributorPrivacy">
+                    <a href="#postfeed_editContributors" class="paddding5px12px padding12pxtb d-block linkactive c_light_black modal-trigger">
+                        Choose Friends
+
+                    </a>
+                </div>
+                <div class="col s12  c_light_black f13px">
+                    <div class="padding12pxtb">
+                        Add friend as contributors and they can add their own photos, text posts and more.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="postfeed_editContributors" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Edit Contributors</div>
+                <a href="#!" class="c_light_black mr8px">Create</a>
+            </header>
+            <div class="row stickytop bgfff" style="top:52px">
+
+                <div class="d-flex alignv padding12pxlr bottomborder_ccc">
+                    <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                    <div class="filter_searchinputbar posaferpageheader fg1">
+                        <input type="text" placeholder="Search" class="filter_searchinput mzero" ng-model="searchContributors" @*id="filterSpecificFriendsList"*@ required="">
+                        <a href="#!" class="fa fa-times clear_filter_searchinputbar"></a>
+                    </div>
+                </div>
+            </div>
+            <div id="SpecificFriendsList">
+                <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck" ng-repeat="x in SearchFriends | filter:searchContributors">
+                    <input type="checkbox" ContactID="{{x.FeedChannelParticipantGroupID}}" FriendFeedChannelID="{{x.FriendFeedChannelID}}" Fname="{{x.FeedChannelTitle.trim()}}" class="ContributorsFriends" name="a">
+                    <div class="cr_content aligntop">
+                        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="30" width="30" class="mlr8px-im">
+                        <div class="flexgrow1">
+                            <div class="c_black">{{x.FeedChannelTitle}}</div>
+
+
+                        </div>
+                    </div>
+                </a>
+                @*@if (Model._SuggestedFriends.Count > 0)
+                    {
+                        for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+                        {
+
+                            <a href="#!" class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+                                <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" fname="@Model._SuggestedFriends[i].FeedChannelTitle.Trim()" class="SpecificFriends" name="a">
+                                <div class="cr_content aligntop">
+                                    <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                                    <div class="flexgrow1">
+                                        <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                                    </div>
+                                </div>
+                            </a>
+
+
+                        }
+                    }*@
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+    <div id="groupprivacy_checked" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Select Privacy</div>
+
+
+            </header>
+            <div class="row">
+                <div class="col s12 bgfff onlyonetg" tgparent="">
+                    @if (Model._List_Crm_FeedVisiblity.Count > 0)
+                    {
+                        for (int i = 1; i < Model._List_Crm_FeedVisiblity.Count; i++)
+                        {
+                            if (Model._List_Crm_FeedVisiblity[i].FeedVisibilityID != "0")
+                            {
+                                if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Public")
+                                {
+                                    <a href="#!" class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType" grouptypeid="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" tgclass="fwcheck">
+                                        <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Public</div>
+                                            <div class="c_light_black f15px">Anyone on or off Facebook</div>
+
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+
+                                    </a>
+                                }
+                                else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Friends of Contributors")
+                                {
+                                    <a href="#!" class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType fwcheck" grouptypeid="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" tgclass="fwcheck">
+                                        <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Friends of Contributors</div>
+                                            <div class="c_light_black f15px">Contributors and their friends</div>
+
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+
+                                    </a>
+                                }
+                                else if (Model._List_Crm_FeedVisiblity[i].FeedVisibility == "Contributors Only")
+                                {
+                                    <a href="#!" class="d-flex alignv padding12pxtb borderbottom1pxed SelectContributorsGroupType" grouptypeid="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityID" tgclass="fwcheck">
+                                        <img src="@Model._List_Crm_FeedVisiblity[i].FeedVisibilityIcon" height="30" width="30" class="circle actualsize mr8px">
+                                        <div class="flexgrow1">
+                                            <div class="c_black">Contributors Only</div>
+                                            <div class="c_light_black f15px">Only contributors added to this album</div>
+
+                                        </div>
+                                        <span class="fa fa-chevron-unused f18px mlr8px-im c_blue"></span>
+
+                                    </a>
+                                }
+                            }
+                        }
+                    }
+
+
+
+
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="poll_cog" class="modal bottom-sheet mxhight90">
+        <div class="modal-content padding5px-im">
+            <a href="#!" class="modal-close material-icons c_light_black mt5">close</a>
+
+            <div class="grouplist mtb20px">
+                <a href="#!" class="grouplistitem">
+                    <div class="flexgrow1">
+                        Allow members to add option
+                    </div>
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="AllowMembers">
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+
+                </a>
+
+                <a href="#!" class="grouplistitem">
+                    <div class="flexgrow1">
+                        Allow people to choose multiple option
+                    </div>
+                    <div class="switch">
+                        <label>
+                            <input type="checkbox" id="AllowPeopleOption">
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+
+                </a>
+
+                <a href="#!" class="grouplistitem">
+                    <div class="flexgrow1"> Paid Poll </div>
+                    <div class="switch">
+                        <label> <input type="checkbox" id="PaidPoll"> <span class="lever"></span> </label>
+                    </div>
+                </a>
+
+
+
+
+
+
+
+            </div>
+            <div class="mb0 row">
+                <div class="input-field col s6">
+                    <select id="ActivityCurrency" class="browser-default" disabled>
+                        @if (Model._Currency.Count > 0)
+                        {
+                            for (int i = 0; i < Model._Currency.Count; i++)
+                            {
+                                if (Model._Currency[i].Symbol == "INR")
+                                {
+                                    <option value="@Model._Currency[i].Symbol" selected>@Model._Currency[i].Symbol</option>
+
+                                }
+                                else
+                                {
+                                    <option value="@Model._Currency[i].Symbol">@Model._Currency[i].Symbol</option>
+                                }
+
+                            }
+                        }
+
+                    </select>
+                    @*<input type="text" placeholder="Currency" id="ActivityCurrency">*@
+                    <label class="active">Currency</label>
+                </div>
+                <div class="input-field col s6">
+                    <input type="text" placeholder="Amount" id="ActivityAmount" disabled>
+                    <label class="active">Amount</label>
+                </div>
+                <div class="input-field col s6">
+                    <input type="text" placeholder="Select start date " id="ActivityStartDate" class="datepicker">
+                    <label class="active">Start date </label>
+                </div>
+                <div class="input-field col s6">
+                    <input type="text" placeholder="Select start  time" id="ActivityStartTime" class="timepicker">
+                    <label class="active">Start  time</label>
+                </div>
+                <div class="input-field col s6">
+                    <input type="text" placeholder="Select end date" id="ActivityEndDate" class="datepicker ">
+                    <label class="active">End date </label>
+                </div>
+                <div class="input-field col s6">
+                    <input type="text" placeholder="Select end  time" id="ActivityEndTime" class="timepicker ">
+                    <label class="active">End  time</label>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div id="event_create_tab_create_now" class="modal right-sheet lightgray">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff">
+                <a class="goback SaveEventAsDraft"><i class="fa fa-times"></i></a>
+                <div class="flexgrow1">
+                    Create Event
+                </div>
+
+            </header>
+            <div class="row mb0 forstickybottom" id="EventPartial">
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="modal right-sheet" id="CoHostsFriends">
+        <header class="pageheader bgyel  overflow-hidden">
+            <a href="#!" class="goback modal-close c_green-im"><i class="fa fa-arrow-left"></i></a>
+            <div class="flexgrow1 c_green text_ellipse ">
+                <div class="SendStatus">Select Co-Hosts... </div>
+            </div>
+
+            <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+            @*<div class="pageheader  bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                    <div class="searchbar search_friends_bar  mr8px border_none">
+
+                        <input type="text" placeholder="Search here..." class="">
+
+                    </div>
+
+
+                </div>*@
+        </header>
+        <div class="row mzero">
+            <div class="col s12 padddingno">
+
+                <div class="contactslist selectwith_img_link multiple actiondivbtn_adjheight ">
+                    <div class="padding10px bged bold bordertope1">Frequently contacted</div>
+                    <a href="#!" class="padding12px btn-small waves-effect w100 bgfff d-flex aligntop btn_smt heightauto btn_smt align-left-im brds_none">
+                        <span class="img_check">
+                            <img src="https://s3.ap-south-1.amazonaws.com/ode.oxyzen/feedChannelImages/25/Logo/image/f36106a4-4722-4698-9f15-ff1be6cb86d7.jpg" height="50" width="50" class="circle coversize vam">
+                        </span>
+                        @*<div class="fg1 ml10px lineheight24px">
+                                <div class="c_black bold f17px">Udai Goyals</div>
+                                <div class="c_light_black f15px">Available</div>
+                            </div>
+                            <span class="c_light_black mlr4px">Mobile</span>*@
+                    </a>
+                    @*<div class="padding10px bged bold bordertope1 ">Recent chats </div>*@
+
+                    @Html.Partial("_ForwardFriends")
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="noactiondivbtn fixed bottom0">
+            <a href="#!" class="actionbtn waves-effect" id="SetCohosts"><i class="material-icons">check</i></a>
+            <div class="actiondivcontent">
+                <i class="fa fa-chevron-right"></i>
+                <span id="TaggedForwardFriend">
+
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div id="postReviewdraft" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Your Drafts</div>
+                <a href="#!" class="c_black bold  mr8px modal-close c_light_black"><i class="material-icons vam">add_to_photos</i></a>
+
+            </header>
+            <div class="row mt5 bgfff">
+                <div class="col s12 paddingno linkactive_a_op">
+                    <a href="#!" class="d-flex aligntop padding12px borderbottom1pxed">
+                        <div class="box20px orange mt5 c_white mw20px mr8px circle d-flex point-center">
+                            <i class="fa fa-pencil f13px"></i>
+                        </div>
+                        <div class="fg1">
+                            <div class="c_black bold f17px">Drafts</div>
+                            <div class="c_light_black f15px">Drafts will never expire </div>
+                        </div>
+                    </a>
+                    <div class="d-flex alignv padding12px borderbottom1pxed DraftFeed" ng-repeat="x in AllFeeds._AllFeeds" SearchID="{{AllFeeds.SearchID}}" PageNo="{{AllFeeds.PageNo}}" ng-if="x.AdFeedID!=1">
+                        <a href="#!" class="d-flex alignv fg1">
+                            <img ng-src="{{y.FeedObjectFilePath}}" alticonimg="picture" ng-repeat="y in x._FeedObjectFilePath | limitTo:1" class="mw50 coversize mr8px" width="50" height="50">
+                            <img ng-src="{{x._ActivityPollDetails.ActivityImagePath}}" alticonimg="picture" ng-if="x.FeedObjectType==='Poll' || x.FeedObjectType==='Event'" class="mw50 coversize mr8px" width="50" height="50">
+                            <div class="fg1">
+                                <div class="c_black bold f17px" ng-repeat="y in x._FeedObjectFilePath | limitTo:1" ng-if="x.FeedObjectType==='Doc' || x.FeedObjectType==='Media'">{{y.FileName}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Text'">{{x.FeedText}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Location'">{{x._crm_FeedLocation.PlaceName}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Poll' || x.FeedObjectType==='Event'">{{x._ActivityPollDetails.ActivityDetails}}</div>
+
+                                <div class="c_light_black f15px">{{x.TimeOfPost}}-{{x.FeedObjectType}}@*Expires in 3days*@ </div>
+                            </div>
+                        </a>
+                        <a href="#draftpost_option" FeedID="{{x.FeedID}}" onclick='$(".OpenDraftPost").attr("FeedID", $(this).attr("FeedID")); $(".DeleteFeed").attr("FeedID", $(this).attr("FeedID"))' class="c_light_black mlr8px modal-trigger GetFeedIDForPost"><i class="material-icons vam">more_vert</i></a>
+                    </div>
+                    @*<div class="d-flex alignv padding12px borderbottom1pxed">
+                            <a href="#!" class="d-flex alignv fg1">
+                                <div class="box50px mr8px orange-text d-flex point-center border1pxccc">
+                                    <i class="material-icons">text_format</i>
+
+                                </div>
+                                <div class="fg1">
+                                    <div class="c_black bold f17px">Unpublished Drafts</div>
+                                    <div class="c_light_black f15px">Hi test </div>
+                                    <div class="c_light_black f15px">Expires in 3days </div>
+                                </div>
+                            </a>
+                            <a href="#draftpost_option" class="c_light_black mlr8px modal-trigger"><i class="material-icons vam">more_vert</i></a>
+                        </div>*@
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="postdraft" class="modal right-sheet">
+        <div class="modal-content padddingno">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Your Drafts</div>
+                <a href="#!" class="c_black bold  mr8px modal-close c_light_black"><i class="material-icons vam">add_to_photos</i></a>
+
+            </header>
+            <div class="row mt5 bgfff">
+                <div class="col s12 paddingno linkactive_a_op">
+                    <a href="#!" class="d-flex aligntop padding12px borderbottom1pxed">
+                        <div class="box20px orange mt5 c_white mw20px mr8px circle d-flex point-center">
+                            <i class="fa fa-pencil f13px"></i>
+                        </div>
+                        <div class="fg1">
+                            <div class="c_black bold f17px">Drafts</div>
+                            <div class="c_light_black f15px">Drafts will never expire </div>
+                        </div>
+                    </a>
+                    <div class="d-flex alignv padding12px borderbottom1pxed DraftFeed" ng-repeat="x in AllFeeds._AllFeeds" SearchID="{{AllFeeds.SearchID}}" PageNo="{{AllFeeds.PageNo}}" ng-if="x.AdFeedID!=1">
+                        <a href="#!" class="d-flex alignv fg1">
+                            <img ng-src="{{y.FeedObjectFilePath}}" alticonimg="picture" ng-repeat="y in x._FeedObjectFilePath" ng-if="x.FeedObjectType==='Photo'" class="mw50 coversize mr8px" width="50" height="50">
+                            <img ng-src="{{y.VideoImagePath}}" alticonimg="picture" ng-repeat="y in x._FeedObjectFilePath" ng-if="x.FeedObjectType==='Video Clip'" class="mw50 coversize mr8px" width="50" height="50">
+                            <img ng-src="{{x._ActivityPollDetails.ActivityImagePath}}" alticonimg="picture" ng-if="x.FeedObjectType==='Poll' || x.FeedObjectType==='Event'" class="mw50 coversize mr8px" width="50" height="50">
+                            <div class="fg1">
+                                <div class="c_black bold f17px" ng-repeat="y in x._FeedObjectFilePath | limitTo:1" ng-if="x.FeedObjectType==='Doc' || x.FeedObjectType==='Media'">{{y.FileName}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Text'">{{x.FeedText}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Location'">{{x._crm_FeedLocation.PlaceName}}</div>
+                                <div class="c_black bold f17px" ng-if="x.FeedObjectType==='Poll' || x.FeedObjectType==='Event'">{{x._ActivityPollDetails.ActivityDetails}}</div>
+
+                                <div class="c_light_black f15px">{{x.TimeOfPost}}-{{x.FeedObjectType}}@*Expires in 3days*@ </div>
+                            </div>
+                        </a>
+                        <a href="#draftpost_option" FeedID="{{x.FeedID}}" onclick='$(".OpenDraftPost").attr("FeedID", $(this).attr("FeedID")); $(".DeleteFeed").attr("FeedID", $(this).attr("FeedID"))' class="c_light_black mlr8px modal-trigger GetFeedIDForPost"><i class="material-icons vam">more_vert</i></a>
+                    </div>
+                    @*<div class="d-flex alignv padding12px borderbottom1pxed">
+                            <a href="#!" class="d-flex alignv fg1">
+                                <div class="box50px mr8px orange-text d-flex point-center border1pxccc">
+                                    <i class="material-icons">text_format</i>
+
+                                </div>
+                                <div class="fg1">
+                                    <div class="c_black bold f17px">Unpublished Drafts</div>
+                                    <div class="c_light_black f15px">Hi test </div>
+                                    <div class="c_light_black f15px">Expires in 3days </div>
+                                </div>
+                            </a>
+                            <a href="#draftpost_option" class="c_light_black mlr8px modal-trigger"><i class="material-icons vam">more_vert</i></a>
+                        </div>*@
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div id="draftpost_option" class="modal bottom-sheet  bgnone mxhight100 h100vh">
+        <div class="modal-content modal-close d-flex h100vh point-center fg1 wrap padddingno">
+
+            <div class="fg1 linkactive_a">
+                <a href="#!" class="padding12px d-block bgfff c_black fg1 w100 DeleteFeed">Discard Draft</a>
+                <a href="#!" class="padding12px d-block bgfff c_black fg1 w100 OpenDraftPost">Open Draft</a>
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+    @Html.Partial("_FeedPopUps")
+
+
+    <div id="discardpostingpost" class="modal bottom-sheet  bgfff mxhight90">
+        <div class="modal-content padding10px">
+            <div class="f17px c_black">Want to finish your post later ?</div>
+            <div class="f15px c_light_black mb8px">Save it as a draft or you can continue editing it.</div>
+            <div class="padding5px linkactive_a_op">
+                <a href="#!" class="d-flex f17px c_black alignv modal-close paddingtb10px" id="SaveAsDraft">
+                    <i class="fa fa-bookmark-o c_light_black vam f25px mr5px mw35px"></i>
+                    Save as draft
+                </a>
+                <a href="#!" class="d-flex f17px c_black alignv modal-close paddingtb10px DeleteFeed" id="backtohome">
+                    <i class="fa fa-trash-o c_light_black vam f25px mr5px mw35px"></i>
+                    Discard post
+                </a>
+                <a href="#!" class="d-flex f17px c_blue alignv modal-close paddingtb10px modal-close">
+                    <i class="fa fa-check c_blue vam f25px mr5px mw35px"></i>
+                    Continue editing
+                </a>
+            </div>
+
+
+
+
+        </div>
+
+    </div>
+    <div class="modal right-sheet" id="grapevine_camera"></div>
+    @Html.Partial("_FileProgressBar")
+
+    <script src="~/workplace_resfile/js/pulldownrefresh.js"></script>
+    <script src="~/workplace_resfile/js/grapevine.io.js"></script>
+    @*<script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>*@
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/dash.all.min.js"></script>
+    <script src="~/workplace_resfile/js/hls.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+    <script src="~/workplace_resfile/js/angular-filter.js"></script>
+    <script src="~/workplace_resfile/js/MapPlace.js"></script>
+    <script src="~/workplace_resfile/js/Post_Feed.js"></script>
+    @*<script src="https://cdn.ckeditor.com/4.8.0/standard/ckeditor.js"></script>*@
+    @*<script src="https://cdn.ckeditor.com/4.24.0-lts/standard/ckeditor.js"></script>*@
+    <script src="https://pagecdn.io/lib/ckeditor/4.13.0/ckeditor.js" integrity="sha256-yoULaG5POtLMfQWKvJ1pCbUSX4eM29SBpDbjkZAK6qs=" crossorigin="anonymous"></script>
+
+    <script>
+        CKEDITOR.disableAutoInline = true;
+        var editor = "";
+        $(document).on("click", ".OpenEditor", function () {
+            // We need to turn off the automatic editor creation first.
+            $("#Post_Comment").hide();
+
+            CKEDITOR.replace('description');
+            //if ($(this).val().length > 0) {
+            //    $(".enable-valid-me").addClass("enable-valid-enable");
+            //}
+            //else {
+            $(".enable-valid-me").addClass("enable-valid-enable");
+            //}
+
+            //editor = CKEDITOR.instances["description"];
+            //installKeyup(editor);
+        });
+        function installKeyup(editor) {
+            CKEDITOR.instances["description"].on("keyup", function (event) {
+                var FormatText = CKEDITOR.instances['description'].getData();
+                if (FormatText.length > 0) {
+
+                    $(".enable-valid-me").addClass("enable-valid-enable");
+
+                }
+                else {
+                    $(".enable-valid-me").removeClass("enable-valid-enable");
+                }
+            });
+        }
+
+
+    </script>
+</body>
+
+</html>

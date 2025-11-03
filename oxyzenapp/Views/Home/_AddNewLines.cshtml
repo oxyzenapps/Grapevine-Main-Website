@@ -1,0 +1,1215 @@
+﻿
+@if (@Model.Type == "GST")
+{
+    foreach (var x in Model._RateList)
+    {
+        <div class="saleheadbox selectedGstAmount" removeme>
+            <div class="row new-entry-crd-cover-sales-head-cover-data">
+                <div class="col s2">
+                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@x.AccountHeadDescription.Trim().Substring(0, 1)" />
+                </div>
+                <div class="col s10 pl-0">
+                    <div class="row">
+                        <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                            <div class="input-field mzero">
+                                <input class="simple-input  validate shadow_none valid" placeholder="Account Head" type="text" value="@x.AccountHeadDescription">
+                            </div>
+                        </div>
+                        <div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s10 offset-s2">
+                    <div class="row hk-new-entry-inp-fld-cover">
+                        <div class="hk-new-entry-inp-fld-txt">
+                            <p class="AddNewSelectedAccountGroup">Under&nbsp;<i>@x.AccountGroupDescription</i></p>
+                        </div>
+                        <div class="pos-rel">
+                            <div class="hk-new-entry-inp-fld-cover">
+                                @if (x.FormattedAmountDirection == "Cr")
+                                {
+                                    <span class="green-text hk-new-entry-inp-fld-typ f-17">@x.FormattedAmountDirection</span>
+                                }
+                                else if (x.FormattedAmountDirection == "Db")
+                                {
+                                    <span class="red-text hk-new-entry-inp-fld-typ f-17">@x.FormattedAmountDirection</span>
+                                }
+                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues NewAddedLines AddNewLineValues   Tax-@x.LineID" TaxLine="Tax-@x.LineID" type="text" value="@x.FormatAmount" lineid="@x.lineid" AmountDirection="@x.amountdirection" CountryID="@x.CountryID" StateShortCode="@x.StateShortCode" TaxCode="@x.TaxCode" TDSSection="@x.TaxSectionCode" FeedChannelStateID="@x.FeedChannelStateID" AccountHeadnumber="@x.AccountHeadnumber" Amount="@x.Amount" amountdirection="@x.amountdirection" FormattedAmount="@x.FormattedAmount" FormatAmount="@x.FormatAmount" HarmonicID="@x.HarmonicID" FormattedAmountDirection="@x.FormattedAmountDirection" AccountHeadDescription="@x.AccountHeadDescription" TDSPercentage="@x.Percentage" TotalAmountAmount="@x.TotalAmountAmount" EntityCountryID="@x.EntityCountryID" EntityStateID="@x.EntityStateID" AccountOrEntity="0" TaxForLineID="@x.LineNumber" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-10">
+                        <div class="col s12 right-align pl-0">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt right-align">
+                                    <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                </div>
+                                <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                    <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                        @if (x.FormattedAmountDirection == "Cr")
+                                        {
+                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400 "><i class="green-text"><span class="">0.00&nbsp;@x.FormattedAmountDirection</span>&nbsp;</i></p></a>
+                                        }
+                                        else if (x.FormattedAmountDirection == "Db")
+                                        {
+                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400 "><i class="red-text"><span class="">0.00&nbsp;@x.FormattedAmountDirection</span>&nbsp;</i></p></a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else if (@Model.Type == "Tds")
+{
+    foreach (var x in Model._RateList)
+    {
+        <div class="saleheadbox selectedGstAmount" removeme>
+            <div class="row new-entry-crd-cover-sales-head-cover-data">
+                <div class="col s2">
+                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@x.AccountHeadDescription.Trim().Substring(0, 1)" />
+                </div>
+                <div class="col s10 pl-0">
+                    <div class="row">
+                        <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                            <div class="input-field mzero">
+                                <input class="simple-input  validate shadow_none valid" placeholder="Account Head" type="text" value="@x.AccountHeadDescription">
+                            </div>
+                        </div>
+                        <div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col s10 offset-s2">
+                    <div class="row hk-new-entry-inp-fld-cover">
+                        <div class="hk-new-entry-inp-fld-txt">
+                            <p class="AddNewSelectedAccountGroup">Under&nbsp;<i>@x.AccountGroupDescription</i></p>
+                        </div>
+                        <div class="pos-rel">
+                            <div class="hk-new-entry-inp-fld-cover">
+                                @if (x.FormattedAmountDirection == "Cr")
+                                {
+                                    <span class="green-text hk-new-entry-inp-fld-typ f-17">@x.FormattedAmountDirection</span>
+                                }
+                                else if (x.FormattedAmountDirection == "Db")
+                                {
+                                    <span class="red-text hk-new-entry-inp-fld-typ f-17">@x.FormattedAmountDirection</span>
+                                }
+                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues NewAddedLines AddNewLineValues Tax-@x.LineID" TaxLine="Tax-@x.LineID" type="text" value="@x.FormatAmount" lineid="@x.lineid" AmountDirection="@x.amountdirection" CountryID="@x.CountryID" EntityCountryID="@x.EntityCountryID" EntityStateID="@x.EntityStateID" FeedChannelStateID="@x.FeedChannelStateID" StateShortCode="@x.StateShortCode" TDSSection="@x.TDSSection" TaxCode="@x.TaxCode" CitizenshipTypeID="@x.CitizenshipTypeID" CompanyTaxStatusID="@x.CompanyTaxStatusID" CitizenDescription="@x.CitizenDescription" TaxStatusDescription="@x.TaxStatusDescription" AccountHeadnumber="@x.AccountHeadnumber" amountdirection="@x.amountdirection" Amount="@x.Amount" TDSPercentage="@x.TDSPercentage" FormatAmount="@x.FormatAmount" FormattedAmountDirection="@x.FormattedAmountDirection" AccountOrEntity="0" TaxForLineID="@x.LineNumber" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-10">
+                        <div class="col s12 right-align pl-0">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt right-align">
+                                    <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                </div>
+                                <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                    <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                        @if (x.FormattedAmountDirection == "Cr")
+                                        {
+                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400 "><i class="green-text"><span class="">0.00&nbsp;@x.FormattedAmountDirection</span>&nbsp;</i></p></a>
+                                        }
+                                        else if (x.FormattedAmountDirection == "Db")
+                                        {
+                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400 "><i class="red-text"><span class="">0.00&nbsp;@x.FormattedAmountDirection</span>&nbsp;</i></p></a>
+                                        }
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else if (@Model.Type == "TrnsactionLines")
+{
+    if (Model._HintsList != null)
+    {
+        foreach (var tranL in Model._HintsList)
+        {
+            if (tranL.AccountOrEntity == "1")
+            {
+                <div class="saleheadbox">
+                    <div class="row align-f-center hk-ne-add-entries h-k-all-entries-snc">
+                        <div class="row mb-10">
+                            <div class="col s2">
+                                <img src="#!" id="NewEntryCustomerLogoMainHishab" height="60" width="60" class="circle actualsize border1pxf1  ReplaceImages AddNewLinesImages" alt_firstleter="" />
+                            </div>
+                            <div class="col pl-0 s4">
+                                <p class="f-600 hk-ne-sc-sh">
+                                    <a class="clr-link modal-trigger  Entityclass RemoveContactHideClass" href="#hisab-kitab-AddNew-Contact">
+                                        <span id="SaleCustomerNameRecord" class="ReplaceEntityName" AccountOrEntity="@tranL.AccountOrEntity">@tranL.SlideQuestion</span><span></span>
+                                    </a>
+                                </p>
+                            </div>
+                            <div class="col s6 right-align hisab-kitab-all-entries-icos-cover">
+                                <a href="#!" class="box30px  point-inline-flex clr-link mw35px brds5px waves-effect white" id="SaleToHishabMainPhone">
+                                    <i class="material-icons">call</i>
+                                </a>
+                                <a href="#!" class="box30px  point-inline-flex mw35px brds5px waves-effect white gotofeedsgroup" MessageType="Messages" id="SaleToHishabMainMesg">
+                                    <canvas height="25" width="25" class="vam grpv-icons grpv-msg clr-link-bg">svg</canvas>
+                                </a>
+                                @if (@tranL.PaymentDetailsRequired == "True")
+                                {
+                                    <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                                else if (@tranL.GSTDetailsRequired == "True")
+                                {
+
+                                    <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                                else if (@tranL.TDSDetailsRequired == "True")
+                                {
+                                    <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col s10 offset-s2">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt">
+                                        <p id="SaleCustomerConnectedRecord" class="ReplaceClassConnected">Connected</p>
+                                    </div>
+                                    <div class="pos-rel">
+                                        <div class="hk-new-entry-inp-fld-cover">
+                                            @if (@tranL.AmountDirection == "-1")
+                                            {
+                                                <span class="green-text f-17 hk-new-entry-inp-fld-typ" id="SaleCustomerTypeRecord">@tranL.Direction</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="red-text f-17 hk-new-entry-inp-fld-typ" id="SaleCustomerTypeRecord">@tranL.Direction</span>
+                                            }
+                                            @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                            {
+                                                <input class="hk-new-entry-inp-fld right-align f-17 GetCurrentValues checkTextBoxValues GetOpenTransactions  ReplaceClassAmount AddNewLineValues  Tax-@tranL.LineID TaxLineAdd" TaxLineStatus="Yes" TaxLine="Tax-@tranL.LineID" contactaddressid="" type="text" id="SaleCustomerTypeAmountRecord" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" />
+                                            }
+                                            else
+                                            {
+                                                <input class="hk-new-entry-inp-fld right-align f-17 GetCurrentValues checkTextBoxValues GetOpenTransactions ReplaceClassAmount  AddNewLineValues  Tax-@tranL.LineID" TaxLineStatus="No" TaxLine="Tax-@tranL.LineID" contactaddressid="" type="text" id="SaleCustomerTypeAmountRecord" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" />
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-10">
+                                    <div class="col s12 right-align pl-0">
+                                        <div class="row hk-new-entry-inp-fld-cover">
+                                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                            </div>
+                                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                    @if (@tranL.AmountDirection == "-1")
+                                                    {
+                                                        if (@tranL.FormattedClosingBalance == "0.00")
+                                                        {
+                                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="green-text" d="SaleCustomerPreviousBalanceRecord">₹ @tranL.FormattedClosingBalance&nbsp;@tranL.Direction</span></i></p></a>
+                                                        }
+                                                        else
+                                                        {
+
+                                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="green-text" d="SaleCustomerPreviousBalanceRecord">@tranL.FormattedClosingBalance</span></i></p></a>
+                                                        }
+
+                                                    }
+                                                    else
+                                                    {
+                                                        if (@tranL.FormattedClosingBalance == "0.00")
+                                                        {
+                                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="red-text" d="SaleCustomerPreviousBalanceRecord">₹ @tranL.FormattedClosingBalance&nbsp;@tranL.Direction</span></i></p></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="red-text" d="SaleCustomerPreviousBalanceRecord">@tranL.FormattedClosingBalance</span></i></p></a>
+                                                        }
+
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                if (@tranL.LineID == "1")
+                {
+                    <div class="saleheadbox">
+                        <div class="row">
+                            <div class="col s2">
+                                @if (@tranL.AccountHeadDescription == null || @tranL.AccountHeadDescription == "")
+                                {
+                                    <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                                }
+                                else
+                                {
+                                    <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@tranL.AccountHeadDescription.Trim().Substring(0, 1)" />
+                                }
+                            </div>
+                            <div class="col pl-0 s10">
+                                <div class="row">
+                                    <div class="col s12 hk-new-entry-sd-input pt-10">
+                                        <div class="input-field mzero">
+                                            <input class="simple-input  validate shadow_none valid AddActiveClass  GetNewACHeads" placeholder="Sales Head" type="text" data-list-target="saleshead-@tranL.LineID" id="SaleCustomerSaleHeadRecord" accountheadnumber="@tranL.AccountHeadNumber" defaultgroupnumber="@tranL.DefaultGroupNumber" value="@tranL.AccountHeadDescription" />
+                                            <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found" data-list="saleshead-@tranL.LineID">
+
+                                                <a href="#!" class="data-list-item collection-item black-text text-darken-5  SelectedSalesHeads" data-list-target="saleshead-@tranL.LineID" ng-repeat="x in AllAcconutHeadsLines" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountGroup="{{x.AccountGroupDescription}}" AccountGroupDescription="{{x.AccountGroupDescription}}"><i>{{x.AccountHeadDescription}}</i></a>
+                                            </div>
+                                        </div>
+                                        <a href="#hisab-kitab-select-account-head-new" class="btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click modal-trigger Get_New_Account_Head_Pops" defaultgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity"><i class="material-icons">add</i></a>
+                                    </div>
+                                    @if (@tranL.PaymentDetailsRequired == "True")
+                                    {
+                                        <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                    else if (@tranL.GSTDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+
+                                    }
+                                    else if (@tranL.TDSDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col s10 offset-s2">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt">
+                                        @if (@tranL.AccountGroupDescription == null || @tranL.AccountGroupDescription == "")
+                                        {
+                                            <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>Group Name</i></p>
+                                        }
+                                        else
+                                        {
+                                            <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>@tranL.AccountGroupDescription</i></p>
+                                        }
+                                    </div>
+                                    <div class="pos-rel">
+                                        <div class="hk-new-entry-inp-fld-cover">
+                                            @if (@tranL.AmountDirection == "-1")
+                                            {
+                                                <span class="green-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="red-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                            }
+                                            @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues RefershAmount Tax-@tranL.LineID  TaxLineAdd" TaxLineStatus="Yes" TaxLine="Tax-@tranL.LineID" type="text" id="SaleCustomerTypeAmountRecord" value="" contactaddressid="0" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity">
+                                            }
+                                            else
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues RefershAmount Tax-@tranL.LineID" TaxLineStatus="No" TaxLine="Tax-@tranL.LineID" type="text" id="SaleCustomerTypeAmountRecord" value="" contactaddressid="0" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity">
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-10">
+                                    <div class="col s12 right-align pl-0">
+                                        <div class="row hk-new-entry-inp-fld-cover">
+                                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                            </div>
+                                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerAccountHeads">
+                                                        @if (@tranL.AmountDirection == "-1")
+                                                        {
+                                                            <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="green-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="red-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                        }
+
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="saleheadbox">
+                        <div class="row">
+                            <div class="col s2">
+                                @if (@tranL.AccountHeadDescription == null || @tranL.AccountHeadDescription == "")
+                                {
+                                    <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                                }
+                                else
+                                {
+                                    <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@tranL.AccountHeadDescription.Trim().Substring(0, 1)" />
+                                }
+
+                            </div>
+                            <div class="col pl-0 s10">
+                                <div class="row">
+                                    <div class="col s12 hk-new-entry-sd-input pt-10">
+                                        <div class="input-field mzero">
+                                            <input class="simple-input  validate shadow_none valid AddActiveClass GetNewACHeads" placeholder="Sales Head" type="text" data-list-target="saleshead-@tranL.LineID" id="SaleCustomerSaleHeadRecord" accountheadnumber="@tranL.DefaultAccountHeadNumber" defaultgroupnumber="@tranL.DefaultGroupNumber" value="@tranL.AccountHeadDescription" />
+                                            <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found" data-list="saleshead-@tranL.LineID">
+                                                <a href="#!" class="data-list-item collection-item black-text text-darken-5  SelectedSalesHeads" data-list-target="saleshead-@tranL.LineID" ng-repeat="x in AllAcconutHeadsLines" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountGroup="{{x.AccountGroupDescription}}" AccountGroupDescription="{{x.AccountGroupDescription}}"><i>{{x.AccountHeadDescription}}</i></a>
+                                            </div>
+                                        </div>
+                                        <a href="#hisab-kitab-select-account-head-new" class="btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click modal-trigger Get_New_Account_Head_Pops" defaultgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity"><i class="material-icons">add</i></a>
+                                    </div>
+                                    @if (@tranL.PaymentDetailsRequired == "True")
+                                    {
+                                        <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                    else if (@tranL.GSTDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+
+                                    }
+                                    else if (@tranL.TDSDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col s10 offset-s2">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt">
+                                        @if (@tranL.AccountGroupDescription == null || @tranL.AccountGroupDescription == "")
+                                        {
+                                            <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>Group Name</i></p>
+                                        }
+                                        else
+                                        {
+                                            <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>@tranL.AccountGroupDescription</i></p>
+                                        }
+                                    </div>
+                                    <div class="pos-rel">
+                                        <div class="hk-new-entry-inp-fld-cover">
+                                            @if (@tranL.AmountDirection == "-1")
+                                            {
+                                                <span class="green-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="red-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                            }
+
+                                            @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues RefershAmount Tax-@tranL.LineID TaxLineAdd" TaxLineStatus="Yes" TaxLine="Tax-@tranL.LineID" type="text" id="SaleCustomerSaleHeadEntryAmountRecord" value="" contactaddressid="0" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity">
+                                            }
+                                            else
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues RefershAmount Tax-@tranL.LineID" TaxLineStatus="No" TaxLine="Tax-@tranL.LineID" type="text" id="SaleCustomerSaleHeadEntryAmountRecord" value="" contactaddressid="0" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.DefaultAccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity">
+                                            }
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-10">
+                                    <div class="col s12 right-align pl-0">
+                                        <div class="row hk-new-entry-inp-fld-cover">
+                                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                            </div>
+                                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerAccountHeads">
+                                                        @if (@tranL.AmountDirection == "-1")
+                                                        {
+                                                            <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="green-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="red-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                        }
+
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+            }
+
+        }
+    }
+
+
+}
+else if (@Model.Type == "EditLines")
+{
+
+    foreach (var tranL in Model.hk_transaction_ledger)
+    {
+        if (@tranL.AccountOrEntity == "1")
+        {
+            <div class="saleheadbox">
+                <div class="row align-f-center hk-ne-add-entries h-k-all-entries-snc" PaymentDetailsRequired="@tranL.PaymentDetailsRequired" GSTDetailsRequired="@tranL.GSTDetailsRequired" TDSDetailsRequired="@tranL.TDSDetailsRequired">
+                    <div class="row mb-10">
+                        <div class="col s2">
+                            <img src="@tranL.ProfilePic" id="NewEntryCustomerLogoMainHishab" height="60" width="60" class="circle actualsize border1pxf1 ReplaceImages AddNewLinesImages" alt_firstleter="@Model.Title.Trim().Substring(0, 1)" />
+                        </div>
+                        <div class="col pl-0 s4">
+                            <p class="f-600 hk-ne-sc-sh">
+                                <a class="clr-link modal-trigger  Entityclass RemoveContactHideClass" href="#hisab-kitab-AddNew-Contact">
+                                    <span id="SaleCustomerNameRecord" class="ReplaceEntityName" AccountOrEntity="@tranL.AccountOrEntity" customerid="@tranL.FeedChannel_ID">Sale to @tranL.Title</span><span></span>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="col s6 right-align hisab-kitab-all-entries-icos-cover">
+                            <a href="#!" class="box30px  point-inline-flex clr-link mw35px brds5px waves-effect white" id="SaleToHishabMainPhone">
+                                <i class="material-icons">call</i>
+                            </a>
+                            <a href="#!" class="box30px  point-inline-flex mw35px brds5px waves-effect white gotofeedsgroup" MessageType="Messages" id="SaleToHishabMainMesg">
+                                <canvas height="25" width="25" class="vam grpv-icons grpv-msg clr-link-bg">svg</canvas>
+                            </a>
+                            @if (@tranL.TransactionStatusID != 3)
+                            {
+                                if (@tranL.PaymentDetailsRequired == "True")
+                                {
+                                    <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                                else if (@tranL.GSTDetailsRequired == "True")
+                                {
+
+                                    <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                                else if (@tranL.TDSDetailsRequired == "True")
+                                {
+                                    <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Direction" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text">keyboard_arrow_right</span></a>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s10 offset-s2">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt">
+                                    <p id="SaleCustomerConnectedRecord">Connected</p>
+                                </div>
+                                <div class="pos-rel">
+                                    <div class="hk-new-entry-inp-fld-cover">
+                                        @if (@tranL.AmountDirection == "-1")
+                                        {
+                                            <span class="green-text f-17 hk-new-entry-inp-fld-typ" id="SaleCustomerTypeRecord">@tranL.Direction</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="red-text f-17 hk-new-entry-inp-fld-typ" id="SaleCustomerTypeRecord">@tranL.Direction</span>
+                                        }
+                                        @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                        {
+                                            <input class="hk-new-entry-inp-fld right-align f-17 GetCurrentValues checkTextBoxValues GetOpenTransactions AddNewLineValues TaxLineAdd" customerid="@tranL.FeedChannel_ID" contactaddressid="@tranL.TaxAddressID" value="@tranL.FormatAmount" type="text" id="SaleCustomerTypeAmountRecord" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="" accountheadnumber="" accountgroupnumber="" AccountOrEntity="@tranL.AccountOrEntity" />
+                                        }
+                                        else
+                                        {
+                                            <input class="hk-new-entry-inp-fld right-align f-17 GetCurrentValues checkTextBoxValues GetOpenTransactions AddNewLineValues" contactaddressid="@tranL.TaxAddressID" customerid="@tranL.FeedChannel_ID" value="@tranL.FormatAmount" type="text" id="SaleCustomerTypeAmountRecord" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="" accountheadnumber="" accountgroupnumber="" AccountOrEntity="@tranL.AccountOrEntity" />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-10">
+                                <div class="col s12 right-align pl-0">
+                                    <div class="row hk-new-entry-inp-fld-cover">
+                                        <div class="hk-new-entry-inp-fld-txt right-align">
+                                            <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                        </div>
+                                        <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                            <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                @if (@tranL.AmountDirection == "-1")
+                                                {
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="green-text" d="SaleCustomerPreviousBalanceRecord">@tranL.FormattedClosingBalance&nbsp;@tranL.Direction</span></i></p></a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerFeedChannel"><p class="right-align hk-balance black-text d-inline-block f-400 DEbitCustomerPreviusBalance"><i><span class="red-text" d="SaleCustomerPreviousBalanceRecord">@tranL.FormattedClosingBalance&nbsp;@tranL.Direction</span></i></p></a>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            if (@tranL.LineID == "1")
+            {
+                <div class="saleheadbox" PaymentDetailsRequired="@tranL.PaymentDetailsRequired" GSTDetailsRequired="@tranL.GSTDetailsRequired" TDSDetailsRequired="@tranL.TDSDetailsRequired" removeme>
+                    <div class="row">
+                        <div class="col s2">
+                            @if (@tranL.AccountHeadDescription == null || @tranL.AccountHeadDescription == "")
+                            {
+                                <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                            }
+                            else
+                            {
+                                <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@tranL.AccountHeadDescription.Trim().Substring(0, 1)" />
+                            }
+
+                        </div>
+                        <div class="col pl-0 s10">
+                            <div class="row">
+                                <div class="col s12 hk-new-entry-sd-input pt-10">
+                                    <div class="input-field mzero">
+                                        <input class="simple-input  validate shadow_none valid AddActiveClass GetNewACHeads" placeholder="Sales Head" type="text" data-list-target="saleshead-@tranL.LineID" id="SaleCustomerSaleHeadRecord" accountheadnumber="@tranL.AccountHeadNumber" defaultgroupnumber="@tranL.AccountGroupNumber" value="@tranL.AccountHeadDescription" />
+                                        <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found" data-list="saleshead-@tranL.LineID">
+                                            <a href="#!" class="data-list-item collection-item black-text text-darken-5  SelectedSalesHeads" data-list-target="saleshead-@tranL.LineID" ng-repeat="x in AllAcconutHeadsLines" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountGroup="{{x.AccountGroupDescription}}" AccountGroupDescription="{{x.AccountGroupDescription}}"><i>{{x.AccountHeadDescription}}</i></a>
+
+                                        </div>
+                                    </div>
+                                    @if (@tranL.TransactionStatusID != 3)
+                                    {
+                                        <a href="#hisab-kitab-select-account-head-new" class="btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click modal-trigger Get_New_Account_Head_Pops" defaultgroupnumber="@tranL.AccountGroupNumber" AccountOrEntity="@tranL.AccountOrEntity"><i class="material-icons">add</i></a>
+                                    }
+
+                                </div>
+                                @if (@tranL.TransactionStatusID != 3)
+                                {
+                                    if (@tranL.PaymentDetailsRequired == "True")
+                                    {
+                                        <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                    else if (@tranL.GSTDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+
+                                    }
+                                    else if (@tranL.TDSDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                }
+                            </div>
+                            @if (@tranL.TransactionStatusID != 3)
+                            {
+                                <div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons RemoveTransactionLines" remove="" Amount="@tranL.Amount" LineID="@tranL.LineID" AccountHeadNumber="@tranL.AccountHeadNumber" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" EntityFeedChannelID="@tranL.EntityFeedChannelID">close</a></div>
+                            }
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s10 offset-s2">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt">
+                                    @if (@tranL.AccountGroupDescription == null || @tranL.AccountGroupDescription == "")
+                                    {
+                                        <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>Group Name</i></p>
+                                    }
+                                    else
+                                    {
+                                        <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>@tranL.AccountGroupDescription</i></p>
+                                    }
+                                </div>
+                                <div class="pos-rel">
+                                    <div class="hk-new-entry-inp-fld-cover">
+                                        @if (@tranL.AmountDirection == "-1")
+                                        {
+                                            <span class="green-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="red-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                        }
+                                        @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                        {
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues TaxLineAdd" type="text" id="SaleCustomerTypeAmountRecord" value="@tranL.FormatAmount" contactaddressid="@tranL.TaxAddressID" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.AccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" EntityFeedChannelID="@tranL.EntityFeedChannelID" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" FormatAmount="@tranL.FormatAmount" Amount="@tranL.Amount" TaxCode="@tranL.TaxCode" TaxPercentage="@tranL.TaxPercentage" TaxAddressID="@tranL.TaxAddressID" TaxSectionCode="@tranL.TaxSectionCode" AccountGroupDescription="@tranL.AccountGroupDescription" FormattedAmount="@tranL.FormattedAmount" Direction="@tranL.Direction">
+                                        }
+                                        else
+                                        {
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues" type="text" id="SaleCustomerTypeAmountRecord" value="@tranL.FormatAmount" contactaddressid="@tranL.TaxAddressID" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.AccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" EntityFeedChannelID="@tranL.EntityFeedChannelID" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" FormatAmount="@tranL.FormatAmount" Amount="@tranL.Amount" TaxCode="@tranL.TaxCode" TaxPercentage="@tranL.TaxPercentage" TaxAddressID="@tranL.TaxAddressID" TaxSectionCode="@tranL.TaxSectionCode" AccountGroupDescription="@tranL.AccountGroupDescription" FormattedAmount="@tranL.FormattedAmount" Direction="@tranL.Direction">
+                                        }
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-10">
+                                <div class="col s12 right-align pl-0">
+                                    <div class="row hk-new-entry-inp-fld-cover">
+                                        <div class="hk-new-entry-inp-fld-txt right-align">
+                                            <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                        </div>
+                                        <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                            <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerAccountHeads">
+                                                    @if (@tranL.AmountDirection == "-1")
+                                                    {
+                                                        <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="green-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="red-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                    }
+
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="saleheadbox" PaymentDetailsRequired="@tranL.PaymentDetailsRequired" GSTDetailsRequired="@tranL.GSTDetailsRequired" TDSDetailsRequired="@tranL.TDSDetailsRequired" removeme>
+                    <div class="row">
+                        <div class="col s2">
+                            @if (@tranL.AccountHeadDescription == null || @tranL.AccountHeadDescription == "")
+                            {
+                                <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                            }
+                            else
+                            {
+                                <img src="#!" id="NewEntryAccountNames" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@tranL.AccountHeadDescription.Trim().Substring(0, 1)" />
+                            }
+                        </div>
+                        <div class="col pl-0 s10">
+                            <div class="row">
+                                <div class="col s12 hk-new-entry-sd-input pt-10">
+                                    <div class="input-field mzero">
+                                        <input class="simple-input  validate shadow_none valid AddActiveClass GetNewACHeads" placeholder="Sales Head" type="text" data-list-target="saleshead-@tranL.LineID" id="SaleCustomerSaleHeadRecord" accountheadnumber="@tranL.AccountHeadNumber" defaultgroupnumber="@tranL.AccountGroupNumber" value="@tranL.AccountHeadDescription" />
+                                        <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found" data-list="saleshead-@tranL.LineID">
+                                            <a href="#!" class="data-list-item collection-item black-text text-darken-5  SelectedSalesHeads" data-list-target="saleshead-@tranL.LineID" ng-repeat="x in AllAcconutHeadsLines" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountGroup="{{x.AccountGroupDescription}}" AccountGroupDescription="{{x.AccountGroupDescription}}"><i>{{x.AccountHeadDescription}}</i></a>
+                                        </div>
+                                    </div>
+                                    @if (@tranL.TransactionStatusID != 3)
+                                    {
+                                        <a href="#hisab-kitab-select-account-head-new" class="btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click modal-trigger Get_New_Account_Head_Pops" defaultgroupnumber="@tranL.AccountGroupNumber" AccountOrEntity="@tranL.AccountOrEntity"><i class="material-icons">add</i></a>
+                                    }
+
+                                </div>
+                                @if (@tranL.TransactionStatusID != 3)
+                                {
+                                    if (@tranL.PaymentDetailsRequired == "True")
+                                    {
+                                        <a href="#hisab-kitab-dash2-payment-details" class="modal-trigger GetAllBanks" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                    else if (@tranL.GSTDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddGstLines" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+
+                                    }
+                                    else if (@tranL.TDSDetailsRequired == "True")
+                                    {
+                                        <a href="#!" class="AddTds" amountdirection="@tranL.AmountDirection" Direction="@tranL.Directions" LineID="@tranL.LineID"><span class="material-icons fr hk-ne-sc-ico blue-text cus-oth-ico-cl-data">keyboard_arrow_right</span></a>
+                                    }
+                                }
+                            </div>
+                            @if (@tranL.TransactionStatusID != 3)
+                            {
+                                <div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons RemoveTransactionLines" remove="" Amount="@tranL.Amount" LineID="@tranL.LineID" AccountHeadNumber="@tranL.AccountHeadNumber" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" EntityFeedChannelID="@tranL.EntityFeedChannelID">close</a></div>
+                            }
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s10 offset-s2">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt">
+                                    @if (@tranL.AccountGroupDescription == null || @tranL.AccountGroupDescription == "")
+                                    {
+                                        <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>Group Name</i></p>
+                                    }
+                                    else
+                                    {
+                                        <p id="SaleCustomerSaleHeadMonthRecord" class="AddNewSelectedAccountGroup">Under <i>@tranL.AccountGroupDescription</i></p>
+                                    }
+                                </div>
+                                <div class="pos-rel">
+                                    <div class="hk-new-entry-inp-fld-cover">
+                                        @if (@tranL.AmountDirection == "-1")
+                                        {
+                                            <span class="green-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="red-text hk-new-entry-inp-fld-typ f-17" id="SaleCustomerSaleHeadEntryTypeRecord">@tranL.Direction</span>
+                                        }
+                                        @if (@tranL.LineID == @tranL.TaxAddToLineNo)
+                                        {
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues TaxLineAdd" type="text" id="SaleCustomerTypeAmountRecord" value="@tranL.FormatAmount" contactaddressid="@tranL.TaxAddressID" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.AccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" EntityFeedChannelID="@tranL.EntityFeedChannelID" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" FormatAmount="@tranL.FormatAmount" Amount="@tranL.Amount" TaxCode="@tranL.TaxCode" TaxPercentage="@tranL.TaxPercentage" TaxAddressID="@tranL.TaxAddressID" TaxSectionCode="@tranL.TaxSectionCode" AccountGroupDescription="@tranL.AccountGroupDescription" FormattedAmount="@tranL.FormattedAmount" Direction="@tranL.Direction">
+                                        }
+                                        else
+                                        {
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues GetCurrentValues  GetOpenTransactions AddNewLineValues" type="text" id="SaleCustomerTypeAmountRecord" value="@tranL.FormatAmount" contactaddressid="@tranL.TaxAddressID" LineID="@tranL.LineID" amountdirection="@tranL.AmountDirection" accountheaddescription="@tranL.AccountHeadDescription" accountheadnumber="@tranL.AccountHeadNumber" accountgroupnumber="@tranL.DefaultGroupNumber" AccountOrEntity="@tranL.AccountOrEntity" EntityFeedChannelID="@tranL.EntityFeedChannelID" UniversalTransactionID="@tranL.UniversalTransactionID" Currency="@tranL.Currency" FormatAmount="@tranL.FormatAmount" Amount="@tranL.Amount" TaxCode="@tranL.TaxCode" TaxPercentage="@tranL.TaxPercentage" TaxAddressID="@tranL.TaxAddressID" TaxSectionCode="@tranL.TaxSectionCode" AccountGroupDescription="@tranL.AccountGroupDescription" FormattedAmount="@tranL.FormattedAmount" Direction="@tranL.Direction">
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-10">
+                                <div class="col s12 right-align pl-0">
+                                    <div class="row hk-new-entry-inp-fld-cover">
+                                        <div class="hk-new-entry-inp-fld-txt right-align">
+                                            <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                        </div>
+                                        <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                            <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedgerAccountHeads">
+                                                    @if (@tranL.AmountDirection == "-1")
+                                                    {
+                                                        <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="green-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p class="right-align hk-balance black-text d-inline-block f-400 CreditCustomerPreviusBalance"><i class="red-text"><span class="">@tranL.FormattedClosingBalance</span></i></p>
+                                                    }
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+
+        }
+
+    }
+}
+else if (@Model.Type == "Entity")
+{
+
+    <div class="saleheadbox relative" removeme>
+        <a href="#!" class="wh100 absolute-im topleft0px  AddNewLinesAcHeads"></a>
+        <div class="row new-entry-crd-cover-sales-head-cover-data" style="border-bottom:none!important">
+            <div class="row align-f-center hk-ne-add-entries h-k-all-entries-snc">
+                <div class="row mb-10">
+                    <div class="col s2">
+                        <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 ReplaceImages AddNewLinesImages" alt_firstleter="" />
+                    </div>
+                    <div class="col pl-0 s4">
+                        <p class="f-600 hk-ne-sc-sh">
+                            <a class="clr-link  waves-effect Entityclass modal-trigger" href="#hisab-kitab-AddNew-Contact">
+                                <span class="AddNewEntity  ReplaceEntityName" AccountOrEntity="1">@Model.slidequestion</span><span></span>
+                            </a>
+                        </p>
+                    </div>
+                    <div class="col s6 right-align hisab-kitab-all-entries-icos-cover">
+                        <a href="#!" class="box30px clr-link mw35px brds5px waves-effect white point-flex SaleToHishabMainPhone">
+                            <i class="material-icons">call</i>
+                        </a>
+                        <a href="#!" class="box30px  mw35px brds5px waves-effect white point-flex gotoMessage SaleToHishabMainMesg  gotofeedsgroup" MessageType="Messages">
+                            <canvas height="25" width="25" class="vam grpv-icons grpv-msg clr-link-bg">svg</canvas>
+                        </a>
+                        <div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col s10 offset-s2">
+                        <div class="row hk-new-entry-inp-fld-cover">
+                            <div class="hk-new-entry-inp-fld-txt">
+                                <p class="AddNewSelectedAccountGroup  ReplaceClassConnected">Connected</p>
+                            </div>
+                            <div class="pos-rel">
+                                <div class="hk-new-entry-inp-fld-cover">
+                                    <span class="green-text hk-new-entry-inp-fld-typ f-17 cr_toggle"><input type="checkbox" class="cr_input  AddNewCrDB"><b class="cr_default bold4 red-text">Db</b><b class="cr_active bold4">Cr</b></span><input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues ReplaceClassAmount  AddNewLineValues AdjNewLine" type="text" LineID="@Model.LineID" TaxLineStatus="No" AccountOrEntity="1" amountdirection="1" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-10">
+                            <div class="col s12 right-align pl-0">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt right-align">
+                                        <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                    </div>
+                                    <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                        <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                            <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger  waves-effect"><p class="right-align hk-balance black-text d-inline-block f-400  AddNewLineAmounts"><i class="green-text"><span class="">0.00</span>&nbsp;</i></p></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (@Model.Type == "AddNewItems")
+{
+    if (Model.AddNewItemFirstTable != null)
+    {
+
+        foreach (var Tab1 in Model.AddNewItemFirstTable)
+        {
+            if (@Model.TransactionTypeID =="14"  || @Model.TransactionTypeID == "15")
+            {
+               
+                    <div class="saleheadbox relative" removeme>
+                        <a href="#!" class="wh100 absolute-im topleft0px "></a>
+                        <div class="row new-entry-crd-cover-sales-head-cover-data">
+                            <div class="col s2">
+
+                                @if (Tab1.AccountHeadDescription == null || Tab1.AccountHeadDescription == "")
+                                {
+                                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                                }
+                                else
+                                {
+                                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@Tab1.AccountHeadDescription.Trim().Substring(0, 1)" />
+                                }
+                            </div>
+                            <div class="col s10 pl-0">
+                                <div class="row">
+                                    <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                                        <div class="input-field mzero">
+                                            <input class="simple-input  validate shadow_none valid  AddNewSelectedSalesHeads AddActiveClass" placeholder="Enter String" type="text" data-list-target="salesheads-@Tab1.LineIDes" defaultgroupnumber="@Tab1.AccountGroupNumber" value="@Tab1.AccountHeadDescription" />
+                                            <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found salesheads-@Tab1.LineIDes" data-list="salesheads-@Tab1.LineIDes">
+                                                <a href="#!" class="data-list-item collection-item black-text text-darken-5 SelectedSalesHeads" data-list-target="salesheads-@Tab1.LineIDes" ng-repeat="x in AllAcconutHeads" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupDescription="{{x.AccountGroupDescription}}" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadPicImage="{{x.AccountHeadPicImage}}" ConnectedSince="{{x.ConnectedSince}}" AccountOrEntity="{{x.AccountOrEntity}}">{{x.AccountHeadDescription}}</a>
+                                            </div>
+                                        </div>
+                                        <a href="#!" class="waves-effect btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click  Get_New_Account_Head_Pops"><i class="material-icons">add</i></a>
+                                    </div>
+                                    &nbsp;  &nbsp;<div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col s10 offset-s2">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt">
+                                        <p class="AddNewSelectedAccountGroup">Under <i>@Tab1.AccountGroupDescription</i></p>
+                                    </div>
+                                    <div class="pos-rel">
+                                        <div class="hk-new-entry-inp-fld-cover">
+
+                                            @if (@Tab1.Direction == "1")
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="bold4 red-text">Db</b>
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="bold4 green-text">Cr</b>
+                                                </span>
+                                            }
+                                            @if (@Tab1.LineIDNumber == @Tab1.TaxAddToLineNo)
+                                            {
+
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" type="text" value="@Tab1.FormatAmount" LineID="@Tab1.LineIDes" contactaddressid="0" TaxLineStatus="Yes" AccountOrEntity="@Tab1.AccountOrEntity" amountdirection="@Tab1.Direction" accountheadnumber="@Tab1.AccountHeadNumber" accountgroupnumber="@Tab1.AccountGroupNumber" accountheaddescription="@Tab1.AccountHeadDescription" TaxForLineID="@Tab1.LineIDes" tdssection="" taxcode="" tdspercentage="" />
+
+
+                                            }
+                                            else
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" type="text" value="@Tab1.FormatAmount" LineID="@Tab1.LineIDes" contactaddressid="0" TaxLineStatus="No" AccountOrEntity="@Tab1.AccountOrEntity" amountdirection="@Tab1.Direction" accountheadnumber="@Tab1.AccountHeadNumber" accountgroupnumber="@Tab1.AccountGroupNumber" accountheaddescription="@Tab1.AccountHeadDescription" TaxForLineID="@Tab1.LineIDes" tdssection="" taxcode="" tdspercentage="" />
+
+
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-10">
+                                    <div class="col s12 right-align pl-0">
+                                        <div class="row hk-new-entry-inp-fld-cover">
+                                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                            </div>
+                                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400  AddNewLineAmounts"><i class="green-text"><span class="">@Tab1.FormattedClosingBalance</span>&nbsp;</i></p></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                
+            }
+            else
+            {
+                if (@Tab1.LineIDes > 2)
+                {
+                    <div class="saleheadbox relative" removeme>
+                        <a href="#!" class="wh100 absolute-im topleft0px "></a>
+                        <div class="row new-entry-crd-cover-sales-head-cover-data">
+                            <div class="col s2">
+
+                                @if (Tab1.AccountHeadDescription == null || Tab1.AccountHeadDescription == "")
+                                {
+                                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                                }
+                                else
+                                {
+                                    <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@Tab1.AccountHeadDescription.Trim().Substring(0, 1)" />
+                                }
+                            </div>
+                            <div class="col s10 pl-0">
+                                <div class="row">
+                                    <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                                        <div class="input-field mzero">
+                                            <input class="simple-input  validate shadow_none valid  AddNewSelectedSalesHeads AddActiveClass" placeholder="Enter String" type="text" data-list-target="salesheads-@Tab1.LineIDes" defaultgroupnumber="@Tab1.AccountGroupNumber" value="@Tab1.AccountHeadDescription" />
+                                            <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found salesheads-@Tab1.LineIDes" data-list="salesheads-@Tab1.LineIDes">
+                                                <a href="#!" class="data-list-item collection-item black-text text-darken-5 SelectedSalesHeads" data-list-target="salesheads-@Tab1.LineIDes" ng-repeat="x in AllAcconutHeads" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupDescription="{{x.AccountGroupDescription}}" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadPicImage="{{x.AccountHeadPicImage}}" ConnectedSince="{{x.ConnectedSince}}" AccountOrEntity="{{x.AccountOrEntity}}">{{x.AccountHeadDescription}}</a>
+                                            </div>
+                                        </div>
+                                        <a href="#!" class="waves-effect btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click  Get_New_Account_Head_Pops"><i class="material-icons">add</i></a>
+                                    </div>
+                                    &nbsp;  &nbsp;<div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col s10 offset-s2">
+                                <div class="row hk-new-entry-inp-fld-cover">
+                                    <div class="hk-new-entry-inp-fld-txt">
+                                        <p class="AddNewSelectedAccountGroup">Under <i>@Tab1.AccountGroupDescription</i></p>
+                                    </div>
+                                    <div class="pos-rel">
+                                        <div class="hk-new-entry-inp-fld-cover">
+
+                                            @if (@Tab1.Direction == "1")
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="bold4 red-text">Db</b>
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="bold4 green-text">Cr</b>
+                                                </span>
+                                            }
+                                            @if (@Tab1.LineIDNumber == @Tab1.TaxAddToLineNo)
+                                            {
+
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" type="text" value="@Tab1.FormatAmount" LineID="@Tab1.LineIDes" contactaddressid="0" TaxLineStatus="Yes" AccountOrEntity="@Tab1.AccountOrEntity" amountdirection="@Tab1.Direction" accountheadnumber="@Tab1.AccountHeadNumber" accountgroupnumber="@Tab1.AccountGroupNumber" accountheaddescription="@Tab1.AccountHeadDescription" TaxForLineID="@Tab1.LineIDes" tdssection="" taxcode="" tdspercentage="" />
+
+
+                                            }
+                                            else
+                                            {
+                                                <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" type="text" value="@Tab1.FormatAmount" LineID="@Tab1.LineIDes" contactaddressid="0" TaxLineStatus="No" AccountOrEntity="@Tab1.AccountOrEntity" amountdirection="@Tab1.Direction" accountheadnumber="@Tab1.AccountHeadNumber" accountgroupnumber="@Tab1.AccountGroupNumber" accountheaddescription="@Tab1.AccountHeadDescription" TaxForLineID="@Tab1.LineIDes" tdssection="" taxcode="" tdspercentage="" />
+
+
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-10">
+                                    <div class="col s12 right-align pl-0">
+                                        <div class="row hk-new-entry-inp-fld-cover">
+                                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                            </div>
+                                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400  AddNewLineAmounts"><i class="green-text"><span class="">@Tab1.FormattedClosingBalance</span>&nbsp;</i></p></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+            }
+
+        }
+        if (@Model.AddNewItemSecondTables != null)
+        {
+            foreach (var Tab12 in Model.AddNewItemSecondTables)
+            {
+                <div class="saleheadbox relative" removeme>
+                    <a href="#!" class="wh100 absolute-im topleft0px "></a>
+                    <div class="row new-entry-crd-cover-sales-head-cover-data">
+                        <div class="col s2">
+                            @if (Tab12.AccountHeadDescription == null || Tab12.AccountHeadDescription == "")
+                            {
+                                <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="" />
+                            }
+                            else
+                            {
+                                <img src="#!" height="60" width="60" class="circle actualsize border1pxf1 AddNewLinesImages" alt_firstleter="@Tab12.AccountHeadDescription.Trim().Substring(0, 1)" />
+                            }
+                        </div>
+                        <div class="col s10 pl-0">
+                            <div class="row">
+                                <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                                    <div class="input-field mzero">
+                                        <input class="simple-input  validate shadow_none valid  AddNewSelectedSalesHeads AddActiveClass" placeholder="Enter String" type="text" data-list-target="salesheads-@Tab12.LineID" defaultgroupnumber="@Tab12.AccountGroupNumber" value="@Tab12.AccountHeadDescription" />
+                                        <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found salesheads-@Tab12.LineID" data-list="salesheads-@Tab12.LineID">
+                                            <a href="#!" class="data-list-item collection-item black-text text-darken-5 SelectedSalesHeads" data-list-target="salesheads-@Tab12.LineID" ng-repeat="x in AllAcconutHeads" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupDescription="{{x.AccountGroupDescription}}" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadPicImage="{{x.AccountHeadPicImage}}" ConnectedSince="{{x.ConnectedSince}}" AccountOrEntity="{{x.AccountOrEntity}}">{{x.AccountHeadDescription}}</a>
+                                        </div>
+                                    </div>
+                                    <a href="#!" class="waves-effect btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click  Get_New_Account_Head_Pops"><i class="material-icons">add</i></a>
+                                </div>
+                                &nbsp;  &nbsp;<div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col s10 offset-s2">
+                            <div class="row hk-new-entry-inp-fld-cover">
+                                <div class="hk-new-entry-inp-fld-txt">
+                                    <p class="AddNewSelectedAccountGroup">Under <i>@Tab12.AccountGroupDescription</i></p>
+                                </div>
+                                <div class="pos-rel">
+                                    <div class="hk-new-entry-inp-fld-cover">
+                                        <span class="green-text hk-new-entry-inp-fld-typ f-17">
+                                            @if (Tab12.FormattedAmountDirection == "Cr")
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="cr_active bold4 green-text">Cr</b>
+                                                </span>
+
+                                            }
+                                            else
+                                            {
+                                                <span class="hk-new-entry-inp-fld-typ f-17">
+                                                    <input type="checkbox" class="cr_input  AddNewCrDB" checked>
+                                                    <b class="cr_active bold4 red-text">Db</b>
+                                                </span>
+                                            }
+                                        </span>
+                                        @if (Tab12.LineIDNumber == Tab12.TaxAddToLineNo)
+                                        {
+
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" value="@Tab12.FormatAmount" type="text" LineID="@Tab12.LineID" contactaddressid="0" TaxLineStatus="Yes" AccountOrEntity="@Tab12.AccountOrEntity" amountdirection="@Tab12.Direction" accountheadnumber="@Tab12.AccountHeadnumber" accountgroupnumber="@Tab12.AccountGroupNumber" accountheaddescription="@Tab12.AccountHeadDescription" TaxForLineID="@Tab12.LineIDes" tdssection="@Tab12.TaxSectionCode" taxcode="@Tab12.TaxCode" tdspercentage="@Tab12.Percentage" />
+
+
+                                        }
+                                        else
+                                        {
+                                            <input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" value="@Tab12.FormatAmount" type="text" LineID="@Tab12.LineID" contactaddressid="0" TaxLineStatus="No" AccountOrEntity="@Tab12.AccountOrEntity" amountdirection="@Tab12.Direction" accountheadnumber="@Tab12.AccountHeadnumber" accountgroupnumber="@Tab12.AccountGroupNumber" accountheaddescription="@Tab12.AccountHeadDescription" TaxForLineID="@Tab12.LineIDes" tdssection="@Tab12.TaxSectionCode" taxcode="@Tab12.TaxCode" tdspercentage="@Tab12.Percentage" />
+
+
+                                        }
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-10">
+                                <div class="col s12 right-align pl-0">
+                                    <div class="row hk-new-entry-inp-fld-cover">
+                                        <div class="hk-new-entry-inp-fld-txt right-align">
+                                            <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                                        </div>
+                                        <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                            <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                                <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400  AddNewLineAmounts"><i class="green-text"><span class="">@Tab12.FormattedClosingBalance</span>&nbsp;</i></p></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        }
+    }
+
+}
+else
+{
+
+    <div class="saleheadbox relative" removeme>
+        <a href="#!" class="wh100 absolute-im topleft0px "></a>
+        <div class="row new-entry-crd-cover-sales-head-cover-data">
+            <div class="col s2">
+                <img src="#!" height="60" width="60" class="circle actualsize border1pxf1  AddNewLinesImages" alt_firstleter="" />
+            </div>
+            <div class="col s10 pl-0">
+                <div class="row">
+                    <div class="col pl-0  hk-new-entry-sd-input pt-10">
+                        <div class="input-field mzero">
+                            <input class="simple-input  validate shadow_none valid  AddNewSelectedSalesHeads AddActiveClass" placeholder="Enter String" type="text" data-list-target="salesheads-@Model.LineID" />
+                            <div class="collection bgfff z-depth-1 AllAccountHeads no-record-found salesheads-@Model.LineID" data-list="salesheads-@Model.LineID">
+                                <a href="#!" class="data-list-item collection-item black-text text-darken-5 SelectedSalesHeads" data-list-target="salesheads-@Model.LineID" ng-repeat="x in AllAcconutHeads" AccountGroupNumber="{{x.AccountGroupNumber}}" AccountHeadNumber="{{x.AccountHeadNumber}}" AccountGroupDescription="{{x.AccountGroupDescription}}" AccountHeadDescription="{{x.AccountHeadDescription}}" AccountHeadPicImage="{{x.AccountHeadPicImage}}" ConnectedSince="{{x.ConnectedSince}}" AccountOrEntity="{{x.AccountOrEntity}}">{{x.AccountHeadDescription}}</a>
+                            </div>
+                        </div>
+                        <a href="#!" class="waves-effect btn-floating btn-large cu-circle-btn waves-effect waves-light hk-reminder-cover-new-click  Get_New_Account_Head_Pops"><i class="material-icons">add</i></a>
+                    </div>
+                    &nbsp;  &nbsp;<div class="col right right-align"><a href="#!" class="red-text waves-effect circle material-icons" remove="">close</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col s10 offset-s2">
+                <div class="row hk-new-entry-inp-fld-cover">
+                    <div class="hk-new-entry-inp-fld-txt">
+                        <p class="AddNewSelectedAccountGroup">Under <i>Group Name</i></p>
+                    </div>
+                    <div class="pos-rel">
+                        <div class="hk-new-entry-inp-fld-cover">
+                            <span class="green-text hk-new-entry-inp-fld-typ f-17 cr_toggle"><input type="checkbox" class="cr_input  AddNewCrDB"><b class="cr_default bold4 red-text">Db</b><b class="cr_active bold4">Cr</b></span><input class="hk-new-entry-inp-fld f-17 right-align checkTextBoxValues  AddNewLineValues AdjNewLine" type="text" LineID="@Model.LineID" TaxLineStatus="No" AccountOrEntity="0" amountdirection="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-10">
+                    <div class="col s12 right-align pl-0">
+                        <div class="row hk-new-entry-inp-fld-cover">
+                            <div class="hk-new-entry-inp-fld-txt right-align">
+                                <a href="#!" class="f-400 mr10px clr-link"><i>Previous Balance</i></a>
+                            </div>
+                            <div class="pos-rel hk-new-entry-inp-fld-cover-pb-pos">
+                                <div class="hk-new-entry-inp-fld-cover hk-new-entry-inp-fld-cover-pb">
+                                    <a href="#hisab-kitab-act-stmt" class="modal-trigger GetAllLedger"><p class="right-align hk-balance black-text d-inline-block f-400  AddNewLineAmounts"><i class="green-text"><span class="">0.00</span>&nbsp;</i></p></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

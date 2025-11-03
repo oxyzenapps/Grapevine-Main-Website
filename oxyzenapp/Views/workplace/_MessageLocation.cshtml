@@ -1,0 +1,89 @@
+﻿<input type="hidden" class="msgSearchID" value="@Model.SearchID" />
+<input type="hidden" class="msgPageNo" value="@Model.PageNo" />
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = Model._AllFeeds.Count - 1; i >= 0; i--)
+    {
+
+        if (Model._AllFeeds[i].MyFeeds == "0")
+        {
+            if (Model._AllFeeds[i].SharedFeedID != "0")
+            {
+                if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location")
+                {
+
+                    <a href="geo:@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Latitude, @Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Latitude, @Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Longitude" class="w_sharelocation">
+                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                        <div class="paddding5px">
+                            <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place </div>
+                            <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName </div>
+
+                        </div>
+
+                    </a>
+
+                }
+
+            }
+            else
+            {
+                if (Model._AllFeeds[i].FeedObjectType == "Location")
+                {
+                    if (Model._AllFeeds[i].isDelete == 0)
+                    {
+
+                        <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                            <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;width:150px"></div>
+                            <div class="paddding5px">
+                                <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                                <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                            </div>
+
+                        </a>
+                    }
+
+                }
+            }
+        }
+        else
+        {
+            if (Model._AllFeeds[i].SharedFeedID != "0")
+            {
+                if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Location")
+                {
+
+                    <a href="geo:@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Latitude, @Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Latitude, @Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Longitude" class="w_sharelocation">
+                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                        <div class="paddding5px">
+                            <div class="c_blue">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.Place</div>
+                            <div class="c_light_black f14px">@Model._AllFeeds[i].SharedFeed._crm_FeedLocation.CItyName</div>
+
+                        </div>
+
+                    </a>
+
+                }
+            }
+            else
+            {
+
+                if (Model._AllFeeds[i].FeedObjectType == "Location")
+                {
+                    if (Model._AllFeeds[i].isDelete == 0)
+                    {
+                    <a href="geo:@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude?q=@Model._AllFeeds[i]._crm_FeedLocation.Latitude, @Model._AllFeeds[i]._crm_FeedLocation.Longitude" class="w_sharelocation">
+                        <div class="" background-img="https://images.idgesg.net/images/article/2019/01/apple-maps-duckduckgo-100785363-large.jpg" style="height:120px;"></div>
+                        <div class="paddding5px">
+                            <div class="c_blue">@Model._AllFeeds[i]._crm_FeedLocation.Place </div>
+                            <div class="c_light_black f14px">@Model._AllFeeds[i]._crm_FeedLocation.CItyName </div>
+
+                        </div>
+
+                    </a>
+                    }
+                }
+            }
+        }
+    }
+}

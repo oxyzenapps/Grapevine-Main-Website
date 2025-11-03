@@ -1,0 +1,140 @@
+﻿<div class="white mb10px padding5px" ng-repeat="x in BookPayments">
+    <div class="d-flex alignv mb10px" >
+        <div class="fg1">{{x.paymentledgerid}}</div>
+        <a ng-if="Partial.Payment!='View'" href="#!" class="box25px mw25px point-flex circle waves-effect blue-text text-oxy material-icons-outlined ml8px f20px">print</a>
+        <a ng-if="Partial.Payment!='View'" href="#!" class="box25px mw25px point-flex circle waves-effect blue-text text-oxy material-icons-outlined ml8px f20px"><canvas class="grpv-icons grpv-msg blue vam" height="20" width="20"></canvas></a>
+        <a ng-if="Partial.Payment!='View' && Partial.Payment=='Edit'" href="#!" ng-click="GetPayment('EditPay')" class="modal-trigger box25px mw25px point-flex circle waves-effect green-text text-oxy material-icons-outlined ml8px f20px">edit</a>
+        @*<a ng-if="Partial.Payment!='View' && Partial.Payment=='Edit'" href="#Payments_page" ng-click="GetPayment('EditPay')" class="modal-trigger box25px mw25px point-flex circle waves-effect green-text text-oxy material-icons-outlined ml8px f20px">edit</a>*@
+        <a ng-if="Partial.Payment!='View'" href="#Confirmation_Delete" ng-click="DeletePayment()" class="modal-trigger box25px mw25px point-flex circle waves-effect red-text text-oxy material-icons-outlined ml8px f20px">delete_outline</a>
+    </div>
+    <div class="d-flex alignv borderbottom1pxed paddingbottom5px mb5px row">
+        <span class="left-align col s5 paddinglr5px-im whitespace_nowrap bold6">{{x.fpaymentdatetime}}</span>
+            <span class="right-align col s3 paddinglr5px-im whitespace_nowrap italic center-align">{{x.paymentdirection}}</span>
+            <span class="right-align col s4 paddinglr5px-im whitespace_nowrap bold6">{{x.fnetamonut}}</span>
+        </div>
+    <div class="d-block row mb5px">
+        <div class="d-block padding8px brds5px">
+            <div class="row d-flex alignv mb10px mlr0px m0_lastele">
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px">
+                        {{x.famonut}}
+                    </div>
+                    <div class="bold f12px">
+                        Payment
+                    </div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px">
+                        {{x.ftds}}
+                    </div>
+                    <div class="bold f12px">
+                        TDS
+                    </div>
+                </div>
+                <div class="paddingno col s4 d-block lcr-align fg1">
+                    <div class="bold f14px">
+                        {{x.fshortage}}
+                    </div>
+                    <div class="bold f12px">
+                        Shortage
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row alignv mb15px m0_lastele">
+        <div class="d-flex alignv">
+            <div class="bold6 black-text f16px mr10px italic mr10px whitespace_nowrap">
+                To
+            </div>
+            <div class="paddingno col s12 d-flex alignv fg1">
+                <div class="d-flex alignv fg1 col s7 paddingno">
+                    <a class="waves-effect modal-trigger d-flex alignv" href="#!">
+                        <img class="box30px coversize circle z-depth-1 white" ng-src="{{x.paymenttologo}}">
+                        <div class="ml5px">
+                            <div class="bold black-text f15px">
+                                {{x.paymenttotitle}}
+                            </div>
+                        </div>
+                    </a>
+                </div><a class="waves-effect modal-trigger black-text bold f14px whitespace_nowrap" ng-class="{'disabled-content': Partial.Payment=='View'}" ng-click="GetLedger('0',x.paymenttofeedchannelid,'Ledger')" href="#Ledger_Page">{{x.toledgerbalance}}</a>
+            </div>
+        </div>
+    </div>
+    <div class="row alignv mb5px m0_lastele">
+        <div class="d-flex alignv">
+            <div class="bold6 black-text f16px mr10px italic mr10px whitespace_nowrap">
+                By
+            </div>
+            <div class="paddingno col s12 d-flex alignv fg1">
+                <div class="d-flex alignv fg1 col s7 paddingno">
+                    <a class="waves-effect modal-trigger d-flex alignv" href="#!">
+                        <img class="box30px coversize circle z-depth-1" ng-src="{{x.paymentbylogo}}">
+                        <div class="ml5px">
+                            <div class="bold black-text f15px">
+                                {{x.paymentbytitle}}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <a class="waves-effect modal-trigger black-text bold f14px whitespace_nowrap" ng-class="{'disabled-content': Partial.Payment=='View'}" ng-click="GetLedger(x.paymentbyfeedchannelid,'0','Ledger')" href="#Ledger_Page">{{x.byledgerbalance}}</a>
+            </div>
+        </div>
+    </div>
+    <div class="grey lighten-4 brds5px padding10px">
+        <div class="row alignv mb10px m0_lastele">
+            <div class="d-flex alignv">
+                <div class="paddingno col s12 d-flex alignv fg1">
+                    <div class="d-flex alignv fg1 col s8 paddingno">
+                        <a class="waves-effect modal-trigger d-flex alignv" href="#!">
+                            <img class="box30px coversize circle z-depth-1" ng-src="{{x.banklogo}}">
+                            <div class="ml5px">
+                                <div class="bold black-text f15px">
+                                    {{x.banktitle}}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="waves-effect modal-trigger black-text bold f14px whitespace_nowrap">
+                        {{x.paymentstatus}}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row alignv mb10px m0_lastele">
+            <div class="d-flex alignv">
+                <div class="paddingno col s12 d-flex alignv fg1">
+                    <div class="d-flex alignv fg1">
+                        <div class="bold black-text f15px">
+                            {{x.paymentchannel}}
+                        </div>
+                    </div>
+                    <div class="waves-effect modal-trigger black-text bold f14px">
+                        {{x.paymentinstrument_description}}: {{x.instrumentid}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row alignv mb10px m0_lastele">
+            <div class="d-flex alignv">
+                <div class="paddingno col s12 d-flex alignv fg1 f13px">
+                    <div class="d-flex alignv fg1 col s7 paddingno">
+                        <a href="#!" class="black-text d-flex alignv mr5px">
+                            <div class="mr5px">{{x.paymentdescription}}</div>
+                            <i class="material-icons-outlined f20px">expand_more</i>
+                        </a>
+                    </div>
+                    <div class="d-flex alignv waves-effect modal-trigger black-text bold col s6 paddingno">
+                        <div class="fg1"></div>
+                        <a ng-class="{'disabled-content': Partial.Payment=='View'}" href="#postsale_payments_Settled_popup" ng-click="GetSettleComm(x.paymentledgerid)" class="modal-trigger black-text d-flex alignv">
+                            <div class="italic">Settled :</div>
+                            <div class="ml5px mr5px">{{x.settledamount}}</div>
+                            <i class="material-icons-outlined f20px">expand_more</i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,623 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+@{
+    CustomerEntity obj = new CustomerEntity();
+
+
+    var logininfo = obj.retrivelogininfo();
+}
+
+<div class="row mzero stickytop" style="top:47px">
+    <div class="col s12 paddingno">
+        <ul class="tabs bordered">
+
+
+            <li class="tab col">
+                <a href="#members" class="active">
+                    Members
+
+                </a>
+            </li>
+            <li class="tab col">
+                <a href="#admins" class="AdminGroupMembers">
+                    Admins
+                </a>
+            </li>
+            <li class="tab col">
+                <a href="#invited" class="InvitedGroupMembers">
+                    Invited
+                </a>
+            </li>
+            <li class="tab col border_none">
+                <a href="#blocked" class="BlockedGroupMembers">
+                    Blocked
+                </a>
+            </li>
+
+
+
+        </ul>
+    </div>
+</div>
+<div id="members">
+    <div class="row">
+        <div class="d-flex alignv padding12pxlr bottomborder_ccc bgfff">
+            <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+            <div class="filter_searchinputbar posaferpageheader fg1">
+                <input type="text" placeholder="Search" class="filter_searchinput mzero" ng-model="searchTextMembers" required="">
+                <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+            </div>
+        </div>
+        <div class="col s12 padding10px lightgray"> Members</div>
+        <div class="row padddingno_div">
+            <div class="col s12">
+                @if (logininfo.Count > 0)
+                {
+                    <a href="#!" class="d-flex alignv linkactive paddding5px12px mtb8px">
+                        <img src="@logininfo[0].image" alt_firstleter="@logininfo[0].name.Trim().Substring(0,1)" height="60" width="60" class="circle vam mr8px">
+                        <div class="fg1">
+                            <div class="c_black f17px">  @logininfo[0].name</div>
+                            <div class="f14px c_light_black">@logininfo[0].EducationalDetail</div>
+
+
+                        </div>
+                    </a>
+                }
+
+
+            </div>
+
+
+            <div class="col s12 lightgray">
+                <div class="padding10px lightgray">
+                    Other Members
+
+                </div>
+
+            </div>
+            <div class="col s12">
+                <div class="d-flex linkactive padding12px alignv linkactive" ng-repeat="x in OthersMembers | filter: searchTextMembers" ng-if="x.isfriend=='1' && x.isself=='0' && x.active=='1'">
+                    <a href="#AddMembers" class="fg1 d-flex aligntop modal-trigger SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                        <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <div class="fg1 mt10">
+                            <div class="c_black"> {{x.full_name}}</div>
+
+                            <div class="c_light_black f14px text_ellipse2lines">{{x.educationdetails}}</div>
+                        </div>
+                    </a>
+                    @*<a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered" ng-if="x.isfriend=='0'">Add Friend</a>*@
+                    @*<a class="waves-effect modal-trigger btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered gotofeedsgroup" MessageType="Messages" href="#!" FeedChannelID="{{x.feedchannel_id}}" FeedChannelTitle="{{x.full_name}}" FeedChannelGroupID="{{x.memberid}}" FeedChannelLogo="{{x.profilepic}}" ng-if="x.isfriend=='1' && x.isself=='0'">Message</a>*@
+                    <a href="#!" class="modal-trigger col s2 mt10 ml10px gotofeedsgroup" MessageType="Messages" FeedChannelID="{{x.feedchannel_id}}">
+
+                        <div class="mw35px box35px circle bggreen point-flex">
+                            <canvas height="25" width="25" class="grpv-icons vam grpv-msg bgfff"></canvas>
+                        </div>
+                    </a>
+                </div>
+
+
+            </div>
+            <div class="col s12">
+                <div class="padding5px">
+                    <a href="#detailgroup_memberiner_seeallfriends" class="btn-small bgfff  linkactive  btn_smt f17px c_ccc d-block modal-trigger SeeallMembers SeeallCommonMembers">See All <i class="fa fa-chevron-right"></i></a>
+                </div>
+
+
+            </div>
+
+            <div class="col s12 lightgray">
+                <div class="padding10px lightgray">
+                    Members With Things in Common
+
+                </div>
+
+            </div>
+            <div class="col s12">
+                <div class="d-flex linkactive padding12px alignv linkactive" ng-repeat="x in OthersMembers | filter: searchTextMembers" ng-if="x.mutualfriends !='0' && x.isself=='0' && x.active=='1'">
+                    <a href="#AddMembers" class="fg1 d-flex modal-trigger aligntop SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                        <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black">{{x.full_name}}</div>
+
+                            <div class="c_light_black f14px text_ellipse2lines">
+                                {{x.educationdetails}}
+
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0' " ParticipantID="{{x.memberid}}" ChannelID="{{x.feedchannel_id}}">Add Friend</a>
+
+                </div>
+
+            </div>
+            <div class="col s12">
+                <div class="padding5px">
+                    <a href="#detailgroup_memberiner_seeallthings" class="btn-small bgfff  linkactive  btn_smt f17px c_ccc d-block modal-trigger SeeallCommonMembers">See All <i class="fa fa-chevron-right"></i></a>
+                </div>
+
+
+            </div>
+
+            <div class="col s12 lightgray">
+                <div class="padding10px d-flex lightgray">
+                    <div class="fg1">New to the Group</div>
+                    <a href="#!" class="c_black tooltipped" data-position="top" data-tooltip="This list includes people who've joined the group as well as people who are previewing the group. Anyone who's been invited and approved can preview the content in the group ">INFO</a>
+                </div>
+
+            </div>
+            <div class="col s12">
+                <div class="d-flex linkactive padding12px alignv linkactive" ng-repeat="x in RecentMembers | filter: searchTextMembers" ng-if="x.isrecent =='1' && x.active=='1'">
+                    <a href="#AddMembers" class="fg1 d-flex modal-trigger aligntop SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                        <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                        <div class="fg1">
+                            <div class="c_black">{{x.full_name}}</div>
+
+                            <div class="c_light_black f14px text_ellipse2lines">
+                                {{x.educationdetails}}
+
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0' " ParticipantID="{{x.memberid}}" ChannelID="{{x.feedchannel_id}}">Add Friend</a>
+
+                </div>
+
+
+            </div>
+            <div class="col s12">
+                <div class="padding5px">
+                    <a href="#detailgroup_memberiner_seeall" class="btn-small bgfff  linkactive  btn_smt f17px c_ccc d-block modal-trigger SeeallRecentMembers">See All <i class="fa fa-chevron-right"></i></a>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<div id="admins">
+    <div class="d-flex alignv padding12pxlr bottomborder_ccc bgfff">
+        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+        <div class="filter_searchinputbar posaferpageheader fg1">
+            <input type="text" placeholder="Search" ng-model="searchTextAdmin" class="filter_searchinput mzero" required="">
+            <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col s12 padding5pxtb lightgray"> ADMINS</div>
+        <div class="col s12 paddingno">
+            <div class="paddding_a5px12px linkactive_a borderbottom1pxed_a">
+                <a href="#RemoveAdminMembers" class="d-flex alignv modal-trigger SelectMember" ng-click="SelectMember()" ng-repeat="x in AdminMembers | filter:searchTextAdmin" FeedChannelID="{{x.feedchannel_id}}" FeedChannelTitle="{{x.full_name}}" FeedChannelGroupID="{{x.memberid}}" FeedChannelLogo="{{x.profilepic}}" fname="{{x.full_name}}" ng-if="x.adminrole=='1'" ContactID="{{x.memberid}}">
+                    <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle border1pxf1 coversize mw50px" >
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_black f17px ">{{x.full_name}}</div>
+                        <span class="c_ccc f15px">{{x.joiningdatetime}}</span>
+                    </div>
+                </a>
+                <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0'" ParticipantID="{{x.memberid}}" ChannelID="{{x.feedchannel_id}}">Add Friend</a>
+
+                <a href="#addmemberadin_mortr" type="AddAdmin" class="d-flex alignv modal-trigger addmemberadin_mortr" ng-if="GroupAdminMembers.loginadminrole=='1'">
+
+                    <i class="circle mw50px grey lighten-4 box50px mw50px material-icons point-flex">add</i>
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_blue f17px ">Add Admins</div>
+
+                    </div>
+                </a>
+
+
+            </div>
+
+        </div>
+
+        <div class="col s12 padding5pxtb lightgray"> MODERATORS</div>
+        <div class="col s12 paddingno">
+            <div class="paddding_a5px12px linkactive_a borderbottom1pxed_a">
+                <a href="#RemoveModeratorsMembers" class="d-flex alignv modal-trigger SelectMember" ng-click="SelectMember()" ng-repeat="x in AdminMembers | filter: searchTextAdmin" fname="{{x.full_name}}" ng-if="x.adminrole=='2'" ContactID="{{x.memberid}}">
+                    <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_black f17px ">{{x.full_name}}</div>
+                        <span class="c_ccc f15px">{{x.joiningdatetime}}</span>
+                    </div>
+                </a>
+                <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0'" ParticipantID="{{x.memberid}}" ChannelID="{{x.feedchannel_id}}">Add Friend</a>
+                <a href="#addmemberadin_mortr" type="AddModerators" class="d-flex alignv modal-trigger addmemberadin_mortr" ng-if="GroupAdminMembers.loginadminrole=='1'">
+
+                    <i class="circle mw50px grey lighten-4 box50px mw50px material-icons point-flex">add</i>
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_blue f17px ">Add Moderators</div>
+
+                    </div>
+                </a>
+
+
+
+            </div>
+
+        </div>
+        <div class="col s12 padding5pxtb lightgray">
+
+            Moderators are like admins, but the limited Controls. They can manage membership ,review , post and more.<a href="#!" class="mlr4px">Learn more</a>
+        </div>
+    </div>
+
+
+</div>
+<div id="invited">
+    <div class="d-flex alignv padding12pxlr bottomborder_ccc bgfff">
+        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+        <div class="filter_searchinputbar posaferpageheader fg1">
+            <input type="text" placeholder="Search" class="filter_searchinput mzero" ng-model="searchInvited" required="">
+            <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col s12 paddingno">
+            <div class="padding12pxlr linkactive_a borderbottom1pxed_a">
+
+
+                <div class="d-flex alignv padding5pxtb bottomborder_ccc InvitedDiv" ng-repeat="x in InvitedMember | filter:searchInvited" ng-if="x.invited=='1'">
+                    <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_black f17px ">{{x.full_name.trim()}}</div>
+
+                    </div>
+                    <a href="#!" class="btn-small waves-effect silver shadow_none">Cancel</a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="blocked">
+    <div class="d-flex alignv padding12pxlr bottomborder_ccc bgfff">
+        <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+        <div class="filter_searchinputbar posaferpageheader fg1">
+            <input type="text" placeholder="Search" class="filter_searchinput mzero" ng-model="searchBlocked" required="">
+            <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col s12 paddingno">
+            <div class="paddding_a5px12px linkactive_a borderbottom1pxed_a">
+
+                <a href="#UnblockMembers" class="d-flex alignv modal-trigger SelectMember" ng-click="SelectMember()" ng-repeat="x in BlockedMembers | filter:searchBlocked" FeedChannelID="{{x.feedchannel_id}}" FeedChannelTitle="{{x.full_name}}" FeedChannelGroupID="{{x.memberid}}" FeedChannelLogo="{{x.profilepic}}" ng-if="x.blocked=='1' || x.resigned=='1' || x.removed=='1' || x.muted=='1' || x.leftt=='1'" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                    <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" height="50" width="50" class="circle border1pxf1 coversize mw50px" alt_firstleter="{{x.full_name.trim().substring(0,1)}}">
+                    <div class="flexgrow1 ml10px">
+                        <div class="c_black f17px ">{{x.full_name}}</div>
+                        <span class="c_ccc f15px">{{x.joiningdatetime}}</span>
+                    </div>
+                </a>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="UnblockMembers" class="modal bottom-sheet brds15pxlrt mxhight90">
+    <div class="modal-content no-padding">
+        <div class="grow1 modal-header">
+            <a href="#!" class="modal-close"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1 marginlr10px f16px bold AdminMembers"></div>
+            <div class=" right-align"><a href="#!" class="c_light_black"><i class="fa fa-expand"></i></a></div>
+        </div>
+
+
+        <ul class='c_light_black_a'>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="UnBlock Member">
+                    <i class="fa fa-ban grouplisticon"></i>
+                    <span class="fg1">Unblock Member </span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove Member">
+                    <i class="material-icons grouplisticon">clear_all</i>
+                    <span class="fg1">Remove Member</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#!" class="d-flex alignv padding10px MembersAction" Action="View Profile">
+                    <i class="material-icons grouplisticon">assignment_ind</i>
+                    <span class="fg1">View Profile </span>
+                </a>
+            </li>
+            <li>
+                <a href="#!" class="modal-trigger d-flex alignv padding10px setUserMessageBoxpop" MessageType="Messages">
+                    <i class="material-icons grouplisticon">message</i>
+                    <span class="fg1">Send Message </span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</div>
+<div id="RemoveAdminMembers" class="modal bottom-sheet brds15pxlrt mxhight90">
+    <div class="modal-content no-padding">
+        <div class="grow1 modal-header">
+            <a href="#!" class="modal-close mr8px"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1  bold AdminMembers"></div>
+        </div>
+
+
+        <ul class='c_light_black_a  w100 linkactive_all'>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove as Admin">
+                    <i class="material-icons grouplisticon">person_pin</i>
+                    <span class="fg1">Remove as Admin </span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove Member">
+                    <i class="material-icons grouplisticon">clear_all</i>
+                    <span>Remove Member</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#!" class="d-flex alignv padding10px MembersAction" Action="View Profile">
+                    <i class="material-icons grouplisticon">assignment_ind</i>
+                    <span>View Profile </span>
+                </a>
+            </li>
+            <li>
+                <a href="#!" class="modal-trigger d-flex alignv padding10px setUserMessageBoxpop" MessageType="Messages">
+                    <i class="material-icons grouplisticon">chat</i>
+                    <span>Send Message </span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</div>
+
+
+<div id="RemoveModeratorsMembers" class="modal bottom-sheet brds15pxlrt mxhight90">
+    <div class="modal-content no-padding">
+        <div class="grow1 modal-header">
+            <a href="#!" class="modal-close mr8px"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1  bold AdminMembers"></div>
+        </div>
+
+
+        <ul class='c_light_black_a  w100 linkactive_all'>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove as Moderator">
+                    <i class="material-icons grouplisticon">person_pin</i>
+                    <span class="fg1">Remove as Moderator </span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove Member">
+                    <i class="material-icons grouplisticon">clear_all</i>
+                    <span>Remove Member</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#!" class="d-flex alignv padding10px MembersAction" Action="View Profile">
+                    <i class="material-icons grouplisticon">assignment_ind</i>
+                    <span>View Profile </span>
+                </a>
+            </li>
+            <li>
+                <a href="#!" class="modal-trigger d-flex alignv padding10px setUserMessageBoxpop" MessageType="Messages">
+                    <i class="material-icons grouplisticon">chat</i>
+                    <span>Send Message </span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</div>
+
+@*<div id="AddMembers" class="modal bottom-sheet brds15pxlrt bgfff mxhight90">
+    <div class="modal-content no-padding">
+        <div class="grow1 modal-header">
+            <a href="#!" class="modal-close mr8px"><i class="fa fa-times"></i></a>
+            <div class="flexgrow1  bold AdminMembers"></div>
+
+        </div>
+
+
+        <ul class='c_light_black_a w100 linkactive_all'>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Make Admin">
+                    <i class="material-icons grouplisticon">person_pin</i>
+                    <span class="fg1">Make Admin </span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Remove Member">
+                    <i class="material-icons grouplisticon">clear_all</i>
+                    <span class="fg1">Remove Member</span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Mute Member">
+                    <i class="material-icons grouplisticon">   voice_over_off </i>
+                    <span class="fg1">Mute Member</span>
+                </a>
+            </li>
+            <li ng-if="GroupAdminMembers.loginadminrole=='1'">
+                <a href="#!" class="d-flex alignv MembersAction padding10px" Action="Block Member">
+                    <i class="fa fa-ban grouplisticon"></i>
+                    <span class="fg1">Block Member</span>
+                </a>
+            </li>
+            <li>
+                <a href="#!" class="d-flex alignv padding10px MembersAction" Action="View Profile">
+                    <i class="material-icons grouplisticon">assignment_ind</i>
+                    <span class="fg1">View Profile </span>
+                </a>
+            </li>
+            <li>
+                <a href="#!" class="modal-trigger d-flex alignv padding10px setUserMessageBoxpop" MessageType="Messages">
+                    <i class="material-icons grouplisticon">message</i>
+                    <span class="fg1">Send Message </span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</div>*@
+<div class="modal grdbottomshadelightgray bottom-sheet brds15pxlrt  mxhight90" id="AddMembers">
+    <div class="modal-content no-padding">
+        <div class="d-flex alignv  borderbottom1pxed padding10px ">
+            <a href="#!" class="modal-close mr10px box30px mw30px point-flex material-icons">close</a>
+            <div class="flexgrow1 f15px bold AdminMembers"></div>
+
+        </div>
+        <a href="#!" class="modal-close black-text MembersAction" Action="Make Admin" ng-if="GroupAdminMembers.loginadminrole=='1'">
+            <div class="d-flex alignv padding10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="material-icons">person_pin</i>
+                </div>
+                <div class="fg1 f20px bold5">Make Admin </div>
+            </div>
+        </a>
+        <a href="#!" class="modal-close black-text MembersAction" Action="Remove Member" ng-if="GroupAdminMembers.loginadminrole=='1'">
+            <div class="d-flex alignv padding10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="material-icons">clear_all</i>
+                </div>
+                <div class="fg1 f20px bold5">Remove Member</div>
+            </div>
+        </a>
+        <a href="#!" class="modal-close black-text MembersAction" Action="Mute Member" ng-if="GroupAdminMembers.loginadminrole=='1'">
+            <div class="file-field input-field d-flex alignv paddinglr10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="material-icons">   voice_over_off </i>
+                </div>
+                <div class="fg1 f20px bold5">Mute Member</div>
+            </div>
+        </a>
+        <a href="#!" class="modal-close black-text MembersAction" Action="Block Member" ng-if="GroupAdminMembers.loginadminrole=='1'">
+            <div class="d-flex alignv padding10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="fa fa-ban"></i>
+                </div>
+                <div class="fg1 f20px bold5">Block Member</div>
+            </div>
+        </a>
+        <a href="#!" class="black-text MembersAction" Action="View Profile">
+            <div class="d-flex alignv padding10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="material-icons">assignment_ind</i>
+                </div>
+                <div class="fg1 f20px bold5">View Profile</div>
+            </div>
+        </a>
+        <a href="#!" class="black-text setUserMessageBoxpop" MessageType="Messages">
+            <div class="d-flex alignv padding10px">
+                <div class="box40px justc circle alignv d-flex grey lighten-2 mr8px">
+                    <i class="material-icons">message</i>
+                </div>
+                <div class="fg1 f20px bold5">Send Message</div>
+            </div>
+        </a>
+    </div>
+</div>
+    <div id="detailgroup_memberiner_seeallfriends" PageNo="1" newgroup="newtogroup" class="modal right-sheet bgfff memberscrollload">
+        <div class="feedonStart active myfeeddocument">
+            <header class="mythemecolor pageheader bgfff bottomborder_ccc">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 text_ellipse">Friends</div>
+
+            </header>
+            <div class="row padddingno_div">
+
+
+                <div class="col s12">
+                    <div class="d-flex linkactive padding12px alignv FriendsDiv" ng-repeat="x in OthersMembers | filter: searchTextMembers" ng-if="x.isfriend=='1' && x.isself=='0' && x.active=='1'">
+                        <a href="#AddMembers" class="fg1 d-flex aligntop modal-trigger SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                            <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black"> {{x.full_name}}</div>
+
+                                <div class="c_light_black f14px text_ellipse2lines">Studing at student</div>
+                            </div>
+                        </a>
+                        <a class="waves-effect modal-trigger btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered  gotofeedsgroup" MessageType="Messages" @*setUserMessageBox" href="#teammessages"*@ href="#!" FeedChannelID="{{x.feedchannel_id}}" FeedChannelTitle="{{x.full_name}}" FeedChannelGroupID="{{x.memberid}}" FeedChannelLogo="{{x.profilepic}}" ng-if="x.isfriend=='1' && x.isself=='0'">Message</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="detailgroup_memberiner_seeall" PageNo="1" newgroup="newtogroup" class="modal right-sheet bgfff memberscrollload" From="Recent">
+        <div class="feedonStart active myfeeddocument">
+            <header class="mythemecolor pageheader bgfff bottomborder_ccc">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 text_ellipse">New to the Group</div>
+
+            </header>
+            <div class="row padddingno_div">
+                <div class="col s12">
+                    <div class="d-flex linkactive padding12px alignv FriendsDiv" ng-repeat="x in RecentMembers | filter: searchTextMembers" ng-if="x.isrecent =='1' && x.active=='1'">
+                        <a href="#AddMembers" class="fg1 d-flex modal-trigger aligntop SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                            <img ng-src="{{x.profilepic}}" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black">{{x.full_name}}</div>
+
+                                <div class="c_light_black f14px text_ellipse2lines">
+                                    {{x.educationdetails}}
+
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0' " ParticipantID="{{x.MemberID}}" ChannelID="{{x.FeedChannel_ID}}">Add Friend</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailgroup_memberiner_seeallthings" PageNo="1" newgroup="withthings" class="modal right-sheet bgfff memberscrollload">
+        <div class="feedonStart active myfeeddocument">
+            <header class="mythemecolor pageheader bgfff bottomborder_ccc">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 text_ellipse">Members With Things in</div>
+
+            </header>
+            <div class="row padddingno_div">
+
+
+                <div class="col s12">
+                    <div class="d-flex linkactive padding12px alignv FriendsDiv" ng-repeat="x in OthersMembers | filter: searchTextMembers" ng-if="x.mutualfriends !='0' && x.isself=='0' && x.active=='1'">
+                        <a href="#AddMembers" class="fg1 d-flex modal-trigger aligntop SelectMember" ng-click="SelectMember()" fname="{{x.full_name}}" ContactID="{{x.memberid}}">
+                            <img ng-src="{{x.profilepic}}" ng-if="x.profilepic!=''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.profilepic==''" alt_firstleter="{{x.full_name.trim().substring(0,1)}}" height="50" width="50" class="circle mr8px mw50px">
+                            <div class="fg1">
+                                <div class="c_black">{{x.full_name}}</div>
+                                <div class="c_light_black f14px text_ellipse2lines">
+                                    {{x.educationdetails}}
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#groupwholike" class="waves-effect  btn-small oxyprimarybtn borderbtn ml5px mwfc brds5px bordered AddFriends" ng-if="x.isfriend=='0' && x.isself=='0' " ParticipantID="{{x.memberid}}" ChannelID="{{x.feedchannel_id}}">Add Friend</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

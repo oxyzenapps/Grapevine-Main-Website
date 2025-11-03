@@ -1,0 +1,141 @@
+﻿@using oxyzenapp.Models
+@model Addviewlayout
+@{
+    var count = 0;
+    var total_count = 0;
+    var imagecount = 0;
+
+}
+
+<div id="Viewlayout">
+<div class="row headsort" style="margin-left:0px; margin-right:0px; ">
+
+    <div class="col s12" style="padding:0px;">
+        <ul class="tabs">
+            @foreach (var item in Model._Viewlayout_SalableArea)
+            {                
+                    count++;
+                    if (count == 1)
+                    {
+                    <li class="tab col  borright"><a class="active" href="#viewtest-@count">@item.Salable_Area</a></li>
+                    }
+                    else
+                    {
+                    <li class="tab col  borright"><a href="#viewtest-@count">@item.Salable_Area</a></li>
+                    }
+                
+            }
+        </ul>
+
+    </div>
+
+    @foreach (var item in Model._Viewlayout_SalableArea)
+    {       
+            imagecount++;
+            total_count++;
+            <div id="viewtest-@total_count" class="col s12" style="margin-top:15px;">
+
+                <div class="col s12" style="margin:10px 0px; font-size:14px; padding-left:2px">CONFIGURATION</div>
+
+                <div class="col s12 maindiv" style="margin-top:30px !important; width:100% !important; background-color:#fff; height:260px">
+                    <div class="col s12 basecss" style="background-color:#fff; font-size:14px;">
+                        Base Price: @Html.Raw(@item.Currency) @item.basic_value
+                    </div>
+                    @*<div class="col s12" style="text-align: -webkit-center;">
+                        <img class="materialboxed" width="200" src="~/images/layout.jpg">
+                    </div>*@
+                    <div class="ds-gallery-nav-box secondary-nav to-inherit center-align" style="margin-left: 10px;">
+                        <div class="nav-item to-inherit div1 active" style="font-size:small" onclick="$('.image1').show(); $('.image2').hide(); $('.image3').hide();$('.image4').hide();$('.image5').hide(); $(this).addClass('active'); $('.div2').removeClass('active'); $('.div3').removeClass('active');$('.div4').removeClass('active');$('.div5').removeClass('active');" type="secondary">3D</div>
+                        <div class="nav-item to-inherit div2" style="font-size:small" onclick="$('.image1').hide(); $('.image2').show(); $('.image3').hide(); $('.image4').hide(); $('.image5').hide(); $(this).addClass('active'); $('.div1').removeClass('active'); $('.div3').removeClass('active'); $('.div4').removeClass('active'); $('.div5').removeClass('active');" type="secondary">2D</div>
+                    </div>
+
+
+                    <div class="clearfix qv-config-content" style="top: 0px;">
+
+                        <div class="project-nsv-container">
+
+                            <div class="ds-gallery-images-container to-inherit" data-config-id="24321">
+                                <div class="primary-section" data-floor="Ground Level">
+                                    <div class="image-section secondary-section image1" style="display:block;     margin: 15px auto auto;" data-id="0">
+
+                                        <img class="materialboxed" width="200" src="@item.Image_3d">
+
+                                    </div>
+                                    <div class="image-section secondary-section image2" style="display:none;" data-id="1" data-view="2D">
+
+                                        <img class="materialboxed" width="200" src="@item.Image_2d">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="config vouchers-cta"></div>
+                            <div class="ds-gallery-nav-box1 secondary-nav1 to-inherit" style="margin-top:20px;">
+                            </div>
+                        </div>
+                        <div class="project-nsv-container-stubs" style="display: none;">
+                            <div class="image-stub stub"></div>
+                            <div class="large-stub stub"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col s12" style="border: #d9d9d9 solid 1px;margin-top:6px; margin-top:10px; background-color:#fff; text-transform:none; padding-top:5px; padding-bottom:5px; color:#ccc;">
+                    <span style="color: #585858;">@item.Description</span>
+                    <span style="display:block; color: #585858; font-size:12px;">RERA Carepet Area <span style="color: #08419a;"> @item.CARPET_AREA_RERA @item.Unit_id1</span></span>
+                    <span style="display:block; color: #585858; font-size:12px;">Saleable Area <span style="color: #08419a;"> @item.Salable_Area @item.Unit_id1</span></span>
+                    <span style="display:block; color: #585858; font-size:12px;">Carpet Area<span style="color:#08419a;"> @item.Carpet_Area @item.Unit_id1 <span style="color:#e20303">(-@item.Loading %)</span></span></span>
+
+                </div>
+
+                @if (Model._Viewlayout_SalableArea.Count > 0 && Model._Viewlayout_Banks.Count > 0)
+                {
+                <div class="col s12" style="border: #d9d9d9 solid 1px;margin-top:6px; margin-top:10px; background-color:#fff; text-transform:none; padding-top:5px; padding-bottom:5px; color:#ccc;">
+
+                    <span style="display:block; color: #585858; font-size:12px;">Base Price <span style="color: #08419a;"> @Html.Raw(@Model._Viewlayout_Banks[2].Currency) @item.basic_value</span></span>
+                    <span style="display:block; color: #585858; font-size:12px;">All Inclusive Price <span style="color: #08419a;">@Html.Raw(@Model._Viewlayout_Banks[2].Currency) @item.AllInclusivePrice</span></span>
+                    <span style="display:block; color: #585858; font-size:12px;"><a href="#" style="color:#08419a;">Detailed Price List</a> | <a href="#" style="color:#08419a;">Room Sizes</a></span>
+
+                </div>
+                }
+
+                <div class="col s12" style="border: #d9d9d9 solid 1px;margin:0 auto;margin-top: 0px; margin-bottom:40px; padding:0px;">
+                    <div class="outerdiv" style="padding-bottom:6px;">
+                        @if (Model._viewlayout_configuration.Count > 0)
+                        {
+                        <h5 style="font-size:16px; padding-left:10px; padding-top: 5px; color:#08419a;">Bank Offers(@Model._viewlayout_configuration[0].bankcount)</h5>
+                        }
+                        <section class="center2 slider">
+                            @foreach (var itembank in Model._Viewlayout_Banks)
+                            {
+                                if (Model._Viewlayout_Banks.Count > 0)
+                                {
+                            <div class="col-md-12">
+                                <div class="projecttype1" style="border:solid 1px #d9d9d9;">
+                                    <div class="col s12 bankimage">
+                                        <img src="@itembank.logo" />
+                                    </div>
+                                    <div class="col s12 center-align" style="padding-top: 6px;">
+                                        @itembank.Scheme_Name
+                                    </div>
+                                    <div class="col s12 center-align" style="padding:0px; font-size:10px">
+                                        <span style="color:#e80909">EMI:</span> @Html.Raw(@itembank.Currency) @itembank.EMI<span style="color:#e80909">/</span> @itembank.Noofyears Years
+                                    </div>
+                                </div>
+                            </div>
+                                }
+                            }
+
+                        </section>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        }
+       
+
+</div>
+</div>

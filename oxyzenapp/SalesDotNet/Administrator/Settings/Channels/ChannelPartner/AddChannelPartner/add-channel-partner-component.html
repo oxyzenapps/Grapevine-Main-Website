@@ -1,0 +1,38 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addChannelPartnerCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="channelPartnerFormGroup" novalidate>
+             <div class="select-in-box">
+                  <label class="black-text">Channel Partner</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.channelPartner}">{{loader.channelPartner ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Channel Partner" class="wrap-in-element CPEntityFeedChannelID_Select" ng-model="channelPartnerForm.CPEntityFeedChannelID" pagecount="1" searchonkeyup="cpSelectWrapAction(true)" pagination="cpSelectWrapAction()" ng-change="channelPartnerChange()" id="CPEntityFeedChannelID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option html-data="<div class='d-flex alignv'><img src='{{x.PageLogo}}' alt_firstleter='{{x.PageName.trim().substring(0,1)}}' class='box40px mw40px circle coversize mr10px'><div class='fg1'>{{x.PageName}}</div></div>"  ng-selected="channelPartnerForm.CPEntityFeedChannelID == x.FeedChannelID" ng-repeat="x in channelPartnersList" value="{{x.FeedChannelID}}"></option>
+                  </select>
+              </div>
+              <div class="select-in-box"  ng-class="{'disabled-content':!(channelPartnerForm.CPEntityFeedChannelID > 0)}">
+                  <label class="black-text">Channel Partner Office</label>
+                  <a class="select-in-trigger  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text " ng-class="{'fa-spin':loader.channelPartnerOffice}">{{loader.channelPartnerOffice ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Channel Partner Office" class="wrap-in-element"  ng-model="channelPartnerForm.CPEntityAddressID"  id="CPEntityAddressID" required>
+                      <option class="hide" value="" disabled></option>
+                      <option ng-selected="channelPartnerForm.CPEntityAddressID == x.contactaddressid" ng-repeat="x in channelPartnersOfficeList" value="{{x.contactaddressid}}">{{x.faddress}}</option>
+
+                  </select>
+              </div>
+              <div class="right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveChannelPartner()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

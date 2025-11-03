@@ -1,0 +1,155 @@
+﻿<div class="wh100" ng-controller="poiController">
+
+<div class="row mb0-im wh100">
+    <div class="col s12  offset-l3 l6 h100per d-flex flex_col">
+
+        <div class="select-in-box   white padding5px10px brds5px" ng-if="Admin==1">
+            <label class="grey-text text-darken-2">Executive</label>
+            <a class="select-in-trigger  padding5pxtb fc_inherit     grey-text text-darken-1 d-flex  alignv ">
+                <div class="fg1 select-in-data black-text">Select Executive </div>
+                <i class="material-icons blue-text " ng-class="{'fa-spin':loader.executive}">{{loader.executive ? 'rotate_right':'expand_more'}}</i>
+            </a>
+            <select title="Select Executive" ng-change="getPoi()" class="wrap-in-element"  ng-model="$parent.poiExecutiveFeedChannelID">
+                <option class="hide" value="" disabled></option>
+                <option html-data='<div class="d-flex alignv"><img src="{{x.employeeprofilepic}}" alt_firstleter="{{x.employeename.slice(0,1)}}" class="box40px mw40px circle coversize mr10px"><div class="fg1">{{x.employeename}}</div></div>'  ng-repeat="x in companyEmployeesListing" value="{{x.feedchannelid}}"></option>
+
+            </select>
+        </div>
+        <div class="upwardeffect fg1 d-flex flex_col" ng-if="poiExecutiveFeedChannelID>0">
+            <div class="center-align    padding10px">
+                <div class="d-flex-inline alignv">
+                    <button title="Previous Date" class="mr10px waves-effect white circle box40px blue-text  border_none point-flex" ng-click="dateChangeControls(-1)"><i class="material-icons f20px">arrow_back_ios</i></button>
+                    <div class="point-flex white brds30px  relative padding5px10px">
+                        <i class="material-icons mr5px grey-text text-darken-2">calendar_month</i>
+                        <div class="">{{$parent.StartDate}}</div>
+                        <input class="datepicker border_none  opacity_0 absolute topleft0px wh100-im " ng-change="dateChange(StartDate)"  ng-model="StartDate" readonly="">
+                    </div>
+                    <button title="Next Date"  class="ml10px waves-effect  white circle box40px blue-text  border_none point-flex" ng-click="dateChangeControls(1)"><i class="material-icons f20px">arrow_forward_ios</i></button>
+
+                </div>
+            </div>
+
+          
+            <div class="col s12 white fg1 d-flex flex_col mb20px brds5px padding10px upwardeffect   relative">
+
+
+                <div class="">
+                    <!-- <div class="right-align mb10px">
+        <button class="btn blue waves-effect" ng-click="reloadListing()"><i class="material-icons left">sync</i> Reload</button>
+    </div>-->
+                    <div class="right-align mb10px">
+                        <div class="d-flex-inline alignv border1pxed padding5px10px z- -1 grey brds30px lighten-4">
+                            <i class="material-icons f20px mr5px">map</i>
+                            <span class="mr10px f13px">Map View </span>
+                            <div class="switch">
+                                <label>
+
+                                    <input ng-model="mapview"  ng-change="mapViewChange(mapview)" type="checkbox">
+                                    <span class="lever mzero"></span>
+
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="red-text center-align upwardeffect" ng-if="listingData.length == 0">No data</div>
+                </div>
+                <div class="fg1 w100" ng-if="listingData.length > 0">
+                    <div class="red-text center-align upwardeffect relative wh100"    ng-if="mapview">
+                        <img src="../workplace_resfile/images/maprefresh.gif"  ng-if="mapViewLoader" class="centerlize">
+                        <div class="white poiMapView wh100"></div>
+               </div>
+                    <div class="borderbottom1pxed   w100 padding5pxtb upwardeffect" ng-repeat="x in listingData" ng-if="!mapview">
+                        <div class="d-flex">
+                            <img grpvimgpannel="{{x.photo}}" src="{{x.photo}}" class="relative mr10px brds10px objectFitCover" ssssrc="https://media.istockphoto.com/id/1486674561/photo/young-woman-taking-a-selfie.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=ZbH8PakbBL8UAFhvsFSRAWXJakqz92UgnFFxRC3ucj0=" style="
+    width: 100px;
+
+    height: 110px;
+
+    z-index:1
+">
+                            <div class="fg1">
+                                <div class="d-flex alignv mb5px">
+                                    <div class="fg1">
+                                        <div class="f13px  d-flex alignv">
+                                            <i class="material-icons mr10px grey-text text-darken-2">schedule</i> <span class="grey-text text-darken-1">{{x.poitime}} </span>
+                                        </div>
+                                    </div>
+                                    <div class="f13px  grey lighten-2 center-align bold5 brds10px paddinglr10px">
+                                        {{x.poiplacetype}}
+                                    </div>
+                                </div>
+
+                                <div class="d-flex  ">
+                                    <i class="material-icons-outlined mr10px mt3 grey-text text-darken-2">person_pin_circle</i>
+                                    {{x.poiplacename}}
+                                </div>
+                                <div class="d-flex  ">
+                                    <i class="material-icons-outlined mr10px mt3 grey-text text-darken-2">chat</i>
+                                    {{x.comments ? x.comments : 'N/A'}}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+
+                </div>
+
+                <div class="point-flex  bg_tran_white_light wh100-im absolute-im topleft0px" style="z-index:2" ng-if="listingLoader">
+                <div class="preloader-wrapper  active" >
+                    <div class="spinner-layer spinner-blue">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-red">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-yellow">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+
+                    <div class="spinner-layer spinner-green">
+                        <div class="circle-clipper left">
+                            <div class="circle"></div>
+                        </div><div class="gap-patch">
+                            <div class="circle"></div>
+                        </div><div class="circle-clipper right">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+
+
+</div>

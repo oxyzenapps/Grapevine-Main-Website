@@ -1,0 +1,158 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model BankDetails
+
+<div class="white padding5px mb8px z-depth-1" singleonoff>
+    <div class="overflow_hidden borderbottom1pxed" tg_on_off>
+        <div class="d-flex alignv grey-text text-darken-2  f15px">
+            <div class="crbox cr_iconleft fg1 paddingno">
+                <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                <div class="cr_content   f15px grey-text text-darken-2">
+                    <div class="ml5px">
+                        Cards
+                    </div>
+                </div>
+            </div>
+            <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv GetContactCards" href="#!"><span class="bold black-text">Saved Cards</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+        </div>
+        <div class="off_switch upwardeffect grey lighten-4">
+            <div class="paddingtb10px">
+                <div class="mybankcard visacard card_saved_state  shadow_none cardselected DefaultCardID" DefaultCardID="@Model.DefaultCardID">
+                    @foreach (var card in Model.ContactCard)
+                    {
+                        <div class="valign padddingno_div flexwrap">
+                            <div class="col-xs-12">
+                                <div class="inputbox">
+                                    <input type="text" class="form-control NameOfCardHolder" value="@card.NameonCard" id="nickname1" required="">
+                                    <span><i class="material-icons"> person</i> Account Holder Name</span>
+                                </div>
+                            </div>
+                            <div class="col s12">
+                                <div class="inputbox cardnumberinput">
+                                    <input type="text" class="form-control CardNumber" value="@card.CardNumber" required="">
+                                    <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                                </div>
+                            </div>
+                            <div class="col s12 mt5"></div>
+                            <div class="col s6">Card Expiry</div>
+                            <div class="col s6  right-align">
+                                <span class="bankselect">
+                                    <select id="card_month1" class="ExpiryMonth browser-default">                                      
+                                        <option value="@card.ExpireMonth" selected>@card.ExpireMonth</option>
+                                    </select>
+                                </span>
+                                <span class="bankselect">
+                                    <select id="select_year1" class="ExpiryYear browser-default">                                     
+                                        <option value="@card.ExpireYear">@card.ExpireYear</option>
+                                    </select>
+                                </span>
+                            </div>
+                            <div class="col s12 mtb12  right-align">
+                                <input type="number" placeholder="CVV" class="pull-left cvvinput CurrentCustomerCVV ">
+                                <img class="bankcardlogo" src="">
+                            </div>
+                            <div class="col s12 divider"></div>
+                            <div class="col s12 mtb10px center-align hidenon_edit">
+                                <a href="#!" class="btn btn_smt  mb8 edit_mode_toggle SaveCustomerCard"> Save </a>
+                                <a href="#!" class="btn-flat btn_smt blue-text bold edit_mode_toggle"> Discard</a>
+                            </div>
+                        </div>
+                    }               
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="overflow_hidden borderbottom1pxed DefaultBankID" tg_on_off  DefaultBankID="@Model.DefaultBankID">
+        <div class="d-flex alignv grey-text text-darken-2  f15px">
+            <div class="crbox cr_iconleft fg1 paddingno">
+                <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                <div class="cr_content   f15px grey-text text-darken-2">
+                    <div class="ml5px">
+                        Net Banking
+                    </div>
+                </div>
+            </div>
+            <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv GetAllNetBanks" href="#!"><span class="bold black-text">Select Bank</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+        </div>
+        @foreach (var netbank in Model._PaymentGatewaybankList)
+        {
+            <div class="off_switch upwardeffect grey padding10px lighten-4">
+                <div class="bankinformtion bankselected shadow_none">
+                    <img src="@netbank.BankSmallDisplayLogo" class="bankimage vam">
+                    <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i>@netbank.BankLongName</div>
+                </div>
+            </div>
+        }  
+    </div>
+    <div class="overflow_hidden borderbottom1pxed DefaultUPIID" tg_on_off  DefaultUPIID="@Model.DefaultUPIID">
+        <div class="d-flex alignv grey-text text-darken-2  f15px">
+            <div class="crbox cr_iconleft fg1 paddingno">
+                <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                <div class="cr_content   f15px grey-text text-darken-2">
+                    <div class="ml5px">
+                        UPI
+                    </div>
+                </div>
+            </div>
+            <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv modal-trigger" href="#!"><span class="bold black-text GetAllUpiAccounts">Select UPI</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+        </div>
+        @foreach (var upi in Model.UpiAcconuts)
+        {
+            <div class="off_switch upwardeffect grey padding10px lighten-4">
+                <div class="d-flex alignv padding5px white brds5px">
+                    <img src="../workplace_resfile/images/icons/upiicon.png" class="box40px mw40px mr10px">
+                    <div class="bold_ex">@upi.UPIVirtualAddress</div>
+                </div>
+            </div>
+        }     
+    </div>
+    <div class="overflow_hidden borderbottom1pxed DefaultWalletID" tg_on_off  DefaultWalletID="@Model.DefaultWalletID">
+        <div class="d-flex alignv grey-text text-darken-2  f15px">
+            <div class="crbox cr_iconleft fg1 paddingno">
+                <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                <div class="cr_content   f15px grey-text text-darken-2">
+                    <div class="ml5px">
+                        Wallet
+                    </div>
+                </div>
+            </div>
+            <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv GetAllwallets" href="#!"><span class="bold black-text">Select Wallet</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+        </div>
+        @foreach (var wallet in Model._GetApplicantWallitAccounts)
+        {
+            <div class="off_switch upwardeffect grey padding10px lighten-4">
+                <div class="d-flex alignv padding5px white brds5px">
+                    <img src="@wallet.ImagePath" class="box40px mw40px mr10px">
+                    <div class="bold_ex">@wallet.LinkedMobileNo</div>
+                </div>
+            </div>
+        }     
+    </div>
+    <div class="overflow_hidden borderbottom1pxed  DefaultRtgsBankID" tg_on_off  DefaultRtgsBankID="@Model.DefaultRtgsBankID">
+        <div class="d-flex alignv grey-text text-darken-2  f15px">
+            <div class="crbox cr_iconleft fg1 paddingno">
+                <input type="radio" name="mypaymode" class="tg_on_off singleonoff">
+                <div class="cr_content   f15px grey-text text-darken-2">
+                    <div class="ml5px">
+                        RTGS/NEFT UTR Number
+                    </div>
+                </div>
+            </div>
+            <a class="d-flex whitespace_nowrap brds5px  linkactive black-text alignv  GetAllRtgsBanks" href="#!"><span class="bold black-text">Select Bank</span> <i class="material-icons mr5pxminus">chevron_right</i></a>
+        </div>
+        <div class="off_switch upwardeffect grey padding10px lighten-4">
+            @foreach (var rtgs in Model._Get_RTGSbanks)
+            {
+                <div class="off_switch upwardeffect grey padding10px lighten-4">
+                    <div class="bankinformtion bankselected shadow_none">
+                        <img src="@rtgs.BankSmallDisplayLogo" class="bankimage vam">
+                        <div class="bankinformation_title"> <i class="fa fa-university banktite_icon" aria-hidden="true"></i>@rtgs.BankLongName</div>
+                    </div>
+                </div>
+            }
+            <input type="text" class="browser-default border_none brds5px w100 padding10px border1pxccc " placeholder="Enter UTR No.">
+        </div>
+    </div>
+</div>

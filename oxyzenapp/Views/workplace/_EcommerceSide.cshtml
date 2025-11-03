@@ -1,0 +1,122 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+    <li class="bgyel stickytop">
+        <div class="paddding5px12px">
+            <a href="#!" class="d-flex alignv">
+                <img class="circle coversize mw50px" height="50" width="50" src="@Model.ProfilePic">
+                <span class="ml10px black-text bold lineheight17px">@Model.Name</span>
+            </a>           
+        </div>
+    </li>
+    @*<li>
+        <a href="/workplace/Payment" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px ">
+                <i class="fa fa-credit-card grouplistitem-fonticons" aria-hidden="true"></i>
+            </div>
+            <div class="" style="line-height: 11px;">
+                Payment
+                <div class="f14px c_light_black bold mt5">Balance    <span class="ml5px" id="BalanceAmount">@Model.Currency @Model.Amount  </span></div>
+            </div>
+        </a>
+        <a href="/workplace/CustomerBill" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><i class="fa fa-shopping-bag"></i></div>
+            My Cart
+        </a>
+        <a href="/workplace/CustomerOrder" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+            My Orders
+        </a>
+        <a href="/workplace/CustomerBill" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+            My Bills
+        </a>
+    
+        <a href="/Home/MyPayments" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+            My Payments
+        </a>
+        <a href="/Home/MyAccount" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+            My Account
+        </a>
+        <a href="/workplace/CustomerBill" class="d-flex-im alignv padding12px">
+            <div class="mw30px box30px point-flex mr12px "><img src="../workplace_resfile/images/emenu_icon/myorder.png" class="wh100"> </div>
+            My  Reward Points
+        </a>
+        <div class="ml10px l-h30">
+            <span class="f-w">Promo Code</span>
+            <div class="padding10px">
+                <a href="#" class="d-flex alignv black-text"><span class="material-icons">card_giftcard</span>Gift Card</a>
+                <a href="#" class="d-flex alignv black-text"><span class="material-icons">code</span>Promo Codes</a>
+                <a href="#" class="d-flex alignv black-text"><span class="material-icons">local_offer</span>Bank Offer</a>
+            </div>
+        </div>
+    </li>*@
+ 
+
+<li>
+    <a href="#!" class="d-flex-im alignv padding12px MyPayments">
+        @*<div class="mw30px box30px point-flex mr12px ">
+               <img src="~/workplace_resfile/images/icons/m-paymet-4.png" class="">
+            </div>*@
+        <i class="material-icons">account_balance_wallet</i>
+        <div class="lineheight17px">
+            Payment
+            <div class="f14px grey-text text-darken-1  mt5">Balance  <span class="ml5px" id="BalanceAmount">@Model.Currency @Model.Amount  </span></div>
+        </div>
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px ShopingCart">
+        @*<div class="mw30px box30px point-flex mr12px "><img src="~/workplace_resfile/images/icons/m-cart-1.png" class="wh60"></div>*@
+        <i class="material-icons">shopping_cart</i>
+        <div class="d-flex alignv w100"><div class="fg1">My Cart</div> <span class="box20px mw20px circle point-flex red white-text ShopingCart_count">4</span></div>
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px CustomerOrders">
+        <i class="material-icons">receipt</i>
+        My Orders
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px CustomerBills">
+        <i class="material-icons">receipt</i>
+        My Bills
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px MyWishList">
+        <i class="material-icons">bookmark</i>
+        My Saved For Later Items
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px MyPayments">
+        <i class="material-icons">payment</i>
+        My Payments
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px MyAccount">
+        <i class="material-icons">account_circle</i>
+        My Account
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px myRewards">
+        <i class="material-icons">emoji_events</i>
+        My  Reward Points
+    </a>
+    <div class="divider"></div>
+    <a class="subheader paddinglr10px-im">Promotions</a>
+    <a href="#!" class="d-flex-im alignv padding12px myRewards">
+        <i class="material-icons">card_giftcard</i>
+        Gift Card
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px myRewards">
+        <i class="material-icons">loyalty</i>
+        Promo Codes
+    </a>
+    <a href="#!" class="d-flex-im alignv padding12px myRewards">
+        <i class="material-icons">account_balance</i>
+        Bank Offer
+    </a>
+     
+
+</li>
+
+@*<div class="float_ball float_ball_collapse">
+    <a href="#!" class="float_ball_tgbtn"> <i class="material-icons">radio_button_unchecked</i></a>
+    <a href="#!" class="float_ball_option"><i class="material-icons">scatter_plot</i></a>
+    <a href="#!" data-target="ecommerce-menu" class="sidenav-trigger float_ball_option"><i class="material-icons">menu</i></a>
+    <a href="/workplace/ShopingHomePage" class="float_ball_option"><i class="material-icons">home</i></a>
+</div>*@

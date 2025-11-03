@@ -1,0 +1,158 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/LifeEvent.js"></script>
+    <link href="~/workplace_resfile/css/newsheet.css" rel="stylesheet" />
+</head>
+<body class="grey lighten-4">
+    <header class="bgyel stickytop Emainheader scrollchange_allow">
+        <div class="d-flex alignv" dompx_prop="height,font-size,padding" dompx_value="8,17,85">
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="material-icons  circle waves-effect point-flex waves-light   c_green fz_inherit wh100 point-flex modal-close">arrow_back</a>
+            <div class="flexgrow1 mlr8px">
+                <img src="http://grapevine.work/workplace_resfile/images/logo.png" height="35" class="vam mytesting gocompressimage onscroll_headerchange_hide" dompx_prop="height" dompx_value="10">
+                <div class="onscroll_headerchange_show d-none">
+                    <a href="#!" class="headersearchoption_on_btn">
+                        <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc   white roboto " dompx_prop="font-size" dompx_value="25">
+                            <div class="c_light_black fa fa-search fz_inherit mr8px" dompx_prop="margin-left,margin-right" dompx_value="120,120"></div>
+                            <div class="wauto d-flex alignv fg1 fz_inherit grey-text userselect_none" dompx_prop="height" dompx_value="12">Search</div>
+                            <div class="d-flex alignv">
+                                <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                                <div href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" nearfocus_class="searchproductfocus" class="modal-trigger headersearchoption_on_btn onscroll_headerchange_attrhide waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">search  </i> </a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="modal-trigger waves-effect  circle c_green waves-light fz_inherit"><i class="material-icons vam fz_inherit point-flex wh100">mic  </i> </a>
+            <div dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="waves-effect point-flex circle c_green waves-light fz_inherit cr_toggle showHideWishList">
+                <input type="checkbox" class="cr_input">
+                <div class="cr_default"><i class="material-icons vam fz_inherit  wh100">favorite_border </i></div>
+                <div class="cr_active scalezero_ani"><i class="material-icons vam fz_inherit  wh100">favorite</i></div>
+            </div>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block circle waves-effect waves-light fz_inherit ShopingCart"><i class="vam material-icons fz_inherit point-flex wh100" notification_count=""> shopping_cart</i></a>
+            <a dompx_prop="height,width,min-width" dompx_value="10,10,10" href="#!" class="c_green d-block  circle waves-effect waves-light fz_inherit sidenav-trigger" data-target="ecommerce-menu"><i class="vam material-icons fz_inherit point-flex wh100">menu</i></a>
+        </div>
+        <div class="headersearchoption d-flex flex_col h100per">
+            <div dompx_prop="padding-left,padding-right,padding-bottom" dompx_value="38,38,55">
+                <div class="d-flex alignv brds5px paddinglr5px bgfff  border1pxccc  white roboto" dompx_prop="font-size" dompx_value="20">
+                    <a href="#!" nearfocus_class="searchproductfocus" class="c_light_black fa fa-search fz_inherit mr8px ClickValues" dompx_prop="margin-left,margin-right" dompx_value="120,120"></a>
+                    <input type="text" class="mb0-im searchproductfocus  shadow_none brds_none border_none wauto fg1 fz_inherit serchproduct_input SearchString" placeholder="Serach" dompx_prop="height" dompx_value="11" required>
+                    <a href="#!" class="c_light_black material-icons linkactive brds5px fz_inherit textclear">close</a>
+                    <div class="hideonvalid d-flex alignv">
+                        <span class="c_light_black w2px grey lighten-3 mlr4px d-inline" dompx_prop="height" dompx_value="14.6"></span>
+                        <a href="#!" class="c_light_black fa fa-camera linkactive brds5px mt3 fz_inherit" dompx_prop="margin-left,margin-right" dompx_value="72,72"></a>
+                    </div>
+                </div>
+            </div>
+            <section class="productsearchsection d-none AllSearchResult">             
+            </section>
+        </div>
+    </header>
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mb0 white mt10">
+        <div class="col s12">   
+@if (Model._VendorCart.Count > 0)
+{
+    foreach (var cart in Model._VendorCart)
+    {
+            <div class="d-flex alignv padding5pxtb borderbottom1pxed">
+                  <img src="@cart.CartImage" height="50" width="50" class="mr8px coversize circle">
+                   <div class="fg1 f15px">
+                       <div class="d-flex alignv " ><div class="fg1 bold"><a href="#CartDetails" class="modal-trigger GetCartTabs" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency" MinimumCartValue="@cart.MinimumCartValue" CartName="@cart.CartName" CartDescription="@cart.CartDescription">@cart.CartName</a></div> <div class="ml5px"> @*@cart.Currency*@ <i class="fa fa-inr vam"></i>  @cart.MinimumCartValue , @cart.Counts Items</div></div>
+                       <div class="d-flex alignv "><div class="fg1 f13px">By @cart.Name <img src="@cart.ProfilePic" height="20" width="20" class="coversize circle vam ml2px"></div> <a href="#!" class="ml5px brds5px paddinglr5px border1pxccc blue lighten-5 waves-effect blue-text Processedcarts" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency">Copy To Cart</a></div>
+                  </div>
+
+            </div>
+    }
+}
+else
+{
+    <div class="d-flex alignv padding5pxtb borderbottom1pxed">
+     
+        <div class="fg1 f15px">
+      <span>Pre Loaded Cart Not Availble in Stocks</span>
+        </div>
+
+    </div>
+
+}
+</div>
+  </div>
+
+    
+</body>
+</html>
+
+<script>
+    $(document).ready(function () {
+        var WidgetID = 0;
+        $.ajax({
+            url: "/Home/crm_feed_Widget_Button",
+            type: 'Get',
+            data: { WidgetID:WidgetID},
+            async: false,
+            success: function (response) {
+                $.each(response, function (i)
+                {
+                    if (response[i].PageURL == "" || response[i].PageURL == undefined) {
+                        //$("#" + response[i].WidgetButtonID).attr("href", "");
+                        //$("#" + response[i].WidgetButtonID).attr("href", "/Main/Products?ItemVariantID=&ItemID=&TagValues=0&WidgetID=" + response[i].WidgetID + "&SortString=&DesignIDList=&fromPage=JewelleryPage&ApplyCookies=yes");
+                    } else {
+
+                        $("#" + response[i].WidgetButtonID).attr("href", "");
+                        $("#" + response[i].WidgetButtonID).attr("href", response[i].PageURL + "?FeedListCategoryID=3&StockUnitIDList=" + response[i].StockUnitIDList + "&TopicIDList=" + response[i].TopicIDList + "&TagValueIDList=" + response[i].TagIDList + "");
+                    }
+
+
+                });
+
+            }
+        });
+    });
+    //$(document).on("click", "#DirectJumpToCart", function () {
+    //    var fromPage = "JewellryHomePage"
+    //        window.location.href = "/Dashboard/AddToCart?fromPage=" + fromPage;
+    //});
+
+    //$(document).on("click", ".GetAllWishList", function () {
+    //var DesignValueList = [];
+    //var TagValueList = [];
+    //    $.ajax({
+    //        url: "/Oxyzenhome/GetAllWishList",
+    //        type: 'GET',
+    //        data: {},
+    //        async: false,
+    //        success: function (response) {
+    //            $.each(response, function (i) {
+    //                if (response[i].TagValue == "" || response[i].TagValue == undefined) { }
+    //                else {
+    //                    $("#" + response[i].TagValue).addClass("checked");
+    //                    DesignValueList.push(response[i].TagValue);
+    //                }
+    //            });
+    //        }
+    //    });
+    //    window.location.href = "/Main/Products?ItemVariantID=&ItemID=&TagValues=&SortString=&DesignIDList=" + DesignValueList + "&fromPage=JewelleryPage&ApplyCookies=yes";
+    //});
+
+
+
+</script>
+

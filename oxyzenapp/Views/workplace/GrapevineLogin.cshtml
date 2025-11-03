@@ -1,0 +1,1058 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+@{
+    Layout = null;
+
+    var CustomerAppId = "";
+    cookies _cookies = new cookies();
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Grapevine</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/login/css/login_stylesheet.css" rel="stylesheet">
+    @*<link href="~/login/css/materialize.css" rel="stylesheet" />*@
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    @*<link href="~/login/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />*@
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    @*<link href="~/login/materialicons/materialicons.css" rel="stylesheet">*@
+    @*<script src="~/login/js/jquery.min.js"></script>*@
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+
+    <!-- Google Tag Manager -->
+    <script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PKG2VVDX');</script>
+    <!-- End Google Tag Manager -->
+
+
+    <script>
+        window.addEventListener('message', function (event) {
+            if (event.data === 'add_schoolmobileapp_themebody_class') {
+                $('body').addClass('ospreynesthomes-loginpage');
+                $('body.ospreynesthomes-loginpage .themebackground').attr('style', 'background: none !important');
+                $('body.ospreynesthomes-loginpage .themebackground .ospreyhiddenlogo_tri').attr('style', 'display: none !important');
+                $('body.ospreynesthomes-loginpage .themebackground .ospreylogionoption_tri').attr('style', 'background-color: #f5f8fa !important; ' + 'background-image: none !important; ' + 'border: 1px solid #cbd6e2 !important; ' + 'border-radius: 3px !important;');
+                
+                /*$('body.ospreynesthomes-loginpage .themebackground .ospreyhiddenlogo_tri').hide();*/
+            }
+        });
+    </script>
+    <style>
+        body.ospreynesthomes-loginpage .themebackground .ospreylogionoption_tri {
+            background-color: #f5f8fa !important;
+            background-image: none;
+            border: 1px solid #cbd6e2;
+            border-radius: 3px !important;font-size:13px!important;
+        }
+        body.ospreynesthomes-loginpage .themebackground .kukku_tri {
+            background-color: #f5f8fa !important;
+            background-image: none;
+            border: 1px solid #cbd6e2;
+            border-radius: 3px !important;
+            font-size: 13px !important;
+        }
+        body.ospreynesthomes-loginpage .themebackground .ospreylogionoption_tri i {
+            font-size: 16px !important;
+            color: #212529 !important;
+            width: 30px;
+            margin: auto;
+            min-width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.ospreynesthomes-loginpage .themebackground .igyiu_tri {
+            font-size: 13px !important;
+        }
+        body.ospreynesthomes-loginpage h3 {font-size:20px;}
+        body.ospreynesthomes-loginpage a.waves-effect.waves-light.primary.btn-large.btn_smt.rounded.mtb8px.primary-btn.light-shadow.activelink_op.bold7 {
+            background: #122f4d;
+            border-color: #122f4d;
+            border-radius: 5px !important;
+            font-size: 14px !important;
+            padding: 12px !important;
+            height: auto;
+            font-weight: 500 !important;
+        }
+    </style>
+
+</head>
+<body class="" ng-app="Login" ng-controller="GrapevineLogin">
+  
+    <input type="hidden" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="customer_mobile" />
+    <input type="hidden" id="useremail" value="{{GrapevineUser_Details.email}}" />
+
+    <!--   <div class="modal right-sheet open"id="oxyzenlogin" tabindex="0" style="z-index: 1003; display: block; opacity: 1; top: 10%; transform: scaleX(1) scaleY(1);">-->
+    <div class="row mb0 point-flex mh100vh grey lighten-4 padding20px">
+        <img src="~/images/login-bg.png" class="wh100 absolute top0px" />
+        @*<div class="col l7 hide-on-med-and-down">
+            <div class="row mb0">
+                <div class="col s8">
+                    <img src="~/login/images/grapevine_logo.png" loading="lazy" class="mtb10px" height="50">
+                </div>
+                <div class="col s12">
+                    <div class="carousel carousel-slider loginphoto_slice_frame">
+                        <a class="carousel-item center-align" href="#!"><img src="~/login/images/regular_photo/photo1.jpg" class="hoverable circle  loginphoto_slice mtb10px coversize" loading="lazy" height="450" width="450"></a>
+                        <a class="carousel-item center-align" href="#!"><img src="~/login/images/regular_photo/photo2.jpg" class="hoverable circle  loginphoto_slice mtb10px coversize" loading="lazy" height="450" width="450"></a>
+                        <a class="carousel-item center-align" href="#!"><img src="~/login/images/regular_photo/photo3.jpg" class="hoverable circle  loginphoto_slice mtb10px coversize" loading="lazy" height="450" width="450"></a>
+                        <a class="carousel-item center-align" href="#!"><img src="~/login/images/regular_photo/photo4.png" class="hoverable circle  loginphoto_slice mtb10px coversize" loading="lazy" height="450" width="450"></a>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+        <div class="col s12 m10 offset-m1 paddingno l4 mauto">
+            <div class="">
+                @*login-deskmob*@
+                <div class="d-flex flex-col z-depth-2 relative overflow_h padding25px white brds10px" style="background-image: linear-gradient(#6acbe72b, #ffffffc7);">
+                    @*<div class="fg1 center-flex ospreyhiddenlogo_tri">
+            <div class="loginlogo"></div>
+        </div>*@
+                    <div class="center-flex ospreyhiddenlogo_tri mb15px">
+                        <img src="/login/images/grapevine_logo.png" loading="lazy" class="box60px w100" style="object-fit: contain;">
+                    </div>
+                    <div class="mb20px center-align" id="brandBlock">
+                        <div class="box65px white circle padding5px mauto">
+                            <img id="brandLogo" src="/login/images/grapevine_logo.png" loading="lazy" class="wh100 coversize circle">
+                        </div>
+                        <div id="brandName" class="f14px bold6 center-align">ospreynesthomes</div>
+                    </div>
+                    @*fg1 mxh50vh*@
+                    <div class="mxhight90 center-flex center-align border_box bold HideWithLogin">
+                        <div class="fg1">
+                            <div class="d-block left-align f15px mb10px">Login with</div>
+                            <div class="row mb10px">
+                                <div ng-repeat="x in BindSocialMediaList" class="col s3 m3 paddinglr5px-im" ng-if="x.islogin == '1'">
+                                    <a href="#!" Social_Media_Id="{{x.social_media_id}}" social_media_name="{{x.social_media_name}}" class="white padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px ConnectSocialMedia">
+                                        <img class="box30px mw30px circle" src="{{x.socialmediaiconpath}}" alt_firstleter="I">
+                                        <div class="fg1">
+                                            <div class="f12px bold">{{x.social_media_name}}</div>
+                                        </div>
+                                    </a>
+                                </div>
+                                @*<div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" social_media_name="Facebook" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px ConnectSocialMedia">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/facebook.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Facebook</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/x (twitter).png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">X (Twitter)</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/instagram.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Instagram</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/yahoo.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Yahoo</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/google.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Google</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/pinterest.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Pinterest</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/linkedin.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Linkedin</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/outlook.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Outlook</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/telegram.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Telegram</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/google profile.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">G Profile</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/skype.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Skype</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/bumble.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Bumble</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/whats app.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">WhatsApp</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/grapevine.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Grapevine</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/youtube.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">YouTube</div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col s3 m6 paddinglr5px-im">
+                        <a href="#!" class="padding5px fc_inherit d-block waves-effect border1pxccc brds5px mb10px">
+                            <img class="box30px mw30px circle" src="/workplace_resfile/images/icons/Social Icons/threads.png" alt_firstleter="I">
+                            <div class="fg1">
+                                <div class="f12px bold">Threads</div>
+                            </div>
+                        </a>
+                    </div>*@
+                            </div>
+                            <div class="d-flex alignv mt10px mb20px">
+                                <a href="#!" class="border1pxccc padding8px modal-trigger f15px rounded w100 d-flex alignv btn_smt white waves-effect LoginPopup mr10px ospreylogionoption_tri" PopupType="Email">
+                                    <i class="fa fa-envelope-o mw35px grey-text f18px mr5px"></i>
+                                    <div class="left-align fg1 black-text mt2">Email</div>
+                                </a>
+                                <a href="#!" @*withmodal="#loginnumber_withnumber"*@ class="border1pxccc padding8px modal-trigger f15px rounded w100 d-flex alignv btn_smt white waves-effect LoginPopup ospreylogionoption_tri" PopupType="Mobile">
+                                    <i class="fa fa-phone mw35px grey-text f18px mr5px"></i>
+                                    <div class="left-align fg1 black-text mt2">Phone No.</div>
+                                </a>
+                            </div>
+                            <p class="c_black f13px igyiu_tri"> Learn How we Process your data in our <a href="https://www.grapevine.work/Grapevine/PrivacyPolicy.html" taget="_blank" class="blacktextunderline">Privacy policy and Cookies Policy</a>. By Clicking "Log in" , you agree with our <a href="https://www.grapevine.work/Grapevine/TermsofService.html" target="_blank" class="blacktextunderline">Terms Of Service</a></p>
+                            @*<p class="c_black f15px">By Clicking "Log in" , you agree with our  <a href="#!" class="blacktextunderline">Terms Learn</a> How we Process your data in our <a href="https://www.grapevine.work/Grapevine/PrivacyPolicy.html" taget="_blank" class="blacktextunderline">Privacy policy</a> and
+                <a href="https://www.grapevine.work/Grapevine/PrivacyPolicy.html" target="_blank" class="blacktextunderline">Cookies Policy</a>.</p>*@
+                        </div>
+                    </div>
+                    <div class="modal right-sheet white absolute" id="loginnumber" modal-overlay="false">
+                        <div class="d-flex alignv flex-col   wh100">
+                            <header class="loginheader w100">
+                                <a href="#!" class="grey-text waves-effect mw50px center-flex modal-close"><i class="material-icons vam ">arrow_back</i></a>
+                            </header>
+                            <div class="fg1 w100">
+                                <div class="padding25px">
+                                    <h3 class="bold" id="NumEmail">My number is</h3>
+                                    <br>
+                                    <div class="d-flex kukku_tri" id="ForMobile">
+                                        <a href="#searchcountrycode" class="c_black withinputfield modal-trigger CCode">IN +91<i class="fa fa-caret-down ml10px"></i> </a>
+                                        <div class="input-field ml10px fg1">
+                                            <input type="text" placeholder="Enter here" id="userid" value="{{GrapevineUser_Details.mobile}}" tgdisabled="loginnumber_otp" class="c_black" required>
+                                        </div>
+                                    </div>
+                                    <p class="f15px grey-text lighten-1 igyiu_tri">
+                                        When you tab  "continue", Grapevine will send a text with verification code. Message and data rates may apply.The verified phone number can be used to log in.
+                                        <a href="#" class="blacktextunderline">Learn what happens when your  number changes.</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="padding25px w100">
+                                <a href="#!" id="GrapevineContinue" class="waves-effect waves-light primary btn-large btn_smt rounded mtb8px primary-btn light-shadow activelink_op bold7">CONTINUE</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal right-sheet white absolute" id="loginnumber_otp" modal-overlay="false">
+                    <div class="forstickybottom">
+                        <header class="loginheader w100">
+                            <a href="#!" class="grey-text waves-effect mw50px center-flex modal-close clearOtpField"><i class="material-icons vam ">arrow_back</i></a>
+                        </header>
+                        <div class="fg1 w100">
+                            <div class="padding25px">
+                                <h3 class="bold">Verify your phone number</h3>
+                                <p class="grey-text text-darken-1 f14px bold">
+                                    Enter OTP sent to your mobile no.<span id="GrapevineUserName" class="ml5px"></span>
+                                    <div class="d-flex">
+                                        <div class="input-field ml10px fg1">
+                                            <input type="number" placeholder="Enter Code" id="GrapevineOTP" tgdisabled="yourmailaddress" class="bold6 f30px c_theme center-align"
+                                                   required>
+                                        </div>
+                                    </div>
+                                </p>
+                                <div class="d-flex alignv">
+                                    <div class="fg1"></div>
+                                    <div class="d-block">
+                                        <div class="d-flex alignv grey-text text-darken-1 Resend_Timer" divType="Timer">
+                                            <div class="fg1">
+                                            </div>Resend OTP in
+                                            <div class="mlr5px timer_count">
+                                                0
+                                            </div>Seconds
+                                        </div>
+                                        <div class="d-flex alignv Resend_Timer" divType="resendBtn">
+                                            <div class="fg1">
+
+                                            </div>
+                                            <div class="mr5px">Didn't receive OTP?</div>
+                                            <a href="#!" class="grey-text text-darken-1 btn-flat btn_smt paddingno grey-text darken-4 bold ResendOtp">RESEND</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex alignv resendMsgDiv hide">
+                                    <div class="fg1 grey-text text-darken-1 f14px">OTP has been re-sent to your mobile no. <span class="spnMobileNo"></span></div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="padding25px w100">
+                        <a href="#!" id="VerifyGrapeVineOTP" class="disabled waves-effect waves-light primary btn-large btn_smt rounded mtb8px primary-btn light-shadow modal-trigger activelink_op bold7">CONTINUE</a>
+                    </div>
+                </div>
+            </div>
+                <div class="modal right-sheet white absolute" id="yourmailaddress" modal-overlay="false">
+                    <div class="screenbox screenbox-linear indicators-block">
+                        <div class="screen-items d-flex">
+                            <div class="screen-level screenbox-active white" ng-if="G_Email==1">
+                                <div class="d-flex alignv flex-col   wh100">
+                                    <header class="loginheader w100">
+                                        <a href="#!" class="grey-text darken-2 waves-effect mw50px center-flex modal-close"><i class="material-icons f40px vam ">chevron_left</i></a>
+                                    </header>
+                                    <div class="fg1 w100">
+                                        <div class="padding25px">
+                                            <h3 class="bold">What's your email ?</h3>
+                                            @*<p class="grey-text darken-4 f17px bold d-flex alignv">Don't access to your account, verify your email.</p>*@
+                                            <div class="d-flex">
+                                                <div class="input-field ml10px fg1">
+                                                    <input type="text" placeholder="Enter email" id="UserNewEmail" value="" @*id="GrapevineUserEmail"*@ tgdisabled="signupprocess" class="bold6 f17px" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="padding25px w100">
+                                            <a href="#!" class="waves-effect waves-light primary btn-large btn_smt rounded mtb8px primary-btn light-shadow activelink_op bold7 GrapevineContinueUpdateEmail">CONTINUE</a>
+
+                                        </div>*@
+                                    <div class="padding25px w100">
+                                        <a href="#!" class="waves-effect waves-light primary btn-large btn_smt rounded mtb8px primary-btn light-shadow activelink_op bold7 gonext_screen GrapevineContinueUpdateEmail">CONTINUE</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="screen-level  white" ng-if="G_Mobile==1">
+                                <div class="d-flex flex-col mh100per paddinglr10px ">
+                                    <div class="fg1 stickytop white">
+                                        <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                        <div class="padding25px">
+                                            <h3 class="bold">What's your mobile ?</h3>
+
+                                            <div class="input-field  fg1">
+                                                <input type="text" placeholder="Enter mobile" id="UserNewMobile" value="" class="bold f25px" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="fg1 padding25px   d-flex alignend justc white stickybottom">
+                                        <a href="#signupprocess" class="modal-trigger waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold GrapevineContinueUpdateMobile">CONTINUE</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal right-sheet white absolute" id="signupprocess" modal-overlay="false">
+
+                <div class="screenbox screenbox-linear indicators-block">
+
+                    <div class="screen-items d-flex">
+                        <div class="screen-level screenbox-active white">
+                            <div class="d-flex flex-col mh100per paddinglr10px ">
+
+                                <div class="fg1 stickytop white">
+                                    @*<a href="#!" class="modal-close mtb10px waves-effect circle   grey-text lighten-2"><i class="material-icons f40px vam">close</i></a>*@
+                                    <div class="padding25px">
+                                        <div class="short-logo"></div>
+
+                                        <h6>Welcome to <span class="brandname"></span></h6><h6>Please follow these House Rules.</h6>
+                                    </div>
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px ">
+                                    <div class="mtb10px">
+                                        <div class="bold f15px c_black">Be yourself </div>
+                                        <div class="c_light_black f15px">Make sure your photo,age and bio are true to who you are.</div>
+                                    </div>
+
+                                    <div class="mtb10px">
+                                        <div class="bold f15px c_black">Play it cool </div>
+                                        <div class="c_light_black f15px">Respect other and treat them as you  would like to be treated.</div>
+
+                                    </div>
+                                    <div class="mtb10px">
+                                        <div class="bold f15px c_black">Stay safe </div>
+                                        <div class="c_light_black f15px">
+                                            Don't be too quick to give out personal information,
+                                            <a href="#!" class="c_theme underline">Post Safely</a>
+                                        </div>
+                                    </div>
+                                    <div class="mtb10px">
+                                        <div class="bold f15px c_black">Be proactive </div>
+                                        <div class="c_light_black f15px">
+                                            Always report bad behavior
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fg1 padding25px  d-flex alignend justc white stickybottom">
+                                    <a href="#!" class="waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f17px activelink_op bold gonext_screen" ng-click="CheckName()">GOT IT</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="screen-level  white">
+                            <div class="d-flex flex-col mh100per paddinglr10px ">
+                                <div class="fg1 stickytop white">
+                                    <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2 "><i class="material-icons f40px vam">chevron_left</i></a>
+                                    <a href="~/main.html" class="mtb10px waves-effect circle  grey-text lighten-2 float-right mt20px js-skip-to-main">SKIP</a>
+                                    <div class="padding25px">
+                                        <h3 class="bold3">My First <br> name is</h3>
+                                    </div>
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px ">
+                                    <div class="input-field  fg1">
+                                        <input type="text" placeholder="First name" id="username" ng-if="GrapevineUser_Details.FeedChannelID=='0'" value="" tgdisabled="c1" class="bold f25px" required>
+                                        <input type="text" placeholder="First name" id="username" ng-if="GrapevineUser_Details.FeedChannelID!='0'" value="{{GrapevineUser_Details.full_name}}" tgdisabled="c1" class="bold f25px" required>
+                                    </div>
+                                    <p class="c_light_black f15px">This is how it will appear in <span class="brandname"></span> </p>
+
+                                </div>
+                                <div class="fg1 padding25px   d-flex alignend justc white stickybottom">
+                                    <a href="#c1" class="waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold disabled gonext_screen GrapevineContinueUpdateName">CONTINUE</a>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="screen-level  white">
+                            <div class="d-flex flex-col mh100per paddinglr10px ">
+
+                                <div class="fg1 stickytop white">
+                                    <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                    <a href="~/main.html" class="mtb10px waves-effect circle  grey-text lighten-2 float-right mt20px js-skip-to-main">SKIP</a>
+                                    <div class="padding25px">
+                                        <h3 class="bold3">My  <br> birthday is</h3>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px ">
+                                    <div class="input-field  col s12">
+                                        <input type="text" placeholder="DD/MM/YYYY" tgdisabled="c2" id="DateofBirth" value="{{GrapevineUser_Details.formatdob}}" class="bold f20px date datepicker" required>
+                                    </div>
+                                    <div class="input-field  col s12">
+                                        <input type="text" placeholder="hh:mm:ss" id="DateofBirthTime" class="bold f20px timepicker" required>
+                                    </div>
+                                    <p class="c_light_black col s12  f15px">Your age will be public.</p>
+
+                                </div>
+                                <div class="fg1 padding25px d-flex alignend justc white stickybottom">
+                                    <a href="#c2" class="waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold gonext_screen UpdateDOB">CONTINUE</a>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="screen-level  white">
+                            <div class="d-flex flex-col mh100per paddinglr10px relative">
+
+                                <div class="fg1 stickytop white">
+                                    <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                    <a href="~/main.html" class="mtb10px waves-effect circle  grey-text lighten-2 float-right mt20px js-skip-to-main">SKIP</a>
+                                    <div class="padding25px">
+                                        <h3 class="bold3">I am a</h3>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px ">
+
+                                    <div class="round_crbox mtb8px" ng-repeat="x in Showgenderandorientation._Genders" ng-if="x.GenderID===1 || x.GenderID===2">
+                                        <input type="radio" class="UpdateGender" name="gender" GenderID="{{x.GenderID}}" tgdisabled="c3">
+                                        <div class="crlabel">{{x.Gender}}</div>
+                                    </div>
+
+                                    @*<div class="round_crbox mtb8px">
+                                            <input type="radio" class="gender" name="gender" value="Male" tgdisabled="c3">
+                                            <div class="crlabel">  Men  </div>
+                                        </div>*@
+
+                                    @*<a href="#searmore_gender" class="modal-trigger d-block round_crbox mtb8px">
+                                            <input type="radio" class="gender" name="gender" value="Others" tgdisabled="c3">
+                                            <div class="crlabel d-flex alignv">
+                                                <i class="material-icons mw25px"></i>
+                                                <div class="fg1">More</div>
+                                                <i class="material-icons mw25px">chevron_right</i>
+                                            </div>
+                                        </a>*@
+                                </div>
+                                <div class="fg1 padding25px d-flex alignend justc white stickybottom">
+                                    <div class="fg1">
+                                        <div class="center-align d-flex alignv cr_toggle mb15px">
+
+                                            <input type="checkbox" class="cr_input" id="SaveVisibility">
+                                            <i class="cr_default mw30px"> <span class="fa fa-square-o f17px" aria-hidden="true"></span></i>
+                                            <i class="cr_active  mw30px"> <span class="fa f17px fa-check-square-o c_theme" aria-hidden="true"></span></i>
+                                            <div class="d-inline grey-text   fg1 center-align">Show my gender on my Profile</div>
+                                        </div>
+
+                                        <a @*href="#c3"*@ href="#!" class="waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold gonext_screen disabled CheckGender">CONTINUE</a>
+                                    </div>
+                                </div>
+
+
+                                <div class="modal right-sheet grey lighten-4 absolute" id="genderconfirm">
+                                    <header class="loginheader white alignv">
+                                        <a href="#!" class="waves-effect grey-text box50px circle mw50px center-flex modal-close-is"><i class="material-icons f40px vam">chevron_left</i></a>
+                                        <div class="fg1 f17px center-align">
+                                            Gender
+                                        </div>
+                                        <span class="mw50px"></span>
+                                    </header>
+                                    <div class="">
+                                        <div class="col s12 padding10px bold">
+                                            I am
+                                        </div>
+                                        <div class="col s12 grey-text white padding10px bold">
+                                            <a href="#searmore_gender" class="grey-text modal-close-is modal-trigger d-flex alignv">
+                                                <div class="fg1">  gender</div>
+                                                <i class="circle grey lighten-3 material-icons">close</i>
+                                            </a>
+                                        </div>
+                                        <div class="col s12 padding10px bold">
+                                            Include me in Search
+                                        </div>
+                                        <div class="col s12 paddingno bold white">
+                                            <a href="#!" class="grey-text padding10px cr_toggle borderbottomed  d-flex alignv">
+                                                <div class="fg1">Men</div>
+                                                <input type="radio" class="cr_input" name="a">
+                                                <i class="cr_active"> <span class="material-icons c_theme">check</span></i>
+                                            </a>
+                                            <a href="#!" class="grey-text padding10px cr_toggle   d-flex alignv">
+                                                <div class="fg1">Women</div>
+                                                <input type="radio" class="cr_input" name="a">
+                                                <i class="cr_active"> <span class="material-icons c_theme">check</span></i>
+                                            </a>
+
+                                        </div>
+                                        <div class="col s12 padding10px bold grey-text">
+
+                                            <a href="#!" class="c_theme">
+                                                Learn more
+                                            </a>about <span class="brandname"></span> gender Feature.
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div>
+                        @*<div class="screen-level   white hide">
+                                <div class="d-flex flex-col mh100per paddinglr10px ">
+
+                                    <div class="fg1 stickytop white">
+                                        <div class="d-flex alignv">
+                                            <a href="#!" class="goback_screen mtb10px waves-effect circle   grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                            <div class="fg1"></div>
+                                            <a href="#!" class="mtb10px gonext_screen waves-effect    grey-text lighten-2">SKIP</a>
+                                        </div>
+                                        <div class="paddinglr25px">
+
+                                            <h4 class="bold3">My sexual <br>Orientations is</h4>
+                                            <div class="grey-text">Select up to 3 </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="fg1 paddinglr25px paddingtb10px ">
+
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+                                        <div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div><div class="paddingtb10px borderbottomed d-flex alignv black-text f17px cr_toggle">
+                                            <div class="fg1">Straight</div>
+                                            <input type="checkbox" class="cr_input">
+                                            <i class="cr_active"><span class="c_theme material-icons vam">check</span></i>
+
+                                        </div>
+
+
+
+
+                                    </div>
+                                    <div class="fg1 padding25px  d-flex alignend justc white stickybottom">
+                                        <div class="fg1">
+                                            <div class="center-align d-flex alignv cr_toggle mb15px">
+
+                                                <input type="checkbox" class="cr_input">
+                                                <i class="cr_default mw30px"> <span class="fa fa-square-o f17px" aria-hidden="true"></span></i>
+                                                <i class="cr_active  mw30px"> <span class="fa f17px fa-check-square-o c_theme" aria-hidden="true"></span></i>
+                                                <div class="d-inline grey-text   fg1 center-align">Show my orientation on my profile</div>
+                                            </div>
+
+                                            <a href="#c3" class="waves-effect waves-light fg1 primary btn-large btn_smt rounded primary-btn f20px light-shadow activelink_op bold gonext_screen">CONTINUE</a>
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+                                </div>
+
+                            </div>
+                            <div class="screen-level  white hide">
+                                <div class="d-flex flex-col mh100per paddinglr10px relative">
+
+                                    <div class="fg1 stickytop white">
+                                        <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                        <div class="padding25px">
+                                            <h3 class="bold3">Show me</h3>
+
+                                        </div>
+
+
+                                    </div>
+                                    <div class="fg1 paddinglr25px paddingtb10px ">
+
+                                        <div class="round_crbox mtb8px">
+                                            <input type="radio" name="a" tgdisabled="c3">
+                                            <div class="crlabel">  Women  </div>
+                                        </div>
+
+                                        <div class="round_crbox mtb8px">
+                                            <input type="radio" name="a" tgdisabled="c3">
+                                            <div class="crlabel">  Men  </div>
+                                        </div>
+
+                                        <div class="round_crbox mtb8px">
+                                            <input type="radio" name="a" tgdisabled="c3">
+                                            <div class="crlabel">  Everyone  </div>
+                                        </div>
+                                    </div>
+                                    <div class="fg1 padding25px d-flex alignend justc white stickybottom">
+                                        <a href="#c3" class="waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold gonext_screen">CONTINUE</a>
+
+                                    </div>
+
+
+
+
+
+
+                                </div>
+
+
+                            </div>*@
+                        <div class="screen-level   white">
+                            <div class="d-flex flex-col mh100per paddinglr10px relative">
+
+                                <div class="fg1 stickytop white">
+                                    <div class="d-flex alignv">
+                                        <a href="#!" class="goback_screen mtb10px waves-effect circle   grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                        <div class="fg1"></div>
+                                        <a href="~/main.html" class="mtb10px waves-effect    grey-text lighten-2 js-skip-to-main">SKIP</a>
+                                    </div>
+                                    <div class="paddinglr25px">
+
+                                        <h4 class="bold3">My  <br>University is</h4>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px ">
+                                    <div class="input-field  fg1 modal-trigger" data-target="searchuniversity">
+                                        <input type="text" placeholder="University name" id="UniversityName" tgdisabled="cj" class="bold f25px" required="" value="{{EducationalDetails[0].EducationInstitute}}" EducationInstituteID="{{EducationalDetails[0].EducationInstituteID}}" EducationInstitute="{{EducationalDetails[0].EducationInstitute}}" readonly>
+                                    </div>
+                                    <p class="c_light_black f15px">This is how it will appear in  <span class="brandname"></span> </p>
+
+                                </div>
+                                <div class="fg1 padding25px  d-flex alignend justc white stickybottom">
+                                    <a href="#cj" class="waves-effect waves-light fg1 primary btn-large btn_smt rounded primary-btn f20px light-shadow activelink_op bold gonext_screen">CONTINUE</a>
+                                </div>
+
+                                <div class="modal right-sheet grey lighten-4 absolute" id="searchuniversity">
+                                    <header class="loginheader white alignv borderbottomed">
+                                        <a href="#!" class="waves-effect grey-text box50px circle mw50px center-flex modal-close-is"><i class="material-icons f40px vam">close</i></a>
+                                        <div class="fg1 f17px center-align white">
+                                            Select University
+                                        </div>
+                                        <span class="mw50px"></span>
+                                    </header>
+                                    <div class="">
+                                        <div class="col s12 padding10px bold white">
+                                            My University is
+                                        </div>
+                                        <div class="col s12" style="text-align: right; margin-bottom: 10px;color: #f00;"><a href="#AddInstituteOnly" class="rectbadge d-inline mt5 modal-trigger GetAllCities">Add</a></div>
+                                        <div class="col s12 grey-text white padding10px bold">
+                                            <div class="d-flex alignv bold6 f17px">
+                                                <i class="material-icons c_theme"> search</i>
+                                                <div class="fg1 d-flex alignv search_input">
+                                                    <input type="text" placeholder="Enter university name" required="" ng-model="SearchInstitutes">
+                                                    <a href="#!" class="grey-text textclear"><i class="mw30px material-icons box30px circle d-flex  waves-effect alignv justc">close</i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col s12 padddingno">
+                                            <a href="#!" ng-repeat="x in EducationInstitutes | filter:SearchInstitutes" EducationInstituteID="{{x.EducationInstituteID}}" EducationInstitute="{{x.EducationInstitute}}" CityId="{{x.CityId}}" class="padding10px modal-trigger modal-close-is f17px borderbottomed  d-flex alignv waves-effect SetEducationInstitutes">
+                                                <div class="black-text fg1 mr10px">{{x.EducationInstitute}}</div>
+                                                @*<i class="grey-text text-lighten-1">Us</i>*@
+
+                                            </a>
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                            </div>
+
+                        </div>
+                        <div class="screen-level  white">
+                            <div class="d-flex flex-col mh100per paddinglr10px ">
+
+                                <div class="stickytop white">
+                                    <a href="#!" class="goback_screen mtb10px waves-effect circle  grey-text lighten-2"><i class="material-icons f40px vam">chevron_left</i></a>
+                                    <div class="paddinglr25px paddingtb10px">
+                                        <h4 class="bold3 center-align">Add Photos</h4>
+
+                                    </div>
+
+
+                                </div>
+                                <div class="fg1 paddinglr25px paddingtb10px d-flex">
+
+                                    <div class="multiframebox fg1" id="LoginImages">
+
+                                    </div>
+
+
+                                </div>
+                                <div class="padding25px d-flex alignend justc white stickybottom">
+
+
+
+                                    <a href="#loader" id="UploadPic" class="modal-trigger waves-effect waves-light fg1 primary btn-large  btn_smt rounded  primary-btn  f20px light-shadow  activelink_op bold gonext_screen">DONE</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal right-sheet white absolute" id="uploadphoto_profile" modal-overlay="false">
+
+                <header class="loginheader alignv z-depth-2">
+                    <a href="#!" class="c_theme waves-effect mw50px center-flex modal-close"><i class="material-icons vam ">arrow_back</i></a>
+                    <div class="fg1 bold6 f17px">Select source</div>
+                </header>
+
+                <a href="#!" class="d-flex alignv  c_black mtb10px padding25px fileuploadbtn">
+                    <input type="file" accept="capture/*" id="UserprofilepicCamera">
+                    <i class="fa fa-camera grey lighten-3 f20px box50px center-flex mw50px"></i>
+                    <div class="fg1 bold6  f17px ml10px d-flex padding25px alignv borderbottomed">
+                        Camera
+                    </div>
+
+                </a>
+                <a href="#!" class="d-flex alignv  c_black mtb10px padding25px fileuploadbtn">
+                    <input type="file" accept="image/*" id="Userprofilepic">
+                    <i class="fa fa-picture-o grey lighten-3 f20px box50px center-flex mw50px"></i>
+                    <div class="fg1 bold6  f17px ml10px d-flex padding25px alignv borderbottomed">
+                        Gallery
+
+                    </div>
+
+                </a>
+            </div>
+            <div class="modal right-sheet grey lighten-4 white absolute" id="searmore_gender" modal-overlay="false">
+
+                <header class="loginheader white alignv z-depth-2">
+                    <a href="#!" class="c_theme waves-effect box50px circle mw50px center-flex modal-close"><i class="material-icons vam ">arrow_back</i></a>
+                    <div class="fg1 d-flex alignv bold6 f17px">
+                        <i class="material-icons c_theme"> search</i>
+                        <div class="fg1 d-flex alignv search_input">
+                            <input type="text" placeholder="Start typing" ng-model="SearchGender">
+                            <a href="#!" class="grey-text textclear"><i class="mw30px material-icons box30px circle d-flex  waves-effect alignv justc">close</i></a>
+                        </div>
+                    </div>
+                </header>
+                <div class="row">
+                    <div class="col s12 padddingno">
+                        @*<a href="#genderconfirm" class="padding10px modal-trigger modal-close f17px borderbottomed  d-flex alignv waves-effect " >
+                                <i class="material-icons grey-text text-lighten-1">search</i>
+                                <div class="black-text ml10px" GenderID="{{x.GenderID}}">{{x.Gender}}</div>
+                            </a>*@
+                        <div class="round_crbox mtb8px UpdateGender" ng-repeat="x in Showgenderandorientation._Genders | filter:SearchGender" ng-if="x.GenderID!=1 && x.GenderID!=2" GenderID="{{x.GenderID}}">
+                            <input type="radio" class="gender" name="gender" value="Male" tgdisabled="c3">
+                            <div class="crlabel">{{x.Gender}}</div>
+                        </div>
+                        @*<a href="#genderconfirm" class="padding10px modal-trigger modal-close f17px borderbottomed  d-flex alignv waves-effect">
+                                <i class="material-icons grey-text text-lighten-1">search</i>
+                                <div class="black-text ml10px">gender</div>
+                            </a>
+
+                            <a href="#genderconfirm" class="modal-trigger padding10px modal-close f17px borderbottomed  d-flex alignv waves-effect">
+                                <i class="material-icons grey-text text-lighten-1">search</i>
+                                <div class="black-text ml10px">gender</div>
+                            </a>*@
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal right-sheet white white absolute" id="searchcountrycode" modal-overlay="false">
+
+                <header class="loginheader grey lighten-5 alignv z-depth-1 mb15px">
+                    <a href="#!" class="c_theme waves-effect box50px circle mw50px center-flex modal-close"><i class="material-icons vam ">arrow_back</i></a>
+                    <div class="fg1 d-flex alignv bold6 f17px">
+                        <div class="fg1 d-flex alignv search_input">
+                            <input type="text" placeholder="Search" ng-model="ShowCountries" required>
+                            <a href="#!" class="grey-text textclear"><i class="mw30px material-icons box30px circle d-flex  waves-effect alignv justc">close</i></a>
+                        </div>
+                    </div>
+                </header>
+                <div class="">
+                    <div class="col s12">
+                        <a href="#!" ng-repeat="x in Countries | filter:ShowCountries" ng-if="x.idd_prefix!=''" idd_prefix="{{x.idd_prefix}}" class="padding10px   modal-close f17px borderbottomed grey-text  d-flex alignv waves-effect countrycode">
+                            <div class="ml10px fg1">{{x.CountryName}}</div>
+                            <span class="">{{x.idd_prefix}}</span>
+                        </a>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal center-sheet absolute" id="loginnumber_withnumber">
+                <div class="modal-content">
+                    <div class="c_light_black f17px mtb8px"> Continue With  </div>
+                    <a href="#!" class="d-flex c_black alignv waves-effect modal-close">
+                        <i class="fa fa-phone grey center-flex f20px lighten-2 white-text box50px circle"></i>
+                        <div class="fg1 ml10px">97897797976</div>
+                    </a>
+                    <a href="#!" class="btn-flat blue-text mtb8px modal-close">NONE OF THE ABOVE</a>
+
+                </div>
+            </div>
+            <div class="modal center-sheet h100per mh100per w100 absolute bgnone cursor_progress" id="loader" modal-overlay="false">
+                <div class="d-flex justc alignv h100per">
+                    <div class="d-flex alignv white padding10px mh60px mw180px mxw80per z-depth-1">
+                        <div class="preloader-wrapper active box30px mw30px">
+                            <div class="spinner-layer spinner-yellow-only">
+                                <div class="circle-clipper left">
+                                    <div class="circle"></div>
+                                </div><div class="gap-patch">
+                                    <div class="circle"></div>
+                                </div><div class="circle-clipper right">
+                                    <div class="circle"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="loadertext bold ml10px left-align userselect_none">Saving data...</div>
+                    </div>
+                </div>
+            </div>
+            <div id="AddInstituteOnly" class="modal right-sheet">
+                <div class="modal-content no-padding bgfff">
+                    <header class="pageheader bgfff bottomborder_ccc">
+                        <a href="#!" class="goback modal-close"><i class="fa fa-times"></i></a>
+                        <div class="flexgrow1 pageheadertitle">Add College</div>
+                    </header>
+                    <div class="row shadow_none_btn_all brds5pxall_a  all_a_cap_none forstickybottom ">
+                        <div class="col s12">
+                            <div class="d-flex alignv">
+                                <img src="https://image.flaticon.com/icons/png/512/124/124642.png" height="40" width="40" class="circle border1pxf1 bged mr8px">
+                                <input type="text" id="AddInstituteName" class="borderinput flexgrow1" placeholder="College Name (Required)">
+                            </div>
+                        </div>
+                        <div class="col s12 borderbottom1pxed"></div>
+                        <div class="input-field col s12">
+                            <input class="txt_searchcity" placeholder="City" ng-model="SearchCity" type="text" AttrID="" id="CustomCollegeCity">
+                        </div>
+                        <div class="col s12">
+                            <div class="collection border_none mzero c_light_black_a">
+                                <a href="#!" ng-repeat="x in Cities | filter:SearchCity" CityName="{{x.CityName}}" CityID="{{x.CityID}}" class="collection-item SelectCity">{{x.CityName}}</a>
+
+                            </div>
+
+                        </div>
+                        <style>
+                            .file_upload-label {
+                                background-color: transparent;
+                                border: none;
+                                border-bottom: 1px solid #9e9e9e;
+                                border-radius: 0;
+                                outline: none;
+                                height: 3rem;
+                                width: 100%;
+                                font-size: 15px;
+                                margin: 0 0 8px 0;
+                                padding: 0;
+                                -webkit-box-shadow: none;
+                                box-shadow: none;
+                                -webkit-box-sizing: content-box;
+                                box-sizing: content-box;
+                                -webkit-transition: border .3s, -webkit-box-shadow .3s;
+                                transition: border .3s, -webkit-box-shadow .3s;
+                                transition: box-shadow .3s, border .3s;
+                                transition: box-shadow .3s, border .3s, -webkit-box-shadow .3s;
+                            }
+
+                                .file_upload-label label {
+                                    font-size: 16px;
+                                }
+
+                                .file_upload-label input {
+                                    float: right;
+                                }
+                        </style>
+                        <div class="col s12 borderbottom1pxed"></div>
+                    </div>
+                    <div class="stickybottom col s12 shadow_25black paddding5px12px">
+                        <a href="#!" class="d-block bold btn-small waves-effect blue shadow_none  modal-close" id="SaveInstituteCustom">SAVE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    <!--   </div>-->
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKG2VVDX"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+</body>
+</html>
+
+
+
+@*<script src="~/login/js/login.js"></script>*@
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+
+
+<script src="~/workplace_resfile/js/GrapevineLogin.js"></script>
+@*<script src="~/workplace_resfile/js/FacebookSDK.js"></script>
+<script src="~/workplace_resfile/js/FacebookLogin.js"></script>*@

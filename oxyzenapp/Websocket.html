@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="utf-8"/>
+    <title></title>
+    <script src="js/jquery-2.1.1.min.js"></script>
+    <script src="workplace_resfile/js/MediaStreamRecorder.js"></script>
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+    <script src="workplace_resfile/js/grapevine.io.js"></script>
+    <!--<script src="websocket.js"></script>-->
+    <script src="webChat.js"></script>
+    <style type="text/css" media="screen">
+        .highlight{
+            background:yellow;
+        }
+    </style>
+</head>
+<body>
+    <video id="webcam" autoplay playsinline width="300" height="300"></video>
+    
+    <table>
+        <tr>
+            <td><input type="text" id="inputMessage" value="test, websocket" /></td>
+            <td><button class="btnSubscribe" btnType="Subscribe">Subscribe</button></td>
+            <td><button class="btnSubscribe" btnType="Unsubscribe">Unsubscribe</button></td>
+        </tr>
+        <tr>
+            <td><input type="text" id="txtMsg" value="test" /></td>
+            <td><button id="sendMsgButton">Send</button></td>
+            <td><button class="btnHereNow">HereNow</button><button class="setState">Set State</button><button class="GetState">Get State</button></td>
+        </tr>
+    </table>
+    
+
+    
+    
+    
+    <button id="startrecording" count="0">Start</button>
+    <button id="stoprecording">Stop</button>
+
+    <pre id="output"></pre>
+    <p id="logOutput"></p>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addChannelSettingCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="channelSettingFormGroup" novalidate>
+              <div class="select-in-box mb20px">
+                  <label class="select-in-box-label">Credit Structure</label>
+                  <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex    ">
+                      <div class="fg1 select-in-data black-text">Select option </div>
+                      <i class="material-icons blue-text select-in-box-arrow" ng-class="{'fa-spin':loader.channelPartner}">{{loader.channelPartner ? 'rotate_right':'expand_more'}}</i>
+                  </a>
+                  <select title="Credit Structure" class="wrap-in-element CPEntityFeedChannelID_Select" select-in-box ng-model="channelSettingForm.CreditStructure" pagecount="1" searchonkeyup="cpSelectWrapAction(true)" pagination="cpSelectWrapAction()" ng-change="channelPartnerChange()" id="CPEntityFeedChannelID">
+                      <option class="hide" value="" disabled></option>
+                   <!--   <option html-data="<div class='d-flex alignv'><img src='{{x.PageLogo}}' alt_firstleter='{{x.PageName.trim().substring(0,1)}}' class='box40px mw40px circle coversize mr10px'><div class='fg1'>{{x.PageName}}</div></div>" ng-selected="channelPartnerForm.CPEntityFeedChannelID == x.FeedChannelID" ng-repeat="x in channelPartnersList" value="{{x.FeedChannelID}}"></option>-->
+                  </select>
+              </div>
+              <div class="input-field">
+                  <input type="text" value="" ng-model="channelSettingForm.SalesCreditStructureName" class="relative z1       shadow_none" required="">
+                  <label class="">Credit Structures Name</label>
+              </div>
+              <div class="input-field">
+                  <input type="text" value="" ng-model="channelSettingForm.ApplicableFrom" class="relative z1   datepicker   shadow_none" required="">
+                  <label class="">Applicable from Year Month</label>
+              </div>
+              <div class="right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveChannelPartner()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

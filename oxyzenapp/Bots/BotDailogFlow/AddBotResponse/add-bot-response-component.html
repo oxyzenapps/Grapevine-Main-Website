@@ -1,0 +1,96 @@
+﻿ 
+<div class="h100per   white leftsideeffect" ng-controller="addBotResponseCtrl">
+     
+    <div class="d-flex alignv mb5px white-text f15px padding10px    stickytop blue mb20px">
+        <a title="Close" class="box30px bgnone border_none   waves-hover circle fc_inherit f20px   mw30px point-flex material-icons mr10px waves-effect" ng-click="closePanel()">close</a>
+        <div class="fc_inherit d-flex alignv fg1 bold f20px ">Add Response </div>
+    </div>
+    <div class="row mb0-im">
+        <div class="col s12">
+            <form name="botResponseForm">
+
+                <div class="select-in-box">
+                    <label class="select-in-box-label">Template </label>
+                    <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                        <div class="fg1 select-in-data black-text">Select Template </div>
+                        <i class="material-icons blue-text select-in-box-arrow ng-binding" ng-class="{'fa-spin':loader.templateList}">expand_more</i>
+                    </a>
+                    <select title="Template" class="wrap-in-element" add-invalid-class ng-model="addForm.BOTTemplateID" required="">
+                        <option class="hide" value="" disabled=""></option>
+                        <option ng-selected="addForm.BOTTemplateID == x.bottemplateid" ng-repeat="x in botTemplateList" ng-value="x.bottemplateid">{{x.templatedescription}}</option>
+
+                    </select>
+                </div>
+
+                <div class="d-flex alignv padding10px border1pxccc brds5px mb10px">
+                    <div class="fg1">
+                        Apply Condition
+                    </div>
+                    <div class="switch">
+                        <label>
+
+                            <input ng-model="addForm.ApplyCondition" ng-true-value="1" ng-false-value="0" type="checkbox">
+                            <span class="lever mzero"></span>
+
+                        </label>
+                    </div>
+                </div>
+
+
+                <div ng-if="addForm.ApplyCondition">
+                    <div class="select-in-box">
+                        <label class="select-in-box-label">Condition </label>
+                        <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                            <div class="fg1 select-in-data black-text">Select Condition </div>
+                            <i class="material-icons blue-text select-in-box-arrow ng-binding" ng-class="{'fa-spin':loader.conditionList}">expand_more</i>
+                        </a>
+                        <select title="Condition" class="wrap-in-element" add-invalid-class ng-model="addForm.Condition" required="">
+                            <option class="hide" value="" disabled=""></option>
+                            <option ng-selected="addForm.Condition == x.botconditionid" ng-repeat="x in botConditionList" ng-value="x.botconditionid">{{x.condition}}</option>
+
+                        </select>
+                    </div>
+                    <div class="input-field ">
+                        <input type="text" name="ConditionValue" class="relative z1" ng-model="addForm.ConditionValue" required>
+                        <label class="f13px">Condition Value</label>
+                    </div>
+
+                </div>
+
+                <div class="select-in-box mb20px">
+                    <label class="select-in-box-label">Next BOT </label>
+                    <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                        <div class="fg1 select-in-data black-text">Select Next BOT </div>
+                        <i class="material-icons blue-text select-in-box-arrow ng-binding" ng-class="{'fa-spin':loader.botList}">expand_more</i>
+                    </a>
+                    <select title="Next BOT" class="wrap-in-element" add-invalid-class ng-model="addForm.NextBOTID" ng-change="getnextTemplateList(addForm.NextBOTID)" required="">
+                        <option class="hide" value="" disabled=""></option>
+                        <option ng-selected="addForm.NextBOTID == x.botId" ng-repeat="x in botList" ng-value="x.botId">{{x.description}}</option>
+
+                    </select>
+                </div>
+                <div class="select-in-box">
+                    <label class="select-in-box-label">Next BOT Template </label>
+                    <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                        <div class="fg1 select-in-data black-text">Select Next BOT Template  </div>
+                        <i class="material-icons blue-text select-in-box-arrow ng-binding" ng-class="{'fa-spin':loader.nextTemplateList}">expand_more</i>
+                    </a>
+                    <select title="Next BOT Template" class="wrap-in-element" add-invalid-class ng-model="addForm.NextBOTTemplateID" required="">
+                        <option class="hide" value="" disabled=""></option>
+                        <option ng-selected="addForm.NextBOTTemplateID == x.bottemplateid" ng-repeat="x in nextBotTemplateList" ng-value="x.bottemplateid">{{x.templatedescription}}</option>
+
+                    </select>
+                </div>
+                
+            </form>
+        </div>
+        <div class="s12 right-align col bordertop1pxed padding10px stickybottom z-depth-1 white">
+            
+        
+                <button class="btn waves-effect green " ng-click="save()">Add  </button>
+                <button class="btn waves-effect  red  "ng-click="closePanel()">Cancel</button>
+           
+        </div>
+
+    </div>
+</div>

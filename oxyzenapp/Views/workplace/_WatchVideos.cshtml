@@ -1,0 +1,187 @@
+﻿<div @*ng-controller="SpinVideosController"*@>
+    <div class="d-flex alignv darktheme_ele  onvideoShow  padding10px5px watch_video_back z15 darktheme stickytop GrpvScrollEleActionTrigger"  scrollupremoveclass="hide" scrolldwnaddclass="hide" >
+        <a href="#!" class="modal-close  material-icons white-text text-darken-2 point-flex  darktheme  box30px mw30px circle waves-effect waves-light mr10px ExitWatch">chevron_left</a>
+        <div class="fg1 bold_ex f25px">
+            <div class="searchbar flex_dir_unset brds30px  white-text    border_none black">
+            <input type="text" placeholder="Watch .."class="fc_inherit" id="txtWatchSearch" required="">
+            <a href="#!" class="box20px mw20px showonvalid  circle waves-effect ml5px fc_inherit btnWatchSearch" btntype="Clear">
+                <i class="material-icons  box20px point-flex f15px point-flex textclear">close</i></a>
+            <a href="#!" btnType="Search" class="box35px mw35px invalid_disable wh100 circle waves-effect point-flex blue-text ml5px btnWatchSearch"><i class="material-icons">search</i></a></div>
+
+        </div>
+        <a href="#latest_spin_trendingmedia" ng-click="GetCreators(1,3)" class="waves-effect modal-trigger white-text padding5px brds10px waves-light d-flex-inline alignv"><span class="mlr5px">Latest</span> <i class="material-icons">expand_more</i></a>
+    </div>
+    <div id="AllPhotos">
+
+        
+
+    </div>
+    @Html.Partial("~/Views/workplace/_SpinVideosPopups.cshtml")
+</div>
+<div id="latest_spin_trendingmedia2" class="modal darktheme bottom-sheet mxhight100">
+    <div class="modal-content padddingno upwardeffect">
+        <div class="d-flex alignv padding10px stickytop">
+            <a href="#!" class="box30px mw30px bg_tran_black modal-close circle white-text point-flex material-icons">close</a>
+
+
+        </div>
+        <div class="row">
+            <div class="col s12 f15px">
+                <div class="mb10px">
+                    <div class="f13px grey-text mb10px">Auto Scroll</div>
+                    <div class="d-flex alignv darkth_ele  brds5px padding10px ">
+                        <div class="fg1">Auto scroll </div>
+                        <div class="switch mzero d-flex alignv">
+                            <label>
+                                <input type="checkbox" class="onid_target" id="shortvideosscroll" tgcr_input="">
+                                <span class="lever  mzero"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mb10px">
+                    <div class="f13px grey-text mb10px">Select Video Category</div>
+                    <div class="d-flex alignv darkth_ele mb10px brds5px padding10px overflow_auto">
+
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btntext="Suggested SPINs" latestflag="0" popularflag="0" suggestedflag="1" following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Suggested</div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btntext="Following SPINs" latestflag="0" popularflag="0" suggestedflag="0" following="1" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Following  </div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btntext="Latest SPINs" checked="checked" latestflag="1" popularflag="0" suggestedflag="0" following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Latest  </div>
+                        </div>
+                        <div class="padding5px10px whitespace_nowrap mr10px f14px grey  brds5px darken-2 bold4 cr_toggle">
+                            <input type="radio" class="cr_input GetTrendingSpinFeed" btntext="Popular SPINs" latestflag="0" popularflag="1" suggestedflag="0" following="0" name="spindrpoption">
+                            <div class="cr_active absolute  grey darken-4  wh100 brds5px  border1pxinherit topleft0px"></div>
+                            <div class="relative z1"> Popular     </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px d-flex alignv"><div class="fg1">Trending</div><a href="#!" class="paddinglr5px brds5px grey f14px darken-3 waves-effect bold d-flex alignv"><i class="material-icons f17px mr5px">place</i>Select Location</a>  </div>
+                    <div class="d-flex alignv darkth_ele mb10px brds5px padding10px overflow_auto">
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px  cb_Tending_Spin_Videos" text="Global" value="0" btntype="Global">
+                            <div class="absolute z1 d-flex align_end  bold4 f20px padding5px white-text bg_trns_b_t_exlight  wh100">
+                                Global Trending
+
+                            </div>
+                            <img src="/workplace_resfile/images/globaltrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="India Trending" value="1" btntype="Country">
+                            <div class="absolute z1 d-flex align_end bold4 f20px padding5px white-text bg_trns_b_t_exlight wh100 ng-binding">
+                                India
+
+                            </div>
+                            <img src="/workplace_resfile/images/indiatrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="Maharashtra Trending" value="21" btntype="State">
+                            <div class="absolute z1 d-flex align_end bold4 f20px padding5px white-text bg_trns_b_t_exlight wh100 ng-binding">
+                                Maharashtra
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="Thane Trending" value="342" btntype="City">
+
+                            <div class="absolute z1 d-flex align_end bold4 f20px padding5px white-text bg_trns_b_t_exlight wh100 ng-binding">
+                                Thane
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+                        <a href="#!" class="mw150px  waves-effect relative box150px mr10px height120px cb_Tending_Spin_Videos" text="Owale Trending" value="516" btntype="Locality">
+
+                            <div class="absolute z1 d-flex align_end bold4 f20px padding5px white-text bg_trns_b_t_exlight wh100 ng-binding">
+                                Owale
+                            </div>
+                            <img src="/workplace_resfile/images/maharastratrend.png" class="coversize wh100">
+
+                        </a>
+
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f13px grey-text mb10px">Language</div>
+                    <a href="#select_languages_mini" class="d-flex waves-effect modal-trigger alignv darkth_ele  brds5px padding10px ">
+                        <div class="fg1">Language </div>
+                        <i class="material-icons">chevron_right</i>
+
+                    </a>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px d-flex alignv">
+                        <div class="fg1">Featured</div>
+                        <a href="#seeallfeatured" class="paddinglr5px modal-trigger brds5px grey f14px darken-3 waves-effect bold d-flex alignv">See All</a>
+                    </div>
+                    <div class="darkth_ele mb10px brds5px padding10px" dompx_value="2" dompx_prop="height" style="height:205.5px;">
+                       <div class="carousel carousel-slider wh100-im ng-scope"   style="height: 185.5px;">
+                            <a href="#!" class="carousel-item minhightunset">
+                                <img   class="coversize wh100" >
+                            </a> 
+                        <a href="#!" class="carousel-item minhightunset"  >
+                                <img   class="coversize wh100" >
+                            </a>
+                        </div> 
+                    </div>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Creators </div>
+                    <a href="#shortprofilevideo"   class="darkth_ele waves-effect modal-trigger mb10px white-text d-flex alignv brds5px padding5px10px GetAllSpinVideosJson ng-scope" >
+                        <img  alt_firstleter="S" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1 text_ellipse1lines ng-binding">Sakshi </div>
+
+                        <div class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px ng-binding">574</span></div>
+                    </a> <a href="#shortprofilevideo"   class="darkth_ele waves-effect modal-trigger mb10px white-text d-flex alignv brds5px padding5px10px GetAllSpinVideosJson ng-scope"  >
+                        <img  alt_firstleter="N" class="coversize mr10px mw50px   circle  box50px" src="">
+                        <div class="fg1 text_ellipse1lines ng-binding">Nikita Mestry</div>
+
+                        <div class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px ng-binding">511</span></div>
+                    </a>
+                    <a href="#shortprofilevideo"   class="darkth_ele waves-effect modal-trigger mb10px white-text d-flex alignv brds5px padding5px10px GetAllSpinVideosJson ng-scope"  >
+                        <img   alt_firstleter="A" class="coversize mr10px mw50px   circle  box50px">
+                        <div class="fg1 text_ellipse1lines ng-binding">Ashlesha Bagule</div>
+
+                        <div class="paddinglr5px mr5px f12px white-text text-darken-1 border1pxccc  d-inline brds20px bold black-text"> <i class="fa  fa-video-camera"></i> <span class="withdot_before ml2px ng-binding">271</span></div>
+                    </a>
+
+                    <a href="#Spin_AllCreators" class="modal-trigger darkth_ele waves-effect mb10px   border1pxinherit blue-text point-flex brds5px padding5px10px">  See more  </a>
+                </div>
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Top Categories </div>
+
+
+                    <a href="#Spin_AllHashTagCategories" class="darkth_ele waves-effect mb10px  modal-trigger border1pxinherit blue-text point-flex brds5px padding5px10px" ng-click="Get_SpinHashTagCategories(1,20)">  See more  </a>
+                </div>
+
+                <div class="mb15px">
+                    <div class="f14px grey-text mb15px">Hashtags </div>
+                    <div class="darkth_ele d-flex alignv wrap   mb10px white-text   brds5px padding5px10px">
+                        <div class="chip mt5">#Talent(375)</div>
+                        
+
+                    </div>
+
+                    <a href="#!" class="darkth_ele waves-effect mb10px border1pxinherit blue-text point-flex brds5px padding5px10px">  See more  </a>                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+</div>

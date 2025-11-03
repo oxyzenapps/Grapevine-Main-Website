@@ -1,0 +1,485 @@
+﻿<div ng-controller="ActivityCheckList">
+    <div class="modal right-sheet darkgray" id="MainDocModal">
+        <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close GetAllStorageFiles"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1"> Select Drive </div>
+            @*<a href="#!" class="padding5px waves-effect brds5px mr5px bold f15px">Next</a>*@
+        </header>
+        <div class="mb8px col s12 bgfff padding8pxtblr0" id="CheckListDiv">
+            <div class="d-flex alignv  mtb5px paddinglr10px">
+                <img src="../workplace_resfile/images/icons/cheklist.png" height="20" width="20" class="coversize mw20px mr8px"> <div class="bold_ex f15px">Check List</div>
+            </div>
+            <div class="paddinglr10px right-align">
+                <a href="#assignto_checklist_add" class="modal-trigger blue-text blue lighten-5 mt10 btn-small btn_smt    waves-effect brds5px d-flex-inline alignv"><i class="mr2px material-icons f14px">add</i> Add</a>
+            </div>
+            <div class="crbox cr_iconleft borderbottom1pxed" ng-repeat="(key, value) in EventCheckList | groupBy: '[checklistid,checklistitem,checklistcompletion]'">
+                <input type="checkbox" ng-if="key.split(',')[2]=='100'" checked>
+                <input type="checkbox" ng-if="key.split(',')[2]!='100'">
+                <div class="cr_content">
+                    <div class="paddinglr5px w100">
+                        <div class="black-text f15px text_ellipse1lines bold_ex">{{key.split(',')[1]}}</div>
+                        <div class="d-flex alignv">
+                            <div class="progress fg1 mzero height10px grey lighten-4 brds5px">
+                                <div class="determinate" style="width:{{key.split(',')[2]}}%"></div>
+                            </div>
+                            <div class="w40px mw40 black-text ml5px">{{key.split(',')[2]}}%</div>
+                        </div>
+                        <div class="d-flex alignv">
+                            <span class="imgellupse sm">
+                                <img ng-repeat="x in value" ng-src="{{x.profilepic}}" class="vam">
+
+                            </span>
+                            <span class="f15px ml5px c_black text_ellipse2lines">
+                                <span ng-repeat="x in value" ng-if="value.length>1">{{x.cohostname}}, </span>
+                                <span ng-repeat="x in value" ng-if="value.length==1">{{x.cohostname}}</span>
+
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="paddinglr10px">
+                <a href="#checklist_list" class="modal-trigger btn_smt btn d-block waves-effect waves-light silver mt10 bold" ng-click="GetAllCheckList()">See All <i class="fa fa-angle-right vab ml2px"></i></a>
+            </div>
+        </div>
+
+
+        <div class="mb8px col s12 bgfff padding8pxtblr0">
+            <div class="d-flex alignv mb8px borderbottom1pxed paddingbottom8px paddinglr10px">
+                <img src="../workplace_resfile/images/icons/linkfile.png" height="20" width="20" class="coversize mw20px mr8px">  <div class="bold_ex f15px">Documents</div>
+            </div>
+            <div class="paddinglr10px">
+
+                <div class="d-flex alignv mtb10px">
+                    <div class="d-flex alignv fg1 brds20px border1pxccc overflow_hidden grey lighten-5">
+                        <input type="text" class="browser-default fg1 border_none padding10px outline_none bgnone f15px" required="" placeholder="search here...">
+                        <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                    </div>
+                    <div class="box35px mw35px yellow-text fileuploadbtn text-darken-1 grey lighten-5 circle waves-effect point-flex   ml5px">
+                        <i class="material-icons rot_45">  attach_file </i>
+                        <input type="file" id="UploadEventDocFiles" accept="*/*">
+                    </div>
+                    <a href="#linkfilewithdrive" class="box35px mw35px blue-text modal-trigger text-darken-1 grey lighten-5 circle waves-effect point-flex   ml5px"><img src="~/workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px"></a>
+                </div>
+
+
+                <div class="mb8px border1pxccc overflow_hidden  brds5px" ng-repeat="(key,value) in ActivitiesStorageFiles| groupBy: '[applicationdescription,applicationlogo]'">
+                    <div class="d-flex alignv borderbottom1pxed  padding5px">
+                        <div class="mw30px mr8px box30px circle overflow-hidden  white">
+                            <div class="relative wh100">
+                                <img ng-src="{{key.split(',')[1]}}" class="centerlize">
+                            </div>
+                        </div>
+                        <div class="fg1 f15px bold text_ellipse2lines">
+                            {{key.split(',')[0]}}
+                        </div>
+                        <div class="ml5px  text_ellipse2lines right-align bold" value="{{value[0].albumcreatorname}}">
+                            {{value[0].albumcreatorname}}
+                        </div>
+
+                    </div>
+                    <div class="d-flex aligntop padding5px" ng-repeat="(key1,value1) in value| groupBy: '[albumname,albumid]'">
+                        <i class="fa fa-folder c_light_black f20px mw30px mt5" ng-if="key1.split(',')[1]!='0'"></i>
+                        <div class="fg1">
+                            <div class="d-flex" ng-if="key1.split(',')[1]!='0'">
+                                <div class="fg1 d-flex align_end bold mb5px f15px c_light_black">
+                                    <span class="ab_color_ccc paddinglr5px foldername_{{key1.split(',')[1]}}" data-placeholder="Enter Folder Name" min-width="100px" max-width="200px">{{key1.split(',')[0]}}</span>
+                                    <div class="ml5px" tg_on_off="" ng-if="x.IsCohostInEvent===1">
+                                        <a href="#!" class="blue-text ml2px vam f15px material-icons on_switch tg_on_off" contentedit_true="foldername_{{key1.split(',')[1]}}" nearfocus_class="foldername_{{key1.split(',')[1]}}">edit</a>
+                                        <a href="#!" class="green-text ml2px vam f17px material-icons off_switch tg_on_off UpdateEventAlbumName" FeedChannelID="{{x.FeedChannelID}}" ActivityID="{{x.ActivityID}}" AlbumID="{{key1.split(',')[1]}}" contentedit_false="foldername_{{key1.split(',')[1]}}" nearfocus_out_class="foldername_{{key1.split(',')[1]}}">save</a>
+                                    </div>
+                                </div>
+
+                                <a href="#!" ng-if="value1[0].isadmin===1" FeedChannelID="{{value1[0].feedbyfeedchannelid}}" ActivityID="{{value1[0].ActivityID}}" AlbumID="{{key1.split(',')[1]}}" ApplicationID="{{value1[0].cloudapplicationid}}" class="box30px mw30px blue-text text-darken-1 DeleteFolderFromEvent circle waves-effect point-flex   ml5px"><i class="material-icons f20px">delete</i></a>
+
+                            </div>
+
+                            <div class="padding2px bgfd mb5px d-flex-im brds2px aligntop EventFiles" ng-repeat="y in value1" ObjectID="{{y.objectid}}" FeedID="{{y.feedid}}" AlbumID="{{y.albumid}}">
+                                <i class="fa fa-file-doc-format box35px mw35px mr2px mt5 vam" overfa_icon_text="{{y.extension}}"></i>
+                                @*<img src="../workplace_resfile/images/icons/pdficonx.png" height="35" width="35" class="mw35px actualsize vam mt5 mr2px  ">*@
+                                <div class="fg1 alignv_s">
+                                    <div class="d-flex alignv">
+                                        <a href="intent://downloadfile&{{y.feedobjectfilepathfull}}#Intent;scheme=http;" ng-if="y.cloudapplicationid=='0'" class="blue-text waves-effect brds5px f15px fg1  text_ellipse1lines bold">{{y.filename}}</a>
+                                        <a href="intent://{{y.feedobjectfilepathfull}}#Intent;scheme=https;open=sharedlink;end" ng-if="y.cloudapplicationid=='7' || y.cloudapplicationid=='6' || y.cloudapplicationid=='8'" class="blue-text waves-effect brds5px f15px fg1  text_ellipse1lines bold">{{y.sourcefilename}}</a>
+                                        <a href="#filoption12w_{{y.objectid}}" class="dropdown-trigger box30px mw30px grey-text text-darken-1   circle waves-effect point-flex   ml5px"><i class="material-icons f20px">more_vert</i></a>
+                                        <ul class="dropdown-content  wfc" id="filoption12w_{{y.objectid}}" tabindex="0">
+
+                                            <li>
+                                                <a href="intent://downloadfile&{{y.feedobjectfilepathfull}}#Intent;scheme=http;" class="d-flex-im alignv mzero whitespace_nowrap wfc">
+                                                    <i class="fa fa-download mr5px f17px c_light_black"></i> <div class="c_nat_black"> Downlaod</div>
+                                                </a>
+                                            </li>
+                                            <li><a href="#forwardmessage" class="modal-trigger d-flex-im alignv mzero whitespace_nowrap wfc SendLinkToUser" FileName={{y.filename}} FeedObjectFilePath="{{y.feedobjectfilepathfull}}"><i class="material-icons mr5px f17px c_light_black">send</i> <div class="c_nat_black"> Send To</div></a></li>
+                                            <li><a href="#selected_item_move" class="modal-trigger d-flex-im alignv mzero whitespace_nowrap wfc GetAllSavedItems" FeedChannelID="{{y.feedbyfeedchannelid}}" ActivityID="{{y.activityid}}" AlbumTypeID="{{y.albumtypeid}}" AlbumID="{{y.albumid}}" onclick='$("#selected_item_move").attr("SaveItem", "Move");' FeedID="{{y.feedid}}" PageName="EventSinglePage"><i class="fa fa-arrows mr5px f17px c_light_black"></i> <div class="c_nat_black"> Move</div></a></li>
+                                            <li ng-if="y.isadmin===1"><a href="#!" class="d-flex-im alignv mzero whitespace_nowrap wfc DeletePost" PostAction="Remove" DeleterFrom="ActivityItem" ObjectID="{{y.objectid}}" FeedByContactID="{{y.feedbycontactid}}" AlbumID="{{y.albumid}}" FeedID="{{y.feedid}}"><i class="material-icons mr5px f17px c_light_black">delete</i> <div class="c_nat_black"> Remove</div></a></li>
+                                        </ul>
+
+
+                                    </div>
+                                    <div class="d-flex alignv">
+                                        <div class="fg1 f10px"><span class="bold black-text">{{y.extension}}</span> <span class="withdot_before grey-text">{{y.filesizeudf}}</span> <span class="withdot_before grey-text">{{y.timeofpost}} </span></div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="right-align padding5px bordertop1pxed">
+                        <div class="waves-effect paddinglr5px brds5px bold blue-text" ng-click="SeeMoreStorageFiles()">See more</div>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            @*<div class="paddinglr10px">
+                    <a href="#docattchlist" class="modal-trigger btn_smt btn d-block waves-effect waves-light silver mt10 bold">See All <i class="fa fa-angle-right vab ml2px"></i></a>
+                </div>*@
+        </div>
+    </div>
+
+    <div class="modal right-sheet darkgray" id="linkfilewithdrive">
+        <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
+            <a href="#!" class="goback modal-close GetAllStorageFiles"><i class="fa fa-arrow-left"></i></a>
+            <div class="fg1"> Select Drive </div>
+            @*<a href="#!" class="padding5px waves-effect brds5px mr5px bold f15px">Next</a>*@
+        </header>
+        <div class="container">
+            <div class="row mt10">
+                <div class="col s6 mb10px">
+                    <div class="cr_toggle white brds5px z-depth-1 waves-effect d-block GetDropBoxFile" ApplicationType="OneDrive" zms>
+                        <input type="radio" name="selectdrive" class="cr_input">
+                        <div class="relative w100" dompx_value="3" dompx_prop="height">
+                            <img src="../workplace_resfile/images/icons/skydriveicon.gif" class="coversize centerlize vam">
+                        </div>
+                        <div class="cr_default">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px grey-text">check_circle_outline</i>
+                                <div class="fg1 center-align text_ellipse1lines">Sky Drive</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                        <div class="cr_active">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px blue-text">check_circle</i>
+                                <div class="fg1 center-align text_ellipse1lines">Sky Drive</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 mb10px">
+                    <div class="cr_toggle white brds5px z-depth-1  waves-effect d-block GetDropBoxFile" ApplicationType="GDrive" zms>
+                        <input type="radio" name="selectdrive" class="cr_input">
+                        <div class="relative w100" dompx_value="3" dompx_prop="height">
+                            <img src="../workplace_resfile/images/icons/googledriveicon.png" class="coversize centerlize vam">
+                        </div>
+                        <div class="cr_default">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px grey-text">check_circle_outline</i>
+                                <div class="fg1 center-align text_ellipse1lines">Google Drive</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                        <div class="cr_active">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px blue-text">check_circle</i>
+                                <div class="fg1 center-align text_ellipse1lines">Google Drive</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s6 mb10px">
+                    <div class="cr_toggle white brds5px z-depth-1  waves-effect d-block GetDropBoxFile" ApplicationType="DropBox" zms>
+                        <input type="radio" name="selectdrive" class="cr_input">
+                        <div class="relative w100" dompx_value="3" dompx_prop="height">
+                            <img src="../workplace_resfile/images/icons/googledropboxicon.png" class="coversize centerlize vam">
+                        </div>
+                        <div class="cr_default">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px grey-text">check_circle_outline</i>
+                                <div class="fg1 center-align text_ellipse1lines">Dropbox</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                        <div class="cr_active">
+                            <div class="d-flex alignv padding5px black-text">
+                                <i class="material-icons mw30px blue-text">check_circle</i>
+                                <div class="fg1 center-align text_ellipse1lines">Dropbox</div> <div class="mw30px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet mh50vh white" id="docattchlist">
+        <div class="modal-content padddingno">
+            <div class="d-flex alignv  padding5px mb15px borderbottom1pxed">
+                <a href="#!" class="box35px mw35px black-text text-darken-1  modal-close   circle waves-effect point-flex "><i class="fa fa-arrow-left f20px"></i></a>
+                <div class="d-flex alignv fg1 brds20px border1pxccc overflow_hidden grey lighten-5">
+                    <input type="text" class="browser-default fg1 border_none padding10px outline_none bgnone f15px" ng-model="txtSearchEventDocFiles" required="" placeholder="search here...">
+                    <a href="#!" class="box35px mw35px grey-text circle waves-effect point-flex textclear"><i class="material-icons">close</i></a>
+                </div>
+                <div class="box35px mw35px yellow-text fileuploadbtn text-darken-1 grey lighten-5 circle waves-effect point-flex   ml5px">
+                    <i class="material-icons rot_45">  attach_file </i>
+                    <input type="file" id="UploadEventDocFilesPopUp" accept="*/*">
+                </div>
+                <a href="#linkfilewithdrive" class="box35px mw35px modal-trigger blue-text text-darken-1 grey lighten-5 circle waves-effect point-flex   ml5px">
+                    <img loading="lazy" src="../workplace_resfile/images/icons/linkicon.png" height="35" width="35" class="vam padding5px">
+                </a>
+            </div>
+            <div class="paddinglr10px">
+
+
+
+                <div class="mb8px border1pxccc overflow_hidden  brds5px Event_Files_PopUp" ng-repeat="(key,value) in ActivitiesStorageFilesMore |filter: txtSearchEventDocFiles | groupBy: '[applicationdescription,applicationlogo]'" PageNo="{{value[0].pageid}}">
+                    <div class="d-flex alignv borderbottom1pxed  padding5px">
+                        <div class="mw30px mr8px box30px circle overflow-hidden  white">
+                            <div class="relative wh100">
+                                <img loading="lazy" ng-src="{{key.split(',')[1]}}" class="centerlize">
+                            </div>
+                        </div>
+                        <div class="fg1 f15px bold text_ellipse2lines">
+                            {{key.split(',')[0]}}
+                        </div>
+                        <div class="ml5px  text_ellipse2lines right-align bold">
+                            {{value[0].albumcreatorname}}
+                        </div>
+
+                    </div>
+                    <div class="d-flex aligntop padding5px" ng-repeat="(key1,value1) in value |filter: txtSearchEventDocFiles| groupBy: '[albumname,albumid]'">
+                        <i class="fa fa-folder c_light_black f20px mw30px mt5" ng-if="key1.split(',')[1]!='0'"></i>
+                        <div class="fg1">
+                            <div class="d-flex" ng-if="key1.split(',')[1]!='0'">
+                                <div class="fg1 d-flex align_end bold mb5px f15px c_light_black">
+                                    <span class="ab_color_ccc paddinglr5px foldername_{{key1.split(',')[1]}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}" data-placeholder="Enter Folder Name" min-width="100px" max-width="200px">{{key1.split(',')[0]}}</span>
+                                    <div class="ml5px" tg_on_off="" ng-if="GetAllActivitiesOnActivityID[0].IsCohostInEvent===1">
+                                        <a href="#!" class="blue-text ml2px vam f15px material-icons on_switch tg_on_off" contentedit_true="foldername_{{key1.split(',')[1]}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}" nearfocus_class="foldername_{{key1.split(',')[1]}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}">edit</a>
+                                        <a href="#!" class="green-text ml2px vam f17px material-icons off_switch tg_on_off UpdateEventAlbumName" FeedChannelID="{{GetAllActivitiesOnActivityID[0].FeedChannelID}}" ActivityID="{{GetAllActivitiesOnActivityID[0].ActivityID}}" AlbumID="{{key1.split(',')[1]}}" contentedit_false="foldername_{{key1.split(',')[1]}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}" nearfocus_out_class="foldername_{{key1.split(',')[1]}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}">save</a>
+                                    </div>
+                                </div>
+
+                                <a href="#!" ng-if="GetAllActivitiesOnActivityID[0].IsCohostInEvent===1" FeedChannelID="{{GetAllActivitiesOnActivityID[0].FeedChannelID}}" ActivityID="{{GetAllActivitiesOnActivityID[0].ActivityID}}" AlbumID="{{key1.split(',')[1]}}" ApplicationID="{{value1[0].cloudapplicationid}}" class="box30px mw30px blue-text text-darken-1 DeleteFolderFromEvent circle waves-effect point-flex   ml5px"><i class="material-icons f20px">delete</i></a>
+
+                            </div>
+
+                            <div class="padding2px bgfd mb5px d-flex-im brds2px aligntop EventFiles" ng-repeat="y in value1" ObjectID="{{y.objectid}}" FeedID="{{y.feedid}}" AlbumID="{{y.albumid}}">
+                                <i class="fa fa-file-doc-format box35px mw35px mr2px mt5 vam" overfa_icon_text="{{y.extension}}"></i>
+                                @*<img loading="lazy" src="../workplace_resfile/images/icons/pdficonx.png" height="35" width="35" class="mw35px actualsize vam mt5 mr2px  ">*@
+                                <div class="fg1 alignv_s">
+                                    <div class="d-flex alignv">
+
+                                        <a href="intent://downloadfile&{{y.feedobjectfilepathfull}}#Intent;scheme=http;" ng-if="y.cloudapplicationid=='0'" class="blue-text waves-effect brds5px f15px fg1  text_ellipse1lines bold">{{y.filename}}</a>
+                                        <a href="intent://{{y.feedobjectfilepathfull}}#Intent;scheme=https;open=sharedlink;end" ng-if="y.cloudapplicationid=='7' || y.cloudapplicationid=='6' || cloudapplicationid=='8'" class="blue-text waves-effect brds5px f15px fg1  text_ellipse1lines bold">{{y.sourcefilename}}</a>
+                                        <a href="#filoption12w_{{y.objectid}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}" ng-if="GetAllActivitiesOnActivityID[0].IsCohostInEvent===1" class="dropdown-trigger box30px mw30px grey-text text-darken-1   circle waves-effect point-flex   ml5px"><i class="material-icons f20px">more_vert</i></a>
+                                        <ul class="dropdown-content  wfc" id="filoption12w_{{y.objectid}}_{{GetAllActivitiesOnActivityID[0].ActivityID}}" tabindex="0">
+
+                                            <li><a href="intent://downloadfile&{{y.feedobjectfilepathfull}}#Intent;scheme=http;" class="d-flex-im alignv mzero whitespace_nowrap wfc"><i class="fa fa-download mr5px f17px c_light_black"></i> <div class="c_nat_black"> Downlaod</div></a></li>
+                                            <li><a href="#forwardmessage" class="modal-trigger d-flex-im alignv mzero whitespace_nowrap wfc SendLinkToUser" FileName={{y.filename}} FeedObjectFilePath="{{y.feedobjectfilepathfull}}"><i class="material-icons mr5px f17px c_light_black">send</i> <div class="c_nat_black"> Send To</div></a></li>
+                                            <li><a href="#selected_item_move" class="modal-trigger d-flex-im alignv mzero whitespace_nowrap wfc GetAllSavedItems" FeedChannelID="{{GetAllActivitiesOnActivityID[0].FeedChannelID}}" ActivityID="{{GetAllActivitiesOnActivityID[0].ActivityID}}" AlbumID="{{y.albumid}}" onclick='$("#selected_item_move").attr("SaveItem", "Move");' FeedID="{{y.feedid}}" PageName="EventSinglePage"><i class="fa fa-arrows mr5px f17px c_light_black"></i> <div class="c_nat_black"> Move</div></a></li>
+                                            <li><a href="#!" class="d-flex-im alignv mzero whitespace_nowrap wfc DeletePost" PostAction="Remove" DeleterFrom="EventPage" ObjectID="{{y.objectid}}" FeedByContactID="{{y.feedbycontactid}}" AlbumID="{{y.albumid}}" FeedID="{{y.feedid}}"><i class="material-icons mr5px f17px c_light_black">delete</i> <div class="c_nat_black"> Remove</div></a></li>
+                                        </ul>
+
+
+                                    </div>
+                                    <div class="d-flex alignv">
+                                        <div class="fg1 f10px"><span class="bold black-text">{{y.extension}}</span> <span class="withdot_before grey-text">{{y.filesizeudf}}</span> <span class="withdot_before grey-text">{{y.timeofpost}} </span></div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bgfff" id="EventDocFiles">
+
+        <div class="bold_ex f25px c_black stickytop paddding5px12px bgfff">Enter Folder Name</div>
+
+
+        <div class="row">
+
+
+            <div class="d-flex alignv col s12">
+                <span class="c_green mr8px">Folder Name</span>
+            </div>
+            <div class="d-flex alignv col s12">
+
+                <div class="input-field fg1 mzero">
+                    <input id="EventDocFilesInput" onkeyup='$(".event_files_folders").prop("checked",false)' placeholder="Enter Folder Name" type="text" class="validate">
+                </div>
+            </div>
+            <div class="col s12 paddingno">
+
+                <a href="#!" class="crbox paddinglr10px linkactive SelectEventAlbumForFiles" ng-repeat="x in SavedItemDetails" AlbumID="{{x.AlbumID}}">
+                    <input type="radio" class="event_files_folders" onclick='$("#EventDocFilesInput").val("")' AlbumID="{{x.AlbumID}}" value="2" name="a">
+                    <div class="cr_content">
+                        <img loading="lazy" ng-src="{{x.AlbumPic}}" alt_firstleter="E" height="30" width="30" class="vam mr8px circle">
+
+                        <div class="flexgrow1">
+                            <div class="c_black f17px bold text_ellipse2lines">{{x.AlbumName}}</div>
+                            <div class="c_light_black f15px">{{x.VisibilityName}}</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="row stickybottom bgfff paddingtb10px mb0">
+
+            <div class="col s12 right-align">
+                <a href="#!" class="c_green btn-flat CancelEventDocFiles">Skip</a>
+                <a href="#!" class="c_green btn-flat CreateEventDocFiles">Save in folder</a>
+            </div>
+
+        </div>
+
+    </div>
+    <div id="checklist_list" class="modal right-sheet bgfff" tabindex="0">
+        <div class="modal-content no-padding">
+            <header class="pageheader  bottomborder_ccc overflow-hidden">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle search_friends_header">Checklist</div>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-times"></i></a>
+                    <div class="searchbar flex_dir_unset  padding5pxtb  border_none white  ">
+                        <input type="text" placeholder="Search.." required="">
+                        <a href="#!" class="box35px mw35px textclear circle waves-effect point-flex ml5px c_nat_black"><i class="material-icons">close</i></a>
+                        <a href="#!" class="box35px invalid_disable mw35px circle waves-effect point-flex blue-text ml5px"><i class="material-icons">search</i></a>
+                    </div>
+                </div>
+
+            </header>
+            <div class="row">
+                <div class="col s12 paddingno">
+                    <div class="right-align padding10px">
+                        <a href="#assignto_checklist_add" class="btn modal-trigger"><i class="material-icons left">add</i>Add</a>
+
+                    </div>
+                    <div class="crbox cr_iconleft borderbottom1pxed" ng-repeat="(key, value) in EventCheckListAll.table | groupBy: '[checklistid,checklistitem,checklistcompletion]'">
+                        <input type="checkbox" ng-if="key.split(',')[2]=='100'" checked>
+                        <input type="checkbox" ng-if="key.split(',')[2]!='100'">
+                        <div class="cr_content">
+                            <div class="paddinglr5px w100">
+                                <div class="black-text f15px text_ellipse1lines bold_ex">{{key.split(',')[1]}}</div>
+                                <div class="d-flex alignv">
+                                    <div class="progress fg1 mzero height10px grey lighten-4 brds5px">
+                                        <div class="determinate" style="width:{{key.split(',')[2]}}%"></div>
+                                    </div>
+                                    <div class="w40px mw40 black-text ml5px">{{key.split(',')[2]}}%</div>
+                                </div>
+                                <div class="d-flex alignv">
+                                    <span class="imgellupse sm">
+                                        <img loading="lazy" ng-repeat="x in value" ng-src="{{x.profilepic}}" class="vam">
+
+                                    </span>
+                                    <span class="f15px ml5px c_black text_ellipse2lines">
+                                        <span ng-repeat="x in value" ng-if="value.length>1">{{x.cohostname}}, </span>
+                                        <span ng-repeat="x in value" ng-if="value.length==1">{{x.cohostname}}</span>
+
+                                    </span>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="crbox cr_iconleft borderbottom1pxed">
+                            <input type="checkbox">
+                            <div class="cr_content">
+                                <div class="paddinglr5px w100">
+                                    <div class="black-text f17px text_ellipse1lines bold_ex">List name</div>
+                                    <div class="d-flex alignv">
+                                        <div class="progress fg1 mzero height10px grey lighten-4 brds5px">
+                                            <div class="determinate" style="width:45%"></div>
+                                        </div>
+                                        <div class="w40px mw40 black-text ml5px">45%</div>
+                                    </div>
+                                    <div class="d-flex alignv">
+                                        <span class="imgellupse sm">
+                                            <img loading="lazy" src="../workplace_resfile/images/facacoverlike.png" class="vam">
+                                            <img loading="lazy" src="../workplace_resfile/images/facacoverlike.png" class="vam">
+                                            <img loading="lazy" src="../workplace_resfile/images/facacoverlike.png" class="vam">
+
+                                        </span>
+                                        <span class="f15px ml5px c_black text_ellipse2lines">udai goyal and other</span>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+    <div id="addchecklistuser" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding">
+            <header class="pageheader  bottomborder_ccc overflow-hidden">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle search_friends_header">Contacts</div>
+                <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                <div class="pageheader bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                    <div class="searchbar  mr8px border_none">
+
+                        <input type="text" placeholder="Search here..." ng-model="SearchCohosts" class="ng-pristine ng-untouched ng-valid ng-empty">
+
+                    </div>
+
+
+                </div>
+                <a href="#!" class="padding2px waves-effect ml8px mr8px brds5px " ng-click="GetSelectedCohosts()">Save</a>
+            </header>
+            <div class="row m10">
+                <div class="col s12 paddinglr5px-im" ng-repeat="x in GetAllActivitiesOnActivityID">
+                    <div class="crbox   borderbottom1pxed" ng-repeat="z in x._EventCo_Hosts | filter:SearchCohosts">
+                        <input type="checkbox" class="cohost" FeedChannelID="{{z.FeedChannelID}}" ng-model="z.status" ng-checked="z.status===1" ng-true-value="1" ng-false-value="0">
+                        <div class="cr_content">
+                            <div class="d-flex alignv fg1">
+                                <img loading="lazy" ng-src="{{z.ProfilePic}}" class="mw40 mr8px circle " alt_firstleter="{{z.FeedChannelTitle.trim().substring(0,1)}}" height="40" width="40">
+                                <div class="mlr8px fg1 ml5px black-text">{{z.FeedChannelTitle}}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <div id="DeleteEventFolder" class="modal center-sheet">
+        <div class="modal-content paddingno">
+            <div class="d-flex alignv padding5px stickytop white borderbottom1pxed">
+                <a href="#!" class="point-flex box30px mw30px mr10px grey-text text-darken-1 waves-effect circle material-icons modal-close">close</a>
+                <div class="fg1 bold text_ellipse1lines f15px">Delete Document</div>
+            </div>
+            <div class="d-block padding10px">
+                <div class="f15px c_black">
+                    <div>Do you want to delete this document?</div>
+                </div>
+            </div>
+
+        </div>
+        <div class="right-align padding5px bordertop1pxed white">
+            <a href="#!" class="modal-close waves-effect  btn-flat btnDelete" btnType="No">No</a>
+            <a href="#!" class="modal-close waves-effect  btn-flat blue-text btnDelete" btnType="Yes">Yes</a>
+
+        </div>
+    </div>
+</div>

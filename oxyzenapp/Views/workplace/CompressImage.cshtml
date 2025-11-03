@@ -1,0 +1,83 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script>
+        $(document).on("change", "#fileupload", function () {
+
+            var path = [];
+            var name = [];
+            $("#imgdiv").html("");
+            for (var i = 0; i < $(this).get(0).files.length; ++i) {
+                name.push($(this).get(0).files[i].name);
+                path.push(URL.createObjectURL(event.target.files[i]));
+                var sizeKB = $(this).get(0).files[i].size / 1024;
+                sizeKB = parseInt(sizeKB);
+                $("#imgdiv").append("<img src='" + path[i] + "'/><label>" + sizeKB + "kb</label>");
+          
+                
+                //$("#size").text(sizeKB+"kb");
+            }
+
+            //if (window.FormData !== undefined) {
+                
+
+            //    fileUpload = $("#fileupload").get(0);
+
+
+            //    var files = fileUpload.files;
+
+            //    //var Propertyid = fileUpload.attributes[3].nodeValue
+            //    // Create FormData object
+            //    var fileData = new FormData();
+
+            //    // Looping over all files and add it to FormData object
+            //    for (var i = 0; i < files.length; i++) {
+                   
+            //            fileData.append(files[i].name, files[i]);
+                   
+
+            //    }
+
+            //    $.ajax({
+            //        cache: false,
+            //        type: "POST",
+            //        url: '/workplace/UploadCompressFile',
+            //        data: fileData,
+            //        processData: false,
+            //        contentType: false,
+            //        complete: function (response) {
+            //            $("#image").attr("src", response.responseText.replace(/"/g,""));
+            //            // GetAllMessages(FeedChannelID, "0", "1", "");
+
+            //            //if (backurl.indexOf("~") != -1) {
+            //            //    window.location.href = backurl.replace(/~/g, "&");
+            //            //}
+            //            //else {
+            //            //    window.location.href = backurl.replace("!");
+            //            //}
+            //        },
+            //        error: function (data) {
+            //            alert("Something Went Wrong...");
+
+            //        }
+            //    });
+            //}
+        })
+    </script>
+</head>
+<body>
+    <div>
+    <input type="file" accept="video/*" id="fileupload" multiple/>
+        <div id="imgdiv"></div>
+     
+    </div>
+</body>
+</html>

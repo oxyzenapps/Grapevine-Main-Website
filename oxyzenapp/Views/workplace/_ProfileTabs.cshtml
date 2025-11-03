@@ -1,0 +1,132 @@
+﻿
+<div class="padding5px10px mb5px SinglePage">
+    @if (Model._FriendUser_detail._User_WorkDetails.Count > 0)
+    {
+        if (@Model._FriendUser_detail._User_WorkDetails[0].WorkDetails != "")
+        {
+            <a class="d-flex aligntop fc_inherit mb5px"> <i class="fa fa-briefcase fzicon mw30px" aria-hidden="true"></i> <span>@Model._FriendUser_detail._User_WorkDetails[0].WorkDetails </span></a>
+
+        }
+
+    }
+    @if (Model._FriendUser_detail._List_Education.Count > 0)
+    {
+        <a class="d-flex aligntop fc_inherit mb5px"> <i class="fa fa-graduation-cap fzicon mw30px" aria-hidden="true"></i> @Model._FriendUser_detail._List_Education[0].Education </a>
+
+    }
+    @if (Model._FriendUser_detail._User_WorkDetails.Count < 1)
+    {
+        <a class="d-flex aligntop fc_inherit mb5px"> <i class="material-icons grouplisti fzicon mw30px">language</i> <span>@Model._FriendUser_detail.User_Language</span> </a>
+    }
+    @if (Model._FriendUser_detail._List_Education.Count < 1 && Model._FriendUser_detail.email != "")
+    {
+        <a class="d-flex aligntop fc_inherit mb5px"> <i class="fa fa-envelope fzicon mw30px" aria-hidden="true"></i> @Model._FriendUser_detail.email </a>
+    }
+    
+    
+    <a href="#seemoreuserprofile" class="modal-trigger d-flex aligntop fc_inherit mb5px Searchuser" ContactID="@Model._FriendUser_detail.FeedChannelGroupID"> <i class="material-icons fzicon mw30px">  more_horiz </i> See @Model._FriendUser_detail.full_name's About info</a>
+    
+
+</div>
+@*@if (Model._FriendUser_detail._FeaturedImages.Count > 0)
+    {
+        <div class="d-flex flexwrap brds5px overflow_hidden SinglePage" mxeqlimgbox="3" gutter="24" mxeql3_link_mr="3" includeheight="0">
+            @foreach (var item in Model._FriendUser_detail._FeaturedImages)
+            {
+                <a class="featuredimg"> <img src="@item.Images" class="vam   coversize">  </a>
+            }
+
+        </div>
+
+    }*@
+<div class="row  bottomborder_ccc mb10px-im  SinglePage" ng-if="ContactSkills.length>0">
+    <div class="d-flex col s12 alignv">
+        <div class="f15px bold black-text fg1 mb10px">Skills </div>
+    </div>
+
+    <div class="slideritem mb10px col s12">
+        <div class="mr10px waves-effect blue-text text-darken-6 waves-light-white  mwfc center-align heightauto overflow_hidden" ng-repeat="x in ContactSkills">
+            <img ng-src="{{x.SkillImage}}" class="actualsize vam blue lighten-6  padding2px brds5px box50px">
+            <a href="#ratingslider" class="modal-trigger fg1 center-align f13px bold4 padding2px text_ellipse1lines setSkillID" SkillID="{{x.SkillID}}">
+                {{x.SkillDescription}}
+            </a>
+            <a href="#ratingviewer" class="modal-trigger f13px grey-text paddinglr5px waves-effect  text-darken-4 d-flex alignv AllSkillUser" FeedChannelID="{{x.FeedChannelID}}" SkillID="{{x.SkillID}}">
+                <span class="">    {{x.Rating}}   |   {{x.RatingCount}} ratings</span>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="row  bottomborder_ccc mb10px-im 1" ng-if="ContactHobbies.length>0">
+    <div class="d-flex col s12 alignv">
+        <div class="f15px bold black-text fg1 mb10px">Hobbies </div>
+    </div>
+    <div class="col s12">
+        <div class="d-flex wrap">
+            <div class="chip blue" ng-repeat="x in ContactHobbies">
+                <img ng-src="{{x.hobbyicon}}" class="vam mr8px">
+                <label class="c_white">{{x.hobby}}</label>
+            </div>
+        </div>
+
+        <div class="col s12 bottomborder_ccc mtb8px"></div>
+    </div>
+</div>
+
+@*@if (Model._FriendUser_detail._FeaturedImages.Count > 0)
+    {
+        <div class="row  bottomborder_ccc mb10px-im">
+            <div class="d-flex col s12 alignv">
+                <div class="f15px bold black-text fg1 mb10px">Featured Images </div>
+            </div>
+            <div class="slideritem mb10px col s12">
+                <ul class="tabs heightauto panx bgnone">
+                    @foreach (var item in Model._FriendUser_detail._FeaturedImages)
+                    {
+                        <li class="tab heightauto padding5px10px get_UserSingleStoriesProfile">
+
+                            <img loading="lazy" src="@item.Images" dompx_prop="height,width" dompx_value="3,5" class="coversize vam" />
+
+                        </li>
+                    }
+                </ul>
+            </div>
+
+        </div>
+    }*@
+
+@*-------when click on this the show like stories-----*@
+@Html.Partial("_AddProfileFeaturedImages")
+
+@*-------when click on this the show like stories-----*@
+
+
+
+<div class="row mb0-im alignv SinglePage" ng-if="User_Profile_Friends.length>0">
+    <div class="d-flex col s12 alignv">
+        <div class="f15px bold black-text fg1">Friends </div>
+        <a href="#friends_Partial" class="f15px bold brds5px paddinglr5px waves-effect modal-trigger GetFriendsNotifications GetPartial" pagename="_SuggestedFriends">Find Friends</a>
+    </div>
+
+    <div class="col s12 f15px grey-text text-darken-1 mb5px" ng-if="User_Profile_Friends.length>0"> <span>{{User_Profile_Friends[0].TotalFriends}}</span> mutual friends </div>
+    <div class="col s12">
+        @*<div class="d-flex  flexwrap row mb0-im">
+                <a ng-repeat="x in User_Profile_Friends" class="c_black col s4 d-inline mb15px text_ellipse OpenFriendProfilePage mauto" contactid="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FriendFeedChannelID}}">
+
+                    <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}" class="brds5px coversize w100  vam shadow_25black" dompx_prop="height" dompx_value="4.71">
+
+                    <span class="f14px bold d-block text_ellipse" includeheight>{{x.FeedChannelTitle}}</span>
+                </a>
+            </div>*@
+        <div class="d-flex mb10px   flexwrap" mxeql3imgbox gutter="24" mxeql3_link_mr="3">
+            <a ng-repeat="x in User_Profile_Friends" class="c_black d-inline mb15px text_ellipse OpenFriendProfilePage" contactid="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FriendFeedChannelID}}" participanttypeid="1">
+                <img ng-src="{{x.FeedChannelLogo}}" ng-if="x.FeedChannelLogo!=''" class="brds5px coversize  vam shadow_25black">
+                <img ng-src="/workplace_resfile/images/transparent_img.png" ng-if="x.FeedChannelLogo==''" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0, 1)}}" class="brds5px coversize  vam shadow_25black">
+                <span class="f14px bold d-block text_ellipse" includeheight>{{x.FeedChannelTitle}}</span>
+            </a>
+        </div>
+        <div class="mb10px padding5pxtb" ng-if="User_Profile_Friends.length>0">
+            <a href="#see_all_userfriends" class="btn silver waves-effect btn_smt d-block modal-trigger GetAllFriendsList">See All Friends</a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<body class="grey lighten-4">
+    @Html.Partial("_GrapeVineShopHeader")
+    
+    <ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+    <div class="row mb0 white mt10">
+        <div class="col s12">
+            @if (Model._VendorCart.Count > 0)
+            {
+                foreach (var cart in Model._VendorCart)
+                {
+                    <div class="d-flex alignv padding5pxtb borderbottom1pxed">
+                        <img src="@cart.CartImage" height="50" width="50" class="mr8px coversize circle">
+                        <div class="fg1 f15px">
+                            <div class="d-flex alignv "><div class="fg1 bold"><a href="#CartDetails" class="modal-trigger GetCartTabs" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency" MinimumCartValue="@cart.MinimumCartValue" CartName="@cart.CartName" CartDescription="@cart.CartDescription">@cart.CartName</a></div> <div class="ml5px"> @*@cart.Currency*@ <i class="fa fa-inr vam"></i>  @cart.MinimumCartValue , @cart.Counts Items</div></div>
+                            <div class="d-flex alignv "><div class="fg1 f13px">By @cart.Name <img src="@cart.ProfilePic" height="20" width="20" class="coversize circle vam ml2px"></div> <a href="#!" class="ml5px brds5px paddinglr5px border1pxccc blue lighten-5 waves-effect blue-text Processedcarts" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency">Copy To Cart</a></div>
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="d-flex alignv padding5pxtb borderbottom1pxed">
+
+                    <div class="fg1 f15px">
+                        <span>Pre Loaded Cart Not Availble in Stocks</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</body>

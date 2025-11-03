@@ -1,0 +1,89 @@
+﻿
+
+
+
+<div class="modal-content no-padding">
+    <header class="pageheader bgfff bottomborder_ccc">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="flexgrow1 pageheadertitle">My Cards</div>
+    </header>
+    <div class="row">
+        <div class="col s12  right-align mtb10px">
+            <a href="#addnewcards" class="modal-trigger border1pxinherit brds5px waves-effect padding10px center-align blue white-text padding12pxlr"><div class="d-flex alignv"><span class="material-icons-outlined mauto f20px">add</span></div></a>
+        </div>
+        <div class="col s12 valign d-flex wrap CompanyCardList m">
+            @foreach (var Defaultcard in Model)
+            {
+                <div class="mybankcard visacard card_saved_state z-depth-1 SaveforCustomerPreference" id="mybankcardbind" contactcardsid="@Defaultcard.ContactCardsID">
+                    <div class="d-flex padddingno_div wrap">
+                        <div class="col s12 right-align show_saved_state relative">
+                            <div class="iconlinkgroup">
+                                <a href="#!" class="edit_mode_toggle UpdateCustomerCard" contactcardsid="@Defaultcard.ContactCardsID"><i class="fa fa-edit"></i></a>
+                                <a href="#!" class="Delete_CompanyCard" contactcardsid="@Defaultcard.ContactCardsID"><i class="fa fa-trash-o"></i></a>
+                            </div>
+                        </div>
+                        <div class="col s12">
+                            <div class="inputbox">
+                                <input type="text" class="form-control NameOfCardHolder" value="@Defaultcard.NameonCard" id="nickname1" required="">
+                                <span><i class="material-icons"> person</i> Account Holder Name</span>
+                            </div>
+                        </div>
+                        <div class="col s12">
+                            <div class="inputbox cardnumberinput">
+                                <input type="text" class="form-control CardNumber" value="@Defaultcard.CardNumber" required="">
+                                <span><i class="fa fa-credit-card-alt" aria-hidden="true"></i> Card No.</span>
+                            </div>
+                        </div>
+                        <div class="col s12 mtb6"></div>
+                        <div class="col s6">Card Expiry</div>
+                        <div class="col s6  right-align">
+                            <span class="bankselect">
+                                <select id="card_month1" class="ExpiryMonth browser-default">
+                                    <option value="0">MM</option>
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+
+                                        if (int.Parse(Defaultcard.ExpireMonth) == i)
+                                        {
+                                            <option value="@Defaultcard.ExpireMonth" selected="selected">@Defaultcard.ExpireMonth</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    }
+                                </select>
+                            </span>
+                            <span class="bankselect">
+                                <select id="select_year1" class="ExpiryYear browser-default">
+                                    <option value="0">Year</option>
+                                    @for (int i = 2014; i <= 2028; i++)
+                                    {
+                                        if (int.Parse(Defaultcard.ExpireYear) == i)
+                                        {
+                                            <option value="@Defaultcard.ExpireYear" selected="selected">@Defaultcard.ExpireYear</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    }
+                                </select>
+                            </span>
+                        </div>
+                        <div class="col s12 mtb10px right-align">
+
+                            <img class="bankcardlogo" src="@Defaultcard.CardNetworkLogo">
+                        </div>
+                        <div class="col s12 borderbottom1pxed mtb10px"></div>
+                        <div class="col s12 mtb12 center-align hidenon_edit relative">
+                            <a href="#!" class="btn-small wave-effect blue edit_mode_toggle SaveCustomerCard"> Save </a>
+                            <a href="#!" class="btn-small shadow_none wave-effect edit_mode_toggle silver"> Discard</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>

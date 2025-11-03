@@ -1,0 +1,42 @@
+﻿
+@using OxyzenHomes.Models;
+@model ShpingPages
+ @if (Model.Mode=="Edit")
+ {
+    <div class="col s12 mt10px right-align">
+        <a href="#AddStandarPrice" class="btn-small btn_smt modal-trigger">Add</a>
+    </div>
+    <div class="col s12 mt10px">
+        @foreach (var prices in Model._PriceList)
+        {
+            <div class="d-flex">
+                <div class="d-flex fg1 f18px f-w600px EditRecord" StockUnitId="@prices.StockUnitId" StockUnitVariantID="@prices.StockUnitVariantID" CountryID="@prices.CountryID" StateID="@prices.StateID" CityID="@prices.CityID" Currency="@prices.Currency"  Price="@prices.Price" Tax="@prices.Tax" Total="@prices.Total">@prices.ContryName,@prices.State_Name,@prices.district_name</div>
+                <div class="d-flex">
+                    <div class="mr10px">@prices.Currency,@prices.Total</div>
+                    <a href="#!" class="material-icons RemovePrice" StockUnitId="@prices.StockUnitId" StockUnitVariantID="@prices.StockUnitVariantID" CountryID="@prices.CountryID" StateID="@prices.StateID" CityID="@prices.CityID" Currency="@prices.Currency"  Price="@prices.Price" Tax="@prices.Tax" Total="@prices.Total">delete</a>
+                </div>
+            </div>
+        }
+    </div>
+ }
+ else
+ {
+    <div class="col s12 mt10px">
+        @foreach (var price in Model._PriceList)
+        {
+            <div class="d-flex">
+                <div class="d-flex fg1 f18px f-w600px modal-close SelectedRow" StockUnitId="@price.StockUnitId" StockUnitVariantID="@price.StockUnitVariantID" CountryID="@price.CountryID" StateID="@price.StateID" CityID="@price.CityID" Currency="@price.Currency"  Price="@price.Price" Tax="@price.Tax" Total="@price.Total">@price.ContryName,@price.State_Name,@price.district_name</div>
+                <div class="d-flex">
+                    <div class="mr10px">@price.Currency,@price.Total</div>
+                    @*<a href="#!" class="material-icons SelectedRow" >delete</a>*@
+                </div>
+            </div>
+        }
+    </div>
+ }
+
+
+
+
+
+

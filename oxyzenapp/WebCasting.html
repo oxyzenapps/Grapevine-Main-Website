@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+    <script src="js/jquery-1.10.2.min.js"></script>
+    <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
+</head>
+<body>
+    <div style="height:100px;width:100px">
+        <google-cast-launcher></google-cast-launcher>
+        <input type="button" value="Click" />
+    </div>
+    
+</body>
+
+</html>
+<script>
+    //document.createElement("google-cast-launcher");
+
+    window['__onGCastApiAvailable'] = function (isAvailable) {
+        if (isAvailable) {
+            initializeCastApi();
+        }
+    };
+    initializeCastApi = function () {
+        cast.framework.CastContext.getInstance().setOptions({
+            receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
+            autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+        });
+        $("google-cast-launcher").show();
+    };
+    $("input[type='button']").click(function () {
+        var castSession = cast.framework.CastContext.getInstance().getCurrentSession();
+        var currentMediaURL = "http://techslides.com/demos/sample-videos/small.mp4";
+        var mediaInfo = new chrome.cast.media.MediaInfo(currentMediaURL, "");
+        var request = new chrome.cast.media.LoadRequest(mediaInfo);
+        castSession.loadMedia(request).then(
+          function () { console.log('Load succeed'); },
+          function (errorCode) { console.log('Error code: ' + errorCode); });
+    })
+</script>

@@ -1,0 +1,982 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Profile</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+    <link href="../../workplace_resfile/css/nouislider.css" rel="stylesheet" />
+    <script src="../../workplace_resfile/js/angular.min.js"></script>
+    <script src="../../workplace_resfile/js/jquery.min.js"></script>
+    <script src="../../workplace_resfile/js/jquery.mobile-1.5.0-alpha.1.min.js"></script>
+    <script src="../../workplace_resfile/js/materialize.js"></script>
+    <script src="../../workplace_resfile/js/nouislider.js"></script>
+    <script src="../../workplace_resfile/js/workplace_js.js"></script>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.23.0.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC1dfOwGL9-4hEDTVAKePnjNPhA_SLH4pE&libraries=places&location=@logininfo[0].Latitude,@logininfo[0].Longitude&radius=1000&callback=initialize"
+            async defer></script>
+    <script src="../../workplace_resfile/js/AllFeeds.js"></script>
+    <script src="../../workplace_resfile/js/IndexPage.js"></script>
+    <script>
+
+
+        function initialize() {
+            var lat = $("#Latitude").val();
+            var long = $("#Longitude").val();
+            //var latt = $("#latt").val();
+            //var longi = $("#longi").val();
+
+            //$("#Latitude").val(lat);
+            //$("#longitude").val(long);
+
+            var mapOptions = {
+                zoom: 14,
+                center: new google.maps.LatLng(lat, long),
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                radius: 1500,
+
+            };
+            setTimeout(function () {
+                map = new google.maps.Map(document.getElementById('map_canvas'),
+             mapOptions);
+                //google.maps.event.addListener(map,'dragend', function() {
+                //    document.getElementById('lattitude').value = map.getCenter().lat();
+                //    document.getElementById('longitude').value = map.getCenter().lng();
+                //});
+                $('<div/>').addClass('centerMarker').appendTo(map.getDiv())
+                  //do something onclick
+                  .click(function () {
+                      var that = $(this);
+                      if (!that.data('win')) {
+                          that.data('win', new google.maps.InfoWindow({
+                              content: 'this is the center'
+                          }));
+                          that.data('win').bindTo('position', map, 'center');
+                      }
+                      that.data('win').open(map);
+                  });
+                //map.setCenter(new google.maps.LatLng(lat, long));
+                //map.setZoom(5);
+
+                //var marker = new google.maps.Marker({
+                //    map: map,
+                //    title: "marker " + i,
+                //    position: new google.maps.LatLng(lat, long),
+                //});
+                ////google.maps.event.addListener(marker, 'click', function (evt) {
+                ////    infoWin.setContent(location[0] + "<br>" + location[1]);
+                ////    infoWin.open(map, this);
+                ////})
+
+                //var radius = 1500;
+                //var position = marker.getPosition();
+
+                //var circle = new google.maps.Circle({
+                //    center: position,
+                //    radius: radius,
+                //    fillColor: "#0000FF",
+                //    fillOpacity: 0.1,
+                //    map: map,
+                //    strokeColor: "#FFFFFF",
+                //    strokeOpacity: 0.1,
+                //    strokeWeight: 2
+                //});
+                var pyrmont = new google.maps.LatLng($("#Latitude").val(), $("#Longitude").val());
+
+                google.maps.event.trigger(map, "resize");
+                var placestype = ""
+                var request = {
+                    location: pyrmont,
+                    radius: '1500',
+                    //type: ['accounting|airport|amusement_park|aquarium|art_gallery|atm|bakery|bank|bar|beauty_salon|bicycle_store|book_store|bowling_alley|bus_station|cafe|campground|car_dealer|car_rental|car_repair|car_wash|casino|cemetery|church|city_hall|clothing_store|convenience_store|courthouse|dentist|department_store|doctor|electrician|electronics_store|embassy|establishment|finance|fire_station|florist|food|funeral_home|furniture_store|gas_station|general_contractor|grocery_or_supermarket|gym|hair_care|hardware_store|health|hindu_temple|home_goods_store|hospital|insurance_agency|jewelry_store|laundry|lawyer|library|liquor_store|local_government_office|locksmith|lodging|meal_delivery|meal_takeaway|mosque|movie_rental|movie_theater|moving_company|museum|night_club|painter|park|parking|pet_store|pharmacy|physiotherapisNon Politicalt|place_of_worship|plumber|police|post_office|real_estate_agency|restaurant|roofing_contractor|rv_park|school|shoe_store|shopping_mall|spa|stadium|storage|store|subway_station|synagogue|taxi_stand|train_station|travel_agency|university|veterinary_care|zoo']
+                };
+
+                service = new google.maps.places.PlacesService(map);
+                service.nearbySearch(request, callback);
+            }, 3000)
+
+
+        }
+        function callback(results, status) {
+            $("#NearByPlaces").html("");
+            if (status == google.maps.places.PlacesServiceStatus.OK) {
+                for (var i = 0; i < results.length; i++) {
+                    var place = results[i];
+                    var City = place.vicinity.split(",")
+                    City = City[City.length - 1].trim();
+                    var Latitude = place.geometry.location.lat();
+                    var Longitude = place.geometry.location.lng();
+                    $("#NearByPlaces").append("<a href='#!' class='padding12px d-flex linkactive alignv sendLocation' Address='" + place.vicinity + "' PlaceName='" + place.name + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+
+                                "<div class='hw40px40px circle bged mr8px d-flex alignv justc'>" +
+                                    "<img src='" + place.icon + "' class='' height='25' width='25'>" +
+                                "</div>" +
+                                "<span class='c_black f17px'>" + place.name + "</span>" +
+
+                            "</a>");
+                    //$("#NearByPlaces").append("<a class='d-flex modal-close paddding5px12px alignv activelink setNearByPlace backtopost' cityname='" + City + "' PlaceName='" + place.name + "' Address='" + place.vicinity + "' Longitude='" + Longitude + "' Latitude='" + Latitude + "'>" +
+                    //        "<img src='" + place.icon + "' class='circle mw40px bged actualsize padding5px' height='40' width='40'>" +
+                    //        "<div class='fg1 ml5px'>" +
+                    //            "<div class='c_black '>" + place.name + "</div>" +
+                    //            "<div class='c_ccc f13px'>" + place.vicinity + "</div>" +
+                    //            //"<div class='c_ccc f13px'>19,23,232 checks-ins</div>"+
+
+                    //        "</div>" +
+                    //    "</a>")
+
+                    //createMarker(results[i]);
+                }
+            }
+        }
+
+        function crm_feed_remove_searchResults(SearchID) {
+            $.ajax({
+                type: "GET",
+                url: "/workplace/crm_feed_remove_searchResults",
+                data: { SearchID: SearchID },
+                async: false,
+                success: function (response) {
+
+                }
+            })
+        }
+        $(document).on("click", ".SelectSharePostToEntities", function () {
+            var ParticipantTypeID = $(this).attr("ParticipantTypeID");
+            var ParticipantName = $(this).attr("ParticipantName");
+            var From = $(this).attr("From");
+            var FeedID = $("#SharePost").attr("FeedID");
+            if (From == "Privacy") {
+                $("a[href='#Destination']").html(ParticipantName);
+            }
+            else {
+                var FeedObjectType = $(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedObjectType");
+                if (FeedObjectType == "Video Clip") {
+                    $("#SharePostImg").addClass("hide-im");
+                    $("#SharePostvideo").removeClass("hide-im");
+                    $("#SharePostvideo").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ObjectTypeSrc"));
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "Picture") {
+                    $("#SharePostImg").removeClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $("#SharePostImg").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ObjectTypeSrc"));
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "Text") {
+                    $("#SharePostImg").addClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $(".SharePostTitle").html($(".ShareFeed[FeedID='" + FeedID + "']").attr("FeedText"));
+                }
+                else if (FeedObjectType == "JSON") {
+                    $("#SharePostImg").removeClass("hide-im");
+                    $("#SharePostvideo").addClass("hide-im");
+                    $("#SharePostImg").attr("src", $(".ShareFeed[FeedID='" + FeedID + "']").attr("ApplicationLogo"));
+                    $(".SharePostTitle").html("");
+                }
+            }
+            GetAllSharePostToEntities(ParticipantTypeID, ParticipantName, From);
+        });
+        function GetAllSharePostToEntities(ParticipantTypeID, ShareToPostHeader, From) {
+            $.ajax({
+                type: "GET",
+                url: "/workplace/GetSharePostToEntities",
+                data: { ParticipantTypeID: ParticipantTypeID, Type: From },
+                async: false,
+                success: function (response) {
+                    if (From == "Share") {
+                        $("#ShareToEntity").html(response);
+                    }
+                    else {
+                        $("#SharePostToEntities").html(response);
+                        $("#ShareToPostHeader").html(ShareToPostHeader);
+                    }
+
+
+
+                }
+            })
+        }
+        $(document).on("change", ".FriendsExcept", function () {
+            if ($(".FriendsExcept:checked").length > 0) {
+                $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>people</i> Friends; except:" + $($(".FriendsExcept:checked")[0]).attr("fname"));
+                $(".SpecificFriends").removeAttr("checked");
+                $(".SpecificFriends").prop("checked", false);
+                $(".CustomList").removeAttr("checked");
+                $(".CustomList").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='5']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+
+        });
+        $(document).on("change", ".SpecificFriends", function () {
+            if ($(".SpecificFriends:checked").length > 0) {
+                if ($(".SpecificFriends:checked").length == 1) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname"));
+                }
+                else if ($(".SpecificFriends:checked").length == 2) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname") + " and " + $($(".SpecificFriends:checked")[1]).attr("fname"));
+                }
+                else if ($(".SpecificFriends:checked").length > 2) {
+                    $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>person</i>" + $($(".SpecificFriends:checked")[0]).attr("fname") + " and " + $($(".SpecificFriends:checked")[1]).attr("fname"));
+                }
+                $(".CustomList").removeAttr("checked");
+                $(".CustomList").prop("checked", false);
+                $(".FriendsExcept").removeAttr("checked");
+                $(".FriendsExcept").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='6']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+
+        });
+        $(document).on("change", ".CustomList", function () {
+            if ($(".CustomList:checked").length > 0) {
+                $(".tooltipped").html("<i class='material-icons  rectbadge-icon'>people</i> Custom List");
+                $(".FriendsExcept").removeAttr("checked");
+                $(".FriendsExcept").prop("checked", false);
+                $(".SpecificFriends").removeAttr("checked");
+                $(".SpecificFriends").prop("checked", false);
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='8']").prop("checked", true);
+            }
+            else {
+                $(".ShareGroupPrivacyType").removeAttr("checked");
+                $(".ShareGroupPrivacyType").prop("checked", false);
+                $(".ShareGroupPrivacyType[value='4']").prop("checked", true);
+            }
+        });
+        $(document).on("change", ".ShareGroupPrivacyType", function () {
+            $(".ShareGroupPrivacyType").removeAttr("checked");
+            $(this).attr("checked", true);
+        });
+        function urlParam(name) {
+            var results = new RegExp('[\?&]' + name + '=([^&#]*)').exec(window.location.href);
+            if (results == null) {
+                return null;
+            }
+            else {
+                return decodeURI(results[1]) || 0;
+            }
+        }
+        $(document).ready(function () {
+            $(".pageloader").addClass("showloader");
+            setTimeout(function () {
+                $(".pageloader").removeClass("showloader");
+                $("#allfeeds").attr("style", "display:block!important");
+                $("body").attr("style", "overflow:scroll");
+            }, 3000)
+        });
+        $(document).on("click", "#backtohome", function () {
+            var backurl = urlParam("backpage");
+            $(".pageloader").addClass("showloader");
+            var inputlength = $(".SearchID").length;
+            var SearchID = $(".SearchID")[inputlength - 1];
+
+            SearchID = $(SearchID).val();
+            crm_feed_remove_searchResults(SearchID);
+            if (backurl != '' && backurl!=null) {
+                window.location.href = backurl.replace(/~/g, "&").replace(/!/g, "&");
+            }
+            else
+            {
+                window.location.href = "/workplace/Index";
+            }
+
+        });
+        $(document).on("click", ".gotoEdituser", function () {
+            var inputlength = $(".SearchID").length;
+            var SearchID = $(".SearchID")[inputlength - 1];
+
+            SearchID = $(SearchID).val();
+            crm_feed_remove_searchResults(SearchID);
+            window.location.href = "https://m.oxyzenhomes.com/Web/Edit_User_Profile?ContactID=" + urlParam("Contact_ID") + "&WebsiteID=9&PrevPage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+            //window.location.href = "/workplace/User_Edit_Profile?ContactID=" + urlParam("Contact_ID") + "&backpage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+        })
+        //$(document).on("click", ".gotofeedsgroup", function () {
+        //    var FeedChannelID = $(this).attr("FeedChannelID");
+        //    $(".pageloader").addClass("showloader");
+        //    var inputlength = $(".SearchID").length;
+        //    var SearchID = $(".SearchID")[inputlength - 1];
+
+        //    SearchID = $(SearchID).val();
+        //    crm_feed_remove_searchResults(SearchID);
+        //    //window.location.href = "/workplace/Feeds_Groups?FeedChannelID=" + FeedChannelID + "&backpage=" + window.location.href;
+        //    window.location.href = "/workplace/Post_Feed?FeedChannelID=" + FeedChannelID + "&Page=Profile&ContactID=" + urlParam("Contact_ID") + "&backpage=" + window.location.href.replace(/&/g, "!").replace(/!/g, "~");
+        //});
+    </script>
+  </head>
+<body class="lightgray"   ng-app="Index" ng-controller="GroupChannel">
+  
+
+    
+
+    <div id="saved_items_moves_delete" class="modal right-sheet bgfff">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgnone  bottomborder_ccc">
+                <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle"> Items</div>
+
+            </header>
+            <div class="row mb0">
+                <div class="col s12 forstickybottom paddingno">
+                    <a class="crbox paddding5px12px linkactive">
+                        <input type="checkbox" class="SelectItemtoRemove" name="a">
+
+                        <div class="cr_content">
+                            <img ng-src="" class="brds5px  mw50 mr5px" height="50" width="50" alticonimg="picture">
+                            <div class="flexgrow1 ">
+                                <div class="c_black bold_ex f15px text_ellipse2lines">fdsfds</div>
+                                <div class="c_light_black  f14px">Post <span class="withdot_before">1 Photo</span><span class="withdot_before"> Web 2 tags</span></div>
+
+                            </div>
+                        </div>
+                    </a>
+
+
+                </div>
+
+                <div class="col s12 stickybottom d-flex alignv bgfff shadow_25black paddingtb10px">
+                    <a class="btn silver wave-effect fg1 btn_smt mr2px DeletePostFromCollection"> Delete</a>
+                    <a href="#selected_item_move" class="modal-trigger btn blue   wave-effect wave-light fg1 btn_smt ml2px"> Move</a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="~/workplace_resfile/js/pulldownrefresh.js"></script>
+    <script>
+
+  var FeedChannelID                ="";
+    var ActivityTypeID               ="";
+    var ActivityDescription          ="";
+    var ActivityDetails              ="";
+    var PaidActivity                 ="";
+    var Currency                     ="";
+    var ParticipationAmount          ="";
+    var ScheduleDateTime             ="";
+    var ExpiryDateTime               ="";
+    var AllowMultipleAnswers         ="";
+    var AddOptionbyOthers            ="";
+    var FeedVisibilityID             ="";
+    var VisibilityExceptFriendList   ="";
+    var VisibilitySpecificFriendList ="";
+    var CustomFriendListID           ="";
+    var ObjectSourceID               ="";
+    var MemberContactID              ="";
+    var Place                        ="";
+    var Latitude                     ="";
+    var Longitude                    ="";
+    var ActivityQuestion             ="";
+    var GuestCanInvite               ="";
+    var CohostsFeedChannelID         ="";
+    var Attendees                    ="";
+    var activityID                   ="";
+    var TicketLink                   ="";
+    var OnlyAdminCanPost             ="";
+    var PostToBeApprovedByAdmin = "";
+    var ContactId = "";
+    //$(document).on("click", "#GetNearPlace", function () {
+    //    $("#checkin").modal("open");
+    //})
+    //$(document).on("keyup", "#joblocation", function () {
+    //    $('#checkin').modal("open");
+    //});
+    $(document).on("click", "#Setlocations", function () {
+        var Place = $("#LocationAutoComplete").val();
+        $("#GetNearPlace").html('<i class="material-icons vam">room</i> Tag Location at'+' ' + Place);
+
+    })
+
+
+
+    $(document).on("click", ".CreateEvent", function () {
+        var activitytypeid = $(this).attr("activitytypeid");
+        var activitycategoryid = $(this).attr("activitycategoryid");
+        var FeedActivityCategory = $(this).attr("feedactivitycategory");
+        $.ajax({
+            type: "GET",
+            url: "/workplace/crm_get_feed_activitiy_options",
+            data: { activitytypeid: activitytypeid, activitycategoryid: activitycategoryid },
+            async: false,
+            success: function (response)
+            {
+                $("#AllLinks").html(" ");
+                $("#EventTitle").html(" ");
+                $.each(response, function (i)
+                {
+                    $("#EventTitle").html(FeedActivityCategory);
+                    $("#LifeEventImages").attr("src", response[i].FeedActivityCategoryIcon);
+                    $("#AllLinks").append('<a  class="linkactive center-align paddingtb10px borderbottom1pxed d-block c_black f20px bold_ex roboto OpenCreateForm" ActivityOption=' + response[i].ActivityOption + ' OptionTitle="' + response[i].OptionTitle + '" OptonTitleHint=' + response[i].OptonTitleHint + ' PageInfoRequired=' + response[i].PageInfoRequired + ' PageTypeID=' + response[i].PageTypeID + ' PageHint="' + response[i].PageHint + '" FeedActivityCategoryIcon=' + response[i].FeedActivityCategoryIcon + '  FeedActivityCategoryImage=' + response[i].FeedActivityCategoryImage + ' Performance=' + response[i].Performance + ' FeedActivityTypeID=' + response[i].FeedActivityTypeID + '  FeedActivityCategoryID=' + response[i].FeedActivityCategoryID + '  FeedChannelParticipantTypeID=' + response[i].FeedChannelParticipantTypeID + '  FeedChannels=' + response[i].FeedChannels + ' OptionList="' + response[i].OptionList + '" posts="0">' + response[i].ActivityOption + '</a>');
+                })
+            }
+        });
+        $("#work_cratelife_myevent_userprofile").modal("open");
+    });
+    $(document).on("click", "#SelectEventDate", function ()
+    {
+        var EventDate = $('#selectEventDate option:selected').val();
+        var EventMonth = $('#EventMonth option:selected').val();
+        var EventYear = $('#EventYear option:selected').val();
+
+
+
+        $("#EventDate").html(EventDate + ' ' + EventMonth + ' ' + EventYear);
+    });
+    $(document).on("click", ".OpenCreateForm", function ()
+    {
+        var feedactivitycategoryimage = $(this).attr("feedactivitycategoryimage");
+        var feedactivitycategoryicon = $(this).attr("feedactivitycategoryicon");
+        var optiontitle = $(this).attr("optiontitle");
+        var pagehint = $(this).attr("pagehint");
+        var FeedChannelParticipantTypeID = $(this).attr("feedchannelparticipanttypeid");
+        var OptionList = $(this).attr("optionlist");
+        var FeedChannels = $(this).attr("feedchannels");
+        var posts = $(this).attr("posts");
+        var feedactivitycategoryid = $(this).attr("feedactivitycategoryid");
+        $("#SchoolType").html(" ");
+        if (feedactivitycategoryid == 26)
+        {
+
+            var schools = OptionList.split(',');
+            var SchoolType1 = schools[0];
+            var SchoolType2 = schools[1];
+
+
+            $("#SchoolType").append('<select class="browser-default wfc brds20px bged d-inline padding5px" id="SelectCollegeTypes">' +
+                        '<option value="0">SELECT TYPE OF SCHOOL</option>' +
+                        '<option value="' + SchoolType2 + '">' + SchoolType1 + '</option>' +
+                        '<option value="' + SchoolType2 + '">' + SchoolType2 + '</option>' +
+                    '</select>');
+        }
+
+        $("#OptionTile").html(" ");
+        $("#OptionTile").html(optiontitle);
+        $("#Joboption").val(optiontitle);
+        $("#PageHint").html(" ");
+        if (pagehint == null || pagehint == " " || pagehint == undefined ||pagehint=="")
+        {
+
+        }
+        else
+        {
+            $("#PageHint").html('<a href="#searchAllgroupsfriends" class="c_black modal-trigger GetPages"  FeedChannelParticipantTypeID="' + FeedChannelParticipantTypeID + '" OptionList="' + OptionList + '" FeedChannels="' + FeedChannels + '" posts="' + posts + '"><i class="material-icons f10px">add</i>' + pagehint + '(required) </a>');
+        }
+
+        $("#OptionCoverImag").attr("src", feedactivitycategoryimage);
+        $("#OptionIcons").attr("src", feedactivitycategoryicon);
+        $("#single_life_event_page").modal("open");
+
+    });
+    $(document).on("click", ".SelectContributorsGroupType", function ()
+    {
+        FeedVisibilityID = $(this).attr("grouptypeid");
+        $("#SelectedPrivacyType").html($(this).attr("SelectContributorsGroupType"));
+        if (FeedVisibilityID == null || FeedVisibilityID == "" || FeedVisibilityID == undefined)
+        {
+            FeedVisibilityID = 4;
+        }
+    });
+    var TagPeoples = "";
+    var Referencefeedchannelid = "";
+    var TagPeop = [];
+    $(document).on("click", ".WorkTeamMembers", function () {
+        FeedVisibilityID = $(this).attr("grouptypeid");
+        TagPeoples = $(this).attr("profile_name");
+        TagPeop = TagPeop
+    });
+    $(document).on("click", ".GetPageDetails", function () {
+        var feedchannellogo = $(this).attr("feedchannellogo");
+        var feedchannelid = $(this).attr("feedchannelid");
+        var feedchanneltitle = $(this).attr("feedchanneltitle");
+        var participanttypeid = $(this).attr("participanttypeid");
+        var Joboption = $("#Joboption").val();
+        Referencefeedchannelid = feedchannelid;
+        if (participanttypeid==1)
+        {
+
+            $("#Joboption").val(Joboption + " " + "With" + " " + feedchanneltitle);
+        }
+        else
+        {
+            $("#Joboption").val(Joboption + " " + "At" + " " + feedchanneltitle);
+        }
+
+        if ("https://s3.ap-south-1.amazonaws.com/grapevine.work" == feedchannellogo)
+        { }
+        else
+        {
+            $("#OptionCoverImag").attr("src", feedchannellogo);
+        }
+
+
+
+
+        $("#searchAllgroupsfriends").modal("close");
+    });
+    $(document).on("click", "#locationconfirm", function () {
+        Place = $("#joblocation").val();
+
+    })
+    $(document).on("click", "#CreateEventFinally", function ()
+    {
+        FeedChannelID = $("#user_FeedChannelID").val();
+        ContactId = $("#customer_applicant").val();
+        Latitude = $("#Latitude").val();
+        Longitude = $("#Longitude").val();
+        Place = $("#user_address").val();
+        Currency = "`";
+        var EventDate = $("#EventDate").html();
+        ScheduleDateTime = EventDate;
+        ExpiryDateTime = EventDate;
+        ActivityTypeID = 3;
+        ActivityDescription = $("#Joboption").val();
+        ActivityDetails = $("#ActivityDetails").val();
+        insert_Feed_Event(FeedChannelID, ActivityTypeID, ActivityDescription, ActivityDetails, PaidActivity, Currency, ParticipationAmount, ScheduleDateTime, ExpiryDateTime, AllowMultipleAnswers, AddOptionbyOthers, FeedVisibilityID, VisibilityExceptFriendList, VisibilitySpecificFriendList, CustomFriendListID, ObjectSourceID, MemberContactID, Place, Latitude, Longitude, ActivityQuestion, GuestCanInvite, CohostsFeedChannelID, Attendees, activityID, TicketLink, OnlyAdminCanPost, PostToBeApprovedByAdmin, Place, TagPeoples);
+    });
+
+
+
+
+
+
+
+    function insert_Feed_Event(FeedChannelID, ActivityTypeID, ActivityDescription, ActivityDetails, PaidActivity, Currency, ParticipationAmount, ScheduleDateTime, ExpiryDateTime, AllowMultipleAnswers, AddOptionbyOthers, FeedVisibilityID, VisibilityExceptFriendList, VisibilitySpecificFriendList, CustomFriendListID, ObjectSourceID, MemberContactID, Place, Latitude, Longitude, ActivityQuestion, GuestCanInvite, CohostsFeedChannelID, Attendees, activityID, TicketLink, OnlyAdminCanPost, PostToBeApprovedByAdmin, Place, TagPeoples)
+    {
+        var ImagePath = "";
+        FeedID = "";
+        ActivityID = "";
+        var MemberContactID = "";
+        var members
+        $('.WorkTeamMembers').each(function ()
+        {
+            members = $(this).attr("contactid");
+
+            MemberContactID = MemberContactID+members + ",";
+        });
+
+
+        var fileUpload = $("#EventImages").get(0);
+        var files = fileUpload.files;
+        var fileData = new FormData();
+        var FileName = "";
+        if (files.length > 0)
+        {
+            for (var i = 0; i < files.length; i++)
+            {
+                FileName = files[i].name;
+            }
+
+            ImagePath = "UpdatePath";
+        }
+        else {
+
+            ImagePath = $("OptionCoverImag").attr("src");
+
+
+        }
+        var joblocation = $("#joblocation").val();
+        if (joblocation == null || joblocation == "" || joblocation == undefined)
+        {
+            joblocation = " ";
+        }
+        var SelectCollegeTypes= $('#SelectCollegeTypes :selected').val();
+        if (FeedVisibilityID == null || FeedVisibilityID == "" || FeedVisibilityID == undefined)
+        {
+            FeedVisibilityID = 4;
+        }
+
+        var Experience=$("#ActivityDetails").val();
+        var school= SelectCollegeTypes;
+        $.ajax({
+            type: "GET",
+            url: "/workplace/crm_insert_feed_Activities_Event",
+            data: {
+                ActivityID: ActivityID,
+                FeedID: FeedID,
+                FeedChannelID: FeedChannelID,
+                ActivityTypeID: ActivityTypeID,
+                ActivityDescription: ActivityDescription,
+                ActivityDetails: ActivityDetails,
+                PaidActivity: PaidActivity,
+                Currency: Currency,
+                ParticipationAmount: ParticipationAmount,
+                ScheduleDateTime: ScheduleDateTime,
+                ExpiryDateTime: ExpiryDateTime,
+                AllowMultipleAnswers: AllowMultipleAnswers,
+                AddOptionbyOthers: AddOptionbyOthers,
+                FeedVisibilityID: FeedVisibilityID,
+                VisibilityExceptFriendList: VisibilityExceptFriendList,
+                VisibilitySpecificFriendList: VisibilitySpecificFriendList,
+                CustomFriendListID: CustomFriendListID, ActivityQuestion: ActivityQuestion,
+                CoHostsFeedChannelID: CohostsFeedChannelID,
+                GuestCanInviteFriends: GuestCanInvite, Attendees: Attendees, activityID: activityID,
+                TicketLink: TicketLink, OnlyAdminCanPost: OnlyAdminCanPost,
+                PostToBeApprovedByAdmin: PostToBeApprovedByAdmin,
+                IsPosted:1,
+                Place: joblocation,
+                TagPeoples: TagPeoples,
+                ImagePath: ImagePath,
+                ReferenceFeedChannelID: Referencefeedchannelid,
+                OtherInformation: SelectCollegeTypes,
+                ImageName: FileName,
+                Experience: Experience,
+                school: SelectCollegeTypes,
+                MemberContactID: MemberContactID
+            },
+            async: false,
+            success: function (response) {
+                var FeedID = "";
+                var ActivityID = "";
+                response = response.split("-");
+                FeedID = response[0];
+                ActivityID = response[1];
+                var LocalityID = GetLocalityID(Place);
+                var PlaceID = GetPlaceID(Latitude, Longitude);
+                var PlaceName = Place.split(",")[0] + Place.split(",")[1];
+                Insert_FeedLocation(FeedID, Place, Latitude, Longitude, LocalityID, PlaceID, "0", PlaceName);
+                uploadLiveEventFile(FeedID, ActivityID)
+            }
+        });
+
+
+
+        $(".modal").modal("close");
+        $("#work_cratelife_myevent_userprofile").modal("open");
+    }
+
+
+    $(document).on("change", "#EventImages", function ()
+    {
+        var tmppath = URL.createObjectURL(event.target.files[0]);
+        $("#OptionCoverImag").attr('src', tmppath);
+    });
+
+    function uploadLiveEventFile(FeedID, ActivityID)
+    {
+       var CoverImages=$("#OptionCoverImag").attr('src');
+
+        var fileUpload = $("#EventImages").get(0);
+            var files = fileUpload.files;
+            //var Propertyid = fileUpload.attributes[3].nodeValue
+            // Create FormData object
+            var fileData = new FormData();
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < files.length; i++)
+            {
+                fileData.append(files[i].name, files[i]);
+            }
+            if (files.length > 0)
+            {
+
+                $.ajax({
+                    cache: false,
+                    type: "POST",
+                    url: '/workplace/UploadFiles?FeedID=' + FeedID + '&type=0&ObjectSourceID=' + ObjectSourceID,
+                    data: fileData,
+                    processData: false,
+                    contentType: false,
+                    complete: function (response)
+                    {
+                        response.responseText = response.responseText.replace("https://s3.ap-south-1.amazonaws.com", "").replace(/"/g, "");
+                        $.ajax({
+                            type: "GET",
+                            url: "/workplace/UpdatePollImageActivityTypeID",
+                            data: { FeedObjectTypeID: "19", ActivityImagePath: response.responseText.replace("https://s3.ap-south-1.amazonaws.com", ""), ActivityID: ActivityID, FeedID: FeedID },
+                            async: false,
+                            success: function () {
+
+                            }
+
+                        })
+
+                    }
+                });
+            }
+            else
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "/workplace/UpdatePollImageActivityTypeID",
+                    data: { FeedObjectTypeID: "19", ActivityImagePath:CoverImages, ActivityID: ActivityID, FeedID: FeedID },
+                    async: false,
+                    success: function ()
+                    {
+
+                    }
+
+                })
+
+            }
+    }
+
+
+    function Insert_FeedLocation(FeedID, Place, Latitude, Longitude, LocalityID, PlaceID, CheckInFlag, PlaceName) {
+        $.ajax({
+            type: "GET",
+            url: "/workplace/crm_insert_feed_location",
+            data: { FeedID: FeedID, Longitude: Longitude, Latitude: Latitude, LocalityID: LocalityID, Place: Place, PlaceID: PlaceID, CheckInFlag: CheckInFlag, PlaceName: PlaceName },
+            async: false,
+            success: function (response) {
+                //window.location.href = "/workplace/Index";
+            }
+        })
+    }
+
+
+
+
+    function GetLocalityID(Place)
+    {
+        var LocalityID = "";
+        $.ajax({
+            type: "GET",
+            url: "https://www.oxyzenhomes.com/RentalApp/Property/FindLocalityCity",
+            data: { country: "", state: "", City: "", Locality: "", Pincode: "", address: Place },
+            async: false,
+            success: function (response) {
+                LocalityID = response.LocalityID;
+            }
+        });
+        return LocalityID;
+    }
+    function GetPlaceID(Latitude, Longitude)
+    {
+        var PlaceID = "";
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetPlaceID",
+            data: { Latitude: Latitude, Longitude: Longitude, Place: "", FeedID: "", LocalityID: "", CheckInFlag: "1", PlaceName: "" },
+            async: false,
+            success: function (response) {
+                PlaceID = response;
+            }
+        });
+        return PlaceID;
+    }
+    var PeoplesInPos = 0;
+    function GetTagPeoplesInPost() {
+        var FeedChannelID = $("#user_FeedChannelID").val();
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetTagPeoplesInPost",
+            data: { FeedChannelID: "0" },
+            async: false,
+            success: function (response) {
+                $(".tagpeopleforpost").html(response);
+                $(".pageloader").removeClass("showloader");
+            }
+        });
+    }
+
+   $(document).on("click", ".GetAllFriends", function () {
+        $(".pageloader").addClass("showloader");
+        if (PeoplesInPos == 0) {
+            PeoplesInPos = 1;
+            GetTagPeoplesInPost();
+        }
+
+    });
+    $(document).on("click", ".userprofilepicture", function () {
+        FeedChannelID = $("#user_FeedChannelID").val();
+        ContactId = $("#customer_applicant").val();
+        $.ajax({
+            type: "GET",
+            url: "/workplace/CheckLogInUser",
+            data: { ContactId: ContactId },
+            async: false,
+            success: function (response) {
+                if (response == 1) {
+                    $("#profilepicture  ").modal("open");
+
+                } else {
+
+                }
+            }
+        });
+
+
+
+    });
+    $(document).on("click", ".userprofilecover", function () {
+        FeedChannelID = $("#user_FeedChannelID").val();
+        ContactId = $("#customer_applicant").val();
+        $.ajax({
+            type: "GET",
+            url: "/workplace/CheckLogInUser",
+            data: { ContactId: ContactId },
+            async: false,
+            success: function (response) {
+                if (response == 1) {
+                    $("#coverpicture").modal("open");
+
+                } else {
+
+                }
+            }
+        });
+    });
+    $(document).on("change", "#UploadNewCoverPhoto", function () {
+
+        // var ContactID = "APL-77343"
+        FeedChannelID = $("#user_FeedChannelID").val();
+        ContactId = $("#customer_applicant").val();
+
+        var ContactID = ContactId;
+        var WebsiteID = "9";
+        var checkstr = confirm('Are you sure to Update Cover Photo !');
+        if (checkstr == true) {
+
+            var fileUpload = $("#UploadNewCoverPhoto").get(0);
+            var files = fileUpload.files;
+            $(".newCoverPhoto").attr("src", URL.createObjectURL(files[0]));
+
+            UpdateCoverImage(ContactID, WebsiteID, "0");
+        }
+        else {
+
+            return false;
+
+        }
+
+
+    });
+
+    function UpdateCoverImage(ContactID, WebsiteID, type) {
+        {
+            var type1 = 0;
+            var type2 = 0;
+            var fileUpload = $("#UploadNewCoverPhoto").get(0);
+            var files = fileUpload.files;
+            $(".newCoverPhoto").attr("src", URL.createObjectURL(files[0]));
+            var fileData = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                fileData.append(files[i].name, files[i]);
+            }
+            $.ajax({
+                url: "/workplace/UpdateCoverImagesss?ContactID=" + ContactID + "&WebsiteID=" + WebsiteID + "&type=" + type,
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                success: function (result) {
+
+                    if (type == "0") {
+                        UpdateCoverImage(ContactID, WebsiteID, "1");
+                    }
+                    else {
+                        //window.location.reload();
+                    }
+
+                },
+                error: function (err) {
+                    // alert(err.statusText);
+                }
+            });
+            // GetUserProfileData();
+        }
+    }
+    $(document).on("change", "#UpdateLoginProfile", function () {
+        FeedChannelID = $("#user_FeedChannelID").val();
+        ContactId = $("#customer_applicant").val();
+        var ContactID = ContactId;
+        var WebsiteID = "9";
+        var checkstr = confirm('Are you sure to Update Profile Picture !');
+        if (checkstr == true) {
+            var fileUpload = $("#UpdateLoginProfile").get(0);
+            var files = fileUpload.files;
+            $(".newProfilePic").attr("src", URL.createObjectURL(files[0]));
+            UpadteProfile(ContactID, WebsiteID, "0");
+        }
+        else {
+
+            return false;
+
+        }
+
+    });
+
+    function UpadteProfile(ContactID, WebsiteID, type) {
+        {
+            var type1 = 0;
+            var type2 = 0;
+            var fileUpload = $("#UpdateLoginProfile").get(0);
+            var files = fileUpload.files;
+            $(".newProfilePic").attr("src", URL.createObjectURL(files[0]));
+            var fileData = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                fileData.append(files[i].name, files[i]);
+            }
+            $.ajax({
+                url: "/workplace/UpdateProfileImagess?ContactID=" + ContactID + "&WebsiteID=" + WebsiteID + "&type=" + type,
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                success: function (result) {
+
+                    if (type == "0") {
+                        UpadteProfile(ContactID, WebsiteID, "1");
+
+                    }
+                    else {
+                        // window.location.reload();
+                    }
+
+                },
+                error: function (err) {
+                    // alert(err.statusText);
+                }
+            });
+        }
+
+    }
+
+
+    //$(document).on("click", ".goformusicpage", function ()
+    //{
+    //    var Contact_ID = $("#customer_applicant").val();
+    //    var FeedChannelID = $("#user_FeedChannelID").val();
+    //    var backpage = "";
+    //    var MusicBackPage = "";
+
+    //    window.location.href = "/workplace/Music?Contact_ID=" + Contact_ID + "&FeedChannelID=" + FeedChannelID + "&backpage=/workplace/User_Profile";
+
+    //});
+
+    $(document).on("click", ".goformusicpage", function () {
+        var client_id = '456db45781e14390847f9fc4dae378d7';
+        var redirect_uri = 'https://www.grapevine.work/workplace/Music';
+        if (location.host == 'https://www.grapevine.work') {
+            client_id = '456db45781e14390847f9fc4dae378d7';
+            redirect_uri = 'https://www.grapevine.work/workplace/Music';
+        }
+        else {
+            client_id = '456db45781e14390847f9fc4dae378d7';
+            redirect_uri = 'https://www.grapevine.work/workplace/Music';
+        }
+        //var w = window.open('https://accounts.spotify.com/authorize?response_type=code' + '&client_id=456db45781e14390847f9fc4dae378d7' + '&scope=user-library-read' + '&redirect_uri=http://localhost:58980/workplace/Music');
+        //var url = 'https://accounts.spotify.com/authorize?client_id=456db45781e14390847f9fc4dae378d7' + '&response_type=code' + '&scope=user-library-read' + '&redirect_uri=' + redirect_uri;
+        window.location.href = 'https://accounts.spotify.com/authorize?client_id=599518b71a844f6392123d175f0b4d3a' + '&response_type=token&scope=user-library-read&redirect_uri=' + encodeURIComponent(redirect_uri);
+    });
+    </script>
+</body>
+  </html>

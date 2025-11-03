@@ -1,0 +1,273 @@
+﻿@using oxyzenapp.Framework;
+@model oxyzenapp.Models.LeadsRecord
+@{
+    ViewBag.Title = "indexhome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<style>
+    .numbertext {
+        position: absolute;
+        margin-top: -17px;
+        margin-left: 2px;
+        font-size: 12px;
+    }
+
+    .total {
+        display: block;
+        font-size: 13px;
+        margin-top: -8px;
+        padding: 0px;
+    }
+
+    img.Select {
+        border: solid 1px #35a92d !important;
+    }
+</style>
+<div class="container fourthpageback ordermain-div">
+
+    <!--   Icon Section   -->
+
+    <div class="row" style="margin:0 auto;">
+        <div class="col s12 orderrow">
+            <a class="waves-effect waves-light" style="width:50%; color:#2b2b2b; font-size:18px;">LEADS</a>
+        </div>
+    </div>
+    <div class="container" style="background-color: #fff; width: 97%; padding: 6px 8px 6px 8px; border: solid 1px #e3e3e3;">
+        <div class="row" style=" margin-bottom 2px;padding-top 5px;">
+            <div class="col s12">
+
+                <div class="col s10" style="padding:0px;"><input placeholder="Search" style="padding-left:2px;" class="textinner" type="text" /></div>
+                <div class="col s2" style="padding-right:2px; padding-left:2px; text-align:right"><a href="#modal1"><img style="width:70%; height:auto;" src="~/images/sort.png" /></a></div>
+                <div id="modal1" class="modal modal-fixed-footer">
+                    <div class="modal-content">
+                        <h4>Modal Header</h4>
+                        <p>A bunch of text</p>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat ">Agree</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container" style="width:100%;">
+            
+            @*<a class="waves-effect waves-light btn" href="#modal1">Modal</a>*@
+            <div id="modal1" class="modal">
+                <div class="modal-content">
+                    <h4>Change Status</h4>
+                    <input type="hidden" id="Leadthreadid" value="0" />
+                    <div class="row" style=" margin-bottom 2px">
+                        <div class="col s1">
+                            <input type="radio" class="with-gap" name="check" id="LTST1" checked="checked" />
+                            <label for="LTST1"></label>
+                        </div>
+                        <div class="col s1"><img style="padding-top:2px;" class="" id="LTST1" src="~/images/redicon.png" /></div>
+                        <div class="col s3"><div style="padding-top:4px;">Hot</div></div>
+                        <div class="col s5"><input type="date" placeholder="Add target date" id="targetdate" disabled class="datepicker"></div>
+                    </div>
+
+                    <div class="row" style=" margin-bottom 2px">
+                        <div class="col s1">
+                            <input type="radio" class="with-gap" name="check" id="LTST2" checked="checked" />
+                            <label for="LTST2"></label>
+                        </div>
+                        <div class="col s1"><img style="padding-top:2px;" class="" id="LTST2" src="~/images/carroticon.png" /></div>
+                        <div class="col s3"><div style="padding-top:4px;">ACTIVE</div></div>
+                        <div class="col s5"></div>
+                    </div>
+
+                    <div class="row" style=" margin-bottom 2px">
+                        <div class="col s1">
+                            <input type="radio" class="with-gap" name="check" id="LTST3" checked="checked" />
+                            <label for="LTST3"></label>
+                        </div>
+                        <div class="col s1"><img style="padding-top:2px;" class="" id="LTST3" src="~/images/lemonicon.png" /></div>
+                        <div class="col s3"><div style="padding-top:4px;">IN-ACTIVE</div></div>
+                        <div class="col s5"><input type="text" disabled placeholder="Why Inactive" id="inactive" class="newinput"></div>
+                    </div>
+
+                    <div class="row" style=" margin-bottom 2px">
+                        <div class="col s1">
+                            <input type="radio" class="with-gap" name="check" id="LTST4" checked="checked" />
+                            <label for="LTST4"></label>
+                        </div>
+                        <div class="col s1"><img style="padding-top:2px;" class="" id="LTST4" src="~/images/mangoicon.png" /></div>
+                        <div class="col s3"><div style="padding-top:4px;">WON</div></div>
+                        <div class="col s5"></div>
+                    </div>
+
+
+
+
+                    <!--<div class="col grid-example s4 m4 l2" style="text-align: center;padding-top: 22px;">
+                                            <span id="status" class="flow-text">
+
+
+                                                <img style="margin-right: 9px;" class="" id="LTST1" src="~/images/redicon.png" />
+
+
+                                                <img style="margin-right: 9px;" class="" id="LTST2" src="~/images/carroticon.png" />
+
+
+                                                <img style="margin-right: 9px;" class="" id="LTST3" src="~/images/mangoicon.png" />
+
+
+                                                <img style="margin-right: 9px;" class="" id="LTST4" src="~/images/lemonicon.png" />
+
+                    </span>
+                                        </div>-->
+                </div>
+                <div class="modal-footer">
+                    <a href="#!" id="update" class=" modal-action modal-close waves-effect waves-green btn-flat">Change</a>
+                </div>
+            </div>
+            <div style="text-align:right"><span>Total: @Model.totalleads</span></div>
+            <ul class="collapsible collapsible-accordion" data-collapsible="accordion">
+                @foreach (var item in Model.Lead)
+                {
+                    <li>
+                        <div class="collapsible-header ">
+                            <div class="row" style="margin-left:0px; margin-right:0px; margin-bottom:-2px">
+
+                                <div class="col grid-example s8 m8 l2" style="padding-top:13px">
+                                    <span class="flow-text">
+                                        <span style="color:#08419a">@item.Name </span>
+
+                                    </span>
+
+                                </div>
+
+                                <div class="col grid-example s4 m4 l2" style="text-align: right; margin-top: 10px; padding: 0px; padding-top: 4px;">
+                                    <span class="flow-text">
+                                        <span class="numbertext">@item.Hot</span>
+
+                                        <a href="#"> <img id="LTST1" data-id="@Model.applicant_id/LTST1/@item.projectid" style=" border-radius 50%;" src="~/images/redicon.png" /></a>
+                                        <span class="numbertext">@item.ACTIVE</span>
+                                        <a href="#"><img id=" ltst2" data-id="@Model.applicant_id/LTST2/@item.projectid" class="Select" style=" border-radius 50%;" src="~/images/carroticon.png" /></a>
+                                        <span class="numbertext">@item.INACTIVE</span>
+                                        <a href="#">
+                                            <img data-id="@Model.applicant_id/LTST3/@item.projectid" id="LTST3" style=" border-radius 50%;" src="~/images/lemonicon.png" />
+                                        </a>
+                                        <span class="numbertext">@item.WON</span>
+                                        <a href="#">
+                                            <img id="LTST4" data-id="@Model.applicant_id/LTST4/@item.projectid" style=" border-radius 50%;" src="~/images/mangoicon.png" />
+                                        </a>
+
+
+                                        @*<a href="#">
+                                                <img id="LTST4" data-id="@Model.applicant_id/LTST4/@item.projectid" style=" border-radius 50%;" src="~/images/mangoicon.png" />
+                                            </a>*@
+                                    </span>
+
+                                    <span class="total">@item.total</span>
+
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="collapsible-body" id="leadrecord" style="background-color: rgb(255, 251, 251); border: 1px solid #e3e3e3; margin-bottom:40px;">
+
+                            @Html.Partial("_leadRecord", Model.ContactList.Where(a => a.LeadTagValue == item.projectid).ToList())
+
+                        </div>
+                    </li>
+                }
+
+            </ul>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(function () {
+        setfooter(2);
+    });
+    $(".collapsible-header").delegate("img", "click", function () {
+        var id = $(this).attr("id");
+        var pid = $(this).attr("data-id");
+        var imag = $(this);
+        var url = "../web/Leadresult?applicant_id=" + pid + "";
+
+        $.ajax({
+            cache: false,
+            type: "GET",
+            url: url,
+            complete: function (data) {
+                var dasta = $(imag).parent().parent().parent().parent().parent().parent().find("#leadrecord");
+                $(dasta).empty();
+                $(dasta).html(data.responseText);
+                $(imag).parent().find("img").each(function () {
+                    $(imag).removeClass("Select");
+                });
+                $(imag).addClass("Select");
+                $(dasta).show();
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                alert("error");
+            },
+            traditional: true
+        });
+        return true;
+    });
+    $("#modal1 input[name=check]").change(function () {
+        var ds = $(this).attr("id");
+        if (ds == "LTST1") {
+            $("#targetdate").prop('disabled', false);
+            $("#inactive").prop('disabled', true);
+            $("#inactive").val("");
+        }
+        else if (ds == "LTST3") {
+            $("#targetdate").prop('disabled', true);
+            $("#targetdate").val("");
+            $("#inactive").prop('disabled', false);
+        }
+        else {
+            $("#targetdate").prop('disabled', true);
+            $("#targetdate").val("");
+            $("#inactive").val("");
+            $("#inactive").prop('disabled', true);
+        }
+    });
+
+    $(document).ready(function () {
+        // the "href" attribute of .modal-trigger must specify the modal ID that wants to be triggered
+        $('.modal').modal();
+        $('#modal1').modal('open');
+        $('#modal1').modal('close');
+
+        $('.datepicker').pickadate({
+            selectMonths: true, // Creates a dropdown to control month
+            selectYears: 15 // Creates a dropdown of 15 years to control year
+        });
+    });
+
+    function getlead(type, id, comp) {
+
+
+
+
+
+
+    }
+    function setid(id, type) {
+        $("#Leadthreadid").val(id);
+        var dts = $(type).children(0).attr("src");
+
+
+    }
+    $("#update").click(function () {
+        var type = $("#modal1").find(".select").attr("id");
+        var st = $("input[name=check]:checked").attr("id");
+
+
+        $.post("../web/UpdateStatus", { threadID: $("#Leadthreadid").val(), status: st, Targetdate: $("#targetdate").val(), inactivestatus: $("#inactive").val() }, function (data) {
+            location.reload();
+        });
+
+
+    });
+
+</script>

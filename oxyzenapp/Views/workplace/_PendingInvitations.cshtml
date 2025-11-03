@@ -1,0 +1,63 @@
+﻿ @using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+
+@if (Model._PendingInvitation.Count > 0)
+{
+    for (int i = 0; i < Model._PendingInvitation.Count; i++)
+    {
+        <div class="col s12 mtb8px  FriendsPart" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID" FeedChannelID="@Model._PendingInvitation[i].FeedChannel_ID">
+            <div class="d-flex alignv">
+                @if (Model._PendingInvitation[i].FeedChannelLogo != "")
+                {
+                    <a class="gotoprofile" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID"><img src="@Model._PendingInvitation[i].FeedChannelLogo" alt_firstleter="@Model._PendingInvitation[i].FeedChannelTitle.Trim().Substring(0,1)" height="70" width="70" class="border1pxf1  padding2px circle"></a>
+                }
+                else
+                {
+                    <a class="gotoprofile" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID"><img src="/workplace_resfile/images/transparent_img.png" alt_firstleter="@Model._PendingInvitation[i].FeedChannelTitle.Trim().Substring(0,1)" height="70" width="70" class="border1pxf1  padding2px coversize circle"></a>
+                }
+
+
+                <div class="flexgrow1  ml10px">
+                    <div class="d-flex alignv">
+                        <span class="bold c_black f17px flexgrow1 gotoprofile" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID">
+                            @Model._PendingInvitation[i].FeedChannelTitle
+
+                            <div class="c_ccc f13px hide-im friendnotification" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID" FeedChannelID="@Model._PendingInvitation[i].FeedChannel_ID">You are now Friends </div>
+                        </span>
+                        <span class="c_ccc">1h</span>
+                    </div>
+                    <div class="d-flex mt5">
+                        <a class="waves-effect waves-light btn-small btn_smt blue flexgrow1 ActionOnInvitation" Action="Confirm" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID" FeedChannelID="@Model._PendingInvitation[i].FeedChannel_ID">Confirm</a>
+                        <a class="waves-effect waves-light btn-small btn_smt  ml10px flexgrow1 silver ActionOnInvitation" Action="Delete" contactid="@Model._PendingInvitation[i].FeedChannelParticipantGroupID" FeedChannelID="@Model._PendingInvitation[i].FeedChannel_ID">Delete</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+    }
+    if (Model.PageNo != "ALL")
+    {
+        <div class="col s12 mtb8px">
+            <a href="#friendrequest" class="waves-effect modal-trigger btn silver brds5px bold f17px btn_smt d-block">See All</a>
+        </div>
+    }
+
+}
+else
+{
+    <div class="col s12 m5">
+        <div class="card-panel lightgray shadow_none">
+            <div class="d-flex alignv">
+                <i class="material-icons f25px c_light_black">supervisor_account</i>
+                <div class="flexgrow1 ml5px f15px bold5">  No Friend Request Found</div>
+            </div>
+        </div>
+    </div>
+}

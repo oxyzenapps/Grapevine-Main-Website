@@ -1,0 +1,21 @@
+﻿ <div class="row mb0-im wh100">
+    <div class="col s12 l6 offset-l3 h100per d-flex flex_col">
+        <div class="padding20px mb10px center-align waves-effect w100  grey-text text-darken-3 grey lighten-4 fileuploadbtn">
+            <input type="file" accept="image/png, image/gif, image/jpeg" ng-model="expDocFileArr"  onchange="angular.element(this).scope().expDocFileHandle(this)" multiple />
+            <i class="material-icons" style="font-size:60px;">add_photo_alternate</i>
+            <div class="padding10px bold_ex">
+                Upload Images
+            </div>
+        </div>
+        <div class="fg1 overflow_auto">
+            <div class="mb10px padding5px z-depth-1 d-flex  alignv" ng-repeat="x in expDocFileArr">
+                <img src="{{x.docurl}}" class="box50px mw50px coversize mr10px">
+                <div class="fg1"><input type="text" placeholder="Enter Discription (optional)"></div>
+                <button title="remove" class="box35px grey lighten-3  border_none ml10px mw35px point-flex material-icons circle red-text waves-effect"  ng-click="expDocFileArr.splice($index)">delete</button>
+            </div>
+         </div>
+        <div class="paddingtb10px white stickybottom">
+        <button class="btn blue waves-effect w100 {{expDocFileArr.length==0?'disabled':''}}" ng-click="insertExpDoc(expDocFileArr,{DistributionRecID:AddExpDocDistributionRecID})">Submit</button>
+       </div>
+    </div>
+ </div>

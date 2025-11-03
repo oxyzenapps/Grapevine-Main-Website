@@ -1,0 +1,45 @@
+﻿<div class="h100per paddingtb10px grey lighten-4" ng-controller="channelPartnerCtrl">
+ 
+  
+        <div class="row">
+            <div class="col s12 offset-l3 col l6">
+                <div class="right-align mb20px"> <a href="#addChannelPartner" ng-click="assignExe()" class="btn blue waves-effect"><i class="material-icons left">add </i> Add</a> </div>
+                <div  no-data class="h50vh" ng-if="channelPartnerList.length == 0"></div>
+                    <div class="z-depth-1 white upwardeffect" ng-repeat="x in channelPartnerList">
+                        <div class="z-depth-1 mb10px   white upwardeffect">
+                            <div class="d-flex borderbottom1pxed padding10px alignv  ">
+                                <img src="/workplace_resfile/images/userphotoicon.jpg" class="box35px coversize mw35px circle mr10px">
+                                <div class="fg1">{{x.full_name}}</div>
+                             
+                                <a class="material-icons   box35px mw35px waves-effect circle red-text point-flex  " title="remove" ng-click="deleteChannelPartner(x)">do_not_disturb_on</a>
+                            </div>
+                            <div class="padding10px">
+                                <div class="d-flex mb10px">
+                                    <i class="material-icons vam mr10px center-align mw35px grey-text text-darken-2">location_on</i>
+                                    <div class="fg1">{{x.faddress}}</div>
+                                </div>
+
+                                <div class="d-flex mb10px">
+                                    <i class="material-icons vam mr10px center-align mw35px grey-text text-darken-2">mail</i>
+                                    <div class="fg1 blue-text"><a href="mailto:{{x.email}}">{{x.email}} </a></div>
+                                </div>
+                                <div class="d-flex mb10px">
+                                    <i class="material-icons vam mr10px center-align mw35px grey-text text-darken-2">call</i>
+                                    <div class="fg1 blue-text"><a href="tel:{{x.mobile_country_code}}{{x.mobile}}">{{x.mobile_country_code}} {{x.mobile}} </a></div>
+                                </div>
+                                <div class="d-flex mb10px  alignv">
+                                    <i class="fa fa-whatsapp f25px vam mr10px center-align mw35px grey-text text-darken-2"></i>
+                                    <div class="fg1 blue-text"><a target="_blank" href="https://wa.me/{{x.mobile}}">{{x.mobile_country_code}} {{x.mobile}} </a></div>
+                                </div>
+                                <!--  <div class="d-flex">
+          <i class="material-icons vam mr10px center-align mw35px grey-text text-darken-2"> contacts</i>
+          <div class="">Whats app, Messenger (Channels)</div>
+          <a class="material-icons   f15px  ml5px waves-effect circle blue-text point-flex  " title="Edit">edit</a>
+      </div>-->
+                            </div>
+
+                        </div>
+                    </div>
+</div>
+</div>
+    </div>

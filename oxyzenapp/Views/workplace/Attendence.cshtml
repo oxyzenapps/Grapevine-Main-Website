@@ -1,0 +1,138 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@model Feed_Channel_List
+@{
+    Layout = null;
+    cookies _cookies = new cookies();
+    var CustomerAppId = "";
+    var encrypt_appid = "";
+    var UserTypeID = "";
+    var UserType = "";
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    encrypt_appid = _cookies.GetCookies("Oxyzen.Applicant_id");
+    UserType = _cookies.GetCookies("Oxyzen.UserType");
+    if (UserType != null && UserType != "")
+    {
+        UserType = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserType"));
+    }
+    UserTypeID = _cookies.GetCookies("Oxyzen.UserTypeID");
+    if (UserTypeID != null && UserTypeID != "")
+    {
+        UserTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.UserTypeID"));
+    }
+}
+
+<!DOCTYPE html>
+<html ng-app="grapevineAngularApp">
+<head>
+    <title>Attendance</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    @Html.Raw(Model.MetaDetail)
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/roboto/fonts_roboto.css" rel="preload" as="style" onload="this.rel='stylesheet'" />
+    <style>
+        .GrpvAttendanceHeaderBgStyle { position: relative }
+        .GrpvAttendanceHeaderBgStyle::before { content: ""; background-image: url(../workplace_resfile/images/business_backcover.png); opacity: 0.3; position: absolute; width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; }
+        .activeDate { border: 2px solid #80c0f4; font-size: 18px; }
+    </style>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PKG2VVDX');</script>
+    <!-- End Google Tag Manager -->
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKG2VVDX"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    @if (@Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="user_FeedChannelID" value="@Model.loginInfo[0].FeedChannelID" />
+        <input type="hidden" id="Latitude" value="@Model.loginInfo[0].Latitude" />
+        <input type="hidden" id="Longitude" value="@Model.loginInfo[0].Longitude" />
+        <input type="hidden" id="user_address" value="@Model.loginInfo[0].Address" />
+        <input type="hidden" id="user_name" value="@Model.loginInfo[0].name" />
+        <input type="hidden" id="user_image" value="@Model.loginInfo[0].image" />
+        <input type="hidden" id="User_DeviceID" value="@Model.loginInfo[0].DeviceID" />
+        <input type="hidden" id="user_mobile" value="@Model.loginInfo[0].mobile" />
+        <input type="hidden" id="user_email" value="@Model.loginInfo[0].email" />
+        <input type="hidden" id="User_gender" value="@Model.loginInfo[0].gender" />
+        <input type="hidden" id="GoogleApiKey" value="@Model.loginInfo[0].GoogleApiKey" />
+    }
+    <input type="hidden" id="fromUuid" />
+    <input type="hidden" style="top:100px" id="customer_applicant" value="@CustomerAppId" />
+    <input type="hidden" id="EntityTypeID" value="@UserTypeID" />
+    <input type="hidden" id="EntityID" value="@UserType" />
+    <input type="hidden" id="TabType" />
+    <main ng-controller="attendenceMainCtrl" id="attendenceAppId">
+
+        <div ng-include="'/attendance/index.html'"></div>
+
+        <div class="modal right-sheet white" id="RightSideActivity">
+            <div class="d-flex flex_col wh100">
+                <div class="grdtoprighttranswhite {{ActivityObj.GrpvAttendanceHeaderBgStyle==undefined?'blue':ActivityObj.GrpvAttendanceHeaderBgStyle}} blue">
+                    <div class="d-flex alignv mb5px white-text f15px padding10px relative z1">
+                        <a title="Go Back" ng-click="GoBackActivity()" class="box30px bgnone border_none waves-hover circle f20px fc_inherit mw30px point-flex material-icons mr10px waves-effect">arrow_back</a>
+                        <div class="fc_inherit d-flex alignv fg1 bold f20px">{{ActivityObj.title}}  </div>
+                    </div>
+                    <div class="brds20px brdsbr_none brdsbl_none {{ActivityObj.bodyBgColorClass == undefined ? 'white':ActivityObj.bodyBgColorClass  }} padding10px z15 relative"></div>
+                </div>
+                <ng-view class="attendanceview fg1  relative overflow_auto {{ActivityObj.bodyBgColorClass == undefined ? 'white':ActivityObj.bodyBgColorClass }}"></ng-view>
+            </div>
+        </div>
+
+        @RenderPage("~/Views/workplace/_attendenceSubPages.cshtml", ViewBag.admin)
+        @Html.Partial("~/Views/workplace/_Channels.cshtml")
+
+    </main>
+
+</body>
+</html>
+
+<script src="~/Scripts/angular.js"></script>
+<script src="~/workplace_resfile/js/angular.min.js"></script>
+<script src="~/workplace_resfile/js/angular-filter.js"></script>
+
+<script src="~/Scripts/angular-route.min.js"></script>
+<script src="~/workplace_resfile/js/jquery.min.js"></script>
+<script src="~/workplace_resfile/js/workplace_backendjs.js"></script>
+<script src="~/workplace_resfile/js/workplace_js.js"></script>
+<script src="~/workplace_resfile/js/GrapevineAppImportService.js"></script>
+<script src="~/workplace_resfile/js/GrapevineAngularApp.js"></script>
+<script src="~/workplace_resfile/js/GrpvAttendence.js"></script>
+<script src="~/GrpvServices/bankDetails/bankDetailsService.js"></script>
+@*Company Policy*@
+<script src="~/Attendance/CompanyPolicy/addCompanyPolicy/add-company-policy.js"></script>
+<script src="~/Attendance/CompanyPolicy/companyPolicyListing/company-policy-listing.js"></script>
+@*Company Policy*@
+
+<script src="~/Attendance/IncomeTax/incomeTaxListing/income-tax-listing.js"></script>
+<script src="~/Attendance/IncomeTax/addEditIncomeTax/add-edit-income-tax.js"></script>
+<script src="~/Attendance/POI/AddPoi/add-poi.js"></script>
+<script src="~/Attendance/POI/poi.js"></script>
+
+<script src="~/workplace_resfile/js/Channels.js" async></script>
+<script src="../../workplace_resfile/js/ProfileCompany.js"></script>
+<script src="~/workplace_resfile/js/googlemapApi.js"></script>
+<script src="~/workplace_resfile/js/materialize.js"></script>
+<script src="~/workplace_resfile/js/oxycardcanvas.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script src="~/workplace_resfile/js/faceApi.js"></script>
+<script type="application/json" src="~/workplace_resfile/js/models/"></script>

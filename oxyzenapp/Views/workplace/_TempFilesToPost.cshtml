@@ -1,0 +1,97 @@
+﻿@if (Model.FileLink != null)
+{
+    if (Model.FileLink.Count > 0)
+    {
+        for (int i = 0; i < Model.FileLink.Count; i++)
+        {
+            if (Model.FileLink[i].FeedObjectType == "Photo")
+            {
+                <a class="postdoc relative" tgclass="imgaspop">
+                    <img src="@Model.FileLink[i].FileLink" File_Duration="0.0" class="PostPhoto" FeedID="@Model.FileLink[i].FeedID" FeedObjectType="@Model.FileLink[i].FeedObjectType" FileSize="@Model.FileLink[i].FileSize">
+                    <div class="d-block absolute top w100 center-align padding15px hide">
+                        <div class="f15px black-text">@Model.FileLink[i].FeedText</div>
+                        <div class="f18px bold6 black-text"></div>
+                    </div>
+                    <span class="removemeimg deletetempfilebyid" Width="@Model.FileLink[i].Width" Height="@Model.FileLink[i].Height" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID">
+                        <i class="fa fa-times"></i>
+                    </span>
+                </a>
+            }
+            else if (Model.FileLink[i].FeedObjectType == "Video Clip" || Model.FileLink[i].FeedObjectType == "Short Videos")
+            {
+
+                <span class='postdoc'>
+                    <video width="100%"  controls>
+                        @*<video width="100%" onloadedmetadata="getvideoposter(this)" controls>*@
+                            <source class="PostPhoto" Width="@Model.FileLink[i].Width" Height="@Model.FileLink[i].Height" File_Duration="@Model.FileLink[i].Time_Duration" FileSize="@Model.FileLink[i].FileSize" FeedObjectType="@Model.FileLink[i].FeedObjectType" FeedID="@Model.FileLink[i].FeedID" src="@Model.FileLink[i].FileLink#t=0.5">
+                        </video>
+                        <span class="removemeimg deletetempfilebyid" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID"><i class="fa fa-times"></i></span>
+</span>
+            }
+            else if (Model.FileLink[i].FeedObjectType == "Doc")
+            {
+                <div class="filedesigntimeline row timeline_design w100 d-none" style="display: block;">
+                    <div class="col s12">
+                        <input type="text" class="shadow_none border_none" placeholder="Say something about this file...">
+                        <div class="d-flex alignv  padding15px bged relative">
+                            <i class="fa fa-file fa-3x mr8px c_white "></i>
+                            <div class="bold_ex f17px text_ellipse PostPhoto" Width="@Model.FileLink[i].Width" Height="@Model.FileLink[i].Height" File_Duration="0.0" FeedObjectType="@Model.FileLink[i].FeedObjectType" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID"  FileSize="@Model.FileLink[i].FileSize" id="DocFileName" src="@Model.FileLink[i].FileLink">@Model.FileLink[i].FileName</div>
+                            <a href="#!" class="absolute f23px deletetempfilebyid" FeedID="@Model.FileLink[i].FeedID" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID" style="right: -4px;top: -13px;"><i class="fa fa-times-circle c_black"></i></a>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.FileLink[i].FeedObjectType == "Audio Clip")
+            {
+                <div class="audioplayer w100 fg1">
+                    <img src="" class="coversize w100  f35vw_after officer" height="150" alticonimg="audio">
+
+                    <div class="audio_actionbox PostPhoto" Width="@Model.FileLink[i].Width" Height="@Model.FileLink[i].Height" File_Duration="@Model.FileLink[i].Time_Duration" FeedObjectType="@Model.FileLink[i].FeedObjectType" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID"  FileSize="@Model.FileLink[i].FileSize" src="@Model.FileLink[i].FileLink">
+                        <audio src="@Model.FileLink[i].FileLink" controls></audio>
+
+
+                    </div>
+                    <span class="removemeimg deletetempfilebyid" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID"><i class="fa fa-times"></i></span>
+                </div>
+                @*<div class='postdoc audioplayer'>
+                   
+                        <img src="https://videoadvertisingnews.com/wp-content/uploads/2017/09/Instagram-Sound.png"  class="coversize w100 mxhight150px background bgaudio" height="300" />
+                        <div class="audio_actionbox PostPhoto" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID"  FileSize="@Model.FileLink[i].FileSize" src="@Model.FileLink[i].FileLink">
+                            <audio src="@Model.FileLink[i].FileLink" controls></audio>
+                        </div>
+
+                    <span class="removemeimg deletetempfilebyid" ObjectID="@Model.FileLink[i].ObjectID" FeedID="@Model.FileLink[i].FeedID" FileLink="@Model.FileLink[i].FileLink" TempfileID="@Model.FileLink[i].TempfileID"><i class="fa fa-times"></i></span>
+                </div>*@
+               
+               
+            }
+
+        }
+    }
+
+}
+
+<div class="modal right-sheet" id="videothumnails">
+    <header class="pageheader mb10px white  bottomborder_ccc overflow-hidden">
+        <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Select Thumbnail</div>
+        <a href="#!" class="paddinglr5px waves-effect brds5px mr5px bold savethumnailforvideo">Save</a>
+    </header>
+    <div class="row ">
+        <div class="col s12">
+            <div class="relative fileuploadbtn bold mb10px f20px brds5px">
+                <input type="file">
+                <div class=" wh100 white-text point-flex  bg_tran_black"  dompx_prop="height" dompx_value="3">Select Custom Thumbnail</div>
+                <div class="relative hide">
+                    <div class="absolute bottomright0px mr5px box40px mw40px mb5px circle  white-text point-flex  bg_tran_black material-icons"> edit</div>
+                    <img src="~/workplace_resfile/images/mediapicture.png" class="coversize w100" dompx_prop="height" dompx_value="3" />
+                </div>
+            </div>
+            <div class="mythumbnails onlyonetg" tgparent>
+                 
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,39 @@
+﻿<div class="mb8px col s12 bgfff padding8pxtblr0">
+    <div class="d-flex alignv  mtb5px paddinglr10px">
+        <img src="../workplace_resfile/images/icons/cheklist.png" height="20" width="20" class="coversize mw20px mr8px"> <div class="bold_ex f15px">Check List</div>
+    </div>
+    <div class="paddinglr10px right-align">
+        <a href="#assignto_checklist_add" class="modal-trigger blue-text blue lighten-5 mt10 btn-small btn_smt    waves-effect brds5px d-flex-inline alignv"><i class="mr2px material-icons f14px">add</i> Add</a>
+    </div>
+    <div class="crbox cr_iconleft borderbottom1pxed" ng-repeat="(key, value) in EventCheckList.table | groupBy: '[checklistid,checklistitem,checklistcompletion]'">
+        <input type="checkbox" ng-if="key.split(',')[2]=='100'" checked>
+        <input type="checkbox" ng-if="key.split(',')[2]!='100'">
+        <div class="cr_content">
+            <div class="paddinglr5px w100">
+                <div class="black-text f15px text_ellipse1lines bold_ex">{{key.split(',')[1]}}</div>
+                <div class="d-flex alignv">
+                    <div class="progress fg1 mzero height10px grey lighten-4 brds5px">
+                        <div class="determinate" style="width:{{key.split(',')[2]}}%"></div>
+                    </div>
+                    <div class="w40px mw40 black-text ml5px">{{key.split(',')[2]}}%</div>
+                </div>
+                <div class="d-flex alignv">
+                    <span class="imgellupse sm">
+                        <img ng-repeat="x in value" ng-src="{{x.profilepic}}" class="vam">
+
+                    </span>
+                    <span class="f15px ml5px c_black text_ellipse2lines">
+                        <span ng-repeat="x in value" ng-if="value.length>1">{{x.cohostname}}, </span>
+                        <span ng-repeat="x in value" ng-if="value.length==1">{{x.cohostname}}</span>
+
+                    </span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="paddinglr10px">
+        <a href="#checklist_list" class="modal-trigger btn_smt btn d-block waves-effect waves-light silver mt10 bold" ng-click="GetAllCheckList()">See All <i class="fa fa-angle-right vab ml2px"></i></a>
+    </div>
+</div>

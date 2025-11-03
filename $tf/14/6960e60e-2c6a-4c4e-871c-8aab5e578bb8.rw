@@ -1,0 +1,74 @@
+﻿<tr> <th>Category Name</th> <th class="right-align">Brands active/total</th> <th class="right-align">Stocks active/total</th> <th class="right-align">Variants active/total</th> </tr>
+@foreach (var category in Model.VendorCategory)
+{
+    if(@category.FeedListParentTopicID=="0")
+    {
+        <tr data-target="available_item" class="modal-trigger linkactive">            
+            <td>
+                <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+                <div class="d-flex"><i class="fa fa-caret-right mb2px f17px mr5px "></i> <div class="fg1 mt2">@category.FeedListTopic</div></div>
+            </td>
+            <td class="right-align">@category.ActiveBrandCount/@category.BrandCount</td>
+            <td class="right-align">@category.ActiveStockCount/@category.StockCount </td>
+            <td class="right-align">@category.ActiveVariantCount/@category.VariantCount</td>
+        </tr>
+        foreach (var level1 in Model.VendorCategory)
+        {
+            if (level1.FeedListParentTopicID==@category.FeedListTopicID&& @category.FeedListTopicID!="0")
+            {
+         <tr>
+            <td style="padding-left:15px">
+                <div class="d-flex">
+                    <i class="fa fa-caret-right mb2px f17px mr5px "></i>
+                    <div class="fg1 mt2">@level1.FeedListTopic</div>
+                </div>
+            </td>
+            <td class="right-align">@level1.ActiveBrandCount/@level1.BrandCount</td>
+            <td class="right-align">@level1.ActiveStockCount/@level1.StockCount </td>
+            <td class="right-align">@level1.ActiveVariantCount/@level1.VariantCount</td>
+        </tr>
+                foreach (var level2 in Model.VendorCategory)
+                {
+                    if (level2.FeedListParentTopicID== @level1.FeedListTopicID && @level1.FeedListTopicID != "0")
+                    {
+                <tr>
+                    <td style="padding-left:30px">
+                        <div class="d-flex">
+                            <i class="fa fa-caret-right mb2px f17px mr5px "></i>
+                            <div class="fg1 mt2">@level2.FeedListTopic</div>
+                        </div>
+                    </td>
+                    <td class="right-align">@level2.ActiveBrandCount/@level2.BrandCount</td>
+                    <td class="right-align">@level2.ActiveStockCount/@level2.StockCount </td>
+                    <td class="right-align">@level2.ActiveVariantCount/@level2.VariantCount</td>
+                </tr>
+
+                        foreach (var level3 in Model.VendorCategory)
+                        {
+                            if (level3.FeedListParentTopicID == @level3.FeedListTopicID && @level3.FeedListTopicID != "0")
+                            {
+                                <tr>
+                                    <td style="padding-left:30px">
+                                        <div class="d-flex">
+                                            <i class="fa fa-caret-right mb2px f17px mr5px "></i>
+                                            <div class="fg1 mt2">@level3.FeedListTopic</div>
+                                        </div>
+                                    </td>
+                                    <td class="right-align">@level3.ActiveBrandCount/@level3.BrandCount</td>
+                                    <td class="right-align">@level3.ActiveStockCount/@level3.StockCount </td>
+                                    <td class="right-align">@level3.ActiveVariantCount/@level3.VariantCount</td>
+                                </tr>
+                            }
+
+                        }
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+}

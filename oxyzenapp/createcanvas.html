@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
+    <script src="../workplace_resfile/LiveVideoStreamJs/RecordRTC.js"></script>
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+
+    <div id="theater">
+        <video width="400" controls="controls" preload="metadata">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4#t=0.5" type="video/mp4">
+        </video>
+       
+        <video id="video" width="400" height="400" controls="controls">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4#t=0.5" type="video/mp4">
+        </video>
+        <canvas id="canvas" width="400" height="400"></canvas>
+        <button id="capturestream">Capture</button>
+        <button id="captureUserstream">Capture</button>
+        <video id="capturevideo" controls="controls" width="400" height="400"></video>
+        <input type="file" id="FileUpload"  accept="video/*"/>
+        <label>
+            <br />Try to play me :)
+        </label>
+        <br />
+    </div>
+    <script>
+        
+        var vid = document.createElement('video');
+        //document.querySelector('#FileUpload').addEventListener('change', function () {
+        //    // create url to use as the src of the video
+        //    var fileURL = URL.createObjectURL(this.files[0]);
+        //    vid.src = fileURL;
+        //    // wait for duration to change from NaN to the actual duration
+        //    vid.ondurationchange = function () {
+        //        alert(this.duration);
+        //    };
+        //});
+        $("#captureUserstream").click(function () {
+            var constraints = {
+                audio: true,
+                video: {
+                    //width: { min: 640, ideal: 1920, max: 1920 },
+                    //height: { min: 400, ideal: 1080 },
+                    //aspectRatio: 1.777777778,
+                    frameRate: { max: 20 }
+                },
+            };
+            navigator.getUserMedia = navigator.getUserMedia ||
+                  navigator.webkitGetUserMedia ||
+                  navigator.mozGetUserMedia;
+
+            if (navigator.getUserMedia) {
+                navigator.getUserMedia(constraints,
+                   function (stream) {
+                       var myvideo = document.getElementById('video');
+                       myvideo.srcObject = stream;
+                       myvideo.play();
+                   })
+            }
+            //cStream.addTrack(aStream.getAudioTracks()[0]);
+        });
+        $(function () {
+            //var canvas = document.getElementById('canvas');
+            //var ctx = canvas.getContext('2d');
+            //var video = document.getElementById('video');
+
+            //video.addEventListener('play', function () {
+            //    var $this = this; //cache
+            //    (function loop() {
+            //        if (!$this.paused && !$this.ended) {
+            //            ctx.drawImage($this, 0, 0);
+            //            setTimeout(loop, 1000 / 30); // drawing at 30fps
+            //        }
+            //    })();
+            //}, 0);
+            //video.play();
+           
+
+        });
+        var cStream;
+        $("#capturestream").click(function () {
+            var canvas = document.getElementById('canvas');
+            cStream = canvas.captureStream(30);
+            var capturevideo = document.getElementById('capturevideo');
+            capturevideo.srcObject = cStream;
+            //cStream.addTrack(aStream.getAudioTracks()[0]);
+        });
+        function playVideo(obj) {
+            var canvas = document.getElementById('canvas');
+            var ctx = canvas.getContext('2d');
+            var myvideo = document.getElementById('video');
+            var reader = new FileReader();
+            reader.onload = (function (video) {
+                return function (e) {
+                    video.src = e.target.result;
+                };
+            })(myvideo);
+            reader.addEventListener('load', function () {
+                myvideo.play();
+                
+            });
+            myvideo.onloadedmetadata = function (e) {
+
+                var local_video_height = myvideo.videoHeight;
+                var local_video_width = myvideo.videoWidth;
+                        //ctx.canvas.width = local_video_width;
+                        //ctx.canvas.height = local_video_height;
+                        //player.play();
+                    };
+            myvideo.addEventListener('play', function () {
+                var $this = this; //cache
+                (function loop() {
+                    if (!$this.paused && !$this.ended) {
+                        ctx.drawImage($this, 0, 0);
+                        setTimeout(loop, 1000 / 25); // drawing at 30fps
+                    }
+                })();
+            }, 0);
+
+            reader.readAsDataURL(obj.files[0]);
+        }
+        //$(document).on("change", "#FileUpload", function () {
+        //    var obj = this;           
+
+        //    var selectedLocalVID = document.getElementById("FileUpload").files[0];
+        //    var FileName = selectedLocalVID.name;
+            
+
+        //    getMp4Stream(function (videoStream) {
+        //        //playVideo(obj);
+        //        var myvideo = document.getElementById('video');
+        //        var reader = new FileReader();
+        //        reader.onload = (function (video) {
+        //            return function (e) {
+        //                video.src = e.target.result;
+        //            };
+        //        })(myvideo);
+        //        reader.addEventListener('load', function () {
+        //            myvideo.play();
+
+        //        });
+        //        reader.readAsDataURL(obj.files[0]);
+        //        //var capturedStream;
+
+        //        //if ('captureStream' in canvas) {
+        //        //    capturedStream = canvas.captureStream(30);
+        //        //} else if ('mozCaptureStream' in canvas) {
+        //        //    capturedStream = canvas.mozCaptureStream(30);
+        //        //}
+        //        //var capturevideo = document.getElementById('capturevideo');
+
+        //        //var FinalStream = new MediaStream();
+        //        //getTracks(videoStream, 'audio').forEach(function (track) {
+        //        //    FinalStream.addTrack(track);
+        //        //});
+        //        //getTracks(capturedStream, 'video').forEach(function (track) {
+        //        //    FinalStream.addTrack(track);
+        //        //});
+        //        //capturevideo.srcObject = FinalStream;
+        //        //capturevideo.play();
+        //    }, selectedLocalVID);
+
+
+
+
+        //});
+
+        $(document).on("change", "#FileUpload", function () {
+            var file = $(this).get(0).files[0];
+            var reader = new FileReader();
+            var fileType = file.type;
+            console.log("type", fileType);
+            reader.addEventListener("load", function () {
+                var dataUrl = reader.result;
+                var videoId = "videoMain";
+                var $videoEl = $('<video id="' + videoId + '" class="hide"></video>');
+                $("body").append($videoEl);
+                $videoEl.attr('src', dataUrl);
+
+                var videoTagRef = $videoEl[0];
+                videoTagRef.addEventListener('loadedmetadata', function (e) {
+                    console.log(videoTagRef.videoWidth, videoTagRef.videoHeight);
+                });
+
+            }, false);
+
+            if (file) {
+                reader.readAsDataURL(file);
+            }
+        })
+
+        //$(document).on("change", "#FileUpload", readImage);
+        //function readImage() {
+        //    SharedFile = "Image";
+            
+
+        //    //playVideo(this);
+
+        //    var canvas = document.getElementById("canvas");
+        //    var context = canvas.getContext("2d");
+        //    var imagename = "";
+        //    //imagename = this.files[0].name;
+        //    //context.canvas.width = local_video_width;
+        //    //context.canvas.height = local_video_height;
+        //    if (this.files && this.files[0]) {
+        //        var FR = new FileReader();
+        //        FR.onload = function (e) {
+        //            var img = new Image();
+        //            img.addEventListener("load", function () {
+
+        //                context.drawImage(img, 0, 0);
+
+        //            });
+        //            img.src = e.target.result;
+        //        };
+        //        FR.readAsDataURL(this.files[0]);
+        //        imagename = this.files[0].name;
+        //    }
+        //    var capturedStream;
+        //    if ('captureStream' in canvas) {
+        //        capturedStream = canvas.captureStream(captureStreamFrameRate);
+        //    } else if ('mozCaptureStream' in canvas) {
+        //        capturedStream = canvas.mozCaptureStream(captureStreamFrameRate);
+        //    }
+        //    vid.srcObject = finalStream;
+        //}
+        var Mp_File;
+
+        function getMp4Stream(callback, file) {
+            //var selector = new FileSelector();
+            //selector.accept = '*.mp4';
+            //selector.selectSingleFile(function (file) {
+            if (!file || !file.size) {
+                alert('Please try again by selecting a valid mp3 file.');
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.file = file;
+            Mp_File = reader.file.name;
+            reader.onload = (function (e) {
+                // Import callback function
+                // provides PCM audio data decoded as an audio buffer
+                context.decodeAudioData(e.target.result, function (buffer) {
+                    createSoundSource(buffer, callback);
+                });
+            });
+            reader.readAsArrayBuffer(reader.file);
+            //});
+        }
+
+
+        window.AudioContext = window.AudioContext || window.webkitAudioContext;
+        var context = new AudioContext();
+        var gainNode = context.createGain();
+        gainNode.connect(context.destination);
+        gainNode.gain.value = 0; // don't play for self
+
+        function createSoundSource(buffer, callback) {
+            var soundSource = context.createBufferSource();
+            soundSource.loop = true;
+            soundSource.buffer = buffer;
+            soundSource.start(0, 0 / 1000);
+            soundSource.connect(gainNode);
+            var destination = context.createMediaStreamDestination();
+            soundSource.connect(destination);
+
+            // durtion=second*1000 (milliseconds)
+            callback(destination.stream);
+        }
+
+    </script>
+</body>
+</html>
+
+
+<!--<html>
+<body>
+    <style>
+         body {
+    font :14px  arial;
+    text-align : center;
+    background : #36A;
+    }
+    h2 {
+    color : white;
+    }
+    canvas {
+    border : 10px white solid;
+    cursor : pointer;
+    }
+    a {
+    color : #F93;
+    }
+    .mute {
+    cursor : pointer;
+    display: initial;
+    }
+    </style>
+   
+    <h2>Basic Video & canvas example</h2>
+    <p>
+        Code example from Stackoverflow Documentation HTML5-Canvas<br>
+        <a href="https://stackoverflow.com/documentation/html5-canvas/3689/media-types-and-the-canvas/14974/basic-loading-and-playing-a-video-on-the-canvas#t=201607271638099201116">Basic loading and playing a video on the canvas</a>
+    </p>
+    <canvas id="myCanvas" width="532" height="300"></canvas><br>
+    <h3><div id="playPause">Loading content.</div></h3>
+    <div class="mute"></div><br>
+    <div style="font-size:small">Attribution in the leading credits.</div><br>
+    <img id="myVideomediaimg" src="../workplace_resfile/images/mp3_play_img.gif" height="480" width="640" />
+    <video height="480" width="640" id="testvd"></video>
+    <script>
+        // This code is from the example document on stackoverflow documentation. See HTML for link to the example.
+// This code is almost identical to the example. Mute has been added and a media source. Also added some error handling in case the media load fails and a link to fix IE9+ and Edge support.
+// Code by Blindman67.
+
+
+// Original source has returns 404
+// var mediaSource = "http://video.webmfiles.org/big-buck-bunny_trailer.webm";
+// New source from wiki commons. Attribution in the leading credits.
+var mediaSource = "http://upload.wikimedia.org/wikipedia/commons/7/79/Big_Buck_Bunny_small.ogv"
+
+var muted = true;
+var canvas = document.getElementById("myCanvas"); // get the canvas from the page
+var ctx = canvas.getContext("2d");
+var img = document.getElementById("myVideomediaimg");
+var testvd = document.getElementById("testvd");
+
+ctx.drawImage(img, 0, 0);
+var stream = canvas.captureStream();
+testvd.srcObject = stream;
+
+
+
+
+var videoContainer; // object to hold video and associated info
+var video = document.createElement("video"); // create a video element
+video.src = mediaSource;
+// the video will now begin to load.
+// As some additional info is needed we will place the video in a
+// containing object for convenience
+video.autoPlay = false; // ensure that the video does not auto play
+video.loop = true; // set the video to loop.
+video.muted = muted;
+videoContainer = {  // we will add properties as needed
+     video : video,
+     ready : false,
+};
+// To handle errors. This is not part of the example at the moment. Just fixing for Edge that did not like the ogv format video
+video.onerror = function (e) {
+    document.body.removeChild(canvas);
+    document.body.innerHTML += "<h2>There is a problem loading the video</h2><br>";
+    document.body.innerHTML += "Users of IE9+ , the browser does not support WebM videos used by this demo";
+    document.body.innerHTML += "<br><a href='https://tools.google.com/dlpage/webmmf/'> Download IE9+ WebM support</a> from tools.google.com<br> this includes Edge and Windows 10";
+
+}
+video.oncanplay = readyToPlayVideo; // set the event to the play function that 
+// can be found below
+function readyToPlayVideo(event) { // this is a referance to the video
+    // the video may not match the canvas size so find a scale to fit
+    videoContainer.scale = Math.min(
+                         canvas.width / this.videoWidth,
+                         canvas.height / this.videoHeight);
+    videoContainer.ready = true;
+    // the video can be played so hand it off to the display function
+    requestAnimationFrame(updateCanvas);
+    // add instruction
+    document.getElementById("playPause").textContent = "Click video to play/pause.";
+    document.querySelector(".mute").textContent = "Mute";
+}
+
+function updateCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // only draw if loaded and ready
+    if (videoContainer !== undefined && videoContainer.ready) {
+        // find the top left of the video on the canvas
+        video.muted = muted;
+        var scale = videoContainer.scale;
+        var vidH = videoContainer.video.videoHeight;
+        var vidW = videoContainer.video.videoWidth;
+        var top = canvas.height / 2 - (vidH / 2) * scale;
+        var left = canvas.width / 2 - (vidW / 2) * scale;
+        // now just draw the video the correct size
+        ctx.drawImage(videoContainer.video, left, top, vidW * scale, vidH * scale);
+        if (videoContainer.video.paused) { // if not playing show the paused screen 
+            drawPayIcon();
+        }
+    }
+    // all done for display 
+    // request the next frame in 1/60th of a second
+    requestAnimationFrame(updateCanvas);
+}
+
+function drawPayIcon() {
+    ctx.fillStyle = "black";  // darken display
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#DDD"; // colour of play icon
+    ctx.globalAlpha = 0.75; // partly transparent
+    ctx.beginPath(); // create the path for the icon
+    var size = (canvas.height / 2) * 0.5;  // the size of the icon
+    ctx.moveTo(canvas.width / 2 + size / 2, canvas.height / 2); // start at the pointy end
+    ctx.lineTo(canvas.width / 2 - size / 2, canvas.height / 2 + size);
+    ctx.lineTo(canvas.width / 2 - size / 2, canvas.height / 2 - size);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1; // restore alpha
+}
+
+function playPauseClick() {
+    if (videoContainer !== undefined && videoContainer.ready) {
+        if (videoContainer.video.paused) {
+            videoContainer.video.play();
+        } else {
+            videoContainer.video.pause();
+        }
+    }
+}
+function videoMute() {
+    muted = !muted;
+    if (muted) {
+        document.querySelector(".mute").textContent = "Mute";
+    } else {
+        document.querySelector(".mute").textContent = "Sound on";
+    }
+
+
+}
+// register the event
+canvas.addEventListener("click", playPauseClick);
+document.querySelector(".mute").addEventListener("click", videoMute)
+    </script>
+</body>
+</html>-->

@@ -1,0 +1,176 @@
+﻿@using OxyzenHomes.Models;
+@model ShpingPages
+@if (Model.StockUnit.Count > 0)
+{
+foreach (var stockunit in Model.StockUnit)
+{
+    <div class="col s12 mt10px">
+        <a href="#groupprivacy" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-lock    mw25px  "></i> <div class="fg1">  Privacy </div><i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex aligntop">
+                    <img src="https://s3.ap-south-1.amazonaws.com/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                    <div class="flexgrow1">
+                        <div class="c_black" id="SelectedVisiblityID" FeedVisibilityID="4">Public</div>
+                        <div class="c_light_black f15px">Your friends on facebook</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#SearchPageShops" class="modal-trigger mb15px border1pxccc brds5px  paddding5px12px d-block searchAllgroups GetPartial" PageName="_GetEventPages" ParticipantTypeID="15" posts="0" feedchannels="1">
+            <div class="d-flex f17px bold alignv paddingtb10px c_black"><i class="fa fa-flag  mw25px"></i> <div class="fg1"> Brand By </div><i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex alignv f15px c_light_black">
+                    <img class="coversize box20px  mw20px circle  mr5px" src="/workplace_resfile/images/covericon.png SelectedBrandName" height="25" width="25"><div class="fg1" id="SelectedBrandName" feedlisttopicid="@stockunit.StockUnitTopicID">@stockunit.BrandByName</div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px d-flex alignv c_black bold mb5px"><i class="fa  fa-user   mw25px  "></i>  Stock Unit Name   </div>
+            <input type="text" class="border_none shadow_none f17px bold alignv mb0 heightauto  c_black" placeholder="Enter Your Name" required="" id="EnterUnitName" value="@stockunit.StockUnitName">
+        </a>
+        <a href="#!" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block">
+
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-line-chart     mw25px  "></i> <div class="fg1"> Stock Unit Model</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex alignv f15px c_light_black">
+                    <input type="text" class="fontawesome paddinglr5px" placeholder="Stock Unit Model " id="StockUnitModelNo" value="@stockunit.StockUnitModel">
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block Categorys">
+
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-th-large       mw25px  "></i> <div class="fg1"> Category</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveCategoryClass">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1 SelectedCategory"  feedlisttopicid="@stockunit.StockUnitTopicID"> @stockunit.FeedListTopic </div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockitem_discription" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block AddFckEditor">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-info-circle     mw25px  "></i> <div class="fg1">Description</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span>
+                    <div class="fg1">
+                        <div class="mb5px">
+                            <div class="c_black bold">Stock Unit  Description</div>
+                            <div class="c_light_black" id="UnitDescription"> @stockunit.StockUnitDescription</div>
+                            <div class="c_black bold" >  Service Description</div>
+                            <div class="c_light_black" id="UnitServiceDescription"> @stockunit.StockUnitServiceDescription</div>
+                            <div class="c_black bold">  Warranty Description </div>
+                            <div class="c_light_black" id="UnitWarrantyDescription"> @stockunit.StockUnitWarrantyDescription</div>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="right-align mb5px">
+        <a href="#!" class="paddinglr5px blue-text    btn_smt brds5px bold waves-effect underline EditStockUnitVariant"> Add Variant</a>
+    </div>
+
+    }
+
+}
+else
+{
+
+    <div class="col s12 mt10px">
+        <a href="#groupprivacy" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-lock    mw25px  "></i> <div class="fg1">  Privacy </div><i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex aligntop">
+                    <img src="https://s3.ap-south-1.amazonaws.com/grapevine.work/FeedVisibilityLogo/pri_friends.png" height="30" class="vam mr8px">
+                    <div class="flexgrow1">
+                        <div class="c_black" id="SelectedVisiblityID" FeedVisibilityID="4">Public</div>
+                        <div class="c_light_black f15px">Your friends on GrapeVine</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#SearchPageShops" class="modal-trigger mb15px border1pxccc brds5px  paddding5px12px d-block searchAllgroups GetPartial" PageName="_GetEventPages" ParticipantTypeID="15" posts="0" feedchannels="1">
+            <div class="d-flex f17px bold alignv paddingtb10px c_black"><i class="fa fa-flag  mw25px"></i> <div class="fg1"> Brand By </div><i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveClassBrandBy">
+                <div class="d-flex alignv f15px c_light_black">
+                    <img class="coversize box20px  mw20px circle  mr5px " src="/workplace_resfile/images/covericon.png" height="25" width="25"><div class="fg1 SelectedBrandName"></div>
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block">
+            <div class="fg1 f13px d-flex alignv c_black bold mb5px"><i class="fa  fa-user   mw25px  "></i>  Stock Unit Name   </div>
+            <input type="text" class="border_none shadow_none f17px bold alignv mb0 heightauto  c_black" placeholder="Enter Your Name" required="" id="EnterUnitName" >
+        </a>
+        <a href="#!" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block">
+
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-line-chart     mw25px  "></i> <div class="fg1"> Stock Unit Model</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="">
+                <div class="d-flex alignv f15px c_light_black">
+                    <input type="text" class="fontawesome paddinglr5px" placeholder="Stock Unit Model " id="StockUnitModelNo" >
+                </div>
+            </div>
+        </a>
+        <a href="#!" class="mb15px border1pxccc brds5px paddding5px12px d-block Categorys">
+
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa fa-th-large       mw25px  "></i> <div class="fg1"> Category</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="RemoveCategoryClass">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px"></span><div class="fg1 SelectedCategory" id="SelectCategory"> </div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockitem_discription" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block AddFckEditor">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-info-circle     mw25px  "></i> <div class="fg1">Description</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="hide">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span>
+                    <div class="fg1">
+                        <div class="mb5px">
+                            <div class="c_black bold">  Description</div>
+                            <div class="c_light_black"> Description</div>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockitem_discription" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block AddFckEditor1">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-info-circle     mw25px  "></i> <div class="fg1">Service Description</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="hide">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span>
+                    <div class="fg1">
+                        <div class="mb5px">
+                            <div class="c_black bold">Service Description</div>
+                            <div class="c_light_black"> Service Description</div>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="#stockitem_discription" class="modal-trigger mb15px border1pxccc brds5px paddding5px12px d-block AddFckEditor2">
+            <div class="d-flex f17px bold alignv paddingtb10px   c_black"><i class="fa  fa-info-circle     mw25px  "></i> <div class="fg1">Warranty Description</div> <i class="fa fa-caret-right"></i>   </div>
+            <div class="hide">
+                <div class="d-flex alignv f15px c_light_black">
+                    <span class="c_light_black   mw25px "></span>
+                    <div class="fg1">
+                        <div class="mb5px">
+                            <div class="c_black bold">Warranty Description</div>
+                            <div class="c_light_black">Warranty Description</div>
+                        </div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </div>
+        </a>           
+    </div>
+    <div class="right-align mb5px">
+        <a href="#!" class="paddinglr5px blue-text    btn_smt brds5px bold waves-effect underline EditStockUnitVariant"> Add Variant</a>
+    </div>
+}
+
+
+
+

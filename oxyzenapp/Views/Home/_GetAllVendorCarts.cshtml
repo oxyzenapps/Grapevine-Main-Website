@@ -1,0 +1,48 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+<div class="row mb0 white">
+    <div class="col s12">
+        <div class="">
+            <div class="borde-coler"><div style="margin-bottom: 4px;"><a href="#AddNewCart" class="jus-a-i-a-c modal-trigger">Add<i class="material-icons">add</i></a></div></div>
+        </div>
+        @foreach (var cart in Model._VendorCart)
+        {
+            <div class="boder-bincolor">
+                <ul class="allection">
+                    <li class="allection-item raftar">
+                        <a href="#CartDetails" class="modal-trigger GetCartTabs" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" CartCategoryIDList="@cart.CartCategoryIDList" Currency="@cart.Currency" MinimumCartValue="@cart.MinimumCartValue" CartName="@cart.CartName" CartDescription="@cart.CartDescription"><span style="border-bottom: 1px solid blue; font-size:16px;">@cart.CartName</span></a>
+                        <span class="title ml20px black-text"></span>
+                        <a href="#!" class="notsecend-content"><img src="@cart.CartImage" alt="this" class="circle border1pxccc"></a>
+                    </li>
+                    <li class="allection-item">
+                        <div class="card-d-flex-in">
+                            <div class="">By @cart.Name</div>
+                            <img src="http://oxyzenhomes.com/assets/img/oxizen-logo.png" alt="this" class="circle ml-10px hwpx">
+                        </div>
+                    </li>
+                    <li class="allection-item letter-s-1" @*style="letter-spacing:1px;"*@>
+                        <div class="d-flex right">
+                            <sa href="#!" class="notsecend-content only-d-f updateCart " CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" ActionType="Update">
+                                <div class="">
+                                    <i class="fa fa-pencil-square-o mr40pxx blue-text" aria-hidden="true"></i>
+                                </div>
+                            </sa>
+                            <a href="#!" class="notsecend-content notsecend-content only-d-f Deletcart" CartID="@cart.CartID" VendorFeedChannelID="@cart.VendorFeedChannelID" ActionType="Delete">
+                                <div class="">
+                                    <i class="fa fa-trash-o red-text" aria-hidden="true"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                    </li>
+
+                    @cart.Currency @cart.MinimumCartValue , @cart.Counts Items
+                </ul>
+            </div>
+        }     
+    </div>
+</div>

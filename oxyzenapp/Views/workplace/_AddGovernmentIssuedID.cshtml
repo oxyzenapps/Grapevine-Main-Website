@@ -1,0 +1,318 @@
+﻿
+<div ng-controller="AddGovernmentIssuedID">
+
+    @*<div class="white mb5px new-entry-crd-cover" ng-repeat="x in GovnIDList">
+            <div class="d-flex alignv borderbottom1pxed padding5px">
+                <div class="f15px bold4 fg1">
+                    {{x.description}}
+                </div>
+                <a href="#!" class="box25px point-flex mw25px  waves-effect circle ml5px" ng-click="EditGovermentId()" Government_ID="{{x.Government_ID}}"><i class="material-icons f20px">edit</i></a>
+                <a href="#!" class="box25px point-flex mw25px red-text waves-effect circle ml5px" ng-click="Delete_GovnID(x.Government_ID)" Government_ID="{{x.Government_ID}}"><i class="material-icons f20px">delete</i></a>
+            </div>
+            <div class="padding5px">
+                <div class="d-flex">
+                    <img ng-src="{{x._GovnIDImage.Document}}" class="vam brds5px box60px mw60px  padding2px border1pxccc   materialboxed coversize mr10px">
+                    <div class="fg1">
+                        <div class="d-flex alignv bold4 grey-text text-darken-2 f13px ">
+                            <div class="fg1">  {{x.DocumentType_Name}}</div>
+                            <div>  {{x.ID_Number}} </div>
+                        </div>
+
+                        <div class="d-flex alignv bold4 grey-text text-darken-2 f13px " ng-if="x.ID_Issue_Date!='Jan 01, 1900'">
+                            <div class="fg1"> Issued on </div>
+                            <div class="bold">{{x.ID_Issue_Date}}</div>
+                        </div>
+                        <div class="d-flex alignv bold4 grey-text text-darken-2 f13px " ng-if="x.ID_Validity_Date!='Jan 01, 1900'">
+                            <div class="fg1"> Expiry On </div>
+                            <div>{{x.ID_Validity_Date}}</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>*@
+
+    <!--<div class="overflow_hidden border1pxccc brds5px mb10px m0_lastele" tg_on_off="" ng-repeat="x in GovnIDList" ng-if="GovnIDList.length>0">
+        <div class=" d-flex alignv fc_inherit tg_on_off waves-effect singleonoff padding8px">
+            <div class="d-flex alignv fg1">
+                <div class="c_black f17px fg1 italic">{{x.documenttype_name}}</div>
+                <a href="#!" class="c_light_black linkactive mw30px d-flex alignv padding5pxtb waves-effect waves-light-white brds5px ml5px EditGovermentId" ng-click="EditGovermentId()" documenttypeid="{{x.DocumentTypeID}}"><i class="material-icons green-text f20px mauto">edit</i></a>
+                <a href="#!" class="c_light_black linkactive mw30px d-flex alignv padding5pxtb waves-effect waves-light-white brds5px ml5px DeleteGovermentId" ng-click="Delete_GovnID(x.DocumentTypeID)" documenttypeid="{{x.DocumentTypeID}}"><i class="material-icons red-text f20px mauto">delete</i></a>
+            </div>
+            <i class="material-icons on_drp_switch">expand_more</i>
+        </div>
+        <div class="upwardeffect  bottomborder_ccc mx50vh overflow_auto  off_switch grey lighten-5 padding10px5px">
+
+            <div class="c_black bold6 f16px center-align mb10px">{{x.ID_Number}}</div><div class="d-flex alignv mb10px">
+                <div class="fg1" ng-if="x.fissue_date!='Jan 01, 1900'">
+                    <div class="left-align">Issued: {{x.fissue_date}}</div>
+                </div>
+                <div class="fg1" ng-if="x.fvalidity_date!='Jan 01, 1900'">
+                    <div class="right-align">Valid: {{x.fvalidity_date}}</div>
+                </div>
+            </div>
+            <div class="d-flex alignv bold f15px mb5px m0_lastele row">
+                <div class="col s6 fg1 center-align border1pxright_ccc paddinglr10px" ng-repeat="y in GovnIDFileList" ng-if="y.feedid===x.FeedID">
+
+                    <div class="d-flex fileuploadbtn alignv bold f14px mb10px">
+                        <div class="relative mauto box100px w100-im">
+                            <img ng-src="{{y.ImagePaths}}" id="GovDocFrontImagePath" class="vam coversize wh100">
+                            <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                        </div>
+                        <input type="file" class="UploadGovernmentDocFile" ImagePathId="GovDocFrontImagePath" FeedID="{{y.feedid}}" ObjectID="{{y.ObjectID}}" id="GovDocFrontImage" accept="image/*">
+                    </div>-->@*ng-click="SaveGovernmentDocFile(GovDocFrontImage,GovDocFrontImagePath)"*@
+                    <!--<div class="fg1 f13px">Front Image</div>
+                </div>
+                <div class="col s6 fg1 center-align paddinglr10px">
+                    <div class="d-flex fileuploadbtn alignv bold f14px mb10px">
+                        <div class="relative mauto box100px w100-im">
+                            <img ng-src="{{y.ImagePaths}}" id="ChoosePictureSrc" class="vam coversize wh100">
+                            <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                        </div>
+
+                        <input type="file" class="UploadGovernmentDocFile" ImagePathId="GovDocBackImagePath" FeedID="{{y.feedid}}" ObjectID="{{y.ObjectID}}" id="GovDocBackImage" accept="image/*">
+                    </div>
+                    <div class="fg1 f13px">Backside Image</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>-->
+
+
+
+
+    <div id="govermentids" class="modal right-sheet">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1">Government Issued IDs</div>
+            </header>
+
+            <div class="d-block padding10px">
+
+                <div class="d-block z-depth-1 padding8px white brds5px mb15px m0_lastele">
+                    <div class="d-flex alignv mb10px">
+                        <div class="fg1"><div class="c_black bold6 f18px fg1">Government IDs</div></div>
+                        <a href="#addgovermentissuedid" class="blue wave-effect modal-trigger padding5px10px d-flex alignv white-text brds5px" ng-click="AddGovn()">
+                            <span class="material-icons">
+                                add
+                            </span>
+                        </a>
+                    </div>
+                    <div singleonoff="">
+                        <div class="overflow_hidden border1pxccc brds5px mb10px m0_lastele" tg_on_off="" ng-repeat="x in GovnIDList" ng-if="GovnIDList.length>0">
+                            <div class=" d-flex alignv fc_inherit tg_on_off waves-effect singleonoff padding8px">
+                                <div class="d-flex alignv fg1">
+                                    <div class="c_black f17px fg1 italic">{{x.DocumentType_Name}}</div>
+                                    <a href="#!" class="c_light_black linkactive mw30px d-flex alignv padding5pxtb waves-effect waves-light-white brds5px ml5px EditGovermentId" ng-click="EditGovermentId(x.DocumentTypeID)" documenttypeid="{{x.DocumentTypeID}}"><i class="material-icons green-text f20px mauto">edit</i></a>
+                                    <a href="#!" class="c_light_black linkactive mw30px d-flex alignv padding5pxtb waves-effect waves-light-white brds5px ml5px DeleteGovermentId" ng-click="Delete_GovnID(x.DocumentTypeID)" documenttypeid="{{x.DocumentTypeID}}"><i class="material-icons red-text f20px mauto">delete</i></a>
+                                </div>
+                                <i class="material-icons on_drp_switch">expand_more</i>
+                            </div>
+                            <div class="upwardeffect  bottomborder_ccc mx50vh overflow_auto  off_switch grey lighten-5 padding10px5px">
+
+                                <div class="c_black bold6 f16px center-align mb10px">{{x.ID_Number}}</div><div class="d-flex alignv mb10px">
+                                    <div class="fg1" ng-if="x.fIssue_Date!='Jan 01, 1900'">
+                                        <div class="left-align">Issued: {{x.fIssue_Date}}</div>
+                                    </div>
+                                    <div class="fg1" ng-if="x.fvalidity_date!='Jan 01, 1900'">
+                                        <div class="right-align">Valid: {{x.fValidity_Date}}</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex alignv bold f15px mb5px m0_lastele row">
+                                    <div class="col s6 fg1 center-align border1pxright_ccc paddinglr10px" ng-repeat="y in x._GovnIDImageList" ng-if="y.FeedID===x.FeedID && $index == 0">
+
+                                        <div class="d-flex fileuploadbtn alignv bold f14px mb10px">
+                                            <div class="relative mauto box100px w100-im">
+                                                <img ng-src="{{y.ImagePaths}}" id="GovDocFrontImagePath{{y.FeedID}}" class="vam coversize wh100">
+                                                <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                                            </div>
+                                            <input type="file" class="UploadGovernmentDocFile" ViewType="List" ImagePathId="GovDocFrontImagePath{{y.FeedID}}" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}" id="GovDocFrontImage{{y.FeedID}}" accept="image/*">
+                                        </div>@*ng-click="SaveGovernmentDocFile(GovDocFrontImage,GovDocFrontImagePath)"*@
+                                        <div class="fg1 f13px">Front Image</div>
+                                    </div>
+                                    <div class="col s6 fg1 center-align paddinglr10px" ng-repeat="y in x._GovnIDImageList" ng-if="y.FeedID===x.FeedID && $index == 1">
+                                        <div class="d-flex fileuploadbtn alignv bold f14px mb10px">
+                                            <div class="relative mauto box100px w100-im">
+                                                <img ng-src="{{y.ImagePaths}}"  id="GovDocBackImagePath{{y.FeedID}}" class="vam coversize wh100">
+                                                <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                                            </div>
+
+                                            <input type="file" class="UploadGovernmentDocFile" ViewType="List" ImagePathId="GovDocBackImagePath{{y.FeedID}}" FeedID="{{y.FeedID}}" ObjectID="{{y.ObjectID}}" id="GovDocBackImage{{y.FeedID}}" accept="image/*">
+                                        </div>
+                                        <div class="fg1 f13px">Backside Image</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            @*<div class="row hide">
+                    <div class="col s12  right-align mtb10px">
+                        <a href="#addgovermentissuedid" class="btn-small blue wave-effect btn_smt modal-trigger" ng-click="AddGovn()"><i class="fa fa-plus"></i> Add</a>
+                    </div>
+                    <div class="col s12">
+                        <div class="bgfff mt5 z-depth-1 padding8pxlr paddingbottom12" ng-repeat="x in GovnIDList">
+                            <div class="d-flex alignv borderbottom1pxed">
+                                <div class="c_black f17px fg1 padding12pxtb">
+                                    {{x.DocumentType_Name}}
+                                </div>
+                                <a href="#!" class="c_light_black linkactive EditGovermentId" ng-click="EditGovermentId()" Government_ID="{{x.Government_ID}}"><i class="material-icons">edit</i></a>
+                                <a href="#!" class="c_light_black linkactive " ng-click="Delete_GovnID(x.Government_ID)" DeleteGovermentId Government_ID="{{x.Government_ID}}"><i class="material-icons">delete</i></a>
+                            </div>
+                            <div class="d-flex alignv bold f18px mt5">
+                                <div class="fg1">  ID Number</div>
+                                <div>{{x.ID_Number}}</div>
+                            </div>
+                            <div class="d-flex alignv f15px mt5" ng-if="x.ID_Issue_Date!='Jan 01, 1900'">
+                                <div class="fg1"> Issued on </div>
+                                <div>{{x.ID_Issue_Date}}</div>
+                            </div>
+                            <div class="d-flex alignv f15px mt5" ng-if="x.ID_Validity_Date!='Jan 01, 1900'">
+                                <div class="fg1"> Valid Upto </div>
+                                <div>{{x.ID_Validity_Date}}</div>
+                            </div>
+                            <div class="d-flex alignv mt5">
+                                <img ng-src="{{x.doc_image}}" height="100" class="vam brds5px w100 padding2px border1pxccc   materialboxed actualsize">
+                                <img ng-src="{{x._GovnIDImage.Document}}" height="100" class="vam brds5px w100 padding2px border1pxccc   materialboxed actualsize">
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+
+    <div id="addgovermentissuedid" class="modal right-sheet white">
+        <div class="modal-content no-padding">
+            <header class="pageheader bgfff bottomborder_ccc">
+                <a href="#!" class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 pageheadertitle">Add Goverment ID</div>
+            </header>
+            <div class="row forstickybottom">
+                <div class="padding10px mt10px">
+                    <div class="mb20px col s12">
+                        <div>Select Country</div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px GovId_CountryListHtml">Select</div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element mt5" title="" id="GovId_CountryList" ng-model="country_id" ng-change="GetGovernment_IDs(country_id);">
+                                @*<option value="0" selected>Select Country</option>*@
+                                <option ng-repeat="x in CountryList" value="{{x.country_id}}">{{x.CountryName}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb20px col s12">
+                        <div>Select an ID</div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px Government_IDsHtml">Select</div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element Government_IDs mt5" title="" id="DocumentType_ID">
+                                <option value="0" selected>Select an ID</option>
+                                <option ng-repeat="x in GovnTypeList" distid="{{x.government_id}}" value="{{x.government_id}}">{{x.government_id_description +'('+x.shortdescription+')'}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb20px col s12">
+                        <div class="f13px" for="description">ID</div>
+                        <div class="d-block bottomborder_ccc">
+                            <input type="text" id="ID_Number" class="mb0-im border_none" required>
+                        </div>
+                    </div>
+                    <div class="mb20px col s12">
+                        <div class="f13px" for="description">Issued</div>
+                        <div class="d-block bottomborder_ccc">
+                            <input type="text" id="ID_Issue_Date" required="" class="datepicker mb0-im border_none">
+                        </div>
+                    </div>
+                    <div class="mb20px col s12">
+                        <div class="f13px" for="description">Valid</div>
+                        <div class="d-block bottomborder_ccc">
+                            <input type="text" id="ID_Validity_Date" class="datepicker mb0-im border_none" required="">
+                        </div>
+                    </div>
+
+                    <div class="mb20px col s12 paddingno">
+                        <div class="d-flex alignv bold f15px mb5px m0_lastele row">
+                            <div class="col s6 fg1 center-align border1pxright_ccc paddinglr10px">
+                                <div class="fg1 f13px">Front Image</div><div class="d-flex fileuploadbtn alignv bold f14px mt10px">
+                                    <div class="relative mauto box100px w100-im">
+                                        <img src="../workplace_resfile/images/icons/picture.png" id="GovDocImagePath" class="vam coversize wh100">
+                                        <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                                    </div>
+
+                                    <input type="file" class="UploadGovernmentDocFile" ViewType="Edit" ImagePathId="GovDocImagePath" FeedID="0" ObjectID="0" id="GovDocImage" accept="image/*">
+                                </div>
+
+                            </div><div class="col s6 fg1 center-align paddinglr10px">
+                                <div class="fg1 f13px">Backside Image</div><div class="d-flex fileuploadbtn alignv bold f14px mt10px">
+                                    <div class="relative mauto box100px w100-im">
+                                        <img src="../workplace_resfile/images/icons/picture.png" id="GovDocBacksideImagePath" class="vam coversize wh100">
+                                        <i class="border1pxccc right0 top blue-text brds5px padding5px f14px wh100 d-flex alignv absolute"><i class="material-icons-outlined mauto">add</i></i>
+                                    </div>
+
+                                    <input type="file" class="UploadGovernmentDocFile" ViewType="Edit" ImagePathId="GovDocBacksideImagePath" FeedID="0" ObjectID="0" id="GovDocBacksideImage" accept="image/*">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            @*<div class="row forstickybottom hide">
+                    <div class="col s12 input-field">
+                        <input type="text" id="description" required="">
+                        <label for="description">Document Description</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <div>Select Document Type</div>
+                        <div class="select-in-box">
+                            <a href="#!" class="select-in-trigger grey-text waves-effect waves-light paddingtb10px bottomborder_ccc d-flex alignv left-align">
+                                <div class="select-in-data black-text fg1 f14px">Select</div>
+                                <span class="material-icons-outlined f18px black-text ml5px">expand_more</span>
+                            </a>
+                            <select class="wrap-in-element Government_IDs mt5" title="" id="DocumentType_ID">
+                                <option ng-repeat="x in GovnTypeList" distid="{{x.doc_id}}" value="{{x.doc_id}}">{{x.doc_description}}</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="ID_Issue_Date" required="" class="datepicker">
+                        <label for="ID_Issue_Date">ID Issue Date</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="ID_Validity_Date" class="datepicker" required="">
+                        <label for="ID_Validity_Date">ID Validity Date</label>
+                    </div>
+                    <div class="col s12 input-field">
+                        <input type="text" id="ID_Number" required>
+                        <label for="ID_Number">Document Number</label>
+                    </div>
+                    <div class="file-field input-field col s12 d-flex alignv whitespace_nowrap">
+                        <div class="blue white-text padding10px brds2px">
+                            <span>Upload Image Front Side </span>
+                            <input type="file" accept="image/*" id="GovDocImage">
+                        </div>
+                        <div class="file-path-wrapper">
+                            <input class="file-path validate" type="text" placeholder="Upload Image">
+                        </div>
+                    </div>
+                </div>*@
+            <div class="col s12 center-align stickybottom">
+                <a href="#!" class="btn wave-effect blue  d-block SaveGovermentDocument" ng-click="SaveGovermentDocument();">Save</a>
+            </div>
+        </div>
+    </div>
+</div>

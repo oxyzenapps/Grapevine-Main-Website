@@ -1,0 +1,38 @@
+﻿@using oxyzenapp.Models
+@model List<Contact>
+@{
+    
+}
+@if (Model != null)
+{
+    foreach (var s in @Model)
+    {
+        <div class="row" style="margin-bottom:2px;">
+            <div class="col grid-example s7 m7" style="padding: 0px 0px 0px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                <span>
+                    <a href="#modal1" onclick="setid('@s.LeadId',this);" data-id="@s.LeadId"> <img style="top: 4px; position: relative;" src="@s.image" /></a>
+                    <span style="color:#08419a; margin-left: 0px;"><a style="color:#08419a;" href="../web/leadsexpansion?LeadThreadID=@s.LeadId&applicant_id=@s.applicant_id"> @s.name</a></span>
+                    (@s.Associate_name)
+                </span>
+            </div>
+            <div class="col grid-example s5 m5 " style="text-align: right; padding-right: 14px;padding: 7px 12px 0px 0px;">
+
+                <div class="fixed-action-btn horizontal click-to-toggle">
+                    <a class="" href="tel:@s.mobile">
+                        @s.mobile
+                    </a>
+                    <ul>
+                        <li><a class="" href="tel:@s.mobile"><img src="~/images/call.png" /></a></li>
+                        <li><a class=""><img src="~/images/message.png" /></a></li>
+                        <li><a class=""><img src="~/images/mail.png" /></a></li>
+                        <li><a class=""><img src="~/images/whatsapp.png" /></a></li>
+                        <li><a class=""><img src="~/images/audio.png" /></a></li>
+                        <li><a class=""><img src="~/images/video.png" /></a></li>
+                        <li><a class=""><img src="~/images/skype.png" /></a></li>
+                        <li><a class=""><img src="~/images/hangout.png" /></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+}

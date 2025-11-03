@@ -1,0 +1,137 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+<!DOCTYPE html>
+
+    @foreach (var order in Model.OrderHeader)
+    {
+   
+            <div class="green white-text d-flex alignv stickytop   text-lighten-1 bold" dompx_value="20,20" dompx_prop="padding,margin-bottom">
+                <div class="fg1">
+                    <div class="f1p2em"> Order Placed</div>
+                    <div class="fz_inherit green-text text-lighten-5">Successfull</div>
+
+                </div>
+                <i class="material-icons   border1pxinherit point-flex  circle  green-text text-lighten-5  scalezero_ani" dompx_value="8,8,10" dompx_prop="height,width,font-size">check</i>
+            </div>
+            <div class="row mb0-im">
+                <div class="col s12">
+                    <section class="border1pxccc brds5px white" dompx_prop="font-size,margin-bottom" dompx_value="25,20">
+
+                        <div class="padding10px fz_inherit borderbottom1pxed">
+                            <div class="bold c_black f1p2em">How was everything ?</div>
+
+                        </div>
+                        <div class="padding10px fz_inherit">
+                            <span class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <i class="fa fa-star-o cr_default fa-2x"></i>
+                                <i class="fa fa-star yellow-text cr_active fa-2x"></i>
+                            </span>
+                            <span class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <i class="fa fa-star-o cr_default fa-2x"></i>
+                                <i class="fa fa-star yellow-text cr_active fa-2x"></i>
+                            </span>
+                            <span class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <i class="fa fa-star-o cr_default fa-2x"></i>
+                                <i class="fa fa-star yellow-text cr_active fa-2x"></i>
+                            </span>
+                            <span class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <i class="fa fa-star-o cr_default fa-2x"></i>
+                                <i class="fa fa-star yellow-text cr_active fa-2x"></i>
+                            </span>
+                            <span class="cr_toggle">
+                                <input type="checkbox" class="cr_input">
+                                <i class="fa fa-star-o cr_default fa-2x"></i>
+                                <i class="fa fa-star yellow-text cr_active fa-2x"></i>
+                            </span>
+                        </div>
+
+                    </section>
+                    <section class="border1pxccc brds5px white" dompx_prop="font-size,margin-bottom" dompx_value="25,20">
+
+                        <div class="padding10px fz_inherit borderbottom1pxed">
+                            <div class="bold c_black f1p2em">Payment Detail</div>
+                        </div>
+                        <div class="padding10px fz_inherit">
+                            <div class="d-flex alignv">
+                                <div class="fg1 c_light_black">Order Status:</div>  <div class="ml4px light-green-text accent-3 bold"> @order.OrderStatus </div>
+                            </div>
+                            <div class="d-flex alignv bold_ex" dompx_prop="font-size" dompx_value="23">
+                                <div class="fg1  c_black fz_inherit">Order Amount:</div>  <div class="ml4px red-text darken-5">@order.Currency_Prefix  @order.Total</div>
+                            </div>
+                            <div class="d-flex alignv">
+                                <div class="fg1 c_light_black">You save:</div>  <div class="ml4px light-green-text accent-3 bold">@order.Currency_Prefix  @order.Discount</div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="border1pxccc brds5px white" dompx_prop="font-size,margin-bottom" dompx_value="25,20">
+                        <div class="padding10px fz_inherit borderbottom1pxed">
+                            <div class="bold c_black f1p2em">Shipment Detail</div>
+                        </div>
+                        <div class="paddinglr10px">
+                            <div class="d-flex alignv paddingtb10px borderbottom1pxed fz_inherit">
+                                <i class="material-icons mw35 mr8px f1p2em c_light_black ">place</i>
+                                <div class="fg1 c_light_black">@Model.StringAddress</div>
+                            </div>
+                            <a href="#!" class="d-flex-im waves-effect waves-light-white c_light_black aligntop paddingtb10px">
+                                <i class="material-icons mw35 mr8px mt5 f1p2em c_light_black ">local_shipping</i>
+                                <div class="fg1 c_black bold">
+                                    <div class="c_light_black fz_inherit">shipment 1: Express</div>
+                                    <div class="fg1"> @order.DeliveryDate  @order.FromTime - @order.ToTime </div>
+                                    <span class="c_light_black">@order.ItemCount  item</span>
+                                </div>
+                                <i class="material-icons right-align alignv_s">chevron_right</i>
+                            </a>
+                        </div>
+                    </section>
+                    <section class="border1pxccc brds5px white" dompx_prop="font-size,margin-bottom" dompx_value="25,20">
+                        <div class="padding10px fz_inherit borderbottom1pxed">
+                            <div class="bold c_black f1p2em">More With This Order</div>
+                        </div>
+                        <div class="paddinglr10px">
+                            <div class="d-flex alignv paddingtb10px borderbottom1pxed fz_inherit">
+                                <i class="material-icons mw35 mr8px f1p2em c_light_black ">local_offer</i>
+                                <div class="fg1 c_light_black d-flex alignv"><a href="#!" class="waves-effect mw50per light-green-text accent-3 mr8px bold">Apply voucher</a><span class="mr8px fz_inherit"> | </span> <a href="#!" class="bold c_light_black waves-effect accent-2 mr8px">Forgot voucher</a></div>
+                            </div>
+                            <div class="d-flex alignv paddingtb10px borderbottom1pxed fz_inherit">
+                                <i class="material-icons mw35 mr8px f1p2em c_light_black ">help</i>
+                                <div class="fg1 c_light_black d-flex alignv"><a href="#!" class="waves-effect mw50per light-green-text accent-3 mr8px bold">Support voucher</a><span class="mr8px fz_inherit"> | </span> <a href="#!" class="bold  c_light_black waves-effect accent-2 mr8px">Need Help ?</a></div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="white border1pxccc checkershombox brds5px " dompx_prop="font-size,margin-bottom" dompx_value="25,20">
+                        <div class="borderbottom1pxed   padding10px    alignv padding10px    c_light_black fz_inherit">
+                            <div class="switch">
+
+                                <label class="fz_inherit c_black bold d-flex alignv">
+                                    <i class="material-icons mw35 mr8px f1p2em c_light_black ">notifications</i>
+                                    <span class="fg1 f1p2em"> Suscribe</span>
+                                    <input type="checkbox" oncheckedshow="suscribe">
+                                    <span class="lever mzero"></span>
+
+                                </label>
+                            </div>
+                        </div>
+                        <div class="padding10px fz_inherit suscribe d-none">
+                            <div class="bold fz_inherit c_light_black">Enter Email Address</div>
+                            <input type="text" class="shadow_none   bold" dompx_prop="height,font-size" dompx_value="6.5,20" placeholder="example@mail.com">
+
+                        </div>
+
+
+                    </section>
+                    <section class="center-align stickybottom" dompx_prop="font-size,margin-bottom,padding" dompx_value="25,20,20">
+                        <a href="#!" class="modal-close bold orange btn-small fz_inherit  darken-5 waves-effect CloseAllModel">Continue Shopping</a>
+                    </section>
+                </div>
+            </div>
+
+    }
+
+

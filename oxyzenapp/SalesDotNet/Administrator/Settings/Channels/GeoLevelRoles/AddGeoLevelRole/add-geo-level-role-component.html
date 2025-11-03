@@ -1,0 +1,55 @@
+﻿<div class="h100per paddingtb10px white" ng-controller="addGeoLevelRoleCtrl">
+  <div class="row padding10px">
+      <div class="col s12 offset-l4 col l4">
+          <form name="addGeoLevelFormGroup" novalidate>
+              <div class="mb20px">
+                  <div class="select-in-box">
+                      <label class="select-in-box-label">Designation</label>
+                      <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                          <div class="fg1 select-in-data black-text">Select option </div>
+                          <i class="material-icons blue-text select-in-box-arrow  " ng-class="{'fa-spin':loader.companyDesignation}">{{loader.companyDesignation ? 'rotate_right':'expand_more'}}</i>
+                      </a>
+                      <select title="Designation" add-invalid-class class="wrap-in-element" ng-model="geoLevelRoleForm.DesignationID" id="Designation" required>
+                          <option class="hide" value="" disabled></option>
+                          <option ng-selected="geoLevelRoleForm.DesignationID == x.CompanyDesignationID" ng-repeat="x in companyDesignationList" value="{{x.CompanyDesignationID}}">{{x.Designations}}</option>
+
+                      </select>
+                  </div>
+                  <div class="select-in-box">
+                      <label class="select-in-box-label">Role</label>
+                      <a class="select-in-trigger select-in-box-area  padding5pxtb fc_inherit mb10px   borderbottom1pxinherit grey-text text-darken-1 d-flex  ">
+                          <div class="fg1 select-in-data black-text">Select option </div>
+                          <i class="material-icons blue-text select-in-box-arrow " ng-class="{'fa-spin':loader.companyRole}">{{loader.companyDesignation ? 'rotate_right':'expand_more'}}</i>
+                      </a>
+                      <select title="Role" class="wrap-in-element" add-invalid-class  ng-model="geoLevelRoleForm.RoleID" id="Role" required>
+                          <option class="hide" value="" disabled></option>
+                          <option ng-selected="geoLevelRoleForm.RoleID == x.CompanyDesignationID" ng-repeat="x in companyRoleList" value="{{x.roleid}}">{{x.roledescription}}</option>
+
+                      </select>
+                  </div>
+                  <div class="d-flex alignv padding10px border1pxccc brds5px mb10px">
+                      <div class="fg1">
+                          Multiple Resources
+                      </div>
+                      <div class="switch">
+                          <label>
+
+                              <input ng-model="geoLevelRoleForm.MultipleResources" ng-true-value="1" ng-false-value="0" type="checkbox">
+                              <span class="lever mzero"></span>
+
+                          </label>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="  right-align">
+                  <button class="btn waves-effect {{edit ? 'orange':'green'}}     " ng-click="saveGeoLevelRole()">{{edit ? 'Update':'Save'}}  </button>
+                  <button class="btn waves-effect  red    " ng-click="GoBackActivity()">Cancel</button>
+              </div>
+          </form>
+      </div>
+
+  </div>
+  
+
+</div>

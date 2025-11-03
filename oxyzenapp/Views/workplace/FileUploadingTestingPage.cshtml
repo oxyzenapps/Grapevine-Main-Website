@@ -1,0 +1,140 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Iframe</title>
+
+    @*<link rel="stylesheet" href="/Content/Styles/style_main.css" />*@
+    <script src="~/Scripts/jquery-1.8.2.min.js"></script>
+    
+    <script src="~/Scripts/jquery.signalR-2.4.1.js"></script>
+    <script src="/signalr/hubs"></script>
+    @*<script src="~/Scripts/App/Hubs.js"></script>*@
+    <script src="~/Scripts/App/UI.js"></script>
+    
+
+    <style type="text/css">
+        body {
+            background-color: #efefef;
+        }
+    </style>
+    <script type="text/javascript">
+
+    var m_uploadHub;
+
+    var m_pctComplete;
+
+    $(function () {
+
+        m_uploadHub = $.connection.uploadHub;
+
+        // Test for call from client to server
+
+        $("#uploadTestBtn").click(function () {
+
+            m_uploadHub.server.uploadHubTest();
+        });
+
+        // Define functions to facilitate push from
+        // the server.
+
+        $.extend(m_uploadHub.client, {
+
+            updateProgress: function (pct) {
+
+                m_pctComplete = pct;
+
+                $("#progressBarContainer").show();
+                $("#progressBar").css('width', (pct + 2) + '%'); // Add two to ensure bar filled at 100%
+            },
+            updateStatus: function (status) {
+
+                $("#status").html(status);
+            },
+            complete: function () {
+
+                var iframe = iframeRef(document.getElementById('uploadFormIframe'));
+
+                var waitMessageContainer = iframe.getElementById('waitMessageContainer');
+                var uploadFormContainer = iframe.getElementById('uploadFormContainer');
+
+                $(waitMessageContainer).hide();
+                $(uploadFormContainer).show();
+
+                $("#progressBarContainer").hide();
+            }
+        });
+
+        try {
+
+            $.connection.hub.start().done(function () {
+
+                // Load the iframe with a connection id that
+                // server side logic can use to reference this
+                // signalR client context
+
+                $('#uploadFormIframe').attr('src', '/Upload/UploadFormIframe?srConnId=' + $.connection.hub.id);
+            });
+        }
+        catch (e) {
+
+            alert('SignalR hub start fail: ' + e);
+        }
+    });
+
+    function iframeRef(iframe) {
+
+        return iframe.contentWindow ? iframe.contentWindow.document : iframe.contentDocument;
+    }
+
+    </script>
+</head>
+<body>
+    <div id="uploadFormContainer">
+
+        <form id="fileUploadForm" method="post" enctype="multipart/form-data" action="@(Request["srConnId"]).upl">
+
+            <input id="uploadFile" name="uploadFile" value="" size="70" type="file" class="fileUpload" />
+
+            <input type="hidden" id="signalRConnectionId" name="signalRConnectionId" value="@Request["srConnId"]" />
+
+            <input type="hidden" id="dummyParam" name="dummyParam" value="Dummy param value" />
+
+            <div id="uploadBtnContainer">
+                <button id="uploadFileBtn" type="submit" onclick="disableUploadForm();">Upload File</button>
+            </div>
+        </form>
+
+    </div>
+    <div id="waitMessageContainer" style="display: none;">
+
+        <span>Uploading...</span>
+    </div>
+    <div id="progressBarContainer">
+        <div id="progressBar"></div>
+    </div>
+
+    <div id="status"></div>
+    <script type="text/javascript">
+
+        function disableUploadForm() {
+
+            $('#waitMessageContainer').show();
+            $('#uploadFormContainer').hide();
+
+            return true;
+        }
+
+
+
+    $(document).ready(function () {
+
+        $('#progressBarContainer').css('width', $('#uploadFormIframe').innerWidth());
+    });
+
+    </script>
+
+</body>
+</html>

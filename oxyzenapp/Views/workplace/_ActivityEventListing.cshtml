@@ -1,0 +1,114 @@
+﻿<!--<div class="col s12 m3 mb15px" ng-repeat="x in GetAllActivities">
+    <div class="brds5px overflow_hidden z-depth-1">-->
+@*zoomer*@
+<!--<div class="waves-effect waves-light modal-trigger w100 SelectEventFeed" zm="zoomer" Feedid="{{x.FeedID}}" Activityid="{{x.ActivityID}}" feedchannelid="{{x.FeedChannelID}}" Activitytypeid="{{x.ActivityTypeID}}">
+            <img ng-src="{{x.ActivityImagePath}}" class="w100 vam coversize" dompx_value="2" dompx_prop="height" style="max-height: 300px;min-height:300px;">
+            <div class="padding10px h130px-im">
+                <div class="grey-text f14px bold">{{x.EventDateTime}}</div>
+                <div class="red-text f14px bold w100-im">{{x.ActivityDetails}}</div>
+                <div class="black-text f17px bold_ex">{{x.ActivityDescription}}</div>
+                <div class="grey-text text-darken-1 f14px">{{x.ActivityQuestion}}</div>
+                <div class="grey-text f14px bold">
+                    <span ng-if="x.Option1Text==''">0 Interested</span><span ng-if="x.Option1Text !=''">{{x.Option1Text}}</span> <span class="withdot_before" ng-if="x.Option2Text==''">0 Going</span> <span ng-if="x.Option2Text !=''">{{x.Option2Text}}</span>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="d-flex padding10px">
+
+            <a class="modal-trigger fg1" href="#!">
+                <div class="cr_toggle fg1 modal-trigger" ng-repeat="y in x._PollOptions" ng-if="x.IsPastEvent=='0' && y.OptionText=='Interested'" data-target="yourresponse_discoverevent" zms="">
+                    <input type="checkbox" checked="checked" class="cr_input PollOptionCheckGroup interestedbtn1" ng-click="getData()"
+                           ng-if="y.MyResponse=='1'" activityid="{{y.ActivityID}}"
+                           feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" OptionText="Interested"
+                           addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+                    <input type="checkbox" class="cr_input PollOptionCheckGroup interestedbtn1"
+                           ng-if="y.MyResponse!=='1'" activityid="{{y.ActivityID}}" OptionText="Interested"
+                           feedchannelid="{{y.FeedChannelID}}" feedid="{{x.FeedID}}" addedbyfeedchannelid="{{y.AddedbyFeedChannelID}}" optionid="{{y.OptionID}}" activitytypeid="{{x.ActivityTypeID}}">
+
+                    <div class="cr_default padding8px  grey  lighten-2  f17px center-align bold brds5px black-text"> <i class="fa fa-star mr5px"></i> <span> Interested </span></div>
+                    <div class="cr_active padding8px f17px center-align bold brds5px feel blue-text selected_response"> <i class="fa fa-star mr8px"></i><span> Interested </span><i class="fa fa-caret-down mr8px blue-text"></i></div>
+                </div>
+            </a>
+            <a href="#!" class="point-flex padding8px mw45px grey d-flex alignv waves-effect lighten-2 f17px center-align bold brds5px black-text ml5px ShareUrl" Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{x.FeedChannelID}}&FeedID={{x.FeedID}}&ActivityTypeID={{x.ActivityTypeID}}&ActivityID={{x.ActivityID}}&PageFrom="> <i class="fa fa-share mauto"></i></a>
+        </div>
+    </div>
+</div>-->
+
+
+<div class="col s12 m3 mb15px" ng-repeat="x in GetAllActivities">
+    <div class="brds5px overflow_hidden z-depth-1">
+
+        <!-- Full page open -->
+        <a class="w100 d-block waves-effect waves-light"
+           ng-href="/workplace/EventSinglePage?FeedChannelID={{x.FeedChannelID}}&FeedID={{x.FeedID}}&ActivityTypeID={{x.ActivityTypeID}}&ActivityID={{x.ActivityID}}&PageFrom=direct"
+           style="display:block;cursor:pointer;text-decoration:none;">
+            <img ng-src="{{x.ActivityImagePath}}" class="w100 vam coversize" style="max-height:300px;min-height:300px;">
+            <div class="padding10px h130px-im">
+                <div class="grey-text f14px bold">{{x.EventDateTime}}</div>
+                <div class="red-text f14px bold w100-im">{{x.ActivityDetails}}</div>
+                <div class="black-text f17px bold_ex">{{x.ActivityDescription}}</div>
+                <div class="grey-text text-darken-1 f14px">{{x.ActivityQuestion}}</div>
+                <div class="grey-text f14px bold">
+                    <span ng-if="x.Option1Text==''">0 Interested</span>
+                    <span ng-if="x.Option1Text!=''">{{x.Option1Text}}</span>
+                    <span class="withdot_before" ng-if="x.Option2Text==''">0 Going</span>
+                    <span ng-if="x.Option2Text!=''">{{x.Option2Text}}</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="d-flex padding10px">
+            <a class="modal-trigger fg1" href="#!"><!-- Interested control --></a>
+            <a href="#!"
+               class="point-flex padding8px mw45px grey d-flex alignv waves-effect lighten-2
+                f17px center-align bold brds5px black-text ml5px ShareUrl"
+               Url="https://www.grapevine.work/workplace/EventSinglePage?FeedChannelID={{x.FeedChannelID}}&FeedID={{x.FeedID}}&ActivityTypeID={{x.ActivityTypeID}}&ActivityID={{x.ActivityID}}&PageFrom=">
+                <i class="fa fa-share mauto"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Example back arrow -->
+<a id="backBtn" href="#" class="BackIFrameActivity">
+    <i class="fa fa-arrow-left"></i>
+</a>
+
+<script>
+    (function () {
+        // read query param (we pass PageFrom=direct now)
+        function qs(k) {
+            var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search);
+            return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+        }
+
+        var from = qs('PageFrom') || 'direct';
+        var btn = document.querySelector('#backBtn, .BackIFrameActivity, .goback');
+
+        if (!btn) return;
+
+        btn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+
+            if (from === 'iframe') {
+                // legacy support: if this page ever runs inside a modal/overlay
+                try { parent.$('#gravine_browser').modal('close'); } catch (_) { }
+                try { parent.postMessage({ type: 'closeEventOverlay' }, '*'); } catch (_) { }
+                return;
+            }
+
+            // full-page open (current case)
+            if (history.length > 1) {
+                history.back();                 // go back in same tab
+            } else if (document.referrer) {
+                location.replace(document.referrer); // fallback to referrer if no history
+            } else {
+                location.replace('/Grapevine/ActivityPage.html'); // final fallback
+            }
+        });
+    })();
+</script>

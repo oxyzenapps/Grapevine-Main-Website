@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null;
+}
+
+@using OxyzenHomes.Models;
+@model ShpingPages
+@Html.Partial("_GrapeVineShopHeader")
+  
+<ul id="ecommerce-menu" class="sidenav edge_right EcommerceSidebar"></ul>
+<style>
+    row .minorseprator {
+        display: flex;
+        align-content: center;
+    }
+
+    .minorseprator {
+        border-bottom: 1px solid #ccc;
+    }
+</style>
+
+
+<div class="row">
+    <div class="col s12">
+        <div class="row minorseprator">
+            <div class="col s3 "> </div>
+            <div class="col s3"> </div>
+            <div class="col s3 text-center">Amount </div>
+            <div class="col s3 text-center">Balance</div>
+        </div>
+    </div>
+    @foreach (var payments in Model.PaymentsList)
+    {
+        <div class="col s12">
+            <div class="row minorseprator">
+                <div class="col s2 text-left">@payments.FormatTransactionDateTime <div class="year"> </div></div>
+                <div class="col s4 text-center"><p style="margin:0px;" class="VaultCaption">@payments.TransactionType</p><a class="navalink printvaultbill">@payments.TransactionDocumentVID</a></div>
+                <div class="col s3 text-right">@payments.Currency @payments.amount</div>
+                <div class="col s3 text-right">@payments.Currency @payments.Balance</div>
+            </div>
+        </div>
+    }
+</div>
+
+

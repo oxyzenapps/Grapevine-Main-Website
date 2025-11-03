@@ -1,0 +1,127 @@
+﻿ @using OxyzenHomes.Models;
+@model Feed_Channel_List
+
+
+
+
+<a class="d-flex gotofeedsgroup alignv paddding5px12px linkactive borderbottom1pxed W100" ng-repeat="x in SearchFriends._Feed_Channel_List" feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}"  ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}">
+    <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle coversize border1pxf1">
+    <div class="fg1 ml10px">
+        <div class="f15px  c_black bold"> {{x.FeedChannelTitle.trim()}}</div>
+        <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Work Team'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+        <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Group'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+        <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='People'">
+            <img src="~/workplace_resfile/images/DoubleCheck_blue.png" height="7" class="vam" /> <span>{{x.FeedText}}</span>
+            @*, Channel ID:<span>{{x.FeedChannel_ID}}</span>*@
+        </div>
+        
+    </div>
+    <div class="right-align">
+        <div class="f13px c_light_black">{{x.LastSeen}}</div>
+
+        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount>=100">99+</div>
+        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount<100 && x.UnreadFeedCount !=0 ">{{x.UnreadFeedCount}}</div>
+    </div>
+    
+
+
+</a>
+
+
+
+
+
+
+
+
+
+@*@if (Model._Feed_Channel_List.Count > 0)
+{
+    for (int i = 0; i < Model._Feed_Channel_List.Count; i++)
+    {
+        if (Model._Feed_Channel_List[i].FeedChannelParticipantTypeDescription == "Work Team")
+        {
+            <a class="d-flex gotofeedsgroup alignv paddding5px12px linkactive borderbottom1pxed W100" ParticipantTypeID="9" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0,1)" height="60" width="60" class="circle coversize border1pxf1">
+                <div class="fg1 ml10px">
+                    <div class="f15px  c_black bold"> @Model._Feed_Channel_List[i].FeedChannelTitle</div>
+                    <div class="f13px  c_light_black"> WorkteamID: <span>@Model._Feed_Channel_List[i].WorkTeamID</span>, Channel ID:<span>@Model._Feed_Channel_List[i].FeedChannel_ID</span></div>
+                </div>
+                @if (Model._Feed_Channel_List[i].UnreadFeedCount > 100)
+                {
+                    <div class="right-align">
+                        <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                        
+                        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">99+</div>
+                        </div>
+                        }
+                        else if(Model._Feed_Channel_List[i].UnreadFeedCount!=0)
+                        {
+                        <div class="right-align">
+                            <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                            
+                            <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">@Model._Feed_Channel_List[i].UnreadFeedCount</div>
+                        </div>
+                        }
+
+
+</a>
+        }
+        else if (Model._Feed_Channel_List[i].FeedChannelParticipantTypeDescription == "Group")
+        {
+            <a class="d-flex gotofeedsgroup alignv paddding5px12px linkactive borderbottom1pxed W100" ParticipantTypeID="7" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0,1)" height="60" width="60" class="circle coversize border1pxf1">
+                <div class="fg1 ml10px">
+                    <div class="f15px  c_black bold"> @Model._Feed_Channel_List[i].FeedChannelTitle</div>
+                    <div class="f13px  c_light_black"> WorkteamID: <span>@Model._Feed_Channel_List[i].WorkTeamID</span>, Channel ID:<span>@Model._Feed_Channel_List[i].FeedChannel_ID</span></div>
+                </div>
+                @if (Model._Feed_Channel_List[i].UnreadFeedCount > 100)
+                {
+                    <div class="right-align">
+                        <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">99+</div>
+                        </div>
+                }
+                else if (Model._Feed_Channel_List[i].UnreadFeedCount != 0)
+                {
+                    <div class="right-align">
+                        <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">@Model._Feed_Channel_List[i].UnreadFeedCount</div>
+                        </div>
+                        }
+
+
+</a>
+        }
+        else if (Model._Feed_Channel_List[i].FeedChannelParticipantTypeDescription == "People")
+        {
+            <a href="#teammessages" class="modal-trigger d-flex setUserMessageBox alignv paddding5px12px linkactive borderbottom1pxed W100" feedchannellogo="@Model._Feed_Channel_List[i].FeedChannelLogo" feedchanneltitle="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim()" feedchannelgroupid="@Model._Feed_Channel_List[i].FeedChannelParticipantGroupID" FeedChannelID="@Model._Feed_Channel_List[i].FeedChannel_ID">
+                <img src="@Model._Feed_Channel_List[i].FeedChannelLogo" alt_firstleter="@Model._Feed_Channel_List[i].FeedChannelTitle.Trim().Substring(0,1)" height="65" width="65" class="circle coversize mw65px border1pxf1">
+                <div class="fg1 ml10px">
+                    <div class="f15px ml10px c_black"> @Model._Feed_Channel_List[i].FeedChannelTitle</div>
+                    <div class="f13px  c_light_black"> 
+                        <img src="~/workplace_resfile/images/DoubleCheck_blue.png"  height="7" class="vam"/> <span>@Model._Feed_Channel_List[i].FeedText</span>, Channel ID:<span>@Model._Feed_Channel_List[i].FeedChannel_ID</span></div>
+                </div>
+                @if (Model._Feed_Channel_List[i].UnreadFeedCount > 100)
+                {
+                    <div class="right-align">
+                        <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">99+</div>
+                        </div>
+                }
+                else
+                {
+                    <div class="right-align">
+                        <div class="f13px c_light_black">@Model._Feed_Channel_List[i].LastSeen</div>
+                        <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto">@Model._Feed_Channel_List[i].UnreadFeedCount</div>
+                        </div>
+                        }
+</a>
+        }
+
+
+
+
+    }
+
+}*@

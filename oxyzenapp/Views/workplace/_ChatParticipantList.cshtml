@@ -1,0 +1,18 @@
+﻿<div>
+    <div class="col s12 no-padding padding12px_a linkactive_all">
+
+        <a ng-repeat="x in ChatParticipantList._Feed_Channel_List" FeedChannelLogo="{{x.FeedChannelLogo}}" PageNo="{{x.PageNo}}"
+           participanttypeid="{{x.FeedChannelParticiapntTypeID}}" FeedChannelGroupID="{{x.FeedChannelParticipantGroupID}}"
+           FeedChannelID="{{x.FeedChannel_ID}}" FeedChannelTitle="{{x.FeedChannelTitle}}" class="c_black d-flex alignv modal-trigger gotofeedsgroup">
+            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle actualsize border1pxf1">
+            <div class="fg1 ml10px">
+                <div class="f15px  c_black bold"> {{x.FeedChannelTitle}}</div>
+            </div>
+            <div class="mlr4px">{{x.FeedChannelParticipantTypeDescription}}</div>
+            <div ng-if="x.UnreadFeedCount>100" class="shadow_25black circularbadges smbadges badge bgwa_green c_white">99+</div>
+            <div ng-if="x.UnreadFeedCount<=100 && x.UnreadFeedCount!=0" class="shadow_25black circularbadges smbadges badge bgwa_green c_white">{{x.UnreadFeedCount}}</div>
+        </a>
+
+
+    </div>
+</div>

@@ -1,0 +1,152 @@
+﻿
+@using oxyzenapp.Models
+@model Adddispalyimagebanner
+
+
+
+    <div class="col s12 wl-modal__col" style="padding: 15px 0px 10px 15px;">
+        <div class="panel-header panel-light">
+            <div class="va-container va-container-h va-container-v">
+                <div class="va-middle">
+                    <div class="row" style="margin-bottom:10px;">
+                        <div class="col-lg-12">
+                            <div class="pull-left h3" style="color: #08419a; padding-left: 15px;">Save to Wish List</div>
+                            <a id="closewhislist" onclick="$('#wishlistmodel').hide();" class="modal-close wl-modal__modal-close">X</a>
+                        </div>
+                    </div>
+                    <hr>
+                </div>
+            </div>
+        </div>
+        <div class="wl-modal-wishlists" style="overflow-y:scroll;height: 170px;">
+            <div id="wishlistModel" class="panel-body panel-body-scroll wl-modal-wishlists__body wl-modal-wishlists__body--scroll wishlistModellists">
+                @foreach (var item in Model._Show_Wishlists)
+                {
+                    <div class="clickable text-gray savewishlist" id="savewishlist" data-idwishname="@item.WishlistName" data-idwish="@item.WishlistNameID" data-id="@item.WishlistID">
+                        <div class="va-container va-container-v va-container-h" style="line-height:35px; font-size:13.1px;">
+                            <div class="va-middle text-left text-lead col s5">
+                                <span> </span>
+                                <span id="@item.WishlistNameID">@item.WishlistName</span>
+                                <span> </span>
+                            </div>
+                            <div class="va-middle col s4">
+                                <div class="wl-modal-wishlist-row__message text-right">
+                                    <span style="color:ivory">Removed</span>
+                                </div>
+                            </div>
+                            <div class="va-middle text-right wl-modal-wishlist-row__heart-wrapper col s3" style="text-align:center">
+                                <div class="wl-modal-wishlist-row__icons">
+                                    @if (item.WishlistID!="")
+                                    {
+                                        <i class="fa fa-heart" aria-hidden="true"></i>
+                                    }
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @*<div class="clickable text-gray savewishlist" id="savewishlist" data-idwishname="WishList-2" data-idwish="1040" data-id="2670">
+                        <div class="va-container va-container-v va-container-h" style="line-height:35px; font-size:13.1px;">
+                            <div class="va-middle text-left text-lead col s5">
+                                <span> </span>
+                                <span id="2670">WishList-2</span>
+                                <span> </span>
+                            </div>
+                            <div class="va-middle col s4">
+                                <div class="wl-modal-wishlist-row__message text-right">
+                                    <span>Removed</span>
+                                </div>
+                            </div>
+                            <div class="va-middle text-right wl-modal-wishlist-row__heart-wrapper col s3" style="text-align:center">
+                                <div class="wl-modal-wishlist-row__icons"><i class="fa fa-heart" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="clickable text-gray savewishlist" id="savewishlist" data-idwishname="WishList-2" data-idwish="1040" data-id="2670">
+                        <div class="va-container va-container-v va-container-h" style="line-height:35px; font-size:13.1px;">
+                            <div class="va-middle text-left text-lead col s5">
+                                <span> </span>
+                                <span id="2670">WishList-2</span>
+                                <span> </span>
+                            </div>
+                            <div class="va-middle col s4">
+                                <div class="wl-modal-wishlist-row__message text-right">
+                                    <span>Removed</span>
+                                </div>
+                            </div>
+                            <div class="va-middle text-right wl-modal-wishlist-row__heart-wrapper col s3" style="text-align:center">
+                                <div class="wl-modal-wishlist-row__icons"><i class="fa fa-heart" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="clickable text-gray savewishlist" id="savewishlist" data-idwishname="WishList-2" data-idwish="1040" data-id="2670">
+                        <div class="va-container va-container-v va-container-h" style="line-height:35px; font-size:13.1px;">
+                            <div class="va-middle text-left text-lead col s5">
+                                <span> </span>
+                                <span id="2670">WishList-2</span>
+                                <span> </span>
+                            </div>
+                            <div class="va-middle col s4">
+                                <div class="wl-modal-wishlist-row__message text-right">
+                                    <span>Removed</span>
+                                </div>
+                            </div>
+                            <div class="va-middle text-right wl-modal-wishlist-row__heart-wrapper col s3" style="text-align:center">
+                                <div class="wl-modal-wishlist-row__icons"><i class="fa fa-heart" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="clickable text-gray savewishlist" id="savewishlist" data-idwishname="WishList-2" data-idwish="1040" data-id="2670">
+                        <div class="va-container va-container-v va-container-h" style="line-height:35px; font-size:13.1px;">
+                            <div class="va-middle text-left text-lead col s5">
+                                <span> </span>
+                                <span id="2670">WishList-2</span>
+                                <span> </span>
+                            </div>
+                            <div class="va-middle col s4">
+                                <div class="wl-modal-wishlist-row__message text-right">
+                                    <span>Removed</span>
+                                </div>
+                            </div>
+                            <div class="va-middle text-right wl-modal-wishlist-row__heart-wrapper col s3" style="text-align:center">
+                                <div class="wl-modal-wishlist-row__icons"><i class="fa fa-heart" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                    </div>*@
+
+
+
+
+
+            </div>
+            <div class="text-beach panel-body wl-modal-wishlists__body hide">
+                <small></small>
+            </div>
+
+        </div>
+        <div class="panel-footer wl-modal-footer clickable" style="background-color: transparent;    border-top: 1px solid #a0a0a0;">
+            <form id="inputwhislist" class="wl-modal-footer__form hide">
+                <strong>
+                    <div class="pull-left text-lead va-container va-container-v" style="width:167px;">
+                        <input type="text" id="Wishlistname" class="wl-modal-footer__text wl-modal-footer__input" value="Mumbai" placeholder="Name Your Wish List" style="padding: 8px; height: 35px;">
+                    </div>
+                    <div class="pull-right">
+                        <input type="button" style="pointer-events:initial;width:76px;" id="savewhishlist" class="btn wl-modal-wishlists__footer__save-button btn-contrast" value="Create">
+                    </div>
+                </strong>
+            </form>
+            <div id="cretewishlist" onclick="$(this).hide(); $('#inputwhislist').removeClass('hide');" class="text-rausch va-container va-container-v va-container-h">
+                <div class="va-middle text-lead wl-modal-footer__text" style="margin-top: 13px; font-size: 15px; padding-left: 9px;">Create New Wish List</div>
+            </div>
+        </div>
+    </div>
+
+<link href="~/css/compair-popup.css" rel="stylesheet" />
+

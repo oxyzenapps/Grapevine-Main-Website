@@ -1,0 +1,887 @@
+﻿<!DOCTYPE html>
+ 
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+    <link href="../workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+
+    <link href="../workplace_resfile/css/materialize.css" rel="stylesheet" />
+
+    <link href="../workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+    <link href="../workplace_resfile/fonts/roboto/fonts_roboto.css" rel="stylesheet" />
+
+    <script src="../workplace_resfile/js/jquery.min.js"></script>
+
+    <script src="../workplace_resfile/js/materialize.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+    <script src="../workplace_resfile/js/angular.min.js"></script>
+    <script src="../workplace_resfile/js/workplace_js.js"></script>
+    <script src="../workplace_resfile/js/MediaStreamRecorder.js"></script>
+    <script src="../workplace_resfile/LiveVideoStreamJs/RecordRTC.js"></script>
+    <script src="https://www.webrtc-experiment.com/FileSelector.js"></script>
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+    <script src="../workplace_resfile/js/AllFeeds.js"></script>
+    <script src="../workplace_resfile/js/grapevine.io.js"></script>
+    <!--<script src="../../workplace_resfile/js/pubnub.4.29.11.min.js"></script>-->
+
+
+</head>
+<body ng-app="VideoCall" ng-controller="VideoCallPage" id="VideoCallPage">
+    <div class="modal bottom-sheet mxhight100 h100vh" id="videocallring">
+        <img src="~/workplace_resfile/images/activitybackkground.png" class="wh100 coversize  vam absolute topleft0px zindex_minus black" id="">
+        <video id="myVideo" class="wh100 coversize  vam absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+        <div class="d-flex alignv w100 flex_col center-align">
+            <div class="mh50vh w100 c_white bg_trns_t_b_exlight">
+                <div class="d-flex alignv  mt10px">
+                    <a href="#!" class="c_white modal-close"  id="MinimizeScreen"><i class="fa fa-chevron-down mw50px"></i></a>
+                    <div class="fg1 VideoCallTitle" id="CallStatus">GRAPEVINE VIDEO CALL </div>
+                    <!--<a href="#!"><i class="fa fa-chevron mw50px"></i></a>-->
+                </div>
+                <img id="CallToUserPic" alticonimg="user" class="mw80px mtb12px coversize circle shadow_25black" height="80" width="80">
+
+                <div class="f17px mb8px callingstatus">Calling</div>
+                <div class="f20px mb12px" id="CalltoUser">Udai Inventive</div>
+            </div>
+            <div class="mh50vh bg_trns_b_t_exlight w100 d-flex align_end justc wrap  c_white">
+                <a href="#!" class="box50px mtb12px point-flex red circle waves-effect  c_white modal-close" id="close-video1" zms=""><i class="material-icons">call_end</i> </a>
+                <div class="d-flex alignv w100 mtb12px fg1 mb8px">
+                    <div class="fg1 point-flex  center-align"> <a href="#addmediacamra" id="flip_camera" class="modal-trigger box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">flip_camera_ios</i></a></div>
+                    <div class="fg1 point-flex center-align">
+                        <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light VideoOff">
+                            <div class="circle cr_toggle box40px cr_input mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex">
+                                <input type="checkbox" class="cr_input cursor-pointer VideoOff">
+                                <div class="cr_default"><i class="material-icons-outlined vam">videocam</i></div>
+                                <div class="cr_active"><i class="material-icons-outlined vam">videocam_off</i></div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="fg1 point-flex center-align">
+                        <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light">
+                            <div class="circle cr_toggle box25px bg_tran_black_light cr_input mw25px fc_inherit  waves-effect waves-light point-flex">
+                                <input type="checkbox" class="cr_input cursor-pointer SpeakerOff">
+                                <div class="cr_default"><i class="material-icons-outlined vam">volume_up</i></div>
+                                <div class="cr_active"><i class="material-icons-outlined vam">volume_off</i></div>
+                            </div>
+                            <!--<i class="material-icons">mic_off</i>-->
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+    <img id="myVideomediaimg"  src="../workplace_resfile/images/mp3_play_img.gif" class="coversize wh100 responsive_sec_ele d-none" />
+    <!--<div class="modal bottom-sheet mxhight100 h100vh  bg_tran_black_light" id="grapevine_videocall_reciver" modal-overlay="false">
+        <div class="d-flex h100vh alignv just_fend flex_col">
+            <div class="mh100px w100 padding12px ">
+                <div class="point-flex">
+                    <div class="d-flex alignv  mauto">
+                        <a href="intent://StopMediaRingTone#Intent;scheme=http;" target="noaction" id="reject-call" class="box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect modal-close waves-circle red-text"><i class="fa fa-phone rot_135"></i></a>
+                        <div class="fg1 mw120px handler_area">
+                            <a href="intent://StopMediaRingTone#Intent;scheme=http;" target="noaction" id="accept-call" class="box50px point-flex mw50px green modal-close-is f30px mauto circle animation_infinite animation_slideupaction slideup_handler white-text"><i class="material-icons">videocam</i></a>
+                        </div>
+                        <a href="#!" id="reject-call-msg" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">chat</i></a>
+
+                    </div>
+                </div>
+                <div class="f13px opacity_8 white-text center-align ">Swipe up to accept</div>
+            </div>
+        </div>
+    </div>-->
+    <!--<a href="#DesktopVideoCall" class="btn modal-trigger">DesktopVideoCall</a>-->
+    <div class="VideoboardFullScreen">
+        <div class="modal w100-im topleft0px h100vh mxhight100 mxw100per overflow_hidden  darktheme" backdrop-overlay="false" modal-overlay="false" id="DesktopVideoCall">
+            <div id="disconnectVideoAlert" class="modal black-text center-sheet">
+                <div class="modal-content">
+                    <h4>Alert</h4>
+                    <p>Disconnect videoCall ?</p>
+                </div>
+                <div class="modal-footer">
+                    <a href="#!" class="modal-close-is waves-effect waves-green btn blue lighten-5   waves-light blue-text bold mr10px-im waves-effect">Decline</a>
+                    <a href="#!" class="modal-close waves-effect waves-green btn red waves-effect waves-light  modal-close  ml10px " id="disConnect">Disconnect</a>
+                </div>
+            </div>
+            <div class="d-flex flex-col-on-small wh100 tgneartargetbox">
+                <div class="mwfc darkth_ele point-flex rightsideeffect VideoBoardmenuBox Controls" tgcr_target="hide" tgneartarget_item="hide">
+                    <div class="grey-text  flex-on-small  text-lighten-1">
+
+
+                        <div class="box50px  cr_toggle fc_inherit waves-effect waves-light mw50px  hoverable point-flex m5px">
+                            <input type="radio" class="cr_input cursor-pointer" name="videoboard">
+                            <div class="cr_default"> <i class="material-icons vam">home</i></div>
+                            <div class="cr_active   white-text green wh100 brds5px"> <i class="material-icons wh100  point-flex vam">home</i></div>
+
+                        </div>
+                        <a href="#videoBoardAddMedia" class="modal-trigger box50px fc_inherit waves-effect waves-light mw50px point-flex  hoverable point-flex m5px  fc_inherit vam material-icons btn_media_share hide">
+                            perm_media
+                        </a>
+                        <!--<div class="cr_toggle box50px fc_inherit waves-effect waves-light mw50px point-flex  hoverable m5px  fc_inherit vam material-icons">
+                            <input type="checkbox" class="cr_input cursor-pointer MuteSharedFile">
+                            <div class="cr_default"><i class="material-icons-outlined vam">volume_up</i></div>
+                            <div class="cr_active"><i class="material-icons-outlined vam">volume_off</i></div>
+                        </div>-->
+                        <!--<a href="#!" class="show-on-small box50px fc_inherit waves-effect waves-light mw50px point-flex  hoverable m5px  fc_inherit vam material-icons MuteSharedFile">
+                            mic_none
+                        </a>-->
+                        <!--<a href="#!" class="box50px fc_inherit waves-effect waves-light mw50px point-flex  hoverable point-flex m5px  fc_inherit vam material-icons">
+                            share
+                        </a>-->
+
+                        <div class="box50px  cr_toggle fc_inherit waves-effect waves-light mw50px  hoverable point-flex m5px">
+                            <input type="radio" class="cr_input cursor-pointer GotoNormalVideo" checked name="videoboard">
+                            <div class="cr_default"> <i class="material-icons ">videocam</i></div>
+                            <div class="cr_active   white-text green wh100 brds5px"> <i class="material-icons wh100  point-flex vam">videocam</i></div>
+
+                        </div>
+                        <div class="hide-on-small-only">
+                            <div class="box50px  cr_toggle fc_inherit waves-effect waves-light mw50px  hoverable point-flex m5px ">
+                                <input type="checkbox" class="cr_input cursor-pointer onid_target" tgcr_input id="VideoBoardmessageBox">
+
+                                <div class="cr_active wh100 brds5px"> <i class="material-icons relative  wh100  point-flex vam">chat <i class="material-icons  absolute-im  bottomright0px f15px padding5px">visibility</i></i> </div>
+                                <div class="cr_default wh100 brds5px"> <i class="material-icons relative  wh100  point-flex vam">chat <i class="material-icons  absolute-im  bottomright0px f15px padding5px">visibility_off</i></i> </div>
+
+                            </div>
+                        </div>
+
+                        <a href="#disconnectVideoAlert" class="modal-trigger box50px fc_inherit waves-effect waves-light mw50px point-flex  hoverable point-flex m5px  fc_inherit vam material-icons">
+                            close
+                        </a>
+
+                    </div>
+
+                </div>
+                <div class="fg1 d-flex flex_col padding10px h100per">
+                    <div class="fg1 relative">
+                        
+                        <div class="mb10px absolute topleft0px   z2 bg_trns_t_b_exlight w100 padding10px Controls" tgneartarget_item="hide">
+                            <div class="d-flex alignv" tgneartarget_item="hide">
+                                <div class="d-flex alignv">
+                                    <div class="box40px  brds5px cr_toggle fc_inherit waves-effect waves-light mw40px  hoverable point-flex m5px hide">
+                                        <input type="checkbox" class="cr_input cursor-pointer onid_target" tgcr_input id="VideoBoardmenuBox">
+                                        <div class="cr_default  wh100 brds5px ">
+                                            <div class="wh100 hide-on-small-only"><i class="material-icons relative  wh100  point-flex vam">chevron_left</i></div>
+                                            <div class="wh100 show-on-small d-none"><i class="material-icons relative  wh100  point-flex vam">expand_less</i></div>
+                                        </div>
+                                        <div class="cr_active wh100 brds5px">
+                                            <div class="hide-on-small-only wh100"> <i class="material-icons relative  wh100  point-flex vam">chevron_right</i></div>
+                                            <div class="show-on-small d-none wh100"><i class="material-icons relative  wh100  point-flex vam">expand_more</i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fg1  bold">
+                                    
+                                    <div class="point-flex">
+                                        <div class=""><!--Elapsed ---> </div>
+                                        <div class="ml5px timer_count"></div>
+                                    </div>
+                                    <div class="point-flex">
+                                        <div class=""><!--Left ---> </div>
+                                        <div class="ml5px timer">00:12</div>
+                                    </div>
+                                </div>
+                                <div class="mw90px right-align  hide-on-small-only">
+                                    <div class="circle cr_toggle box40px cr_input mw40px fc_inherit   hoverable waves-effect waves-light point-flex mlauto">
+                                        <input type="checkbox" class="cr_input cursor-pointer" tgfullscreenClass="VideoboardFullScreen">
+                                        <div class="cr_default"><i class="material-icons vam">fullscreen</i></div>
+                                        <div class="cr_active"><i class="material-icons vam">close_fullscreen</i></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="f13px bold mb15px LiveNotificationCount hide">Participants in meeting</div>
+                            <div class="d-flex alignv slideritem scrollsnap_s_a scrollbaroff" id="JoinedDetail">
+                                <!--<a href='#!' class='waves-effect hoverable fc_inherit  w40px mw40px mlr10px   d-inline tooltipped ' data-position='right' data-tooltip='<div class='' style='width:100px'><img src='../workplace_resfile/images/userphotoicon.jpg' class='coversize' height='100' width='100'><div class='bold4'>Divyansh Sinha  </div></div>'>
+                                    <img src='../workplace_resfile/images/userphotoicon.jpg' class='vam box40px mb2px brds5px coversize'>
+                                    <div class='f13px bold4 text_ellipse1lines'>Divyansh Sinha</div>
+                                </a>-->
+
+                            </div>
+
+                        </div>
+                        <div class="absolute h100per padding10px d-flex alignv z1">
+                            <div>
+                                <div class="Controls mb10px hoveronoff relative volume_bar" tgneartarget_item="hide">
+                                    <div class="padding10px   brds20px d-none hovershow  absolute   bottom100p">
+                                        <div class="rangeslider vertical  onvalue_range brds20px">
+                                            <div class="range_timeline  white   brds30px"></div>
+                                            <input type="range" id="volume" class="range_striker  white  browser-default" min="0" initvol="0" max="10" value="15">
+                                        </div>
+                                    </div>
+                                    <div class="circle cr_toggle box25px bg_tran_black_light cr_input mw25px fc_inherit  waves-effect waves-light point-flex">
+                                        <input type="checkbox" class="cr_input cursor-pointer SpeakerOff" btn="main">
+                                        <div class="cr_default"><i class="material-icons-outlined vam">volume_up</i></div>
+                                        <div class="cr_active"><i class="material-icons-outlined vam">volume_off</i></div>
+                                    </div>
+                                </div>
+                                <div class="brds5px grey border1pxccc" dompx_prop="height,width" dompx_value="2.5,4">
+                                    <div class="wh100">
+                                        <img id="myVideoRingerimg" src="https://st2.depositphotos.com/2931363/6819/i/600/depositphotos_68197553-stock-photo-handsome-young-man-making-selfie.jpg" class="wh100 coversize  vam">
+                                        <video id="myVideoRinger" playsinline autoplay muted class="wh100 coversize  vam"></video>
+                                        
+                                        <img id="sampleimg" class="coversize wh100 d-none" src="../workplace_resfile/images/Archive-Group.jpg" />
+                                        <canvas id="MyCanvas" style="left:244px!important;" class="coversize wh100 vam d-none"></canvas>
+                                        <canvas id="MyFileCanvas" style="left:244px!important;" class="coversize wh100 vam d-none"></canvas>
+                                        <video muted controls id="videoPlayer" style="left:137px!important" class="coversize wh100 d-none">
+                                            <source id="currentVID" >
+                                        </video>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute d-flex alignv padding10px w100 bottomleft0px z1 bg_trns_b_t_exlight Controls" tgneartarget_item="hide">
+                            <a class="circle cr_toggle box30px bg_tran_black_light cr_input mw30px fc_inherit  waves-effect waves-light point-flex modal-trigger material-icons-outlined vam cursor-pointer" href="#addmediacamra">cameraswitch
+                                <!--<input type="checkbox" class="cr_input cursor-pointer">
+                                <div class="cr_default"><i class="material-icons-outlined vam">cameraswitch</i></div>
+                                <div class="cr_active"><i class="material-icons-outlined vam rot_nY180">cameraswitch</i></div>-->
+                            </a>
+
+                            <div class="d-flex alignv  mauto" id="grapevine_videocall_reciver">
+                                <a href="#!" class="box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle red-text" id="reject-call"><i class="fa fa-phone rot_135"></i></a>
+                                <div class="fg1 mw120px center-align">
+                                    <a href="#!" class="mw50px box50px waves-effect hoverable    mauto   relative   white-text" id="accept-call"> <!--handlerarea-->
+                                        <i class="fa fa-phone point-flex wh100 green circle  f30px  relative"></i> <!--animation_infinite animation_slideupaction handlerdailer-->
+                                        <input type="checkbox" class="absolute-im  wh100 topleft0px opacity_0 handler_input">
+                                        <!--<a href="#!" class="absolute bottomleft0px w100 handlertrigger z2" style="left:-9px!important"></a>-->
+                                    </a>
+                                </div>
+                                <a href="#!" id="reject-call-msg" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">chat</i></a>
+
+                            </div>
+                            <div class="point-flex padding10px fg1 white-text mtb10px hide" id="grapevine_videocall" tgneartarget_item="hide">
+
+                                <a href="#forwardmessage" ng-click='SearchFriendsPartial("", "0", "1", "20")' class="circle box40px mw40px modal-trigger fc_inherit mlr10px hoverable waves-effect waves-light point-flex material-icons-outlined forwardto">person_add</a>
+                                <div class="circle cr_toggle box40px cr_input mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex">
+                                    <input type="checkbox" class="cr_input cursor-pointer AudioOff">
+                                    <div class="cr_default"><i class="material-icons-outlined vam">mic_none</i></div>
+                                    <div class="cr_active"><i class="material-icons-outlined vam">mic_off</i></div>
+                                </div>
+                                <a href="#!" id="close-video" class="circle box40px mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex  material-icons-outlined bg_tran_white_light red-text ">call</a>
+                                <div class="circle cr_toggle box40px cr_input mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex">
+                                    <input type="checkbox" class="cr_input cursor-pointer VideoOff">
+                                    <div class="cr_default"><i class="material-icons-outlined vam">videocam</i></div>
+                                    <div class="cr_active"><i class="material-icons-outlined vam">videocam_off</i></div>
+                                </div>
+                                <a href="#videoboardSettings" class="modal-trigger circle box40px mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex  material-icons-outlined">settings</a>
+
+
+                            </div>
+                            <span class="mw30px"></span>
+                        </div>
+                        <div class="absolute wh100 topleft0px" Controls >
+                            <div class="carousel-slider carousel_fullwidth carousel wh100-im" id="VideoCallboard">
+                                <!--<div class="carousel-item darktheme wh100 overflow_hidden">
+                                    <div class="wh100 " role="videoFrames">
+                                        <div class="d-flex wrap wh100">
+                                            <div class="fg1 relative" copy="3" style="width:200px;height:200px">
+                                                set height width  according to frames
+                                                
+                                                <img src="https://st2.depositphotos.com/2931363/6819/i/600/depositphotos_68197553-stock-photo-handsome-young-man-making-selfie.jpg" class="wh100 coversize  vam">
+                                                <div class="absolute point-flex w100 bottomleft0px  padding10px">
+                                                    <span class="bg_tran_black brds10px padding5px10px bold">Ravi Varshney </span>
+                                                    <div class="d-flex alignv">
+                                                        <div class="circle cr_toggle box30px mw30px ml10px hoverable  bg_tran_black cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons-outlined vam fz_inherit vam">mic_none</i></div>
+                                                            <div class="cr_active"><i class="material-icons-outlined vam fz_inherit vam">mic_off</i></div>
+                                                        </div>
+                                                        <div class="circle cr_toggle box30px mw30px ml10px hoverable  bg_tran_black cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons-outlined vam fz_inherit vam">videocam</i></div>
+                                                            <div class="cr_active"><i class="material-icons-outlined vam fz_inherit vam">videocam_off</i></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <div class="carousel-item darktheme overflow_hidden wh100"  pageNo="1" carouselslidebtn="livestreamingvideo">
+                                    <div class="wh100" role="videoFrames">
+                                        <div class="d-flex wrap wh100" id="AllRemoteVideo">
+                                            <div class="fg1 relative" style="width:100%;height:100%">
+                                                <div id="remotediv" class="wh100 coversize  vam">
+                                                <img id="remote-img" class="wh100 coversize  vam hide"/>
+                                                <video id="remote-video" playsinline autoplay class="wh100 coversize  vam">
+                                                   
+                                                    </video></div>
+                                                
+                                                
+                                                <div class="absolute center-align w100 bottomleft0px  padding10px">
+                                                    <span class="bg_tran_black brds10px padding5px10px bold vcall_user_name"></span>
+                                                    <div class="box80px mw50px"></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="hide-on-small-only h100per relative  VideoBoardmessageBox darkth_ele " message_pop tgcr_target="hide" tgneartarget_item="darkth_ele bg_trns_b_t_exlight d-flex-im h100per bottomleft0px z15 relative absolute w100   mx50vh mh50vh">
+
+                    <!--<div class="absolute top0px right100p d-none  paddingtb10px  hovershow">
+                        <div class="circle cr_toggle box40px rightsideeffect black cr_input mw40px fc_inherit mlr10px hoverable waves-effect waves-light point-flex">
+                            <input type="checkbox" class="cr_input cursor-pointer">
+                            <div class="cr_default"><i class="material-icons vam">lock</i></div>
+                            <div class="cr_active"><i class="material-icons vam">lock_open</i></div>
+                        </div>
+                    </div>-->
+
+                    <div class="paddingtb10px mr10px mw100px wh100" dompx_prop="width,min-width" dompx_value="1.2,1.2" tgneartarget_item="mr10px w100-im wh100">
+
+                        <div class="brds10px wh100   d-flex flex_col  bold4">
+                            <div class="right-align show-on-small d-none paddinglr10px">
+                                <a href="#!" class="box40px  circle cr_toggle fc_inherit waves-effect waves-light mw40px bg_tran_black   mlauto point-flex" tgclass="neartarget">
+                                    <i class="material-icons relative    wh100  point-flex vam">chat <i class="material-icons   padding5px  absolute-im  bottomright0px  f10px  ">visibility_off</i></i>
+
+
+                                </a>
+
+
+                            </div>
+                            <div class="d-flex alignv   padding10px ">
+                                <div class="cr_toggle   fc_inherit waves-effect waves-light mauto   mr10px brds10px   hoverable point-flex mb10px">
+                                    <input type="radio" class="cr_input cursor-pointer" checked name="videoboardoption" cr_input_addresspoint="#messages">
+                                    <div class="cr_default paddinglr10px grey-text bg_tran_black text-lighten-4">  Messages </div>
+                                    <div class="cr_active  paddinglr10px  white-text green wh100 brds5px"> Messages</div>
+
+                                </div>
+                                <div class="cr_toggle  fc_inherit waves-effect waves-light mauto   mr10px brds10px   hoverable point-flex mb10px">
+                                    <input type="radio" class="cr_input  cursor-pointer" name="videoboardoption" cr_input_addresspoint="#Participants">
+                                    <div class="cr_default paddinglr10px grey-text text-lighten-4 bg_tran_black">  Participants </div>
+                                    <div class="cr_active  paddinglr10px  white-text green wh100 brds5px"> Participants</div>
+
+                                </div>
+                                <div class="cr_toggle   fc_inherit waves-effect waves-light mauto   mr10px brds10px   hoverable  point-flex mb10px">
+                                    <input type="radio" class="cr_input cursor-pointer" name="videoboardoption" cr_input_addresspoint="#Subscribers">
+                                    <div class="cr_default paddinglr10px grey-text text-lighten-4 bg_tran_black">  Subscribers </div>
+                                    <div class="cr_active  paddinglr10px  white-text green wh100 brds5px"> Subscribers</div>
+
+                                </div>
+
+                            </div>
+                            <div class="fg1 overflow_auto modernbar">
+                                <div class="wh100  d-flex flex_col" id="messages">
+                                    <div class="fg1 w100 padding10px5px">
+                                        <div id="LiveComments">
+                                         
+                                        </div>
+
+                                    </div>
+
+                                    <div class="d-flex flex_col h100per stickybottom bg_trns_b_t_exlight">
+                                        <div class="fg1"></div>
+                                        <!--<div id="ReplyToHTML">
+                                           
+                                        </div>-->
+                                       
+                                        <div class="d-flex alignv     mt10px overflow_auto  dragscroll  userselect_none   padding10px5px">
+                                            
+                                            <div class="fg1 mw80per d-flex">
+                                                <div class="videoCallMSg">
+                                                    <a href="#sharepost" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb   brds20px mwfc ShareFeed">
+                                                        <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>
+                                                    </a>
+                                                </div>
+                                                <div class="fg1 d-flex alignv bg_ultra_tran_white paddinglr10px box40px wauto  padding5pxtb brds20px mlr8px">
+                                                    <input type="text" class="fg1 white-text paddinglr10px border_none shadow_none mzero livecommenting" id="LiveCommentText" placeholder="Write a comment..." required showonblank="videoCallMSg">
+                                                    <a href="#!" class="box20px mw20px showonvalid  circle waves-effect ml5px white-text textclear"><i class="material-icons  box20px point-flex f15px point-flex">close</i></a>
+                                                    <div class="hideonvalid">
+                                                        <a href="#gifstore" type="Gifs" From="Comments" onclick='$(".GetGifsByTopic").attr("from", "Live");' class="white-text modal-trigger  whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light f25px point-flex GetGifsByTopic"><i class="material-icons f25px">gif</i></a>
+                                                    </div>
+                                                    <a href="#!" class="white-text whitespace_nowrap box30px mw30px circle hoverable waves-effect waves-light   point-flex"><i class="material-icons f20px">mood</i></a>
+                                                    <a href="#attachfileoption" class="dropdown-trigger white-text whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light   point-flex" ><i class="material-icons f20px">attach_file</i></a>
+                                                    <ul class="dropdown-content brds5px mwfc" id="attachfileoption">
+                                                        <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">image</i><span>Image Upload</span><input type="file" class="cmnt_Image" CommentID="0" id="cmnt_Image" accept="image/*"></div></li>
+                                                        <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">smart_display</i><span>Video Upload</span><input type="file" class="cmnt_Video" CommentID="0" id="cmnt_Video" accept="video/*"></div></li>
+                                                        <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">audiotrack</i><span>Aufio Upload</span><input type="file" class="cmnt_Audio" CommentID="0" id="cmnt_Audio" accept="audio/*"></div></li>
+
+                                                    </ul>
+                                                    <div class="showonvalid">
+                                                        <a href="#!" class="white-text  whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light f20px point-flex SendMessageToLive" CommentID="0"><i class="material-icons f20px">send</i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="fg1 videoCallMSg">
+                                                <div class="d-flex alignv" flybox_flipimg="{{MyDetails.Profile_Pic}}">
+
+                                                    <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Like'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_blue"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                    <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Love'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_heart_red"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                    <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Angry'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_angry_red"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                    <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription!='Like' && x.FeedLikeDescription!='Love' && x.FeedLikeDescription!='Angry'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_yellow"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ReplyPopUps></div>
+                                <div class="modal right-sheet absolute-im darkth_ele" id="Commentonreply">
+                                    <div class="d-flex flex_col">
+                                        <div class="d-flex alignv   padding10px stickytop darkth_ele">
+                                            <a href="#!" onclick='$("#Commentonreply").modal("close")' class="box30px waves-effect waves-light point-flex material-icons fc_inherit mr10px circle">chevron_left</a>
+                                            <img src="../workplace_resfile/images/userphotoicon.jpg" class="box35px mw35px circle coversize mr10px">
+                                            <div class="fg1"></div>
+                                        </div>
+                                        <div class="fg1 overflow_auto paddinglr5px">
+                                            <div id="LiveCommentsReplies">
+
+                                            </div>
+                                        </div>
+                                        <div class="d-flex flex_col h100per stickybottom bg_trns_b_t_exlight">
+                                            <div class="fg1"></div>
+                                            <div id="ReplyToHTML">
+
+                                            </div>
+                                            <!--<div class="d-flex padding5px10px bg_tran_black"> 
+                                            <span>Reply to udai... </span>
+                                             <a href="#!" class="box20px mt2 ml5px mw20px  point-flex circle waves-effect f15px white-text material-icons waves-light hoverable">close</a>
+                                            </div>-->
+                                            <div class="d-flex alignv     mt10px overflow_auto  dragscroll  userselect_none   padding10px5px">
+                                                <div class="fg1 mw80per d-flex">
+                                                    <div class="videoCallMSg">
+                                                        <a href="#sharepost" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb   brds20px mwfc ShareFeed">
+                                                            <canvas class="grpv-icons grpv-share coversize vam white" height="25" width="25"></canvas>
+                                                        </a>
+                                                    </div>
+                                                    <div class="fg1 d-flex alignv bg_ultra_tran_white paddinglr10px box40px wauto  padding5pxtb brds20px mlr8px">
+                                                        <input type="text" class="fg1 white-text paddinglr10px border_none shadow_none mzero livecommenting" id="LiveReplyCommentText" placeholder="Write a comment..." required showonblank="videoCallMSg">
+                                                        <a href="#!" class="box20px mw20px showonvalid  circle waves-effect ml5px white-text textclear"><i class="material-icons  box20px point-flex f15px point-flex">close</i></a>
+                                                        <div class="hideonvalid">
+                                                            <a href="#gifstore" type="Gifs" From="Comments" onclick='$(".GetGifsByTopic").attr("from", "Live");' class="white-text modal-trigger  whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light f25px point-flex GetGifsByTopic"><i class="material-icons f25px">gif</i></a>
+                                                        </div>
+                                                        <a href="#!" class="white-text whitespace_nowrap box30px mw30px circle hoverable waves-effect waves-light   point-flex"><i class="material-icons f20px">mood</i></a>
+                                                        <a href="#attachfileoption" class="dropdown-trigger white-text whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light   point-flex"><i class="material-icons f20px">attach_file</i></a>
+                                                        <ul class="dropdown-content brds5px mwfc" id="attachfileoption">
+                                                            <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">image</i><span>Image Upload</span><input type="file" id="reply_Image" accept="image/*"></div></li>
+                                                            <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">smart_display</i><span>Video Upload</span><input type="file" id="reply_Video" accept="video/*"></div></li>
+                                                            <li><div class="d-flex alignv fileuploadbtn padding10px wh100"><i class="material-icons mr10px">audiotrack</i><span>Aufio Upload</span><input type="file" id="reply_Audio" accept="audio/*"></div></li>
+
+                                                        </ul>
+                                                        <div class="showonvalid">
+                                                            <a href="#!" class="white-text  whitespace_nowrap   box30px mw30px circle hoverable waves-effect waves-light f20px point-flex SendMessageToLive" CommentID="0"><i class="material-icons f20px">send</i></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="fg1 videoCallMSg">
+                                                    <div class="d-flex alignv" flybox_flipimg="{{MyDetails.Profile_Pic}}">
+
+                                                        <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Like'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_blue"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                        <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Love'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_heart_red"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                        <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription=='Angry'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_angry_red"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                        <a href="#!" ng-repeat="x in AllLikeType" ng-if="x.FeedLikeDescription!='Like' && x.FeedLikeDescription!='Love' && x.FeedLikeDescription!='Angry'" likedescription="{{x.FeedLikeDescription}}" likeicon="{{x.FeedLikeIcon}}" liketypeid="{{x.FeedLikeTypeID}}" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_yellow"><img ng-src="{{x.FeedLikeIcon}}" height="40" width="40" class="circle vam coversize flyingme" zms=""></a>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="d-none wh100 " id="Participants">
+                                    
+                                    <!--<div class="d-flex alignv fc_inherit padding5px10px hoverable relative">
+                                        <a href="#!" class="wh100 absolute-im topleft0px   waves-effect waves-light"></a>
+                                        <div class="pickerbox  brds5px   mr10px">
+                                            <img src="../workplace_resfile/images/userphotoicon.jpg" class="box30px waves-effect brds5px    materialboxed">
+                                        </div>
+                                        <div class="fg1">
+                                            <div class="d-flex alignv">
+                                                <div class="fg1 text_ellipse1lines">Mukesh</div>
+                                                <div class="ml5px">
+                                                    <div class="d-flex alignv just_fend f10px center-align">
+                                                        <span class="material-icons green-text fz_inherit mw30px">circle</span>
+                                                        <span class="grey-text  text-lighten-2  fz_inherit mw30px">1h</span>
+                                                    </div>
+                                                    <div class="d-flex alignv">
+                                                        <div class="circle cr_toggle box30px mw30px hoverable  bg_tran_black_light cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons-outlined vam fz_inherit vam">mic_none</i></div>
+                                                            <div class="cr_active"><i class="material-icons-outlined vam fz_inherit vam">mic_off</i></div>
+                                                        </div>
+                                                        <div class="circle cr_toggle box30px mw30px hoverable  bg_tran_black_light cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons-outlined vam fz_inherit vam">videocam</i></div>
+                                                            <div class="cr_active"><i class="material-icons-outlined vam fz_inherit vam">videocam_off</i></div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>-->
+
+                                </div>
+                                <div class="d-none wh100 " id="Subscribers">
+                                    <!--<div class="d-flex alignv fc_inherit padding5px10px hoverable relative" copy="20">
+                                        <a href="#!" class="wh100 absolute-im topleft0px   waves-effect waves-light"></a>
+                                        <div class="pickerbox  brds5px   mr10px">
+                                            <img src="../workplace_resfile/images/userphotoicon.jpg" class="box30px waves-effect brds5px    materialboxed">
+                                        </div>
+                                        <div class="fg1">
+                                            <div class="d-flex alignv">
+                                                <div class="fg1 text_ellipse1lines">Mukesh</div>
+                                                <div class="ml5px">
+                                                    <div class="d-flex alignv just_fend f10px center-align">
+                                                        <span class="material-icons green-text fz_inherit mw30px">circle</span>
+                                                        <span class="grey-text  text-lighten-2  fz_inherit mw30px">1h</span>
+                                                    </div>
+                                                    <div class="d-flex alignv">
+                                                        <div class="circle cr_toggle box30px mw30px hoverable  bg_tran_black_light cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons vam fz_inherit vam">mic_none</i></div>
+                                                            <div class="cr_active"><i class="material-icons vam fz_inherit vam">mic_off</i></div>
+                                                        </div>
+                                                        <div class="circle cr_toggle box30px mw30px hoverable  bg_tran_black_light cr_input mw25px fc_inherit     waves-effect waves-light point-flex" checked="checked">
+                                                            <input type="checkbox" class="cr_input cursor-pointer" checked="checked">
+                                                            <div class="cr_default"><i class="material-icons vam fz_inherit vam">videocam</i></div>
+                                                            <div class="cr_active"><i class="material-icons vam fz_inherit vam">videocam_off</i></div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>-->
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="show-on-small d-none Controls" tgneartarget_item="hide">
+                    <div class="d-flex alignv mb10px">
+                        <!--<div class="d-flex alignv">
+                            <a href="#!" slider_nextcontrol="VideoCallboard" class="box30px mw30px waves-effect waves-light circle hoverable white-text material-icons point-flex   ml5px">chevron_left</a>
+                            <a href="#!" slider_prevcontrol="VideoCallboard" class="box30px mw30px waves-effect waves-light circle hoverable white-text  material-icons point-flex   mr5px">chevron_right</a>
+                        </div>-->
+                        <span class="mw30px"></span>
+                        <div class="fg1">
+                            <a href="#!" class="box30px  cr_toggle fc_inherit waves-effect waves-light mw40px   mauto point-flex" tgclass="neartarget">
+                                <i class="material-icons relative    wh100  point-flex vam">chat <i class="material-icons  black absolute-im  bottomright0px  f10px  ">visibility</i></i>
+
+                            </a>
+
+                        </div>
+
+                        <div class="circle cr_toggle  box30px mw30px cr_input  fc_inherit   hoverable waves-effect waves-light point-flex mlauto mr10px">
+                            <input type="checkbox" class="cr_input cursor-pointer" tgfullscreenClass="VideoboardFullScreen">
+                            <div class="cr_default"><i class="material-icons vam">fullscreen</i></div>
+                            <div class="cr_active"><i class="material-icons vam">close_fullscreen</i></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal center-sheet bgnone mxhight90" id="videoBoardAddMedia">
+            <div class="row mb0-im bg_tran_white">
+                <div class="col s12">
+                    <div class="d-flex alignv white-text bold paddingtb10px">
+                        <a href="#!" class="box30px mw30px point-flex material-icons mr10px white-text circle wave3s-effect hoverable modal-close waves-effect waves-light">close</a>
+                        <div class="fg1">Add Media</div>
+                    </div>
+                </div>
+                <div class="col l4 s12 mb10px">
+                    <div class="brds10px waves-effect hoverable bg_tran_white bold f20px center-align fileuploadbtn point-flex  modal-close" dompx_value="2.5" dompx_prop="height">
+                        <input type="file" id="VideocallImageFile" accept="image/*" title="Choose Image File">
+                        <i class="material-icons absolute wh100  topleft0px opacity_3 d-flex alignv f75px padding10px">image</i>
+                        <div class="d-flex-inline alignv">
+
+                            Add Image
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col l4 s12 mb10px">
+                    <div class="brds10px waves-effect hoverable  bg_tran_white bold f20px center-align fileuploadbtn point-flex  modal-close" dompx_value="2.5" dompx_prop="height">
+                        <input type="file" id="VideocallAudioFile" accept="audio/*" title="Choose Audio File">
+                        <i class="material-icons absolute wh100  topleft0px opacity_3 d-flex alignv f75px padding10px">audiotrack</i>
+                        <div class="d-flex-inline alignv">
+
+                            Add Audio
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col l4 s12 mb10px">
+                    <div class="brds10px waves-effect hoverable bg_tran_white bold f20px center-align fileuploadbtn point-flex modal-close" dompx_value="2.5" dompx_prop="height">
+                        <input type="file" id="VideocallVideoFile" accept="video/*" title="Choose Video File">
+                        <i class="material-icons absolute wh100  topleft0px opacity_3 d-flex alignv f75px padding10px">smart_display</i>
+                        <div class="d-flex-inline alignv">
+
+                            Add Video
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col l4 s12 mb10px">
+                    <a href="#!" id="ScreenShare" class="brds10px fc_inherit waves-effect hoverable bg_tran_white bold f20px center-align fileuploadbtn point-flex modal-close" dompx_value="2.5" dompx_prop="height">
+                        <i class="material-icons absolute wh100  topleft0px opacity_3 d-flex alignv f75px padding10px mr10px">screen_share</i>
+                        <div class="d-flex-inline alignv">
+                            Screen Share
+
+                        </div>
+                    </a>
+                </div>
+                <!--<div class="col l4 s12 mb10px">
+                    <a href="#!" class="brds10px fc_inherit waves-effect hoverable bg_tran_white bold f20px center-align fileuploadbtn point-flex" dompx_value="2.5" dompx_prop="height">
+                        <i class="material-icons absolute wh100  topleft0px opacity_3 d-flex alignv f75px padding10px mr10px">screen_share</i>
+                        <div class="d-flex-inline alignv">
+                            Tab Share
+
+                        </div>
+                    </a>
+                </div>-->
+            </div>
+
+
+
+        </div>
+        <div class="modal center-sheet bgnone mxhight90 " id="videoboardSettings">
+            <div class="row mb0-im bg_tran_white mh50vh">
+                <div class="col s12">
+                    <div class="d-flex alignv white-text bold paddingtb10px">
+                        <a href="#!" class="box30px mw30px point-flex material-icons mr10px white-text circle wave3s-effect hoverable modal-close waves-effect waves-light">close</a>
+                        <div class="fg1">Video Settings</div>
+                    </div>
+                </div>
+                <div class="col l3 s12 mb10px">
+                    <a href="#VideoFrames" class="dropdown-trigger brds10px waves-effect hoverable fc_inherit bg_tran_white bold f20px  padding10px  d-flex">
+                        <i class="material-icons grey-text text-darken-1 box30px mw30px point-flex mr10px">speaker_group</i>
+                        <div class="fg1">Video Frames <br> <small>(2 X 1)</small></div>
+                    </a>
+                    <ul class="dropdown-content wfc" id="VideoFrames">
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" checked="checked" name="c" pagesize="1" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">1 X 1</div>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" name="c" pagesize="2" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">2 X 1</div>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" name="c" pagesize="2" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">1 X 2</div>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" name="c" pagesize="4" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">2 X 2</div>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" name="c" pagesize="3" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">3 X 3</div>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="crbox cr_iconleft">
+                                <input type="radio" name="c" pagesize="4" class="LiveMeetingPageSize">
+                                <div class="cr_content">
+                                    <div class="ml10px">4 X 4</div>
+
+                                </div>
+                            </div>
+                        </li>
+
+
+                    </ul>
+                </div>
+
+
+                <div class="col l3 s12 mb10px">
+                    <a href="#!" class="brds10px waves-effect hoverable fc_inherit bg_tran_white bold f20px  padding10px  d-flex">
+                        <i class="material-icons grey-text text-darken-1 box30px mw30px point-flex mr10px">settings</i>
+                        <div class="fg1">video Quality <br> <small>Good</small></div>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+  </div>
+    <div class="modal xy-sheet bgnone   shadow_none " id="addjoin" modal-overlay="false" modalright>
+        <div class="mxhight150px overflow_auto bg_trns_t_darkblue padding5px" id="JoinedPersons">
+            <!--<div class="bold_ex red-text f15px shadow_text_black">Mukesh Join </div> white-text kr dena jgha pr ho thik h
+            <div class="bold_ex red-text f15px shadow_text_black">Mukesh left </div>-->
+        </div>
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh  overflow_hidden higher_zindex" modal-overlay="false" id="addmediacamra">
+        <div class="d-flex flex_col w100 h100vh ">
+
+            <a href="#!" class="fg1 modal-close"></a>
+            <div class="d-flex flex_col bg_tran_black padding10px brds15pxlrt">
+                <div class="fg1 overflow-scroll mxheight_floatmsg">
+                    <div class="right-align stickytop">
+                        <!--<a href="#flipcamraoption" class="modal-trigger btn btn-small orange waves-effect waves-light  mb8px flipcamraoption">Add media</a>-->
+                        <a href="#!" class="modal-trigger btn btn-small orange waves-effect waves-light  mb8px flipcamraoption">All media</a>
+                    </div>
+                    <div id="AllMedia"></div>
+                    <!--<div class="d-flex alignv padding5px bg_tran_white brds5px mb15px upwardeffect" removeme>
+                        <span class="cr_toggle mr8px">
+                            <input type="checkbox" class="cr_input input-default">
+                            <i class="cr_default"><i class="box35px grey lighten-1 circle waves-effect waves-light green-text mw35px material-icons point-flex c_black">play_arrow</i></i>
+                            <i class="cr_active"><i class="box35px  grey lighten-1 circle waves-effect waves-light mw35px red-text material-icons point-flex c_black ">pause</i></i>
+                        </span>
+                        <div class="fg1 c_black">
+                            <div class="bold_ex f16px text_ellipse1lines">Media Name</div>
+                        </div>
+                        <a href="#!" class="box35px waves-effect waves-circle mw35px material-icons point-flex" remove>close</a>
+                    </div>-->
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet h100vh mxhight100" id="selectmedia">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Select your media</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px">Confirm</a>
+            </header>
+            <div class="row">
+                <div class="col s12 borderbottom1pxed paddingtb10px d-none">
+                    <select class="browser-default" id="audioSource"></select>
+                </div>
+                <div class="col s12 borderbottom1pxed paddingtb10px ">
+                    <select class="browser-default" id="videoSource"></select>
+                </div>
+
+
+                <a href="#!" class="btn getmedia">get set</a>
+                <div class="media">
+                    <video id="myVideo25" class="w100 mh100vh absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal right-sheet ScrollFriends" id="forwardmessage">
+        <div class="modal-content paddingno">
+            <header class="pageheader bgyel  overflow-hidden">
+                <a href="#!" class="goback modal-close c_green-im"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 c_green text_ellipse ">
+                    <div class="FowardCallType">Video Call to... </div>
+                </div>
+
+                <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                <div class="pageheader  bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                    <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  mr8px border_none">
+                        <input type="text" id="SearchFriend" @*ng-model="SearchFriendToForward" *@ placeholder="Search here..." class="" required>
+                        <div class="showonvalid">
+                            <a href="#!" class="c_light_black scalezero_ani box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons">search</i></a>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno">
+
+                    <div class="contactslist selectwith_img_link multiple actiondivbtn_adjheight ">
+
+                        <div class="padding10px bged bold bordertope1">Recent chats </div>
+                        <div id="ForwardFriends"></div>
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!--<div class="actiondivbtn fixed bottom0">
+                <a href="#!" class="actionbtn waves-effect" id="AddUserToVideoCall"><i class="material-icons">videocam</i></a>
+                <div class="actiondivcontent">
+                    <i class="fa fa-chevron-right"></i>
+                    <span id="TaggedForwardFriend">
+
+                    </span>
+                </div>
+            </div>-->
+        </div>
+    </div>
+    <div class="modal xy-sheet padding5px   center-align brds5px white shadow_25black" id="AddNewUser" modal-overlay="false" modalright>
+        <img src="../workplace_resfile/images/coverphotoitem.png" id="NewUserPic" width="60" height="60" class="brds5px vam coversize">
+        <div class="f13px c_nat_black bold text_ellipse2lines w60px" id="NewUserName">Divyansg sinha</div>
+        <a href="#!" class="box30px  mb8px mt8px  point-flex mw30px red modal-close f20px mauto circle   DisconnectUser   white-text     overflow-hidden"><i class="fa fa-phone rot_135 box30px point-flex mw30px waves-effect "></i></a>
+    </div>
+    <!--<div class="modal bottom-sheet bgnone mxhight100 h100vh  overflow_hidden higher_zindex" modal-overlay="false" id="floatmessages">
+        <div class="d-flex flex_col w100 h100vh ">
+            <a href="#grapevine_videocall_controller" class="modal-trigger fg1 modal-close"></a>
+            <div class="d-flex flex_col  padding10px brds15pxlrt">
+                <div class="fg1 overflow-scroll mxheight_floatmsg d-flex flex_col" id="AllLiveMessages">
+
+
+
+                </div>
+                <div class="d-flex fg1 bg_tran_white brds20px overflow_hidden mt10px">
+                    <input type="text" id="MessageText" class="shadow_none border_none paddinglr10px-im heightauto lineheight_unset black-text alignv_s mb0-im bold">
+                    <a href="#!" class="blue white-text whitespace_nowrap paddinglr10px box25px mw80px d-flex-im alignv justc bold_ex waves-effect SendMessageToLive">Send</a>
+                </div>
+            </div>
+        </div>
+    </div>-->
+    <div id="VideoCallPagePopups"></div>
+    <script src="../workplace_resfile/js/hls.js"></script>
+    <script src="../workplace_resfile/js/dash.all.min.js"></script>
+    <script src="../workplace_resfile/LiveVideoStreamJs/main2.js"></script>
+    <script src="../workplace_resfile/js/VideoCallCommon.js"></script>
+    <script src="../workplace_resfile/js/pubnub-js-webrtc.js"></script>
+    <script src="../workplace_resfile/js/VideoCalling.js"></script>
+    <script src="../workplace_resfile/js/pubnub-js-webrtcMediaServer.js"></script>
+    <script src="../workplace_resfile/js/VideoCallingMediaServer.js"></script>
+</body>
+</html>

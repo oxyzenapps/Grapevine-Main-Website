@@ -1,0 +1,759 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link href="~/workplace_resfile/css/materialize.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/css/workplace_css.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/font-awesome-4.7.0/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet" />
+    <link href="~/workplace_resfile/fonts/materialicons/materialicons.css" rel="stylesheet" />
+</head>
+<body ng-app="VideoCall" ng-controller="VideoCallPage">
+    <div class="pageloader"></div>
+    @if (Model.loginInfo.Count > 0)
+    {
+        <input type="hidden" id="customer_applicant" value="@Model.loginInfo[0].ContactID" />
+    }
+
+    <div>
+        <div class="modal mxhight100 h100vh  bottom-sheet" id="videocallring">
+            <img src="~/workplace_resfile/images/activitybackkground.png" class="w100 mh100vh absolute topleft0px coversize d-none  black">
+            <video id="myVideo" class="w100 mh100vh absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+            <div class="d-flex alignv w100 flex_col center-align">
+                <div class="mh50vh w100 c_white bg_trns_t_b_exlight">
+                    <div class="d-flex alignv  mt10px">
+                        <a href="#!" class="c_white modal-close"><i class="fa fa-chevron-down mw50px"></i></a>
+                        <div class="fg1" id="CallStatus">GRAPEVINE VIDEO CALL </div>
+                        <a href="#!"><i class="fa fa-chevron mw50px"></i></a>
+                    </div>
+                    <img id="CallToUserPic" alticonimg="user" class="mw80px mtb12px coversize circle shadow_25black" height="80" width="80">
+
+                    <div class="f17px mb8px callingstatus">Calling</div>
+                    <div class="f20px mb12px" id="CalltoUser">Udai Inventive</div>
+                </div>
+                <div class="mh50vh bg_trns_b_t_exlight w100 d-flex align_end justc wrap  c_white">
+                    <a href="#!" class="box50px mtb12px point-flex red circle waves-effect  c_white modal-close" id="close-video1" zms=""><i class="material-icons">call_end</i> </a>
+                    <div class="d-flex alignv w100 mtb12px fg1 mb8px">
+                        <div class="fg1 point-flex  center-align"> <a href="#selectmedia" id="flip_camera" class="modal-trigger box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">flip_camera_ios</i></a></div>
+                        <div class="fg1 point-flex center-align"> <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">videocam_off</i></a>   </div>
+                        <div class="fg1 point-flex center-align"> <a href="#!" class="box50px point-flex c_white waves-effect waves-circle waves-light"> <i class="material-icons">mic_off</i></a>        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="modal bottom-sheet mxhight100 h100vh bgfff scale_xy no-overlay sidepos LiveUserReaction" modal-overlay="false" float_target_id="videocall_grapevine" id="grapevine_videocall">
+            <div class="absolute floatelement_hide higher_zindex w100 topleft0px blue darken-4 roboto up_xy padding10px center-align  c_white">
+                <div class="f16px bold mtb8px opacity_8 VideoCallTitle">Grapevine video call</div>
+                <div class="f15px bold mtb8px" id="call-from"></div>
+                <div class="f14px bold mtb8px opacity_8 timer" id="timer">Incoming</div>
+                <div class="f14px bold mtb8px opacity_8 d-none timer_count">Incoming</div>
+
+            </div>
+            <div class="d-flex h100vh">
+                <img class="coversize wh100 modal-trigger floatmodal_withself floatmodal_expand" id="MinimizeFrame" data-target="grapevine_videocall_controller">
+                @*<audio id="remoteCallAudio" class="hide" playsinline autoplay></audio>*@
+                @*<div class='responsive_section h100per' id="AllRemoteVideo">
+                        <img src="" class="coversize wh100 responsive_sec_ele floatmodal_withself floatmodal_expand">
+                        <video id="remote-video" playsinline autoplay class="coversize wh100 floatmodal_withself floatmodal_expand black d-none  modal-trigger responsive_sec_ele" data-target="grapevine_videocall_controller">
+                            <source id="currentVID">
+                        </video>
+
+                    </div>*@
+                <div class="carousel carousel-slider carousel_fullwidth h100vh livestreamingvideo" id="Slidervideos">
+                    <div class="carousel-item">
+                        <div class='responsive_section h100per' id="AllRemoteVideo">
+
+                            <video id="remote-video" playsinline autoplay class="coversize wh100 floatmodal_withself floatmodal_expand black d-none  modal-trigger responsive_sec_ele" data-target="grapevine_videocall_controller">
+                                <source id="currentVID">
+                            </video>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <img id="myVideoRingerimg" class="coversize  wh100 videoframemini floatelement_hide">
+                <video id="myVideoRinger" playsinline autoplay muted class="coversize wh100 videoframemini d-none floatelement_hide"></video>
+                <video muted controls id="videoPlayer" style="left:137px!important" class="coversize wh100 d-none">
+                    <source id="currentVID" src="http://html5multimedia.com/code/ch9/media/elephants-dream-medium.mp4">
+                </video>
+                <canvas id="MyCanvas" style="left:244px!important;" class="coversize wh100 d-none"></canvas>
+                <canvas id="MyCanvasimg" style="left:244px!important;" class="coversize wh100 d-none"></canvas>
+                <img id="sampleimg" class="coversize wh100 d-none" src="~/workplace_resfile/images/Archive-Group.jpg" />
+            </div>
+            <div class="modal bottom-sheet mxhight100 h100vh  bg_tran_black_light" id="grapevine_videocall_reciver" modal-overlay="false">
+                <div class="d-flex h100vh alignv just_fend flex_col">
+                    <div class="mh100px w100 padding12px ">
+                        <div class="point-flex">
+                            <div class="d-flex alignv  mauto">
+                                <a href="#!" id="reject-call" class="box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect modal-close waves-circle red-text"><i class="fa fa-phone rot_135"></i></a>
+                                <div class="fg1 mw120px handler_area">
+                                    <a href="intent://StopMediaRingTone#Intent;scheme=http;" target="noaction" id="accept-call" class="box50px point-flex mw50px green modal-close-is f30px mauto circle animation_infinite animation_slideupaction slideup_handler white-text"><i class="material-icons">videocam</i></a>
+                                </div>
+                                <a href="#!" id="reject-call-msg" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">chat</i></a>
+
+                            </div>
+                        </div>
+                        <div class="f13px opacity_8 white-text center-align ">Swipe up to accept</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal bottom-sheet mxhight100 h100vh  bgnone absolute-im" id="grapevine_videocall_controller" modal-overlay="false">
+
+                <div class="d-flex h100vh alignv just_fend flex_col">
+                    <a href="#!" class="scale_xy_btn wh100" id="Reconnect" carouselslidebtn="livestreamingvideo"></a>
+                    <div class="mh100px w100 padding12px down_xy scale_xy_btn_stop">
+                        <div class="point-flex">
+                            <a href="#!" id="close-video" class="box50px point-flex mw50px red modal-close f30px mauto circle  white-text translate_yn100px absolute overflow-hidden"><i class="fa fa-phone rot_135 box50px point-flex mw50px waves-effect "></i></a>
+                            <div class="d-flex alignv  mauto overflow_auto">
+                                <a href="#addmediacamra" class="modal-trigger box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is"> <i class="material-icons">flip_camera_ios</i></a>
+                                <a href="#!" btn="off" calltype="Video" class="box40px  point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text mauto AudioOff"><i class="material-icons">mic_off</i></a>
+                                <a href="#!" btn="off" calltype="Video" class="box40px  point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text   mlr8px VideoOff"><i class="material-icons">videocam_off</i></a>
+                                <a href="#!" class="box40px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text mauto SpeakerOff" calltype="Video" as>
+                                    <i class="material-icons hide" name="Ear_Piece">speaker_phone</i>
+                                    <i class="material-icons" name="Speaker">volume_up</i>
+                                    <i class="material-icons hide" name="mute">volume_off</i>
+                                </a>
+                                <a href="#!" id="OpenLiveVideoChatMessage" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is"><i class="material-icons">chat</i></a>
+                                <a href="#!" id="MinimizeScreen" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is" float_target="videocall_grapevine"><i class="material-icons">add_to_home_screen</i></a>
+
+                                <a href="#sharepost" class="modal-trigger box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text ShareFeed"><i class="material-icons">share</i></a>
+                                <a href="#forwardmessage" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-trigger forwardto"><i class="material-icons">group_add</i></a>
+                                @*<a href="#!" id="start-recording" recordtype="Start" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text" tgclass="red"><i class="material-icons">record_voice_over</i></a>*@
+                                <a href="#!" id="start-recording" recordtype="Start" class="cr_toggle  box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text">
+                                    <input type="checkbox" class="cr_input">
+                                    <div class="cr_default relative">
+
+                                        <div class="absolute topleft0px point-flex wh100 z1"><i class="material-icons f13px">brightness_1</i></div>
+                                        <div class="absolute topleft0px point-flex wh100"><i class="material-icons">adjust</i></div>
+                                    </div>
+                                    <div class="cr_active ">
+
+                                        <div class="absolute topleft0px point-flex wh100 z1"><i class="material-icons f13px red-text">brightness_1</i></div>
+                                        <div class="absolute topleft0px point-flex wh100"><i class="material-icons">adjust</i></div>
+                                    </div>
+
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="modal bottom-sheet mxhight100 h100vh bgfff scale_xy no-overlay sidepos LiveUserReaction" modal-overlay="false" float_target_id="videocall_grapevine" PageNo="1" id="grapevine_livemeeting">
+            <div class="absolute floatelement_hide higher_zindex w100 topleft0px blue darken-4 roboto up_xy padding10px center-align  c_white">
+                <div class="f16px bold mtb8px opacity_8 VideoCallTitle">Grapevine video call</div>
+                <div class="f15px bold mtb8px" id="call-from"></div>
+                <div class="f14px bold mtb8px opacity_8 timer" id="timer">Incoming</div>
+                <div class="f14px bold mtb8px opacity_8 d-none timer_count">Incoming</div>
+
+            </div>
+            <div class="d-flex h100vh">
+                <img class="coversize wh100 modal-trigger floatmodal_withself floatmodal_expand" id="MinimizeMeetingFrame" data-target="grapevine_livemeeting_controller">
+                @*<audio id="remoteCallAudio" class="hide" playsinline autoplay></audio>*@
+                @*<div class='responsive_section h100per' id="AllRemoteVideo">
+                        <img src="" class="coversize wh100 responsive_sec_ele floatmodal_withself floatmodal_expand">
+                        <video id="remote-video" playsinline autoplay class="coversize wh100 floatmodal_withself floatmodal_expand black d-none  modal-trigger responsive_sec_ele" data-target="grapevine_videocall_controller">
+                            <source id="currentVID">
+                        </video>
+
+                    </div>*@
+                <div class="carousel carousel-slider carousel_fullwidth mh100vh-im livestreamingvideo" id="SliderMeetingvideos">
+                    <div class="carousel-item">
+                        <div class='responsive_section h100per' id="AllMeetingRemoteVideo">
+
+                            <video id="Meeting-remote-video" playsinline autoplay class="coversize wh100 floatmodal_withself floatmodal_expand black d-none  modal-trigger responsive_sec_ele" data-target="grapevine_livemeeting_controller"></video>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal bottom-sheet mxhight100 h100vh  bgnone absolute-im" id="grapevine_livemeeting_controller" modal-overlay="false">
+
+                <div class="d-flex h100vh alignv just_fend flex_col">
+                    <a href="#!" class="scale_xy_btn wh100" id="Reconnect" carouselslidebtn="livestreamingvideo"></a>
+                    <div class="mh100px w100 padding12px down_xy scale_xy_btn_stop">
+                        <div class="point-flex">
+                            <a href="#!" id="Meeting-close-video" class="box50px point-flex mw50px red modal-close f30px mauto circle  white-text translate_yn100px absolute overflow-hidden"><i class="fa fa-phone rot_135 box50px point-flex mw50px waves-effect "></i></a>
+                            <div class="d-flex alignv  mauto overflow_auto">
+                                <a href="#viewport_option" class="dropdown-trigger box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">remove_red_eye</i></a>
+                                <a href="#addmediacamra" id="Flip_Camera_Meeting" class="modal-trigger box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is"> <i class="material-icons">flip_camera_ios</i></a>
+                                <a href="#!" btn="off" calltype="Video" class="box40px  point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text mauto AudioOff"><i class="material-icons">mic_off</i></a>
+                                <a href="#!" btn="off" calltype="Video" class="box40px  point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text   mlr8px VideoOff"><i class="material-icons">videocam_off</i></a>
+                                <a href="#!" class="box40px dropdown-trigger  point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text mauto SpeakerOff" calltype="Video" as>
+                                    <i class="material-icons hide" name="Ear_Piece">speaker_phone</i>
+                                    <i class="material-icons" name="Speaker">volume_up</i>
+                                    <i class="material-icons hide" name="mute">volume_off</i>
+                                </a>
+                                <a href="#!" id="OpenLiveVideoChatMessage" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is"><i class="material-icons">chat</i></a>
+                                                               @*<a href="#!" id="MinimizeScreen" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-close-is" float_target="videocall_grapevine"><i class="material-icons">add_to_home_screen</i></a>*@
+
+                                <a href="#sharepost" class="modal-trigger box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text ShareFeed"><i class="material-icons">share</i></a>
+                                <a href="#forwardmessage" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text modal-trigger forwardto"><i class="material-icons">group_add</i></a>
+
+
+      <ul class="dropdown-content wfc mx50vh" id="viewport_option">
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" checked="checked" name="viewport_frames" pagesize="1" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-1"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid1x1.png" height="60" width="40" class="vam grey mr10px border1pxccc deskmobview_on_hide">
+                                            <img src="../workplace_resfile/images/icons/grid1x1.png" height="60" width="100" class="vam grey mr10px border1pxccc deskmobview_on_show">
+                                            <div class="fg1 bold"> 1 X 1</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="2" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-1"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid2x1.png" height="60" width="40" class="vam grey mr10px border1pxccc deskmobview_on_hide">
+                                            <img src="../workplace_resfile/images/icons/grid2x1.png" height="60" width="100" class="vam grey mr10px border1pxccc deskmobview_on_show">
+                                            <div class="fg1 bold"> 2 X 1</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="4" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-1"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid2x2.png" height="60" width="40" class="vam grey mr10px border1pxccc deskmobview_on_hide">
+                                            <img src="../workplace_resfile/images/icons/grid2x2.png" height="60" width="100" class="vam grey mr10px border1pxccc deskmobview_on_show">
+                                            <div class="fg1 bold"> 2 X 2</div>
+                                        </a>
+                                    </li>
+                                    <li class="deskmobview_on_show">
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="4" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-1"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid1x3.png" height="60" width="100" class="vam grey mr10px border1pxccc">
+                                            <div class="fg1 bold"> 1 X 3</div>
+                                        </a>
+                                    </li>
+                                    <li class="deskmobview_on_show">
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="4" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-1"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid2x3.png" height="60" width="100" class="vam grey mr10px border1pxccc">
+                                            <div class="fg1 bold"> 2 X 3</div>
+                                        </a>
+                                    </li>
+                                    <li class="deskmobview_on_show">
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="4" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-3"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid3x3.png" height="60" width="100" class="vam grey mr10px border1pxccc">
+                                            <div class="fg1 bold"> 3 X 3</div>
+                                        </a>
+                                    </li>
+                                    <li class="deskmobview_on_show">
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" pagesize="4" class="cr_input LiveMeetingPageSize">
+                                            <div class="cr_default"><i class="fa fa-circle-o mr10px f25px grey-text text-lighten-3"></i></div>
+                                            <div class="cr_active"><i class="fa fa-check-circle mr10px f25px green-text"></i></div>
+                                            <img src="../workplace_resfile/images/icons/grid3x4.png" height="60" width="100" class="vam grey mr10px border1pxccc">
+                                            <div class="fg1 bold"> 3 X 4</div>
+                                        </a>
+                                    </li>
+                                    <li class="deskmobview_on_hide">
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text  modal-close-is" float_target="videocall_grapevine" id="MinimizeScreen">
+                                            <div class="mw40px box40px point-flex brds5px border1pxccc padding5px mr10px">
+                                                <i class="material-icons grey-text text-lighten-1">add_to_home_screen</i>
+                                            </div>
+                                            <div class="fg1 bold"> float  </div>
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <ul class="dropdown-content wfc" id="speaker_option">
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" value="Earpiece" class="cr_input ChangeSpeakerMode">
+                                            <div class="cr_default"><i class="material-icons mr10px f30px grey-text ">hearing </i></div>
+                                            <div class="cr_active"><i class="material-icons mr10px f30px green-text">hearing</i> </div>
+                                            <div class="fg1 bold">Ear Piece</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" value="Speaker" class="cr_input ChangeSpeakerMode" checked>
+                                            <div class="cr_default"><i class="material-icons mr10px f30px grey-text ">volume_up</i></div>
+                                            <div class="cr_active"><i class="material-icons mr10px f30px green-text">volume_up</i> </div>
+                                            <div class="fg1 bold">Speaker</div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#!" class="d-flex-im alignv cr_toggle black-text">
+                                            <input type="radio" name="viewport_frames" value="Mute" class="cr_input ChangeSpeakerMode">
+                                            <div class="cr_default"><i class="material-icons mr10px f30px grey-text ">volume_off </i></div>
+                                            <div class="cr_active"><i class="material-icons mr10px f30px green-text">volume_off</i> </div>
+                                            <div class="fg1 bold">Mute</div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh  overflow_hidden higher_zindex" modal-overlay="false" id="addmediacamra">
+        <div class="d-flex flex_col w100 h100vh ">
+
+            <a href="#grapevine_videocall_controller" class="modal-trigger fg1 modal-close"></a>
+            <div class="d-flex flex_col bg_tran_black padding10px brds15pxlrt">
+                <div class="fg1 overflow-scroll mxheight_floatmsg">
+                    <div class="right-align stickytop">
+                        <a href="#flipcamraoption" class="modal-trigger btn btn-small orange waves-effect waves-light  mb8px">Add media</a>
+                    </div>
+                    <div id="AllMedia"></div>
+               
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="flipcamraoption" class="modal    bottom-sheet higher_zindex">
+        <div class="orange d-flex alignv stickytop padding5px">
+            <a href="#!" class="modal-close box35px mr8px mw35px point-flex waves-effect circle c_white "><i class="vam material-icons">close</i></a>
+            <div class="fg1 f20px bold c_white"> Select a Media</div>
+        </div>
+
+
+        <div class="collection border_none left-align bgnone">
+            <!--<a class="collection-item d-flex-im black-text waves-effect waves-light-white cr_toggle modal-close orange"><input type="checkbox" class="cr_input"> <i class="mt5 material-icons vam mr8px">library_add   </i> <div class="fg1 alignv_s"> Select a Media </div> <i class="material-icons green-text cr_active ml5px mt5">check</i>   </a>-->
+
+
+            <div class="collection-item d-flex-im black-text waves-effect waves-light-white fileuploadbtn"> <input type="file" id="VideocallAudioFile" accept="audio/*" /> <i class="mt5 material-icons vam mr8px">headset</i> <div class="fg1 alignv_s"> Play an Audio From Phone(Mp3,wave)</div> <i class="material-icons green-text cr_active ml5px mt5">check</i>   </div>
+            <div class="collection-item d-flex-im black-text waves-effect waves-light-white " ng-click="GetAllAudioFeeds()"> <img src="/workplace_resfile/images/icons/playlist_music.png" class="mt5 vam mr8px" />@*<i class="mt5 material-icons vam mr8px">headset</i>*@<div class="fg1 alignv_s"> Play From Audio Playlist (Mp3,wave)</div> <i class="material-icons green-text cr_active ml5px mt5">check</i>   </div>
+            <div class="collection-item d-flex-im black-text waves-effect waves-light-white fileuploadbtn"> <input type="file" id="VideocallVideoFile" accept="video/*" /> <i class="mt5 material-icons vam mr8px"> video_library</i> <div class="fg1 alignv_s">  Play a Video (Mp4,avi)</div>   </div>
+            <div class="collection-item d-flex-im black-text waves-effect waves-light-white cr_toggle modal-close" id="start"><input type="checkbox" class="cr_input"> <i class="mt5 material-icons vam mr8px">mobile_screen_share</i> <div class="fg1 alignv_s"> Share Screen, Application, Browser Tabs</div> <i class="material-icons green-text cr_active ml5px mt5">check</i>   </div>
+
+            <div class="collection-item d-flex-im black-text waves-effect waves-light-white fileuploadbtn"><input type="file" id="VideocallImageFile" accept="image/*" /> <i class="mt5 material-icons vam mr8px">format_paint</i> <div class="fg1 alignv_s">  Select Image  (jpeg, gif)</div> <i class="material-icons green-text cr_active ml5px mt5">check</i>   </div>
+
+        </div>
+    </div>
+    <div class="modal xy-sheet bgnone  brds20px shadow_25black" id="recording_notification" modal-overlay="false" modalright>
+        <a href="#!" class="d-inline   bold padding5px10px blue-text text-darken-4 white RecordingTimer"><i class="fa fa-circle"></i> Recording </a>
+    </div>
+
+    <div class="modal bottom-sheet h100vh mxhight100" id="selectmedia">
+        <div class="modal-content padddingno">
+            <header class="pageheader">
+                <a href="#!" class="goback modal-close c_blue-im">Cancel</a>
+                <div class="flexgrow1 center-align lineheight17px">
+                    <span class="bold f17px c_black roboto">Select your media</span><br />
+                </div>
+                <a href="#!" class="modal-close btn-flat btn_smt c_blue f18px">Confirm</a>
+            </header>
+            <div class="row">
+                <div class="col s12 borderbottom1pxed paddingtb10px d-none">
+                    <select class="browser-default" id="audioSource"></select>
+                </div>
+                <div class="col s12 borderbottom1pxed paddingtb10px ">
+                    <select class="browser-default" id="videoSource"></select>
+                </div>
+
+
+                <a href="#!" class="btn getmedia">get set</a>
+                <div class="media">
+                    <video id="myVideo25" class="w100 mh100vh absolute topleft0px zindex_minus black" playsinline autoplay muted></video>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal bottom-sheet mxhight100 h100vh bgfff " id="grapevine_audiocall" modal-overlay="false">
+        <div class="absolute  higher_zindex w100 topleft0px up_xy blue darken-4 roboto padding10px center-align  c_white">
+            <div class="f16px bold mtb8px opacity_8">Grapevine voice Call</div>
+            <div class="f15px bold mtb8px" id="audio-call-from">Akshay</div>
+            <div class="f14px bold mtb8px opacity_8 timer">Incoming</div>
+            <div class="f14px bold mtb8px opacity_8 d-none timer_count">Incoming</div>
+
+        </div>
+        <div class="d-flex h100vh">
+            <img class="coversize wh100">
+            <audio id="remote-audio" controls autoplay class="coversize wh100 black d-none"></audio>
+            @*<img src="@Model.loginInfo[0].image" class="coversize wh100 videoframemini">*@
+            <audio id="myAudioRinger" controls autoplay muted class="coversize wh100   videoframemini d-none"></audio>
+        </div>
+        <div class="modal bottom-sheet mxhight100 h100vh  bg_tran_black_light" id="grapevine_audiocall_reciver" modal-overlay="false">
+            <div class="d-flex h100vh alignv just_fend flex_col">
+                <div class="bg_trns_t_darkblue mh100px w100 padding12px ">
+                    <div class="point-flex">
+                        <div class="d-flex alignv  mauto">
+                            <a href="#!" id="reject-audio-call" class="box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle red-text"><i class="fa fa-phone rot_135"></i></a>
+                            <div class="fg1 mw120px">
+                                <a href="intent://StopMediaRingTone#Intent;scheme=http;" target="noaction" id="accept-audio-call" class="box50px point-flex mw50px green modal-close-is f30px mauto circle animation_infinite animation_slideupaction slideup_handler white-text"><i class="fa fa-phone"></i></a>
+                            </div>
+                            <a href="#!" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">chat</i></a>
+
+                        </div>
+                    </div>
+                    <div class="f13px opacity_8 white-text center-align ">Click to accept</div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal bottom-sheet mxhight100 h100vh  bgnone" id="grapevine_audiocall_controller" modal-overlay="false">
+            <div class="d-flex h100vh alignv just_fend flex_col">
+
+                <div class="bg_trns_t_darkblue mh100px w100 padding12px ">
+                    <div class="point-flex">
+                        <a href="#!" id="close-audio" class="modal-trigger box50px point-flex mw50px red modal-close f30px mauto circle      white-text translate_yn100px absolute overflow-hidden"><i class="fa fa-phone rot_135 box50px point-flex mw50px waves-effect "></i></a>
+                        <div class="d-flex alignv  mauto">
+                            <a href="#!" class="box40px mr8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text AudioOff" btn="off" calltype="Audio"><i class="material-icons">mic_off</i></a>
+                            <div class="fg1 mw120px">
+
+                                <a href="#!" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text mauto SpeakerOff" btn="off" calltype="Audio"><i class="material-icons">volume_off</i></a>
+                            </div>
+                            <a href="#!" class="box40px ml8px point-flex f25px bold mw40px bg_tran_black circle waves-effect waves-circle white-text"><i class="material-icons">chat</i></a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal right-sheet ScrollFriends" id="forwardmessage">
+        <div class="modal-content paddingno">
+            <header class="pageheader bgyel  overflow-hidden">
+                <a href="#!" class="goback modal-close c_green-im"><i class="fa fa-arrow-left"></i></a>
+                <div class="flexgrow1 c_green text_ellipse ">
+                    <div class="FowardCallType">Video Call to... </div>
+                </div>
+
+                <a href="#!" class="c_green waves-effect waves-circle mw45px search_on_icon_click"><i class="material-icons  mlr8px-im vam">search</i></a>
+                <div class="pageheader  bottomborder_ccc search_on_icon bgfff">
+                    <a href="#!" class="goback search_on_icon_click"><i class="fa fa-arrow-left"></i></a>
+
+                    <div class="searchbar search_friends_bar flex_dir_unset d-flex alignv  mr8px border_none">
+                        <input type="text" id="SearchFriend" @*ng-model="SearchFriendToForward"*@ placeholder="Search here..." class="" required>
+                        <div class="showonvalid">
+                            <a href="#!" class="c_light_black scalezero_ani box35px mw35px circle waves-effect mlr5px point-flex SearchForwardFriends"><i class="material-icons">search</i></a>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </header>
+            <div class="row mzero">
+                <div class="col s12 padddingno">
+
+                    <div class="contactslist selectwith_img_link multiple actiondivbtn_adjheight ">
+
+                        <div class="padding10px bged bold bordertope1">Recent chats </div>
+
+                        @Html.Partial("_ForwardFriends")
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="actiondivbtn fixed bottom0">
+                <a href="#!" class="actionbtn waves-effect" id="AddUserToVideoCall"><i class="material-icons">videocam</i></a>
+                <div class="actiondivcontent">
+                    <i class="fa fa-chevron-right"></i>
+                    <span id="TaggedForwardFriend">
+
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh  overflow_hidden higher_zindex" modal-overlay="false" id="floatmessages">
+        <div class="d-flex flex_col w100 h100vh ">
+            <a href="#grapevine_videocall_controller" class="modal-trigger fg1 modal-close"></a>
+            <div class="d-flex flex_col  padding10px brds15pxlrt">
+                <div class="fg1 overflow-scroll mxheight_floatmsg d-flex flex_col" id="AllLiveMessages">
+
+                    @*<div class="d-flex-inline wfc  alignv paddinglr5px bg_tran_white brds5px mb8px upwardeffect">
+                            <img src="../workplace_resfile/images/userphotoicon.jpg" alt_fristleter="a" height="30" width="30" class="circle coversize mr8px white border1pxfff">
+                            <div class="fg1 c_black lineheight17px">
+                                <div class="bold_ex f13px text_ellipse1lines">Mukesh arya</div>
+                                <div class="f12px black-text text-darken-1 text_ellipse1lines bold3">Subline text</div>
+                            </div>
+                        </div> *@
+
+                </div>
+                <div class="d-flex fg1 bg_tran_white brds20px overflow_hidden mt10px">
+                    <input type="text" id="MessageText" class="shadow_none border_none paddinglr10px-im heightauto lineheight_unset black-text alignv_s mb0-im bold">
+                    <a href="#!" class="blue white-text whitespace_nowrap paddinglr10px box25px mw80px d-flex-im alignv justc bold_ex waves-effect SendMessageToLive">Send</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal bottom-sheet bgnone mxhight100 h100vh  overflow_hidden higher_zindex" modal-overlay="false" id="floatlivemessages">
+
+
+        <div class="d-flex flex_col w100 h100vh ">
+
+            <a href="#grapevine_videocall_controller" class="modal-trigger fg1 modal-close-is"></a>
+            <div class="d-flex flex_col bg_trns_b_t padding10px brds15pxlrt">
+                <div class="fg1 overflow-scroll mxheight_floatmsg d-flex flex_col" id="LiveComments">
+
+
+                </div>
+                <div class="d-flex alignv fg1   mt10px slideritem scrollsnap_c_a">
+                    <div class="fg1 mw80per d-flex">
+                        @*<a href="#sharecurent_action" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb mr8px brds20px mwfc">SHARE</a>*@
+                        <a href="#sharepost" class="modal-trigger waves-effect waves-light point-flex box40px wauto border1pxinherit f15px bold white-text paddinglr10px padding5pxtb mr8px brds20px mwfc ShareFeed">SHARE</a>
+                        <div class="fg1 d-flex alignv bg_ultra_tran_white paddinglr10px box40px wauto  padding5pxtb brds20px mr8px">
+                            <a href="#writecommentonlive" class="modal-trigger fg1 white-text paddinglr10px text_ellipse1lines" nearfocus_class="livecommenting">Write a comment...</a>
+                            <a href="#!" class="white-text whitespace_nowrap   box30px mw30px circle waves-effect waves-light f25px point-flex"><i class="material-icons f25px">gif</i></a>
+                            @*<a href="#!" class="white-text whitespace_nowrap   box30px mw30px circle waves-effect waves-light f25px point-flex"><i class="material-icons f25px">mood</i></a>*@
+                        </div>
+                    </div>
+                    @if (Model.loginInfo.Count > 0)
+                    {
+                        @Html.Raw(" <div class='fg1 d-flex alignv' flybox_flipimg='" + @Model.loginInfo[0].image + "'>")
+                    }
+                    else
+                    {
+                        @Html.Raw(" <div class='fg1 d-flex alignv' flybox_flipimg='../workplace_resfile/images/coverphotoitem.png'>")
+                    }
+
+                    @if (Model._FeedLikeTypes.Count > 0)
+                    {
+                        foreach (var item in Model._FeedLikeTypes)
+                        {
+                            if (item.FeedLikeDescription == "Like")
+                            {
+                                <a href="#!" LikeDescription="@item.FeedLikeDescription" LikeIcon="@item.FeedLikeIcon" LikeTypeID="@item.FeedLikeTypeID" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_blue"><img src="@item.FeedLikeIcon" height="40" width="40" class="circle vam coversize flyingme" zms></a>
+                            }
+                            else if (item.FeedLikeDescription == "Love")
+                            {
+                                <a href="#!" LikeDescription="@item.FeedLikeDescription" LikeIcon="@item.FeedLikeIcon" LikeTypeID="@item.FeedLikeTypeID" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_heart_red"><img src="@item.FeedLikeIcon" height="40" width="40" class="circle vam coversize flyingme" zms></a>
+                            }
+                            else if (item.FeedLikeDescription == "Angry")
+                            {
+                                <a href="#!" LikeDescription="@item.FeedLikeDescription" LikeIcon="@item.FeedLikeIcon" LikeTypeID="@item.FeedLikeTypeID" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_angry_red"><img src="@item.FeedLikeIcon" height="40" width="40" class="circle vam coversize flyingme" zms></a>
+                            }
+                            else
+                            {
+                                <a href="#!" LikeDescription="@item.FeedLikeDescription" LikeIcon="@item.FeedLikeIcon" LikeTypeID="@item.FeedLikeTypeID" class="d-block mr8px flybox_btn withflipimg like_live_post" inhence_color="bg_fly_yellow"><img src="@item.FeedLikeIcon" height="40" width="40" class="circle vam coversize flyingme" zms></a>
+                            }
+
+                        }
+                    }
+                    @Html.Raw(" </div>")
+
+                </div>
+
+            </div>
+        </div>
+        <div class="modal bottom-sheet mxhight100 h100per bgnone   bordertop1pxed " id="sharecurent_action" modal-overlay="false">
+            <div class="d-flex alignv flex_col h100per">
+                <a href="#!" class="modal-close-is fg1 w100"></a>
+                <div class="d-flex padding10px white w100">
+                    <a href="#!" class="grey-text d-inline center-align f15px mauto">
+                        <i class="fa fa-retweet box50px blue white-text mw50px point-flex circle mauto f20px waves-effect waves-light" aria-hidden="true"></i>
+                        <div class="padding5px">Share Now</div>
+                    </a>
+                    <a href="#!" class="grey-text d-inline center-align f15px mauto">
+                        <i class="fa fa-edit box50px blue white-text mw50px point-flex circle mauto f20px waves-effect waves-light" aria-hidden="true"></i>
+                        <div class="padding5px">Write Post</div>
+                    </a>
+                    <a href="#!" class="grey-text d-inline center-align f15px mauto">
+                        <i class="fa fa-share box50px blue white-text mw50px point-flex circle mauto f20px waves-effect waves-light" aria-hidden="true"></i>
+                        <div class="padding5px">More Option</div>
+                    </a>
+                    <a href="#!" class="grey-text d-inline center-align f15px mauto">
+                        <i class="fa fa-users box50px blue white-text mw50px point-flex circle mauto f20px waves-effect waves-light" aria-hidden="true"></i>
+                        <div class="padding5px">Share to Group </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal bottom-sheet white bordertop1pxed padding10px mxhight90" id="writecommentonlive" modal-overlay="false">
+            <div class="d-flex">
+                <div class="fg1 mwfc d-flex alignv">
+                    <img src="../workplace_resfile/images/userphotoicon.jpg" width="40" height="40" class="coversize mr10px circle myimage">
+                    <div class="fg1 d-flex alignv grey lighten-5 border1pxccc paddinglr10px padding5pxtb  wauto   brds30px mr10px">
+                        <textarea class="paddinglr10px-im lineheight24px-im shadow_none border_none mzero materialize-textarea ov_input livecommenting" id="LiveCommentText" placeholder="Write a content" required></textarea>
+                        <div class="ov_hide">
+                            <div class="d-flex">
+                                <a href="#!" class="c_light_black whitespace_nowrap   box30px mw30px circle waves-effect  f25px point-flex "><i class="material-icons f30px">gif</i></a>
+                                <a href="#!" class="c_light_black whitespace_nowrap   box30px mw30px circle waves-effect  f25px point-flex "><i class="material-icons f30px">mood</i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="#!" class="box40px mw40px circle c_green circle waves-effect mt10px point-flex modal-close-is SendMessageToLive"><i class="material-icons f25px">send</i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal bottom-sheet mxhight90 white  brds15pxlrt" id="comment_reply">
+        <div class="d-flex alignv padding5px stickytop">
+            <a href="#floatlivemessages" class="modal-trigger modal-close box35px point-flex mw35px material-icons grey-text bold_ex waves-effect circle">close</a>
+            <div class="fg1  center-align f17px bold c_black ReplyTouser">Replying to <span>Sohil </span></div>
+            <span class="mw35px"></span>
+        </div>
+        <div class="mh50vh padding10px" id="LiveCommentsReply">
+
+        </div>
+        <div class="padding10px white stickybottom bordertop1pxed">
+            <div class="d-flex">
+                <div class="fg1 mwfc d-flex alignv">
+                    <img src="../workplace_resfile/images/userphotoicon.jpg" width="40" height="40" class="coversize mr10px circle myimage">
+                    <div class="fg1 d-flex alignv grey lighten-5 border1pxccc  paddinglr10px padding5pxtb  wauto   brds30px mr10px">
+                        <textarea class="paddinglr10px-im lineheight24px-im shadow_none border_none mzero materialize-textarea ov_input replycommenting ReplyOnCommentText" placeholder="Reply to Shohil" required="" style="height: 46px;"></textarea>
+                        <div class="ov_hide">
+                            <div class="d-flex">
+                                <a href="#!" class="c_light_black whitespace_nowrap   box30px mw30px circle waves-effect  f25px point-flex "><i class="material-icons f30px">mood</i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="#!" class="box40px mw40px circle c_green circle waves-effect mt10px point-flex SendMessageToLive"><i class="material-icons f25px">send</i></a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    @*<div class="modal xy-sheet bgnone  brds20px shadow_25black" id="live_notification" modal-overlay="false" modalleft>
+            <a href="#!" class="d-inline bold padding5px10px blue-text text-darken-4 white LiveNotificationCount"><i class="fa fa-circle"></i> Live</a>
+        </div>*@
+    <div class="modal xy-sheet bgnone   shadow_none " id="addjoin" modal-overlay="false" modalright>
+        <div class="mxhight150px overflow_auto bg_trns_t_darkblue padding5px" id="JoinedPersons">
+
+        </div>
+    </div>
+    <div class="modal xy-sheet bgnone shadow_none" tg_on_off id="live_notification" modal-overlay="false" modalleft>
+        <a href="#!" class="d-inline bold brds20px shadow_25black padding5px10px blue-text text-darken-4 white  tg_on_off GetAllMeetingUsers"><span class="LiveNotificationCount"><i class="fa fa-circle"></i>  Live</span> <i class="material-icons vab on_drp_switch">expand_more</i></a>
+
+        <div class="off_switch upwardeffect">
+            <div class="slideritem mt5 scrollsnap_c_a w100" style="width:calc(100% - 40px)" id="JoinedDetail">
+                @*<div class='mw50 w66px relative center-align white-text brds5px  bg_tran_black_light padding5px  mr5px overflow_hidden'>
+                        <a href='#disconnectuser_confirm' class='modal-trigger absolute topleft0px wh100 z12'></a>
+                        <img src='../workplace_resfile/images/coverphotoitem.png' class='coversize vam brds5px box50px'>
+                        <div class='text_ellipse1lines f13px '>Divyansh sinha</div>
+                        <div class='absolute  topleft0px wh100'>
+                            <div class='cr_toggle   point-flex wh100'>
+                                <input type='checkbox' class='cr_input'>
+                                <div class='cr_default absolute topleft0px'><i class='material-icons shadow_text_black f17px'>mic_off</i> </div>
+                                <div class='cr_active absolute topleft0px  '><i class='material-icons f17px shadow_text_black'>mic</i> </div>
+                                <div class='cr_default'><i class='material-icons box40px bg_tran_black point-flex circle f30px shadow_text_black re_scale'>mic_off</i> </div>
+                                <div class='cr_active '><i class='material-icons box40px bg_tran_black point-flex circle f30px shadow_text_black re_scale'>mic</i> </div>
+                            </div>
+                        </div>
+                    </div>*@
+
+
+            </div>
+
+        </div>
+
+    </div>
+    <div id="disconnectuser_confirm" class="modal center-sheet">
+        <div class="modal-content">
+
+            <div class="f17px c_black d-flex-im ">
+                <img src="../workplace_resfile/images/coverphotoitem.png" class="mw50px coversize mr10px circle UserToDisconnectImage" height="50" width="50">
+                <div>Do you want to disconnect this user</div>
+            </div>
+        </div>
+        <div class="right-align padding5px bordertop1pxed">
+            <a href="#!" class="modal-close waves-effect  btn-flat">Cancel</a>
+            <a href="#!" class="modal-close waves-effect  btn-flat blue-text" id="DisconnectUserFromMeet">Disconnect</a>
+
+        </div>
+    </div>
+
+    <div id="live_call_ended" class="modal center-sheet">
+        <div class="modal-content">
+
+            <div class="f17px c_black d-flex-im alignv">
+                <i class="material-icons mr12px c_light_balck">notifications</i>
+                <div id="CalltypeHtml">Live has been ended</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-green btn-flat" id="CloseByNotify">close</a>
+
+        </div>
+    </div>
+    <div id="video_call_ended" class="modal center-sheet">
+        <div class="modal-content">
+
+            <div class="f17px c_black d-flex-im alignv">
+                <i class="material-icons mr12px c_light_balck">notifications</i>
+                <div id="VideoCalltypeHtml">No response</div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-green btn-flat" id="VideoCloseByNotify">close</a>
+
+        </div>
+    </div>
+
+    <div class="modal xy-sheet padding5px   center-align brds5px white shadow_25black" id="AddNewUser" modal-overlay="false" modalright>
+        <img src="../workplace_resfile/images/coverphotoitem.png" id="NewUserPic" width="60" height="60" class="brds5px vam coversize">
+        <div class="f13px c_nat_black bold text_ellipse2lines w60px" id="NewUserName">Divyansg sinha</div>
+        <a href="#!" class="box30px  mb8px mt8px  point-flex mw30px red modal-close f20px mauto circle   DisconnectUser   white-text     overflow-hidden"><i class="fa fa-phone rot_135 box30px point-flex mw30px waves-effect "></i></a>
+    </div>
+    @Html.Partial("_FeedPopUps")
+    @*<script src="~/workplace_resfile/js/MediaStreamRecorder.js"></script>*@
+    <script src="~/workplace_resfile/LiveVideoStreamJs/RecordRTC.js"></script>
+    <script src="https://www.webrtc-experiment.com/FileSelector.js"></script>
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+    <script src="~/workplace_resfile/js/jquery.min.js"></script>
+
+    <script src="~/workplace_resfile/LiveVideoStreamJs/main2MediaServer.js"></script>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.4.24.5.min.js"></script>
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+
+    <script src="~/workplace_resfile/js/pubnub-js-webrtcMediaServer.js"></script>
+    @*<script src="~/workplace_resfile/js/pubnub-js-webrtcMediaServer -29Aug2020.js"></script>*@
+    <script src="~/workplace_resfile/js/materialize.js"></script>
+    <script src="~/workplace_resfile/js/workplace_js.js"></script>
+    <script src="~/workplace_resfile/js/VideoCallingMediaServer.js"></script>
+
+    <script src="~/workplace_resfile/js/AllFeeds.js"></script>
+</body>
+</html>

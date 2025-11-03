@@ -1,0 +1,59 @@
+﻿@using OxyzenHomes.Models
+@model List<TrendingLocalities>
+@{
+    ViewBag.Title = "TopLocalities";
+    Layout = null;
+}
+
+<div class="col s12" style="margin:0 auto;margin-top: 6px; margin-bottom:50px;">
+    <div class="outerdiv">
+        <h5 style="font-size:16px; padding-left:10px;">Top Localities</h5>
+        <section class="center3 slider"  style="height:auto;">
+            @foreach (var item in Model)
+            {
+
+                <div>
+                    
+                        <div class="col-md-12 projecttype3" style="padding-left: 6px;padding-right: 0px; margin:0px 0px">
+                            <div class="col-md-12 course" style="border: solid 1px #dcdcdc; width:100%;">
+                                <a href="listingpage?Locality_id=@item.Locality_id">
+                                    <div class="course-info" style="text-align: left;">
+
+                                        <h3 class="course-title coursenewstyle">
+                                            <span style="font-size: 15px; margin:0px;"  class="ln-tr" tabindex="0">@item.locality_name</span>
+                                        </h3>
+
+                                        <span>
+                                            <span style="font-size:12px; font-weight:600; padding-left:10px; padding-top:15px; color:#414040 !important">
+                                                <i class="fa fa-inr" aria-hidden="true" style="font-size:12px;"></i> 3324+ p Sq Ft
+                                            </span><span style="font-size: 13px; color: #d90404 !important;">
+                                                16.37%  &nbsp; <i class="fa fa-chevron-down" aria-hidden="true" style="font-size:17px; color:#d90404"></i>
+                                            </span>
+                                        </span>
+                                        <p class="course-description2" style="padding-left:10px; padding-top:15px">
+                                            Total Projects &nbsp; @item.total_projects
+                                        </p>
+                                        <p class="course-description2" style="padding-left:10px; padding-top:3px; padding-bottom:15px;">
+                                            Resale Units &nbsp; 1522
+                                        </p>
+                                        <h3 class="course-title coursenewstyle1">
+                                            <i class="fa fa-arrow-right" aria-hidden="true" style="font-size:12px; padding-left:15px;"></i>
+                                            <span style="font-size: 15px; color:#08419a; float:right; padding-right:15px; margin:0px;" href="#!" class="ln-tr">View all listings</span>
+                                        </h3>
+                                        <!--<div class="buttons">
+                <a href="#" class="btn grad-btn orange-btn read-btn">Read More</a>
+                <a href="#" class="btn grad-btn subscribe-btn">Subscribe</a>
+            </div>-->
+                                    </div>
+                                </a>
+                            </div><!-- End Course -->
+                        </div>
+                  
+                </div>
+
+            }
+
+
+        </section>
+    </div>
+</div>

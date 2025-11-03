@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Facebook Login JavaScript Example</title>
+    <meta charset="UTF-8">
+    <script src="workplace_resfile/js/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <script>
+        var accessToken = "";
+        var userID = "";
+
+        function GetInstagramAccount() {
+
+            debugger;
+
+            const clientId = '1015430783715326';
+            const redirectUri = 'https://www.grapevine.work/Grapevine/Index.html';
+            /*const scope = 'business_basic,business_manage_messages,business_manage_comments,business_content_publish,user_profile,user_media';*/
+            const scope = 'instagram_business_basic,instagram_business_manage_messages,instagram_business_content_publish';
+            const authUrl = `https://www.facebook.com/dialog/oauth` +
+                `?client_id=${clientId}` +
+                `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+                `&scope=${scope}` +
+                `&response_type=code`;
+
+            // Redirect user to Instagram login
+            window.location.href = authUrl;
+
+            //var settings = {
+            //    "async": true,
+            //    "crossDomain": true,
+            //    "url": "https://www.instagram.com/oauth/authorize?client_id=1015430783715326&redirect_uri=https://my.m.redirect.net/&response_type=code&scope=business_basic%2Cbusiness_manage_messages%2Cbusiness_manage_comments%2Cbusiness_content_publish",
+            //    "method": "GET",
+            //    "headers": {
+            //        "cache-control": "no-cache"
+            //    },
+            //    "processData": false,
+            //    "contentType": false
+            //}
+            //$.ajax(settings).done(function (response) {
+            //    var obj = response;
+            //});
+        }
+
+        GetInstagramAccount();
+        window.fbAsyncInit = function () {
+            FB.init({
+                appId: '860265559611233',
+                cookie: true,
+                xfbml: true,
+                version: 'v21.0'
+            });
+            FB.AppEvents.logPageView();
+
+        };
+
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) { return; }
+            js = d.createElement(s); js.id = id;
+            js.src = "https://connect.facebook.net/en_US/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+        function checkLoginState() {
+            FB.getLoginStatus(function (response) {
+                statusChangeCallback(response);
+            });
+        }
+
+        function statusChangeCallback(response) {
+            if (response.status === 'connected') {
+                accessToken = response.authResponse.accessToken;
+                userID = response.authResponse.userID;
+
+                OnPost(userID);
+            } else if (response.status === 'unknown') {
+                FB.login(function (response) {
+                    statusChangeCallback(response)
+                }, { scope: 'public_profile,email' });
+            }
+        }
+
+        //function statusChangeCallback(response) {  // Called with the results from FB.getLoginStatus().
+        //    console.log('statusChangeCallback');
+        //    console.log(response);                   // The current login status of the person.
+        //    if (response.status === 'connected') {   // Logged into your webpage and Facebook.
+        //        accessToken = response.authResponse.accessToken;
+        //        userID = response.authResponse.userID;
+
+        //        OnPost(userID);
+        //        //testAPI();
+        //    } else {                                 // Not logged into your webpage or we are unable to tell.
+        //        document.getElementById('status').innerHTML = 'Please log ' +
+        //            'into this webpage.';
+        //        /*FB.login();*/
+        //        FB.logout();
+        //        checkLoginState();
+        //    }
+        //}
+
+        function testAPI() {                      // Testing Graph API after login.  See statusChangeCallback() for when this call is made.
+            console.log('Welcome!  Fetching your information.... ');
+            FB.api('/me', function (response) {
+                console.log('Successful login for: ' + response.name);
+                document.getElementById('status').innerHTML =
+                    'Thanks for logging in, ' + response.name + '!';
+            });
+        }
+
+        function OnPost(userID) {
+            FB.api(
+                '/me/photos',
+                'POST',
+                //{ message: 'Awesome!', access_token: obj[i].access_token },
+                { message: 'Awesome!', url: 'https://cdn.oxyzenhomes.com/oxyzenhomes/SoftwareImages/14896/28737/project.JPG', access_token: "EAAMOaC8X12EBOZBSbO5NgDDzZCf9dAOuNC7CK4c5h9GNoVUZA7njBNTFXRczm4jR7KLOnYaCKHbAtFNkY5aptowsJRBZALGUClKMQyjY12nghk6vfZBta29SMRYpz9TfXnCj9Q2DAhDjyEsinL3rnCyxpYfCn6d9OC7TfAG1vjem6ulM1nOnG3f1SyD5BbpTo9Yy9iSodZBcelevJR" },
+                function (response) {
+                    // Insert your code here
+                }
+            );
+            //FB.api(
+            //    "/" + userID +"/accounts",
+            //    function (response) {
+            //        if (response && !response.error) {
+            //            /* handle the result */
+            //            var obj = response.data;
+            //            for (let i = 0; i < obj.length; i++) {
+            //                FB.api(
+            //                    '/me/feed',
+            //                    'POST',
+            //                    //{ message: 'Awesome!', access_token: obj[i].access_token },
+            //                    { message: 'Awesome!', access_token: "EAAMOaC8X12EBOZBSbO5NgDDzZCf9dAOuNC7CK4c5h9GNoVUZA7njBNTFXRczm4jR7KLOnYaCKHbAtFNkY5aptowsJRBZALGUClKMQyjY12nghk6vfZBta29SMRYpz9TfXnCj9Q2DAhDjyEsinL3rnCyxpYfCn6d9OC7TfAG1vjem6ulM1nOnG3f1SyD5BbpTo9Yy9iSodZBcelevJR" },
+            //                    function (response) {
+            //                        // Insert your code here
+            //                    }
+            //                );
+            //            }
+
+            //        }
+            //    }
+            //);
+        }
+
+    </script>
+
+
+
+    <!-- The JS SDK Login Button -->
+    <!--<fb:login-button config_id="1088976742685207"
+                     onlogin="checkLoginState();">
+    </fb:login-button>-->
+    <!--<fb:login-button scope="public_profile,email" onlogin="checkLoginState();">
+    </fb:login-button>-->
+    <input type="button" id="btnPost" value="Post" onclick="checkLoginState()" />
+
+    <div id="status">
+    </div>
+
+    <!-- Load the JS SDK asynchronously -->
+    <!--<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>-->
+    
+    <script src="workplace_resfile/js/FacebookSDK.js"></script>
+</body>
+</html>

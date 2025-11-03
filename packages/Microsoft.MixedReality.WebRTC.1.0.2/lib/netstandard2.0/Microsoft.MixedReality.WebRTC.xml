@@ -1,0 +1,1588 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Microsoft.MixedReality.WebRTC</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.MixedReality.WebRTC.AudioFrame">
+            <summary>
+            Single raw uncompressed audio frame.
+            </summary>
+            <remarks>
+            The use of <c>ref struct</c> is an optimization to avoid heap allocation on each frame while
+            having a nicer-to-use container to pass a frame accross methods.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.AudioFrame.bitsPerSample">
+            <summary>
+            Number of bits per sample, generally 8 or 16.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.AudioFrame.sampleRate">
+            <summary>
+            Sample rate, in Hz. Generally in the range 8-48 kHz.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.AudioFrame.channelCount">
+            <summary>
+            Number of audio channels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.AudioFrame.frameCount">
+            <summary>
+            Number of consecutive frames in the audio data buffer.
+            WebRTC generally delivers frames in 10ms chunks, so for e.g. a 16 kHz
+            sample rate the frame count would be 1000.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.AudioFrame.audioData">
+            <summary>
+            Buffer of audio samples for all channels and all frames.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.AudioFrameDelegate">
+            <summary>
+            Delegate used for events when an audio frame has been produced
+            and is ready for consumption.
+            </summary>
+            <param name="frame">The newly available audio frame.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.DataChannel">
+            <summary>
+            Encapsulates a data channel of a peer connection.
+            
+            A data channel is a pipe allowing to send and receive arbitrary data to the
+            remote peer. Data channels are based on DTLS-SRTP, and are therefore secure (encrypted).
+            Exact security guarantees are provided by the underlying WebRTC core implementation
+            and the WebRTC standard itself.
+            
+            https://tools.ietf.org/wg/rtcweb/
+            
+            An instance of <see cref="T:Microsoft.MixedReality.WebRTC.DataChannel"/> is created by calling <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddDataChannelAsync(System.String,System.Boolean,System.Boolean)"/>
+            or one of its variants. <see cref="T:Microsoft.MixedReality.WebRTC.DataChannel"/> cannot be instantiated directly.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.DataChannel.ChannelState">
+            <summary>
+            Connecting state of a data channel, when adding it to a peer connection
+            or removing it from a peer connection.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel.ChannelState.Connecting">
+            <summary>
+            The data channel has just been created, and negotiating is underway to establish
+            a track between the peers.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel.ChannelState.Open">
+            <summary>
+            The data channel is open and ready to send and receive messages.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel.ChannelState.Closing">
+            <summary>
+            The data channel is being closed, and is not available anymore for data exchange.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel.ChannelState.Closed">
+            <summary>
+            The data channel reached end of life and can be destroyed.
+            It cannot be re-connected; instead a new data channel must be created.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.DataChannel.BufferingChangedDelegate">
+            <summary>
+            Delegate for the <see cref="E:Microsoft.MixedReality.WebRTC.DataChannel.BufferingChanged"/> event.
+            </summary>
+            <param name="previous">Previous buffering size, in bytes.</param>
+            <param name="current">New buffering size, in bytes.</param>
+            <param name="limit">Maximum buffering size, in bytes.</param>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.PeerConnection">
+            <value>The <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.PeerConnection"/> object this data channel was created from.</value>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.ID">
+            <value>The unique identifier of the data channel in the current connection.</value>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.Label">
+            <value>The data channel name in the current connection.</value>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.Ordered">
+            <summary>
+            Indicates whether the data channel messages are ordered or not.
+            Ordered messages are delivered in the order they are sent, at the cost of delaying later messages
+            delivery to the application (via <see cref="E:Microsoft.MixedReality.WebRTC.DataChannel.MessageReceived"/>) when internally arriving out of order.
+            </summary>
+            <value><c>true</c> if messages are ordered.</value>
+            <seealso cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Reliable"/>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.Reliable">
+            <summary>
+            Indicates whether the data channel messages are reliably delivered.
+            Reliable messages are guaranteed to be delivered as long as the connection is not dropped.
+            Unreliable messages may be silently dropped for whatever reason, and the implementation will
+            not try to detect this nor resend them.
+            </summary>
+            <value><c>true</c> if messages are reliable.</value>
+            <seealso cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Ordered"/>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.DataChannel.State">
+            <summary>
+            The channel connection state represents the connection status when creating or closing the
+            data channel. Changes to this state are notified via the <see cref="E:Microsoft.MixedReality.WebRTC.DataChannel.StateChanged"/> event.
+            </summary>
+            <value>The channel connection state.</value>
+            <seealso cref="E:Microsoft.MixedReality.WebRTC.DataChannel.StateChanged"/>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.DataChannel.StateChanged">
+            <summary>
+            Event fired when the data channel state changes, as reported by <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.State"/>.
+            </summary>
+            <seealso cref="P:Microsoft.MixedReality.WebRTC.DataChannel.State"/>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.DataChannel.BufferingChanged">
+            <summary>
+            Event fired when the data channel buffering changes. Monitor this to ensure calls to
+            <see cref="M:Microsoft.MixedReality.WebRTC.DataChannel.SendMessage(System.Byte[])"/> do not fail. Internally the data channel contains
+            a buffer of messages to send that could not be sent immediately, for example due to
+            congestion control. Once this buffer is full, any further call to <see cref="M:Microsoft.MixedReality.WebRTC.DataChannel.SendMessage(System.Byte[])"/>
+            will fail until some mesages are processed and removed to make space.
+            </summary>
+            <seealso cref="M:Microsoft.MixedReality.WebRTC.DataChannel.SendMessage(System.Byte[])"/>.
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.DataChannel.MessageReceived">
+            <summary>
+            Event fires when a message is received through the data channel.
+            </summary>
+            <seealso cref="M:Microsoft.MixedReality.WebRTC.DataChannel.SendMessage(System.Byte[])"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel._handle">
+            <summary>
+            GC handle keeping the internal delegates alive while they are registered
+            as callbacks with the native code.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.DataChannel._interopHandle">
+            <summary>
+            Handle to the native object this wrapper is associated with.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.DataChannel.Finalize">
+            <summary>
+            Finalizer to ensure the data track is removed from the peer connection
+            and the managed resources are cleaned-up.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.DataChannel.Dispose">
+            <summary>
+            Remove the data track from the peer connection and destroy it.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.DataChannel.SendMessage(System.Byte[])">
+            <summary>
+            Send a message through the data channel. If the message cannot be sent, for example because of congestion
+            control, it is buffered internally. If this buffer gets full, an exception is thrown and this call is aborted.
+            The internal buffering is monitored via the <see cref="E:Microsoft.MixedReality.WebRTC.DataChannel.BufferingChanged"/> event.
+            </summary>
+            <param name="message">The message to send to the remote peer.</param>
+            <exception xref="InvalidOperationException">The native data channel is not initialized.</exception>
+            <exception xref="Exception">The internal buffer is full.</exception>
+            <seealso cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.InitializeAsync(Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration,System.Threading.CancellationToken)"/>
+            <seealso cref="P:Microsoft.MixedReality.WebRTC.PeerConnection.Initialized"/>
+            <seealso cref="E:Microsoft.MixedReality.WebRTC.DataChannel.BufferingChanged"/>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.DataChannelInterop.CallbackArgs">
+            <summary>
+            Utility to lock all data channel delegates registered with the native plugin and prevent their
+            garbage collection while registered.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.mrsBool">
+            <summary>
+            Interop boolean.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.MonoPInvokeCallbackAttribute">
+             <summary>
+             Attribute to decorate managed delegates used as native callbacks (reverse P/Invoke).
+             Required by Mono in Ahead-Of-Time (AOT) compiling, and Unity with the IL2CPP backend.
+             </summary>
+            
+             This attribute is required by Mono AOT and Unity IL2CPP, but not by .NET Core or Framework.
+             The implementation was copied from the Mono source code (https://github.com/mono/mono).
+             The type argument does not seem to be used anywhere in the code, and a stub implementation
+             like this seems to be enough for IL2CPP to be able to marshal the delegate (untested on Mono).
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.Interop.Utils.MemCpy(System.Void*,System.Void*,System.UInt64)">
+            <summary>
+            Unsafe utility to copy a contiguous block of memory.
+            This is equivalent to the C function <c>memcpy()</c>, and is provided for optimization purpose only.
+            </summary>
+            <param name="dst">Pointer to the beginning of the destination buffer data is copied to.</param>
+            <param name="src">Pointer to the beginning of the source buffer data is copied from.</param>
+            <param name="size">Size of the memory block, in bytes.</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.Interop.Utils.MemCpyStride(System.Void*,System.Int32,System.Void*,System.Int32,System.Int32,System.Int32)">
+             <summary>
+             Unsafe utility to copy a memory block with stride.
+            
+             This utility loops over the rows of the input memory block, and copy them to the output
+             memory block, then increment the read and write pointers by the source and destination
+             strides, respectively. For each row, exactly <paramref name="elem_size"/> bytes are copied,
+             even if the row stride is higher. The extra bytes in the destination buffer past the row
+             size until the row stride are left untouched.
+            
+             This is equivalent to the following pseudo-code:
+             <code>
+             for (int row = 0; row &lt; elem_count; ++row) {
+               memcpy(dst, src, elem_size);
+               dst += dst_stride;
+               src += src_stride;
+             }
+             </code>
+             </summary>
+             <param name="dst">Pointer to the beginning of the destination buffer data is copied to.</param>
+             <param name="dst_stride">Stride in bytes of the destination rows. This must be greater than
+             or equal to the row size <paramref name="elem_size"/>.</param>
+             <param name="src">Pointer to the beginning of the source buffer data is copied from.</param>
+             <param name="src_stride">Stride in bytes of the source rows. This must be greater than
+             or equal to the row size <paramref name="elem_size"/>.</param>
+             <param name="elem_size">Size of each row, in bytes.</param>
+             <param name="elem_count">Total number of rows to copy.</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.Interop.Utils.ThrowOnErrorCode(System.UInt32)">
+            <summary>
+            Helper to throw an exception based on an error code.
+            </summary>
+            <param name="res">The error code to turn into an exception, if not zero (MRS_SUCCESS).</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.Interop.Utils.SetFrameHeightRoundMode(Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode)">
+            <summary>
+            See <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetFrameHeightRoundMode(Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode)"/>.
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.InteropCallbacks">
+            <summary>
+            Utility to lock all low-level interop delegates registered with the native plugin for the duration
+            of the peer connection wrapper lifetime, and prevent their garbage collection.
+            </summary>
+            <remarks>
+            The delegate don't need to be pinned, just referenced to prevent garbage collection.
+            So referencing them from this class is enough to keep them alive and usable.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.PeerCallbackArgs">
+            <summary>
+            Utility to lock all optional delegates registered with the native plugin for the duration
+            of the peer connection wrapper lifetime, and prevent their garbage collection.
+            </summary>
+            <remarks>
+            The delegate don't need to be pinned, just referenced to prevent garbage collection.
+            So referencing them from this class is enough to keep them alive and usable.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration">
+            <summary>
+            Helper structure to pass video capture device configuration to the underlying C++ library.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoDeviceId">
+            <summary>
+            Video capture device unique identifier, as returned by <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.GetVideoCaptureDevicesAsync"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileId">
+            <summary>
+            Optional video profile unique identifier to use.
+            Ignored if the video capture device specified by <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoDeviceId"/> does not
+            support video profiles.
+            </summary>
+            <remarks>
+            This is generally preferred over <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileKind"/> to get full
+            control over the video profile selection. Specifying both this and <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileKind"/>
+            is discouraged, as it over-constraints the selection algorithm.
+            </remarks>
+            <seealso xref="MediaCapture.IsVideoProfileSupported(string)"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileKind">
+            <summary>
+            Optional video profile kind to select a video profile from.
+            Ignored if the video capture device specified by <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoDeviceId"/> does not
+            support video profiles.
+            </summary>
+            <remarks>
+            This is generally preferred over <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileId"/> to find a matching
+            capture format (resolution and/or framerate) when one does not care about which video
+            profile provides this capture format. Specifying both this and <see cref="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.VideoProfileId"/>
+            is discouraged, as it over-constraints the selection algorithm.
+            </remarks>
+            <seealso xref="MediaCapture.IsVideoProfileSupported(string)"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.Width">
+            <summary>
+            Optional capture resolution width, in pixels, or zero for no constraint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.Height">
+            <summary>
+            Optional capture resolution height, in pixels, or zero for no constraint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.Framerate">
+            <summary>
+            Optional capture framerate, in frames per second (FPS), or zero for no constraint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.EnableMixedRealityCapture">
+            <summary>
+            Enable Mixed Reality Capture (MRC). This flag is ignored if the platform doesn't support MRC.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.Interop.PeerConnectionInterop.VideoDeviceConfiguration.EnableMRCRecordingIndicator">
+            <summary>
+            When MRC is enabled, enable the on-screen recording indicator.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.MovingAverage">
+            <summary>
+            Utility to manage a moving average of a time series.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.MovingAverage.Capacity">
+            <summary>
+            Number of samples in the moving average window.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.MovingAverage.Average">
+            <summary>
+            Average value of the samples.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.MovingAverage._samples">
+            <summary>
+            Queue of samples in the moving window.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.MovingAverage.#ctor(System.Int32)">
+            <summary>
+            Create a new moving average with a given window size.
+            </summary>
+            <param name="capacity">The capacity of the sample window.</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.MovingAverage.Clear">
+            <summary>
+            Clear the moving average and discard all cached samples.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.MovingAverage.Push(System.Single)">
+            <summary>
+            Push a new sample and recalculate the current average.
+            </summary>
+            <param name="value">The new value to add.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.IceTransportType">
+            <summary>
+            Type of ICE candidates offered to the remote peer.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceTransportType.None">
+            <summary>
+            No ICE candidate offered.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceTransportType.Relay">
+            <summary>
+            Only advertize relay-type candidates, like TURN servers, to avoid leaking the IP address of the client.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceTransportType.NoHost">
+            ?
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceTransportType.All">
+            <summary>
+            Offer all types of ICE candidates.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.BundlePolicy">
+            <summary>
+            Bundle policy.
+            See https://www.w3.org/TR/webrtc/#rtcbundlepolicy-enum.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.BundlePolicy.Balanced">
+            <summary>
+            Gather ICE candidates for each media type in use (audio, video, and data). If the remote endpoint is
+            not bundle-aware, negotiate only one audio and video track on separate transports.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.BundlePolicy.MaxBundle">
+            <summary>
+            Gather ICE candidates for only one track. If the remote endpoint is not bundle-aware, negotiate only
+            one media track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.BundlePolicy.MaxCompat">
+            <summary>
+            Gather ICE candidates for each track. If the remote endpoint is not bundle-aware, negotiate all media
+            tracks on separate transports.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.SdpSemantic">
+            <summary>
+            SDP semantic used for (re)negotiating a peer connection.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.SdpSemantic.UnifiedPlan">
+            <summary>
+            Unified plan, as standardized in the WebRTC 1.0 standard.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.SdpSemantic.PlanB">
+            <summary>
+            Legacy Plan B, deprecated and soon removed.
+            Only available for compatiblity with older implementations if needed.
+            Do not use unless there is a problem with the Unified Plan.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.IceServer">
+            <summary>
+            ICE server configuration (STUN and/or TURN).
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceServer.Urls">
+             <summary>
+             List of TURN and/or STUN server URLs to use for NAT bypass, in order of preference.
+            
+             The scheme is defined in the core WebRTC implementation, and is in short:
+             stunURI     = stunScheme ":" stun-host [ ":" stun-port ]
+             stunScheme  = "stun" / "stuns"
+             turnURI     = turnScheme ":" turn-host [ ":" turn-port ] [ "?transport=" transport ]
+             turnScheme  = "turn" / "turns"
+             </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceServer.TurnUserName">
+            <summary>
+            Optional TURN server username.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceServer.TurnPassword">
+            <summary>
+            Optional TURN server credentials.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.IceServer.ToString">
+            <summary>
+            Format the ICE server data according to the encoded marshalling of the C++ API.
+            </summary>
+            <returns>The encoded string of ICE servers.</returns>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration">
+            <summary>
+            Configuration to initialize a <see cref="T:Microsoft.MixedReality.WebRTC.PeerConnection"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration.IceServers">
+            <summary>
+            List of TURN and/or STUN servers to use for NAT bypass, in order of preference.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration.IceTransportType">
+            <summary>
+            ICE transport policy for the connection.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration.BundlePolicy">
+            <summary>
+            Bundle policy for the connection.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration.SdpSemantic">
+            <summary>
+            SDP semantic for the connection.
+            </summary>
+            <remarks>Plan B is deprecated, do not use it.</remarks>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.IceConnectionState">
+            <summary>
+            State of an ICE connection.
+            </summary>
+            <remarks>
+            Due to the underlying implementation, this is currently a mix of the
+            <see href="https://www.w3.org/TR/webrtc/#rtcicegatheringstate-enum">RTPIceGatheringState</see>
+            and the <see href="https://www.w3.org/TR/webrtc/#rtcpeerconnectionstate-enum">RTPPeerConnectionState</see>
+            from the WebRTC 1.0 standard.
+            </remarks>
+            <seealso href="https://www.w3.org/TR/webrtc/#rtcicegatheringstate-enum"/>
+            <seealso href="https://www.w3.org/TR/webrtc/#rtcpeerconnectionstate-enum"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.New">
+            <summary>
+            Newly created ICE connection. This is the starting state.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Checking">
+            <summary>
+            ICE connection received an offer, but transports are not writable yet.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Connected">
+            <summary>
+            Transports are writable.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Completed">
+            <summary>
+            ICE connection finished establishing.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Failed">
+            <summary>
+            Failed establishing an ICE connection.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Disconnected">
+            <summary>
+            ICE connection is disconnected, there is no more writable transport.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.IceConnectionState.Closed">
+            <summary>
+            The peer connection was closed entirely.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.VideoCaptureDevice">
+            <summary>
+            Identifier for a video capture device.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureDevice.id">
+            <summary>
+            Unique device identifier.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureDevice.name">
+            <summary>
+            Friendly device name.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.VideoCaptureFormat">
+            <summary>
+            Capture format for a video track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureFormat.width">
+            <summary>
+            Frame width, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureFormat.height">
+            <summary>
+            Frame height, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureFormat.framerate">
+            <summary>
+            Capture framerate, in frames per second.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoCaptureFormat.fourcc">
+            <summary>
+            FOURCC identifier of the video encoding.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection">
+            <summary>
+            The WebRTC peer connection object is the entry point to using WebRTC.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelAddedDelegate">
+            <summary>
+            Delegate for <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelAdded"/> event.
+            </summary>
+            <param name="channel">The newly added data channel.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelRemovedDelegate">
+            <summary>
+            Delegate for <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelRemoved"/> event.
+            </summary>
+            <param name="channel">The data channel just removed.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.LocalSdpReadyToSendDelegate">
+            <summary>
+            Delegate for <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.LocalSdpReadytoSend"/> event.
+            </summary>
+            <param name="type">SDP message type, one of "offer", "answer", or "ice".</param>
+            <param name="sdp">Raw SDP message content.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.IceCandidateReadytoSendDelegate">
+            <summary>
+            Delegate for the <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.IceCandidateReadytoSend"/> event.
+            </summary>
+            <param name="candidate">Raw SDP message describing the ICE candidate.</param>
+            <param name="sdpMlineindex">Index of the m= line.</param>
+            <param name="sdpMid">Media identifier</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.IceStateChangedDelegate">
+            <summary>
+            Delegate for the <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.IceStateChanged"/> event.
+            </summary>
+            <param name="newState">The new ICE connection state.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.TrackKind">
+            <summary>
+            Kind of WebRTC track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.TrackKind.Unknown">
+            <summary>
+            Unknown track kind. Generally not initialized or error.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.TrackKind.Audio">
+            <summary>
+            Audio track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.TrackKind.Video">
+            <summary>
+            Video track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.TrackKind.Data">
+            <summary>
+            Data track.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind">
+            <summary>
+            Kind of video profile. This corresponds to the <see xref="Windows.Media.Capture.KnownVideoProfile"/>
+            enum of the <see xref="Windows.Media.Capture.MediaCapture"/> API.
+            </summary>
+            <seealso href="https://docs.microsoft.com/en-us/uwp/api/windows.media.capture.knownvideoprofile"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.Unspecified">
+            <summary>
+            Unspecified video profile kind. Used to remove any constraint on the video profile kind.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.VideoRecording">
+            <summary>
+            Video profile for video recording, often of higher quality and framerate at the expense
+            of power consumption and latency.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.HighQualityPhoto">
+            <summary>
+            Video profile for high quality photo capture.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.BalancedVideoAndPhoto">
+            <summary>
+            Balanced video profile to capture both videos and photos.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.VideoConferencing">
+            <summary>
+            Video profile for video conferencing, often of lower power consumption
+            and lower latency by deprioritizing higher resolutions.
+            This is the recommended profile for most WebRTC applications, if supported.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.PhotoSequence">
+            <summary>
+            Video profile for capturing a sequence of photos.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.HighFrameRate">
+            <summary>
+            Video profile containing high framerate capture formats.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.VariablePhotoSequence">
+            <summary>
+            Video profile for capturing a variable sequence of photos.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.HdrWithWcgVideo">
+            <summary>
+            Video profile for capturing videos with High Dynamic Range (HDR) and Wide Color Gamut (WCG).
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.HdrWithWcgPhoto">
+            <summary>
+            Video profile for capturing photos with High Dynamic Range (HDR) and Wide Color Gamut (WCG).
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.VideoProfileKind.VideoHdr8">
+            <summary>
+            Video profile for capturing videos with High Dynamic Range (HDR).
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings">
+            <summary>
+            Settings for adding a local video track.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoDevice">
+            <summary>
+            Optional video capture device to use for capture.
+            Use the default device if not specified.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoProfileId">
+            <summary>
+            Optional unique identifier of the video profile to use for capture,
+            if the device supports video profiles, as retrieved by one of:
+            - <see xref="MediaCapture.FindAllVideoProfiles"/>
+            - <see xref="MediaCapture.FindKnownVideoProfiles"/>
+            This requires <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoDevice"/> to be specified.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoProfileKind">
+            <summary>
+            Optional video profile kind to restrict the list of video profiles to consider.
+            Note that this is not exclusive with <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoProfileId"/>, although in
+            practice it is recommended to specify only one or the other.
+            This requires <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.videoDevice"/> to be specified.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.enableMrc">
+            <summary>
+            Enable Mixed Reality Capture (MRC) on devices supporting the feature.
+            This setting is silently ignored on device not supporting MRC.
+            </summary>
+            <remarks>
+            This is only supported on UWP.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.enableMrcRecordingIndicator">
+            <summary>
+            Display the on-screen recording indicator while MRC is enabled.
+            This setting is silently ignored on device not supporting MRC, or if
+            <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.enableMrc"/> is set to <c>false</c>.
+            </summary>
+            <remarks>
+            This is only supported on UWP.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.width">
+            <summary>
+            Optional capture resolution width, in pixels.
+            This must be a resolution width the device supports.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.height">
+            <summary>
+            Optional capture resolution height, in pixels.
+            This must be a resolution width the device supports.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings.framerate">
+            <summary>
+            Optional capture frame rate, in frames per second (FPS).
+            This must be a capture framerate the device supports.
+            </summary>
+            <remarks>
+            This is compared by strict equality, so is best left unspecified or to an exact value
+            retrieved by <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.GetVideoCaptureFormatsAsync(System.String)"/>.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredAudioCodec">
+            <summary>
+            Name of the preferred audio codec, or empty to let WebRTC decide.
+            See https://en.wikipedia.org/wiki/RTP_audio_video_profile for the standard SDP names.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredAudioCodecExtraParams">
+            <summary>
+            Advanced use only. A semicolon-separated list of "key=value" pairs of arguments
+            passed as extra parameters to the preferred audio codec during SDP filtering.
+            This enables configuring codec-specific parameters. Arguments are passed as is,
+            and there is no check on the validity of the parameter names nor their value.
+            This is ignored if <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredAudioCodec"/> is an empty string, or is not
+            a valid codec name found in the SDP message offer.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredVideoCodec">
+            <summary>
+            Name of the preferred video codec, or empty to let WebRTC decide.
+            See https://en.wikipedia.org/wiki/RTP_audio_video_profile for the standard SDP names.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredVideoCodecExtraParams">
+            <summary>
+            Advanced use only. A semicolon-separated list of "key=value" pairs of arguments
+            passed as extra parameters to the preferred video codec during SDP filtering.
+            This enables configuring codec-specific parameters. Arguments are passed as is,
+            and there is no check on the validity of the parameter names nor their value.
+            This is ignored if <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.PreferredVideoCodec"/> is an empty string, or is not
+            a valid codec name found in the SDP message offer.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.PeerConnection.Initialized">
+            <summary>
+            Boolean property indicating whether the peer connection has been initialized.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.PeerConnection.IsConnected">
+            <summary>
+            Indicates whether the peer connection is established and can exchange some
+            track content (audio/video/data) with the remote peer.
+            </summary>
+            <remarks>
+            This does not indicate whether the ICE exchange is done, as it
+            may continue after the peer connection negotiated a first session.
+            For ICE connection status, see the <see cref="E:Microsoft.MixedReality.WebRTC.PeerConnection.IceStateChanged"/> event.
+            </remarks>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.Connected">
+            <summary>
+            Event fired when a connection is established.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelAdded">
+            <summary>
+            Event fired when a data channel is added to the peer connection.
+            This event is always fired, whether the data channel is created by the local peer
+            or the remote peer, and is negotiated (out-of-band) or not (in-band).
+            If an in-band data channel is created by the local peer, the <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.ID"/>
+            field is not yet available when this event is fired, because the ID has not been
+            agreed upon with the remote peer yet.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.DataChannelRemoved">
+            <summary>
+            Event fired when a data channel is removed from the peer connection.
+            This event is always fired, whatever its creation method (negotiated or not)
+            and original creator (local or remote peer).
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.LocalSdpReadytoSend">
+            <summary>
+            Event that occurs when a local SDP message is ready to be transmitted.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.IceCandidateReadytoSend">
+            <summary>
+            Event that occurs when a local ICE candidate is ready to be transmitted.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.IceStateChanged">
+            <summary>
+            Event that occurs when the state of the ICE connection changed.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.RenegotiationNeeded">
+            <summary>
+            Event that occurs when a renegotiation of the session is needed.
+            This generally occurs as a result of adding or removing tracks,
+            and the user should call <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.CreateOffer"/> to actually
+            start a renegotiation.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.TrackAdded">
+            <summary>
+            Event that occurs when a remote track is added to the current connection.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.TrackRemoved">
+            <summary>
+            Event that occurs when a remote track is removed from the current connection.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.I420LocalVideoFrameReady">
+            <summary>
+            Event that occurs when a video frame from a local track has been
+            produced locally and is available for render.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.I420RemoteVideoFrameReady">
+            <summary>
+            Event that occurs when a video frame from a remote peer has been
+            received and is available for render.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.ARGBLocalVideoFrameReady">
+            <summary>
+            Event that occurs when a video frame from a local track has been
+            produced locally and is available for render.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.ARGBRemoteVideoFrameReady">
+            <summary>
+            Event that occurs when a video frame from a remote peer has been
+            received and is available for render.
+            </summary>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.LocalAudioFrameReady">
+            <summary>
+            Event that occurs when an audio frame from a local track has been
+            produced locally and is available for render.
+            </summary>
+            <remarks>
+            WARNING -- This is currently not implemented in the underlying WebRTC
+            implementation, so THIS EVENT IS NEVER FIRED.
+            </remarks>
+        </member>
+        <member name="E:Microsoft.MixedReality.WebRTC.PeerConnection.RemoteAudioFrameReady">
+            <summary>
+            Event that occurs when an audio frame from a remote peer has been
+            received and is available for render.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection._selfHandle">
+            <summary>
+            GCHandle to self for the various native callbacks.
+            This also acts as a marker of a connection created or in the process of being created.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection._nativePeerhandle">
+            <summary>
+            Handle to the native PeerConnection object.
+            </summary>
+            <remarks>
+            In native land this is a <code>Microsoft::MixedReality::WebRTC::PeerConnectionHandle</code>.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection._initTask">
+            <summary>
+            Initialization task returned by <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.InitializeAsync(Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration,System.Threading.CancellationToken)"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection._isClosing">
+            <summary>
+            Boolean to indicate if <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.Close"/> has been called and is waiting for a pending
+            initializing task <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection._initTask"/> to complete or cancel.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection._openCloseLock">
+            <summary>
+            Lock for asynchronous opening and closing of the connection, protecting
+            changes to <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection._nativePeerhandle"/>, <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection._selfHandle"/>,
+            <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection._initTask"/>, and <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection._isClosing"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.InitializeAsync(Microsoft.MixedReality.WebRTC.PeerConnectionConfiguration,System.Threading.CancellationToken)">
+            <summary>
+            Initialize the current peer connection object asynchronously.
+            </summary>
+            <param name="config">Configuration for initializing the peer connection.</param>
+            <param name="token">Optional cancellation token for the initialize task. This is only used if
+            the singleton task was created by this call, and not a prior call.</param>
+            <returns>The singleton task used to initialize the underlying native peer connection.</returns>
+            <remarks>This method is multi-thread safe, and will always return the same task object
+            from the first call to it until the peer connection object is deinitialized. This allows
+            multiple callers to all execute some action following the initialization, without the need
+            to force a single caller and to synchronize with it.</remarks>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.Close">
+            <summary>
+            Close the peer connection and destroy the underlying native resources.
+            </summary>
+            <remarks>This is equivalent to <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.Dispose"/>.</remarks>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.Dispose">
+            <summary>
+            Dispose of native resources by closing the peer connection.
+            </summary>
+            <remarks>This is equivalent to <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.Close"/>.</remarks>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddLocalVideoTrackAsync(Microsoft.MixedReality.WebRTC.PeerConnection.LocalVideoTrackSettings)">
+            <summary>
+            Add to the current connection a video track from a local video capture device (webcam).
+            </summary>
+            <param name="settings">Video capture settings for the local video track.</param>
+            <returns>Asynchronous task completed once the device is capturing and the track is added.</returns>
+            <remarks>
+            On UWP this requires the "webcam" capability.
+            See <see href="https://docs.microsoft.com/en-us/windows/uwp/packaging/app-capability-declarations"/>
+            for more details.
+            </remarks>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetLocalVideoTrackEnabled(System.Boolean)">
+            <summary>
+            Enable or disable the local video track associated with this peer connection.
+            Disable video tracks are still active, but emit only black frames.
+            </summary>
+            <param name="enabled"><c>true</c> to enable the track, or <c>false</c> to disable it</param>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.IsLocalVideoTrackEnabled">
+            <summary>
+            Check if the local video track associated with this peer connection is enabled.
+            Disable video tracks are still active, but emit only black frames.
+            </summary>
+            <returns><c>true</c> if the track is enabled, or <c>false</c> otherwise</returns>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.RemoveLocalVideoTrack">
+            <summary>
+            Remove from the current connection the local video track added with <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddLocalAudioTrackAsync"/>.
+            </summary>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddLocalAudioTrackAsync">
+            <summary>
+            Add to the current connection an audio track from a local audio capture device (microphone).
+            </summary>
+            <returns>Asynchronous task completed once the device is capturing and the track is added.</returns>
+            <remarks>
+            On UWP this requires the "microphone" capability.
+            See <see href="https://docs.microsoft.com/en-us/windows/uwp/packaging/app-capability-declarations"/>
+            for more details.
+            </remarks>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetLocalAudioTrackEnabled(System.Boolean)">
+            <summary>
+            Enable or disable the local audio track associated with this peer connection.
+            Disable audio tracks are still active, but are silent.
+            </summary>
+            <param name="enabled"><c>true</c> to enable the track, or <c>false</c> to disable it</param>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.IsLocalAudioTrackEnabled">
+            <summary>
+            Check if the local audio track associated with this peer connection is enabled.
+            Disable audio tracks are still active, but are silent.
+            </summary>
+            <returns><c>true</c> if the track is enabled, or <c>false</c> otherwise</returns>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.RemoveLocalAudioTrack">
+            <summary>
+            Remove from the current connection the local audio track added with <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddLocalAudioTrackAsync"/>.
+            </summary>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddDataChannelAsync(System.UInt16,System.String,System.Boolean,System.Boolean)">
+             <summary>
+             Add a new out-of-band data channel with the given ID.
+            
+             A data channel is negotiated out-of-band when the peers agree on an identifier by any mean
+             not known to WebRTC, and both open a data channel with that ID. The WebRTC will match the
+             incoming and outgoing pipes by this ID to allow sending and receiving through that channel.
+            
+             This requires some external mechanism to agree on an available identifier not otherwise taken
+             by another channel, and also requires to ensure that both peers explicitly open that channel.
+             </summary>
+             <param name="id">The unique data channel identifier to use.</param>
+             <param name="label">The data channel name.</param>
+             <param name="ordered">Indicates whether data channel messages are ordered (see
+             <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Ordered"/>).</param>
+             <param name="reliable">Indicates whether data channel messages are reliably delivered
+             (see <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Reliable"/>).</param>
+             <returns>Returns a task which completes once the data channel is created.</returns>
+             <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+             <exception xref="InvalidOperationException">SCTP not negotiated.</exception>
+             <exception xref="ArgumentOutOfRangeException">Invalid data channel ID, must be in [0:65535].</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddDataChannelAsync(System.String,System.Boolean,System.Boolean)">
+             <summary>
+             Add a new in-band data channel whose ID will be determined by the implementation.
+            
+             A data channel is negotiated in-band when one peer requests its creation to the WebRTC core,
+             and the implementation negotiates with the remote peer an appropriate ID by sending some
+             SDP offer message. In that case once accepted the other peer will automatically create the
+             appropriate data channel on its side with that negotiated ID, and the ID will be returned on
+             both sides to the user for information.
+            
+             Compares to out-of-band messages, this requires exchanging some SDP messages, but avoids having
+             to determine a common unused ID and having to explicitly open the data channel on both sides.
+             </summary>
+             <param name="label">The data channel name.</param>
+             <param name="ordered">Indicates whether data channel messages are ordered (see
+             <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Ordered"/>).</param>
+             <param name="reliable">Indicates whether data channel messages are reliably delivered
+             (see <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Reliable"/>).</param>
+             <returns>Returns a task which completes once the data channel is created.</returns>
+             <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+             <exception xref="InvalidOperationException">SCTP not negotiated.</exception>
+             <exception xref="ArgumentOutOfRangeException">Invalid data channel ID, must be in [0:65535].</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddDataChannelAsyncImpl(System.Int32,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            Add a new in-band or out-of-band data channel.
+            </summary>
+            <param name="id">Identifier in [0:65535] of the out-of-band data channel, or <c>-1</c> for in-band.</param>
+            <param name="label">The data channel name.</param>
+            <param name="ordered">Indicates whether data channel messages are ordered (see
+            <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Ordered"/>).</param>
+            <param name="reliable">Indicates whether data channel messages are reliably delivered
+            (see <see cref="P:Microsoft.MixedReality.WebRTC.DataChannel.Reliable"/>).</param>
+            <returns>Returns a task which completes once the data channel is created.</returns>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+            <exception xref="InvalidOperationException">SCTP not negotiated.</exception>
+            <exception xref="ArgumentOutOfRangeException">Invalid data channel ID, must be in [0:65535].</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.AddIceCandidate(System.String,System.Int32,System.String)">
+            <summary>
+            Inform the WebRTC peer connection of a newly received ICE candidate.
+            </summary>
+            <param name="sdpMid"></param>
+            <param name="sdpMlineindex"></param>
+            <param name="candidate"></param>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.CreateOffer">
+            <summary>
+            Create an SDP offer message as an attempt to establish a connection.
+            </summary>
+            <returns><c>true</c> if the offer was created successfully.</returns>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.CreateAnswer">
+            <summary>
+            Create an SDP answer message to a previously-received offer, to accept a connection.
+            </summary>
+            <returns><c>true</c> if the offer was created successfully.</returns>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetBitrate(System.Nullable{System.UInt32},System.Nullable{System.UInt32},System.Nullable{System.UInt32})">
+            <summary>
+            Set the bitrate allocated to all RTP streams sent by this connection.
+            Other limitations might affect these limits and are respected (for example
+            "b=AS" in SDP).
+            </summary>
+            <param name="minBitrateBps">Minimum bitrate in bits per second.</param>
+            <param name="startBitrateBps">Start/current target bitrate in bits per second.</param>
+            <param name="maxBitrateBps">Maximum bitrate in bits per second.</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetRemoteDescription(System.String,System.String)">
+             <summary>
+             Pass the given SDP description received from the remote peer via signaling to the
+             underlying WebRTC implementation, which will parse and use it.
+            
+             This must be called by the signaler when receiving a message.
+             </summary>
+             <param name="type">The type of SDP message ("offer", "answer", "ice")</param>
+             <param name="sdp">The content of the SDP message</param>
+             <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.ThrowIfConnectionNotOpen">
+            <summary>
+            Utility to throw an exception if a method is called before the underlying
+            native peer connection has been initialized.
+            </summary>
+            <exception xref="InvalidOperationException">The peer connection is not intialized.</exception>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.GetVideoCaptureDevicesAsync">
+            <summary>
+            Get the list of available video capture devices.
+            </summary>
+            <returns>The list of available video capture devices.</returns>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.GetVideoCaptureFormatsAsync(System.String)">
+            <summary>
+            Enumerate the video capture formats for the specified video captur device.
+            </summary>
+            <param name="deviceId">Unique identifier of the video capture device to enumerate the
+            capture formats of, as retrieved from the <see cref="F:Microsoft.MixedReality.WebRTC.VideoCaptureDevice.id"/> field of
+            a capture device enumerated with <see cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.GetVideoCaptureDevicesAsync"/>.</param>
+            <returns>The list of available video capture formats for the specified video capture device.</returns>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode">
+            <summary>
+            Frame height round mode.
+            </summary>
+            <seealso cref="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetFrameHeightRoundMode(Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode)"/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode.None">
+            <summary>
+            Leave frames unchanged.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode.Crop">
+            <summary>
+            Crop frame height to the nearest multiple of 16.
+            ((height - nearestLowerMultipleOf16) / 2) rows are cropped from the top and
+            (height - nearestLowerMultipleOf16 - croppedRowsTop) rows are cropped from the bottom.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode.Pad">
+            <summary>
+            Pad frame height to the nearest multiple of 16.
+            ((nearestHigherMultipleOf16 - height) / 2) rows are added symmetrically at the top and
+            (nearestHigherMultipleOf16 - height - addedRowsTop) rows are added symmetrically at the bottom.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.SetFrameHeightRoundMode(Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode)">
+            <summary>
+            [HoloLens 1 only]
+            Use this function to select whether resolutions where height is not multiple of 16
+            should be cropped, padded or left unchanged.
+            Default is <see cref="F:Microsoft.MixedReality.WebRTC.PeerConnection.FrameHeightRoundMode.Crop"/> to avoid severe artifacts produced by
+            the H.264 hardware encoder on HoloLens 1.
+            This has no effect on other platforms.
+            </summary>
+            <param name="value">The rounding mode for video frames.</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.PeerConnection.OnLocalSdpReadytoSend(System.String,System.String)">
+            <summary>
+            Callback invoked by the internal WebRTC implementation when it needs a SDP message
+            to be dispatched to the remote peer.
+            </summary>
+            <param name="type">The SDP message type.</param>
+            <param name="sdp">The SDP message content.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.TaskExtensions">
+            <summary>
+            Collection of extension methods for <xref href="System.Threading.Tasks.Task"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.TaskExtensions.IgnoreCancellation(System.Threading.Tasks.Task)">
+            <summary>
+            Prevents <see xref="TaskCanceledException"/> or <see xref="OperationCanceledException"/> from trickling up.
+            </summary>
+            <param name="task">The task to ignore exceptions for.</param>
+            <returns>A wrapping task for the given task.</returns>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.TaskExtensions.IgnoreCancellation``1(System.Threading.Tasks.Task{``0},``0)">
+            <summary>
+            Prevents <see xref="TaskCanceledException"/> or <see xref="OperationCanceledException"/> from trickling up.
+            </summary>
+            <typeparam name="T">The result type of the Task.</typeparam>
+            <param name="task">The task to ignore exceptions for.</param>
+            <param name="defaultCancellationReturn">The default value to return in case the task is cancelled.</param>
+            <returns>A wrapping task for the given task.</returns>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.TaskExtensions.AsTask(System.Threading.CancellationToken)">
+            <summary>
+            A simple helper to enable "awaiting" a <see xref="CancellationToken"/> by creating a task wrapping it.
+            </summary>
+            <param name="cancellationToken">The <see xref="CancellationToken"/> to await.</param>
+            <returns>The task that can be awaited.</returns>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.TaskExtensions.Unless(System.Threading.Tasks.Task,System.Threading.CancellationToken)">
+            <summary>
+            The task will be awaited until the cancellation token is triggered. (await task unless cancelled).
+            </summary>
+            <remarks>This is different from cancelling the task. The use case is to enable a calling method 
+            bow out of the await that it can't cancel, but doesn't require completion/cancellation in order to cancel it's own execution.</remarks>
+            <param name="task">The task to await.</param>
+            <param name="cancellationToken">The cancellation token to stop awaiting.</param>
+            <returns>The task that can be awaited unless the cancellation token is triggered.</returns>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.I420AVideoFrame">
+            <summary>
+            Single video frame encoded in I420A format (triplanar YUV + alpha, 18 bits per pixel).
+            See e.g. https://wiki.videolan.org/YUV/#I420 for details.
+            </summary>
+            <remarks>
+            The use of <c>ref struct</c> is an optimization to avoid heap allocation on each frame while
+            having a nicer-to-use container to pass a frame accross methods.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.width">
+            <summary>
+            Frame width, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.height">
+            <summary>
+            Frame height, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.dataY">
+            <summary>
+            Pointer to the Y plane buffer.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.dataU">
+            <summary>
+            Pointer to the U plane buffer.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.dataV">
+            <summary>
+            Pointer to the V plane buffer.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.dataA">
+            <summary>
+            Optional pointer to the alpha plane buffer, if any, or <c>null</c> if the frame has no alpha plane.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.strideY">
+            <summary>
+            Stride in bytes between rows of the Y plane.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.strideU">
+            <summary>
+            Stride in bytes between rows of the U plane.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.strideV">
+            <summary>
+            Stride in bytes between rows of the V plane.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.I420AVideoFrame.strideA">
+            <summary>
+            Stride in bytes between rows of the A plane, if present.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.I420AVideoFrame.CopyTo(System.Byte[])">
+            <summary>
+            Copy the frame content to a <xref href="System.Byte"/>[] buffer as a contiguous block of memory
+            containing the Y, U, and V planes one after another, and the alpha plane at the end if
+            present.
+            </summary>
+            <param name="buffer">The destination buffer to copy the frame to.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.I420VideoFrameDelegate">
+            <summary>
+            Delegate used for events when an I420-encoded video frame has been produced
+            and is ready for consumption.
+            </summary>
+            <param name="frame">The newly available I420-encoded video frame.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.ARGBVideoFrame">
+            <summary>
+            Single video frame encoded in ARGB interleaved format (32 bits per pixel).
+            </summary>
+            <remarks>
+            The use of <c>ref struct</c> is an optimization to avoid heap allocation on each frame while
+            having a nicer-to-use container to pass a frame accross methods.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.ARGBVideoFrame.width">
+            <summary>
+            Frame width, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.ARGBVideoFrame.height">
+            <summary>
+            Frame height, in pixels.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.ARGBVideoFrame.data">
+            <summary>
+            Pointer to the data buffer containing the ARBG data for each pixel.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.ARGBVideoFrame.stride">
+            <summary>
+            Stride in bytes between the ARGB rows.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.ARGBVideoFrameDelegate">
+            <summary>
+            Delegate used for events when an ARGB-encoded video frame has been produced
+            and is ready for consumption.
+            </summary>
+            <param name="frame">The newly available ARGB-encoded video frame.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.IVideoFrameStorage">
+            <summary>
+            Interface for a storage of a single video frame.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameStorage.Capacity">
+            <summary>
+            Storage capacity, in bytes.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameStorage.Width">
+            <summary>
+            Frame width, in pixels.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameStorage.Height">
+            <summary>
+            Frame height, in pixels.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameStorage.Buffer">
+            <summary>
+            Raw storage buffer of capacity <see cref="P:Microsoft.MixedReality.WebRTC.IVideoFrameStorage.Capacity"/>.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage">
+            <summary>
+            Storage for a video frame encoded in I420 format.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Capacity">
+            <summary>
+            Total capacity of the storage, in bytes.
+            This can be assigned to resize the storage.
+            </summary>
+            <remarks>
+            Reading this property is equivalent to reading the <see xref="System.Array.LongLength"/>
+            property of <see cref="P:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Buffer"/>.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Width">
+            <summary>
+            Frame width, in pixels.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Height">
+            <summary>
+            Frame height, in pixels.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Buffer">
+            <summary>
+            Raw byte buffer containing the frame data.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.I420VideoFrameStorage.Resize(System.UInt64)">
+            <summary>
+            Resize the internal buffer to the given capacity.
+            This has no effect if the new capacity is smaller than the current one.
+            </summary>
+            <param name="capacity">The new desired capacity, in bytes.</param>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.IVideoFrameQueue">
+            <summary>
+            Interface for a queue of video frames.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameQueue.QueuedFramesPerSecond">
+            <summary>
+            Get the number of frames enqueued per seconds.
+            This is generally an average statistics representing how fast a video source
+            produces some video frames.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameQueue.DequeuedFramesPerSecond">
+            <summary>
+            Get the number of frames enqueued per seconds.
+            This is generally an average statistics representing how fast a video sink
+            consumes some video frames, typically to render them.
+            </summary>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.IVideoFrameQueue.DroppedFramesPerSecond">
+            <summary>
+            Get the number of frames dropped per seconds.
+            This is generally an average statistics representing how many frames were
+            enqueued by a video source but not dequeued fast enough by a video sink,
+            meaning the video sink renders at a slower framerate than the source can produce.
+            </summary>
+        </member>
+        <member name="T:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1">
+            <summary>
+            Small queue of video frames received from a source and pending delivery to a sink.
+            Used as temporary buffer between the WebRTC callback (push model) and the video
+            player rendering (pull model). This also handles dropping frames when the source
+            is faster than the sink, by limiting the maximum queue length.
+            </summary>
+            <typeparam name="T">The type of video frame storage</typeparam>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.QueuedFramesPerSecond">
+            <inheritdoc/>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.DequeuedFramesPerSecond">
+            <inheritdoc/>
+        </member>
+        <member name="P:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.DroppedFramesPerSecond">
+            <inheritdoc/>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._frameQueue">
+            <summary>
+            Queue of frames pending delivery to sink.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._unusedFramePool">
+            <summary>
+            Pool of unused frames available for reuse, to avoid memory allocations.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._maxQueueLength">
+            <summary>
+            Maximum queue length in number of frames.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._stopwatch">
+            <summary>
+            Shared clock for all frame statistics.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._lastQueuedTimeMs">
+            <summary>
+            Time in milliseconds since last frame was enqueued, as reported by <see cref="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._stopwatch"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._lastDequeuedTimeMs">
+            <summary>
+            Time in milliseconds since last frame was dequeued, as reported by <see cref="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._stopwatch"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._lastDroppedTimeMs">
+            <summary>
+            Time in milliseconds since last frame was dropped, as reported by <see cref="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._stopwatch"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._queuedFrameTimeAverage">
+            <summary>
+            Moving average of the queued frame time, in frames per second.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._dequeuedFrameTimeAverage">
+            <summary>
+            Moving average of the dequeued frame time, in frames per second.
+            </summary>
+        </member>
+        <member name="F:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1._droppedFrameTimeAverage">
+            <summary>
+            Moving average of the dropped frame time, in frames per second.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.#ctor(System.Int32)">
+            <summary>
+            Create a new queue with a maximum frame length.
+            </summary>
+            <param name="maxQueueLength">Maxmimum number of frames to enqueue before starting to drop incoming frames</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.Clear">
+            <summary>
+            Clear the queue and drop all frames currently pending.
+            </summary>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.Enqueue(Microsoft.MixedReality.WebRTC.I420AVideoFrame)">
+            <summary>
+            Enqueue a new video frame encoded in I420 format.
+            If the internal queue reached its maximum capacity, do nothing and drop the frame.
+            </summary>
+            <param name="frame">The video frame to enqueue</param>
+            <returns>Return <c>true</c> if the frame was enqueued successfully, or <c>false</c> if it was dropped</returns>
+            <remarks>This should only be used if the queue has storage for a compatible video frame encoding.</remarks>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.Enqueue(Microsoft.MixedReality.WebRTC.ARGBVideoFrame)">
+            <summary>
+            Try to enqueue a new video frame encoded in raw ARGB format.
+            If the internal queue reached its maximum capacity, do nothing and drop the frame.
+            </summary>
+            <param name="frame">The video frame to enqueue</param>
+            <returns>Return <c>true</c> if the frame was enqueued successfully, or <c>false</c> if it was dropped</returns>
+            <remarks>This should only be used if the queue has storage for a compatible video frame encoding.</remarks>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.TryDequeue(`0@)">
+            <summary>
+            Try to dequeue a video frame, usually to be consumed by a video sink (video player).
+            </summary>
+            <param name="frame">On success, returns the dequeued frame.</param>
+            <returns>Return <c>true</c> on success or <c>false</c> if the queue is empty.</returns>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.RecycleStorage(`0)">
+            <summary>
+            Recycle a frame storage, putting it back into the internal pool for later reuse.
+            This prevents deallocation and reallocation of a frame, and decreases pressure on
+            the garbage collector.
+            </summary>
+            <param name="frame">The unused frame storage to recycle for a later new frame</param>
+        </member>
+        <member name="M:Microsoft.MixedReality.WebRTC.VideoFrameQueue`1.GetStorageFor(System.UInt64)">
+            <summary>
+            Get some video frame storage for a frame of the given byte size.
+            </summary>
+            <param name="byteSize">The byte size of the frame that the storage should accomodate</param>
+            <returns>A new or recycled storage if possible, or <c>null</c> if the queue reached its maximum capacity</returns>
+        </member>
+    </members>
+</doc>

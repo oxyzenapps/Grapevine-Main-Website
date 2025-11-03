@@ -1,0 +1,21 @@
+﻿
+@if (Model._SuggestedFriends.Count > 0)
+{
+    for (int i = 0; i < Model._SuggestedFriends.Count; i++)
+    {
+
+        <a href="#!"  class="crbox paddding5px12px linkactive cr_iconleft iconfillcheck">
+            <input type="checkbox" ContactID="@Model._SuggestedFriends[i].FeedChannelParticipantGroupID" class="SpecificFriends" name="a">
+            <div class="cr_content aligntop">
+                <img src="@Model._SuggestedFriends[i].FeedChannelLogo" alt_firstleter="@Model._SuggestedFriends[i].FeedChannelTitle.Trim().Substring(0,1)" height="30" width="30" class="mlr8px-im">
+                <div class="flexgrow1">
+                    <div class="c_black">@Model._SuggestedFriends[i].FeedChannelTitle</div>
+
+
+                </div>
+            </div>
+        </a>
+       
+
+    }
+}

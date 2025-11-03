@@ -1,0 +1,32 @@
+﻿ <div class="row mb0-im wh100">
+    <div class="col s12 l8 offset-l2">
+        <div class="right-align mb10px">
+            <a  href="#AddExpDocuments?#{{ExpDocDistributionRecID}}" class="{{ExpDocDistributionRecID==null ? 'disabled':''}} btn  waves-effect  blue grdtoprighttranswhite" title="Add New Expenses Document"><i class="material-icons left">add</i> New</a>
+        </div>
+
+        <div class="row padding5px">
+            <div class="col s6 l3 m4 padding5px" ng-repeat="x in ExpDocumentsListObj.Data">
+                <div class="relative">
+                    <img src="{{x.documentpath}}" grpvimgpannel="{{x.documentpath}}" class="actualsize w100 hoverable z-depth-1 white" height="150">
+                    <div class="padding5px absolute-im topright0px">
+                        <button title="Delete ?" class="box35px mw35px circle bg_tran_white_light border_none red-text material-icons waves-effect waves-hover" ng-click="delExpDoc({DocumentPath:x.documentpath,DistributionRecID:ExpDocDistributionRecID})">delete</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col s6 l3 m4 padding5px" ng-repeat="x in countLoop(6,0)" ng-if="ExpDocumentsListObj.Loading">
+             <div class="animation_shining overflow_hidden grey  lighten-2 w100" style="height:150px"></div>    
+            
+            </div>
+                <div class="padding10px grey-text text-darken-3 point-flex mh50vh" ng-if="ExpDocumentsListObj.Data.length==0">
+                    <div class=" center-align">
+                        <i class="material-icons    " style="font-size:60px;">receipt_long</i>
+                        <div class="bold_ex"> No Expense Documents  </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+</div>

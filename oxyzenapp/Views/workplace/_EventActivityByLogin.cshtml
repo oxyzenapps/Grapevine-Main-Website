@@ -1,0 +1,42 @@
+﻿
+@for (int i = 0; i < Model.Count; i++)
+{
+<div class="d-flex alignv padding10px">
+    <a href="#!" FeedID="@Model[i].FeedID" ActivityID="@Model[i].ActivityID" FeedChannelID="@Model[i].FeedChannelID" ActivityTypeID="@Model[i].ActivityTypeID" PageNo="@Model[i].PageNo" class="d-flex alignv linkactive fg1 SelectEvent">
+        <div class="relative mr8px">
+            <img src="@Model[i].ActivityImagePath" height="60" width="60" class="mw60px coversize vam">
+
+        </div>
+
+        <div class="fg1 mr10px">
+            <div class="c_red bold5 f13px grey-text">@Model[i].EventDateTime</div>
+            <div class="c_black bold f13px">
+                @Html.Raw(Model[i].ActivityDetails)<span class="withdot_before grey-text">@Model[i].ActivityTypeName</span>
+                <span class="c_black bold f13px">
+                    @if (Model[i].ActiveStatus == "False")
+                    {
+                        <span class="withdot_before grey-text">Cancelled</span>
+                    }
+                </span>
+            </div>
+                <div class="c_black f14px">@Model[i].ActivityDisplayLine</div>
+            
+        </div>
+    </a>
+    @if (Model[i].ActiveStatus != "False")
+    {
+        <a href="#dropdwoncancelmodal_@Model[i].ActivityID" ActivityID="@Model[i].ActivityID" IsResponded="@Model[i].IsResponded" IsActivityByLoginID="@Model[i].IsActivityByLoginID" IsCohost="@Model[i].IsCohost" class="c_black dropdown-trigger linkactive drop OpenActivityAction">
+            <i class="material-icons">more_horiz</i>
+        </a>
+        <ul id='dropdwoncancelmodal_@Model[i].ActivityID' class='dropdown-content'>
+            <li><a @*href="#delete_event_action"*@ class="c_light_black CancelActivity">Cancel</a></li>
+        </ul>
+    }
+
+
+</div>
+    //if (Model[Model.Count - 1].PageNo == "1" && i <= 2)
+    //{
+    //    break;
+    //}
+}

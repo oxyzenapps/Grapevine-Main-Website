@@ -1,0 +1,23 @@
+﻿@using oxyzenapp.Models
+@model Adddisplaybhkname
+@{
+    Layout = null;
+}
+
+<div class="dd-bhk-container tags">
+    <div class="prev-text tl">I would like to know more about</div>
+    <div class="generic-tag-container">
+        @foreach (var item in Model._displaybhkname)
+        {
+        <div class="config-tag selected" data-id="2" data-name="1 BHK">
+            <span class="bhk_namesite">@item.BhkNames</span>
+            <span class="config-tag_cross" style="padding-left: 10px; position: relative; right: 0; color: #FFC107; top: 0; font-weight: bold;">X</span>
+        </div>
+        }
+        <div class="dummy-form-elem form-element">
+            <div class="input-helper">
+                <div class="up-arrow"></div>
+            </div>
+        </div>
+    </div>
+</div>

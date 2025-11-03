@@ -1,0 +1,20 @@
+﻿@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+@foreach (var tags in Model.SubTagTypes)
+{
+    <div class="cr_toggle d-inline m4px ">
+        <input type="checkbox" class="cr_input GetAllcheckedtagvalues" FeedListCategoryID="@tags.FeedListCategoryID" FeedListTopicID="@tags.FeedListTopicID" FeedListTagValueID="@tags.FeedListTagValueID" FeedListTagValue="@tags.FeedListTagValue">
+        <div class="cr_default d-flex grey-text text-darken-1 f15px alignv brds5px padding5px ">
+            <i class="material-icons mr5px"> check_box_outline_blank</i>
+            <div class="mr5px">@tags.FeedListTagValue</div>
+        </div>
+        <div class="cr_active d-flex blue-text text-darken-1 brds5px padding5px blue lighten-5 f15px alignv">
+            <i class="material-icons mr5px"> check_box</i>
+            <div class="mr5px">@tags.FeedListTagValue</div>
+        </div>
+    </div>
+}

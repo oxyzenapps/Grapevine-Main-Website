@@ -1,0 +1,89 @@
+﻿
+@{
+    Layout = null;
+}
+@using OxyzenHomes.Models;
+@model ShpingPages
+
+<body class="smooth_scroll grey lighten-4">
+    @foreach (var payment in Model.OrderHeader)
+    {
+        <header class="d-flex alignv bgyel stickytop" dompx_prop="height,font-size" dompx_value="6.5,17">
+            <a href="#!" class="material-icons waves-circle waves-effect point-flex waves-light   c_green fz_inherit modal-close" ListingOrderID="@payment.ListingOrderID">arrow_back</a>
+            <div class="flexgrow1 c_green bold fz_inherit">
+                Pay Now
+            </div>
+        </header>
+        <div class="row mb0-im">
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="padding10px white">
+                    <small class="black-text   bold">Current Balance</small>
+                    <div class="input-field d-flex alignv mzero">
+                        <input type="text" class="validate" value="@payment.Currency_Prefix @Model.LedBalance1" disabled>
+                    </div>
+                    <small class="black-text   bold">Bill Amount</small>
+                    <div class="input-field d-flex alignv mzero">
+                        <input type="text" class="validate" value="@payment.Currency_Prefix @Model.BillAmount1" disabled>
+                    </div>
+                    <small class="black-text   bold">You Pay Now</small>
+                    <div class="input-field d-flex alignv mzero">
+                        <input type="text" class="validate" value="@payment.Currency_Prefix @Model.TotalOrderAmount1" disabled>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 center-align mb8px">
+                <div class="d-flex  alignv white" dompx_prop="font-size,margin-top,border-radius" dompx_value="20,30,40">
+                    <div class="cr_toggle mw50per border1pxleft_ccc" dompx_prop="padding" dompx_value="40">
+                        <input type="radio" class="cr_input GetPayment" name="paymentmode" paymentmode="cash" checked>
+                        <div class="cr_active bold_ex green-text">
+                            <div class="point-flex">
+                                <i class="fa fa-check-circle  mr10px"> </i> Cash On Delivery</div>
+                            </div>
+                        <div class="cr_default bold_ex grey-text">
+                            <div class="point-flex"><i class="fa fa-circle-o   mr10px"> </i>  Cash On Delivery </div></div>
+                    </div>
+                    <div class="cr_toggle mw50per" dompx_prop="padding" dompx_value="40">
+                        <input type="radio" class="cr_input GetPayment" name="paymentmode" paymentmode="payment" disabled>
+                        <div class="cr_active bold_ex green-text">
+                            <div class="point-flex"><i class="fa fa-check-circle  mr10px"> </i>Payment</div>
+                        </div>
+                        <div class="cr_default bold_ex grey-text"><div class="point-flex"><i class="fa fa-circle-o   mr10px"> </i>Payment</div> </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 center-align stickybottom grey lighten-4 padding5pxtb shadow_25black" dompx_prop="font-size" dompx_value="20,30,30">
+                <a href="#!" class="brds5px btn btn_smt waves-effect blue   bold_ex d-block mb8px" id="Process_cash" ListingOrderID="@payment.ListingOrderID"><i class="fa fa-spinner fa-spin"></i>Proceed with Payment</a>
+                @*<a href="#!" class="brds5px btn btn_smt waves-effect blue   bold_ex d-block mb8px" id="Process_Payment"  ListingOrderID="@payment.ListingOrderID"><i class="fa fa-spinner fa-spin"></i> PROCEED WITH PAYMENT</a>*@
+                <a href="#!" class="brds5px btn d-block btn_smt grey lighten-2 waves-effect  c_light_black bold_ex modal-close">CANCEL</a>
+            </div>
+            <div class="col s12 divider"></div>
+            <div class="col s12" dompx_prop="font-size,margin-top,margin-bottom" dompx_value="20,30,30,40">
+                <div class="grey-text  bold mb8px">Account Details for RTGS/NEFT</div>
+                <div class="padding10px white">
+                    <div class="borderbottom1pxed">
+                        <small class="black-text   bold">Bank Detail</small>
+                        <div class="grey-text mtb8px"></div>
+                    </div>
+                    <div class="borderbottom1pxed">
+                        <small class="black-text   bold">IFSC Code</small>
+                        <div class="grey-text mtb8px"> </div>
+                    </div>
+                    <div class="borderbottom1pxed">
+                        <small class="black-text   bold">Account Number</small>
+                        <div class="grey-text mtb8px"> </div>
+                    </div>
+                    <div class="borderbottom1pxed">
+                        <small class="black-text   bold">Branch</small>
+                        <div class="grey-text mtb8px"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</body>
+
+
+
+
+
+

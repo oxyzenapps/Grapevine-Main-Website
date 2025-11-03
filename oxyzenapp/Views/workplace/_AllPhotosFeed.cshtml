@@ -1,0 +1,772 @@
+﻿
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+@{
+    int count = 0;
+    var CustomerAppId = "";
+    cookies _cookies = new cookies();
+    CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Applicant_id"));
+    CustomerEntity obj = new CustomerEntity();
+    var loginInfo = obj.retrivelogininfo();
+
+
+}
+
+@if (Model._AllFeeds.Count > 0)
+{
+    for (int i = 0; i < Model._AllFeeds.Count; i++)
+    {
+        if (Model._AllFeeds[i].AdFeedID == 0)
+        {
+            if (Model._AllFeeds[i].MediaShow)
+            {
+                if (Model._AllFeeds[i]._FeedObjectFilePath.Count > 0)
+                {
+                    for (int j = 0; j < Model._AllFeeds[i]._FeedObjectFilePath.Count; j++)
+                    {
+                        
+                        <div class="mypost mzero postwithgroup  darkth_ele headerfixer videoselfBox AutoScroll" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                            @if (j == 0)
+                            {
+                            <div>
+                                @*<div class="d-flex alignv darktheme_ele  onvideoShow stickytop padding10px5px">
+            <a href="#!" class="material-icons white-text text-darken-2 point-flex  darktheme   modal-close box30px mw30px circle waves-effect waves-light mr10px">chevron_left</a>
+            <div class="fg1 bold_ex f25px">
+                Watch
+
+            </div>
+            <a href="#latest_spin_trendingmedia2" class="waves-effect white-text padding5px brds10px waves-light d-flex-inline alignv"><span class="mlr5px">Latest</span> <i class="material-icons">expand_more</i></a>
+        </div>*@
+                                <div class="padding2px darktheme divider"></div>
+                            </div>
+                                <div class="d-flex  z5  darkth_ele padding5px alignv ">
+                                    <a href="#!" class="material-icons onvideoHide grey-text text-darken-2 darkth_ele modal-close box25px mw25px circle waves-effect mr5px photo_feed_back">chevron_left</a>
+                                        @if (Model._AllFeeds[i].FeedByContact_Name != "")
+                                        {
+                                            <a class="userprofile mw40px darkth_ele mr5px gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid"><img src="@Model._AllFeeds[i].FeedByContact_Img" alt_firstleter="@Model._AllFeeds[i].FeedByContact_Name.Trim().Substring(0, 1)" class="coversize" /></a>
+                                        }
+                                        else
+                                        {
+                                            <a class="userprofile mw40px darkth_ele mr5px gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid"><img src="@Model._AllFeeds[i].FeedByContact_Img" alt_firstleter="G" class="coversize" /></a>
+                                        }
+
+                                   
+                                    <div class="fg1 darkth_ele">
+
+                                        @*<span class="post_user_name gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid">@Model._AllFeeds[i].FeedByContact_Name</span>*@
+                                        @if (Model._AllFeeds[i].FeedTagString != "")
+                                        {
+
+                                            <a href="#!" class="imgellupse" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <span>@Html.Raw(@Model._AllFeeds[i].FeedTagString.Replace("[" + Model._AllFeeds[i].FeelingIcon + "]", "<img src='" + Model._AllFeeds[i].FeelingIcon + "' height='15' width='15'>"))</span>
+                                                @*@if (Model.loginInfo.Count > 0)
+                {
+                    if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                    {*@
+                                                <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                                    @if (Model._AllFeeds[i].IsFollow == "1")
+                                                    {
+                                                        <input type="checkbox" checked class="cr_input">
+                                                        <b class="cr_default bold4">Follow</b>
+                                                        <b class="cr_active bold4">Unfollow</b>
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="cr_input">
+                                                        <b class="cr_active bold4">Follow</b>
+                                                        <b class="cr_default bold4">Unfollow</b>
+                                                    }
+
+
+                                                </span>
+                                                @*}
+                }*@
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="post_user_name gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid" FeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedChannelParticiapntTypeID="@Model._AllFeeds[i].FeedChannelParticiapntTypeID" ChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                                @Model._AllFeeds[i].FeedByContact_Name
+                                            </span>
+                                            if (Model._AllFeeds[i].FeedTagString == "")
+                                            {
+                                                <span class="post_group">@Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@Html.Raw(Model._AllFeeds[i].FeedChannelTitleGoTo)</span>
+
+                                            }
+
+
+                                            if (Model._AllFeeds[i]._GroupMembers.Count > 0)
+                                            {
+                                                <span class="post_group">
+                                                    <a href="#invitefriends" class="imgellupse modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        @for (int k = 0; k < Model._AllFeeds[i]._GroupMembers.Count; k++)
+                                                        {
+                                                            if (k <= 3)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i]._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                                                            }
+                                                        }
+
+                                                    </a>
+                                                    @if (Model._AllFeeds[i]._GroupMembers.Count > 3)
+                                                    {
+                                                        <span>+@(Model._AllFeeds[i].SharedFeed._GroupMembers.Count - 3) other</span>
+                                                    }
+                                                </span>
+
+                                            }
+
+                                            //if (Model.loginInfo.Count > 0)
+                                            //{
+                                            //    if (Model._AllFeeds[i].FeedByContactid != Model.loginInfo[0].ContactID)
+                                            //    {
+                                            <span class="withdot_before brds5px mb3px cr_toggle blue-text FollowFriend waves-effect" IsFollow="@Model._AllFeeds[i].IsFollow" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID">
+                                               @if (Model._AllFeeds[i].IsFollow == "1")
+                                               {
+                                                <input type="checkbox" checked class="cr_input">
+                                                <b class="cr_default bold4">Follow</b>
+                                                <b class="cr_active bold4">Unfollow</b>
+                                               }
+                                               else
+                                               {
+                                                <input type="checkbox" class="cr_input">
+                                                <b class="cr_active bold4">Follow</b>
+                                                <b class="cr_default bold4">Unfollow</b>
+                                               }
+                                            </span>
+                                            @*}
+            }*@
+                                        }
+                                        @*@if (Model._AllFeeds[i].FeedTagString != "")
+                                        {
+                                            <a href="#invitefriends" class="imgellupse darkth_ele modal-trigger getalltargetmembers c_black bold" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <span>@Html.Raw(Model._AllFeeds[i].FeedTagString.Replace("[" + Model._AllFeeds[i].FeelingIcon + "]", "<img src='" + Model._AllFeeds[i].FeelingIcon + "' height='15' width='15'>"))</span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="post_user_name darkth_ele gotoprofile" contactid="@Model._AllFeeds[i].FeedByContactid">
+                                                @Model._AllFeeds[i].FeedByContact_Name
+
+
+                                            </span>
+                                            <span>@@@Model._AllFeeds[i].FeedChannelTitle</span>
+                                            <span class="post_group darkth_ele">
+                                                @if (Model._AllFeeds[i]._GroupMembers.Count > 0)
+                                                {
+                                                    <a href="#invitefriends" class="imgellupse darkth_ele modal-trigger getalltargetmembers" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        @for (int k = 0; k < Model._AllFeeds[i]._GroupMembers.Count; k++)
+                                                        {
+                                                            if (k <= 3)
+                                                            {
+                                                                <img src="@Model._AllFeeds[i]._GroupMembers[k].ProfilePic" alt_firstleter="@Model._AllFeeds[i]._GroupMembers[k].full_name.Trim().Substring(0, 1)">
+                                                            }
+
+
+                                                        }
+
+                                                    </a>
+                                                }
+                                                @if (Model._AllFeeds[i]._GroupMembers.Count > 3)
+                                                {
+                                                    <span>+@(Model._AllFeeds[i]._GroupMembers.Count - 3) other</span>
+                                                }
+                                            </span>
+                                        }*@
+
+                                    </div>
+                                     <a href="#!" class="blackicon  modal-trigger darkth_ele box30px mw30px point-flex point-flex waves-effect circle EventsOnFeeds" SavePost="@Model._AllFeeds[i].SavedCount" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID" ObjectType="@Model._AllFeeds[i].ObjectType" FeedByFeedChannelTitle="@Model._AllFeeds[i].FeedByContact_Name" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" FeedID="@Model._AllFeeds[i].FeedID"><i class="material-icons"> more_horiz </i></a>
+                                   
+
+                                </div>
+                            }
+
+
+                        <div class="post-content darkth_ele" FeedObjectType="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType">
+                            @if (j == 0)
+                            {
+                                //if (Model._AllFeeds[i].FeedText != "")
+                                //{
+                                <div class="post-text-container seemore_container">
+                                    <div class="post-text seemore_text GetCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" seemore_dotpoint="3" seemore_maxheight="72">  @Html.Raw(Model._AllFeeds[i].FeedText)</div>
+                                    <div class="seemore_btn c_blue bold waves-effect brds5px ml5pxminus  paddinglr5px" toggle-text="See less">See More</div>
+                                </div>
+                                @*<div class="post-text darkth_ele paddinglr10px mb5px">@Html.Raw(Model._AllFeeds[i].FeedText) </div>*@
+                                if (Model._AllFeeds[i].PhotoCount > 1 || Model._AllFeeds[i].VideoCount > 1)
+                                {
+                                    <div class="post_feedback darkth_ele">
+                                        <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.CommentsCount > 0)
+                                            {
+                                                <a href="#commentwithpost" class="feedback-response darkth_ele modal-trigger GetCommentByFeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                                    <div class="likeduser_name darkth_ele allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                            <span>
+                                                                <span class="imgellupse sm darkth_ele">
+                                                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                                    {
+                                                                        if (k <= 2)
+                                                                        {
+
+                                                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+
+                                                                        }
+
+                                                                    }
+                                                                </span>
+                                                                <span class="likecounts darkth_ele c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                            </span>
+                                                        }
+
+                                                    </div>
+
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                                    {
+                                                        <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                                    }
+
+                                                    @if (Model._AllFeeds[i].vFeed_Seen_Count != "")
+                                                    {
+                                                        <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                                    }
+
+                                                </a>
+                                            }
+                                            else if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                            {
+                                                <a href="#peoplereacted" class="feedback-response darkth_ele modal-trigger postpopuphome" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                                    <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                        @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                            <span>
+                                                                <span class="imgellupse darkth_ele sm">
+                                                                    @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                                    {
+                                                                        if (k <= 2)
+                                                                        {
+
+                                                                            <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+
+                                                                        }
+
+                                                                    }
+                                                                </span>
+                                                                <span class="likecounts darkth_ele c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                            </span>
+                                                        }
+
+                                                    </div>
+
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                                    {
+                                                        <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                                    }
+
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                                    {
+                                                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                                    }
+                                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                                    {
+                                                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                                    }
+
+                                                </a>
+                                            }
+                                        </div>
+                                        <div class="d-flex alignv bordertop1pxed paddinglr5px darkth_ele">
+                                            <span class="post-time darkth_ele">
+                                                <i class="fa fa-clock-o fz_inherit mr5px"></i>@Model._AllFeeds[i].TimeOfPost
+                                            </span>
+
+                                            @if (CustomerAppId == Model._AllFeeds[i].FeedByContactid)
+                                            {
+
+                                                <a href='#groupprivacy' class='withdot_before modal-trigger darkth_ele linkactive whitespace_nowrap black-text f10px GetAllReactions' FeedID="@Model._AllFeeds[i].FeedID" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID">
+                                                    <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam " height="15" width="15"> <i class="fa fa-caret-down"></i>
+                                                </a>
+
+                                            }
+                                            else
+                                            {
+                                                <a class='withdot_before  linkactive darkth_ele whitespace_nowrap black-text f10px'>
+                                                    <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam " height="15" width="15">
+                                                </a>
+                                            }
+                                            <div class="feedback-btn">
+                                                @if (Model._AllFeeds[i].MyLikeTypeID != "0" && Model._AllFeeds[i].MyLikeTypeID != "" && Model._AllFeeds[i].MyLikeTypeID != null)
+                                                {
+
+                                                    <a href="#!" class="bold_ex  like_post  emojibox emoji_rection" reaction="@Model._AllFeeds[i].MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i].MyLikeTypeID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="cr_toggle d-inline">
+                                                            <input type="checkbox" checked class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                                            <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele " height="20" width="20"></canvas> </div>
+                                                            <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                        </div>
+
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="#!" class="bold_ex  like_post  emojibox" reaction="no_reaction">
+                                                        <div class="cr_toggle d-inline">
+                                                            <input type="checkbox" class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="0">
+                                                            <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele" height="20" width="20"></canvas> </div>
+                                                            <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                        </div>
+
+                                                    </a>
+                                                }
+
+
+                                                <a href="#commentwithpost_onmultipleimages" class="darkth_ele comment-feedback-btn modal-trigger GetSingleCommentByFeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedID="@Model._AllFeeds[i].FeedID"> <i class="fa fa-comment-o" aria-hidden="true"></i>  </a>
+                                                @*<a href="#sharepost" class="darkth_ele share-feedback-btn modal-trigger ShareFeed" ApplicationLogo="@Model._AllFeeds[i].ApplicationLogo" FeedText="@Model._AllFeeds[i].FeedText" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID"><canvas class="grpv-icons grpv-share coversize vam black" height="25" width="25"></canvas> </a>*@
+                                                <a href="#!">
+                                                    <canvas class="grpv-icons darkth_ele grpv-msg coversize vam black" height="20" width="20"></canvas>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="divider darkth_ele darkgray padding2px"></div>
+                                //}
+                            }
+
+
+                            <div class="uploadimages darkth_ele overflow_visible"  FeedID="@Model._AllFeeds[i].FeedID">
+
+                                @if (Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Photo")
+                                {
+                                    <a class="postdoc opensinglefeed" FeedByFeedChannelID="@Model._AllFeeds[i].FeedbyFeedChannelID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedObjectType="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType" ObjectCount="@Model._AllFeeds[i].PhotoCount" tgclass="" FeedID="@Model._AllFeeds[i].FeedID" tgclass="">
+                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath">
+                                    </a>
+                                }
+                                else if (Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Video Clip" || Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Live Stream" || Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Short Videos")
+                                {
+                            <div class="postdoc darkth_ele video_list overflow_visible" feedid="@Model._AllFeeds[i].FeedID" PageNo="@Model.PageNo" SearchID="@Model.SearchID">
+
+                                <div id="video_@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" PageNo="@Model.PageNo" SearchID="@Model.SearchID" class="orientation_support" videoselfposter="@Model._AllFeeds[i]._FeedObjectFilePath[j].VideoImagePath" video_reciever_self="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath">
+                                    <a href="#!" class="videoselfclick_request z1  d-block absolute topleft0px wh100"></a>
+                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j].VideoImagePath" class="videoposter"   />
+                                    <div class="afterwatchedControls  z5  bg_tran_black wh100  absolute topleft0px">
+                                        <div class="d-flex  point-flex wh100 relative">
+                                            <a href="#!" class="videoselfclick_request z1  d-block  absolute topleft0px wh100 z1"></a>
+                                            <div class="d-flex relative z4">
+                                                <a class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                    <i class="material-icons mauto box50px circle border1pxinherit point-flex">ondemand_video</i>
+                                                    <div class="f15px">More Videos Watch</div>
+                                                </a>
+                                                <a class="d-inline videowatchagain padding5px center-align w80px mw100px white-text waves-effect brds5px">
+                                                    <i class="material-icons mauto box50px circle point-flex border1pxinherit">replay</i><div class="f15px">Watch again</div>
+                                                </a>
+
+                                                <a href="#sharepost" FeedText="@Model._AllFeeds[i].FeedText" FeedID="@Model._AllFeeds[i].FeedID" ObjectTypeSrc="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" class="d-inline padding5px center-align w80px mw100px white-text waves-effect brds5px  modal-trigger ShareFeed">
+                                                    <i class="material-icons mauto box50px circle point-flex border1pxinherit">share</i>
+                                                    <div class="f15px">Share</div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="absolute z12 videoselfloader d-none topleft0px wh100">
+                                        <div class="point-flex wh100">
+                                            <div class="rippleloader"><div></div><div></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="videoself_controlsbox d-flex flex_col  just_fend  absolute wh100 bottomleft0px" style="display:none">
+                                        <div class="point-flex centerlize z4">
+                                            <a href="#!" class="material-icons mr10px white-text box30px mw30px waves-effect waves-light circle f30px   backward" replaySelfvideo>replay_10</a>
+
+                                            <div class="cr_toggle mlr10px white-text border2pxinherit     circle point-flex waves-effect waves-light"><input type="checkbox" class="cr_input videpself_playcontrol" checked="checked"><div class="cr_default"><i class="material-icons   vam" style="font-size:50px;">play_arrow</i></div><div class="cr_active"><i class="material-icons   vam" style="font-size:50px;">pause</i></div></div>
+                                            <a href="#!" class="material-icons ml10px white-text box30px mw30px waves-effect waves-light  circle f30px  forward" replaySelfvideo>forward_10</a>
+                                        </div>
+                                        <div class="w100  black">
+                                            <div class="d-flex  alignv padding5px  bg_trns_b_t white-text bold4">
+
+                                                <span class="ml2px f13px videoself_currenttime">00:00</span>/
+                                                <span class="mr2px f13px videoself_durationtime">00:00</span>
+                                                <div class="fg1"></div>
+                                                <div class="cr_toggle white-text box35px mw35px circle point-flex waves-effect ml5px waves-light"><input type="checkbox" class="cr_input videoself_mutecontrol"><div class="cr_default"><i class="material-icons vam">volume_off</i></div><div class="cr_active"><i class="material-icons vam">volume_up</i></div></div>
+                                                @*<a href="#!" class="mw35px mlr10px white-text circle videpself_rotatecontrol d-none waves-effect waves-light "><i class="point-flex box35px material-icons">screen_rotation</i></a>*@
+                                                <a class="box35px mw35px  ml5px  white-text circle point-flex material-icons waves-effect waves-light">
+                                                    cast
+                                                    @*<google-cast-launcher></google-cast-launcher>*@
+                                                </a>
+                                                @*<a  path="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath" class="box35px mw35px ml5px  white-text circle point-flex material-icons waves-effect waves-light btnCastVideo">
+                                                    play_arrow
+                                                    
+                                                </a>*@
+                                                @*<div style="height:35px !important;width:35px !important">
+                                                    <google-cast-launcher></google-cast-launcher>
+                                                </div>*@
+                                                <div class="box35px cr_toggle mw35px modal-trigger  ml5px  white-text circle point-flex  waves-effect waves-light "><input type="checkbox" piptrigger="self" class=" cr_input"><div class="cr_default"><i class="material-icons vam">picture_in_picture_alt</i></div><div class="cr_active"><i class="material-icons vam">picture_in_picture</i></div></div>
+                                                <a href="#videoself_settings" class="box35px mw35px modal-trigger  ml5px  white-text circle point-flex material-icons waves-effect waves-light" videoselfsettings="feedvideosettings">settings</a>
+                                            </div>
+                                            <div class="rangeslider  onvalue_range"><div class="range_timeline white"></div><input type="range" class="range_striker videoself-range   white" min="0" max="100" value="0"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="overflow_hidden padding5px"tg_on_off>
+                                <a href="#!" class="w100 d-flex aligntop mb5px  tgneartargetbox fc_inherit tg_on_off">
+                                   <div class="fg1 text_ellipse2lines bold">@Model._AllFeeds[i].FeedDetailTitle</div>
+                                    @if (@Model._AllFeeds[i].FeedDetailDescription.Trim() != "")
+                                    {
+                                        <i class="material-icons ml10px on_drp_switch">expand_more</i>
+                                    }
+                                    
+                                </a>
+                                <div class="off_switch upwardeffect ">@Html.Raw(Model._AllFeeds[i].FeedDetailDescription)</div>
+                                </div>
+                            </div>
+                                }
+                                            else if (Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType == "Audio Clip")
+                                            {
+
+                                    <div class="w100 fg1 relative onselfDiscoaudio ">
+                                        <div class="discolight z1"></div>
+                                        <div class="relative grdrainbow">
+                                            <img class="w100  officer" src="../workplace_resfile/images/icons/audiothummail.png">
+                                        </div>
+
+                                        <div class="d-flex alignv absolute z4 audioSelf_Valuebox w100 bg_trns_b_t_exlight  padding5px  bottomleft0px">
+                                            <a href="#!" class="relative circle point-flex circle waves-effect mr10px overflow-hidden white box50px mw50px getaudioselfvalue" audio_reciever_self="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectFilePath">
+                                                <i class="fa fa-play grey-text text-darken-3 vam songmode_icon"></i>
+                                                <!--<div class="timeline_bar_self_play"></div>-->
+                                            </a>
+                                            <div class="fg1 white-text">
+                                                <div class="d-flex alignv f14px padding5pxtb">
+                                                    <div class="bold4 fg1 f15px text_ellipse1lines">@Model._AllFeeds[i]._FeedObjectFilePath[j].FileName </div>
+                                                    <div class="d-flex alignv whitespace_nowrap mr10px"><span class="audioself-currentime mr5px">00:00</span>  <span> / </span>  <span class="audioself-duration ml5px">  00:00 </span></div>
+                                                </div>
+                                                <div class="d-flex alignv">
+
+                                                    <div class="rangeslider mr10px onvalue_range"><div class="range_timeline"></div><input type="range" class="range_striker audioself-range" min="0" max="100" value="0"></div>
+                                                    <div class="center-align  mr10px mw25px  grey lighten-3 circle waves-effect   d-block cr_toggle white-text bold">
+                                                        <input type="checkbox" class="cr_input AddtoPlaylist" FeedID="@Model._AllFeeds[i].FeedID" FeedObjectTypeID="@Model._AllFeeds[i]._FeedObjectFilePath[Model._AllFeeds[i]._FeedObjectFilePath.Count-1].FeedObjectTypeID">
+                                                        <div class="cr_default">
+                                                            <div class="box25px     grey-text text-darken-3     mw25px  circle point-flex">
+                                                                <i class="material-icons f17px">playlist_add </i>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cr_active">
+                                                            <div class="box25px mw25px  blue-text  circle point-flex">
+                                                                <i class="material-icons f17px">playlist_add_check </i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="center-align  mw25px mr10px  circle grey lighten-3 waves-effect   d-block cr_toggle white-text bold">
+                                                        <input type="checkbox" class="cr_input Addqueue" FeedID="@Model._AllFeeds[i].FeedID">
+                                                        <div class="cr_default">
+                                                            <div class="box25px mw25px    grey-text text-darken-3 f20px   circle point-flex">
+                                                                <i class="material-icons f17px">queue </i>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cr_active">
+                                                            <div class="box25px mw25px  blue-text   circle point-flex">
+                                                                <i class="material-icons f17px">queue_music </i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                }
+                            </div>
+
+                        </div>
+                            <div class="divider darkgray darkth_ele padding2px"></div>
+                        <div class="post_feedback darkth_ele" FeedObjectType="@Model._AllFeeds[i]._FeedObjectFilePath[j].FeedObjectType">
+
+                            @if (Model._AllFeeds[i].PhotoCount > 1 || Model._AllFeeds[i].VideoCount > 1)
+                                    {
+                                <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                    @if (Model._AllFeeds[i]._FeedObjectFilePath[j].CommentCount > 0)
+                                    {
+                                        <a href="#commentwithpost_onmultipleimages" class="feedback-response darkth_ele modal-trigger GetSingleCommentByFeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                            <div class="likeduser_name allfeedlikes darkth_ele" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[j].LikeCount > 0)
+                                    {
+                                                    <span>
+                                                        <span class="imgellupse sm darkth_ele">
+                                                            @for (int k = 0; k < Model._AllFeeds[i]._FeedObjectFilePath[j]._PhotosLikes.Count; k++)
+                                                            {
+                                                                if (k <= 2)
+                                                                {
+
+                                                                    <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j]._PhotosLikes[k].FeedLikeIcon" class="vam">
+
+
+                                                                }
+
+                                                            }
+                                                        </span>
+                                                        <span class="likecounts c_13px c_black darkth_ele">@Model._AllFeeds[i]._FeedObjectFilePath[j].vLikeCount</span>
+
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[j].vCommentsCount != "")
+                                {
+                                                <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._FeedObjectFilePath[j].vCommentsCount.</span>
+                                            }
+                                            @*@if (Model._AllFeeds[i].vFeed_Share_Count != "")
+                                                {
+                                                    <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i].vFeed_Share_Count.</span>
+                                                }*@
+                                            @if (Model._AllFeeds[i]._FeedObjectFilePath[j].vSeenCount != "")
+                                            {
+                                                <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._FeedObjectFilePath[j].vSeenCount</span>
+                                            }
+                                        </a>
+                                    }
+                                    else if (Model._AllFeeds[i]._FeedObjectFilePath[j].LikeCount > 0)
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath[j]._PhotosLikes.Count > 0)
+                                        {
+                                            <a href="#peoplereacted" class="feedback-response darkth_ele modal-trigger postpopuphome" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                                <div class="likeduser_name darkth_ele allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                    @if (Model._AllFeeds[i]._FeedObjectFilePath[j].LikeCount > 0)
+                                                {
+                                                        <span>
+                                                            <span class="imgellupse darkth_ele sm">
+                                                                @for (int k = 0; k < Model._AllFeeds[i]._FeedObjectFilePath[j]._PhotosLikes.Count; k++)
+                                                                {
+                                                                    if (k <= 2)
+                                                                    {
+
+                                                                        <img src="@Model._AllFeeds[i]._FeedObjectFilePath[j]._PhotosLikes[k].FeedLikeIcon" class="vam">
+
+
+                                                                    }
+
+                                                                }
+                                                            </span>
+                                                            <span class="likecounts darkth_ele c_13px c_black">@Model._AllFeeds[i]._FeedObjectFilePath[j].vLikeCount</span>
+
+                                                        </span>
+                                                    }
+
+                                                </div>
+
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[j].vCommentsCount != "")
+                                                {
+                                                    <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._FeedObjectFilePath[j].vCommentsCount.</span>
+                                                }
+                                                @*@if (Model._AllFeeds[i].vFeed_Share_Count != "")
+                                                    {
+                                                        <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i].vFeed_Share_Count.</span>
+                                                    }*@
+                                                @if (Model._AllFeeds[i]._FeedObjectFilePath[j].vSeenCount != "")
+                                                {
+                                                    <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._FeedObjectFilePath[j].vSeenCount</span>
+                                                }
+                                            </a>
+                                        }
+
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="reactions" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                    @if (Model._AllFeeds[i]._Feed_Like_Reactions.CommentsCount > 0)
+                                    {
+                                        <a href="#commentwithpost" class="feedback-response darkth_ele modal-trigger GetCommentByFeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                            <div class="likeduser_name darkth_ele allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                    <span>
+                                                        <span class="imgellupse sm darkth_ele">
+                                                            @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                            {
+                                                                if (k <= 2)
+                                                                {
+
+                                                                    <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+
+                                                                }
+
+                                                            }
+                                                        </span>
+                                                        <span class="likecounts darkth_ele c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                            {
+                                                <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                            }
+
+                                            @if (Model._AllFeeds[i].vFeed_Seen_Count != "")
+                                            {
+                                                <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                            }
+
+                                        </a>
+                                    }
+                                    else if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                    {
+                                        <a href="#peoplereacted" class="feedback-response darkth_ele modal-trigger postpopuphome" FeedID="@Model._AllFeeds[i].FeedID" style="display:flex">
+                                            <div class="likeduser_name allfeedlikes" feedid="@Model._AllFeeds[i].FeedID">
+
+                                                @if (Model._AllFeeds[i]._Feed_Like_Reactions.LikeCount > 0)
+                                                {
+                                                    <span>
+                                                        <span class="imgellupse darkth_ele sm">
+                                                            @for (int k = 0; k < Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes.Count; k++)
+                                                            {
+                                                                if (k <= 2)
+                                                                {
+
+                                                                    <img src="@Model._AllFeeds[i]._Feed_Like_Reactions._FeedLikeTypes[k].FeedLikeIcon" class="vam">
+
+
+                                                                }
+
+                                                            }
+                                                        </span>
+                                                        <span class="likecounts darkth_ele c_13px c_black">@Model._AllFeeds[i]._Feed_Like_Reactions.vLikeCount</span>
+
+                                                    </span>
+                                                }
+
+                                            </div>
+
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount != "")
+                                            {
+                                                <span class="comment_count darkth_ele" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vCommentsCount.</span>
+                                            }
+
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vShareCount.</span>
+                                            }
+                                            @if (Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount != "")
+                                            {
+                                                <span class="comment_count" FeedID="@Model._AllFeeds[i].FeedID"> @Model._AllFeeds[i]._Feed_Like_Reactions.vSeenCount</span>
+                                            }
+
+                                        </a>
+                                    }
+                                </div>
+                            }
+
+                            
+                            <div class="d-flex alignv bordertop1pxed paddinglr5px darkth_ele">
+                                <span class="post-time darkth_ele">
+                                    <i class="fa fa-clock-o fz_inherit mr5px"></i>@Model._AllFeeds[i].TimeOfPost
+                                </span>
+
+                                @if (CustomerAppId == Model._AllFeeds[i].FeedByContactid)
+                                {
+
+                                    <a href='#groupprivacy' class='withdot_before darkth_ele modal-trigger linkactive whitespace_nowrap black-text f10px GetAllReactions' FeedID="@Model._AllFeeds[i].FeedID" ExceptFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.ExceptFriendList" SpecificFriendList="@Model._AllFeeds[i]._Feed_Like_Reactions.SpecificFriendList" FeedVisibilityID="@Model._AllFeeds[i].FeedVisibilityID">
+                                        <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam " height="15" width="15"> <i class="fa fa-caret-down"></i>
+                                    </a>
+
+                                }
+                                else
+                                {
+                                    <a class='withdot_before  linkactive darkth_ele whitespace_nowrap black-text f10px'>
+                                        <img src="@Model._AllFeeds[i].FeedVisibilityIcon" class="coversize vam " height="15" width="15">
+                                    </a>
+                                }
+                                <div class="feedback-btn">
+                                    @if (Model._AllFeeds[i].PhotoCount > 1 || Model._AllFeeds[i].VideoCount > 1)
+                                    {
+                                        if (Model._AllFeeds[i]._FeedObjectFilePath[j].MyLikeTypeID != "0" && Model._AllFeeds[i]._FeedObjectFilePath[j].MyLikeTypeID != "" && Model._AllFeeds[i]._FeedObjectFilePath[j].MyLikeTypeID != null)
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="@Model._AllFeeds[i]._FeedObjectFilePath[j].MyLiketypeDescription" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" LikeTypeID="@Model._AllFeeds[i]._FeedObjectFilePath[j].MyLikeTypeID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" checked class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="no_reaction" LikeTypeID="1" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != "0" && Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != "" && Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID != null)
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLiketypeDescription" LikeTypeID="@Model._AllFeeds[i]._Feed_Like_Reactions.MyLikeTypeID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" checked class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="#!" class="bold_ex  like_post  emojibox" reaction="no_reaction" LikeTypeID="1" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" liketype="Post_Like" FeedID="@Model._AllFeeds[i].FeedID">
+                                                <div class="cr_toggle d-inline">
+                                                    <input type="checkbox" class="cr_input reactioninput" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID">
+                                                    <div class="cr_default"><canvas class="black mr5px grpv-icons grpv-like-o darkth_ele" height="20" width="20"></canvas> </div>
+                                                    <div class="cr_active d-flex alignv"><canvas class="reaction_picture" height="20" width="20"></canvas>  </div>
+                                                </div>
+
+                                            </a>
+                                        }
+                                    }
+                                    
+                                    <a href="#commentwithpost_onmultipleimages" class="comment-feedback-btn darkth_ele modal-trigger GetSingleCommentByFeedID" FeedID="@Model._AllFeeds[i].FeedID" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID"> <i class="fa fa-comment-o" aria-hidden="true"></i>  </a>
+                                    @*<a href="#sharepost" class="share-feedback-btn modal-trigger ShareFeed" FeedText="@Model._AllFeeds[i].FeedText" ObjectID="@Model._AllFeeds[i]._FeedObjectFilePath[j].ObjectID" FeedObjectType="@Model._AllFeeds[i].FeedObjectType" FeedID="@Model._AllFeeds[i].FeedID"><i class="fa fa-share" aria-hidden="true"></i> Share </a>*@
+                                    <a href="#!">
+                                        <canvas class="grpv-icons grpv-msg darkth_ele coversize vam black" height="20" width="20"></canvas>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="divider darkth_ele darkgray padding2px"></div>
+                        </div>
+                            
+                        </div>
+                       
+
+
+                    }
+                }
+
+            }
+        }
+
+
+    }
+}

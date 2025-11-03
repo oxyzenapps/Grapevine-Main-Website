@@ -1,0 +1,60 @@
+﻿@using oxyzenapp.Models
+@model AddCategorytype
+@{
+    ViewBag.Title = "indexhome";
+    Layout = null;
+    var incrt = 0;
+}
+
+<!--Fifth Div Start-->
+<div class="col s12" style="margin:0 auto;margin-top: 6px;">
+    <div class="outerdiv">
+
+        <h5 style="font-size:16px; padding-left:10px; color:#08419a; margin:10px 0px">Amenities</h5>
+        <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+            @foreach (var item in Model._Features_Category)
+            {
+                <div class="col-md-12" style="padding-left: 10px;">@item.Category_Name</div>
+                foreach (var item1 in Model._Features_type.Where(a => a.Features_catid == item.Features_catid))
+                {
+                    <div class="col s4 center-align" style="font-size: 13px; color: #616161;">
+                        <i class="amenity-icon @item1.feature_icon_path"></i>
+                        <span style="display:block;">@item1.Name</span>
+                    </div>
+                }
+            }
+            <div class="col s4 center-align" style="background-color: #ececec; padding: 4px 0px 4px 0px;margin-top: 20px; font-size: 15px;">
+                <a href="#modal1" style="color:#000;">
+                    <span>+ @Model._Features_type[0].Featurescount</span>
+                    <span style="display:block;">Amenities</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Fifth Div End-->
+<!--sixth Div Start-->
+@*@Html.Partial("_Developerdetail", Model)*@
+
+<div id="modal1" class="modal">
+
+    <div class="row">
+        @*<h5 style="font-size:17px;padding-left:10px;">Amenities</h5>*@
+        @foreach (var itemt in Model._Features_type)
+        {
+            <div class="row" style="padding: 0px 10px 10px 10px; margin-bottom:0px;">
+                <div class="col-md-12" style="padding-left: 25px; font-size: 16px; margin: 5px 0px;">@itemt.Name</div>
+            </div>
+            <div class='row'>
+                @foreach (var items in Model._Features_subtype.Where(a => a.Feature_typeid == itemt.Feature_typeid))
+                {
+
+                    <div class="col s6 center-align" style="margin:10px 0px">
+                        <i class="amenity-icon icon @items.icon_path"></i>
+                        <span style="display:block;font-size: 12px; margin-top: 6px;">@items.name</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

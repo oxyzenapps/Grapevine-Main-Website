@@ -1,0 +1,392 @@
+﻿@using OxyzenHomes.Framework;
+@{
+    Layout = null;
+    OxyzenHomes.Framework.ModuleFramework obj = new ModuleFramework();
+    var ssn = "";
+    var CustomerAppId = "";
+    cookies _cookies = new cookies();
+    try
+    {
+        ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.Email"));
+        CustomerAppId = cookies.StringEncryptor.Decrypt(_cookies.GetCookies("Oxyzen.CustomerAppId"));
+    }
+    catch
+    {
+        ssn = null;
+    }
+    var login = obj.retrivelogininfo(ssn);
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Review</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    <script src="~/workplace_resfile/js/angular.min.js"></script>
+
+    @*<script src="~/FAQDetails.js"></script>
+        <script src="~/Scripts/replyjs.js"></script>*@
+    @*<script src="~/WebsiteJs/FAQDetails.js"></script>*@
+    @*<script src="~/WebsiteJs/replyjs.js"></script>*@
+    @*<link href="~/css/reply.css" rel="stylesheet" />*@
+    <script src="~/workplace_resfile/js/replyjs.js"></script>
+    <link href="~/workplace_resfile/css/reply.css" rel="stylesheet" />
+    <script src="//cdnjs.cloudflare.com/ajax/libs/angular-filter/0.4.7/angular-filter.js"></script>
+    <script src="~/workplace_resfile/js/FAQDetails.js"></script>
+
+    <style>
+        .tricon {
+            height: 20px;
+            width: 20px;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        .nopadding {
+            padding: 0px !important
+        }
+
+        .extagrenn {
+            padding: 5px;
+            background-color: lightgreen;
+            color: #000000;
+            border: 1px solid grey;
+        }
+
+            .extagrenn > i {
+                color: #000 !important;
+                text-shadow: none;
+            }
+
+        .zeromargin {
+            margin: 0px;
+        }
+
+        .col-xs-9 p {
+            text-align: right;
+        }
+
+        @@media only screen and (max-width:768px) {
+
+            .top-head {
+                padding-left: 20px;
+            }
+
+            .t-review {
+                /*padding-left: 20px;*/
+            }
+        }
+
+
+        .header {
+            padding-top: 10px;
+            background: #0036b6;
+            line-height: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        #Rating .col-xs-6:nth-child(even) {
+            white-space: nowrap;
+            text-align: right
+        }
+
+        .header i {
+            color: #fff;
+        }
+
+        .samebtn {
+            display: inline-block;
+            height: 33px;
+            line-height: 28px;
+            color: #ffffff !important;
+            font-size: 15px;
+            padding: 0 15px;
+            border-radius: 4px;
+            margin-right: 2px !important;
+            border: solid 1px #f3da03;
+            background-color: #08419a !important;
+        }
+
+        .customa1 {
+            margin: 12px -15px
+        }
+
+            .customa1 span {
+                font-size: 16px;
+                padding-left: 77px;
+            }
+
+            .customa1 a {
+            }
+    </style>
+    <script>
+
+    </script>
+</head>
+<body ng-app="FAQ" ng-controller="FAQRecord">
+    @if (@CustomerAppId != null)
+    {
+        <input type="hidden" value="@CustomerAppId" id="txthiddenapplicantid" />
+        <input type="hidden" value="@login[0].name" id="txthiddenname" />
+        <input type="hidden" value="@login[0].email" id="txthiddenemail" />
+    }
+    else
+    {
+        <input type="hidden" value="" id="txthiddenapplicantid" />
+        <input type="hidden" value="" id="txthiddenname" />
+        <input type="hidden" value="" id="txthiddenemail" />
+    }
+
+           <div class="d-flex alignv header">
+           <p style="position:relative;top:6px;">  <a id="BackFromReviews"><i class="material-icons vam">arrow_back</i></a></p>
+           <div class="col-xs-10 text-center"><p> Reviews</p></div>
+          </div>
+            @*<i style="color:#ffffff;font-size:20px;" class="fa fa-arrow-left" aria-hidden="true"></i>*@
+
+       
+        <div class="row customa1" style="text-align:center;">
+            <div class="col-xs-12"> <span class="t-review">{{Reviews[0].ReviewCount}} Review(s)</span> <a id="ReviewPage" class="pull-right dghbtn">Your Review</a> </div>
+
+            <hr>
+        </div>
+
+   
+        <div class="commentbocxE whitebg">
+           
+            <div class="contentbocxE " ng-repeat="x in Reviews">
+                <div class="profilebocxE">
+                    <div class="profilephotoE"><img ng-src="{{x.GuestPic}}"></div>
+                    <div class="profileinfoE">
+                        <div class="nameE">{{x.GuestName}}</div>
+                        <div class="shortinfo"><span>{{x.ReviewDate}}</span> </div>
+                    </div>
+                    <div class="moreE">
+                        <a href="#!"><i class="material-icons"> more_vert </i></a>
+                        <ul class="moreElink">
+                            <li><a class="openmodel" data-toggle="modal" data-target="#myModal" ThreadID={{x.Review_ThreadId}}>Report</a></li>
+                            <li><a class="sendreplytocomment" ThreadID={{x.Review_ThreadId}} ParentThreadID={{x.ParentThreadID}} RootNodeID={{x.RootNodeId}}>Reply</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mycommentE">
+                    <div class="comsect">
+                        <span class="commTit">{{x.ThreadTitle}}</span>
+                        <div class="msgcom">{{x.GuestText}}</div>
+                    </div>
+                </div>
+                <a href="#!" class="contlink">
+                    <span class="contired">Continue Reading</span><span class="text-center arwtop">
+                        <i class="material-icons">
+                            keyboard_arrow_up
+                        </i>
+                    </span>
+                </a>
+
+                <div class="ratingbox">
+                    <ul class="staringbox" ng-repeat="n in x._Rating">
+                        <li class="titleR">{{n.ParameterDescription}}</li>
+                        <li>
+                            <ul class="stariocE" ng-if="n.Score===1">
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+
+                            </ul>
+                            <ul class="stariocE" ng-if="n.Score===2">
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+
+                            </ul>
+                            <ul class="stariocE" ng-if="n.Score===3">
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star"></li>
+                                <li class="fa fa-star"></li>
+
+                            </ul>
+                            <ul class="stariocE" ng-if="n.Score===4">
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star"></li>
+
+                            </ul>
+                            <ul class="stariocE" ng-if="n.Score===5">
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+                                <li class="fa fa-star activestar"></li>
+
+                            </ul>
+
+                        </li>
+
+                    </ul>
+
+
+
+                </div>
+                <div class="gotoEinfo">
+                    <div class="statusbarE">
+                        <ul class="vote">
+                            <li><a class="votebtn upvote thumbactive ReportReason thumps" ng-if="x.GuestUpvote>0" Interaction_type="Upvote" ThreadID={{x.Review_ThreadId}}><i class="material-icons"> thumb_up_alt</i></a><span id="TotalUpvote" class="TotalUpvote" GuestUpvote="{{x.GuestUpvote}}" ng-if="x.GuestUpvote>0" ThreadID={{x.Review_ThreadId}}>{{x.TotalUpvote}}</span></li>
+                            <li><a class="votebtn upvote ReportReason thumps" ng-if="x.GuestUpvote==0" Interaction_type="Upvote" ThreadID={{x.Review_ThreadId}}><i class="material-icons"> thumb_up_alt</i></a><span id="TotalUpvote" class="TotalUpvote" ng-if="x.GuestUpvote==0" GuestUpvote="{{x.GuestUpvote}}" ThreadID={{x.Review_ThreadId}}>0</span></li>
+                            <li><a class="votebtn thumbactive ReportReason thumps" ng-if="x.GuestDownvote>0" Interaction_type="Downvote" ThreadID={{x.Review_ThreadId}}><i class="material-icons"> thumb_down_alt </i></a><span id="TotalDownvote" class="TotalDownvote" GuestDownvote="{{x.GuestDownvote}}" ng-if="x.GuestDownvote>0" ThreadID={{x.Review_ThreadId}}>{{x.TotalDownvote}}</span></li>
+
+                            <li><a class="votebtn ReportReason thumps" ng-if="x.GuestDownvote==0" Interaction_type="Downvote" ThreadID={{x.Review_ThreadId}}><i class="material-icons"> thumb_down_alt </i></a><span id="TotalDownvote" class="TotalDownvote" GuestDownvote="{{x.GuestDownvote}}" ng-if="x.GuestDownvote==0" ThreadID={{x.Review_ThreadId}}>0</span></li>
+                            <li><a ThreadID={{n.Review_ThreadId}} ng-if="x.GuestHelpful>0" Interaction_type="Helpful" class="cobtnE activecobtn ReportReason">Helpful</a></li>
+                            <li><a ThreadID={{n.Review_ThreadId}} ng-if="x.GuestHelpful===0" Interaction_type="Helpful" class="cobtnE ReportReason">Helpful</a></li>
+
+                            <li class="rightE"> <a class="commentsabox gotallcomments" ThreadID={{x.Review_ThreadId}} RootNodeID={{x.Review_ThreadId}}><i class="fa fa-commenting" aria-hidden="true"></i><span class="replycount">{{x.Count}}</span> <span class="settext">Comments</span></a>  </li>
+                        </ul>
+                        <div class="replybox">
+
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        @*<div ng-repeat="x in Reviews">
+            <div class="row">
+                <div class="col-xs-3">
+                    <img ng-src="{{x.GuestPic}}" width="80" height="80" style="border-radius:50%;">
+
+                </div>
+              
+                <div class="col-xs-9">
+                    <p>{{x.ReviewDate}}&nbsp;
+    </p>
+                    <p>
+                        <a class="ReportReason thumps" Interaction_type="Upvote" ThreadID={{x.Review_ThreadId}}>
+                            <i style="color:#08419a;" class="fa fa-thumbs-o-up" aria-hidden="true"></i>&nbsp;<span id="TotalUpvote">{{x.TotalUpvote}}</span>
+                        </a>&nbsp;&nbsp;&nbsp;
+                            <i style="color:#08419a;" class="fa fa-thumbs-o-down" aria-hidden="true"></i>&nbsp;<span id="TotalDownvote">{{x.TotalDownvote}}</span>
+                        </a>&nbsp;&nbsp;&nbsp;<br />
+
+
+                        <button ng-if="x.TotalHelpful>0" type="button" ThreadID={{x.Review_ThreadId}} Interaction_type="Helpful" class="btn btn-info extagrenn bgtoggle ReportReason">
+                            <i class="fa fa-thumbs-o-up" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;Helpful
+                        </button>
+                        <button ng-if="x.TotalHelpful===0" type="button" ThreadID={{x.Review_ThreadId}} Interaction_type="Helpful" class="btn btn-info  ReportReason extagrenn  bgtoggle">
+                            <i class="fa fa-thumbs-o-up" aria-hidden="true"></i>&nbsp;&nbsp;&nbsp;Helpful
+                        </button>
+                        <a class="openmodel extagrenn btn btn-info bgtoggle" data-toggle="modal" data-target="#myModal" ThreadID={{x.Review_ThreadId}}><i class="fa fa-flag-o " aria-hidden="true"></i> Report</a>
+
+                    </p>
+                 
+                </div>
+              
+            </div>
+            <div class="row" style="text-align: left;padding-left: 22px;">
+                <p class="zeromargin">{{x.GuestName}}</p>
+            </div>
+            <div class="row" id="Rating" style="padding-left: 20px;padding-right: 20px;">
+                <div class="col-xs-6 nopadding text-left" ng-repeat="n in x._Rating">
+                    <h6 class="zeromargin">{{n.ParameterDescription}}</h6>
+
+                    <div class="zeromargin" style="margin:2px 0" ng-if="n.Score===1">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="zeromargin" style="margin:2px 0" ng-if="n.Score===2">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="zeromargin" style="margin:2px 0" ng-if="n.Score===3">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="zeromargin" style="margin:2px 0" ng-if="n.Score===4">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="zeromargin" style="margin:2px 0" ng-if="n.Score===5">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                    </div>
+
+                </div>
+              
+            </div>
+            <div class="row" style="padding-top: 20px;padding-left: 20px;">
+                <p class="zeromargin"><strong>{{x.ThreadTitle}}</strong></p>
+                <p class="zeromargin">{{x.GuestText}}</p>
+               
+            </div>
+
+            <div class="row" style="padding-top: 20px;padding-left: 20px;">
+                <hr style="margin-bottom: 0px;margin-top: 0px;">
+                <h5 class="gotallcomments" ThreadID={{x.Review_ThreadId}} RootNodeID={{x.Review_ThreadId}}><b><img src="~/Areas/RentalApp/images/insertcomment.png" class="tricon"/>{{x.Count}} Comments</b></h5>
+                <hr style="margin-top: 0px;">
+            </div>
+            
+        </div>*@
+ 
+    <div class="modal fade" id="myModal" role="dialog" ng-app="FAQ" ng-controller="FAQRecord">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content flag-modal">
+                @*<div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                    </div>*@
+                <div class="modal-body flag-modal-body">
+                    <p style="text-align:left;" for="ReportingReason">Reporting Reasons:</p>
+                    <select id="ReportingReason" class="form-control">
+                        <option ng-repeat="x in ReportingReason" class="{{x.Reasons}}" value="{{x.ReportingReasonID}}">{{x.Reasons}}</option>
+                    </select>
+                    <p style="text-align:left;margin-top:10px;" for="ReportingReason">Enter Reason:</p>
+                    <textarea placeholder="Enter Your Message" type="text" id="ReportMessage" class="form-control"></textarea>
+                    <a class="btn btn-info text-center ReportReason" Interaction_type="Report" id="SubmitReport" data-dismiss="modal">Submit</a>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+                @*<div class="modal-footer">
+
+                    </div>*@
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

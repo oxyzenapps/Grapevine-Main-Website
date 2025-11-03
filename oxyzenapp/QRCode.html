@@ -1,0 +1,329 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+
+    <script src="workplace_resfile/js/jquery.min.js"></script>
+    <!--<script src="workplace_resfile/js/QRCode.js"></script>
+    <script>
+        $(document).on("click", "#btn", function () {
+            var value = $("#txt").val();
+            var qrcode = new QRCode(document.getElementById("qrcode_div"), {
+                text: value,
+                width: 128,
+                height: 128,
+                colorDark: "#5868bf",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        })
+    </script>-->
+</head>
+<body>
+    <!--<input type="text" id="txt"/>
+    <input type="button" id="btn" value="Click"/>
+    <div class="fg1" id="qrcode_div">
+
+    </div>-->
+    <!--<video></video>-->
+
+    <input id="Files" type="file" multiple />
+    <table border="1" style="width:100%" id="tbl">
+        <tr>
+            <td style="width:50%">Original</td>
+            <td style="width:50%">Compressed</td>
+        </tr>
+        <!--<tr>
+            <td><img id="original" /></td>
+            <td><img id="compressed" /></td>
+        </tr>-->
+    </table>
+    <div id="root"></div>
+    
+</body>
+
+</html>
+<!--<script>
+    var original=document.getElementById("original");
+    var compressed=document.getElementById("compressed");
+    function fileListItems (files) {
+        var b = new ClipboardEvent('').clipboardData || new DataTransfer()
+        for (var i = 0, len = files.length; i<len; i++) b.items.add(files[i])
+        return b.files
+    }
+
+    // Takes upload element id ("file1") and a maxSize to resize, ideally on a change event
+    window.resizePhotos = async function resizePhotos (input, maxSize) {
+        const file = input.files[0]
+  
+        if (!file || !file.type.match(/image.*/)) return
+  
+        const image = new Image()
+        const canvas = document.createElement('canvas')
+        const max_size = maxSize
+        image.src = URL.createObjectURL(file)
+        original.src = URL.createObjectURL(file)
+        await image.decode()
+        let width = image.width
+        let height = image.height
+  
+        // Resizing the image and keeping its aspect ratio
+        if (width > height) {
+            if (width > max_size) {
+                height *= max_size / width
+                width = max_size
+            }
+        } else {
+            if (height > max_size) {
+                width *= max_size / height
+                height = max_size
+            }
+        }
+        canvas.width = width
+        canvas.height = height
+        canvas.getContext('2d').drawImage(image, 0, 0, width, height)
+        const resizedImage = await new Promise(rs => canvas.toBlob(rs, 'image/jpeg', 1))
+  
+        // PS: You might have to disable the event listener as this might case a change event
+        // and triggering this function over and over in a loop otherwise
+
+        input.files = fileListItems([
+          new File([resizedImage], file.name, { type: resizedImage.type })
+        ]);
+    
+
+    }
+
+
+        // Resets the value to when navigating away from the page and choosing to upload the same file (extra feature)
+    $('#Files').on('click touchstart' , function(){
+            $(this).val('')
+        })
+
+        // Action triggers when user has selected any file 
+    $('#Files').change(function(e) {
+        var th=this;
+        resizePhotos(this, 712);
+        setTimeout(function(){
+            var file1 = th.files
+        compressed.src= URL.createObjectURL(file1[0])
+        },500)
+        
+        })
+
+    //const video = document.querySelector("video")
+    //video.setAttribute('autoplay', '')
+    //video.setAttribute('playsinline', '')
+    //navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+    //    video.srcObject = stream;
+    //});
+</script>-->
+<script>
+    function fileListItems (files) {
+        var b = new ClipboardEvent('').clipboardData || new DataTransfer()
+        for (var i = 0, len = files.length; i<len; i++) b.items.add(new File([files[i]], files[i].name, { type: files[i].type }))
+        return b.files
+    }
+    var allFiles =[];
+    var original=document.getElementById("original");
+    var compressed=document.getElementById("compressed");
+    //const MAX_WIDTH = 768 ;
+    //const MAX_HEIGHT = 1024;
+    const MIME_TYPE = "image/jpeg";
+    const QUALITY = 0.7;
+    var scalefactor = 1;
+
+    const input = document.getElementById("Files");
+    $('#Files').change(function(e) {
+        var th=this;
+       
+        resizePhotos(this).then((response) => {
+            var files = $('#Files').get(0).files
+            for(var i=0;i<files.length;i++){
+                var file1=files[i];
+                $($("#tbl").find(".compress")[i]).html("<img src='"+ URL.createObjectURL(file1)+"' />");
+                
+                //compressed.src= URL.createObjectURL(file1[0])
+                displayInfo('Compressed file', file1);
+                
+            }
+        });
+
+
+        //const file = ev.target.files[0]; // get the file
+        //const blobURL = URL.createObjectURL(file);
+        //const img = new Image();
+        //img.src = blobURL;
+        //img.onerror = function () {
+        //    URL.revokeObjectURL(this.src);
+        //    // Handle the failure properly
+        //    console.log("Cannot load image");
+        //};
+        //img.onload = function () {
+        //    URL.revokeObjectURL(this.src);
+        //    //const [newWidth, newHeight] = calculateSize(img, MAX_WIDTH, MAX_HEIGHT);
+        //    const canvas = document.createElement("canvas");
+        //    scalefactor = 0.5;
+        //    setTimeout(function run() {
+
+        //        if (scalefactor <= 5) {
+        //            scalefactor = scalefactor + 0.5;
+        //            console.log("Scale Factor:" + scalefactor);
+        //            var newWidth = img.width / scalefactor;
+        //            var newHeight = img.height / scalefactor;
+        //            canvas.width = newWidth;
+        //            canvas.height = newHeight;
+        //            const ctx = canvas.getContext("2d");
+
+        //            ctx.drawImage(img, 0, 0, newWidth, newHeight);
+        //            canvas.toBlob(
+        //              (blob) => {
+        //                  var size = blob.size;
+        //                  console.log("size:"+size)
+        //                  if (blob.size < 102400) {
+        //                      original.src = URL.createObjectURL(file)
+        //                      compressed.src = URL.createObjectURL(blob)
+        //                      compressed.onload = function () {
+        //                          let width = compressed.width;
+        //                          let height = compressed.height;
+        //                          const p = document.createElement('p');
+        //                          var label = "width:" + width + ",height:" + height;
+        //                          p.innerText = `${label}`;
+        //                          document.getElementById('root').append(p);
+        //                      }
+
+
+        //                      displayInfo('Original file', file);
+        //                      displayInfo('Compressed file', blob);
+        //                  }
+        //                  else {
+        //                      setTimeout(run,100)
+        //                  }
+        //                  // Handle the compressed image. es. upload or save in local state
+
+        //              },
+        //              MIME_TYPE,
+        //              QUALITY
+        //            );
+        //        }
+
+                
+
+        //    },100)
+          
+            
+        //   // document.getElementById("root").append(canvas);
+        //};
+    });
+
+    function resizePhotos (input) {
+        return new Promise((resolve) => {
+            const files = input.files;
+            input.val = '';
+            allFiles = [];
+            var file_arr = 0;
+            $.each(files, function (i) {
+                if (files[i] && files[i].type.match(/image.*/)) {
+                    file_arr = file_arr + 1;
+                }
+            })
+           
+            for (var i = 0; i < files.length; i++) {
+
+                var file= files[i];
+                if (!file || !file.type.match(/image.*/)) return
+                $("#tbl").append("<tr><td class='original'><img src='"+URL.createObjectURL(file)+"' /></td><td class='compress'></td></tr>")
+                const blobURL = URL.createObjectURL(file);
+                const img = new Image();
+                img.src = blobURL;
+                
+                //URL.revokeObjectURL(this.src);
+                //const [newWidth, newHeight] = calculateSize(img, MAX_WIDTH, MAX_HEIGHT);
+                const canvas = document.createElement("canvas");
+                scalefactor = 0.5;
+                $('#root').html("");
+                setTimeout(function run() {
+
+                    if (scalefactor <= 5) {
+                        scalefactor = scalefactor + 0.5;
+                        console.log("Scale Factor:" + scalefactor);
+                        var newWidth = img.width / scalefactor;
+                        var newHeight = img.height / scalefactor;
+                        canvas.width = newWidth;
+                        canvas.height = newHeight;
+                        const ctx = canvas.getContext("2d");
+
+                        ctx.drawImage(img, 0, 0, newWidth, newHeight);
+                        canvas.toBlob(
+                          (blob) => {
+                              //var size = blob.size;
+                              //console.log("size:"+size)
+                              if (blob.size < 102400) {
+                             
+                                  //original.src = URL.createObjectURL(file)
+                                  //compressed.src = URL.createObjectURL(blob)
+                                  //compressed.onload = function () {
+                                  //    let width = compressed.width;
+                                  //    let height = compressed.height;
+                                  //    const p = document.createElement('p');
+                                  //    var label = "width:" + width + ",height:" + height;
+                                  //    p.innerText = `${label}`;
+                                  //    document.getElementById('root').append(p);
+                                  //}
+
+
+                                  displayInfo('Original file', file);
+                                  //displayInfo('Compressed file', blob);
+                                  blob.name=file.name;
+                                  allFiles.push(blob);
+                                  var fl=fileListItems(allFiles);
+                                  //                    allFiles.push([
+                                  //new File([blob], file.name, { type: blob.type })
+                                  //                    ]);
+                              
+                                  input.files = fl;
+
+                                  if (file_arr == allFiles.length) {
+                                      resolve(true);
+                                  }
+                                  
+                              }
+                              else {
+                                  setTimeout(run,100)
+                              }
+                              // Handle the compressed image. es. upload or save in local state
+
+                          },
+                          MIME_TYPE,
+                          QUALITY
+                        );
+                    }
+
+                
+
+                },100)
+            }
+        })
+      
+  
+        
+
+    }
+    // Utility functions for demo purpose
+
+    function displayInfo(label, file) {
+        const p = document.createElement('p');
+        p.innerText = `${label} - ${readableBytes(file.size)}`;
+
+        document.getElementById('root').append(p);
+    }
+
+    function readableBytes(bytes) {
+        const i = Math.floor(Math.log(bytes) / Math.log(1024)),
+          sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+
+        return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i];
+    }
+</script>
+

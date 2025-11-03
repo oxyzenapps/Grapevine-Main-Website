@@ -1,0 +1,23 @@
+﻿
+@foreach (var variant in Model.VendorCategory)
+{
+<div class="padding5px black-text d-flex alignv">
+    <div class="crbox d-flex-inline wauto paddinglr5px-im cr_iconleft">
+        @if(variant.CheckBoxValue=="1")
+                {
+            <input type="checkbox" name="xyz" class="GetStockVarient SaveSockunitVarriantValues" FeedListTagValue="@variant.FeedListTagValue" FeedListTagValueID="@variant.FeedListTagValueID" StockUnitName="@variant.StockUnitName" StockUnitID="@variant.StockUnitID" StockUnitVariantModel="@variant.StockUnitVariantModel" StockUnitVariantID="@variant.StockUnitVariantID" checked>
+        }
+        else
+        {
+            <input type="checkbox" name="xyz" class="GetStockVarient SaveSockunitVarriantValues" FeedListTagValue="@variant.FeedListTagValue" FeedListTagValueID="@variant.FeedListTagValueID" StockUnitName="@variant.StockUnitName" StockUnitID="@variant.StockUnitID" StockUnitVariantModel="@variant.StockUnitVariantModel" StockUnitVariantID="@variant.StockUnitVariantID">
+        }
+    
+        <div class="cr_content black-text-text f15px"></div>
+    </div>
+    <a href="#stockvarient_discount" class="modal-trigger black-text row padding5pxtb w100 mb0-im openVarriantModels" FeedListTagValue="@variant.FeedListTagValue" FeedListTagValueID="@variant.FeedListTagValueID" StockUnitName="@variant.StockUnitName" StockUnitID="@variant.StockUnitID" StockUnitVariantModel="@variant.StockUnitVariantModel" StockUnitVariantID="@variant.StockUnitVariantID">
+        <div class="col s4 bold3">@variant.StockUnitVariantText</div>
+        <div class="col s4 bold3 center-align">@variant.TotalCount @variant.QuantityUnit </div>
+        <div class="col s4 bold3 right-align"> @variant.Currency @variant.Total</div>
+    </a>
+</div>
+}

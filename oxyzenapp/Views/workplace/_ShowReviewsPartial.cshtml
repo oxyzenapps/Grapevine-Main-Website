@@ -1,0 +1,505 @@
+﻿@using OxyzenHomes.Models;
+@using oxyzenapp.Framework;
+@using OxyzenHomes.Framework;
+
+@model Feed_Channel_List
+
+
+<!--<head>
+    <title>Review</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">-->
+@*<script>$.noConflict();</script>*@
+
+<!--<script src="~/Scripts/angular.min.js"></script>-->
+@* <script src="~/WebsiteJs/FAQDetails.js"></script>*@
+<!--<script src="~/WebsiteJs/replyjs.js"></script>
+    <link href="~/css/reply.css" rel="stylesheet" />
+    <style>
+        .tricon {
+            height: 20px;
+            width: 20px;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        .nopadding {
+            padding: 0px !important;
+        }
+
+        .extagrenn {
+            padding: 5px;
+            background-color: lightgreen;
+            color: #000000;
+            border: 1px solid grey;
+        }
+
+            .extagrenn > i {
+                color: #000 !important;
+                text-shadow: none;
+            }
+
+        .zeromargin {
+            margin: 0px;
+        }
+
+        .col-xs-9 p {
+            text-align: right;
+        }
+
+        @@media only screen and (max-width:768px) {
+
+            .top-head {
+                padding-left: 20px;
+            }
+
+            .t-review {
+                /*padding-left: 20px;*/
+            }
+        }
+
+
+        .header {
+            padding-top: 10px;
+            background: #0036b6;
+            line-height: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        #Rating .col-xs-6:nth-child(even) {
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .header i {
+            color: #fff;
+        }
+
+        .samebtn {
+            display: inline-block;
+            height: 33px;
+            line-height: 28px;
+            color: #ffffff !important;
+            font-size: 15px;
+            padding: 0 15px;
+            border-radius: 4px;
+            margin-right: 2px !important;
+            border: solid 1px #f3da03;
+            background-color: #08419a !important;
+        }
+
+        .customa1 {
+            margin: 12px -15px;
+        }
+
+            .customa1 span {
+                font-size: 16px;
+                padding-left: 77px;
+            }
+
+            .customa1 a {
+            }
+    </style>
+
+    <style>
+        .headerIF {
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            background: #0036b6;
+            color: #fff;
+            display: flex;
+            padding: 12px 0;
+            font-size: 17px;
+        }
+
+            .headerIF > a.goback {
+                width: 50px;
+                text-align: center;
+                color: #fff;
+            }
+
+            .headerIF > aside {
+                width: calc(100% - 25px);
+                padding-left: 12px;
+            }
+    </style>
+</head>-->
+<div>
+    @*@if (Model._ReviewsDetail.Count > 0)
+        {
+            if (Model._ReviewsDetail[0].head == "yes")
+            {
+                <div class="headerIF" id="reviewIHead">
+                    <a class="goback" ><i class="fa fa-arrow-left"></i></a>
+                    <aside> Reviews</aside>
+                </div>
+            }
+        }*@
+    <div class="commentbocxE whitebg">
+        
+        <div class="titlebarE right-align"><a @*onclick="AllReviews()"*@ id="showallreview" class="dghbtn">See All Reviews</a></div>
+        @if (Model._ReviewsDetail.Count > 0)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                if (Model._ReviewsDetail.Count >= i + 1)
+                {
+                    <div class="contentbocxE ">
+                        <div class="profilebocxE">
+                            <div class="profilephotoE"><img src="@Model._ReviewsDetail[i].GuestPic"></div>
+                            <div class="profileinfoE">
+                                <div class="nameE">@Model._ReviewsDetail[i].GuestName</div>
+                                <div class="shortinfo"><span>@Model._ReviewsDetail[i].ReviewDate</span> </div>
+                            </div>
+                            <div class="moreE">
+                                <a href="#!"><i class="material-icons"> more_vert </i></a>
+                                <ul class="moreElink">
+                                    <li><a class="openmodel" data-toggle="modal" data-target="#myModal" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>Report</a></li>
+                                    <li><a class="sendreplytocomment" ThreadID="@Model._ReviewsDetail[i].Review_ThreadId" ParentThreadID="@Model._ReviewsDetail[i].ParentThreadID" RootNodeID="@Model._ReviewsDetail[i].RootNodeId">Reply</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mycommentE">
+                            <div class="comsect">
+                                <span class="commTit">@Model._ReviewsDetail[i].ThreadTitle</span>
+                                <div class="msgcom">@Model._ReviewsDetail[i].GuestText</div>
+                            </div>
+                        </div>
+                        <a href="#!" class="contlink">
+                            <span class="contired">Continue Reading</span><span class="text-center arwtop">
+                                <i class="material-icons">
+                                    keyboard_arrow_up
+                                </i>
+                            </span>
+                        </a>
+
+                        <div class="ratingbox">
+                            @foreach (var n in Model._ReviewsDetail[i]._Rating)
+                            {
+                                <ul class="staringbox">
+                                    <li class="titleR">@n.ParameterDescription</li>
+                                    <li>
+                                        @if (n.Score == 1)
+                                        {
+                                            <ul class="stariocE">
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+
+                                            </ul>
+                                        }
+                                        else if (n.Score == 2)
+                                        {
+                                            <ul class="stariocE">
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+
+                                            </ul>
+                                        }
+                                        else if (n.Score == 3)
+                                        {
+                                            <ul class="stariocE">
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star"></li>
+                                                <li class="fa fa-star"></li>
+
+                                            </ul>
+                                        }
+
+                                        else if (n.Score == 4)
+                                        {
+                                            <ul class="stariocE">
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star"></li>
+
+                                            </ul>
+                                        }
+                                        else if (n.Score == 5)
+                                        {
+                                            <ul class="stariocE">
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+                                                <li class="fa fa-star activestar"></li>
+
+                                            </ul>
+                                        }
+
+
+                                    </li>
+
+                                </ul>
+                            }
+
+
+
+
+                        </div>
+                        <div class="gotoEinfo">
+                            <div class="statusbarE">
+                                <ul class="vote">
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestUpvote > 0)
+                                        {
+                                            <a class="votebtn upvote thumbactive ReportReason thumps" Interaction_type="Upvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>
+                                                <i class="material-icons"> thumb_up_alt</i>
+                                            </a>
+                                        }
+                                        @if (Model._ReviewsDetail[i].GuestUpvote > 0)
+                                        {
+                                            <span id="TotalUpvote" class="TotalUpvote" GuestUpvote="@Model._ReviewsDetail[i].GuestUpvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>@Model._ReviewsDetail[i].TotalUpvote</span>
+                                        }
+                                    </li>
+
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestUpvote == 0)
+                                        {
+                                            <a class="votebtn upvote ReportReason thumps" Interaction_type="Upvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>
+                                                <i class="material-icons"> thumb_up_alt</i>
+                                            </a>
+                                        }
+                                        @if (Model._ReviewsDetail[i].GuestUpvote == 0)
+                                        {
+                                            <span id="TotalUpvote" class="TotalUpvote" GuestUpvote="@Model._ReviewsDetail[i].GuestUpvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>0</span>
+                                        }
+
+                                    </li>
+
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestDownvote > 0)
+                                        {
+                                            <a class="votebtn thumbactive ReportReason thumps" Interaction_type="Downvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId><i class="material-icons"> thumb_down_alt </i></a>
+
+                                        }
+                                        @if (Model._ReviewsDetail[i].GuestDownvote > 0)
+                                        {
+                                            <span id="TotalDownvote" class="TotalDownvote" GuestDownvote="@Model._ReviewsDetail[i].GuestDownvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>@Model._ReviewsDetail[i].TotalDownvote</span>
+                                        }
+
+                                    </li>
+
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestDownvote == 0)
+                                        {
+                                            <a class="votebtn ReportReason thumps" Interaction_type="Downvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId><i class="material-icons"> thumb_down_alt </i></a>
+                                        }
+                                        @if (Model._ReviewsDetail[i].GuestDownvote == 0)
+                                        {
+                                            <span id="TotalDownvote" class="TotalDownvote" GuestDownvote="x.GuestDownvote" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId>0</span>
+                                        }
+                                    </li>
+
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestHelpful > 0)
+                                        {
+                                            <a ThreadID=@Model._ReviewsDetail[i].Review_ThreadId Interaction_type="Helpful" class="cobtnE activecobtn ReportReason">Helpful</a>
+                                        }
+
+                                    </li>
+
+                                    <li>
+                                        @if (Model._ReviewsDetail[i].GuestHelpful == 0)
+                                        {
+                                            <a ThreadID=@Model._ReviewsDetail[i].Review_ThreadId Interaction_type="Helpful" class="cobtnE ReportReason">Helpful</a>
+                                        }
+                                    </li>
+
+                                    <li class="rightE">
+                                        <a class="commentsabox gotallcommentsPartial" ThreadID=@Model._ReviewsDetail[i].Review_ThreadId RootNodeID=@Model._ReviewsDetail[i].Review_ThreadId>
+                                            <i class="fa fa-commenting" aria-hidden="true"></i>
+                                            <span class="replycount">@Model._ReviewsDetail[i].Count</span> <span class="settext">Comments</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="replybox">
+
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                }
+
+            }
+
+        }
+
+    </div>
+</div>
+<!--<style>
+    .modal {
+        display: none;
+    }
+
+    .modal-dialog:after {
+        content: "";
+        position: fixed;
+        height: 100%;
+        width: 100%;
+        background: rgba(0,0,0,0.16);
+        left: 0px;
+        top: 0px;
+        z-index: 10;
+    }
+
+    .modal-content {
+        z-index: 12;
+        box-sizing: border-box;
+        width: 94%;
+        position: fixed;
+        background-color: #fff;
+        -webkit-background-clip: padding-box;
+        background-clip: padding-box;
+        border: 1px solid #999;
+        border: 1px solid rgba(0,0,0,.2);
+        border-radius: 6px;
+        outline: 0;
+        padding: 12px;
+        -webkit-box-shadow: 0 3px 9px rgba(0,0,0,.5);
+        box-shadow: 0 3px 9px rgba(0,0,0,.5);
+        font-family: roboto;
+        left: 3%;
+        top: calc(50% - 124px );
+    }
+
+        .modal-content p {
+            margin: 10px 0;
+        }
+
+    .form-control {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+        -webkit-transition: border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;
+        -o-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    }
+
+    textarea.form-control {
+        height: auto !important;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        margin-bottom: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+
+    .btn-info {
+        color: #fff;
+        background-color: #5bc0de;
+        border-color: #46b8da;
+    }
+
+    .text-right {
+        text-align: right !important;
+    }
+
+    .custrow {
+        margin: 15px 0;
+        text-align: center;
+    }
+</style>-->
+<script>
+    $(document).on("click", "a[data-target='#myModal']", function () {
+        $(".modal[id='myModal']").show();
+    });
+    $(document).on("click", "button[data-dismiss='modal']", function () {
+        $(".modal[id='myModal']").hide();
+    });
+
+
+</script>
+<div class="modal fade" id="myModal" role="dialog" ng-app="FAQ" ng-controller="FAQRecord">
+    <div class="modal-dialog">
+
+        <div class="modal-content flag-modal">
+            <div class="modal-body flag-modal-body">
+                <p style="text-align:left;" for="ReportingReason">Reporting Reasons:</p>
+                <select id="ReportingReason" class="form-control">
+                    <option ng-repeat="x in ReportingReason" class="{{x.Reasons}}" value="{{x.ReportingReasonID}}">{{x.Reasons}}</option>
+                </select>
+                <p style="text-align:left;margin-top:10px;" for="ReportingReason">Enter Reason:</p>
+                <textarea placeholder="Enter Your Message" type="text" id="ReportMessage" class="form-control"></textarea>
+                <div class="custrow">
+                    <a class="btn btn-info text-center ReportReason" Interaction_type="Report" id="SubmitReport" data-dismiss="modal">Submit</a>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+            @*<div class="modal-footer">
+
+                </div>*@
+        </div>
+
+    </div>
+    @*<div class="modal fade uneff" id="myModal" role="dialog" ng-app="FAQ" ng-controller="FAQRecord">
+            <div class="modal-dialog">
+
+                <div class="modal-content flag-modal">
+
+                    <div class="modal-body flag-modal-body">
+                        <p style="text-align:left;" for="ReportingReason">Reporting Reasons:</p>
+                        <select id="ReportingReason" class="form-control">
+                            <option ng-repeat="x in ReportingReason" class="{{x.Reasons}}" value="{{x.ReportingReasonID}}">{{x.Reasons}}</option>
+                        </select>
+                        <p style="text-align:left;margin-top:10px;" for="ReportingReason">Enter Reason:</p>
+                        <textarea placeholder="Enter Your Message" type="text" id="ReportMessage" class="form-control"></textarea>
+                        <a class="btn btn-info text-center ReportReason" Interaction_type="Report" id="SubmitReport" data-dismiss="modal">Submit</a>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>*@
+</div>
+

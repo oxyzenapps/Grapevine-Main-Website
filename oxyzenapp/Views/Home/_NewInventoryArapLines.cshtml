@@ -1,0 +1,170 @@
+﻿
+@if (@Model.ActionType == "Get")
+{
+    foreach (var item in Model._H_Details)
+    {
+        if (@item.TransactionPostingStatusID == "0")
+        {
+<div class="row mb0-im paddingtb10px borderbottom1pxed AddNewArapItemClass">
+    <div class="col lcr-align s5">
+        <div class="relative">
+            <input class="browser-default left-align  borderbottom1pxblack_only w70  NewEntryItemNameClass" placeholder="select items" value="@item.ItemShortName" itemnumber="@item.ItemNumber" type="text" data-list-target="items-@item.ItemLineID" lineid="@item.ItemLineID" />
+            <a href="#!" class="material-icons f20px red-text RemoveArapLines" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID">delete</a>
+            <div class="collection browser-default mzero borderbottom1pxblack_only w100 bgfff z-depth-1  no-record-found" data-list="items-@item.ItemLineID">
+                <a href="#!" class="data-list-item collection-item black-text text-darken-5  selectNewEntryItems" data-list-target="items-@item.ItemLineID" ng-repeat="x in Items_New_Entry._item_groups" ItemShortName="{{x.ItemShortName}}" ItemNumber="{{x.ItemNumber}}" ItemQUnitName="{{x.ItemQUnitName}}" DimensionPresetID="{{x.DimensionPresetID}}" DimensionSetID="{{x.DimensionSetID}}" SetDescription="{{x.SetDescription}}" Currency="{{x.Currency}}" Rate="{{x.Rate}}">{{x.ItemShortName}}</a>
+            </div>
+        </div>
+        <div class="f13px grey-text text-darken-1">
+            <a href="#!" class="fc_inherit NewEntryDimensionsetClass OpenDimensionPops" transactiontypeid="" EntitySetID="@item.EntitySetID" ItemDimensionPresetID="@item.ItemDimensionPresetID" DimensionSetID="@item.DimensionSetID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" fromtype="NewEntryArapItemPop">Select Item Set</a>
+        </div>
+    </div>
+    <div class="col lcr-align s2">
+        <div>  <input type="text" class="browser-default center-align  borderbottom1pxblack_only w100 NewEntryItemQuontityClass CalculateArapAmount UpdateArapQty" value="@item.Q" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID"></div>
+        <div class="f13px grey-text text-darken-1">
+            <span class="c_green-im">
+                ( @item.BalanceQ )
+            </span>
+            <span class="NewEntryItemUintNameClass">
+                @item.MesurementUnit
+            </span>
+        </div>
+    </div>
+    <div class="col lcr-align s2">
+        <div>   <input type="text" class="browser-default center-align  borderbottom1pxblack_only  w100 NewEntryRateClass CalculateArapAmount UpdateArapQty" value="@item.Rate" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID">  </div>
+        <div class="f13px grey-text text-darken-1 NewEntryRatePerUnits">
+            @item.MesurementUnit / @item.Currency
+        </div>
+    </div>
+    <div class="col lcr-align s3">
+        <div><input type="text" class="browser-default  center-align  borderbottom1pxblack_only  w100 NewEntryAmountClass" value="@item.Amount"></div>
+        <div class="f13px grey-text text-darken-1 NewEntryCurrencyClass">
+            @item.Currency
+        </div>
+    </div>
+</div>
+        }
+        else 
+        {
+<div class="row mb0-im paddingtb10px borderbottom1pxed AddNewArapItemClass" disabled>
+    <div class="col lcr-align s5">
+        <div class="relative">
+            <input class="browser-default left-align  borderbottom1pxblack_only w70  NewEntryItemNameClass" placeholder="select items" value="@item.ItemShortName" itemnumber="@item.ItemNumber" type="text" data-list-target="items-@item.ItemLineID" lineid="@item.ItemLineID" />
+            <a href="#!" class="material-icons f20px red-text RemoveArapLines" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID">delete</a>
+            <div class="collection browser-default mzero borderbottom1pxblack_only w100 bgfff z-depth-1  no-record-found" data-list="items-@item.ItemLineID">
+                <a href="#!" class="data-list-item collection-item black-text text-darken-5  selectNewEntryItems" data-list-target="items-@item.ItemLineID" ng-repeat="x in Items_New_Entry._item_groups" ItemShortName="{{x.ItemShortName}}" ItemNumber="{{x.ItemNumber}}" ItemQUnitName="{{x.ItemQUnitName}}" DimensionPresetID="{{x.DimensionPresetID}}" DimensionSetID="{{x.DimensionSetID}}" SetDescription="{{x.SetDescription}}" Currency="{{x.Currency}}" Rate="{{x.Rate}}">{{x.ItemShortName}}</a>
+            </div>
+        </div>
+        <div class="f13px grey-text text-darken-1">
+            <a href="#!" class="fc_inherit NewEntryDimensionsetClass OpenDimensionPops" transactiontypeid="" EntitySetID="@item.EntitySetID" ItemDimensionPresetID="@item.ItemDimensionPresetID" DimensionSetID="@item.DimensionSetID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" fromtype="NewEntryArapItemPop">Select Item Set</a>
+        </div>
+    </div>
+    <div class="col lcr-align s2">
+        <div>  <input type="text" class="browser-default center-align  borderbottom1pxblack_only w100 NewEntryItemQuontityClass CalculateArapAmount" value="@item.Q"></div>
+        <div class="f13px grey-text text-darken-1">
+            <span class="c_green-im">
+                ( @item.BalanceQ )
+            </span>
+            <span class="NewEntryItemUintNameClass">
+                @item.MesurementUnit
+            </span>
+        </div>
+    </div>
+    <div class="col lcr-align s2">
+        <div>   <input type="text" class="browser-default center-align  borderbottom1pxblack_only  w100 NewEntryRateClass CalculateArapAmount" value="@item.Rate">  </div>
+        <div class="f13px grey-text text-darken-1 NewEntryRatePerUnits">
+            @item.MesurementUnit / @item.Currency
+        </div>
+    </div>
+    <div class="col lcr-align s3">
+        <div><input type="text" class="browser-default  center-align  borderbottom1pxblack_only  w100 NewEntryAmountClass" value="@item.Amount"></div>
+        <div class="f13px grey-text text-darken-1 NewEntryCurrencyClass">
+            @item.Currency
+        </div>
+    </div>
+</div>
+        }
+
+    }
+}
+else if (Model.ActionType == "AddNewLines")
+{
+    <div class="row mb0-im paddingtb10px borderbottom1pxed AddNewArapItemClass">
+        <div class="col lcr-align s5">
+            <div class="relative">
+                <input class="browser-default left-align borderbottom1pxblack_only w70  NewEntryItemNameClass" placeholder="select items" type="text" data-list-target="items-@Model.ItemLineID" lineid="@Model.ItemLineID" />
+                <a href="#!" class="material-icons f20px red-text RemoveArapLines">delete</a>
+                <div class="collection browser-default mzero borderbottom1pxblack_only w100 bgfff z-depth-1  no-record-found" data-list="items-@Model.ItemLineID">
+                    <a href="#!" class="data-list-item collection-item black-text text-darken-5  SelectArapItems" data-list-target="items-@Model.ItemLineID" ng-repeat="x in Items_New_Entry._item_groups" ItemShortName="{{x.ItemShortName}}" ItemNumber="{{x.ItemNumber}}" ItemQUnitName="{{x.ItemQUnitName}}" DimensionPresetID="{{x.DimensionPresetID}}" DimensionSetID="{{x.DimensionSetID}}" SetDescription="{{x.SetDescription}}" Currency="{{x.Currency}}" Rate="{{x.Rate}}" EntitySetID="{{x.EntitySetID}}" StockQ="{{x.StockQ}}">{{x.ItemShortName}}</a>
+                </div>
+            </div>
+            <div class="f13px grey-text text-darken-1">
+                <a href="#!" class="fc_inherit NewEntryDimensionsetClass OpenDimensionPops" transactiontypeid="" dimensionsetid="" presetid="" setdescription="" universaltransactionid="" fromtype="NewEntryItemPop">Select Dimension Set </a>
+            </div>
+        </div>
+        <div class="col lcr-align s2">
+            <div>  <input type="text" class="browser-default center-align  borderbottom1pxblack_only w100 NewEntryItemQuontityClass CalculateArapAmount"></div>
+            <div class="f13px grey-text text-darken-1">
+                <span class="NewEntryItemUintNameClass">
+                    kg
+                </span>
+            </div>
+        </div>
+        <div class="col lcr-align s2">
+            <div>   <input type="text" class="browser-default center-align borderbottom1pxblack_only  w100 NewEntryRateClass CalculateArapAmount">  </div>
+            <div class="f13px grey-text text-darken-1 NewEntryRatePerUnits">
+                kg/ INR
+            </div>
+        </div>
+        <div class="col lcr-align s3">
+            <div><input type="text" class="browser-default center-align  borderbottom1pxblack_only  w100 NewEntryAmountClass"></div>
+            <div class="f13px grey-text text-darken-1 NewEntryCurrencyClass">
+                INR
+            </div>
+        </div>
+    </div>
+}
+else if (Model.ActionType == "get transactions Details")
+{
+    foreach (var item in Model._H_Details)
+    {
+
+        <div class="row mb0-im paddingtb10px borderbottom1pxed AddNewArapItemClass">
+            <div class="col lcr-align s5">
+                <div class="relative">
+                    <input class="browser-default left-align  borderbottom1pxblack_only w70  NewEntryItemNameClass" placeholder="select items" value="@item.ItemShortName" itemnumber="@item.ItemNumber"  ReferenceARAPUniversalTransactionID="@item.ARAPUniversalTransactionID"  ReferenceLineID="@item.ReferenceLineID" type="text" data-list-target="items-@item.ItemLineID" lineid="@item.ItemLineID" disabled/>
+                    <a href="#!" class="material-icons f20px red-text RemoveArapLines" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID">delete</a>
+                    <div class="collection browser-default mzero borderbottom1pxblack_only w100 bgfff z-depth-1  no-record-found" data-list="items-@item.ItemLineID">
+                        <a href="#!" class="data-list-item collection-item black-text text-darken-5  selectNewEntryItems" data-list-target="items-@item.ItemLineID" ng-repeat="x in Items_New_Entry._item_groups" ItemShortName="{{x.ItemShortName}}" ItemNumber="{{x.ItemNumber}}" ItemQUnitName="{{x.ItemQUnitName}}" DimensionPresetID="{{x.DimensionPresetID}}" DimensionSetID="{{x.DimensionSetID}}" SetDescription="{{x.SetDescription}}" Currency="{{x.Currency}}" Rate="{{x.Rate}}">{{x.ItemShortName}}</a>
+                    </div>
+                </div>
+                <div class="f13px grey-text text-darken-1">
+                    <a href="#!" class="fc_inherit NewEntryDimensionsetClass OpenDimensionPops" transactiontypeid="" EntitySetID="@item.EntitySetID" ItemDimensionPresetID="@item.ItemDimensionPresetID" DimensionSetID="@item.DimensionSetID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" fromtype="NewEntryArapItemPop">Select Item Set</a>
+                </div>
+            </div>
+            <div class="col lcr-align s2">
+                <div>  <input type="text" class="browser-default center-align  borderbottom1pxblack_only w100 NewEntryItemQuontityClass CalculateArapAmount UpdateArapQty" value="@item.BalanceQ" BalanceQ="@item.BalanceQ" QSettled="@item.QSettled" fromtype="PreviosTransaction" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID"></div>
+                <div class="f13px grey-text text-darken-1">
+                    <span class="c_green-im">
+                        ( @item.BalanceQ )
+                    </span>
+                    <span class="NewEntryItemUintNameClass">
+                        @item.MesurementUnit
+                    </span>
+
+                </div>
+            </div>
+            <div class="col lcr-align s2">
+                <div>   <input type="text" class="browser-default center-align  borderbottom1pxblack_only  w100 NewEntryRateClass CalculateArapAmount UpdateArapQty" value="@item.Rate" EntityFeedChannelID="@item.EntityFeedChannelID" ARAPUniversalTransactionID="@item.ARAPUniversalTransactionID" WareHouseAddressID="@item.WareHouseAddressID" ItemLineID="@item.ItemLineID" EntitySetID="@item.EntitySetID" ItemNumber="@item.ItemNumber" ReferenceARAPUniversalTransactionID="@item.ReferenceARAPUniversalTransactionID" ReferenceLineID="@item.ReferenceLineID">  </div>
+                <div class="f13px grey-text text-darken-1 NewEntryRatePerUnits">
+                    @item.MesurementUnit / @item.Currency
+                </div>
+            </div>
+            <div class="col lcr-align s3">
+                <div><input type="text" class="browser-default  center-align  borderbottom1pxblack_only  w100 NewEntryAmountClass" value="@item.FAmount"></div>
+                <div class="f13px grey-text text-darken-1 NewEntryCurrencyClass">
+                    @item.Currency
+                </div>
+            </div>
+        </div>
+    }
+}

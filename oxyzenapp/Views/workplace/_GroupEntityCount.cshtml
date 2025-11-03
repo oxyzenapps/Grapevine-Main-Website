@@ -1,0 +1,244 @@
+﻿ 
+
+<div class="linkboardtabs  with_another" @*ng-app="Index" ng-controller="GroupChannel"*@>
+    @*<div class="linkboard slideritem">
+        @if (Model._crm_FeedChannelParticipantType != null)
+        {
+            if (Model._crm_FeedChannelParticipantType.Count > 0)
+            {
+                foreach (var item in Model._crm_FeedChannelParticipantType)
+                {
+                    if (item.FeedChannelParticipantTypeDescription != "Media" && item.FeedChannelParticipantTypeDescription != "Activities" && item.FeedChannelParticipantTypeDescription != "Lists")
+                    {
+                        <a href="#!home_workteam" class="GetAllGroups waves-effect waves-light" ButtonName="@item.FeedChannelParticipantTypeDescription" FeedTypeID="@item.FeedTypeID" ObjectTypeID="@item.ObjectTypeID" ParticipantTypeID="@item.FeedChannelParticipantTypeID">
+                            <div class="linkboardmsgbtn">
+                                @if (item.FeedChannelParticipantTypeDescription == "Work Teams")
+                            {
+                                    <i class="fa fa-handshake-o" aria-hidden="true"></i>
+                                }
+                                else if (item.FeedChannelParticipantTypeDescription == "Groups")
+                                {
+                                    <i class="fa fa-users" aria-hidden="true"></i>
+                                }
+                                else if (item.FeedChannelParticipantTypeDescription == "Pages ")
+                                {
+                                    <i class="fa fa-flag-o" aria-hidden="true"></i>
+                                }
+                                else if (item.FeedChannelParticipantTypeDescription == "Messages")
+                                {
+                                    <canvas height="25" width="25" class="vam grpv-icons grpv-msg white">svg</canvas>
+
+                                }
+                                @item.FeedChannelParticipantTypeDescription
+                                <span class="blxsec">  <span class="linkcountdashboard"> @item.FeedCount </span>  </span>
+                            </div>
+                        </a>
+                    }
+                    else if (item.FeedChannelParticipantTypeDescription == "Media" || item.FeedChannelParticipantTypeDescription == "Activities" || item.FeedChannelParticipantTypeDescription == "Lists")
+                    {
+                        <a href="#!activities" class="GetAllGroups" ButtonID="@item.ButtonID" ButtonName="@item.FeedChannelParticipantTypeDescription" FeedTypeID="@item.FeedTypeID" ObjectTypeID="@item.ObjectTypeID" ParticipantTypeID="@item.FeedChannelParticipantTypeID">
+                            <div class="linkboardmsgbtn">
+                                @item.FeedChannelParticipantTypeDescription
+                                <div class="blxsec left-align">
+                                    <div class="d-flex alignv">
+                                        @if (item.FeedChannelParticipantTypeDescription == "Activities")
+                                        {
+                                            <div href="#!" class="drpselect waves-effect d-flex-im alignv MediaChild" ParentButtonID="@item.ButtonID" ObjectTypeID="@item.ObjectTypeID" Parent="@item.FeedChannelParticipantTypeDescription" value="{{UserSavedPreferences.LastUsedMediaButtonID}}"><div class="fg1">{{UserSavedPreferences.LastUsedActivityButton}}</div> <i class="fa fa-angle-down ml5px"></i></div>
+                                        }
+                                        else if (item.FeedChannelParticipantTypeDescription == "Media")
+                                        {
+                                            <div href="#!" class="drpselect waves-effect d-flex-im alignv MediaChild" ParentButtonID="@item.ButtonID" ObjectTypeID="@item.ObjectTypeID" Parent="@item.FeedChannelParticipantTypeDescription" value="{{UserSavedPreferences.LastUsedMediaButtonID}}"><div class="fg1">{{UserSavedPreferences.LastUsedMediaButton}}</div> <i class="fa fa-angle-down ml5px"></i></div>
+                                        }
+                                        else if (item.FeedChannelParticipantTypeDescription == "Lists")
+                                        {
+                                            <div class="drpselect d-flex-im waves-effect alignv MediaChild" ParentButtonID="@item.ButtonID" ObjectTypeID="@item.ObjectTypeID" Parent="@item.FeedChannelParticipantTypeDescription" value="{{UserSavedPreferences.LastUsedMediaButtonID}}">
+                                                <div class="fg1">{{UserSavedPreferences.LastUsedListingButton}}</div>
+                                                <i class="fa fa-angle-down ml5px"></i>
+                                            </div>
+                                        }
+                                        
+                                        @if (item._crm_FeedChannelParticipantTypeChild.Count > 0)
+                                                        {
+                                                            foreach (var item1 in item._crm_FeedChannelParticipantTypeChild)
+                                                            {
+                                                    <span ng-if="UserSavedPreferences.LastUsedActivityButtonID== '@item1.ButtonID' || UserSavedPreferences.LastUsedMediaButtonID == '@item1.ButtonID'" class="linkcountdashboard fg1"> @item1.FeedCount </span>
+                                               
+                                                        }
+
+                                                    }
+                                                    else
+                                                    {
+                                            <span class="linkcountdashboard fg1"> @item.FeedCount </span>
+                                            }
+
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+
+                }
+            }
+        }
+
+
+
+    </div>*@
+    <div id="home_workteam" class="bgfff" style="display:none;">
+       
+        @Html.Partial("~/Views/workplace/_AllChannelsPartial.cshtml")
+
+
+    </div>
+    <div id="activities" class="bgfff feedscrollload onscrollfeedvideo" style="display:none;">
+
+
+        <div class="d-flex alignv w100 borderbottom1pxed paddding5px12px">
+            <div class="c_light_black f18px flexgrow1 ParticipantTypes" id="ParticipantTypes">Your Activities</div>
+            <div>
+                <div href="#!" class="drpselect waves-effect d-flex-im alignv GetSortItems"><div class="fg1">Latest Activity</div> <i class="fa fa-angle-down ml5px"></i></div>
+              
+            </div>
+
+
+        </div>
+        <div class="broadcast_on_linkboardmsgbtn d-none" style="display: none;">
+            <div class="d-flex alignv padding5px borderbottom1pxed d-none ">
+                <div class="fg1">
+                    <a href="#messages_broadcasting_new" class="modal-trigger btn-flat c_blue waves-effect waves-light mr5px">   New Group </a>
+                </div>
+                <a href="#messages_broadcasting" class="modal-trigger c_blue btn-flat waves-effect waves-light mr5px bold">
+                    Broadcast List
+                </a>
+                <a href="#!" class="c_black searchbtn">
+                    <i class="fa fa-search fa-backcircle"></i>
+                </a>
+            </div>
+        </div>
+        <div class="search_on_linkboardmsgbtn" style="">
+            <div class="d-flex alignv  padding12pxlr borderbottom1pxed stickytop bgfff paddding5px12px">
+                <i class="fa fa-search f25px vam mr8px c_black SearchFeedChannels"></i>
+                <div class="filter_searchinputbar posaferpageheader fg1">
+                    <input type="text" placeholder="Search" class="filter_searchinput mzero"  required="">
+                    <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+                </div>
+            </div>
+        </div>
+        <ul class="tabs borderbottom1pxed bold stickytop bgfff">
+            <li class="tab"><a href="#channel" class="active"> Channels</a></li>
+            <li class="tab"><a href="#link_Feed_section" class="feedonStart feedvideo_scroll getAllMediaFeeds"> Feed</a></li>
+        </ul>
+
+        <div class="w100 getlength" id="channel">
+            <a class="d-flex getprofiledata alignv paddding5px12px linkactive borderbottom1pxed W100 NotMessage {{x.CountClass}}" ng-repeat="x in GetAllGroupsAndPages._Feed_Channel_List" PageNo="{{x.PageNo}}" ParticipantDescription="{{x.FeedChannelParticipantTypeDescription}}" ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}">
+                <img ng-src="{{x.FeedChannelLogo}}"  alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle coversize border1pxf1 mw60px">
+                <div class="fg1 ml10px">
+                    <div class="f15px  c_black bold"> {{x.FeedChannelTitle.trim()}}</div>
+                    <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Work Team'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+                    <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Group'"> Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+
+
+                </div>
+                <div class="right-align">
+                    <div class="f13px c_light_black">{{x.LastSeen}}</div>
+
+                    <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount>=100">99+</div>
+                    <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount<100 && x.UnreadFeedCount!=0">{{x.UnreadFeedCount}}</div>
+                </div>
+
+
+
+            </a>
+
+        </div>
+        <div class="w100 darkgray smooth_scroll" id="link_Feed_section">
+            <div class="myfeeddocument" id="link_Feed">
+            </div>
+        </div>
+
+
+    </div>
+    <div id="media" class="bgfff feedscrollload" style="display:none;">
+
+
+        <div class="d-flex alignv w100 borderbottom1pxed paddding5px12px">
+            <div class="c_light_black f18px flexgrow1">Your Media</div>
+            <div>
+                <div href="#!" class="drpselect waves-effect d-flex-im alignv GetSortItems"><div class="fg1">Latest Activity</div> <i class="fa fa-angle-down ml5px"></i></div>
+               
+            </div>
+
+
+        </div>
+        <div class="broadcast_on_linkboardmsgbtn d-none" style="display: none;">
+            <div class="d-flex alignv padding5px borderbottom1pxed d-none ">
+                <div class="fg1">
+                    <a href="#messages_broadcasting_new" class="modal-trigger btn-flat c_blue waves-effect waves-light mr5px">   New Group </a>
+                </div>
+                <a href="#messages_broadcasting" class="modal-trigger c_blue btn-flat waves-effect waves-light mr5px bold">
+                    Broadcast List
+                </a>
+                <a href="#!" class="c_black searchbtn">
+                    <i class="fa fa-search fa-backcircle"></i>
+                </a>
+            </div>
+        </div>
+        <div class="search_on_linkboardmsgbtn" style="">
+            <div class="d-flex alignv  padding12pxlr borderbottom1pxed stickytop bgfff paddding5px12px">
+                <i class="fa fa-search f25px vam mr8px c_ccc"></i>
+                <div class="filter_searchinputbar posaferpageheader fg1">
+                    <input type="text" placeholder="Search" class="filter_searchinput mzero" id="filterchannel" required="">
+                    <a href="#!" class="fa fa-times clear_filter_searchinputbar" id="filterchannelclear"></a>
+                </div>
+            </div>
+        </div>
+        <ul class="tabs borderbottom1pxed bold stickytop bgfff">
+            <li class="tab"><a href="#media_channel" class="active"> Channels</a></li>
+            <li class="tab"><a href="#media_link_Feed" class="getAllMediaFeeds"> Feed</a></li>
+        </ul>
+
+        <div class="w100 getlength" id="media_channel">
+            <a class="d-flex gotofeedsgroup alignv paddding5px12px linkactive borderbottom1pxed W100 {{x.CountClass}}" ng-repeat="x in GetAllGroupsAndPages._Feed_Channel_List" PageNo="{{x.PageNo}}" ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FeedChannel_ID}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}">
+                <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle coversize border1pxf1 mw60px">
+                <div class="fg1 ml10px">
+                    <div class="f15px  c_black bold"> {{x.FeedChannelTitle.trim()}}</div>
+                    <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Work Team'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+                    <div class="f13px  c_light_black" ng-if="x.FeedChannelParticipantTypeDescription==='Group'"> WorkteamID: <span>{{x.WorkTeamID}}</span>, Channel ID:<span>{{x.FeedChannel_ID}}</span></div>
+
+
+                </div>
+                <div class="right-align">
+                    <div class="f13px c_light_black">{{x.LastSeen}}</div>
+
+                    <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount>=100">99+</div>
+                    <div class="shadow_25black circularbadges smbadges badge blue c_white bold ml_auto" ng-if="x.UnreadFeedCount<100 && x.UnreadFeedCount!=0">{{x.UnreadFeedCount}}</div>
+                </div>
+
+
+
+            </a>
+        </div>
+        <div class="w100" id="media_link_Feed">
+            Feed
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+<div id="MediaChildDropDown" class="modal f16px bottom-sheet mxhight90 open">
+    <div class="d-flex alignv padding5px10px borderbottom1pxed">
+        <a href="#!" class="box35px mw35px grey lighten-5 circle waves-effect material-icons point-flex c_light_black modal-close">close</a>
+    </div>
+    <div id="MediaButtonChild"></div>
+</div>
+
+
+

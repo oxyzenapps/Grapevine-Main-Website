@@ -1,0 +1,74 @@
+﻿
+<div class="col s12 paddingno RemoveFriendDiv" ng-repeat="x in SearchFriends._Feed_Channel_List" FeedEmail="{{x.FeedEmail}}" FeedMobile="{{x.FeedMobile}}" ChannelID="{{x.FeedChannel_ID}}" contactid="{{x.FeedChannelParticipantGroupID}}">
+    <div class="d-flex alignv relative padding12px">
+        <a class="gotoprofile coverboxlink linkactive" contactid="{{x.FeedChannelParticipantGroupID}}">
+        </a>
+
+        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" ng-if="x.FeedChannelTitle!=''" height="70" width="70" class="circle coversize border1pxf1  padding2px">
+        <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="G" ng-if="x.FeedChannelTitle===''" height="70" width="70" class="circle coversize border1pxf1  padding2px">
+
+
+
+
+
+
+        <div class="flexgrow1  ml10px">
+            <div class="d-flex alignv" style="text-transform:capitalize!important;">
+                <span class="bold c_black f17px flexgrow1 gotoprofile" contactid="{{x.FeedChannelParticipantGroupID}}">
+                    {{x.FeedChannelTitle.trim()}}
+
+                    <span class="c_ccc d-block f13px" ng-if="x.MutualFriends!='0'">
+                        {{x.MutualFriends}} Mutual Fiends
+                    </span>
+
+                    <span class="c_ccc d-block f13px" ng-if="x.MutualFriends==='0'">
+                        No Mutual Fiends
+                    </span>
+
+
+
+                </span>
+                <div class="c_ccc right-align">
+                    <div>{{x.FeedChannelParticipantTypeDescription}}</div>
+                    <div>1h</div>
+                </div>
+            </div>
+            <div class="d-flex mt5  relative z1">
+                <a class="waves-effect waves-light btn-small blue flexgrow1 AddFriends btn_smt" ng-if="x.FeedChannelParticipantTypeDescription==='People' && x.IsFriend===0" ParticipantID="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FeedChannel_ID}}">Add Friend</a>
+                @*<a href="#!" class="waves-effect waves-light btn-small oxyprimarybtn borderbtn fg1 brds5px" tgclass="borderbtn">Join</a>*@
+                @*<a href="#!" class="waves-effect waves-light btn-small oxyprimarybtn borderbtn fg1 brds5px" tgclass="borderbtn"><i class="fa fa-rss mr8px"></i> Follow</a>*@
+                @*<a href="#!" class="waves-effect waves-light btn-small oxyprimarybtn borderbtn fg1 brds5px" tgclass="borderbtn"><i class="fa fa-thumbs-up mr8px"></i> Like</a>*@
+                <a href="#teammessages" class="modal-trigger   ml10px   btn_smt setUserMessageBox" ParticipantTypeID="{{x.FeedChannelParticiapntTypeID}}" FeedChannelID="{{x.FriendFeedChannelID}}" feedchannellogo="{{x.FeedChannelLogo}}" feedchanneltitle="{{x.FeedChannelTitle.trim()}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" ParticipantID="{{x.FeedChannelParticipantGroupID}}" FeedChannelID="{{x.FeedChannel_ID}}">
+                 
+                    <div class="vam green circle box35px shadow_25black padding5px">
+                        <canvas height="35" width="35" class="vam grpv-icons grpv-msg white">svg</canvas>
+                    </div>
+                </a>
+                @*<a class="waves-effect waves-light btn-small  ml10px flexgrow1 silver RemoveFriend" ParticipantID="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FeedChannel_ID}}">Remove</a>*@
+            </div>
+            <div class="d-flex mt5 hide">
+                <a class="waves-effect waves-light btn-small silver flexgrow1 CancelFriends" ParticipantID="{{x.FeedChannelParticipantGroupID}}" ChannelID="{{x.FeedChannel_ID}}">Cancel</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="col s12 paddingno">
+    <div class="mt5 alignv relative padding12px">
+        <a ng-repeat="x in SearchGrapevine._Feed_Channel_List" feedchannellogo="{{x.FeedChannelLogo}}" imageforjob="{{x.FeedChannelLogo}}" participanttypeid="{{x.FeedChannelParticiapntTypeID}}" feedchannelgroupid="{{x.FeedChannelParticipantGroupID}}" feedchannelid="{{x.FeedChannel_ID}}" feedchanneltitle="{{x.FeedChannelTitle}}" class="c_black d-flex alignv padding12px  GetPageDetails">
+            <img ng-src="{{x.FeedChannelLogo}}" alt_firstleter="{{x.FeedChannelTitle.trim().substring(0,1)}}" height="60" width="60" class="circle actualsize border1pxf1">
+            <div class="fg1 ml10px">
+                <div class="f15px  c_black bold"> {{x.FeedChannelTitle}}</div>
+
+            </div>
+            <div class="mlr4px">{{x.FeedChannelParticipantTypeDescription}} </div>
+
+        </a>
+    </div>
+</div>
+
+
+
+
