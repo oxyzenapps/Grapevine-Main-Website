@@ -6581,6 +6581,23 @@ app.controller("RealStatePage", function ($scope, $http, $timeout, $filter, $com
             AgencyDeveloperSearch(LoginFeedChannelID, "3", "1", "1", "10", "0", "1", "", "1", brandid);
         }
     })
+
+    $scope.DevSearchText = "";
+
+    $scope.SelectProjectDeveloper = function (x) {
+
+        $scope.main_model.ProjDevFeedchannelID = x.FeedChannelID;
+        $scope.main_model.ProjDevName = x.PageName;
+        $scope.main_model.ProjDevPic = x.PageLogo;
+
+        $scope.ProjMode = "Edit"; 
+        var el = document.getElementById("DeveloperPicker_popup");
+        var ins = M.Modal.getInstance(el);
+        if (ins) ins.close();
+    };
+
+
+
     $(document).on("click", "#DevSearchBtn", function () {
         var LoginFeedChannelID = $("#user_FeedChannelID").val();
         var SearchString = $("#DevSearch").val();
@@ -6647,6 +6664,59 @@ app.controller("RealStatePage", function ($scope, $http, $timeout, $filter, $com
         AgencyDeveloperSearch(LoginFeedChannelID, "3", "1", "1", "10", "0", "1", "", "1", BrandID);
 
     }
+
+    $scope.OpenDeveloperPicker = function () {
+        $("#DevSearchDD").val("");
+        $scope.DeveData = [];
+        var LoginFeedChannelID = $("#user_FeedChannelID").val();
+        AgencyDeveloperSearch(LoginFeedChannelID,0, 0, 1, 10, 0, 0,"",0,($scope.main_model.brandid || 0));
+
+        $timeout(function () {
+
+            var el = document.getElementById("DeveloperPicker_popup");
+            if (!el) return;
+            if (!el.getAttribute("data-ng-compiled")) {
+                $compile(angular.element(el))($scope);
+                el.setAttribute("data-ng-compiled", "1");
+            }
+            var ins = M.Modal.getInstance(el) || M.Modal.init(el);
+            ins.open();
+
+        }, 0);
+    };
+
+    var devSearchTimer = null;
+
+    $scope.DevSearchKeyup = function (ev) {
+        debugger;
+        if (ev && ev.keyCode === 13) {
+            $scope.SearchDeveloperFromDD();
+            return;
+        }
+        if (devSearchTimer) $timeout.cancel(devSearchTimer);
+
+        devSearchTimer = $timeout(function () {
+            $scope.SearchDeveloperFromDD();
+        }, 500);
+    };
+
+
+    $scope.SearchDeveloperFromDD = function () {
+        debugger;
+        var searchText = ($("#DevSearchDD").val() || "").trim();
+        $scope.DeveData = [];
+        var LoginFeedChannelID = $("#user_FeedChannelID").val();
+        AgencyDeveloperSearch(LoginFeedChannelID,0, 0, 1, 10, 0, 0,searchText,0,($scope.main_model.brandid || 0));
+    };
+
+    $scope.ClearDevSearchDD = function () {
+        debugger;
+        $("#DevSearchDD").val("");
+        $scope.DeveData = [];
+        var LoginFeedChannelID = $("#user_FeedChannelID").val();
+        AgencyDeveloperSearch(LoginFeedChannelID,0, 0, 1, 10, 0, 0,"",0,($scope.main_model.brandid || 0));
+    };
+
     function AgencyDeveloperSearch(LoginFeedChannelID, PageTypeID, PageCategoryID, PageID, PageSize, FeedChannelID, EmployeeOnly, SearchString, MyPagesOnly, BrandID) {
         if (!MyPagesOnly) {
             MyPagesOnly = "0";
@@ -15195,7 +15265,13 @@ app.controller("RealStatePage", function ($scope, $http, $timeout, $filter, $com
     }
     $scope.SaveProject = function () {
         var Mode = $scope.ProjMode;
-        var Developer_Id = $scope.AddProjDeveID;
+        if ($scope.main_model.ProjDevFeedchannelID) {
+            var Developer_Id = $scope.main_model.ProjDevFeedchannelID;
+        }
+        else {
+            var Developer_Id = $scope.AddProjDeveID;
+        }      
+        
         var img_name = $("#ProjectLogo").attr("name");
         var Project_Logo = "/SoftwareImages/" + Developer_Id;
         var Title_PDF = "";
@@ -15278,7 +15354,9 @@ app.controller("RealStatePage", function ($scope, $http, $timeout, $filter, $com
             Display_Active = 1;
         }
         var Highlights = $("#AddForm_Highlights").val();
-        var ManagedByFeedChannelID = $(".ProjManagedBy_rb:checked").attr("value");
+        //var ManagedByFeedChannelID = $(".ProjManagedBy_rb:checked").attr("value");
+        var ManagedByFeedChannelID = $scope.main_model.ProjDevFeedchannelID || 0;
+
         OH_insert_project(ProjectID, ActionType, Name, Description, Short_Desc, Developer_Id, Site_Address, pincode, Longitude, Lattitude,
             project_statusis, Buildings, Units, Possession_Date, Launch_Date, Website, Project_Logo, AgreementPaymentCollection_ScheduleID, img_name, Area_unit, openparking, closedparking,
             Tax_GroupID, Highlights, AreaInAcres, Display_Active, Title_Verification, Title_PDF, ManagedByFeedChannelID)

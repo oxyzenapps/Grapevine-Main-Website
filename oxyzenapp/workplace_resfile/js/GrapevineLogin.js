@@ -102,10 +102,7 @@ app.controller("GrapevineLogin", function ($scope, $http, $timeout) {
             var applicantId = (extras && (extras.ApplicantID || extras.ContactID)) || GetCustomerAppID();
 
             // Try to discover LoginFeedChannelID from known places
-            var loginFeedChannelId =
-                ($scope.GrapevineUser_Details && $scope.GrapevineUser_Details.FeedChannelID) ||
-                urlParam("FeedChannelID") ||
-                ($("#user_FeedChannelID").length ? $("#user_FeedChannelID").val() : "") || "";
+            var loginFeedChannelId = applicantId || "";
 
             if (redirectURL && redirectURL.trim()) {
                 // Normalize bare host
@@ -114,14 +111,12 @@ app.controller("GrapevineLogin", function ($scope, $http, $timeout) {
 
                 // Ensure required ids go back
                 if (applicantId) u.searchParams.set('ApplicantID', applicantId);
-                if (loginFeedChannelId) u.searchParams.set('LoginFeedChannelID', loginFeedChannelId);
-                if (redirectURL.indexOf("socials.grapevine.work") != -1) {
-                    var obj = GetloginDetailsOverContactID(applicantId);
-                    if (obj.FeedChannelID) u.searchParams.set('FeedChannelID', obj.FeedChannelID);
-                    var EntityFeedChannelID = Get_Default_Company();
-                    if (EntityFeedChannelID) u.searchParams.set('CompanyFeedChannelID', EntityFeedChannelID);
-                    u.searchParams.set('clientName', "Grapevine");
-                }
+                if (loginFeedChannelId) u.searchParams.set('LoginFeedChannelID', applicantId);
+                if (applicantId) u.searchParams.set('FeedChannelID', applicantId);
+                var EntityFeedChannelID = Get_Default_Company();
+                if (EntityFeedChannelID) u.searchParams.set('CompanyFeedChannelID', EntityFeedChannelID);
+                u.searchParams.set('clientName', "Grapevine");
+
 
                 // Copy any extras (AndroidID, DeviceOS, ContactID, etc.)
                 if (extras) {
@@ -382,7 +377,10 @@ app.controller("GrapevineLogin", function ($scope, $http, $timeout) {
             async: false,
             success: function (response) {
                 if (response._ListLoginInfo.length > 0 && (response._ListLoginInfo[0].email != ""
-                    && response._ListLoginInfo[0].name.trim() != "" && response._ListLoginInfo[0].image != "")) {
+                    && response._ListLoginInfo[0].name.trim() != ""
+                    && response._ListLoginInfo[0].image != ""
+                )
+                ) {
                     //window.location.href = "/main.html?ContactID=" + response.ContactID;
                     redirectOrDefault("/main.html?ContactID=" + response.ContactID, {
                         ContactID: response.ContactID
@@ -1117,11 +1115,12 @@ app.controller("GrapevineLogin", function ($scope, $http, $timeout) {
         else if (mobile == "") {
             mobile = $("#customer_mobile").attr("mobile");
         }
+        var LogInFeedChannelID = urlParam("applicant_id");
         M.toast({ html: "Welcome " + username });
         $.ajax({
             type: "GET",
             url: "/workplace/CheckSignin",
-            data: { name: username, password: "", email: useremail, mobile: mobile, gender: Gender, salutation: Salutation },
+            data: { name: username, password: "", email: useremail, mobile: mobile, gender: Gender, salutation: Salutation, LogInFeedChannelID: LogInFeedChannelID },
             success: function (response) {
                 //alert(response.msg);
                 if (response.msg == 'Email Already Exists' || response.msg == "Email already exists with other account." || response.msg == "Mobile already exists with other account.") {

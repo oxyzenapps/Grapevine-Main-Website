@@ -39,6 +39,30 @@ app.controller("CreatePagePartial", function ($scope, $http, $timeout, $filter, 
             return decodeURI(results[1]) || 0;
         }
     }
+
+    $scope.GetLoginInfo = function () {
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetLoginInfo",
+            data: {},
+            async: false,
+            success: function (response) {
+                LoginInfo = 1;
+                $scope.LoginInfo = response;
+                if ($scope.LoginInfo.loginInfo.length > 0) {
+                    
+                    $("#Latitude").val($scope.LoginInfo.loginInfo[0].Latitude);
+                    $("#Longitude").val($scope.LoginInfo.loginInfo[0].Longitude);
+                    $("#user_address").val($scope.LoginInfo.loginInfo[0].Address);
+                    
+                }
+
+
+            }
+        });
+
+    }
+    $scope.GetLoginInfo();
     //var IsCreateGrapevinePage = false;
     //function CreateGrapevinePage() {
 

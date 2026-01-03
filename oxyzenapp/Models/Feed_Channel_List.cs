@@ -87,6 +87,9 @@ namespace OxyzenHomes.Models
         public string Followers { get; set; }
         public string Following { get; set; }
         public string salutation { get; set; }
+        public string WhatsappWebInstanceID { get; set; }
+        public string WhatsappWebInstanceCreatedDateTime { get; set; }
+        public string WhatsappWebInstanceLastMessageReceivedDateTime { get; set; }
     }
 
     public class User_Friends_List
@@ -133,6 +136,9 @@ namespace OxyzenHomes.Models
         public int Following { get; set; }
         public int IsFriend { get; set; }
         public int ICanPost { get; set; }
+        public string LoginContactID { get; set; }
+        public string Latitude { get; set; }
+        public string Longitude { get; set; }   
         public int isFollowing { get; set; }
         public bool isSeeFirst { get; set; }
         public string HomeTown { get; set; }
@@ -155,9 +161,7 @@ namespace OxyzenHomes.Models
         public string Locked { get; set; }
         public string Gender { get; set; }
         public string LockedLine { get; set; }
-
-
-
+        
     }
 
     public class Genderandorientation
@@ -667,6 +671,7 @@ namespace OxyzenHomes.Models
         public string Views { get; set; }
         public string age { get; set; }
         public string LegalEntityID { get; set; }
+       
     }
     public class AllPhotosAndUploads
     {
@@ -766,6 +771,8 @@ namespace OxyzenHomes.Models
         public string FeedID { get; set; }
         public string FullPath { get; set; }
         public string ObjectId { get; set; }
+        public string FeedChannelID { get; set; }
+        public int FileCount { get; set; }
 
     }
 

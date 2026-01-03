@@ -96,10 +96,27 @@ namespace oxyzenapp.Models
         /// <summary>
         /// Gets the status of the current instance
         /// </summary>
-        public async Task<InstanceStatusResponse> GetInstanceStatus(string instanceId, string token)
+        public async Task<InstanceStatusResponse> GetInstanceStatus(string instanceId, string token,string webhookUrl)
         {
             try
             {
+                try
+                {
+                    var resWebhook = await getWebhook(instanceId, token);
+                    if (resWebhook.success && string.IsNullOrEmpty(resWebhook.url))
+                    {
+                        await SetWebhook(instanceId, token, webhookUrl);
+                    }
+                    else
+                    {
+                        Console.WriteLine("No webhook is set.");
+                    }
+                }
+                catch(Exception ex)
+                {
+
+                }
+                
                 //instanceId = "1752066253039";
                 var request = new { instanceId, token };
                 var json = jss.Serialize(request);
@@ -118,6 +135,8 @@ namespace oxyzenapp.Models
                 throw new Exception($"Failed to get instance status: {ex.Message}");
             }
         }
+
+
 
         /// <summary>
         /// Sends a text message to a specific chat
@@ -577,6 +596,29 @@ namespace oxyzenapp.Models
             }
         }
 
+        public async Task<webhookResponse> getWebhook(string instanceId, string token)
+        {
+            try
+            {
+                var request = new { instanceId, token };
+                string apiUrl = $"{_baseUrl}/webhook/get" +
+                         $"?instanceId={Uri.EscapeDataString(instanceId)}" +
+                         $"&token={Uri.EscapeDataString(token)}";
+                var json = jss.Serialize(request);
+                var stringContent = new StringContent(json, Encoding.UTF8, "application/json");
+
+                var response = await _httpClient.GetAsync(apiUrl);
+                response.EnsureSuccessStatusCode();
+
+                var responseContent = await response.Content.ReadAsStringAsync();
+                return jss.Deserialize<webhookResponse>(responseContent);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Failed to send media: {ex.Message}");
+            }
+        }
+
         /// <summary>
         /// Generates a unique authentication token for the instance
         /// </summary>
@@ -634,6 +676,12 @@ namespace oxyzenapp.Models
     {
         public bool Success { get; set; }
         public InstanceState State { get; set; }
+    }
+
+    public class webhookResponse
+    {
+        public bool success { get; set; }
+        public string url { get; set; }
     }
 
     public class MessageResponse

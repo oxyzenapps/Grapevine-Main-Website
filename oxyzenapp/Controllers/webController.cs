@@ -48,7 +48,7 @@ namespace oxyzenapp.Controllers
         private cookies _cookies = new cookies();
         //
         // GET: /web/
-
+        private ConnnectionMaster conn = new ConnnectionMaster();
         public ActionResult indexhome()
         {
             var data = _customer.CurrentCustomer;
@@ -3917,10 +3917,10 @@ namespace oxyzenapp.Controllers
             }
             return Json(_CompanyDesignations, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult ode_insert_roles(string ActionType, string RoleID, string CompanyID, string RoleDescription)
+        public ActionResult ode_insert_roles(string ActionType, string RoleID, string CompanyID, string CompanyFeedChannelID, string RoleDescription)
         {
             int r = cons.InsertUpdateCommand(@"exec ode.dbo.ode_insert_roles @RoleID='" + RoleID + "',@WebsiteID='9',@CompanyID='"+ CompanyID + @"',
-                    @RoleDescription ='" + RoleDescription + "',@flag='" + ActionType + "'");
+                    @CompanyFeedChannelID='" + CompanyFeedChannelID + "',@RoleDescription ='" + RoleDescription + "',@flag='" + ActionType + "'");
             return Json("", JsonRequestBehavior.AllowGet);
         }
         public ActionResult getCompanyRoles(string CompanyID)
@@ -3934,10 +3934,10 @@ namespace oxyzenapp.Controllers
             var result = new { ActionResult = actionResult };
             return Json(result, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult ode_Get_roles(string RoleID, string CompanyID, string RoleDescription)
+        public ActionResult ode_Get_roles(string RoleID, string CompanyID, string CompanyFeedChannelID, string RoleDescription)
         {
             DataTable dt = cons.GetRecordWithDataTable("exec ode.dbo.ode_insert_roles @RoleID='" + RoleID + "',@WebsiteID='9',@CompanyID='" + CompanyID + @"',
-                    @RoleDescription ='" + RoleDescription + "',@flag='SHOW'");
+                    @CompanyFeedChannelID='" + CompanyFeedChannelID + "',@RoleDescription ='" + RoleDescription + "',@flag='SHOW'");
             List<CompanyRoles> _CompanyRoles = new List<CompanyRoles>();
             if (dt.Rows.Count > 0)
             {
@@ -3949,6 +3949,7 @@ namespace oxyzenapp.Controllers
                         WebsiteID = dt.Rows[i]["WebsiteID"].ToString(),
                         CompanyID = dt.Rows[i]["CompanyID"].ToString(),
                         RoleDescription = dt.Rows[i]["RoleDescription"].ToString(),
+                        CompanyFeedChannelID = dt.Rows[i]["CompanyFeedChannelID"].ToString(),
                     });
                 }
             }
@@ -4537,7 +4538,16 @@ namespace oxyzenapp.Controllers
             
             return Json(Company, JsonRequestBehavior.AllowGet);
         }
-
+        public string GetClientSecrets(string Social_Media_Id)
+        {
+            string result = "";
+            DataTable dt = conn.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='" + Social_Media_Id + "' ");
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+            }
+            return result;
+        }
 
         public ActionResult TwitterLogin()
         {
@@ -4546,11 +4556,14 @@ namespace oxyzenapp.Controllers
 
             // Store the code verifier in Session
             Session["code_verifier"] = codeVerifier;
-
+            string result = GetClientSecrets("3");
+            string[] obj = result.Split('|');
+            var ClientId = obj[0];
+            
 
             string authUrl = $"{XAuthConfig.AuthUrl}?" +
                              $"response_type=code&" +
-                             $"client_id={XAuthConfig.ClientId}&" +
+                             $"client_id={ClientId}&" +
                              $"redirect_uri={HttpUtility.UrlEncode(XAuthConfig.RedirectUri)}&" +
                              $"scope={HttpUtility.UrlEncode(XAuthConfig.Scopes)}&" +
                              $"code_challenge={codeChallenge}&" +
@@ -4564,10 +4577,14 @@ namespace oxyzenapp.Controllers
             //string codeVerifier = Session["code_verifier"] as string;
             try
             {
+                string result = GetClientSecrets("3");
+                string[] obj = result.Split('|');
+                var ClientId = obj[0];
+                var ClientSecret = obj[1];
                 System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 using (var http = new HttpClient())
                 {
-                    string credentials = $"{XAuthConfig.ClientId}:{XAuthConfig.ClientSecret}";
+                    string credentials = $"{ClientId}:{ClientSecret}";
                     string encodedCredentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(credentials));
                     http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", encodedCredentials);
 
@@ -4612,8 +4629,12 @@ namespace oxyzenapp.Controllers
 
         public async Task<string> RefreshAccessTokenAsync(string refreshToken)
         {
+            string result = GetClientSecrets("3");
+            string[] obj = result.Split('|');
+            var ClientId = obj[0];
+            var ClientSecret = obj[1];
 
-            string credentials = $"{XAuthConfig.ClientId}:{XAuthConfig.ClientSecret}";
+            string credentials = $"{ClientId}:{ClientSecret}";
             string encodedCredentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(credentials));
 
             var client = new HttpClient();

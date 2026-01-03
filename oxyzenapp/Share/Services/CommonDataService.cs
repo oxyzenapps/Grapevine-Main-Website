@@ -104,6 +104,44 @@ namespace oxyzenapp.Share.Services
 
             return data;
         }
+        public DataSet DataInDataSet(string Sqlquery)
+        {
+            DataSet ds = con.GetRecordWithDataset(Sqlquery);
+            return ds;
+        }
+        public string stringToHtmlString(string html)
+        {
+            if (string.IsNullOrEmpty(html) == false)
+            {
+                String quot = "'";
+                //string quot = new string(chars);
+                html = html.Replace("&quot;", quot);
+                html = html.Replace("&#39;", "'");
+                html = html.Replace("&lt;", "<");
+                html = html.Replace("&gt;", ">");
+                html = html.Replace("&amp;", "&");
+            }
+            else
+            {
+                html = null;
+            }
+
+            return html;
+
+        }
+        public string FormatDate(string date, bool forceFirstDay = false, string outputFormat = "MM-dd-yyyy")
+        {
+            if (DateTime.TryParse(date, out DateTime d))
+            {
+                // If you want the date forced to 01
+                if (forceFirstDay)
+                    d = new DateTime(d.Year, d.Month, 1);
+
+                return d.ToString(outputFormat);
+            }
+
+            return "";
+        }
         /* public JsonResult DataInJson(string Sqlquery)
        {
            UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();

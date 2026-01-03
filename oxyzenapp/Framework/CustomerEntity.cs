@@ -99,7 +99,7 @@ namespace oxyzenapp.Framework
                 string DeviceID = "";
 
                 //DataTable dt = con.GetRecordWithDataTable(" exec PROPFOLIO.dbo.loginprofile  '" + ssn + "','" + AgencyID + "','" + DeveloeprID + "',@WebsiteID=9");
-                DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_login_details  '" + ssn + "';exec ode.dbo.Get_Contact_AlertKey '" + ssn + "','9'");
+                DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_login_details  @LoginFeedChannelID='" + ssn + "';exec ode.dbo.Get_Contact_AlertKey '" + ssn + "','9'");
                 if (dt.Tables.Count > 0)
                 {
                     string EducationalDetail = "";

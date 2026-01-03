@@ -1,5 +1,4 @@
-﻿
-    $(document).on("keyup", "#LocationAutoComplete", function () {
+﻿$(document).on("keyup", "#LocationAutoComplete", function () {
         if ($(this).val().length > 3) {
             GetPlaces($(this).val());
             $("#NearByPlacesAddressMapPartial").removeClass("hide");

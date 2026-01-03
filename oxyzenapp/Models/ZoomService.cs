@@ -1,7 +1,10 @@
 ﻿using Google.Apis.Auth.OAuth2;
 using Newtonsoft.Json.Linq;
+using OxyzenHomes;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -14,12 +17,11 @@ namespace oxyzenapp.Models
 {
     public class ZoomService
     {
-        private readonly string _clientId = "28j2oZqT9ij5olHydxgUA";
-        private readonly string _clientSecret = "i2dZcJ0ySz57W8XmmVPVcQa9rUDNcQXo";
         private readonly string _redirectUri = "https://www.grapevine.work/Grapevine/Index.html?LoginFrom=Zoom";
         private readonly HttpClient _http = new HttpClient();
+        private ConnnectionMaster con = new ConnnectionMaster();
 
-        public string GetLoginUrl()
+        public string GetLoginUrl(string _clientId)
         {
             var loginUrl =
                 $"https://zoom.us/oauth/authorize?response_type=code&client_id={_clientId}&redirect_uri={_redirectUri}";
@@ -27,7 +29,7 @@ namespace oxyzenapp.Models
             return loginUrl;
         }
 
-        public async Task<string> GetAccessTokenAsync(string authCode)
+        public async Task<string> GetAccessTokenAsync(string authCode,string _clientId,string _clientSecret)
         {
             using (var client = new HttpClient())
             {
@@ -75,7 +77,7 @@ namespace oxyzenapp.Models
             }
         }
 
-        public async Task<string> RefreshAccessTokenAsync(string refreshToken)
+        public async Task<string> RefreshAccessTokenAsync(string refreshToken,string _clientId,string _clientSecret)
         {
             using (var client = new HttpClient())
             {
@@ -103,10 +105,28 @@ namespace oxyzenapp.Models
                 return accessToken;
             }
         }
-
+        public string GetClientSecrets(string Social_Media_Id)
+        {
+            string result = "";
+            DataTable dt = con.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='" + Social_Media_Id + "' ");
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+            }
+            return result;
+        }
         public async Task<string> CreateZoomMeetingAsync(string refreshAccessToken, string start_time, string topic,string duration,string mpassword)
         {
-            string accessToken = await RefreshAccessTokenAsync(refreshAccessToken);
+            string result = GetClientSecrets("26");
+            string _appId = "";
+            string _appSecret = "";
+            if (!string.IsNullOrEmpty(result))
+            {
+                var arr = result.Split('|');
+                _appId = arr[0];
+                _appSecret = arr[1];
+            }
+            string accessToken = await RefreshAccessTokenAsync(refreshAccessToken, _appId, _appSecret);
             using (var client = new HttpClient())
             {
                 client.DefaultRequestHeaders.Authorization =

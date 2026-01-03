@@ -348,7 +348,8 @@ namespace oxyzenapp.Models
         public string WebsiteID { get; set; }
         public string CompanyID { get; set; }
         public string RoleDescription { get; set; }
-        
+        public string CompanyFeedChannelID { get; set; }
+
     }
     public class CompanyDesignations
     {

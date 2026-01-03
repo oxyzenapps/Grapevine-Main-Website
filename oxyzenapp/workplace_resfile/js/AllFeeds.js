@@ -1161,109 +1161,113 @@ SharePost($(this));
 
 
 function SharePost(btn) {
-var FeedID = btn.attr("FeedID");
-var ShareText = $("#Share_Text").val();
-var FeedVisibilityID = $(".GroupPrivacy:checked").val();
-if (FeedVisibilityID == undefined) {
-FeedVisibilityID = $(".ShareGroupPrivacyType:checked, .ShareGroupPrivacyType[checked]").val();
-}
-var FeedChannelID = btn.attr("FeedChannelID");
-var IsMessagePost = $("#ShareToPostHeader").attr("FeedTypeID");
-if ($(".ShareToEntity:checked").length > 0) {
-$(".ShareToEntity:checked").each(function () {
-if (FeedChannelID == "") {
-FeedChannelID = $(this).attr("FeedChannelID");
-}
-else {
-FeedChannelID = FeedChannelID + "," + $(this).attr("FeedChannelID");
-}
-});
-}
+    var FeedID = btn.attr("FeedID");
+    var ShareText = $("#Share_Text").val();
+    var FeedVisibilityID = $(".GroupPrivacy:checked").val();
+    if (FeedVisibilityID == undefined) {
+        FeedVisibilityID = $(".ShareGroupPrivacyType:checked, .ShareGroupPrivacyType[checked]").val();
+    }
+    var FeedChannelID = btn.attr("FeedChannelID");
+    var IsMessagePost = $("#ShareToPostHeader").attr("FeedTypeID");
+    if ($(".ShareToEntity:checked").length > 0) {
+        $(".ShareToEntity:checked").each(function () {
+            if (FeedChannelID == "") {
+                FeedChannelID = $(this).attr("FeedChannelID");
+            }
+            else {
+                FeedChannelID = FeedChannelID + "," + $(this).attr("FeedChannelID");
+            }
+        });
+    }
 
-var VisibilityExceptFriendList = "";
-var VisibilitySpecificFriendList = "";
-var CustomFriendListID = "";
-if (FeedVisibilityID == "6") {
-$(".SpecificFriends:checked").each(function () {
-if (VisibilitySpecificFriendList == "") {
-VisibilitySpecificFriendList = $(this).attr("contactid");
-}
-else {
-VisibilitySpecificFriendList = VisibilitySpecificFriendList + "," + $(this).attr("contactid");
-}
-});
-}
-else if (FeedVisibilityID == "5") {
-$(".FriendsExcept:checked").each(function () {
-if (VisibilityExceptFriendList == "") {
-VisibilityExceptFriendList = $(this).attr("contactid");
-}
-else {
-VisibilityExceptFriendList = VisibilityExceptFriendList + "," + $(this).attr("contactid");
-}
-});
-}
-else if (FeedVisibilityID == "8") {
-$(".CustomList:checked").each(function () {
-if (VisibilityExceptFriendList == "") {
-VisibilityExceptFriendList = $(this).attr("contactid");
-}
-else {
-VisibilityExceptFriendList = VisibilityExceptFriendList + "," + $(this).attr("contactid");
-}
-});
-}
-var spin = btn.attr("spin");
-if ((IsMessagePost == undefined || IsMessagePost=="") && spin!=undefined && spin!="" && spin!=null) {
-IsMessagePost = "0";
-}
-if (IsMessagePost == undefined) {
-IsMessagePost = "0";
-}
-var ShareFor = btn.attr("ShareFor");
-if (FeedVisibilityID == undefined) {
-FeedVisibilityID = "4";
-}
-$.ajax({
-type: "GET",
-url: "/workplace/Insert_Crm_Feed_Share",
-data: { FeedID: FeedID, ShareText: ShareText, FeedChannelID: FeedChannelID, VisibilityID: FeedVisibilityID, VisibilityExceptFriendList: VisibilityExceptFriendList, VisibilitySpecificFriendList: VisibilitySpecificFriendList, CustomFriendListID: CustomFriendListID, IsMessageFeed: IsMessagePost },
-async: false,
-success: function (response) {
+    var VisibilityExceptFriendList = "";
+    var VisibilitySpecificFriendList = "";
+    var CustomFriendListID = "";
+    if (FeedVisibilityID == "6") {
+        $(".SpecificFriends:checked").each(function () {
+            if (VisibilitySpecificFriendList == "") {
+                VisibilitySpecificFriendList = $(this).attr("contactid");
+            }
+            else {
+                VisibilitySpecificFriendList = VisibilitySpecificFriendList + "," + $(this).attr("contactid");
+            }
+        });
+    }
+    else if (FeedVisibilityID == "5") {
+        $(".FriendsExcept:checked").each(function () {
+            if (VisibilityExceptFriendList == "") {
+                VisibilityExceptFriendList = $(this).attr("contactid");
+            }
+            else {
+                VisibilityExceptFriendList = VisibilityExceptFriendList + "," + $(this).attr("contactid");
+            }
+        });
+    }
+    else if (FeedVisibilityID == "8") {
+        $(".CustomList:checked").each(function () {
+            if (VisibilityExceptFriendList == "") {
+                VisibilityExceptFriendList = $(this).attr("contactid");
+            }
+            else {
+                VisibilityExceptFriendList = VisibilityExceptFriendList + "," + $(this).attr("contactid");
+            }
+        });
+    }
+    var spin = btn.attr("spin");
+    if ((IsMessagePost == undefined || IsMessagePost == "") && spin != undefined && spin != "" && spin != null) {
+        IsMessagePost = "0";
+    }
+    if (IsMessagePost == undefined) {
+        IsMessagePost = "0";
+    }
+    var ShareFor = btn.attr("ShareFor");
+    if (FeedVisibilityID == undefined) {
+        FeedVisibilityID = "4";
+    }
+    $.ajax({
+        type: "GET",
+        url: "/workplace/Insert_Crm_Feed_Share",
+        data: {
+            FeedID: FeedID, ShareText: ShareText, FeedChannelID: FeedChannelID, VisibilityID: FeedVisibilityID,
+            VisibilityExceptFriendList: VisibilityExceptFriendList, VisibilitySpecificFriendList: VisibilitySpecificFriendList,
+            CustomFriendListID: CustomFriendListID, IsMessageFeed: IsMessagePost
+        },
+        async: false,
+        success: function (response) {
 
-if (spin == "spin") {
-GetAllReactions(FeedID, "0", "spin");
-}
-else {
-GetAllFeeds();
-}
-if (window.location.href.indexOf("Grapevine/VideoCall.html") != -1 && ShareFor != "ShareFor") {
-FeedChannelID = FeedChannelID.split(",");
-$.each(FeedChannelID, function (i) {
-var ShareToFeedChannelID = (FeedChannelID[i]).trim();
-var description = "";
-var fileurl = "";
-var FeedTagString = "";
-var ms_nonms = "";
-var Signal = "";
+            if (spin == "spin") {
+                GetAllReactions(FeedID, "0", "spin");
+            }
+            else {
+                GetAllFeeds();
+            }
+            if (window.location.href.indexOf("Grapevine/VideoCall.html") != -1 && ShareFor != "ShareFor") {
+                FeedChannelID = FeedChannelID.split(",");
+                $.each(FeedChannelID, function (i) {
+                    var ShareToFeedChannelID = (FeedChannelID[i]).trim();
+                    var description = "";
+                    var fileurl = "";
+                    var FeedTagString = "";
+                    var ms_nonms = "";
+                    var Signal = "";
 
-var object_result = GetFeedDetail(FeedID);
+                    var object_result = GetFeedDetail(FeedID);
 
-FeedTagString = $(object_result.FeedTagString).text();
-var index = object_result._FeedObjectFilePath.findIndex(x=>x.FeedObjectTypeID == 5);
-fileurl = object_result._FeedObjectFilePath[index].FeedObjectFilePath;
-ms_nonms = urlParam("media_server");
-Signal = urlParam("Signal");
-description = object_result.FeedText;
+                    FeedTagString = $(object_result.FeedTagString).text();
+                    var index = object_result._FeedObjectFilePath.findIndex(x => x.FeedObjectTypeID == 5);
+                    fileurl = object_result._FeedObjectFilePath[index].FeedObjectFilePath;
+                    ms_nonms = urlParam("media_server");
+                    Signal = urlParam("Signal");
+                    description = object_result.FeedText;
 
-SendMessageNotification("0", ShareToFeedChannelID, description + "!" + fileurl + "!" + FeedTagString + "!" + ms_nonms, Signal, FeedID, "0");
-})
-}
+                    SendMessageNotification("0", ShareToFeedChannelID, description + "!" + fileurl + "!" + FeedTagString + "!" + ms_nonms, Signal, FeedID, "0");
+                })
+            }
 
 
-$("#sharepost").modal("close");
-}
-});
+            $("#sharepost").modal("close");
+        }
+    });
 }
 
 function SendMessageNotificationFeed(User_FeedChannelID, FeedChannelID, Message, type, FeedID, CustomListID, NotificationImage, Title) {
@@ -3030,7 +3034,7 @@ result = response;
 return result;
 }
 
-$(document).on("click", ".postpopup", function () {
+$(document).on("click", ".postpopuphome", function () {
 var FeedID = $(this).attr("FeedID");
 $.ajax({
 type: "GET",

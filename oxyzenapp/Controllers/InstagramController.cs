@@ -1,6 +1,9 @@
 ﻿
 using iTextSharp.text.pdf.qrcode;
 using oxyzenapp.Models;
+using OxyzenHomes;
+using System.Data;
+using System.Drawing;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web.Mvc;
@@ -9,17 +12,33 @@ using System.Web.Mvc;
 public class InstagramController : Controller
 {
     private readonly InstagramBusinessApi _instagramService;
-
+    private ConnnectionMaster con = new ConnnectionMaster();
     public InstagramController()
     {
         //_instagramService = new InstagramService(new HttpClient()); // Replace with DI if you're using it
         _instagramService = new InstagramBusinessApi(); // Replace with DI if you're using it
     }
-
+    public string GetClientSecrets(string Social_Media_Id)
+    {
+        string result = "";
+        DataTable dt = con.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='" + Social_Media_Id + "' ");
+        if (dt.Rows.Count > 0)
+        {
+            result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+        }
+        return result;
+    }
     // Step 1: Redirect to Instagram login
     public ActionResult Login()
     {
-        var loginUrl = _instagramService.GetLoginUrl();
+        string result = GetClientSecrets("4");
+        string _appId = "";
+        if (!string.IsNullOrEmpty(result))
+        {
+            var arr = result.Split('|');
+            _appId = arr[0];
+        }
+        var loginUrl = _instagramService.GetLoginUrl(_appId);
         return Json(loginUrl, JsonRequestBehavior.AllowGet); // Return JSON for AJAX call
         //return Redirect(loginUrl);
     }
@@ -27,12 +46,21 @@ public class InstagramController : Controller
     // Step 2: Callback from Instagram with ?code=xxxx
     public async Task<ActionResult> Callback(string code)
     {
+        string result = GetClientSecrets("4");
+        string _appId = "";
+        string _appSecret = "";
+        if (!string.IsNullOrEmpty(result))
+        {
+            var arr = result.Split('|');
+            _appId = arr[0];
+            _appSecret = arr[1];
+        }
         if (string.IsNullOrEmpty(code))
         {
             return RedirectToAction("Error");
         }
 
-        var token = await _instagramService.ExchangeCodeForTokenAsync(code);
+        var token = await _instagramService.ExchangeCodeForTokenAsync(code,_appId,_appSecret);
         Session["AccessToken"] = token;
 
         
@@ -69,8 +97,16 @@ public class InstagramController : Controller
     public async Task<string> DebugAccessTokenAsync(string inputToken)
     {
         System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
-        string appId = "860265559611233";
-        string appSecret = "94e1e6565c5b4b902df50a57b47d2f4e";
+        string result = GetClientSecrets("4");
+        string appId = "";
+        string appSecret = "";
+        if (!string.IsNullOrEmpty(result))
+        {
+            var arr = result.Split('|');
+            appId = arr[0];
+            appSecret = arr[1];
+        }
+        
         // You need your app access token to debug other tokens
         string appAccessToken = $"{appId}|{appSecret}";
 

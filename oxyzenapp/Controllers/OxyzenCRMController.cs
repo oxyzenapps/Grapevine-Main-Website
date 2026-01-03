@@ -900,7 +900,7 @@ namespace oxyzenapp.Controllers
             UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
 
 
-            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.[Crm_GetLists] @EntityFeedChannelID='" + EntityFeedChannelID + "',@LoginID='" + Applicant_ID + @"',
+            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.[Crm_GetLists] @EntityFeedChannelID='" + EntityFeedChannelID + "',@LoginFeedChannelID='" + Applicant_ID + @"',
                             @PageID='" + PageID + "',@PageSize='" + PageSize + "',@ListNameID='" + ListNameID + "',@SearchString='"+ SearchText + "' ");
             var jsondata = JsonHelper.ConvertDataTableToJsonString(dt);
             actionResult.result.Add(jsondata);
@@ -1660,6 +1660,7 @@ namespace oxyzenapp.Controllers
            string PayrollTeamID, string PayYearMonth, string ExpenseDistributionRecID, string SalesExpensesTransactionID, string Approved, string PaymentSettlementStatusID, string DocumentDirection,
            string ByFeedChannelID,string ToFeedChannelID,string Currency,string Amount, string LedgerFeedChannelID, string OnlyDebits , string OnlyCredits, string Pending)
         {
+            // also using in Attendance Module
             UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT(); // Action use also: Attendence
             DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_insert_general_ledger @Action= '" + ActionType + "',@EntityFeedChannelID='"+ EntityFeedChannelID + @"',
                 @DocumentTypeID = '" + DocumentTypeID + "', @DocumentID ='" + DocumentID + "',@DocumentDateTime='" + DocumentDateTime + "',@Description='" + Description + @"',
@@ -3638,8 +3639,6 @@ namespace oxyzenapp.Controllers
             var xs = 1;
             if (xs == 1)
             {
-                //string clientid = "CF267333CEGUGMVBNMBJVG3U5A1G";
-                //string secretkey = "02decce8c941d30363f81b7d01e05e7ce316b129";
                 string clientid = "";
                 string secretkey = "";
                 string token = "";
@@ -5189,7 +5188,8 @@ namespace oxyzenapp.Controllers
                 ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             }
             string FeedChannelID = "";
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_login_details] '" + ssn + "'");
+            //DataSet ds = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_login_details] '','" + ssn + "'");
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_login_details] @LoginFeedChannelID='" + ssn + "'");
             if (ds.Tables[0].Rows.Count > 0)
             {
                 FeedChannelID = ds.Tables[0].Rows[0]["FeedChannel_ID"].ToString();

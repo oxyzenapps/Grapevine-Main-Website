@@ -37,23 +37,23 @@
                 </a>
             }*@
 
-            foreach (var  friend in  Model._SuggestedFriends)
-                {
-                    <a href="#!" class="crbox">
-                        <input type="checkbox" class="WorkTeamMembers" ContactID="@friend.FeedChannelParticipantGroupID" Profile_Pic="@friend.FeedChannelLogo" Profile_Name="@friend.FeedChannelTitle">
-                        <div class="cr_content">
-                            @if (friend.FeedChannelTitle == null || friend.FeedChannelTitle == "" || friend.FeedChannelTitle == " ")
-                            {
-                                <img src="@friend.FeedChannelLogo" height="35" width="35" class="vam mr8px circle" alt_firstleter="">
-                            }
-                            else
-                            {
-                                <img src="@friend.FeedChannelLogo" height="35" width="35" class="vam mr8px circle" alt_firstleter="@friend.FeedChannelTitle.Trim().Substring(0,1)">
-                            }
-                            <span class="flexgrow1">@friend.FeedChannelTitle</span>
-                        </div>
-                    </a>
-                }
+            foreach (var friend in Model._SuggestedFriends)
+            {
+                <a href="#!" class="crbox">
+                    <input type="checkbox" class="WorkTeamMembers" ContactID="@friend.FeedChannelParticipantGroupID" Profile_Pic="@friend.FeedChannelLogo" Profile_Name="@friend.FeedChannelTitle">
+                    <div class="cr_content">
+                        @if (friend.FeedChannelTitle == null || friend.FeedChannelTitle == "" || friend.FeedChannelTitle == " ")
+                        {
+                            <img src="@friend.FeedChannelLogo" height="35" width="35" class="vam mr8px circle" alt_firstleter="">
+                        }
+                        else
+                        {
+                            <img src="@friend.FeedChannelLogo" height="35" width="35" class="vam mr8px circle" alt_firstleter="@friend.FeedChannelTitle.Trim().Substring(0,1)">
+                        }
+                        <span class="flexgrow1">@friend.FeedChannelTitle</span>
+                    </div>
+                </a>
+            }
         }
 
 

@@ -16,13 +16,11 @@ namespace oxyzenapp.Models
 {
     public class ThreadsService
     {
-        private readonly string _appId = "852925817059043";
-        private readonly string _appSecret = "8ff0490cdb9df42d3889797ba694414f";
         private readonly string _redirectUri = "https://www.grapevine.work/Grapevine/Index.html?LoginFrom=Threads";
         private readonly HttpClient _http = new HttpClient();
 
         /// Step 1: Build the login URL (send user here)
-        public string GetLoginUrl()
+        public string GetLoginUrl(string _appId)
         {
             //var scopes = "threads_basic,threads_content_publish,instagram_basic";
             //return $"https://www.facebook.com/v18.0/dialog/oauth?client_id={_appId}&redirect_uri={_redirectUri}&scope={scopes}&response_type=code&state=LoginFrom%3DThreads";
@@ -39,7 +37,7 @@ namespace oxyzenapp.Models
         }
 
         /// Step 2: Exchange code for short-lived access token
-        public async Task<string> ExchangeCodeForTokenAsync(string code)
+        public async Task<string> ExchangeCodeForTokenAsync(string code,string _appId,string _appSecret)
         {
             var url = $"https://graph.threads.net/oauth/access_token" +
                       $"?client_id={_appId}&client_secret={_appSecret}&grant_type=authorization_code&redirect_uri={_redirectUri}&code={code}";
@@ -206,7 +204,7 @@ namespace oxyzenapp.Models
             return postId;
         }
 
-        public async Task<string> ExchangeForLongLivedTokenAsync(string shortLivedToken)
+        public async Task<string> ExchangeForLongLivedTokenAsync(string shortLivedToken,string _appSecret)
         {
             var url = $"https://graph.threads.net/access_token" +
                       $"?client_secret={_appSecret}&grant_type=th_exchange_token&access_token={Uri.EscapeDataString(shortLivedToken)}";

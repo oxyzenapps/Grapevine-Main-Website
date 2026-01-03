@@ -6784,35 +6784,57 @@
                     </div>
                 </div>
             </div>
-            <div class="screen-level grey lighten-3">
-                <div class="d-flex flex_col wh100">
-                    <header class="pageheader white w100    mb10px   borderbottom1pxed">
-                        <a class="goback  material-icons goback_screen">chevron_left</a>
-                        <div class="fg1 text_ellipse1lines">Managed By</div>
-                    </header>
-                    <div class="row mb10px borderbottom1pxed fg1 w100">
-                        <div class="col s12 padddingno">
-                            <div class="d-block alignv">
-                                <div class="d-block alignv">
-                                    <div class="row mlr0px white mb10px paddingtb10px">
+            <!--<div class="screen-level grey lighten-3">
+            <div class="d-flex flex_col wh100">
+                <header class="pageheader white w100    mb10px   borderbottom1pxed">
+                    <a class="goback  material-icons goback_screen">chevron_left</a>
+                    <div class="fg1 text_ellipse1lines">Managed By</div>
+                </header>
+                <div class="row mb10px borderbottom1pxed fg1 w100">
+                    <div class="col s12 padddingno">
+                        <div class="d-block alignv">
+                            <div class="d-block alignv">-->
+            @*<div class="row mlr0px white mb10px paddingtb10px">
+                    <div class="col s12">
+                        <div class="d-block mb15px">
+                            <div class="cr_toggle d-flex alignv waves-effect waves-light">
+                                <input type="radio" class="cr_input ProjManagedBy_rb" name="ProjManagedBy_rb" Projmode="Dev" value="{{main_model.ProjDevFeedchannelID}}">
+                                <div class="cr_default"><i class="fa fa-circle-o vam grey-text lighten-4 f18px"></i></div>
+                                <div class="cr_active"><i class="fa fa-dot-circle-o blue-text text-oxy f18px"></i></div>
+                                <div class="f15px bold blue-text text-oxy ml8px">Developers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col s12">
+                        <div class="d-block alignv">
+                            <div class="mb10px d-flex fileuploadbtn alignv bold f14px">
+                                <img ng-src="{{main_model.ProjDevPic}}" class="box50px vam brds50px mr10px"><span>{{main_model.ProjDevName}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+
+            <!--<div class="row mlr0px white mb10px paddingtb10px">
                                         <div class="col s12">
                                             <div class="d-block mb15px">
-                                                <div class="cr_toggle d-flex alignv waves-effect waves-light">
-                                                    <input type="radio" class="cr_input ProjManagedBy_rb" name="ProjManagedBy_rb" Projmode="Dev" value="{{main_model.ProjDevFeedchannelID}}">
-                                                    <div class="cr_default"><i class="fa fa-circle-o vam grey-text lighten-4 f18px"></i></div>
-                                                    <div class="cr_active"><i class="fa fa-dot-circle-o blue-text text-oxy f18px"></i></div>
-                                                    <div class="f15px bold blue-text text-oxy ml8px">Developers</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col s12">
-                                            <div class="d-block alignv">
-                                                <div class="mb10px d-flex fileuploadbtn alignv bold f14px">
-                                                    <img ng-src="{{main_model.ProjDevPic}}" class="box50px vam brds50px mr10px"><span>{{main_model.ProjDevName}}</span>
-                                                </div>
+                                                <a href="#!" class="d-flex alignv waves-effect waves-light border1pxccc padding8px brds5px"
+                                                   ng-click="OpenDeveloperPicker()">
+
+                                                    <img ng-src="{{main_model.ProjDevPic || '/assets/img/user.png'}}"
+                                                         class="box35px mw35px actualsize circle brds50px z-depth-1 mr10px">
+
+                                                    <div class="fg1">
+                                                        <div class="f15px bold blue-text text-oxy">
+                                                            {{main_model.ProjDevName || 'Select Developer'}}
+                                                        </div>
+                                                    </div>
+
+                                                    <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="row mlr0px white mb10px paddingtb10px">
                                         <div class="col s12">
                                             <div class="d-flex alignv mb15px">
@@ -6845,7 +6867,75 @@
                         </a>
                     </div>
                 </div>
+            </div>-->
+
+            <div class="screen-level grey lighten-3">
+                <div class="d-flex flex_col wh100">
+
+                    <header class="pageheader white w100 mb10px borderbottom1pxed">
+                        <a class="goback material-icons goback_screen">chevron_left</a>
+                        <div class="fg1 text_ellipse1lines">Managed By</div>
+                    </header>
+
+                    <div class="row mb10px borderbottom1pxed fg1 w100">
+                        <div class="col s12 padddingno">
+                            <div class="row mlr0px white mb10px paddingtb10px">
+                                <div class="col s12">
+                                    <a href="#!"
+                                       class="d-flex alignv waves-effect waves-light border1pxccc padding8px brds5px"
+                                       ng-click="OpenDeveloperPicker()">
+
+                                        <img ng-src="{{main_model.ProjDevPic || '/assets/img/user.png'}}"
+                                             class="box35px mw35px actualsize circle brds50px z-depth-1 mr10px">
+
+                                        <div class="fg1">
+                                            <div class="f15px bold blue-text text-oxy">
+                                                {{main_model.ProjDevName || 'Select Developer'}}
+                                            </div>
+                                        </div>
+
+                                        <i class="material-icons-outlined f20px ml5px">expand_more</i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="row mlr0px white mb10px paddingtb10px">
+                                <div class="col s12">
+                                    <div class="cr_toggle d-flex alignv waves-effect waves-light">
+                                        <input type="radio" class="cr_input ProjManagedBy_rb"
+                                               name="ProjManagedBy_rb" Projmode="Other"
+                                               value="{{main_model.ProjOtherFeedchannelID}}">
+                                        <div class="cr_default"><i class="fa fa-circle-o f18px"></i></div>
+                                        <div class="cr_active"><i class="fa fa-dot-circle-o blue-text f18px"></i></div>
+                                        <div class="f15px bold blue-text ml8px">Others</div>
+                                    </div>
+                                </div>
+
+                                <div class="col s12">
+                                    <div class="mb10px d-flex alignv bold f14px"
+                                         ng-click="contactCompany('CompanyOnly');Open_Add_Contact_Form('ProjAdd')">
+                                        <img ng-src="{{main_model.ProjOtherPic}}"
+                                             class="box50px vam brds50px mr10px">
+                                        <div class="fg1">{{main_model.ProjOtherName}}</div>
+                                        <span class="material-icons-outlined">chevron_right</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="d-block padding10px stickybottom white">
+                        <a href="#!"
+                           class="padding8px bold4 blue oxy white-text fg1 brds5px waves-effect d-block center-align"
+                           ng-click="SaveProject()">
+                            Submit
+                        </a>
+                    </div>
+
+                </div>
             </div>
+
+
         </div>
 
     </div>
@@ -14613,3 +14703,48 @@
         </div>
     </div>
 </div>
+
+<div class="modal right-sheet grey lighten-4" id="DeveloperPicker_popup">
+
+    <header class="pageheader white w100 borderbottom1pxed mb10px">
+        <a class="goback modal-close"><i class="fa fa-arrow-left"></i></a>
+        <div class="fg1">Select Developer</div>
+    </header>
+
+    <div class="padding5px">
+
+        <!-- SEARCH -->
+        <div class="searchbar flex_dir_unset mb10px brds30px padding5pxtb grey lighten-4">
+            <input type="text" id="DevSearchDD" placeholder="Search.." ng-keyup="DevSearchKeyup($event)">
+            <a href="#!" class="box35px circle waves-effect"
+               ng-click="ClearDevSearchDD()">
+                <i class="material-icons">close</i>
+            </a>
+            <a href="#!" class="box35px circle waves-effect blue-text"
+               ng-click="SearchDeveloperFromDD()">
+                <i class="material-icons">search</i>
+            </a>
+        </div>
+
+        <!-- LIST -->
+        <div class="bottomborder_ccc d-flex padding5px alignv white"
+             ng-repeat="x in DeveData">
+
+            <img ng-src="{{x.PageLogo}}"
+                 class="box40px mw40px circle mr10px">
+
+            <div class="fg1">
+                <a class="d-flex alignv waves-effect padding5px"
+                   ng-click="SelectProjectDeveloper(x)">
+                    <div class="bold4 fg1">{{x.PageName}}</div>
+                    <i class="material-icons blue-text">chevron_right</i>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+

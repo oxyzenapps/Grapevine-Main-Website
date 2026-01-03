@@ -68,7 +68,7 @@ namespace oxyzenapp.Controllers
     [EnableCors(origins: "http://localhost:58980/", headers: "*", methods: "*")]
     public class workplaceController : Controller
      {
-        private readonly System.Net.Http.HttpClient _httpClient = new System.Net.Http.HttpClient();
+        private readonly HttpClient _httpClient = new HttpClient();
         public smslabella _objsms = new smslabella();
         public const string Oxyzenapplicant_id = "Oxyzen.Applicant_id";
         public const string OxyzenUserType = "Oxyzen.UserType";
@@ -78,7 +78,10 @@ namespace oxyzenapp.Controllers
         public const string OxyzenCDN_PATH = "Oxyzen.OxyzenCDN_PATH";
         public const string Oxyzenff_mpeg_PATH = "Oxyzen.Oxyzenff_mpeg_PATH";
         public static string WAWebApiUrl = ConfigurationManager.AppSettings["WAWebApiUrl"].ToString();
-        //private WhatsAppService _whatsAppService = new WhatsAppService("http://whatsappweb.grapevine.work/");
+        public static string WAWebJWTToken = ConfigurationManager.AppSettings["WAWebJWTToken"].ToString();
+        public static string WAWebCallBackUrl = ConfigurationManager.AppSettings["WAWebCallBackUrl"].ToString().Replace("!instance_id", "&instance_id");
+        
+        //private WhatsAppService _whatsAppService = new WhatsAppService("http://www.oxyzenhomes.in/");
         private WhatsAppService _whatsAppService = new WhatsAppService(WAWebApiUrl);
         private cookies _cookies = new cookies();
         private ConnnectionMaster con = new ConnnectionMaster();
@@ -88,35 +91,7 @@ namespace oxyzenapp.Controllers
         CustomerEntity obj = new CustomerEntity();
         //smslabella _objsms = new smslabella();
         // GET api/<controller>
-        CultureInfo CInfo = new CultureInfo("hi-IN");
-        public IEnumerable<string> Get()   
-        {
-            return new string[] { "value1", "value2" };
-            
-        }
-
-
-        // GET api/<controller>/5
-        public string Get(int id)
-        {
-            return "value";
-        }
-
-        // POST api/<controller>
-        public void Post([FromBody] string value)
-        {
-        }
-
-        // PUT api/<controller>/5
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<controller>/5
-        public void Delete(int id)
-        {
-        }
-        
+        CultureInfo CInfo = new CultureInfo("hi-IN");        
 
         public ActionResult FileUploadingTestingPage()
         {
@@ -521,25 +496,28 @@ namespace oxyzenapp.Controllers
             return PartialView("_AllChildButtons", _crm_FeedChannelParticipantType);
         }
 
-        public ActionResult GetGroupEntityCountjson(string ButtonID, string ParentButtonID)
+        public ActionResult GetGroupEntityCountjson(string ButtonID, string ParentButtonID,string LoginFeedChannelID)
         {
 
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             var EntityFeedChannelID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserEntityFeedChannelID));
-
-            if (ssn == null)
+            
+            if (!String.IsNullOrEmpty(LoginFeedChannelID))
             {
-                ssn = "";
+                ssn = LoginFeedChannelID;
             }
-            List<crm_FeedChannelParticipantType> _crm_FeedChannelParticipantType = GetGroupEntityCount(ssn, EntityFeedChannelID, ButtonID, ParentButtonID);
+
+            List<crm_FeedChannelParticipantType> _crm_FeedChannelParticipantType = GetGroupEntityCount(EntityFeedChannelID, ButtonID, ParentButtonID, ssn);
             return Json(_crm_FeedChannelParticipantType, JsonRequestBehavior.AllowGet);
         }
 
-        public List<crm_FeedChannelParticipantType> GetGroupEntityCount(string ContactID, string EntityFeedChannelID, string ButtonID, string ParentButtonID)
+        public List<crm_FeedChannelParticipantType> GetGroupEntityCount(string EntityFeedChannelID, string ButtonID, string ParentButtonID,string LoginFeedChannelID)
         {
             List<crm_FeedChannelParticipantType> _crm_FeedChannelParticipantType = new List<crm_FeedChannelParticipantType>();
 
-            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.[crm_get_feed_HomePage_Buttons] @WebsiteID=9,@loginID='" + ContactID + "',@EntityFeedChannelID='" + EntityFeedChannelID + "',@ButtonID='" + ButtonID + "',@ParentButtonID='" + ParentButtonID + "'");
+            DataTable dt = con.GetRecordWithDataTable(@"exec glivebooks.dbo.[crm_get_feed_HomePage_Buttons] @WebsiteID=9,@loginID='',
+                                            @EntityFeedChannelID='" + EntityFeedChannelID + "',@ButtonID='" + ButtonID + @"',
+                                            @ParentButtonID='" + ParentButtonID + "',@LoginFeedChannelID='"+ LoginFeedChannelID + "'");
             if (dt.Rows.Count > 0)
             {
                 for (int i = 0; i < dt.Rows.Count; i++)
@@ -561,7 +539,7 @@ namespace oxyzenapp.Controllers
                     if (dt.Rows[i]["ChildCount"].ToString() != "0")
                     {
 
-                        crm_FeedChannelParticipantType._crm_FeedChannelParticipantTypeChild = GetGroupEntityCount(ContactID, EntityFeedChannelID, ButtonID, dt.Rows[i]["ButtonID"].ToString());
+                        crm_FeedChannelParticipantType._crm_FeedChannelParticipantTypeChild = GetGroupEntityCount(EntityFeedChannelID, ButtonID, dt.Rows[i]["ButtonID"].ToString(), LoginFeedChannelID);
 
                     }
                     _crm_FeedChannelParticipantType.Add(crm_FeedChannelParticipantType);
@@ -1170,6 +1148,11 @@ namespace oxyzenapp.Controllers
             {
                 ssn = Contact_ID;
             }
+            if (String.IsNullOrEmpty(FeedChannelID))
+            {
+                FeedChannelID = GetFeedChannelID(ssn);
+                ssn = "";
+            }
             _SuggestedFriends = SearchFriends(ssn, SearchString, Requested, FeedChannelID, PageID, PageSize, SortOption, IsFriendOnly);
             return Json(_SuggestedFriends, JsonRequestBehavior.AllowGet);
 
@@ -1212,12 +1195,17 @@ namespace oxyzenapp.Controllers
             _Feed_Channel_List._SuggestedFriends = _SuggestedFriends;
             return PartialView("_FriendsExceptList", _Feed_Channel_List);
         }
-        public ActionResult GetSpecificFriendsList(string SearchString, string PageID, string PageSize)
+        public ActionResult GetSpecificFriendsList(string SearchString, string PageID, string PageSize,string FeedChannelID)
         {
             Feed_Channel_List _Feed_Channel_List = new Feed_Channel_List();
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(FeedChannelID))
+            {
+                FeedChannelID = GetFeedChannelID(ssn);
+                ssn = "";
+            }
             List<SuggestedFriends> _SuggestedFriends = new List<SuggestedFriends>();
-            _SuggestedFriends = SearchFriends(ssn, SearchString, "0", "0", PageID, PageSize, "0");
+            _SuggestedFriends = SearchFriends(ssn, SearchString, "0", FeedChannelID, PageID, PageSize, "0");
             _Feed_Channel_List._SuggestedFriends = _SuggestedFriends;
             return PartialView("_SpecificFriendsList", _Feed_Channel_List);
         }
@@ -1329,10 +1317,14 @@ namespace oxyzenapp.Controllers
             _Feed_Channel_List = GetChannelList("9", ssn, EntityFeedChannelID, "Latest Activity", "", FeedChannelID, "", "0", "0", "0", "0", "1", "50");
             return Json(_Feed_Channel_List, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult GetAllBusiness(string EntityFeedChannelID="0",string SearchString = "", string PageID = "1", string PageSize = "20",string StakeHolderTypeiD="0")
+        public ActionResult GetAllBusiness(string EntityFeedChannelID="0",string SearchString = "", string PageID = "1", string PageSize = "20",string StakeHolderTypeiD="1")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            string LoginFeedChannelID = GetFeedChannelID(ssn);
+            string LoginFeedChannelID = ssn;
+            if (string.IsNullOrEmpty(StakeHolderTypeiD))
+            {
+                StakeHolderTypeiD = "1";
+            }
             EntityList _EntityList = new EntityList();
             List<EntityList> _List_EntityList = new List<EntityList>();
             DataTable dt = con.GetRecordWithDataTable("exec ode.dbo.[ode_Get_CompanyExecutives] @autoid=0,@EntityFeedChannelID='"+ EntityFeedChannelID + "',@FeedChannelID='" + LoginFeedChannelID + "',@SearchString='" + SearchString + @"',
@@ -1415,11 +1407,16 @@ namespace oxyzenapp.Controllers
             return Json(Feed_Channel_List, JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult Search_grapevine(string SearchString, string ParticipantTypeID, string PageNo, string PageSize = "20")
+       
+        public ActionResult Search_grapevine(string SearchString, string ParticipantTypeID, string PageNo, string PageSize = "20",string LoginFeedChannelID="")
         {
             UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_feed_search_grapevine @WebsiteID='9',@LoginID='" + ssn + @"',
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_feed_search_grapevine @WebsiteID='9',@LoginID='',@LoginFeedCHannelID='"+ LoginFeedChannelID + @"',
                                     @SearchString='" + SearchString + "',@Posts='0',@FeedChannels='1',@FeedChannelParticipantTypeID='" + ParticipantTypeID + @"',
                                     @ExFeedChannelParticipantTypeID='0', @WhereOneCanPostOnly='0',@PageId='" + PageNo + "',@PageSize='"+ PageSize + "',@SortOption=''");
             var jsondata = JsonHelper.ConvertDataSetToJsonString(ds);
@@ -1429,7 +1426,7 @@ namespace oxyzenapp.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
-        public List<Feed_Channel_List> crm_feed_search_grapevine(string WebsiteID, string ContactID, string SearchString, string Posts, 
+        public List<Feed_Channel_List> crm_feed_search_grapevine(string WebsiteID, string LoginFeedChannelID, string SearchString, string Posts, 
             string FeedChannels, string FeedChannelParticipantTypeID, string ExFeedChannelParticipantTypeID, 
             string WhereOneCanPostOnly = "1", string PageNo = "1", string PageSize = "20",string SortOption="1")
         {
@@ -1447,7 +1444,7 @@ namespace oxyzenapp.Controllers
                 PageSize = "20";
             }
             List<Feed_Channel_List> _Feed_Channel_List = new List<Feed_Channel_List>();
-            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_feed_search_grapevine @WebsiteID='" + WebsiteID + "',@LoginID='" + ContactID + @"',
+            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_feed_search_grapevine @WebsiteID='" + WebsiteID + "',@LoginFeedChannelID='" + LoginFeedChannelID + @"',
                                     @SearchString='" + SearchString + "',@Posts='" + Posts + "',@FeedChannels='" + FeedChannels + @"',
                                     @FeedChannelParticipantTypeID='" + FeedChannelParticipantTypeID + "',@ExFeedChannelParticipantTypeID='" + ExFeedChannelParticipantTypeID + @"',
                                     @WhereOneCanPostOnly='" + WhereOneCanPostOnly + "',@PageId='" + PageNo + "',@PageSize='" + PageSize + @"',
@@ -1607,9 +1604,13 @@ namespace oxyzenapp.Controllers
         public ActionResult GetAllFeedsDetailsForJson(string SearchID, string WebsiteID, string LoginContactID, string EntityTypeID, string EntityID,
             string FeedChannelID, string ContactID, string FeedBy, string PageNo, string FeedID, string SearchString,
             string ParticipantTypeID, string ObjectTypeID, string FeedTypeID, string ActivityID, string ListingID,
-            string Isposted, string ExcludeContactID, string DateUpto, string TaggedOnly, string ExcludeFeedChannelID="0")
+            string Isposted, string ExcludeContactID, string DateUpto, string TaggedOnly, string ExcludeFeedChannelID="0",string LoginFeedChannelID = "0")
         {
             Feed_Channel_List _Feed_Channel_List = new Feed_Channel_List();
+            if (!String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginContactID = LoginFeedChannelID;
+            }
             _Feed_Channel_List = GetAllFeedsDetails("", SearchID, WebsiteID, LoginContactID, FeedChannelID, ContactID,
                 FeedBy, PageNo, FeedID, SearchString, ParticipantTypeID, ObjectTypeID, FeedTypeID, ActivityID,
                 ListingID, "0", Isposted, ExcludeContactID, DateUpto, TaggedOnly, ExcludeFeedChannelID);
@@ -1959,7 +1960,7 @@ namespace oxyzenapp.Controllers
             Feed_Channel_List _Feed_Channel_List = new Feed_Channel_List();
             List<AllFeeds> _AllFeeds = new List<AllFeeds>();
             DataSet dt = con.GetRecordWithDataset("declare @SearchID int='" + SearchID + "';exec glivebooks.[dbo].[crm_get_Feed] @WebsiteID='" + WebsiteID + @"',
-                        @loginID='" + LoginContactID + "',@FeedChannelID='" + FeedChannelID + "',@FeedBy='" + FeedBy + "',@ContactID='" + ContactID + @"',
+                        @loginFeedChannelID='" + LoginContactID + "',@FeedChannelID='" + FeedChannelID + "',@FeedBy='" + FeedBy + "',@ContactFeedChannelID='" + ContactID + @"',
                         @PageNo='" + PageNo + "',@FeedID='" + FeedID + "',@ObjectID='" + ObjectID + "',@SearchString='" + SearchString + @"',
                         @FeedChannelParticipantTypeID='" + ParticipantTypeID + "',@FeedTypeID='" + FeedTypeID + "',@ObjectTypeID='" + ObjectTypeID + @"',
                         @ActivityID='" + ActivityID + "',@ListingID='" + ListingID + "',@Isposted='" + Isposted + @"',@ExcludeContactID='" + ExcludeContactID + @"',
@@ -2066,8 +2067,8 @@ namespace oxyzenapp.Controllers
                             || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Watch Party"
                             || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Event"
                             || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Meeting"
-                            || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Event"
-                            || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Event"
+                            || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast"
+                            || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast"
                             || dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Other Online Events"
                             )
                         {
@@ -2080,11 +2081,11 @@ namespace oxyzenapp.Controllers
                             {
                                 ActivityTypeID = "15";
                             }
-                            else if (dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Event")
+                            else if (dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast")
                             {
                                 ActivityTypeID = "10";
                             }
-                            else if (dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Event")
+                            else if (dt.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast")
                             {
                                 ActivityTypeID = "11";
                             }
@@ -3093,7 +3094,8 @@ namespace oxyzenapp.Controllers
         }
         public ActionResult GetGrapevineContacts(string ContactLists,string Applicant_id)
         {
-            string UserFeedChannelIID = GetFeedChannelID(Applicant_id);
+            //string UserFeedChannelIID = GetFeedChannelID(Applicant_id);
+            string UserFeedChannelIID = Applicant_id;
             DataTable dt = JsonConvert.DeserializeObject<DataTable>(ContactLists);
             dt.TableName = "dt";
             string xmlfile = JsonHelper.ConvertDatatableToXML(dt);
@@ -3324,8 +3326,8 @@ namespace oxyzenapp.Controllers
                         || dt.Rows[i]["FeedObjectType"].ToString() == "Watch Party"
                         || dt.Rows[i]["FeedObjectType"].ToString() == "Event"
                         || dt.Rows[i]["FeedObjectType"].ToString() == "Live Meeting"
-                          || dt.Rows[i]["FeedObjectType"].ToString() == "Live Video Event"
-                                || dt.Rows[i]["FeedObjectType"].ToString() == "Live Audio Event"
+                          || dt.Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast"
+                                || dt.Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast"
                         )
 
                     {
@@ -3334,11 +3336,11 @@ namespace oxyzenapp.Controllers
                         {
                             ActivityTypeID = "2";
                         }
-                        if (dt.Rows[i]["FeedObjectType"].ToString() == "Live Video Event")
+                        if (dt.Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast")
                         {
                             ActivityTypeID = "10";
                         }
-                        if (dt.Rows[i]["FeedObjectType"].ToString() == "Live Audio Event")
+                        if (dt.Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast")
                         {
                             ActivityTypeID = "11";
                         }
@@ -3863,13 +3865,33 @@ namespace oxyzenapp.Controllers
             return PartialView("_WhoReactedFeed", _Feed_Channel_List);
         }
 
-        public Feed_Likes GetLikes(string FeedID, string ObjectID, string CommentID)
+        public ActionResult GetWhoReactedJson(string FeedID, string ObjectID, string CommentID,string LoginFeedChannelID)
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
+            Feed_Channel_List _Feed_Channel_List = new Feed_Channel_List();
+            Feed_Likes _FeedLikes = new Feed_Likes();
+            _FeedLikes = GetLikes(FeedID, ObjectID, CommentID, LoginFeedChannelID);
+            _Feed_Channel_List._Feed_Likes = _FeedLikes;
+            _Feed_Channel_List._Feed_Reactions = GetFeed_Reactions(FeedID, LoginFeedChannelID, ObjectID, CommentID);
+            return Json(_Feed_Channel_List,JsonRequestBehavior.AllowGet);
+        }
+
+        public Feed_Likes GetLikes(string FeedID, string ObjectID, string CommentID,string LoginFeedChannelID = "")
+        {
+            var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
             Feed_Likes _Likes = new Feed_Likes();
             List<Feed_Likes> _Like = new List<Feed_Likes>();
             List<Feed_Likes> _Feed_Like_Icons = new List<Feed_Likes>();
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginID='" + ssn + "',@CommentID='" + CommentID + "',@vParentCommentID='',@ObjectID='" + ObjectID + "',@OptioniD='1'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginFeedChannelID='" + LoginFeedChannelID + @"',
+                                    @LoginID='',@CommentID='" + CommentID + "',@vParentCommentID='',@ObjectID='" + ObjectID + "',@OptioniD='1'");
             if (dt.Tables.Count > 0)
             {
                 DataTable ds = dt.Tables[1];
@@ -3928,7 +3950,7 @@ namespace oxyzenapp.Controllers
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             List<Feed_Likes> _Like = new List<Feed_Likes>();
-            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginID='" + ssn + "',@vParentCommentID='',@ObjectID='" + ObjectID + "',@OptioniD='1'");
+            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + @"',@LoginID='',@LoginFeedChannelID='"+ ssn + "',@vParentCommentID='',@ObjectID='" + ObjectID + "',@OptioniD='1'");
             if (dt.Rows.Count > 0)
             {
                 for (int i = 0; i < dt.Rows.Count; i++)
@@ -3953,10 +3975,11 @@ namespace oxyzenapp.Controllers
             return _Like;
         }
 
-        public List<Feed_Reactions> GetFeed_Reactions(string FeedID, string ContactID, string ObjectID, string CommentID)
+        public List<Feed_Reactions> GetFeed_Reactions(string FeedID, string LoginFeedChannelID, string ObjectID, string CommentID)
         {
             List<Feed_Reactions> _Like = new List<Feed_Reactions>();
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginID='" + ContactID + "',@vParentCommentID='',@CommentID='" + CommentID + "',@ObjectID='" + ObjectID + "',@OptioniD='1'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + @"',@LoginID='',
+                                                    @vParentCommentID='',@CommentID='" + CommentID + "',@LoginFeedChannelID='"+ LoginFeedChannelID + "',@ObjectID='" + ObjectID + "',@OptioniD='1'");
             if (dt.Tables.Count > 0)
             {
                 DataTable ds = dt.Tables[1];
@@ -4317,11 +4340,15 @@ namespace oxyzenapp.Controllers
             }
             return sb.ToString();
         }
-        public List<Feed_Comments> GetComment(string FeedID, string CommentID, string CommentCount, string ObjectID)
+        public List<Feed_Comments> GetComment(string FeedID, string CommentID, string CommentCount, string ObjectID,string LoginFeedChannelID = "")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
             List<Feed_Comments> _Feed_Comments = new List<Feed_Comments>();
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginID='" + ssn + "',@vParentCommentID='" + CommentID + "',@ObjectID='" + ObjectID + "',@OptioniD='2'");
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_get_Feed_Details] @WebsiteID='9',@FeedID='" + FeedID + "',@LoginFeedChannelID='" + LoginFeedChannelID + "',@vParentCommentID='" + CommentID + "',@ObjectID='" + ObjectID + "',@OptioniD='2'");
             if (ds.Tables.Count > 0)
             {
                 DataTable dt = ds.Tables[0];
@@ -4440,8 +4467,14 @@ namespace oxyzenapp.Controllers
             //}
             return PartialView("_AllComments", _Feed_Comments);
         }
+        public ActionResult AllCommentsJson(string FeedID, string CommentID, string CommentCount, string ObjectID,string LoginFeedChannelID)
+        {
+            List<Feed_Comments> _Feed_Comments = new List<Feed_Comments>();
+            _Feed_Comments = GetComment(FeedID, CommentID, CommentCount, ObjectID, LoginFeedChannelID);
+            return Json(_Feed_Comments, JsonRequestBehavior.AllowGet);
+        }
 
-        public ActionResult GetJsonData()
+            public ActionResult GetJsonData()
         {
             List<EventDetail> _EventDetail = new List<EventDetail>();
             string value = "[{'Event':'Lead - Add','LeadFor':'ProjectID','p':[{'Project':'Green Palms','ci':[{'full_name':'yogesh naidu','email':'yogeshnaidu256 @gmail.com','mobile':'9867850861','cia':[{'Associate':'Shravanti Sony','clt':[{'Source':'Facebook'}]}]}]}]}]";
@@ -5491,7 +5524,8 @@ namespace oxyzenapp.Controllers
                     age = dt.Rows[0]["age"].ToString(),
                     LegalEntityID = dt.Rows[0]["LegalEntityID"].ToString(),
                     mobile = dt.Rows[0]["mobile"].ToString(),
-                    email = dt.Rows[0]["email"].ToString()
+                    email = dt.Rows[0]["email"].ToString(),
+                    
                 });
             }
 
@@ -6431,9 +6465,9 @@ namespace oxyzenapp.Controllers
             request.Method = WebRequestMethods.Ftp.DownloadFile;
             request.Credentials = new NetworkCredential(userName, UserPassword);
 
-            request.UsePassive = true;
+            request.UsePassive = false;
             request.UseBinary = true;
-            request.EnableSsl = false;
+            request.KeepAlive = false;
             string FileSize = "";
             FtpWebResponse response = (FtpWebResponse)request.GetResponse();
             using (Stream responseStream = response.GetResponseStream())
@@ -6564,9 +6598,9 @@ namespace oxyzenapp.Controllers
                     con.InsertUpdateCommand("insert into glivebooks.dbo.Folder_testing values('2 download ftp request',getdate())");
                     request.Credentials = new NetworkCredential(userName, UserPassword);
 
-                    request.UsePassive = true;
+                    request.UsePassive = false;
                     request.UseBinary = true;
-                    request.EnableSsl = false;
+                    request.KeepAlive = false;
 
                     //Fetch the Response and read it into a MemoryStream object.
                     FtpWebResponse downloadResponse = (FtpWebResponse)request.GetResponse();
@@ -6746,7 +6780,8 @@ namespace oxyzenapp.Controllers
             string ObjectID = "0", string AudioReference = "", string videoWidth = "0", string videoHeight = "0", string ObjectText = "")
         {
             con.InsertUpdateCommand("insert into glivebooks.dbo.Folder_testing values('Entry',getdate())");
-            string ftp = "ftp://cdn.grapevine.work/grapevine.work";
+            string ftp = "ftp://36.255.3.139/grapevine.work";
+            string CDN_Path = "https://cdn.grapevine.work/grapevine.work";
             string FeedObjectTypeID = "";
             if (FeedChannelID != "")
             {
@@ -6783,7 +6818,7 @@ namespace oxyzenapp.Controllers
 
                 request.UsePassive = false;
                 request.UseBinary = true;
-                request.EnableSsl = false;
+                request.KeepAlive = false;
                 var regex = new Regex(Regex.Escape(FeedChannelID));
                 string folder1 = regex.Replace(folder[1], FeedID + "/" + ObjectID, 1);
                 //string folder1 = folder[1].Replace(FeedChannelID, FeedID);
@@ -7066,6 +7101,9 @@ namespace oxyzenapp.Controllers
                 ftpfolder = ftp + "/" + folder[1];
                 FtpWebRequest request = (FtpWebRequest)WebRequest.Create(ftpfolder);
                 request.Method = WebRequestMethods.Ftp.Rename;
+                request.UsePassive = false;
+                request.UseBinary = true;
+                request.KeepAlive = false;
                 request.Credentials = new NetworkCredential(userName, UserPassword);
 
                 if (ObjectID == null || ObjectID == "")
@@ -7721,12 +7759,16 @@ namespace oxyzenapp.Controllers
             }
         }
 
-        public ActionResult crm_Insert_Feed_Likes(string FeedID, string CommentID, string FeedLikeTypeID, string ObjectID)
+        public ActionResult crm_Insert_Feed_Likes(string FeedID, string CommentID, string FeedLikeTypeID, string ObjectID,string LoginFeedChannelID)
         {
             int i = 0;
             var EntityTypeID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserTypeID));
             var EntityID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserType));
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
             if (EntityTypeID1 == null)
             {
                 EntityTypeID1 = "";
@@ -7739,17 +7781,22 @@ namespace oxyzenapp.Controllers
             {
                 ssn = "";
             }
-            i = con.InsertUpdateCommand("exec glivebooks.dbo.[crm_Insert_Feed_Likes] @Website_ID=9,@FeedID='" + FeedID + "',@ObjectID='" + ObjectID + "',@CommentID='" + CommentID + "',@FeedLikeTypeID='" + FeedLikeTypeID + "' ,@FeedLikedByContactID='" + ssn + "'");
+            i = con.InsertUpdateCommand("exec glivebooks.dbo.[crm_Insert_Feed_Likes] @Website_ID=9,@FeedID='" + FeedID + "',@ObjectID='" + ObjectID + @"',
+                                    @CommentID='" + CommentID + "',@FeedLikeTypeID='" + FeedLikeTypeID + "' ,@FeedChannelID='" + LoginFeedChannelID + "'");
             return Json(i, JsonRequestBehavior.AllowGet);
         }
 
 
-        public ActionResult crm_Insert_Feed_Comment(string FeedID, string ReplyToCommentID, string Comment, string ObjectID)
+        public ActionResult crm_Insert_Feed_Comment(string FeedID, string ReplyToCommentID, string Comment, string ObjectID,string LoginFeedChannelID)
         {
             int i = 0;
             var CommentbyEnitytTyoeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserTypeID));
             var CommentByEntityID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserType));
             var CommentByContactID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = CommentByContactID;
+            }
             if (CommentbyEnitytTyoeID == null)
             {
                 CommentbyEnitytTyoeID = "";
@@ -7763,7 +7810,8 @@ namespace oxyzenapp.Controllers
                 CommentByContactID = "";
             }
             Comment = Comment.Replace("'", "''");
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_Insert_Feed_Comments] @ObjectID='" + ObjectID + "',@Website_ID=9,@FeedID='" + FeedID + "',@ReplyToCommentID ='" + ReplyToCommentID + "',@Comment=N'" + Comment + "',@CommentByContactID='" + CommentByContactID + "'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_Insert_Feed_Comments] @ObjectID='" + ObjectID + "',@Website_ID=9,@FeedID='" + FeedID + @"',
+                                                    @ReplyToCommentID ='" + ReplyToCommentID + "',@Comment=N'" + Comment + "',@FeedChannelID='" + LoginFeedChannelID + "'");
             int length = dt.Tables.Count-1;
             if (dt.Tables.Count > 1)
             {
@@ -8482,7 +8530,7 @@ namespace oxyzenapp.Controllers
             List<User_EducationDetail> _Education = new List<User_EducationDetail>();
             List<User_WorkDetails> _User_WorkDetails = new List<User_WorkDetails>();
             List<FeaturedImages> _FeaturedImages = new List<FeaturedImages>();
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginID='" + ssn + "',@ContactID='" + Contact_ID + "',@FeedChannelID=" + FeedChannelID);
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginfeedChannelID='" + ssn + "',@ContactID='',@FeedChannelID=" + FeedChannelID);
             if (ds.Tables.Count > 0)
             {
                 if (ds.Tables[0].Rows.Count > 0)
@@ -8636,6 +8684,9 @@ namespace oxyzenapp.Controllers
                     _LoginUser_detail.Followers = dt.Rows[i]["Followers"].ToString();
                     _LoginUser_detail.Following = dt.Rows[i]["Following"].ToString();
                     _LoginUser_detail.salutation = dt.Rows[i]["salutation"].ToString();
+                    _LoginUser_detail.WhatsappWebInstanceID = dt.Rows[0]["WhatsappWebInstanceID"].ToString();
+                    _LoginUser_detail.WhatsappWebInstanceCreatedDateTime = dt.Rows[0]["WhatsappWebInstanceCreatedDateTime"].ToString();
+                    _LoginUser_detail.WhatsappWebInstanceLastMessageReceivedDateTime = dt.Rows[0]["WhatsappWebInstanceLastMessageReceivedDateTime"].ToString();
                 }
             }
             return _LoginUser_detail;
@@ -8828,12 +8879,13 @@ namespace oxyzenapp.Controllers
                     p.CreateParameter("@Salutation",SqlDbType.VarChar,-1,ParameterDirection.Input,salutation),
                     //p.CreateParameter("@insp_id", SqlDbType.Int, 8, ParameterDirection.Input, inspection_id),
                     //p.CreateParameter("@response", SqlDbType.Int, 1, ParameterDirection.Output, DBNull.Value),
-                    p.CreateParameter("@applicantid", SqlDbType.VarChar, -1, ParameterDirection.Output, DBNull.Value)
+                    p.CreateParameter("@applicantid", SqlDbType.VarChar, -1, ParameterDirection.Output, DBNull.Value),
+                    p.CreateParameter("@FeedChannelID", SqlDbType.BigInt, -1, ParameterDirection.Output, DBNull.Value)
                };
 
                 ds = p.ExecProcDataSet(StoredProcedureName, ref parms);
                 //status = Convert.ToBoolean(parms[6].Value);
-                result = parms[12].Value.ToString();
+                result = parms[13].Value.ToString();
                 //errMsg = parms[7].Value.ToString();
                 GlobalLoginmessage = ds.Tables[0].Rows[0][0].ToString();
                 
@@ -8895,6 +8947,29 @@ namespace oxyzenapp.Controllers
             return result;
         }
 
+        public ActionResult LoginByMobile(string mobile_no)
+        {
+            UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
+            DataTable dt =con.GetRecordWithDataTable(@"exec ode.dbo.LoginWithOTP @mobile_no='" + mobile_no + "'");
+            if (dt.Rows.Count > 0)
+            {
+                string FeedChannelID = dt.Rows[0][0].ToString();
+                dt = con.GetRecordWithDataTable(@"select * from glivebooks.dbo.[crm_feed_Get_FeedChannel_Details]('" + FeedChannelID + "')");
+                var jsondata = JsonHelper.ConvertDataTableToJsonString(dt);
+                actionResult.result.Add(jsondata);
+
+
+                var result = new { ActionResult = actionResult };
+                return Json(result, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                var jsondata = JsonConvert.SerializeObject(new { result = false, FeedChannelID = 0 });
+                actionResult.result.Add(jsondata);
+                var result = new { ActionResult = actionResult };
+                return Json(result, JsonRequestBehavior.AllowGet);
+            }
+        }
 
 
         public ActionResult LoginWithMobile(string usermobile, string OTP, string NoOtp = "", string ProfilePic = "",
@@ -8941,7 +9016,7 @@ namespace oxyzenapp.Controllers
                          first_name, last_name , dob, salutation);
                     if (GlobalLoginmessage != "Mobile No. already exists")
                     {
-                        dt = con.GetRecordWithDataTable("select isnull(fname,'')as fname from ode.dbo.Contact_Information where Applicant_ID='" + msg + "'");
+                        dt = con.GetRecordWithDataTable("select isnull(fname,'')as fname from ode.dbo.Contact_Information where FeedChannelID='" + msg + "'");
                         {
                             if (dt.Rows.Count > 0)
                             {
@@ -8952,7 +9027,7 @@ namespace oxyzenapp.Controllers
                                 }
                                 else
                                 {
-                                    dt = con.GetRecordWithDataTable("select isnull(profile_pic,'')as Profile_Pic,format(dob,'yyyy-MM-dd')as dob from ode.dbo.Contact_Information where Applicant_ID='" + msg + "'");
+                                    dt = con.GetRecordWithDataTable("select isnull(profile_pic,'')as Profile_Pic,format(dob,'yyyy-MM-dd')as dob from ode.dbo.Contact_Information where FeedChannelID='" + msg + "'");
                                     if (dt.Rows.Count > 0)
                                     {
                                         if (dt.Rows[0]["profile_pic"].ToString() == "" || dt.Rows[0]["dob"].ToString() == "1900-01-01")
@@ -8967,7 +9042,7 @@ namespace oxyzenapp.Controllers
                                 }
                             }
                         }
-
+                        message = "Old User!" + msg;
                         propertyid = true;
                         _cookies.SetCookies(msg, Oxyzenapplicant_id);
                     }
@@ -8984,28 +9059,32 @@ namespace oxyzenapp.Controllers
                 {
                     if (_LoginModel[0].result == "Success")
                     {
-
-                        dt = con.GetRecordWithDataTable("select isnull(profile_pic,'')as Profile_Pic,format(dob,'yyyy-MM-dd')as dob from ode.dbo.Contact_Information where Applicant_ID='" + _LoginModel[0].applicant_id + "'");
+                        dt = con.GetRecordWithDataTable(@"exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginfeedChannelID='" + _LoginModel[0].applicant_id + "',@LoginID='',@ContactID='',@FeedChannelID='" + _LoginModel[0].applicant_id + "'");
+                        //dt = con.GetRecordWithDataTable("select isnull(profile_pic,'')as Profile_Pic,format(dob,'yyyy-MM-dd')as dob from ode.dbo.Contact_Information where FeedChannelID='" + _LoginModel[0].applicant_id + "'");
                         if (dt.Rows.Count > 0)
                         {
-                            if (dt.Rows[0]["profile_pic"].ToString() == "" || dt.Rows[0]["dob"].ToString() == "1900-01-01")
+                            if (dt.Rows[0]["logo"].ToString() == "" || dt.Rows[0]["dob"].ToString() == "1900-01-01")
                             {
-                                message = "New User";
+                                message = "New User!" + _LoginModel[0].applicant_id;
                             }
                             else
                             {
-                                message = _LoginModel[0].result;
+                                message = "Old User!"+_LoginModel[0].applicant_id;
                             }
                         }
                     }
-                    propertyid = true;
 
+                    propertyid = true;
+                    //if(message!="New User")
+                    //{
+                    //    message = "New User!"+ _LoginModel[0].applicant_id;
+                    //}
                     _cookies.SetCookies(_LoginModel[0].applicant_id, Oxyzenapplicant_id);
                     //_cookies.SetCookiesProjectID(_LoginModel[0].applicant_id, CustomerAppId);
                 }
                 if(OTP != "undefined" && OTP != "null" && OTP != null && OTP != "")
                 {
-                    con.InsertUpdateCommand("exec ODE.dbo.[verify_mobile_otp] @applicant_id='" + _LoginModel[0].applicant_id + "',@MobileNo='" + usermobile + "'");
+                    con.InsertUpdateCommand("exec ODE.dbo.[verify_mobile_otp] @FeedChannelID='" + _LoginModel[0].applicant_id + "',@MobileNo='" + usermobile + "'");
                 }
             }
             //}
@@ -9117,15 +9196,16 @@ namespace oxyzenapp.Controllers
             {
                 DeviceOS = "";
             }
+            
             if (MobileNo != null && MobileNo != "")
             {
-                dt = con.GetRecordWithDataTable("select Applicant_ID from ode.dbo.login_master where mobile_no='" + MobileNo + "'");
+                dt = con.GetRecordWithDataTable("select FeedChannelID from ode.dbo.login_master where mobile_no='" + MobileNo + "'");
                 if (dt.Rows.Count > 0)
                 {
                     ContactID = dt.Rows[0][0].ToString();
                 }
             }
-            dt = con.GetRecordWithDataTable("exec ode.dbo.InsertUpdateContactAlertKey @ContactID='" + ContactID + "',@WebsiteID='" + WebsiteID + "',@DeviceID='" + DeviceID + "',@AndroidID='" + AndroidID + "',@DeviceOS='" + DeviceOS + "'");
+            dt = con.GetRecordWithDataTable("exec ode.dbo.InsertUpdateContactAlertKey @FeedChannelID='" + ContactID + "',@WebsiteID='" + WebsiteID + "',@DeviceID='" + DeviceID + "',@AndroidID='" + AndroidID + "',@DeviceOS='" + DeviceOS + "'");
             if (dt.Rows.Count > 0)
             {
                 result = dt.Rows[0][0].ToString();
@@ -9210,13 +9290,17 @@ namespace oxyzenapp.Controllers
             return View(_FriendUser_detail);
         }
 
-        public FriendUser_detail GetUser_Details()
+        public FriendUser_detail GetUser_Details(string FeedChannelID="")
         {
             FriendUser_detail _FriendUser_detail = new FriendUser_detail();
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             List<User_WorkDetails> _User_WorkDetails = new List<User_WorkDetails>();
-            int obj = con.InsertUpdateCommand("exec glivebooks.[dbo].[crm_feed_SignUp] 9,@LoginID='" + ssn + "'");
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginID='" + ssn + "',@ContactID='" + ssn + "',@FeedChannelID=0");
+            if (!String.IsNullOrEmpty(FeedChannelID))
+            {
+                ssn = FeedChannelID;
+            }
+            int obj = con.InsertUpdateCommand("exec glivebooks.[dbo].[crm_feed_SignUp] 9,@FeedChannelID='" + ssn + "'");
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginfeedChannelID='" + ssn + "',@LoginID='',@ContactID='',@FeedChannelID='" + ssn + "'");
             if (ds.Tables.Count > 0)
             {
                 if (ds.Tables[0].Rows.Count > 0)
@@ -9239,16 +9323,22 @@ namespace oxyzenapp.Controllers
                         _FriendUser_detail.CurrentCity = ds.Tables[0].Rows[i]["CurrentCity"].ToString();
                         _FriendUser_detail.dob = ds.Tables[0].Rows[i]["dob"].ToString();
                         _FriendUser_detail.formatdob = ds.Tables[0].Rows[i]["formatdob"].ToString();
+                        _FriendUser_detail.LoginContactID = ds.Tables[0].Rows[i]["LoginContactID"].ToString();
+                        _FriendUser_detail.Latitude = ds.Tables[0].Rows[i]["Latitude"].ToString();
+                        _FriendUser_detail.Longitude = ds.Tables[0].Rows[i]["Longitude"].ToString();
 
                     }
                 }
             }
             return _FriendUser_detail;
         }
-        public ActionResult ode_update_contact_birthDetails(string ApplcantID, string DOBTime)
+        public ActionResult ode_update_contact_birthDetails(string ApplcantID,string FeedChannelID, string DOBTime)
         {
             var obj = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            string FeedChannelID = GetFeedChannelID(ApplcantID);
+            if (String.IsNullOrEmpty(FeedChannelID))
+            {
+                FeedChannelID = GetFeedChannelID(ApplcantID);
+            }
             con.InsertUpdateCommand("exec ode.[dbo].ode_update_contact_birthDetails @Action='InsertUpdate',@ApplcantID='" + ApplcantID + "',@FeedchannelID='" + FeedChannelID + "',@DOBTime='" + DOBTime + "',@CityID='0',@LocalityID='0',@googlePlaceID='0',@Longitude='0',@Latitude='0',@FeedVisibilityID='4',@timeZone=''");
             return Json("", JsonRequestBehavior.AllowGet);
         }
@@ -9410,18 +9500,20 @@ namespace oxyzenapp.Controllers
 
             return RedirectToAction("Edit_User_Profile", _Edit_UserProfile);
         }
-        public ActionResult CheckSignin(string name, string password, string email, string mobile, string salutation, string gender)
+        public ActionResult CheckSignin(string name, string email, string mobile, string salutation, string gender,string LogInFeedChannelID)
         {
             DataSet dt;
             bool islogin = false;
-            if (password.Trim() != "")
-            {
-                password = _cookies.Encrypt(password.Trim());
-            }
-            string applicant_id = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-
-            string FeedChannelID = GetFeedChannelID(ssn);
+            string FeedChannelID = "";
+            if (!String.IsNullOrEmpty(ssn))
+            {
+                FeedChannelID = ssn;
+            }
+            if (String.IsNullOrEmpty(FeedChannelID))
+            {
+                FeedChannelID = LogInFeedChannelID;
+            }
             string msg = ""; string msg2 = "";
 
             //dt = con.GetRecordWithDataset("exec ode.dbo.UpdateUserEmail @gender='" + gender + "',@salutation='" + salutation + "',@Email='" + email + "',@applicantid='" + applicant_id + "',@mobile_no='" + mobile + "',@Name='" + name + "'");
@@ -9440,57 +9532,6 @@ namespace oxyzenapp.Controllers
                 msg = dt.Tables[0].Rows[0][0].ToString();
                 msg2 = dt.Tables[1].Rows[0][0].ToString();
             }
-            //dt = con.GetRecordWithDataTable("select isnull(profile_pic,'')as Profile_Pic,format(dob,'yyyy-MM-dd')as dob from ode.dbo.Contact_Information where Applicant_ID='" + applicant_id + "'");
-            //if (dt.Rows.Count > 0)
-            //{
-            //    if (dt.Rows[0]["profile_pic"].ToString() == "" || dt.Rows[0]["dob"].ToString() == "1900-01-01")
-            //    {
-            //        msg = "No Pic or Email";
-            //        islogin = false;
-            //    }
-            //    else
-            //    {
-            //        islogin = true;
-            //        msg = "Success";
-            //    }
-            //}
-
-
-            // string msg =_objrentservice.CheckRegistration(name, password, email, mobile);
-            //if(msg.Equals("Email Id already exists"))
-            //{
-            //    return Json(new { msg = msg, islogin=false }, JsonRequestBehavior.AllowGet);
-            //}
-            //else if(msg.Equals("Mobile No already exists"))
-            //{
-            //    return Json(new { msg = msg, islogin = false }, JsonRequestBehavior.AllowGet);
-            //}
-            //else{
-            //if(msg!= "Email Id already exists")
-            //{
-            //    _cookies.SetCookiesProjectID(msg, CustomerAppId);
-            //}
-
-
-
-            // string body = string.Empty;
-            // //using streamreader for reading my htmltemplate   
-
-            // using (StreamReader reader = new StreamReader(Server.MapPath("~/verify-email.html")))
-            // {
-
-            //     body = reader.ReadToEnd();
-
-            // }
-
-            // body = body.Replace("{emailid}", email); //replacing the required things  
-
-            //email mail=new OxyzenHomes.email();
-
-            //mail.verifymailID(email, body, "satish");
-
-            //}
-            //return Json(new { msg = msg, msg2 = msg2 }, JsonRequestBehavior.AllowGet);
 
             return Json(new { msg = msg, msg2 = msg2 }, JsonRequestBehavior.AllowGet);
         }
@@ -9635,11 +9676,11 @@ namespace oxyzenapp.Controllers
             return Json(messagetemplate, JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult GrapevineUser_Details()
+        public ActionResult GrapevineUser_Details(string FeedChannelID)
         {
             FriendUser_detail _FriendUser_Detail = new FriendUser_detail();
 
-            _FriendUser_Detail = GetUser_Details();
+            _FriendUser_Detail = GetUser_Details(FeedChannelID);
             return Json(_FriendUser_Detail, JsonRequestBehavior.AllowGet);
         }
 
@@ -12783,7 +12824,7 @@ namespace oxyzenapp.Controllers
             _GroupMmeberShip._GroupAdminMembers = _Group_Admins;
             return _GroupMmeberShip;
         }
-        public ActionResult UpdateProfileImage(string ContactID, string DateOfBirth, string type)
+        public ActionResult UpdateProfileImage(string ContactID, string DateOfBirth, string type,string FeedChannelID)
         {
             int i = 0;
             //var newapplicantid = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id.ToString()));
@@ -12791,15 +12832,22 @@ namespace oxyzenapp.Controllers
             string userName = "";
             string UserPassword = "";
             string ftp = "";
+            string CDN_Path = "";
 
             ImageFeedObjectID _ImageFeedObjectID = new ImageFeedObjectID();
+            _ImageFeedObjectID.FeedChannelID = FeedChannelID;
             var newapplicantid = ContactID;
+            if (!String.IsNullOrEmpty(ContactID))
+            {
+                FeedChannelID = GetFeedChannelID(ContactID);
+            }
             var data = new NewProfileModel();
             string path = "";
             string msg = "";
             //path = Server.MapPath(file.FileName);
             HttpPostedFileBase fileProfile;
             fileProfile = Request.Files[0];
+            _ImageFeedObjectID.FileCount = Request.Files.Count;
             string ImageFileLength = "";
             DataTable dt;
             string extension = "";
@@ -12826,7 +12874,7 @@ namespace oxyzenapp.Controllers
                 string dtaa = Guid.NewGuid() + extension;
                 string pathdatabase = "";
                 ImageFileLength = fileProfile.ContentLength.ToString();
-                dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_Get_feed_Profile_CoverPagePaths '" + ContactID + "'");
+                dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_Get_feed_Profile_CoverPagePaths @LoginFeedChannelID='" + FeedChannelID + "'");
                 if (dt.Rows.Count > 0)
                 {
                     pathdatabase = dt.Rows[0]["LogoPath"].ToString();
@@ -12835,12 +12883,15 @@ namespace oxyzenapp.Controllers
                 if (type == "0")
                 {
 
-                    dt = con.GetRecordWithDataTable("select * from ode.dbo.websites where website_id=7");
+                    dt = con.GetRecordWithDataTable("select * from ode.dbo.websites where website_id=9");
                     if (dt.Rows.Count > 0)
                     {
                         userName = dt.Rows[0]["login"].ToString();
                         UserPassword = dt.Rows[0]["password"].ToString();
-                        ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                        CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                        string[] webpath = CDN_Path.Split('/');
+                        string webFolder = webpath[webpath.Length - 1];
+                        ftp = "ftp://" + dt.Rows[0]["IP"].ToString() + "/" + webFolder;
                     }
 
                     try
@@ -12854,10 +12905,9 @@ namespace oxyzenapp.Controllers
                         //Enter FTP Server credentials.
                         request.Credentials = new NetworkCredential(userName, UserPassword);
 
-                        request.UsePassive = true;
+                        request.UsePassive = false;
                         request.UseBinary = true;
-
-                        request.EnableSsl = false;
+                        request.KeepAlive = false;
 
                         using (Stream requestStream = request.GetRequestStream())
                         {
@@ -12866,7 +12916,8 @@ namespace oxyzenapp.Controllers
                         }
                         FtpWebResponse response = (FtpWebResponse)request.GetResponse();
                         response.Close();
-                        DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_update_feed_coverPhoto_profilePic] @websiteID ='9',@LoginID ='" + ContactID + "',@FeedChannelID=0 ,@ProfilePic='" + "/" + pathdatabase + "/" + dtaa + "' ,@CoverPhoto='',@FileSize='" + ImageFileLength + "',@ObjectSourceID='2'");
+                        DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_update_feed_coverPhoto_profilePic] @websiteID ='9',@LoginID ='',@FeedChannelID='" + FeedChannelID + @"' 
+                                                                    ,@ProfilePic='" + "/" + pathdatabase + "/" + dtaa + "' ,@CoverPhoto='',@FileSize='" + ImageFileLength + "',@ObjectSourceID='2'");
                         if (ds.Tables.Count > 0)
                         {
                             _ImageFeedObjectID.FeedID = ds.Tables[0].Rows[0][0].ToString();
@@ -12896,7 +12947,10 @@ namespace oxyzenapp.Controllers
                     {
                         userName = dt.Rows[0]["login"].ToString();
                         UserPassword = dt.Rows[0]["password"].ToString();
-                        ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                        CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                        string[] webpath = CDN_Path.Split('/');
+                        string webFolder = webpath[webpath.Length - 1];
+                        ftp = "ftp://" + dt.Rows[0]["IP"].ToString() + "/" + webFolder;
                     }
 
                     try
@@ -12910,10 +12964,10 @@ namespace oxyzenapp.Controllers
                         //Enter FTP Server credentials.
                         request.Credentials = new NetworkCredential(userName, UserPassword);
 
-                        request.UsePassive = true;
+                        request.UsePassive = false;
                         request.UseBinary = true;
-
-                        request.EnableSsl = false;
+                        request.KeepAlive = false;
+                        //request.EnableSsl = false;
 
                         using (Stream requestStream = request.GetRequestStream())
                         {
@@ -13118,7 +13172,7 @@ namespace oxyzenapp.Controllers
             {
                 ContactID = ssn;
             }
-            con.InsertUpdateCommand("exec glivebooks.dbo.[crm_delete_feed] @WebsiteID='9',@LoginID='" + ContactID + "',@FeedID='" + FeedID + "',@DeleteMode='" + DeleteMode + "'");
+            con.InsertUpdateCommand("exec glivebooks.dbo.[crm_delete_feed] @WebsiteID='9',@LoginFeedChannelID='" + ContactID + "',@FeedID='" + FeedID + "',@DeleteMode='" + DeleteMode + "'");
             return Json("", JsonRequestBehavior.AllowGet);
         }
 
@@ -13491,8 +13545,8 @@ namespace oxyzenapp.Controllers
                             || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Watch Party"
                             || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Event"
                             || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Meeting"
-                            || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Event"
-                            || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Event"
+                            || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast"
+                            || ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast"
                             )
                             {
                                 string ActivityTypeID = "4";
@@ -13500,11 +13554,11 @@ namespace oxyzenapp.Controllers
                                 {
                                     ActivityTypeID = "2";
                                 }
-                                else if (ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Event")
+                                else if (ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Broadcast")
                                 {
                                     ActivityTypeID = "10";
                                 }
-                                else if (ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Audio Event")
+                                else if (ds.Tables[0].Rows[i]["FeedObjectType"].ToString() == "Live Video Broadcast")
                                 {
                                     ActivityTypeID = "11";
                                 }
@@ -13951,28 +14005,35 @@ namespace oxyzenapp.Controllers
             return Json("", JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult crm_get_feed_groups(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID="0", string AdminRoleOnly="1", string PageID = "1", string PageSize = "20", string SearchString = "", string Sortby = "Most Visited")
+        public ActionResult crm_get_feed_groups(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID="0", string AdminRoleOnly="1", string PageID = "1", 
+            string PageSize = "20", string SearchString = "", string Sortby = "Most Visited",string LoginFeedChannelID="")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
+            
             Feed_Channel_List _Feed_ChannelList = new Feed_Channel_List();
-            _Feed_ChannelList = Getcrm_get_feed_groups(FeedChannelParticipantTypeID, grouptab, CommunityGroupTypeID, AdminRoleOnly, PageID, PageSize, SearchString, Sortby);
+            _Feed_ChannelList = Getcrm_get_feed_groups(FeedChannelParticipantTypeID, grouptab, CommunityGroupTypeID, AdminRoleOnly, PageID, PageSize, SearchString, Sortby, LoginFeedChannelID);
             //return Json(_Feed_ChannelList, JsonRequestBehavior.AllowGet);
             var jsonResult = Json(_Feed_ChannelList, JsonRequestBehavior.AllowGet);
             jsonResult.MaxJsonLength = int.MaxValue;
             return jsonResult;
         }
 
-        public Feed_Channel_List Getcrm_get_feed_groups(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID, string AdminRoleOnly, string PageID = "1", string PageSize = "20", string SearchString = "", string Sortby = "Most Visited")
+        public Feed_Channel_List Getcrm_get_feed_groups(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID, string AdminRoleOnly, 
+            string PageID = "1", string PageSize = "20", string SearchString = "", string Sortby = "Most Visited", string LoginFeedChannelID = "")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             var EntityTypeID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserTypeID));
             var EntityID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserType));
             var EntityFeedChannelID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserEntityFeedChannelID));
+            if (!String.IsNullOrEmpty(LoginFeedChannelID))
+            {                
+                    ssn = LoginFeedChannelID;
+            }
             Feed_Channel_List _Feed_ChannelList = new Feed_Channel_List();
             List<Feed_Channel_List> _Feed_Channel_List_Created = new List<Feed_Channel_List>();
             List<Feed_Channel_List> _Feed_Channel_List_Member = new List<Feed_Channel_List>();
             List<Feed_Channel_List> _Feed_Channel_List_Pinned = new List<Feed_Channel_List>();
-            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_groups @WebsiteID=9,@grouptab='" + grouptab + "',@CommunityGroupTypeID='" + CommunityGroupTypeID + "',@loginID='" + ssn + "',@FeedChannelParticipantTypeID='" + FeedChannelParticipantTypeID + "',@AdminRoleOnly='" + AdminRoleOnly + "',@PageID='" + PageID + "',@PageSize='" + PageSize + "',@SearchString ='" + SearchString + "',@Sortby='" + Sortby + "',@EntityFeedChannelID='" + EntityFeedChannelID + "'");
+            DataSet ds = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_groups @WebsiteID=9,@grouptab='" + grouptab + "',@LoginID='',@CommunityGroupTypeID='" + CommunityGroupTypeID + "',@LoginFeedChannelID='" + ssn + "',@FeedChannelParticipantTypeID='" + FeedChannelParticipantTypeID + "',@AdminRoleOnly='" + AdminRoleOnly + "',@PageID='" + PageID + "',@PageSize='" + PageSize + "',@SearchString ='" + SearchString + "',@Sortby='" + Sortby + "',@EntityFeedChannelID='" + EntityFeedChannelID + "'");
             if (ds.Tables.Count > 0)
             {
                 for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
@@ -14119,7 +14180,8 @@ namespace oxyzenapp.Controllers
             con.InsertUpdateCommand("exec glivebooks.dbo.crm_feed_pin_FeedChannels @WebsiteID=9,@LoginID='" + ssn + "',@FeedChanneliD='" + FeedChannelID + "'");
             return Json("", JsonRequestBehavior.AllowGet);
         }
-        public ActionResult crm_insert_Feed_page(string PageName, string PageDescription, string PageFolder, string Pagelogo, string PageBanner, string ParentPageID, string WebsiteAddress, string PageWebsite, string PageTypeID, string PageCategoryID)
+        public ActionResult crm_insert_Feed_page(string PageName, string PageDescription, string PageFolder, string Pagelogo, string PageBanner, string ParentPageID, 
+            string WebsiteAddress, string PageWebsite, string PageTypeID, string PageCategoryID,string LoginFeedChannelID)
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             //var EntityTypeID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserTypeID));
@@ -14130,7 +14192,7 @@ namespace oxyzenapp.Controllers
             //                        @PageDescription='" + PageDescription + "', @PageFolder='" + PageFolder + "',@WebsiteAddress='1', @PageWebsite='" + PageWebsite + "', @PageTypeID='" + PageTypeID + @"',
             //                        @PageCategoryID='" + PageCategoryID + "',@PhysicalAddress='0',@FeedChanelLegalEntityTypeID='" + EntityTypeID + "', @FeedChanelLegalEntityID='" + EntityID + "', @Pagelogo='" + Pagelogo + @"',
             //                        @PageBanner='" + PageBanner + "', @ParentPageID='" + ParentPageID + "', @LogoWebsiteID=9, @BannerWebsiteID=9");
-            DataSet dt = con.GetRecordWithDataset("declare @PageFeedID int= 0, @PageID int= 0, @FeedChannelID int= 0;exec glivebooks.[dbo].[crm_insert_Feed_page] @WebsiteID='9',@loginID='" + ssn + "',@PageName='" + PageName + @"',
+            DataSet dt = con.GetRecordWithDataset("declare @PageFeedID int= 0, @PageID int= 0, @FeedChannelID int= 0;exec glivebooks.[dbo].[crm_insert_Feed_page] @WebsiteID='9',@LoginFeedChannelID='" + LoginFeedChannelID + "',@PageName='" + PageName + @"',
                                    @PageDescription='" + PageDescription + "', @PageFolder='" + PageFolder + "',@WebsiteAddress='1', @PageWebsite='" + PageWebsite + "', @PageTypeID='" + PageTypeID + @"',
                                    @PageCategoryID='" + PageCategoryID + "',@PhysicalAddress='0',@LegalEntityID='0', @Pagelogo='" + Pagelogo + @"',
                                    @PageBanner='" + PageBanner + "', @ParentPageID='" + ParentPageID + "', @LogoWebsiteID=9, @BannerWebsiteID=9,@PageID=@PageID output, @FeedChannelID = @FeedChannelID output,@PageFeedID=@PageFeedID output; select @PageID, @FeedChannelID, @PageFeedID");
@@ -14260,6 +14322,7 @@ namespace oxyzenapp.Controllers
             public string FileUrl { get; set; }
             public string FeedObjectTypeID { get; set; }
             public string ParentFeedObjectTypeID { get; set; }
+            public string errMsg { get; set; }
         }
         public FileDetail Get_crm_feed_file_object_type(string Extension)
         {
@@ -14347,11 +14410,19 @@ namespace oxyzenapp.Controllers
 
         [System.Web.Http.HttpPost]
         public ActionResult SendFileToFTP(string FolderPath, string website_id, string ObjectID, string FileName,string Time_Duration,
-            string Width, string Height, string FeedText, string UploadFrom)
+            string Width, string Height, string FeedText, string UploadFrom,string LoginFeedChannelID)
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            var LoginFeedChannelID = GetFeedChannelID(ssn);
+            if (!String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                ssn = LoginFeedChannelID;
+            }
+            else
+            {
+                LoginFeedChannelID = GetFeedChannelID(ssn);
+            }
             string ftp = "ftp://cdn.grapevine.work/grapevine.work";
+            string CDN_Path = "";
             string userName = "";
             string UserPassword = "";
             if (website_id == null || website_id == "")
@@ -14364,7 +14435,13 @@ namespace oxyzenapp.Controllers
             {
                 userName = dt.Rows[0]["login"].ToString();
                 UserPassword = dt.Rows[0]["password"].ToString();
-                ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                string[] path = CDN_Path.Split('/');
+                string webFolder = path[path.Length - 1];
+                ftp = "ftp://"+ dt.Rows[0]["IP"].ToString()+ "/"+ webFolder;
+                //ftp = "ftp://36.255.3.35";
+                //userName = "grapevine.work";
+                //UserPassword = "^T@!#T&!@$31";
             }
             //PNConfiguration pnConfiguration = new PNConfiguration();
             //pnConfiguration.PublishKey = "pub-c-08e3ac34-7c3e-46ea-be2e-ae7b94b2ac1d";
@@ -14508,10 +14585,10 @@ namespace oxyzenapp.Controllers
                             //Enter FTP Server credentials.
                             request.Credentials = new NetworkCredential(userName, UserPassword);
 
-                            request.UsePassive = true;
+                            request.UsePassive = false;
                             request.UseBinary = true;
 
-                            request.EnableSsl = false;
+                            request.KeepAlive = false;
 
                             //request.ContentLength = long.Parse(ImageFileLength);
 
@@ -14578,12 +14655,13 @@ namespace oxyzenapp.Controllers
                             throw new Exception((ex.Response as FtpWebResponse).StatusDescription);
                         }
                         
-                        url = ftp.Replace("ftp", "https") + "/" + FolderPath + "/" + fname;
+                        url = CDN_Path + "/" + FolderPath + "/" + fname;
                         _FileDetail.Add(new FileDetail()
                         {
                             ImageFileLength = ImageFileLength,
                             FileUrl = url,
-                            FeedObjectTypeID = FeedObjectTypeID
+                            FeedObjectTypeID = FeedObjectTypeID,
+                            errMsg = "Success"
                         });
                         if (UploadFrom == "Android")
                         {
@@ -14599,12 +14677,13 @@ namespace oxyzenapp.Controllers
                 catch (Exception ex)
                 {
                     WriteToFile("Files Upload Error:" + ex.Message);
-                    url = ftp.Replace("ftp", "https") + "/" + FolderPath + "/" + fname;
+                    url = CDN_Path + "/" + FolderPath + "/" + fname;
                     _FileDetail.Add(new FileDetail()
                     {
                         ImageFileLength = "0.0",
                         FileUrl = url,
-                        FeedObjectTypeID = "0"
+                        FeedObjectTypeID = "0",
+                        errMsg = ex.Message
                     });
                 }
 
@@ -14800,6 +14879,10 @@ namespace oxyzenapp.Controllers
 
                     request.Credentials = new NetworkCredential("cdn.grapevine.work", "11BYRV^#C!@%^#R1");
                     request.Method = WebRequestMethods.Ftp.ListDirectory;
+                    request.UsePassive = false;
+                    request.UseBinary = true;
+                    request.KeepAlive = false;
+
                     using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
                     {
                         host = host + "/" + item;
@@ -14835,6 +14918,7 @@ namespace oxyzenapp.Controllers
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             var LoginFeedChannelID = GetFeedChannelID(ssn);
             string ftp = "ftp://cdn.grapevine.work/grapevine.work";
+            string CDN_Path = "";
             string userName = "";
             string UserPassword = "";
             if (website_id == null || website_id == "")
@@ -14847,7 +14931,10 @@ namespace oxyzenapp.Controllers
             {
                 userName = dt.Rows[0]["login"].ToString();
                 UserPassword = dt.Rows[0]["password"].ToString();
-                ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                string[] path = CDN_Path.Split('/');
+                string webFolder = path[path.Length - 1];
+                ftp = "ftp://" + dt.Rows[0]["IP"].ToString() + "/" + webFolder;
             }
             //PNConfiguration pnConfiguration = new PNConfiguration();
             //pnConfiguration.PublishKey = "pub-c-08e3ac34-7c3e-46ea-be2e-ae7b94b2ac1d";
@@ -14927,10 +15014,10 @@ namespace oxyzenapp.Controllers
                             //Enter FTP Server credentials.
                             request.Credentials = new NetworkCredential(userName, UserPassword);
 
-                            request.UsePassive = true;
+                            request.UsePassive = false;
                             request.UseBinary = true;
 
-                            request.EnableSsl = false;
+                            request.KeepAlive = false;
 
 
                             request.ContentLength = long.Parse(ImageFileLength);
@@ -14997,7 +15084,7 @@ namespace oxyzenapp.Controllers
                             throw new Exception((ex.Response as FtpWebResponse).StatusDescription);
                         }
                         pubnub.Disconnect();
-                        url = ftp.Replace("ftp", "https") + "/" + FolderPath + "/" + fname;
+                        url = CDN_Path + "/" + FolderPath + "/" + fname;
                         _FileDetail.Add(new FileDetail()
                         {
                             ImageFileLength = ImageFileLength,
@@ -15304,6 +15391,9 @@ namespace oxyzenapp.Controllers
                         string FtpfileName = url.Replace("https", "ftp");
                         FtpWebRequest request = (FtpWebRequest)WebRequest.Create(FtpfileName);
                         request.Method = WebRequestMethods.Ftp.DeleteFile;
+                        request.UsePassive = false;
+                        request.UseBinary = true;
+                        request.KeepAlive = false;
                         request.Credentials = new NetworkCredential(userName, UserPassword);
                         try
                         {
@@ -15327,6 +15417,9 @@ namespace oxyzenapp.Controllers
                     string FtpfileName = url.Replace("https", "ftp");
                     FtpWebRequest request = (FtpWebRequest)WebRequest.Create(FtpfileName);
                     request.Method = WebRequestMethods.Ftp.DeleteFile;
+                    request.UsePassive = false;
+                    request.UseBinary = true;
+                    request.KeepAlive = false;
                     request.Credentials = new NetworkCredential(userName, UserPassword);
                     try
                     {
@@ -15717,7 +15810,8 @@ namespace oxyzenapp.Controllers
             string GuestCanInviteFriends, string Attendees, string activityID, string TicketLink,
             string OnlyAdminCanPost, string PostToBeApprovedByAdmin, string IsPosted,
             string EventPassword, string CoHostOption, string FeedID, string OnlineDeliveryMethod, string ActivityCategoryID,
-            string OnlineActivityJoiningLink,string IsMessageFeed,string Platform_Id, string JoiningLink, string Password, string Invitees_Input, string ActivityImagePath="",string ActionType="Insert")
+            string OnlineActivityJoiningLink,string IsMessageFeed,string Platform_Id, string JoiningLink, string Password, 
+            string Invitees_Input, string ActivityImagePath="",string ActionType="Insert",string LoginFeedChannelID="")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             string ActivityID = "";
@@ -15725,7 +15819,7 @@ namespace oxyzenapp.Controllers
             {
                 OnlineDeliveryMethod = "";
             }
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_insert_feed_Activities] @Website_ID=9,@LoginID='" + ssn + "',@FeedChannelID='" + FeedChannelID + @"',
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.[crm_insert_feed_Activities] @Website_ID=9,@FeedChannelID='" + FeedChannelID + @"',
     @ActivityTypeID='" + ActivityTypeID + @"',
     @ActivityDescription=N'" + ActivityDescription + "', @ActivityDetails=N'" + ActivityDetails + "', @PaidActivity='" + PaidActivity + "', @Currency='" + Currency + @"',
     @ParticipationAmount='" + ParticipationAmount + "', @ScheduleDateTime='" + ScheduleDateTime + "', @ExpiryDateTime='" + ExpiryDateTime + @"',
@@ -15738,9 +15832,8 @@ namespace oxyzenapp.Controllers
     @IsPosted='" + IsPosted + "',@Password='" + EventPassword + "',@CoHostOption='" + CoHostOption + "',@FeedID='" + FeedID + @"',
     @OnlineDeliveryMethod='" + OnlineDeliveryMethod + "', @ActivityCategoryID = '" + ActivityCategoryID + @"',
     @OnlineActivityJoiningLink = '" + OnlineActivityJoiningLink + @"',@IsMessageFeed='"+ IsMessageFeed + @"',
-    @ActivityChannelID = '" + Platform_Id + @"',@OnlineActivityJoiningLink='" + JoiningLink + @"',
-    @Password = '" + Password + @"',@Invitees='" + Invitees_Input + @"',       
-    @ActivityImagePath='" + ActivityImagePath + "',@Action='"+ ActionType + "'");
+    @ActivityChannelID = '" + Platform_Id + @"',@Invitees='" + Invitees_Input + @"',       
+    @ActivityImagePath='" + ActivityImagePath + "',@Action='"+ ActionType + "',@LoginFeedChannelID='"+ LoginFeedChannelID + "'");
             if (ActionType == "Insert")
             {
                 if (dt.Tables.Count > 0)
@@ -15765,7 +15858,7 @@ namespace oxyzenapp.Controllers
         public ActionResult crm_insert_Feed_Activity_Option(string FeedChannelID, string ActivityID, string OptionID, string OptionText, string ActionType)
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            con.InsertUpdateCommand("exec glivebooks.dbo.crm_insert_Feed_Activity_Option @FeedChannelID='" + FeedChannelID + "',@ActivityID='" + ActivityID + "',@OptionID='" + OptionID + "',	@OptionText=N'" + OptionText + "',@LoginID='" + ssn + "',@Action='" + ActionType + "'");
+            con.InsertUpdateCommand("exec glivebooks.dbo.crm_insert_Feed_Activity_Option @LoginFeedChannelID='" + FeedChannelID + "',@ActivityID='" + ActivityID + "',@OptionID='" + OptionID + "',	@OptionText=N'" + OptionText + "',@Action='" + ActionType + "'");
             return Json("", JsonRequestBehavior.AllowGet);
         }
 
@@ -18153,7 +18246,7 @@ namespace oxyzenapp.Controllers
 
         public ActionResult DeleteToken(string AppToken, string ApplicantID)
         {
-            con.InsertUpdateCommand("delete from ode.dbo.ContactAlertKey where ContactID='" + ApplicantID + "' and DeviceID='" + AppToken + "' and WebsiteID=9");
+            con.InsertUpdateCommand("delete from ode.dbo.ContactAlertKey where FeedChannelID='" + ApplicantID + "' and DeviceID='" + AppToken + "' and WebsiteID=9");
             return Json("", JsonRequestBehavior.AllowGet);
         }
 
@@ -18604,13 +18697,17 @@ namespace oxyzenapp.Controllers
         }
 
 
-        public ActionResult GetLedgerBalance()
+        public ActionResult GetLedgerBalance(string LoginFeedChannelID)
         {
 
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            var FeedChannelID = GetFeedChannelID(ssn);
+            if (!String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                ssn = LoginFeedChannelID;
+            }
+            
             List<FeedLabel> _FeedLabel = new List<FeedLabel>();
-            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_get_feed_channel_Balance @Currency='INR',@ClearFlag='1',@FeedChannelID='" + FeedChannelID + "',@Amount='0'");
+            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_get_feed_channel_Balance @Currency='INR',@ClearFlag='1',@FeedChannelID='" + ssn + "',@Amount='0'");
             if (dt.Rows.Count > 0)
             {
                 _FeedLabel.Add(new FeedLabel()
@@ -21688,7 +21785,8 @@ namespace oxyzenapp.Controllers
                         FeedObjectType = "Text";
                         MessageTextd = MediaJson;
                     }
-                    var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken);
+                    
+                    var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken, WAWebCallBackUrl + AppListingID);
                     if (instanceResponse.Success)
                     {
                         ode_check_Social_Media_Instance(AppListingID, "Update Active User","");
@@ -22079,7 +22177,8 @@ namespace oxyzenapp.Controllers
         public async Task<ActionResult> sendChannelMessage(string AppListingID,string ChannelName,string Message)
         {
             string AccessToken = ConfigurationManager.AppSettings["WAWebJWTToken"].ToString();
-            var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken);
+            
+            var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken, WAWebCallBackUrl+ AppListingID);
             if (instanceResponse.Success)
             {
                 var channelResponse = await _whatsAppService.SendChannelMessage(AppListingID, AccessToken, ChannelName, Message);
@@ -22093,15 +22192,28 @@ namespace oxyzenapp.Controllers
             return Json(Response, JsonRequestBehavior.AllowGet);
         }
 
+        public async Task<ActionResult> GetInstanceStatus(string AppListingID)
+        {
+            string AccessToken = ConfigurationManager.AppSettings["WAWebJWTToken"].ToString();
+            
+            var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken, WAWebCallBackUrl+ AppListingID);
+            var obj = await _whatsAppService.GetUserInfo(AppListingID, AccessToken);
+
+
+
+
+            return Json(Response, JsonRequestBehavior.AllowGet);
+        }
+
         public async Task<ActionResult> GetUsersChannelsList(string AppListingID,string ByFeedChannelID,string AccessToken)
         {
             //string AccessToken = ConfigurationManager.AppSettings["WAWebJWTToken"].ToString();
-            DataTable dt = con.GetRecordWithDataTable(@"select SocialMediaSystemID from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
+            DataTable dt = con.GetRecordWithDataTable(@"select Contact_Social_Access_Token from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
             if (dt.Rows.Count > 0 && String.IsNullOrEmpty(AppListingID))
             {
-                AppListingID = dt.Rows[0]["SocialMediaSystemID"].ToString();
+                AppListingID = dt.Rows[0]["Contact_Social_Access_Token"].ToString();
             }
-            var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken);
+            var instanceResponse = await _whatsAppService.GetInstanceStatus(AppListingID, AccessToken, WAWebCallBackUrl + AppListingID);
             if (instanceResponse.Success)
             {
                 var channelResponse = await _whatsAppService.GetChannelsList(AppListingID, AccessToken);
@@ -22110,23 +22222,23 @@ namespace oxyzenapp.Controllers
             }
             return Json(Response, JsonRequestBehavior.AllowGet);
         }
-        public DataSet crm_getListNextCallRecord_DataSet(string ListCampaignID, string TeleCallerID)
+        public DataSet crm_getListNextCallRecord_DataSet(string ListCampaignID, string TeleCallerFeedChannelID)
         {
             DataSet dt = con.GetRecordWithDataset("declare @ReturnValue int=0;exec glivebooks.dbo.[crm_get_List_NextCallRecord] @ListCampaignID='" + ListCampaignID + @"',
-                                @TeleCallerID='" + TeleCallerID + "',@ReturnValue=@ReturnValue output;select @ReturnValue as ReturnValue");
+                                @TelecallerFeedChannelID='" + TeleCallerFeedChannelID + "',@ReturnValue=@ReturnValue output;select @ReturnValue as ReturnValue");
             return dt;
         }
 
         public async Task<ActionResult> CreateInstance(string FeedChannelID,string AppAccountID,string EntityFeedChannelID)
         {
-            DataTable dt = con.GetRecordWithDataTable("exec oxyzen_homes.dbo.[OH_Get_App_account] 0,'" + AppAccountID + "','" + EntityFeedChannelID + "','',0");
-            string Access_token = "";
-            string appurl = "";
-            if (dt.Rows.Count > 0)
-            {
-                Access_token = dt.Rows[0]["Accesstoken"].ToString();
-                appurl = "http://"+ dt.Rows[0]["appurl"].ToString();
-            }
+            //DataTable dt = con.GetRecordWithDataTable("exec oxyzen_homes.dbo.[OH_Get_App_account] 0,'" + AppAccountID + "','" + EntityFeedChannelID + "','',0");
+            //string Access_token = "";
+            //string appurl = "";
+            //if (dt.Rows.Count > 0)
+            //{
+            //    Access_token = dt.Rows[0]["Accesstoken"].ToString();
+            //    appurl = "http://"+ dt.Rows[0]["appurl"].ToString();
+            //}
             var response = await _whatsAppService.CreateInstance();
             if(response != null)
             {
@@ -22137,26 +22249,6 @@ namespace oxyzenapp.Controllers
                 // Handle failure (e.g., log the error or throw exception)
                 return Json(new { success = false, message = "Failed to create instance" }, JsonRequestBehavior.AllowGet);
             }
-            //string PaymentApiurl = "https://" + appurl + "/api/create_instance?access_token=" + Access_token;
-
-            //_httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Access_token);
-
-            //var response = await _httpClient.PostAsync($"{appurl}?FeedChannelID={FeedChannelID}", null);
-
-            //if (response.IsSuccessStatusCode)
-            //{
-            //    // Parse the response and extract the instanceId
-            //    var jsonResponse = await response.Content.ReadAsStringAsync();
-            //    dynamic responseObject = JsonConvert.DeserializeObject(jsonResponse);
-            //    string instanceId = responseObject.instanceId;
-
-            //    return Json(jsonResponse, JsonRequestBehavior.AllowGet);
-            //}
-            //else
-            //{
-            //    // Handle failure (e.g., log the error or throw exception)
-            //    throw new Exception($"Failed to create instance: {response.StatusCode}");
-            //}
         }
 
         public ActionResult OH_Get_App_account(string AppAccountID,string EntityFeedChannelID)
@@ -22439,8 +22531,7 @@ namespace oxyzenapp.Controllers
             return Json("", JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult SendMessageByTemplate(string ListCampaignID, string LoginContactID,
-           string EntityFeedChannelID, string LoginFeedChannelID, string MessageTemplateID, string ActivityChannelID,
+        public ActionResult SendMessageByTemplate(string ListCampaignID, string EntityFeedChannelID, string LoginFeedChannelID, string MessageTemplateID, string ActivityChannelID,
            int CallCounter, string ListRecNo, string CallLogID,string HeaderData,string BOTID,
            string AppListingID,string AppAccountID,string PageFeedChannelID, string VarValueList,string MessageToLeadThreadID,
            string MessageToFeedChannelID,string CRMActivityThreadID,string ApplicationID,string GroupName,string ChannelName)
@@ -22462,7 +22553,7 @@ namespace oxyzenapp.Controllers
                 SendMessageByHiSocial(EntityFeedChannelID, MessageTemplateID, ActivityChannelID, MessageToFeedChannelID,
               MessageToLeadThreadID, ListRecNo, "ListCampaign", CallLogID, LoginFeedChannelID, HeaderData, ListCampaignID,
               "0", BOTID,AppListingID, VarValueList, PageFeedChannelID, CRMActivityThreadID,"0", ApplicationID, GroupName, ChannelName);
-                Thread.Sleep(12000);                
+                Thread.Sleep(12000); 
                 con.InsertUpdateCommand("insert into glivebooks.dbo.ExotelWebhookTestData(Data,CreatedDate,LeadType) values('SendMessageByHiSocial-0',getdate(),'SendMessageByTemplate')");
             }
             else
@@ -22476,7 +22567,7 @@ namespace oxyzenapp.Controllers
 
             for (int i = 0; i < CallCounter; i++)
             {
-                DataSet dt = crm_getListNextCallRecord_DataSet(ListCampaignID, LoginContactID);
+                DataSet dt = crm_getListNextCallRecord_DataSet(ListCampaignID, LoginFeedChannelID);
                 try
                 {
                     if (dt.Tables[0].Rows.Count > 0)
@@ -22534,8 +22625,7 @@ namespace oxyzenapp.Controllers
                 //string token = "EAAsLKZAsD6awBADPprPcVog5Ghcd1w6IFZA21jBSqe78pVCJLihWQcZAyeZAKcKGcr7hi7yVbo3dbX1vkrY93XH1VCIfgLqHBZC8XogL0ZAtD6U4fhpcFRQWmr2ZC4uhhZAqokupD0LuWMeFhORM6AYeA3Rz15NPLZBLZB6w4rTe6scck8ZCz8fcMtzZAG1gMamZCrusZD";
                 ServicePointManager.Expect100Continue = true;
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                string WAWebCallBackUrl  = ConfigurationManager.AppSettings["WAWebCallBackUrl"].ToString();
-                WAWebCallBackUrl = WAWebCallBackUrl.Replace("!instance_id", "&instance_id");
+                
                 var response = await _whatsAppService.SetWebhook(InstanceID, Access_token, WAWebCallBackUrl + InstanceID);
                 //var response = await _whatsAppService.SetWebhook(InstanceID, Access_token, "http://localhost:58980/api/ZiperWebhook?enable=true&instance_id=" + InstanceID);
 
@@ -22652,6 +22742,80 @@ namespace oxyzenapp.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
+        public async Task<ActionResult> SendMessage(string AppAccountID, string AppListingID, string EntityFeedChannelID, string CRMActivityChannelID, string MessageToFeedChannelID, string PageFeedChannelID,
+                    string MediaType, string MediaLink, string MediaJson, string BOTID, string FeedID, string VarValueList, string CRMActivityThreadID, string ApplicationID, string ChannelName,
+                    string ListCampaignID, string LoginFeedChannelID, string MessageTemplateID, int CallCounter, string ListRecNo, string CallLogID,
+                    string HeaderData, string MessageToLeadThreadID, string GroupName, string HeaderText, string BodyText, string FooterText, string ActionType,string ActionJson)
+        {
+            if (CRMActivityChannelID == "CHN-37" || CRMActivityChannelID == "CHN-4")
+            {
+                if (String.IsNullOrEmpty(MessageToLeadThreadID))
+                {
+                    SendInteractiveMessage(AppAccountID, AppListingID, EntityFeedChannelID, MessageTemplateID,
+         CRMActivityChannelID, PageFeedChannelID, MessageToFeedChannelID, HeaderText,
+          MediaType, MediaLink, BodyText, FeedID, FooterText,
+         ActionType, ActionJson, BOTID, VarValueList, CRMActivityThreadID, ApplicationID, GroupName, ChannelName);
+                }
+                else if (!String.IsNullOrEmpty(MediaType))
+                {
+                    SendMediaMessage(AppAccountID, AppListingID, EntityFeedChannelID,
+                 CRMActivityChannelID, MessageToFeedChannelID, PageFeedChannelID,
+                 MediaType, MediaLink, MediaJson, BOTID, FeedID, VarValueList,
+                 CRMActivityThreadID, ApplicationID, ChannelName);
+                }
+                else
+                {
+
+
+                    SendMessageByHiSocial(EntityFeedChannelID, MessageTemplateID, CRMActivityChannelID, MessageToFeedChannelID,
+                     MessageToLeadThreadID, ListRecNo, "ListCampaign", CallLogID, LoginFeedChannelID, HeaderData, ListCampaignID, AppAccountID,
+                     BOTID, AppListingID, VarValueList, PageFeedChannelID, CRMActivityThreadID, FeedID, ApplicationID, GroupName, ChannelName);
+
+                    Thread.Sleep(12000);
+
+                    for (int i = 0; i < CallCounter; i++)
+                    {
+                        DataSet dt = crm_getListNextCallRecord_DataSet(ListCampaignID, LoginFeedChannelID);
+                        try
+                        {
+                            if (dt.Tables[0].Rows.Count > 0)
+                            {
+                                ListRecNo = dt.Tables[0].Rows[0]["recno"].ToString();
+                                CallLogID = dt.Tables[0].Rows[0]["calllogid"].ToString();
+
+                                if (CRMActivityChannelID == "CHN-37")
+                                {
+                                    SendMessageByHiSocial(EntityFeedChannelID, MessageTemplateID, CRMActivityChannelID, MessageToFeedChannelID,
+                                   MessageToLeadThreadID, ListRecNo, "ListCampaign", CallLogID,
+                                   LoginFeedChannelID, HeaderData, ListCampaignID, "0", BOTID, AppListingID,
+                                   VarValueList, PageFeedChannelID, CRMActivityThreadID, "0", ApplicationID, GroupName, ChannelName);
+                                    Thread.Sleep(12000);
+                                    con.InsertUpdateCommand("insert into glivebooks.dbo.ExotelWebhookTestData(Data,CreatedDate,LeadType) values('SendMessageByHiSocial-" + (i + 1).ToString() + "',getdate(),'SendMessageByTemplate')");
+
+                                }
+                                else
+                                {
+                                    SendWhatsAppMessageByTemplate(EntityFeedChannelID, MessageTemplateID, CRMActivityChannelID, MessageToFeedChannelID,
+                                   MessageToLeadThreadID, ListRecNo, "ListCampaign", CallLogID,
+                                   LoginFeedChannelID, HeaderData, ListCampaignID, BOTID, AppAccountID, AppListingID, PageFeedChannelID, VarValueList, CRMActivityThreadID, ApplicationID);
+                                }
+
+
+                            }
+                        }
+
+                        catch (Exception ex)
+                        {
+
+                        }
+                    }
+
+                }
+            }
+
+
+            return Json("", JsonRequestBehavior.AllowGet);
+        }
         public async Task<ActionResult> SendMessageByHiSocial(string EntityFeedChannelID, string MessageTemplateID, string ActivityChannelID,
            string MessageToFeedChannelID, string MessageToLeadThreadID, string ListMemberRecNo, string CallType, string CallLogID,
            string LoginFeedChannelID, string HeaderData,string ListCampaignID, string AppAccountID,string BOTID,string AppListingID,
@@ -22997,7 +23161,8 @@ namespace oxyzenapp.Controllers
                 //TelePhone = "916396911076";
                 ////MessageTextd = System.Web.HttpUtility.UrlEncode(MessageTextd);
                 //instance_id = "1752224962546";
-                var instanceResponse = await _whatsAppService.GetInstanceStatus(instance_id, access_token);
+                
+                var instanceResponse = await _whatsAppService.GetInstanceStatus(instance_id, access_token, WAWebCallBackUrl + instance_id);
                 if (instanceResponse.Success)
                 {
                     ode_check_Social_Media_Instance(AppListingID, "Update Active User", "");
@@ -23878,9 +24043,9 @@ namespace oxyzenapp.Controllers
             request.Method = WebRequestMethods.Ftp.DownloadFile;
             request.Credentials = new NetworkCredential(userName, UserPassword);
 
-            request.UsePassive = true;
+            request.UsePassive = false;
             request.UseBinary = true;
-            request.EnableSsl = false;
+            request.KeepAlive = false;
             FtpWebResponse response = (FtpWebResponse)request.GetResponse();
             using (Stream responseStream = response.GetResponseStream())
             {
@@ -23980,6 +24145,31 @@ namespace oxyzenapp.Controllers
             con.InsertUpdateCommand(@"exec glivebooks.dbo.crm_insert_feed_message_app_reference @Action='"+ ActionType + "',@FeedID='"+ FeedID + @"',
                                     @ActivityChannelID='"+ ActivityChannelID + "',@MessageID='"+ MessageID + "',@Status='"+ Status + "',@AppListingID='"+ AppListingID + "'");
         }
+
+        public ActionResult crm_insert_feed_message_app_reference_api(string ActionType, string ActivityChannelID, string ReceipentID, string Status
+            , string MessageID, string SenderID, string ResponseByName, string ResponseByMobileNo, string ResponseByEmail, string AppListingID
+            , string FeedObjectTypeiD, string ReplytoMessageID, string StatusDateTime, string ResponseText, string FeedID, string ResponseGroupChannelName,string json)
+        {
+            con.InsertUpdateCommand("insert into ode.dbo.ZiperLog values('" + json + "',getdate(),'Ziper')");
+            string qry = @"declare @FeedID INT = ''" + FeedID + "'';exec glivebooks.dbo.crm_insert_feed_message_app_reference @Action=''" + ActionType + "'',@ActivityChannelID=''" + ActivityChannelID + @"'',
+                                    @ReceipentID=''" + ReceipentID + "'',@Status=''" + Status + "'',@MessageID=''" + MessageID + "'',@SenderID=''" + SenderID + @"'',
+                                    @ResponseByName=''" + ResponseByName + "'',@ResponseByMobileNo=''" + ResponseByMobileNo + "'',@ResponseByEmail=''" + ResponseByEmail + @"'',
+                                    @AppListingID=''" + AppListingID + "'',@FeedObjectTypeiD=''" + FeedObjectTypeiD + "'',@ReplytoMessageID=''" + ReplytoMessageID + @"'',
+                                    @StatusDateTime=''" + StatusDateTime + "'',@ResponseText=''" + ResponseText + "'',@ResponseGroupChannelName=''" + ResponseGroupChannelName + "'',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID";
+
+            con.InsertUpdateCommand("insert into ode.dbo.ZiperLog values('" + qry + "',getdate(),'Ziper')");
+            DataSet ds = con.GetRecordWithDataset(@"declare @FeedID INT = '" + FeedID + "';exec glivebooks.dbo.crm_insert_feed_message_app_reference @Action='" + ActionType + "',@ActivityChannelID='" + ActivityChannelID + @"',
+                                    @ReceipentID='" + ReceipentID + "',@Status='" + Status + "',@MessageID='" + MessageID + "',@SenderID='" + SenderID + @"',
+                                    @ResponseByName='" + ResponseByName + "',@ResponseByMobileNo='" + ResponseByMobileNo + "',@ResponseByEmail='" + ResponseByEmail + @"',
+                                    @AppListingID='" + AppListingID + "',@FeedObjectTypeiD='" + FeedObjectTypeiD + "',@ReplytoMessageID='" + ReplytoMessageID + @"',
+                                    @StatusDateTime='" + StatusDateTime + "',@ResponseText='" + ResponseText + "',@ResponseGroupChannelName='" + ResponseGroupChannelName + "',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID");
+            var dt = ds.Tables[ds.Tables.Count - 1];
+            if (dt.Rows.Count > 0)
+            {
+                FeedID = dt.Rows[0]["FeedID"].ToString();
+            }
+            return Json(FeedID, JsonRequestBehavior.AllowGet);
+        }
         //public async Task<ActionResult> SendMessageThroughWhatsAppApi(string ToMobile,string Message)
         //{
         //    string Response = "";
@@ -24062,9 +24252,6 @@ namespace oxyzenapp.Controllers
             if (xs == 1)
             {
 
-
-                //string clientid = "CF267333CEGUGMVBNMBJVG3U5A1G";
-                //string secretkey = "02decce8c941d30363f81b7d01e05e7ce316b129";
                 string clientid = "";
                 string secretkey = "";
                 DataTable dt = ode_insert_application("get application key",  EntityFeedChannelID, "11");
@@ -24662,19 +24849,22 @@ namespace oxyzenapp.Controllers
 
         }
 
-        public ActionResult GetAllReactions(string FeedID, string ObjectID)
+        public ActionResult GetAllReactions(string FeedID, string ObjectID,string LoginFeedChannelID)
         {
             Feed_Like_Reactions _Feed_Like_Reactions = new Feed_Like_Reactions();
-            _Feed_Like_Reactions = GetReactions(FeedID, ObjectID);
+            _Feed_Like_Reactions = GetReactions(FeedID, ObjectID, LoginFeedChannelID);
             return Json(_Feed_Like_Reactions, JsonRequestBehavior.AllowGet);
         }
 
-        public Feed_Like_Reactions GetReactions(string FeedID, string ObjectID)
+        public Feed_Like_Reactions GetReactions(string FeedID, string ObjectID,string LoginFeedChannelID="")
         {
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            string LoginFeedChannelID = GetFeedChannelID(ssn);
+            if (String.IsNullOrEmpty(LoginFeedChannelID))
+            {
+                LoginFeedChannelID = ssn;
+            }
             Feed_Like_Reactions _Feed_Like_Reactions = new Feed_Like_Reactions();
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_lscs @WebsiteID=9,@FeedID='" + FeedID + "',@ObjectID='" + ObjectID + "',@LoginID='" + ssn + "',@LoginFeedChannelID ='"+ LoginFeedChannelID + "'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.dbo.crm_get_feed_lscs @WebsiteID=9,@FeedID='" + FeedID + "',@ObjectID='" + ObjectID + "',@LoginFeedChannelID ='"+ LoginFeedChannelID + "'");
             if (dt.Tables.Count > 0)
             {
                 if (dt.Tables[0].Rows.Count > 0)
@@ -25407,7 +25597,7 @@ namespace oxyzenapp.Controllers
             string Message = "";
             FriendUser_detail _FriendUser_detail = GetUser_Information(ApplicantID, ApplicantID, "0");
             string Applicantid = CheckRegistration(UserName, "", Email, MobileNo);
-            con.InsertUpdateCommand("exec glivebooks.dbo.[crm_feed_invite_friends] @LoginID='" + ApplicantID + "',@FriendContactID='" + Applicantid + "',@FeedChannelID='0',@FriendFeedChannelID='0'");
+            con.InsertUpdateCommand("exec glivebooks.dbo.[crm_feed_invite_friends] @LoginFeedChannelID='" + ApplicantID + "',@FeedChannelID='" + Applicantid + "',@FriendContactID='',@FriendFeedChannelID='0'");
             Message = "Dear User, " + _FriendUser_detail.full_name + " Invites you to join Grapevine App. Click on given link below for Download the app from play store. https://play.google.com/store/apps/details?id=com.oxyzenhomes.grapevine";
             //con.send_sms(Message, MobileNo, "36901");
             DataTable dt = GetTemplateID("Type", "Alerts", "Invitation Mail", "9");
@@ -26073,7 +26263,7 @@ namespace oxyzenapp.Controllers
             List<FeedChannelPages> _lOCATIONS = new List<FeedChannelPages>();
             List<FeedChannelPages> _STOCKS = new List<FeedChannelPages>();
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_lists] @LoginID='" + ssn + "',@FeedChannelID='" + ListingByFeedChannelID + "',@FeedID='0',@ListingID='0',@ListingCategoryID='" + ListingCategoryID + "',@ListingTopicID='0',@ListingContractTypeID='0',@RadiusKm='0',@Option=0,@PageID='" + PageID + "',@PageSize='" + PageSize + "'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_lists] @LoginFeedChannelID='" + ssn + "',@FeedChannelID='" + ListingByFeedChannelID + "',@FeedID='0',@ListingID='0',@ListingCategoryID='" + ListingCategoryID + "',@ListingTopicID='0',@ListingContractTypeID='0',@RadiusKm='0',@Option=0,@PageID='" + PageID + "',@PageSize='" + PageSize + "'");
             if (dt.Tables.Count > 0)
             {
                 if (dt.Tables[0].Rows.Count > 0)
@@ -26264,7 +26454,7 @@ namespace oxyzenapp.Controllers
             List<BindJobFeedIDLocation> _BindJobFeedIDLocation = new List<BindJobFeedIDLocation>();
             List<BindJobFeedIDTable3> _BindJobFeedIDTable3 = new List<BindJobFeedIDTable3>();
             List<BindJobFeedIDTable4> _BindJobFeedIDTable4 = new List<BindJobFeedIDTable4>();
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_lists] @LoginID='" + ssn + "',@FeedChannelID='" + FeedChannelID + "',@FeedID='" + FeedID + "',@ListingID='" + ListingID + "',@ListingCategoryID='" + ListingCategoryID + "',@ListingTopicID='" + ListingTopicID + "',@ListingContractTypeID='" + ListingContractTypeID + "',@RadiusKm='" + RadiusKm + "',@Option=0");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_lists] @LoginFeedChannelID='" + ssn + "',@FeedChannelID='" + FeedChannelID + "',@FeedID='" + FeedID + "',@ListingID='" + ListingID + "',@ListingCategoryID='" + ListingCategoryID + "',@ListingTopicID='" + ListingTopicID + "',@ListingContractTypeID='" + ListingContractTypeID + "',@RadiusKm='" + RadiusKm + "',@Option=0");
             if (dt.Tables.Count > 0)
             {
                 if (dt.Tables[0].Rows.Count > 0)
@@ -27468,7 +27658,7 @@ namespace oxyzenapp.Controllers
         public ActionResult BindHobbies()
         {
             List<Hobbies> _Hobbies = new List<Hobbies>();
-            DataTable dt = con.GetRecordWithDataTable("exec crm_feed_HobbiesProcedure @flag='SHOW'");
+            DataTable dt = con.GetRecordWithDataTable("exec glivebooks.dbo.crm_feed_HobbiesProcedure @flag='SHOW'");
             for (int i = 0; i < dt.Rows.Count; i++)
             {
                 _Hobbies.Add(new Hobbies()
@@ -27691,7 +27881,7 @@ namespace oxyzenapp.Controllers
             //}
 
             List<Edit_UserProfile> _UserPages = new List<Edit_UserProfile>();
-            DataSet ds = con.GetRecordWithDataset("Exec glivebooks.dbo.crm_Get_feed_Profile_PageData '" + ContactID + "','" + ContactID + "',0  ");
+            DataSet ds = con.GetRecordWithDataset("Exec glivebooks.dbo.crm_Get_feed_Profile_PageData @loginfeedChannelID='" + ContactID + "',@FeedChannelID='" + ContactID + "',@Mode=0  ");
             if (ds.Tables[0].Rows.Count > 0)
             {
                 _Edit_UserProfile.JoiningDateTime = ds.Tables[0].Rows[0]["JoiningDateTime"].ToString();
@@ -27842,7 +28032,7 @@ namespace oxyzenapp.Controllers
 
             List<Edit_UserProfile> _GetFetureImages = new List<Edit_UserProfile>();
             //DataTable images = con.GetRecordWithDataTable("exec ode.dbo.GetContactFeatureImages '" + FeedChannelID + "','0'");
-            DataTable images = con.GetRecordWithDataTable("exec ode.dbo.[ode_Insert_Contact_Featured_Images] @Action = 'Get',@FeedChannelID = '" + FeedChannelID + "',@ObjectID = '',@OldFeaturedSetTitle='Featured'");
+            DataTable images = con.GetRecordWithDataTable("exec ode.dbo.[ode_Insert_Contact_Featured_Images] @Action = 'Get',@FeedChannelID = '" + ContactID + "',@ObjectID = '',@OldFeaturedSetTitle='Featured'");
             
             if (images.Rows.Count > 0)
             {
@@ -30905,7 +31095,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
 
         public ActionResult Get_Applicant_Banks_Details(string FeedChannelID,string bankfeedchannelid, string account_no)
         {
-
+            // Using  this  Method in  Attendance also
             UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             string ContactID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
 
@@ -32816,6 +33006,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             string ftp = "";
             string userName = "";
             string UserPassword = "";
+            string CDN_Path = "";
             if (website_id == null && website_id == "")
             {
                 website_id = "9";
@@ -32826,7 +33017,10 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             {
                 userName = dt.Rows[0]["login"].ToString();
                 UserPassword = dt.Rows[0]["password"].ToString();
-                ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                string[] path = CDN_Path.Split('/');
+                string webFolder = path[path.Length - 1];
+                ftp = "ftp://" + dt.Rows[0]["IP"].ToString() + "/" + webFolder;
             }
             string fname = "";
             var exten = "";
@@ -32857,9 +33051,9 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
                             FtpWebRequest request = (FtpWebRequest)WebRequest.Create(ftp + "/" + FolderPath + "/" + FileName);
                             request.Method = WebRequestMethods.Ftp.UploadFile;
                             request.Credentials = new NetworkCredential(userName, UserPassword);
-                            request.UsePassive = true;
+                            request.UsePassive = false;
                             request.UseBinary = true;
-                            request.EnableSsl = false;
+                            request.KeepAlive = false;
                             using (Stream requestStream = request.GetRequestStream())
                             {
                                 file.InputStream.CopyTo(requestStream);
@@ -32874,7 +33068,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
                             throw new Exception((ex.Response as FtpWebResponse).StatusDescription);
                         }
 
-                        url = ftp.Replace("ftp", "https") + "/" + FolderPath + "/" + FileName;
+                        url = CDN_Path + "/" + FolderPath + "/" + FileName;
                         _FileDetail.Add(new ShpingPages()
                         {
                             ImageFileLength = ImageFileLength,
@@ -32890,69 +33084,182 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             }
             return Json(_FileDetail, JsonRequestBehavior.AllowGet);
         }
-        public bool DoesFtpDirectoryExistYesNo(string host, string dirPath, string UserName, string Password)
+
+        public bool DoesFtpDirectoryExistYesNo(string host, string dirPath, string username, string password)
         {
-            bool isexist = false;
-            string[] folders = dirPath.Split('/');
-            foreach (var item in folders)
+            bool isExist = true;
+            string currentPath = host.TrimEnd('/');
+            string[] folders = dirPath.Trim('/').Split('/');
+
+            foreach (string folder in folders)
             {
+                string ftpPath = currentPath + "/" + folder;
+
+                //TestFtp(ftpPath, username, password);
+
                 try
                 {
-                    FtpWebRequest request = (FtpWebRequest)WebRequest.Create(host + "/" + item);
-
-                    request.Credentials = new NetworkCredential(UserName, Password);
+                    FtpWebRequest request = (FtpWebRequest)WebRequest.Create(ftpPath);
+                    request.Credentials = new NetworkCredential(username, password);
                     request.Method = WebRequestMethods.Ftp.ListDirectory;
+                    request.UsePassive = false;
+                    request.UseBinary = true;
+                    request.KeepAlive = false;
+                    request.Timeout = 15000;
+
                     using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
                     {
-                        host = host + "/" + item;
-                        isexist = true;
-
+                        // Directory exists
+                        currentPath = ftpPath;
                     }
                 }
                 catch (WebException ex)
                 {
-                    if (ex.Response != null)
-                    {
-                        FtpWebResponse response = (FtpWebResponse)ex.Response;
-                        if (response.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable)
-                        {
-                            if (response.StatusDescription.Contains("550 Directory not found."))
-                            {
-                                isexist = CreateFtpFolderYes(host + "/" + item, UserName, Password);
-                                host = host + "/" + item;
-                            }
+                    FtpWebResponse response = ex.Response as FtpWebResponse;
 
-                        }
+                    if (response != null &&
+                        response.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable)
+                    {
+                        // Directory not found → Create it
+                        bool created = CreateFtpFolderYes(ftpPath, username, password);
+
+                        if (!created)
+                            return false;
+
+                        currentPath = ftpPath;
+                    }
+                    else
+                    {
+                        // Unexpected error
+                        throw;
                     }
                 }
             }
-            return isexist;
+
+            return true;
         }
-        public bool CreateFtpFolderYes(string path, string UserName, string Password)
+
+        public static void TestFtp(string host, string user, string pass)
         {
-            bool IsCreated = true;
             try
             {
-                WebRequest request = WebRequest.Create(path);
-                request.Method = WebRequestMethods.Ftp.MakeDirectory;
-                request.Credentials = new NetworkCredential(UserName, Password);
-                using (var resp = (FtpWebResponse)request.GetResponse())
+                ServicePointManager.Expect100Continue = true;
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                FtpWebRequest request = (FtpWebRequest)WebRequest.Create(host);
+                
+                request.Credentials = new NetworkCredential(user, pass);
+                request.Method = WebRequestMethods.Ftp.ListDirectory;
+                request.UsePassive = false;
+                request.UseBinary = true;
+                request.KeepAlive = false;
+                using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
                 {
-                    Console.WriteLine(resp.StatusCode);
+                    string abc = "";
                 }
             }
             catch (Exception ex)
             {
-                IsCreated = false;
+                Console.WriteLine("FTP FAILED: " + ex.Message);
             }
-            return IsCreated;
         }
+
+        public bool CreateFtpFolderYes(string path, string username, string password)
+        {
+            try
+            {
+                FtpWebRequest request = (FtpWebRequest)WebRequest.Create(path);
+                request.Method = WebRequestMethods.Ftp.MakeDirectory;
+                request.Credentials = new NetworkCredential(username, password);
+                request.UsePassive = false;
+                request.UseBinary = true;
+                request.KeepAlive = false;
+                request.Timeout = 15000;
+
+                using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
+                {
+                    return true;
+                }
+            }
+            catch (WebException ex)
+            {
+                FtpWebResponse response = ex.Response as FtpWebResponse;
+
+                if (response != null &&
+                    response.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable)
+                {
+                    // Directory already exists
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
+
+        //public bool DoesFtpDirectoryExistYesNo(string host, string dirPath, string UserName, string Password)
+        //{
+        //    bool isexist = false;
+        //    string[] folders = dirPath.Split('/');
+        //    foreach (var item in folders)
+        //    {
+        //        try
+        //        {
+        //            FtpWebRequest request = (FtpWebRequest)WebRequest.Create(host + "/" + item);
+
+        //            request.Credentials = new NetworkCredential(UserName, Password);
+        //            request.Method = WebRequestMethods.Ftp.ListDirectory;
+        //            using (FtpWebResponse response = (FtpWebResponse)request.GetResponse())
+        //            {
+        //                host = host + "/" + item;
+        //                isexist = true;
+
+        //            }
+        //        }
+        //        catch (WebException ex)
+        //        {
+        //            if (ex.Response != null)
+        //            {
+        //                FtpWebResponse response = (FtpWebResponse)ex.Response;
+        //                if (response.StatusCode == FtpStatusCode.ActionNotTakenFileUnavailable)
+        //                {
+        //                    if (response.StatusDescription.Contains("550 Directory not found."))
+        //                    {
+        //                        isexist = CreateFtpFolderYes(host + "/" + item, UserName, Password);
+        //                        host = host + "/" + item;
+        //                    }
+
+        //                }
+        //            }
+        //        }
+        //    }
+        //    return isexist;
+        //}
+        //public bool CreateFtpFolderYes(string path, string UserName, string Password)
+        //{
+        //    bool IsCreated = true;
+        //    try
+        //    {
+        //        WebRequest request = WebRequest.Create(path);
+        //        request.Method = WebRequestMethods.Ftp.MakeDirectory;
+        //        request.Credentials = new NetworkCredential(UserName, Password);
+        //        using (var resp = (FtpWebResponse)request.GetResponse())
+        //        {
+        //            Console.WriteLine(resp.StatusCode);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        IsCreated = false;
+        //    }
+        //    return IsCreated;
+        //}
         public ActionResult CheckFileExistance(string FilePath, string website_id)
         {
             int i = 0;
             string ftp = "";
             string userName = "";
             string UserPassword = "";
+            string CDN_Path = "";
             if (website_id == null && website_id == "")
             {
                 website_id = "9";
@@ -32963,7 +33270,10 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             {
                 userName = dt.Rows[0]["login"].ToString();
                 UserPassword = dt.Rows[0]["password"].ToString();
-                ftp = dt.Rows[0]["CDN_Path"].ToString().Replace("https:", "ftp:");
+                CDN_Path = dt.Rows[0]["CDN_Path"].ToString();
+                string[] path = CDN_Path.Split('/');
+                string webFolder = path[path.Length - 1];
+                ftp = "ftp://" + dt.Rows[0]["IP"].ToString() + "/" + webFolder;
             }
             var request = (FtpWebRequest)WebRequest.Create(ftp + "/" + FilePath);
             request.Credentials = new NetworkCredential(userName, UserPassword);
@@ -35467,7 +35777,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             Response = con.InsertUpdateCommand("exec glivebooks.dbo.crm_Feed_Listing_TitleOptionsProcedure @FeedListCategoryID ='" + FeedListCategoryID + "',@ListingTitleOptions ='" + ListingTitleOptions + "',@flag='INSERT'");
             return Json(Response, JsonRequestBehavior.AllowGet);
         }
-        public ActionResult ShowAllGroupandPages(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID, string SearchString = "", string AdminRoleOnly = "1", string EntityFeedChannelID = "0", string IncludeEmployees = "0")
+        public ActionResult ShowAllGroupandPages(string FeedChannelParticipantTypeID, string grouptab, string CommunityGroupTypeID, string SearchString = "", string AdminRoleOnly = "1", string EntityFeedChannelID = "0", string IncludeEmployees = "0",string FeedChannelID="")
         {
             EntityFeedChannelID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserEntityFeedChannelID));
             var ssn = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
@@ -35475,6 +35785,10 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
 
             var EntityTypeID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserTypeID));
             var EntityID1 = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(OxyzenUserType));
+            if (!String.IsNullOrEmpty(FeedChannelID))
+            {
+                ssn = FeedChannelID;
+            }
             Feed_Channel_List _Feed_ChannelList = new Feed_Channel_List();
             List<Feed_Channel_List> _Feed_Channel_List_Created = new List<Feed_Channel_List>();
             List<Feed_Channel_List> _Feed_Channel_List_Member = new List<Feed_Channel_List>();
@@ -38152,7 +38466,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
         {
             loginInfo loginInfo = new loginInfo();
             string FeedChannelID = "";
-            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_login_details] '" + ssn + "'");
+            DataSet dt = con.GetRecordWithDataset("exec glivebooks.[dbo].[crm_get_feed_login_details] @LoginFeedChannelID= '" + ssn + "'");
            if (dt.Tables[0].Rows.Count > 0)
             {
                 
@@ -43320,7 +43634,7 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
             }
             DataSet dt = con.GetRecordWithDataset("declare @ProjectID int='" + ProjectID + "';exec oxyzen_homes.dbo.[OH_insert_project] @Action='" + ActionType + "',@Name='" + Name + @"',
                         @descp='" + Description.Replace("'", "''") + "', @Short_Desc='" + Short_Desc.Replace("'", "''") + "', @Developer_Id='" + Developer_Id + @"',
-                        @Site_Address='" + Site_Address + "', @pincode='" + pincode + "', @Longitude='" + Longitude + "', @Lattitude='" + Lattitude + @"',
+                        @DeveloperFeedChannelID='" + Developer_Id + "', @Site_Address='" + Site_Address + "', @pincode='" + pincode + "', @Longitude='" + Longitude + "', @Lattitude='" + Lattitude + @"',
                         @project_statusis='" + project_statusis + "',@Bhk_Caption='',@Area_Caption='',@Price_Caption='',@Value_Range='',@Buildings='" + Buildings + "',@Units='" + Units + @"',
                         @Possession_Date='" + Possession_Date + "',@Launch_Date='" + Launch_Date + "',@Website='" + Website + "',@Project_Logo='" + Project_Logo + @"',
                         @Display_Active='"+ Display_Active + "',@Title_Verification='"+ Title_Verification + "',@Title_PDF='"+ Title_PDF + @"',@Approving_Authority='',@Approval_Number='',
@@ -45052,8 +45366,9 @@ UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
         {
             var LoginID = cookies.StringEncryptor.Decrypt(_cookies.GetCookies(Oxyzenapplicant_id));
             UI_ACTION_RESULT actionResult = new UI_ACTION_RESULT();
-            DataTable dt = con.GetRecordWithDataTable("exec ode.dbo.ode_get_company_details @LoginID='" + LoginID + "',@Applicant_id='" + ContactID + @"',
-                        @FilterName='"+ FilterName + "',@CompanyID='" + Company_ID + "',@FeedChannelID='" + FeedChannelID + "',@PageID='" + PageID + "',@PageSize='" + PageSize + "',@OnlyOneAddress=1");
+            DataTable dt = con.GetRecordWithDataTable("exec ode.dbo.ode_get_company_details @LoginID='',@Applicant_id='" + ContactID + @"',
+                        @FilterName='"+ FilterName + "',@CompanyID='" + Company_ID + "',@FeedChannelID='" + FeedChannelID + "',@PageID='" + PageID + @"',
+                            @PageSize='" + PageSize + "',@OnlyOneAddress=1,@LoginFeedChannelID='"+ LoginID + "'");
             var jsondata = JsonHelper.ConvertDataTableToJsonString(dt);
             actionResult.result.Add(jsondata);
 
@@ -49356,7 +49671,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("##category##", ALertMessageTemplates.ListingContractType);
                                         messagetemplate = messagetemplate.Replace("##location##", ALertMessageTemplates.LocalityCity);
                                         messagetemplate = messagetemplate.Replace("##commercial##", ALertMessageTemplates.ListingCommercial);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -49382,7 +49697,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("#INR 3000.00#", "INR" + " " + ALertMessageTemplates.Total);
                                         messagetemplate = messagetemplate.Replace("#date#", ALertMessageTemplates.FormatOrderDatetime);
                                         messagetemplate = messagetemplate.Replace("#fromto#", ALertMessageTemplates.FromTime + "To" + ALertMessageTemplates.ToTime);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -49405,7 +49720,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("#orderid#", ALertMessageTemplates.BillVID);
                                         messagetemplate = messagetemplate.Replace("#3#", ALertMessageTemplates.PackedQuantity);
                                         messagetemplate = messagetemplate.Replace("#INR 2000.00#", ALertMessageTemplates.PackedLineTotal);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -49428,7 +49743,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("#orderid#", ALertMessageTemplates.BillVID);
                                         messagetemplate = messagetemplate.Replace("#3#", ALertMessageTemplates.PackedQuantity);
                                         messagetemplate = messagetemplate.Replace("#INR 2000.00#", ALertMessageTemplates.PackedLineTotal);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -49452,7 +49767,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("#orderid#", ALertMessageTemplates.BillVID);
                                         messagetemplate = messagetemplate.Replace("#3#", ALertMessageTemplates.PackedQuantity);
                                         messagetemplate = messagetemplate.Replace("#INR 2000.00#", ALertMessageTemplates.PackedLineTotal);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -49475,7 +49790,7 @@ from ode.dbo.AlertChannels ac ");
                                         messagetemplate = messagetemplate.Replace("#orderid#", ALertMessageTemplates.ListingOrderVID);
                                         messagetemplate = messagetemplate.Replace("#3#", ALertMessageTemplates.PackedQuantity);
                                         messagetemplate = messagetemplate.Replace("#INR 2000.00#", ALertMessageTemplates.Total);
-                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and ContactID='" + ssn + "'");
+                                        dt = con.GetRecordWithDataTable("select DeviceID from ode.dbo.contactalertkey where websiteid='9' and FeedChannelID='" + ssn + "'");
                                         if (dt.Rows.Count > 0)
                                         {
                                             for (int j = 0; j < dt.Rows.Count; j++)
@@ -51053,8 +51368,8 @@ from ode.dbo.AlertChannels ac ");
         {
             string PlayListId = "";
             string redirect_uri = "http://localhost:65076/Home/CreattionPage";
-            var clientid = "456db45781e14390847f9fc4dae378d7";
-            var clientsecret = "e2c82d3fba0644ea9f396a69e839d421";
+            var clientid = "";
+            var clientsecret = "";
             string url = "https://api.spotify.com/v1/users/069bekvhx0ur6fa5uenu645tz/playlists";
             var token = "BQBO7VtA_cfCjoHvWcwre690Tudfn2_YPb3N2cX2KBd3usgT-c6Veor1nkyZOOIA4RAYmDfoz0XedaVnsLqq2ojmRyCvBPVefdL_Nljj097NIcUfA_J0zFGeCzRDagjY-HXPVOlGlimN5Bhtgt4mlQNNjg8Q8WnahtViaVypUwcCD1sNzG6q3KOCEsdim-2HJjgqp5VWEy7W0ksY6S9nTG3lUwIMNrVISqQEgkU";
             //  var token = GetAccessToken();
@@ -51541,10 +51856,10 @@ from ode.dbo.AlertChannels ac ");
             DataSet dt = con.GetRecordWithDataset("declare @PlaceID varchar(100) = '" + PlaceID + "', @Formatted_address nvarchar(max)='" + Formatted_address + @"',
                                         @Pincode varchar(10)='',@Placename nvarchar(200) = '" + Placename + "', @CityID int = '" + CityID + "', @LocalityID int = '" + LocalityID + @"',
                                         @CityName nvarchar(200)='',@LocalityName nvarchar(200)='" + LocalityName + @"';
-                                        exec ode.dbo.ode_Insert_Contact_CurrentLocation @WebsiteID = '" + WebsiteID + "', @ContactID = '" + ContactID + "', @Latitude = '" + Latitude + @"',
+                                        exec ode.dbo.ode_Insert_Contact_CurrentLocation @WebsiteID = '" + WebsiteID + "', @ContactID = '', @Latitude = '" + Latitude + @"',
                                         @Longitude = '" + Longitude + "', @Distance = '" + Distance + "', @LocationMode = '" + LocationMode + @"',
                                         @PlaceIDjson = '" + PlaceIDjson + "',@FeedID='" + FeedID + "',@CheckINFlag='" + CheckINFlag + "',@IPAddress='" + IPAddress + @"' ,
-                                        @LiveForMinutes="+ LiveForMinutes + @",@PlaceID = @PlaceID output, @Formatted_address = @Formatted_address output,@Pincode=@Pincode output,
+                                        @LiveForMinutes="+ LiveForMinutes + @",@ContactFeedChannelID= '" + ContactID + @"',@PlaceID = @PlaceID output, @Formatted_address = @Formatted_address output,@Pincode=@Pincode output,
                                         @Placename = @Placename output, @CityID = @CityID output, @LocalityID = @LocalityID output,@CityName=@CityName output,@LocalityName=@LocalityName output;
                                         select @PlaceID as PlaceID, @Formatted_address as Formatted_address,@Pincode as Pincode,@Placename as Placename, @CityID as CityID,'" + ContactID + "' as ContactID, @LocalityID as LocalityID,@CityName as CityName,@LocalityName as LocalityName");
             return dt;
@@ -52688,10 +53003,10 @@ from ode.dbo.AlertChannels ac ");
             string instanceId = "";
             string[] arr = AddParticipantFeedChannelIDs !="" && AddParticipantFeedChannelIDs != null ? AddParticipantFeedChannelIDs.Split(',') : RemoveParticipantFeedChannelIDs.Split(',');
             List<string> participantIds = new List<string>();
-            DataTable dt = con.GetRecordWithDataTable(@"select SocialMediaSystemID from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
+            DataTable dt = con.GetRecordWithDataTable(@"select Contact_Social_Access_Token from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
             if (dt.Rows.Count > 0)
             {
-                instanceId = dt.Rows[0]["SocialMediaSystemID"].ToString();
+                instanceId = dt.Rows[0]["Contact_Social_Access_Token"].ToString();
             }
             foreach(var item in arr)
             {
@@ -52727,10 +53042,10 @@ from ode.dbo.AlertChannels ac ");
             string response = "";
             string instanceId = "";
           
-            DataTable dt = con.GetRecordWithDataTable(@"select SocialMediaSystemID from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
+            DataTable dt = con.GetRecordWithDataTable(@"select Contact_Social_Access_Token from ode.dbo.Social_Media_Contact where FeedChannelID='" + ByFeedChannelID + "' and Social_Media_ID=17");
             if (dt.Rows.Count > 0)
             {
-                instanceId = dt.Rows[0]["SocialMediaSystemID"].ToString();
+                instanceId = dt.Rows[0]["Contact_Social_Access_Token"].ToString();
             }
             
             if (CRMActivityChannelID == "CHN-37")

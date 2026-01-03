@@ -14297,7 +14297,9 @@ LoginFeedChannelID, "0", "", "", "",
     
     $scope.GetAllQuotes = function (ProjectID) {
         debugger;
-        ProjectID = $scope.main_model.selectedProjectId || "0";
+        if (ProjectID == "0" || ProjectID == "") {
+            ProjectID = $scope.main_model.selectedProjectId || "0";
+        }        
         $scope.main_model.Quote_ProjectID = ProjectID;
         if (ProjectID != '') {
             $scope.Selected_Quote_Project = ProjectID;
@@ -14455,7 +14457,7 @@ LoginFeedChannelID, "0", "", "", "",
             LeadStatusID, date, date1, LeadFeedChannelID, DealStatusID, Buildingid, Unitid, ConfigurationID,
             city_id, LocalityID, QuoteID, AgencyFeedChannelID, AgencyContactFeedChannelID).then(function mySuccess(response) {
                 var obj = $.parseJSON(response.ActionResult.result[0]);
-                if (LeadTagValue == "") {
+                if (LeadTagValue == "0") {
                     $scope.All_Quotes_Projects = obj.table;
                 }
                 else {
@@ -24932,16 +24934,18 @@ LoginFeedChannelID, "0", "", "", "",
 
                 var Contact_Social_Media_ID = "";
                 var Contact_Social_Media_Name = "";
-                var SocialMediaSystemID = instance_id;
+                var SocialMediaSystemID = "";
                 var Social_Media_Id = "17";
+
                 var IsConnect = "1";
                 var ODEIntegrationApplicationID = "12";
                 var ODEApplicationAuthkey = instance_id;
                 var ODEApplicationAccessToken = "";
+                var Contact_Social_Access_Token = instance_id;
 
                 Insert_SocialMediaContact("Insert", FeedChannelID, Social_Media_Id,
                     Contact_Social_Media_ID, Contact_Social_Media_Name, SocialMediaSystemID, IsConnect, ODEIntegrationApplicationID, ODEApplicationAuthkey,
-                    EntityFeedChannelID, "1");
+                    EntityFeedChannelID, "1", Contact_Social_Access_Token);
                 GenerateQRCode(instance_id, EntityFeedChannelID, FeedChannelID);
             }
         })
@@ -24961,6 +24965,10 @@ LoginFeedChannelID, "0", "", "", "",
                 var text = $(this).text();
                 if (text == "Go") {
                     var FeedChannelID = crm_feed_get_feedchannel_from_phone($scope.txtWhatsMobileNo);
+                    if (!FeedChannelID || FeedChannelID == "0") {
+                        M.toast({ html: "Account not found in grapevine. Please try again. " }, 1000);
+                        resolve(false);
+                    }
                     var obj = GetUserName(FeedChannelID);
                     $(".WhatsAppUserName").text(obj.full_name);
                     $(".btnClickWhatsAppMobile").text("Final Go");
@@ -25138,16 +25146,17 @@ LoginFeedChannelID, "0", "", "", "",
                         }
                         var Contact_Social_Media_ID = whatsapp_id;
                         var Contact_Social_Media_Name = Name;
-                        var SocialMediaSystemID = instance_id;
+                        var SocialMediaSystemID = whatsapp_id.replace("@c.us","");
                         var Social_Media_Id = "17";
                         var IsConnect = "1";
                         var ODEIntegrationApplicationID = "12";
                         var ODEApplicationAuthkey = instance_id;
                         var ODEApplicationAccessToken = "";
-                        ode_insert_get_application_user_keys("12", FeedChannelID, SocialMediaSystemID, "", "", EntityFeedChannelID, 0);
+                        var Contact_Social_Access_Token = instance_id;
+                        ode_insert_get_application_user_keys("12", FeedChannelID, Contact_Social_Access_Token, "", "", EntityFeedChannelID, 0);
                         Insert_SocialMediaContact("Insert", FeedChannelID, Social_Media_Id,
                             Contact_Social_Media_ID, Contact_Social_Media_Name, SocialMediaSystemID, IsConnect, ODEIntegrationApplicationID, ODEApplicationAuthkey,
-                            EntityFeedChannelID,"1");
+                            EntityFeedChannelID, "1", Contact_Social_Access_Token);
                     }
                     else if (!response.Success) {
                         setTimeout(function () {
@@ -25300,7 +25309,7 @@ LoginFeedChannelID, "0", "", "", "",
 
     function Insert_SocialMediaContact(ActionType, FeedChannelID,  Social_Media_Id,
         Contact_Social_Media_ID, Contact_Social_Media_Name, SocialMediaSystemID, IsConnect, ODEIntegrationApplicationID, ODEApplicationAuthkey,
-        EntityFeedChannelID, SelfMode) {
+        EntityFeedChannelID, SelfMode, Contact_Social_Access_Token) {
         $.ajax({
             type: "GET",
             url: "/workplace/Insert_SocialMediaContact",
@@ -25308,7 +25317,7 @@ LoginFeedChannelID, "0", "", "", "",
                 ActionType: ActionType, FeedChannelID: FeedChannelID, Social_Media_Id: Social_Media_Id,
                 Contact_Social_Media_ID: Contact_Social_Media_ID, Contact_Social_Media_Name: Contact_Social_Media_Name,
                 SocialMediaSystemID: SocialMediaSystemID, IsConnect: IsConnect, ODEIntegrationApplicationID: ODEIntegrationApplicationID,
-                ODEApplicationAuthkey: ODEApplicationAuthkey, EntityFeedChannelID: EntityFeedChannelID, SelfMode: SelfMode
+                ODEApplicationAuthkey: ODEApplicationAuthkey, EntityFeedChannelID: EntityFeedChannelID, SelfMode: SelfMode, Contact_Social_Access_Token: Contact_Social_Access_Token
             },
             async: false,
             success: function (response) {

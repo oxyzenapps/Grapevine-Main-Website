@@ -507,9 +507,10 @@
             }
     </script>
 </head>
-<body onload="pageLoaded()">
+<body onload="pageLoaded();  ">
     <input id="user_FeedChannelID" type="hidden" />
     <main class="d-flex" id="launch_page" ng-app="main" ng-controller="mainPage">
+
         <input type="hidden" id="user_FeedChannelID" ng-model="LoginInfo.FeedChannelID" />
         <input type="hidden" id="Latitude" ng-model="LoginInfo.Latitude" />
         <input type="hidden" id="Longitude" ng-model="LoginInfo.Longitude" />
@@ -522,6 +523,7 @@
         <input type="hidden" id="User_gender" ng-model="LoginInfo.gender" />
         <input type="hidden" id="GoogleApiKey" ng-model="LoginInfo.GoogleApiKey" />
         <!--<img loading="lazy" src="/workplace_resfile/images/backgroundlayers.png" class="bckimg">-->
+
         <section>
 
 
@@ -584,6 +586,7 @@
         <footer>
             <a href="/Grapevine/Index.html" class="main--btn fg1">Proceed to timeline</a>
         </footer>
+
         <div id="AllChannels_Popup" class="modal right-sheet bgfff">
             <div class="modal-content no-padding">
                 <header class="pageheader bgfff bottomborder_ccc overflow-hidden">
@@ -822,6 +825,24 @@
 
     <div id="ManageSocialMediaDiv" class="AppendPartial" PageName="_ManageSocialMedia">
 
+    </div>
+
+    <div id="redirection" class="modal">
+        <div class="modal-content">
+            <h4>Redirect Confirmation</h4>
+            <p>Please choose which redirect should be used:</p>
+
+
+        </div>
+
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-green btn-flat">
+                Use as it is
+            </a>
+            <a onclick="redirectNew()" class="modal-close waves-effect waves-blue btn-flat">
+                Use New
+            </a>
+        </div>
     </div>
 </body>
 </html>

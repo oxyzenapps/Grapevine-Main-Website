@@ -15,15 +15,20 @@ using Newtonsoft.Json;
 using Org.BouncyCastle.Asn1.X509;
 using System.IO;
 using Newtonsoft.Json.Linq;
+using OxyzenHomes;
+using System.Data;
 
 namespace oxyzenapp.Controllers
 {
     public class YouTubeController : Controller
     {
         // GET api/<controller>
+        private ConnnectionMaster con = new ConnnectionMaster();
         public async Task<ActionResult> GoogleLogin()
         {
-            var clientId = YouTubeAuthConfig.clientId;
+            string result = GetClientSecrets("6");
+            string[] obj = result.Split('|');
+            var clientId = obj[0];
             var redirectUri = YouTubeAuthConfig.redirectUri; // Your app's redirect URI
 
             var scope = YouTubeAuthConfig.scope;
@@ -42,10 +47,24 @@ namespace oxyzenapp.Controllers
             return Json(authUrl, JsonRequestBehavior.AllowGet);
         }
 
+        public string GetClientSecrets(string Social_Media_Id)
+        {
+            string result = "";
+            DataTable dt = con.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='"+ Social_Media_Id + "' ");
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+            }
+            return result;
+        }
+
         public async Task<ActionResult> AuthCallback(string code)
         {
-            var clientId = YouTubeAuthConfig.clientId;
-            var clientSecret = YouTubeAuthConfig.clientSecret;
+            string result = GetClientSecrets("6");
+            string[] obj = result.Split('|');
+
+            var clientId = obj[0];
+            var clientSecret = obj[1];
             var redirectUri = YouTubeAuthConfig.redirectUri;
 
             try
@@ -95,12 +114,17 @@ namespace oxyzenapp.Controllers
         {
             try
             {
+                string result = GetClientSecrets("6");
+                string[] obj = result.Split('|');
+
+                var clientId = obj[0];
+                var clientSecret = obj[1];
                 using (var httpClient = new HttpClient())
                 {
                     string accessToken = await GetAccessTokenFromRefreshTokenAsync(
                                             refreshToken: refreshToken,
-                                            clientId: YouTubeAuthConfig.clientId,
-                                            clientSecret: YouTubeAuthConfig.clientSecret
+                                            clientId: clientId,
+                                            clientSecret: clientSecret
                                             );
 
                     // Now use this access token in API calls

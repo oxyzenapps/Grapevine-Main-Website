@@ -17,6 +17,7 @@ using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using oxyzenapp.Models;
 using OxyzenHomes;
+using OxyzenHomes.Framework;
 using OxyzenHomes.Models;
 using PRO_APPS.Helpers;
 
@@ -105,6 +106,67 @@ namespace oxyzenapp.Controllers
             Response.StatusCode = (int)HttpStatusCode.OK;
             return Json(new { success = true, data }, JsonRequestBehavior.AllowGet);
         }
+
+        [HttpGet]
+        public JsonResult get_LoginUser_detail(string FeedChannelID)
+        {
+            var authHeader = Request.Headers["Authorization"];
+            var token = ExtractBearerToken(authHeader);
+
+            if (string.IsNullOrEmpty(token) || !ValidateJwt(token))
+            {
+                Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                return Json(new { success = false, message = "Invalid or missing token." }, JsonRequestBehavior.AllowGet);
+            }
+
+            DataTable dt = con.GetRecordWithDataTable("select * from  glivebooks.dbo.[crm_feed_Get_FeedChannel_Details] (" + FeedChannelID + ")");
+            var data = JsonHelper.ConvertDataTableToJsonString(dt);
+
+            Response.StatusCode = (int)HttpStatusCode.OK;
+            return Json(new { success = true, data }, JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public JsonResult crm_feed_get_feedchannel_from_phone(string MobileNo)
+        {
+            var authHeader = Request.Headers["Authorization"];
+            var token = ExtractBearerToken(authHeader);
+
+            if (string.IsNullOrEmpty(token) || !ValidateJwt(token))
+            {
+                Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                return Json(new { success = false, message = "Invalid or missing token." }, JsonRequestBehavior.AllowGet);
+            }
+
+            DataTable dt = con.GetRecordWithDataTable("select glivebooks.dbo.crm_feed_get_feedchannel_from_phone('" + MobileNo + "') as FeedChannelID");
+            var data = JsonHelper.ConvertDataTableToJsonString(dt);
+
+            Response.StatusCode = (int)HttpStatusCode.OK;
+            return Json(new { success = true, data }, JsonRequestBehavior.AllowGet);
+            
+        }
+
+        [HttpPost]
+        public JsonResult ode_insert_get_application_user_keys(string ApplicationID, string FeedChannelID, string AuthKey, string Token, string Status, string IsValid)
+        {
+            var authHeader = Request.Headers["Authorization"];
+            var token = ExtractBearerToken(authHeader);
+
+            if (string.IsNullOrEmpty(token) || !ValidateJwt(token))
+            {
+                Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                return Json(new { success = false, message = "Invalid or missing token." }, JsonRequestBehavior.AllowGet);
+            }
+
+            DataTable dt = con.GetRecordWithDataTable("exec ode.dbo.ode_insert_get_application_user_keys @applicationID ='" + ApplicationID + @"',
+                                @FeedchannelID ='" + FeedChannelID + @"',@authkey ='" + AuthKey + "',@Token='" + Token + "',@Status='" + Status + @"',
+                                @IsValid='" + IsValid + "'");
+            var data = JsonHelper.ConvertDataTableToJsonString(dt);
+
+            Response.StatusCode = (int)HttpStatusCode.OK;
+            return Json(new { success = true, data }, JsonRequestBehavior.AllowGet);
+
+        }
+
 
         [HttpGet]
         public JsonResult GetWorkteamMembers(string WorkteamID,string CompanyFeedChannelID)
@@ -326,8 +388,16 @@ namespace oxyzenapp.Controllers
             con.InsertUpdateCommand("insert into glivebooks.dbo.testing values('" + val + "',getdate())");
         }
 
-        
-        
+        public JsonResult execproc(string ProcName, string ParametersList)
+        {
+
+            DataTable dt = con.GetRecordWithDataTable("exec " + ProcName + " " + ParametersList);
+            var data = JsonHelper.ConvertDataTableToJsonString(dt);
+
+            Response.StatusCode = (int)HttpStatusCode.OK;
+            return Json(new { success = true, data }, JsonRequestBehavior.AllowGet);
+        }
+
     }
 }
 

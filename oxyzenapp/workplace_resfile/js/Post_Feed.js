@@ -1492,7 +1492,9 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
             
             if ($("#TaggedMembers").html().trim() != "") {
                 if (FeedID == "0") {
-                    FeedID = crm_Insert_Feed_Post(FeedChannelID, WorkTeamID, FormatText, FeedObjectTypeID, FeedByID, FeedVisibilityID, ApplicationFeedEventType_ID, Target_ID, BOTID, FeedByContactid, MemberContactID, "Feelings", VisibilityExceptFriendList, VisibilitySpecificFriendList, CustomFriendListID, "0", Place, Latitude, Longitude, ObjectSourceID, ActivityID, "0", Place_ID, CheckInFlag, PlaceName, isPost, FeedID,LocationID);
+                    FeedID = crm_Insert_Feed_Post(FeedChannelID, WorkTeamID, FormatText, FeedObjectTypeID, FeedByID, FeedVisibilityID, ApplicationFeedEventType_ID,
+                        Target_ID, BOTID, FeedByContactid, MemberContactID, "Feelings", VisibilityExceptFriendList, VisibilitySpecificFriendList, CustomFriendListID, "0",
+                        Place, Latitude, Longitude, ObjectSourceID, ActivityID, "0", Place_ID, CheckInFlag, PlaceName, isPost, FeedID, LocationID);
 
                 }
                 if ($("#Post_Feed").attr("FeedID") != undefined) {
@@ -2667,25 +2669,7 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
     }
 
     function InsertFeelings(FeedID, MemberContactID, TagTypeID, TagValueID, TagValue, Xcord, YCoord) {
-        //var TagValueID = $(".UserFeeling").attr("TagValueID");
-        //var TagValue = $(".setUserFeeling[TagValueID='" + TagValueID + "']").attr("TagValue");
-        //var TagTypeID = $(".setUserFeeling[TagValueID='" + TagValueID + "']").attr("TagTypeID");
-        //if ($("#LocationAutoComplete").val() != "") {
-        //    TagValue = $("#LocationAutoComplete").val();
-        //    TagValueID = "0";
-        //    TagTypeID = "3";
-        //    TagValue = TagValue.split(",")[0].trim();
-            
-        //}
-        //if (TagValueID == undefined){
-        //    TagValueID="";
-        //}
-        //if (TagValue == undefined) {
-        //    TagValue = "";
-        //}
-        //if (TagTypeID == undefined) {
-        //    TagTypeID = "";
-        //}
+        
         $.ajax({
             type: "GET",
             url: "/workplace/Insert_CRM_FeedTags",
@@ -2708,8 +2692,9 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
         var FeedChannelID = urlParam("FeedChannelID");
         $("#Post_Feed").attr("ObjectSourceID", "2");
         $(".enable-valid-me").addClass("enable-valid-enable");
+        var LoginFeedChannelID = $("#user_FeedChannelID").val();
         if (FeedChannelID == "0") {
-            FeedChannelID = $("#user_FeedChannelID").val();
+            FeedChannelID = LoginFeedChannelID;
         }
         //alert("FeedChannelID: "+ FeedChannelID);
         //console.log("FeedChannelID: ", FeedChannelID);
@@ -2807,7 +2792,7 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
                     cache: false,
                     type: "POST",
 
-                    url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID,
+                    url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID + '&LoginFeedChannelID=' + LoginFeedChannelID,
                     data: fileData,
                     processData: false,
                     contentType: false,
@@ -2869,9 +2854,10 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
         var FeedChannelID = urlParam("FeedChannelID");
         $("#Post_Feed").attr("ObjectSourceID", "1");
         
-        $(".enable-valid-me").addClass("enable-valid-enable");
+            $(".enable-valid-me").addClass("enable-valid-enable");
+            var LoginFeedChannelID = $("#user_FeedChannelID").val();
         if (FeedChannelID == "0") {
-            FeedChannelID = $("#user_FeedChannelID").val();
+            FeedChannelID = LoginFeedChannelID;
         }
         if (window.FormData !== undefined) {
             
@@ -2906,7 +2892,7 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
                 cache: false,
                 type: "POST",
                 //url: '/workplace/SendFileToPost?FeedChannelID=' + FeedChannelID,
-                url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID,
+                url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID + '&LoginFeedChannelID=' + LoginFeedChannelID,
                 data: fileData,
                 processData: false,
                 contentType: false,
@@ -3269,7 +3255,7 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
         }
     });
     $(document).on("change", ".FriendsExcept", function () {
-        if ($(".FriendsExcept:checked").length > 0) {
+        if ($(".FriendsEx+cept:checked").length > 0) {
             $(".tooltipped").html("<i class='material-icons  f18px mr5px'>people</i> Friends; except:" + $($(".FriendsExcept:checked")[0]).attr("fname"));
             $(".SpecificFriends").attr("checked", false);
             $(".SpecificFriends").prop("checked", false);
@@ -3890,8 +3876,9 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
             $(".enable-valid-me").addClass("enable-valid-enable");
 
             var FeedChannelID = urlParam("FeedChannelID");
+            var LoginFeedChannelID = $("#user_FeedChannelID").val();
             if (FeedChannelID == "0") {
-                FeedChannelID = $("#user_FeedChannelID").val();
+                FeedChannelID = LoginFeedChannelID;
             }
             if (window.FormData !== undefined) {
                 // $(".pageloader").addClass("showloader");
@@ -3934,7 +3921,7 @@ app.controller("Post_Feed", function ($scope, $http, $timeout,$location) {
                 $.ajax({
                     cache: false,
                     type: "POST",
-                    url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID,
+                    url: '/workplace/SendFileToFTP?FolderPath=' + FeedChannelID + '&LoginFeedChannelID=' + LoginFeedChannelID,
                     data: fileData,
                     processData: false,
                     contentType: false,

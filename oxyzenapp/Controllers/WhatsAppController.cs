@@ -77,7 +77,7 @@ namespace oxyzenapp.Controllers
         {
             try
             {
-                var result  = await _whatsAppService.GetInstanceStatus(instanceId,"");
+                var result  = await _whatsAppService.GetInstanceStatus(instanceId,"", WAWebCallBackUrl + instanceId);
                 if(result != null)
                 {
                     return Json(new { success = true, status = result }, JsonRequestBehavior.AllowGet);

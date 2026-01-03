@@ -1,4 +1,9 @@
 ﻿var Is_pageLoaded = false;
+var loginDetails;
+function redirectNew() {
+    window.location.href = "https://gv.grapevine.work/?FeedChannelID=" + loginDetails.LoginFeedChannelID
+
+}
 function pageLoaded() {
     Is_pageLoaded = true;
 }
@@ -36,6 +41,7 @@ app.directive('compileHtml', function ($compile) {
  
 app.controller("mainPage", function ($scope, $http, $timeout, $filter, $compile, $rootScope) {
     $scope.LogUserDetail = { ContactID: "", AgencyID: "", DevelperID: "", EntityFeedChannelID: "", LoginFeedChannelID: "" };
+
     function LoginUserDetails() {
         $.ajax({
             type: "GET",
@@ -46,6 +52,7 @@ app.controller("mainPage", function ($scope, $http, $timeout, $filter, $compile,
                 //ContactID: "APL-5"
                 //EntityID: "IND-MUM-00002"
                 //EntityTypeID: "2"
+
                 $scope.LoginInfo = response._ListLoginInfo[0];
 
                 $("#user_FeedChannelID").val($scope.LoginInfo.FeedChannelID);
@@ -63,6 +70,7 @@ app.controller("mainPage", function ($scope, $http, $timeout, $filter, $compile,
                 $scope.LogUserDetail.ContactID = response.ContactID;
                 $scope.LogUserDetail.EntityFeedChannelID = response.EntityFeedChannelID;
                 $scope.LogUserDetail.LoginFeedChannelID = response.LoginFeedChannelID;
+                loginDetails = $scope.LogUserDetail
                 $("#user_FeedChannelID").val($scope.LogUserDetail.LoginFeedChannelID);
                 if (response.EntityTypeID == "2") {
                     $scope.LogUserDetail.AgencyID = response.EntityID;
@@ -74,6 +82,8 @@ app.controller("mainPage", function ($scope, $http, $timeout, $filter, $compile,
                     window.location.href = "https://www.grapevine.work/workplace/GrapevineLogin";
 
                 }
+                setTimeout(() => {basicModal($("#redirection"), 'open')},100)
+               
                 //setInterval(function () {
                 //    UpdateCurrentTime();
                 //}, 5000)
@@ -355,7 +365,7 @@ app.controller("mainPage", function ($scope, $http, $timeout, $filter, $compile,
     $scope.OpenSocialsAccount = function () {
         var FeedChannelID = $("#user_FeedChannelID").val();
         var EntityFeedChannelID = Get_Default_Company();
-        window.location.href = "https://socials.grapevine.work/login?FeedChannelID=" + FeedChannelID + "&CompanyFeedChannelID=" + EntityFeedChannelID + "&ClientName=Grapevine&callBackUrl=" + window.location.href;
+        window.location.href = "https://socials.grapevine.work?FeedChannelID=" + FeedChannelID + "&CompanyFeedChannelID=" + EntityFeedChannelID + "&ClientName=Grapevine&callBackUrl=" + window.location.href;
     }
     $(document).on("click", ".gotofeedsgroup", function (e) {
 

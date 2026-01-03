@@ -843,7 +843,7 @@
                                                 </div>
                                             }
                                         }
-                                        @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AddOptionbyOthers == "True" && Model._AllFeeds[i]._ActivityPollDetails.IsPastEvent == "0")
+                                        @if (Model._AllFeeds[i].SharedFeed._ActivityPollDetails.AddOptionbyOthers == "True" && Model._AllFeeds[i].SharedFeed._ActivityPollDetails.IsPastEvent == "0")
                                         {
                                             <div class="paddingleft5px mb12" tg_on_off>
                                                 <div class="off_switch">
@@ -946,8 +946,8 @@
                             <div class="post-content">@Html.Raw(Model._AllFeeds[i].SharedFeed.FeedText)</div>
                         }
                         else if ((Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Meeting"
-                             || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Event"
-                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Event")
+                             || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Broadcast"
+                            || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Broadcast")
                             && Model._AllFeeds[i].SharedFeed._ActivityPollDetails!=null
                             )
                         {
@@ -961,8 +961,8 @@
                                     <div class="f20px black-text bold_ex">@Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityDetails</div>
                                     <div class="grey-text f15px"> @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ActivityTypeName @*<span class="withdot_before"> @Model._AllFeeds[i].SharedFeed._ActivityPollDetails.ParticipationAmount</span>*@ </div>
                                     <div class="center-align">
-                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Event"
-                                        || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Event")
+                                        @if (Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Video Broadcast"
+                                        || Model._AllFeeds[i].SharedFeed.FeedObjectType == "Live Audio Broadcast")
 
                                         {
                                             if (Model._AllFeeds[i].SharedFeed.FeedbyFeedChannelID == loginInfo[0].FeedChannelID)
@@ -2189,8 +2189,8 @@
         <div class="post-content">@Html.Raw(Model._AllFeeds[i].FeedText)</div>
     }
     else if (Model._AllFeeds[i].FeedObjectType == "Live Meeting"
-         || Model._AllFeeds[i].FeedObjectType == "Live Video Event"
-                            || Model._AllFeeds[i].FeedObjectType == "Live Audio Event"
+         || Model._AllFeeds[i].FeedObjectType == "Live Video Broadcast"
+                            || Model._AllFeeds[i].FeedObjectType == "Live Audio Broadcast"
         )
     {
         <div class="post-content ">
@@ -2203,8 +2203,8 @@
                 <div class="f20px black-text bold_ex">@Model._AllFeeds[i]._ActivityPollDetails.ActivityDetails</div>
                 <div class="grey-text f15px"> @Model._AllFeeds[i]._ActivityPollDetails.ActivityTypeName @*<span class="withdot_before"> @Model._AllFeeds[i]._ActivityPollDetails.ParticipationAmount</span>*@ </div>
                 <div class="center-align">
-                    @if (Model._AllFeeds[i].FeedObjectType == "Live Video Event"
-                                                    || Model._AllFeeds[i].FeedObjectType == "Live Audio Event")
+                    @if (Model._AllFeeds[i].FeedObjectType == "Live Video Broadcast"
+                                                    || Model._AllFeeds[i].FeedObjectType == "Live Audio Broadcast")
 
                     {
                         if (Model._AllFeeds[i].FeedbyFeedChannelID == loginInfo[0].FeedChannelID)

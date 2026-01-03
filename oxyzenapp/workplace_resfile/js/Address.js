@@ -105,9 +105,13 @@ function ShowContactAddressType(AddressTypeID) {
     function crm_get_feed_Page_Addresses(LoginFeedChannelID, FeedChannelID, AddressID) {
     $http.get("/workplace/crm_get_feed_Page_Addresses?LoginFeedChannelID=" + LoginFeedChannelID + "&FeedChannelID=" + FeedChannelID).then(function mySuccess(response) {
         $scope.Page_Addresses = response.data;
+        
         if ($scope.Page_Addresses._PlaceNametable) {
             if ($scope.Page_Addresses._PlaceNametable.length > 0) {
                 $scope.AddressEdit = $scope.Page_Addresses._PlaceNametable[0].CanEdit;
+            }
+            else {
+                $scope.AddressEdit = 1;
             }
         }
         $(".PageAddress1").html(response.data._PlaceNametable[0].Address1);

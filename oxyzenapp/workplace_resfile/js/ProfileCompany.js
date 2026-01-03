@@ -1436,10 +1436,11 @@ app.controller("PartialCompanyPage", function ($scope, $http, $timeout, $filter,
         } else {
             return false;
         }
-        ode_insert_roles("DELETE", RoleID, CompanyID, "");
+        ode_insert_roles("DELETE", RoleID, CompanyID, $scope.CompanyFeedChannelID, "");
 
     });
     $(document).on('click', '#SubmitCompanyRole', function () {
+        debugger;
         var CompanyRoleDesc = $("#CompanyRoleDesc").val();
         var Mode = $(this).attr("Mode");
         var RoleID = "0";
@@ -1449,16 +1450,23 @@ app.controller("PartialCompanyPage", function ($scope, $http, $timeout, $filter,
             ActionType = "UPDATE";
         }
         var CompanyID = CompanyIDDesignation;
-        ode_insert_roles(ActionType, RoleID, CompanyID, CompanyRoleDesc);
+        ode_insert_roles(ActionType, RoleID, CompanyID, $scope.CompanyFeedChannelID, CompanyRoleDesc);
     });
-    function ode_insert_roles(ActionType, RoleID, CompanyID, RoleDescription) {
-        $http.get("/web/ode_insert_roles?ActionType=" + ActionType + "&RoleID=" + RoleID + "&CompanyID=" + CompanyID + "&RoleDescription=" + RoleDescription).then(function mySuccess(response) {
+    function ode_insert_roles(ActionType, RoleID, CompanyID, CompanyFeedChannelID, RoleDescription) {
+        $http.get("/web/ode_insert_roles?ActionType=" + ActionType + "&RoleID=" + RoleID + "&CompanyID=" + CompanyID + "&CompanyFeedChannelID=" + CompanyFeedChannelID + "&RoleDescription=" + RoleDescription).then(function mySuccess(response) {
             ode_Get_roles("0", CompanyID, "");
         });
     }
     function ode_Get_roles(RoleID, CompanyID, RoleDescription) {
         $http.get("/web/ode_Get_roles?RoleID=" + RoleID + "&CompanyID=" + CompanyID + "&RoleDescription=" + RoleDescription).then(function mySuccess(response) {
             $scope.RoleDetail = response.data;
+            if (response.data) {
+                $scope.CompanyFeedChannelID = response.data[0].CompanyFeedChannelID;
+            }
+            else {
+                $scope.CompanyFeedChannelID = 0;
+            }
+            
             var CanEdit = $("#CanEdit").attr("CanEdit");
             if (CanEdit == "1") {
                 $(".EditShowHide").removeClass("hide");

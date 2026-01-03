@@ -1102,7 +1102,7 @@ app.controller('attendenceMainCtrl', ['$scope', '$http', '$compile', '$location'
     $scope.SaveEmployeeDocument = function (obj) {
         if (notblankArr(ArrEleVal($(".NewDocGenrateForEmpValidation"))) == true) {
             statustoast("Document is Saving...")
-            obj.document = obj.document.replace(/'/g, "''");
+            obj.document = obj.document != null ? obj.document.replace(/'/g, "''") : obj.document;
             let res = AttendenceLog(AttendenceLogObj(Object.assign(obj, { ActionId: 'DocTemp', Action: 'Insert Employee Document', async: false, ActionMode: 'ng' })), "retRes").ActionResult;
             if (res.success == true) {
                 let returnSts = JSON.parse(res.result[0]).table[0].returnvalue;
@@ -2508,7 +2508,9 @@ function LogCheckInOut(obj) {
                                   //  obj = Object.assign(obj, { FeedID: FeedId })
                                     AttendenceLogChecker(obj, { fn: 'LogCheckInOutRet', res: obj });
                                 } else {
-                                    confirmtoast("Your photo failed to upload due to a some technical issue. Please take a screenshot and share it with the developer.\n #86957687")
+                                   // confirmtoast("Your photo failed to upload due to a some technical issue. Please take a screenshot and share it with the developer.\n #86957687")
+                                    statustoast("Your photo couldn’t be uploaded due to a technical issue, so the system will process without the photo.");
+                                    setTimeout(() => { AttendenceLogChecker(obj, { fn: 'LogCheckInOutRet', res: obj }), 5000 })
                                 }
                             }, 1000)
                         }

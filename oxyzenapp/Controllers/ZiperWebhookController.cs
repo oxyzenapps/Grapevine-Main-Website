@@ -143,7 +143,7 @@ namespace oxyzenapp.Controllers
                     string ResponseText = "";
                     string FeedID = "";
                     crm_insert_feed_message_app_reference("Update Status", ActivityChannelID, ReceipentID, Status
-                    , MessageID, SenderID, ResponseByName, ResponseByMobileNo, ResponseByEmail, AppListingID, FeedObjectTypeiD, ReplytoMessageID,StatusDateTime, ResponseText,ref FeedID);
+                    , MessageID, SenderID, ResponseByName, ResponseByMobileNo, ResponseByEmail, AppListingID, FeedObjectTypeiD, ReplytoMessageID,StatusDateTime, ResponseText,ref FeedID,"");
                 }
                 else if(status == "incoming_message")
                 {
@@ -163,11 +163,15 @@ namespace oxyzenapp.Controllers
                     string ResponseByMobileNo = "";
                     string ResponseByEmail = "";
                     string ResponseText = "";
+                    string ResponseGroupChannelName = "";
+                    bool isGroup = false;
                     if (!fromMe)
                     {
                         MessageID = sResponseFromServer.data.message.id.id;
+                        isGroup = sResponseFromServer.data.message.isGroup;
                         SenderID = (string)sResponseFromServer.data.message.from;
-                        ResponseByMobileNo = SenderID.Replace("@c.us", "");
+                        ResponseByMobileNo = SenderID.Replace("@c.us", "").Replace("@g.us","").Replace("@lid","");
+                          
                         //AppListingID = (string) sResponseFromServer.data.message.to;
                         //AppListingID = AppListingID.Replace("@c.us", "");
                         AppListingID = InstanceID;
@@ -180,6 +184,15 @@ namespace oxyzenapp.Controllers
                         {
 
                         }
+                        if (isGroup)
+                        {
+                            ResponseGroupChannelName = sResponseFromServer.data.message.groupChat.name;
+                        }
+                        //if (SenderID.IndexOf("@lid") > 0)
+                        //{
+                        //    ResponseByMobileNo = (string)sResponseFromServer.data.message.contactInfo.number;
+                        //    ResponseByName = (string)sResponseFromServer.data.message.contactInfo.name;
+                        //}
                     }
                     string url = "";
                     string mediaUrl = "";
@@ -212,7 +225,7 @@ namespace oxyzenapp.Controllers
                     string FeedID = "";
                     crm_insert_feed_message_app_reference("Incoming Message", ActivityChannelID, ReceipentID, Status
             , MessageID, SenderID, ResponseByName, ResponseByMobileNo, ResponseByEmail, AppListingID, FeedObjectTypeiD, ReplytoMessageID,
-            StatusDateTime, ResponseText,ref FeedID);
+            StatusDateTime, ResponseText,ref FeedID, ResponseGroupChannelName);
 
                     if (hasMedia && (FeedID != "0" && !String.IsNullOrEmpty(FeedID)))
                     {
@@ -650,20 +663,20 @@ namespace oxyzenapp.Controllers
         }
         public void crm_insert_feed_message_app_reference(string ActionType, string ActivityChannelID,string ReceipentID,string Status
             , string MessageID,string SenderID,string ResponseByName,string ResponseByMobileNo,string ResponseByEmail, string AppListingID
-            ,string FeedObjectTypeiD,string ReplytoMessageID,string StatusDateTime,string ResponseText,ref string FeedID)
+            ,string FeedObjectTypeiD,string ReplytoMessageID,string StatusDateTime,string ResponseText,ref string FeedID,string ResponseGroupChannelName)
         {
             string qry = @"declare @FeedID INT = ''" + FeedID + "'';exec glivebooks.dbo.crm_insert_feed_message_app_reference @Action=''" + ActionType + "'',@ActivityChannelID=''" + ActivityChannelID + @"'',
                                     @ReceipentID=''" + ReceipentID + "'',@Status=''" + Status + "'',@MessageID=''" + MessageID + "'',@SenderID=''" + SenderID + @"'',
                                     @ResponseByName=''" + ResponseByName + "'',@ResponseByMobileNo=''" + ResponseByMobileNo + "'',@ResponseByEmail=''" + ResponseByEmail + @"'',
                                     @AppListingID=''" + AppListingID + "'',@FeedObjectTypeiD=''" + FeedObjectTypeiD + "'',@ReplytoMessageID=''" + ReplytoMessageID + @"'',
-                                    @StatusDateTime=''" + StatusDateTime + "'',@ResponseText=''" + ResponseText + "'',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID";
+                                    @StatusDateTime=''" + StatusDateTime + "'',@ResponseText=''" + ResponseText + "'',@ResponseGroupChannelName=''"+ ResponseGroupChannelName + "'',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID";
 
             con.InsertUpdateCommand("insert into ode.dbo.ZiperLog values('" + qry + "',getdate(),'Ziper')");
             DataSet ds = con.GetRecordWithDataset(@"declare @FeedID INT = '"+FeedID+"';exec glivebooks.dbo.crm_insert_feed_message_app_reference @Action='" + ActionType + "',@ActivityChannelID='" + ActivityChannelID + @"',
                                     @ReceipentID='" + ReceipentID + "',@Status='" + Status + "',@MessageID='" + MessageID + "',@SenderID='" + SenderID + @"',
                                     @ResponseByName='"+ ResponseByName + "',@ResponseByMobileNo='" + ResponseByMobileNo + "',@ResponseByEmail='" + ResponseByEmail + @"',
                                     @AppListingID='" + AppListingID + "',@FeedObjectTypeiD='" + FeedObjectTypeiD + "',@ReplytoMessageID='"+ ReplytoMessageID + @"',
-                                    @StatusDateTime='"+ StatusDateTime + "',@ResponseText='"+ ResponseText + "',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID");
+                                    @StatusDateTime='"+ StatusDateTime + "',@ResponseText='"+ ResponseText + "',@ResponseGroupChannelName='"+ ResponseGroupChannelName + "',@FeedID=@FeedID OUTPUT; Select @FeedID as FeedID");
             var dt = ds.Tables[ds.Tables.Count-1];
             if (dt.Rows.Count > 0)
             {

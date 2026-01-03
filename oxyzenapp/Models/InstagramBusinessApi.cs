@@ -13,13 +13,11 @@ namespace oxyzenapp.Models
 {
     public class InstagramBusinessApi
     {
-        private readonly string _appId = "860265559611233";
-        private readonly string _appSecret = "94e1e6565c5b4b902df50a57b47d2f4e";
         private readonly string _redirectUri = "https://www.grapevine.work/";
         private readonly HttpClient _http = new HttpClient();
 
         /// Step 1: Build the login URL (send user here)
-        public string GetLoginUrl()
+        public string GetLoginUrl(string _appId)
         {
             var scopes = "pages_show_list,instagram_business_basic,instagram_business_manage_comments,instagram_business_manage_messages,instagram_business_manage_insights,instagram_content_publish";
             scopes = "instagram_basic,pages_show_list";
@@ -27,7 +25,7 @@ namespace oxyzenapp.Models
         }
 
         /// Step 2: Exchange code for short-lived access token
-        public async Task<string> ExchangeCodeForTokenAsync(string code)
+        public async Task<string> ExchangeCodeForTokenAsync(string code,string _appId,string _appSecret)
         {
             var url = $"https://graph.facebook.com/v18.0/oauth/access_token" +
                       $"?client_id={_appId}&client_secret={_appSecret}&redirect_uri={_redirectUri}&code={code}";

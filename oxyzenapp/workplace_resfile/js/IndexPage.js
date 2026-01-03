@@ -1494,6 +1494,21 @@ app.controller("GroupChannel", function ($scope, $http, $timeout, $filter, $comp
   
 
     $(document).on("click", ".gocompressimage", function (e) {
+        var AppListingID = "1764610134523";
+        $.ajax({
+            type: "GET",
+            url: "/workplace/GetInstanceStatus",
+            data: { AppListingID: AppListingID },
+            async: false,
+            success: function (response) {
+                var InstanceStatus = response.InstanceStatus;
+                if (InstanceStatus == "Active") {
+                    InstanceID = response.InstanceID;
+                }
+            }
+        })
+    
+
         var refreshToken = "1//0ggCRVwPWxMZ8CgYIARAAGBASNwF-L9Ir50o-DNub6pjGOm3QSGji0kYbx5dDKpzsEAyE6sSmNVt_jurD9p82ArahwIcEzCyvk6s";
         var videoFilePath = "https://cdn.grapevine.work/grapevine.work/12998563/140597/VID-10042024_00_23_49_295856.mp4";
         var title = "Test Video";
@@ -7193,7 +7208,7 @@ e.stopImmediatePropagation();
     $scope.OpenSocialsAccount = function () {
         var FeedChannelID = $("#user_FeedChannelID").val();
         var EntityFeedChannelID = $("#LastUsedEntityFeedChannelID").val();
-        window.location.href = "https://socials.grapevine.work/login?FeedChannelID=" + FeedChannelID + "&CompanyFeedChannelID=" + EntityFeedChannelID + "&ClientName=Grapevine&callBackUrl=" + window.location.href;
+        window.location.href = "https://socials.grapevine.work?FeedChannelID=" + FeedChannelID + "&CompanyFeedChannelID=" + EntityFeedChannelID + "&ClientName=Grapevine&callBackUrl=" + window.location.href;
     }
     $scope.SaveSocialMedia = function (ActionType, social_media_id) {
         var FeedChannelID = $("#user_FeedChannelID").val();
@@ -8169,8 +8184,10 @@ var FeedID="0";
 //    ObjectTypeID = "6";
 //}
 
-    if (ContactID == "APL-5" || ContactID == "APL-82901" || ContactID == "APL-102691") {
-        //FeedID = "13081528";
+    if (ContactID == "25" || ContactID == "APL-82901" || ContactID == "APL-102691") {
+        ContactID = "";
+        FeedID = "13343265";
+        //FeedID = "13328291";
         //FeedID = "10488415";
         //FeedID = "9038447";
         //FeedID = "9058523";

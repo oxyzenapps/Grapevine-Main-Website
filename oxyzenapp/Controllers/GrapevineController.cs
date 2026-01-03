@@ -132,7 +132,12 @@ namespace oxyzenapp.Controllers
 
         public async Task<ActionResult> GoogleLogin(string LoginType)
         {
-            var clientId = GoogleAuthConfig.clientId;
+            string result = GetClientSecrets("6");
+            string[] obj = result.Split('|');
+
+            var clientId = obj[0];
+            var clientSecret = obj[1];
+
             var redirectUri = GoogleAuthConfig.redirectUri; // Your app's redirect URI
 
             var scope = GoogleAuthConfig.scope;
@@ -141,7 +146,6 @@ namespace oxyzenapp.Controllers
 
             if (LoginType == "Google Profile")
             {
-                clientId = GoogleProfileAuthConfig.clientId;
                 redirectUri = GoogleProfileAuthConfig.redirectUri; // Your app's redirect URI
 
                 scope = GoogleProfileAuthConfig.scope;
@@ -161,17 +165,29 @@ namespace oxyzenapp.Controllers
             return Json(authUrl, JsonRequestBehavior.AllowGet);
         }
 
+        public string GetClientSecrets(string Social_Media_Id)
+        {
+            string result = "";
+            DataTable dt = con.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='" + Social_Media_Id + "' ");
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+            }
+            return result;
+        }
+
         public async Task<ActionResult> AuthCallback(string code,string LoginType)
         {
-            var clientId = GoogleAuthConfig.clientId;
-            var clientSecret = GoogleAuthConfig.clientSecret;
+            string result = GetClientSecrets("6");
+            string[] obj = result.Split('|');
+
+            var clientId = obj[0];
+            var clientSecret = obj[1];
             var redirectUri = GoogleAuthConfig.redirectUri;
 
             if (LoginType == "Google Profile")
             {
-                clientId = GoogleProfileAuthConfig.clientId;
                 redirectUri = GoogleProfileAuthConfig.redirectUri; 
-                clientSecret = GoogleProfileAuthConfig.clientSecret;
             }
             try
             {

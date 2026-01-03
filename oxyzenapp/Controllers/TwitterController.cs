@@ -12,21 +12,40 @@ using System.Web.Http;
 using System.Web.Mvc;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Data;
+using System.Drawing;
+using OxyzenHomes;
 
 namespace oxyzenapp.Controllers
 {
     public class TwitterAuthController : Controller
     {
-        private const string ConsumerKey = "t8ZrnEB93CrTaK4yoJ3f3NOiE";
-        private const string ConsumerSecret = "olj4uqfsYZWpmQicBWJRJNk0o3XldQS6sT5gBr1irgPtrefIkL";
+        private string ConsumerKey = "";
+        private string ConsumerSecret = "";
         //private const string CallbackUrl = "http://localhost:58980/Grapevine/Index.html?LoginFrom=X";
         private const string CallbackUrl = "https://www.grapevine.work/Grapevine/Index.html?LoginFrom=X";
 
-        private readonly TwitterService _twitterService;
+        //private readonly TwitterService _twitterService;
+        private ConnnectionMaster con = new ConnnectionMaster();
+        public string GetClientSecrets(string Social_Media_Id)
+        {
+            string result = "";
+            DataTable dt = con.GetRecordWithDataTable("select AppSecret,APPID from Websites_SocialMedia_ID where website_id=9 and Social_Media_Id='" + Social_Media_Id + "' ");
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["APPID"].ToString() + "|" + dt.Rows[0]["AppSecret"].ToString();
+            }
+            return result;
+        }
         public async Task<ActionResult> Login()
         {
             try
             {
+                string result = GetClientSecrets("3");
+                string[] obj = result.Split('|');
+                ConsumerKey = obj[0];
+                ConsumerSecret = obj[1];
+
                 ServicePointManager.Expect100Continue = true;
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 var client = new HttpClient();
@@ -58,6 +77,11 @@ namespace oxyzenapp.Controllers
 
         public async Task<ActionResult> Callback(string oauth_token, string oauth_verifier)
         {
+            string result = GetClientSecrets("3");
+            string[] obj = result.Split('|');
+            ConsumerKey = obj[0];
+            ConsumerSecret = obj[1];
+
             ServicePointManager.Expect100Continue = true;
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             var tokenSecret = Session["OAuthTokenSecret"]?.ToString();
@@ -85,15 +109,18 @@ namespace oxyzenapp.Controllers
             return Json(content, JsonRequestBehavior.AllowGet);
         }
 
-        public async Task<string> RefreshAccessTokenAsync(string refreshToken)
-        {
-            var obj = await _twitterService.RefreshAccessTokenAsync(refreshToken);
-            return obj.ToString(); 
-        }
+        //public async Task<string> RefreshAccessTokenAsync(string refreshToken)
+        //{
+        //    var obj = await _twitterService.RefreshAccessTokenAsync(refreshToken);
+        //    return obj.ToString(); 
+        //}
         public async Task<string> UploadMediaOAuth1(string accessToken, string accessTokenSecret, byte[] fileBytes, string mimeType)
         {
             var uploadUrl = "https://upload.twitter.com/1.1/media/upload.json";
-
+            string result1 = GetClientSecrets("3");
+            string[] obj = result1.Split('|');
+            ConsumerKey = obj[0];
+            ConsumerSecret = obj[1];
             // Prepare OAuth 1.0a header
             var oauth = new OAuth1Helper(ConsumerKey, ConsumerSecret, accessToken, accessTokenSecret);
             var authHeader = oauth.GetOAuthHeader("POST", uploadUrl);
